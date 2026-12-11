@@ -1838,6 +1838,18 @@ Release · `R0_47_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.48.0
+
+Release · `R0_48_0`
+
+- Released by: trame
+- Version: 0.48.0
+- Released on: 2026-12-11
+- What changes: Doubles that refuse: git, GitHub's pull requests and repository refuse as a scenario says; programs that fail on a word; every branch run both ways
+- Fingerprint: 4e55700db44421c9
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.5.0
 
 Release · `R0_5_0`
@@ -2867,7 +2879,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The standard library
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -2875,7 +2887,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

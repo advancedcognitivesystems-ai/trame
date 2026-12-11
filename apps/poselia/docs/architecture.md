@@ -65,6 +65,7 @@ The bowl that marks a practice: struck, it rings and fades.
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 
@@ -111,6 +112,7 @@ How many times the bowl rang, for a scenario to read: realized together with the
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 
@@ -156,6 +158,7 @@ Where the app reads its content: the poses, then the sequences and the exercises
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 
@@ -203,6 +206,7 @@ Shows a view to the person, in the page, and hears what they do on it; what move
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 
@@ -249,6 +253,7 @@ Draws the body in three dimensions, again at each frame of the screen, and turns
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 
@@ -295,6 +300,7 @@ What the screen showed, for a scenario to read: realized together with the scree
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 

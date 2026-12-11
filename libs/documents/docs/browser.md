@@ -78,6 +78,7 @@ The graph an exported page carries, made whole again by the browser.
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | [The browser's gzip](#BrowserDecompression) | [What the libraries offer, taken: ThePageInABrowser](../.trame/std/docs/taken.md#PageTaken) |
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | [The browser's gzip](#BrowserDecompression) | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
@@ -117,6 +118,7 @@ The compiled graph the page shows: carried by an exported page, or given by tram
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | [The globals of the page, and trame dev](#BrowserFeed) | [What the libraries offer, taken: ThePageInABrowser](../.trame/std/docs/taken.md#PageTaken) |
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | [The globals of the page, and trame dev](#BrowserFeed) | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
@@ -156,6 +158,7 @@ What a person amends in the page goes to trame dev, which says first what it wou
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | [Amendments sent to trame dev](#BrowserAmendments) | [What the libraries offer, taken: ThePageInABrowser](../.trame/std/docs/taken.md#PageTaken) |
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | [Amendments sent to trame dev](#BrowserAmendments) | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
@@ -195,6 +198,7 @@ Where the page sends the evidence a person gives on a check by hand, a review or
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | [Evidence sent to trame dev](#BrowserEvidence) | [What the libraries offer, taken: ThePageInABrowser](../.trame/std/docs/taken.md#PageTaken) |
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | [Evidence sent to trame dev](#BrowserEvidence) | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
@@ -234,6 +238,7 @@ The document, the rendering and the node the person was on, kept for their next 
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | [Local storage](#BrowserMemory) | [What the libraries offer, taken: ThePageInABrowser](../.trame/std/docs/taken.md#PageTaken) |
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | [Local storage](#BrowserMemory) | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
@@ -268,6 +273,7 @@ The document the page writes in and hears, and what it asks of the window around
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | [The browser's window](#BrowserWindow) | [What the libraries offer, taken: ThePageInABrowser](../.trame/std/docs/taken.md#PageTaken) |
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | [The browser's window](#BrowserWindow) | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |

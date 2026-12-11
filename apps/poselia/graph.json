@@ -4630,10 +4630,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.47.0",
+        "version": "0.48.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.47.0"
+        "at": "../../std/releases/0.48.0"
       },
       "diagnostics": []
     },
@@ -6214,6 +6214,34 @@
       "diagnostics": []
     },
     {
+      "id": "sdlc.EnvironmentEdgeChecks",
+      "kind": "catalog",
+      "title": "What the scenarios of the public environment check at the edges",
+      "source": "src/sdlc.ts:906",
+      "fields": {
+        "owner": "ghalaax",
+        "messages": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.EnvironmentEdges",
+      "kind": "decision",
+      "title": "What GitHub does at the edges, in the scenarios",
+      "source": "src/sdlc.ts:898",
+      "fields": {
+        "owner": "ghalaax",
+        "value": {
+          "refusal": "Must have admin rights to Repository.",
+          "kept": {
+            "reviewers": [],
+            "branches": []
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.EnvironmentSet",
       "kind": "shipment",
       "title": "The public environment, set",
@@ -6462,6 +6490,8 @@
           "sdlc.DecisionsApplied",
           "sdlc.EnvironmentChecks",
           "sdlc.EnvironmentDecided",
+          "sdlc.EnvironmentEdgeChecks",
+          "sdlc.EnvironmentEdges",
           "sdlc.EnvironmentSet",
           "sdlc.EnvironmentWords",
           "sdlc.IntoMain",
@@ -6825,7 +6855,7 @@
       "id": "sdlc.OpeningThePage",
       "kind": "scenario",
       "title": "The page is opened as a person would",
-      "source": "src/sdlc.ts:899",
+      "source": "src/sdlc.ts:921",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -7074,7 +7104,7 @@
       "id": "sdlc.PlacingThePage",
       "kind": "scenario",
       "title": "The page is placed where it is served",
-      "source": "src/sdlc.ts:959",
+      "source": "src/sdlc.ts:989",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -7423,7 +7453,7 @@
       "id": "sdlc.PreviewOnGitHubAmendment",
       "kind": "amendment",
       "title": "D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia",
-      "source": "src/sdlc.ts:976",
+      "source": "src/sdlc.ts:1006",
       "fields": {
         "owner": "claude",
         "why": "D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia",
@@ -7531,7 +7561,7 @@
         "owner": "ghalaax"
       },
       "result": {
-        "code": "9e489b2f"
+        "code": "2fc79e6d"
       },
       "diagnostics": [
         "warning: To run: trame ship runs it on the artefacts it checks"
@@ -8061,7 +8091,7 @@
       "id": "sdlc.PullRequestsOnGitHubAmendment",
       "kind": "amendment",
       "title": "D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name",
-      "source": "src/sdlc.ts:989",
+      "source": "src/sdlc.ts:1019",
       "fields": {
         "owner": "claude",
         "why": "D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name",
@@ -8280,9 +8310,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: failed !== undefined (src/sdlc.ts:354, never the way at line 354), differs.length (src/sdlc.ts:356, never the way at line 357)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.SettingMode",
@@ -8298,7 +8326,7 @@
       "id": "sdlc.SettingThePublicEnvironment",
       "kind": "scenario",
       "title": "The public environment is set as decided",
-      "source": "src/sdlc.ts:936",
+      "source": "src/sdlc.ts:958",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -8311,6 +8339,10 @@
           "say": "sdlc.EnvironmentWords",
           "checks": "sdlc.EnvironmentChecks",
           "edges": "sdlc.SdlcEdgeChecks",
+          "kept": "std/repository.RepositoryKept",
+          "where": "sdlc.PoseliaRepository",
+          "cases": "sdlc.EnvironmentEdges",
+          "atTheEdges": "sdlc.EnvironmentEdgeChecks",
           "counts": "std/algebra.Counts"
         },
         "body": "(function)"
@@ -8326,6 +8358,14 @@
         },
         {
           "name": "Set, the environment read again holds what Poselia decides",
+          "status": "passed"
+        },
+        {
+          "name": "Refused by GitHub, the environment is not set, and the call GitHub did not take is said",
+          "status": "passed"
+        },
+        {
+          "name": "Kept otherwise by GitHub, the environment set is read back as it differs, and setting it fails",
           "status": "passed"
         }
       ],
@@ -8368,7 +8408,7 @@
       },
       "result": {
         "path": "src",
-        "code": "5d75b954"
+        "code": "983edcbc"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -12270,6 +12310,11 @@
       "kind": "deps"
     },
     {
+      "from": "sdlc.EnvironmentEdgeChecks",
+      "to": "language.English",
+      "kind": "language"
+    },
+    {
       "from": "sdlc.EnvironmentSet",
       "to": "sdlc.PublicEnvironmentRead",
       "kind": "requires"
@@ -13367,6 +13412,26 @@
     {
       "from": "sdlc.SettingThePublicEnvironment",
       "to": "sdlc.SdlcEdgeChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.SettingThePublicEnvironment",
+      "to": "std/repository.RepositoryKept",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.SettingThePublicEnvironment",
+      "to": "sdlc.PoseliaRepository",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.SettingThePublicEnvironment",
+      "to": "sdlc.EnvironmentEdges",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.SettingThePublicEnvironment",
+      "to": "sdlc.EnvironmentEdgeChecks",
       "kind": "deps"
     },
     {

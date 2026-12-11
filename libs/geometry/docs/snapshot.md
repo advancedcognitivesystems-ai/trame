@@ -73,7 +73,7 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.47.0
+- Version: 0.48.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once

@@ -98,6 +98,7 @@ What a component's program asks before the body of an entry point whose audience
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
@@ -146,6 +147,7 @@ What a rule of a product that guards an entry point is (C7, part 2): given who c
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |

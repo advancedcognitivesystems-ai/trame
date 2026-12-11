@@ -96,6 +96,7 @@ The records a table holds when it is created (a service's first reservations, in
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
@@ -145,6 +146,7 @@ Where the entities a product keeps as many live: a reservation found by its key,
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
@@ -190,6 +192,7 @@ Where the tables of the entities live.
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
@@ -237,6 +240,7 @@ The statements a table of an entity needs, written for one database.
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |

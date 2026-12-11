@@ -8,7 +8,7 @@
 | People who try it on a phone | 0 | 0 | 1 | 0 |
 | Who publishes Poselia | 0 | 0 | 1 | 0 |
 | claude | 0 | 0 | 0 | 2 |
-| ghalaax | 0 | 0 | 26 | 275 |
+| ghalaax | 0 | 0 | 26 | 277 |
 | trame | 0 | 0 | 1 | 1 |
 
 <a id="A teacher who practises"></a>
@@ -290,6 +290,8 @@ Nothing to decide or watch.
 | [The decisions hold](sdlc.md#DecisionsApplied) | Obligation |  |
 | [What the environment's scenario checks](sdlc.md#EnvironmentChecks) | Message catalog |  |
 | [The environment, as decided](sdlc.md#EnvironmentDecided) | Function | **held** |
+| [What the scenarios of the public environment check at the edges](sdlc.md#EnvironmentEdgeChecks) | Message catalog |  |
+| [What GitHub does at the edges, in the scenarios](sdlc.md#EnvironmentEdges) | Decision |  |
 | [The public environment, set](sdlc.md#EnvironmentSet) | Shipment | **unknown** |
 | [What the environment's programs say](sdlc.md#EnvironmentWords) | Message catalog |  |
 | [Into the main branch](sdlc.md#IntoMain) | Shipment | **unknown** |
@@ -405,4 +407,3 @@ Nothing to decide or watch.
 |---|---|---|---|---|---|
 | warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: at (src/body.ts:404, never the way at line 404) | [A pose ready to move](body.md#KeyOf) | to be assigned |  |
 | warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: order.at(k) (src/practice.ts:141, never the way at line 141) | [A hold of whole breaths](practice.md#HoldPhases) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: failed !== undefined (src/sdlc.ts:354, never the way at line 354), differs.length (src/sdlc.ts:356, never the way at line 357) | [Set the public environment](sdlc.md#SetThePublicEnvironment) | to be assigned |  |

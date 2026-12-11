@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 5 | 84 |
+| trame | 0 | 0 | 4 | 84 |
 
 <a id="trame"></a>
 
@@ -12,7 +12,6 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `coverage-awaited` | 11 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `rules-look-alike` | Computes the same kind of answer from the same kind of arguments as “A node reaches what it must” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so | [A node never reaches what it must not](rules.md#NeverReaches) | trame |  |
 | warning | `rules-look-alike` | Computes the same kind of answer from the same kind of arguments as “A node never reaches what it must not” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so | [A node reaches what it must](rules.md#Reaches) | trame |  |
 | warning | `shipment-awaits` | To ship: The judgment is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
@@ -112,3 +111,11 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `not-connected-to-root` | Connected to no root (goal, architecture rule) | [What the platform may do](effects.md#PlatformEffects) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: kindOf(sketch, c) === KindName.check (src/obligations.ts:139, never the way not written) | [The artefacts a shipment ships are checked](obligations.md#Checked) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: sketch.nodes.find((n) => n.ref === component)?.field(FieldType.deps) (src/obligations.ts:183, never the way at line 183), kindOf(sketch, r) === KindName.entry (src/obligations.ts:185, never the way not written) | [Who calls a shipment's programs is identified](obligations.md#Identified) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: seen.has(to) (src/obligations.ts:56, never the way at line 56), seen.has(from) (src/obligations.ts:64, never the way at line 64) | [The product a shipment serves holds](obligations.md#Served) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: e.name === p.edge (src/rules.ts:136, never the way not written) | [As many links as asked](rules.md#Linked) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: p.way (src/rules.ts:116, never the way not written) | [A node never reaches what it must not](rules.md#NeverReaches) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: p.way (src/rules.ts:99, never the way not written) | [A node reaches what it must](rules.md#Reaches) | to be assigned |  |
+| warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: counts.isEmpty(bad) (src/rules.ts:156, never the way at line 156), e.from === n.ref (src/rules.ts:159, never the way not written), d !== undefined (src/rules.ts:161, never the way not written) | [Effects a node may not have](rules.md#WithoutEffects) | to be assigned |  |
+| warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: (p.vocabulary.field(VocabularyField.words) as Record<string, unknown> \| undefined) (src/rules.ts:177, never the way at line 177), v instanceof Object (src/rules.ts:180, never the way at line 180), Array.isArray(x) (src/rules.ts:180, never the way at line 180) | [Words of a vocabulary](rules.md#WordsOf) | to be assigned |  |

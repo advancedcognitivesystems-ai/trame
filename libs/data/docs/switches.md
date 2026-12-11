@@ -43,7 +43,7 @@ What the body receives, or what a port answers with it: the product's data
 | [A value of the description it is of](documents.md#Conforms) | 14 | 5 |
 | [Documents kept in the preferences](documents.md#DocumentsInPreferences) | 2 | 1 |
 | [A value migrated](documents.md#Migrate) | 5 | 3 |
-| [What a shipment stores migrates](obligations.md#Migrated) | 1 | 0 |
+| [What a shipment stores migrates](obligations.md#Migrated) | 1 | 1 |
 | [PostgreSQL's tables](records.md#PostgresTables) | 6 | 3 |
 | [Records in SQL](records.md#RecordsInSql) | 32 | 15 |
 | [The records its entity starts with](records.md#SeedOfTheEntity) | 1 | 0 |

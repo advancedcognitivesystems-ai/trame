@@ -161,7 +161,7 @@ A kind has a label, names that the API does not reserve, edges towards kinds tha
 The scenarios run 2 of the 2 branches they measure each way.
 
 - Owner: trame
-- Parameters: `counts` ← [Counts](../std/releases/0.47.0/docs/algebra.md#Counts)
+- Parameters: `counts` ← [Counts](../std/releases/0.48.0/docs/algebra.md#Counts)
 - Refines: [Kinds and views that can be trusted](#TrustedExtensions)
 - Used by: [Laws](engine.md#Laws)
 
@@ -202,8 +202,6 @@ A view has a name of its own and a label; it belongs to the node's views, or say
 
 - Data: 2
 
-The scenarios run 2 of the 2 branches they measure each way.
-
 - Owner: trame
 - Refines: [Kinds and views that can be trusted](#TrustedExtensions)
 - Used by: [Views](engine.md#Views)
@@ -241,7 +239,7 @@ Every hole a kind reports carries its code (C4), a text: a word of the language'
 The scenarios run 0 of the 1 branch they measure each way.
 
 - Owner: trame
-- Parameters: `values` ← [Types of values](../std/releases/0.47.0/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../std/releases/0.47.0/docs/algebra.md#Counts)
+- Parameters: `values` ← [Types of values](../std/releases/0.48.0/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../std/releases/0.48.0/docs/algebra.md#Counts)
 - Refines: [Kinds and views that can be trusted](#TrustedExtensions)
 - Used by: [Laws](engine.md#Laws)
 
@@ -342,7 +340,7 @@ Called twice on the same input, a function of a kind gives the same answer; run 
 </details>
 
 - Owner: trame
-- Parameters: `counts` ← [Counts](../std/releases/0.47.0/docs/algebra.md#Counts)
+- Parameters: `counts` ← [Counts](../std/releases/0.48.0/docs/algebra.md#Counts)
 - Refines: [Kinds and views that can be trusted](#TrustedExtensions)
 - Used by: [Laws](engine.md#Laws), [Views](engine.md#Views), [The resolution does not depend on the order](#OrderFree)
 - Refined by: [The resolution does not depend on the order](#OrderFree)

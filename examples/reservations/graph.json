@@ -3464,6 +3464,11 @@
             "obligation": "sdlc.CodeVerified"
           },
           {
+            "node": "std/scenarios.NoFormatChosen",
+            "via": "std/tooling.CommandLineRead",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
             "node": "documents/scenarios.LanguageWritten",
             "via": "documents/language.InTheDecidedLanguage",
             "obligation": "sdlc.CodeVerified"

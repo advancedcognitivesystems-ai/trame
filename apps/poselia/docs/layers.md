@@ -213,118 +213,120 @@ flowchart TB
     n179["The decisions hold<br/><small>Obligation</small>"]:::neutral
     n180["What the environment's scenario checks<br/><small>Message catalog</small>"]:::neutral
     n181["The environment, as decided<br/><small>Function</small>"]:::held
-    n182["The public environment, set<br/><small>Shipment</small>"]:::unknown
-    n183["What the environment's programs say<br/><small>Message catalog</small>"]:::neutral
-    n184["Into the main branch<br/><small>Shipment</small>"]:::unknown
-    n185["What the device keeps, migrated<br/><small>Obligation</small>"]:::neutral
-    n186["A machine<br/><small>Environment</small>"]:::neutral
-    n187["The machine has what Poselia needs<br/><small>Check</small>"]:::unknown
-    n188["The machine is asked first<br/><small>Architecture decision</small>"]:::unknown
-    n189["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n190["How a change merges<br/><small>Policy</small>"]:::neutral
-    n191["On a phone<br/><small>Check</small>"]:::unknown
-    n192["On the machine<br/><small>Technical choice</small>"]:::unknown
-    n193["On the repository's site<br/><small>Shipment</small>"]:::unknown
-    n194["The page is opened as a person would<br/><small>Scenario</small>"]:::held
-    n195["Open the page<br/><small>Entry point</small>"]:::held
-    n196["Where Poselia's runs are brought back from<br/><small>Function</small>"]:::unknown
-    n197["The machines Poselia is shipped from<br/><small>Decision</small>"]:::neutral
-    n198["What the machine runs, for Poselia<br/><small>Function</small>"]:::unknown
-    n199["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
-    n200["The packages are safe<br/><small>Obligation</small>"]:::neutral
-    n201["Poselia's page<br/><small>Artefact</small>"]:::unknown
-    n202["How the page is opened<br/><small>Decision</small>"]:::neutral
-    n203["The page opens<br/><small>Check</small>"]:::unknown
-    n204["What the page is asked<br/><small>Function</small>"]:::held
-    n205["People who try it on a phone<br/><small>Role</small>"]:::neutral
-    n206["Place the page<br/><small>Entry point</small>"]:::held
-    n207["The page is placed where it is served<br/><small>Scenario</small>"]:::held
-    n208["Poselia's repository<br/><small>Decision</small>"]:::neutral
-    n209["Poselia's SDLC<br/><small>Component</small>"]:::neutral
-    n210["A preview<br/><small>Shipment</small>"]:::unknown
-    n211["The way of a preview<br/><small>Policy</small>"]:::neutral
-    n212["When the preview runs on GitHub, and what it keeps there<br/><small>Decision</small>"]:::neutral
-    n213["D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia<br/><small>Amendment</small>"]:::neutral
-    n214["The preview's script<br/><small>Artefact</small>"]:::held
-    n215["The preview's workflow<br/><small>Artefact</small>"]:::held
-    n216["The product holds<br/><small>Obligation</small>"]:::neutral
-    n217["The page is checked by programs<br/><small>Obligation</small>"]:::neutral
-    n218["Where the public version is shipped from on GitHub<br/><small>Decision</small>"]:::neutral
-    n219["The public environment, read<br/><small>Check</small>"]:::unknown
-    n220["The way of a public version<br/><small>Policy</small>"]:::neutral
-    n221["A public version<br/><small>Shipment</small>"]:::unknown
-    n222["What people decided, published<br/><small>Obligation</small>"]:::neutral
-    n223["Who publishes Poselia<br/><small>Role</small>"]:::neutral
-    n224["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n225["D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name<br/><small>Amendment</small>"]:::neutral
-    n226["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n227["Read the public environment<br/><small>Entry point</small>"]:::held
-    n228["The rules of the app hold<br/><small>Obligation</small>"]:::neutral
-    n229["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n230["The evidence of a run on GitHub comes back<br/><small>Architecture decision</small>"]:::unknown
-    n231["What the scenarios of the SDLC check<br/><small>Message catalog</small>"]:::neutral
-    n232["What the scenarios of the SDLC check at the edges<br/><small>Message catalog</small>"]:::neutral
-    n233["The SDLC in memory<br/><small>Technical choice</small>"]:::held
-    n234["The SDLC is in the graph<br/><small>Architecture decision</small>"]:::unknown
-    n235["What the scenarios of the SDLC write<br/><small>Decision</small>"]:::neutral
-    n236["What the programs of the SDLC say<br/><small>Message catalog</small>"]:::neutral
-    n237["Where the page is served<br/><small>Decision</small>"]:::neutral
-    n238["Set the public environment<br/><small>Entry point</small>"]:::held
-    n239["The way of a setting<br/><small>Policy</small>"]:::neutral
-    n240["The public environment is set as decided<br/><small>Scenario</small>"]:::held
-    n241["The way of the site<br/><small>Policy</small>"]:::neutral
-    n242["A teacher who practises<br/><small>Role</small>"]:::neutral
-    n243["Poselia<br/><small>Artefact</small>"]:::unknown
-    n244["What the machine must have<br/><small>Technical choice</small>"]:::unknown
+    n182["What the scenarios of the public environment check at the edges<br/><small>Message catalog</small>"]:::neutral
+    n183["What GitHub does at the edges, in the scenarios<br/><small>Decision</small>"]:::neutral
+    n184["The public environment, set<br/><small>Shipment</small>"]:::unknown
+    n185["What the environment's programs say<br/><small>Message catalog</small>"]:::neutral
+    n186["Into the main branch<br/><small>Shipment</small>"]:::unknown
+    n187["What the device keeps, migrated<br/><small>Obligation</small>"]:::neutral
+    n188["A machine<br/><small>Environment</small>"]:::neutral
+    n189["The machine has what Poselia needs<br/><small>Check</small>"]:::unknown
+    n190["The machine is asked first<br/><small>Architecture decision</small>"]:::unknown
+    n191["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
+    n192["How a change merges<br/><small>Policy</small>"]:::neutral
+    n193["On a phone<br/><small>Check</small>"]:::unknown
+    n194["On the machine<br/><small>Technical choice</small>"]:::unknown
+    n195["On the repository's site<br/><small>Shipment</small>"]:::unknown
+    n196["The page is opened as a person would<br/><small>Scenario</small>"]:::held
+    n197["Open the page<br/><small>Entry point</small>"]:::held
+    n198["Where Poselia's runs are brought back from<br/><small>Function</small>"]:::unknown
+    n199["The machines Poselia is shipped from<br/><small>Decision</small>"]:::neutral
+    n200["What the machine runs, for Poselia<br/><small>Function</small>"]:::unknown
+    n201["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
+    n202["The packages are safe<br/><small>Obligation</small>"]:::neutral
+    n203["Poselia's page<br/><small>Artefact</small>"]:::unknown
+    n204["How the page is opened<br/><small>Decision</small>"]:::neutral
+    n205["The page opens<br/><small>Check</small>"]:::unknown
+    n206["What the page is asked<br/><small>Function</small>"]:::held
+    n207["People who try it on a phone<br/><small>Role</small>"]:::neutral
+    n208["Place the page<br/><small>Entry point</small>"]:::held
+    n209["The page is placed where it is served<br/><small>Scenario</small>"]:::held
+    n210["Poselia's repository<br/><small>Decision</small>"]:::neutral
+    n211["Poselia's SDLC<br/><small>Component</small>"]:::neutral
+    n212["A preview<br/><small>Shipment</small>"]:::unknown
+    n213["The way of a preview<br/><small>Policy</small>"]:::neutral
+    n214["When the preview runs on GitHub, and what it keeps there<br/><small>Decision</small>"]:::neutral
+    n215["D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia<br/><small>Amendment</small>"]:::neutral
+    n216["The preview's script<br/><small>Artefact</small>"]:::held
+    n217["The preview's workflow<br/><small>Artefact</small>"]:::held
+    n218["The product holds<br/><small>Obligation</small>"]:::neutral
+    n219["The page is checked by programs<br/><small>Obligation</small>"]:::neutral
+    n220["Where the public version is shipped from on GitHub<br/><small>Decision</small>"]:::neutral
+    n221["The public environment, read<br/><small>Check</small>"]:::unknown
+    n222["The way of a public version<br/><small>Policy</small>"]:::neutral
+    n223["A public version<br/><small>Shipment</small>"]:::unknown
+    n224["What people decided, published<br/><small>Obligation</small>"]:::neutral
+    n225["Who publishes Poselia<br/><small>Role</small>"]:::neutral
+    n226["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n227["D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name<br/><small>Amendment</small>"]:::neutral
+    n228["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n229["Read the public environment<br/><small>Entry point</small>"]:::held
+    n230["The rules of the app hold<br/><small>Obligation</small>"]:::neutral
+    n231["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n232["The evidence of a run on GitHub comes back<br/><small>Architecture decision</small>"]:::unknown
+    n233["What the scenarios of the SDLC check<br/><small>Message catalog</small>"]:::neutral
+    n234["What the scenarios of the SDLC check at the edges<br/><small>Message catalog</small>"]:::neutral
+    n235["The SDLC in memory<br/><small>Technical choice</small>"]:::held
+    n236["The SDLC is in the graph<br/><small>Architecture decision</small>"]:::unknown
+    n237["What the scenarios of the SDLC write<br/><small>Decision</small>"]:::neutral
+    n238["What the programs of the SDLC say<br/><small>Message catalog</small>"]:::neutral
+    n239["Where the page is served<br/><small>Decision</small>"]:::neutral
+    n240["Set the public environment<br/><small>Entry point</small>"]:::held
+    n241["The way of a setting<br/><small>Policy</small>"]:::neutral
+    n242["The public environment is set as decided<br/><small>Scenario</small>"]:::held
+    n243["The way of the site<br/><small>Policy</small>"]:::neutral
+    n244["A teacher who practises<br/><small>Role</small>"]:::neutral
+    n245["Poselia<br/><small>Artefact</small>"]:::unknown
+    n246["What the machine must have<br/><small>Technical choice</small>"]:::unknown
   end
   subgraph settings["Poselia · Settings"]
-    n245["A phase set by the person<br/><small>Requirement</small>"]:::held
-    n246["Criteria of a phase set by the person<br/><small>Acceptance criteria</small>"]:::held
-    n247["The person's breath, kept<br/><small>Entity</small>"]:::held
-    n248["Bounds of a breath<br/><small>Decision</small>"]:::neutral
-    n249["A breath within its bounds<br/><small>Requirement</small>"]:::held
-    n250["Criteria of a breath read back<br/><small>Acceptance criteria</small>"]:::held
-    n251["Kept in the preferences of the device<br/><small>Technical choice</small>"]:::held
-    n252["The landmarks the person chose<br/><small>Function</small>"]:::held
-    n253["A breath measured by tapping<br/><small>Requirement</small>"]:::held
-    n254["Criteria of a breath measured by tapping<br/><small>Acceptance criteria</small>"]:::held
-    n255["Criteria of a breath measured by tapping, with one breath out less<br/><small>Acceptance criteria</small>"]:::held
-    n256["The person's breath<br/><small>Function</small>"]:::held
-    n257["Names of the settings<br/><small>Decision</small>"]:::neutral
-    n258["The settings view<br/><small>Function</small>"]:::held
-    n259["Show the settings<br/><small>Function</small>"]:::held
-    n260["Tapping<br/><small>Decision</small>"]:::neutral
-    n261["The voice the person chose<br/><small>Function</small>"]:::held
-    n262["What the practice says and rings<br/><small>Decision</small>"]:::neutral
+    n247["A phase set by the person<br/><small>Requirement</small>"]:::held
+    n248["Criteria of a phase set by the person<br/><small>Acceptance criteria</small>"]:::held
+    n249["The person's breath, kept<br/><small>Entity</small>"]:::held
+    n250["Bounds of a breath<br/><small>Decision</small>"]:::neutral
+    n251["A breath within its bounds<br/><small>Requirement</small>"]:::held
+    n252["Criteria of a breath read back<br/><small>Acceptance criteria</small>"]:::held
+    n253["Kept in the preferences of the device<br/><small>Technical choice</small>"]:::held
+    n254["The landmarks the person chose<br/><small>Function</small>"]:::held
+    n255["A breath measured by tapping<br/><small>Requirement</small>"]:::held
+    n256["Criteria of a breath measured by tapping<br/><small>Acceptance criteria</small>"]:::held
+    n257["Criteria of a breath measured by tapping, with one breath out less<br/><small>Acceptance criteria</small>"]:::held
+    n258["The person's breath<br/><small>Function</small>"]:::held
+    n259["Names of the settings<br/><small>Decision</small>"]:::neutral
+    n260["The settings view<br/><small>Function</small>"]:::held
+    n261["Show the settings<br/><small>Function</small>"]:::held
+    n262["Tapping<br/><small>Decision</small>"]:::neutral
+    n263["The voice the person chose<br/><small>Function</small>"]:::held
+    n264["What the practice says and rings<br/><small>Decision</small>"]:::neutral
   end
   subgraph sound["Poselia · Sound"]
-    n263["Sound of the bowl<br/><small>Decision</small>"]:::neutral
-    n264["The browser's bowl<br/><small>Implementation</small>"]:::unknown
+    n265["Sound of the bowl<br/><small>Decision</small>"]:::neutral
+    n266["The browser's bowl<br/><small>Implementation</small>"]:::unknown
   end
   subgraph space["Poselia · Space"]
-    n265["The axes of the mat<br/><small>Amendment</small>"]:::neutral
+    n267["The axes of the mat<br/><small>Amendment</small>"]:::neutral
   end
   subgraph stage["Poselia · The stage"]
-    n266["The browser's stage<br/><small>Implementation</small>"]:::unknown
-    n267["Look of the mannequin<br/><small>Decision</small>"]:::neutral
-    n268["Look of the landmarks<br/><small>Decision</small>"]:::neutral
-    n269["Light of the stage<br/><small>Decision</small>"]:::neutral
-    n270["Views of the stage<br/><small>Decision</small>"]:::neutral
-    n271["three.js<br/><small>Package</small>"]:::held
-    n272["three.js, its types<br/><small>Package</small>"]:::held
+    n268["The browser's stage<br/><small>Implementation</small>"]:::unknown
+    n269["Look of the mannequin<br/><small>Decision</small>"]:::neutral
+    n270["Look of the landmarks<br/><small>Decision</small>"]:::neutral
+    n271["Light of the stage<br/><small>Decision</small>"]:::neutral
+    n272["Views of the stage<br/><small>Decision</small>"]:::neutral
+    n273["three.js<br/><small>Package</small>"]:::held
+    n274["three.js, its types<br/><small>Package</small>"]:::held
   end
   subgraph taken["Poselia · What it takes"]
-    n273["commands<br/><small>Package</small>"]:::neutral
-    n274["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::unknown
-    n275["documents<br/><small>Package</small>"]:::neutral
-    n276["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::unknown
-    n277["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+    n275["commands<br/><small>Package</small>"]:::neutral
+    n276["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::unknown
+    n277["documents<br/><small>Package</small>"]:::neutral
+    n278["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::unknown
+    n279["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   n0 -->|Implements| n16
   n0 -->|Depends on| n9
   n0 -->|Depends on| n88
   n0 -->|Depends on| n125
-  n0 -->|Depends on| n257
+  n0 -->|Depends on| n259
   n0 -->|Depends on| n70
   n0 -->|Depends on| n17
   n1 -->|Implements| n14
@@ -343,15 +345,15 @@ flowchart TB
   n4 -->|Depends on| n89
   n4 -->|Depends on| n90
   n5 -->|Chooses| n0
+  n5 -->|Chooses| n268
   n5 -->|Chooses| n266
-  n5 -->|Chooses| n264
   n5 -->|In| n13
   n7 -->|Uses the variables of| n2
   n7 -->|Uses the variables of| n6
   n7 -->|Styles| n4
   n7 -->|Styles| n89
   n7 -->|Styles| n124
-  n7 -->|Styles| n258
+  n7 -->|Styles| n260
   n7 -->|Styles| n71
   n8 -->|Delivers| n15
   n8 -->|For| n13
@@ -365,8 +367,8 @@ flowchart TB
   n10 -->|Depends on| n4
   n10 -->|Depends on| n91
   n10 -->|Depends on| n126
-  n10 -->|Depends on| n259
-  n10 -->|Depends on| n256
+  n10 -->|Depends on| n261
+  n10 -->|Depends on| n258
   n10 -->|Depends on| n74
   n10 -->|Depends on| n73
   n15 -->|Deployed in| n13
@@ -570,14 +572,14 @@ flowchart TB
   n126 -->|Serves| n145
   n126 -->|Depends on| n16
   n126 -->|Depends on| n11
-  n126 -->|Depends on| n261
-  n126 -->|Depends on| n252
+  n126 -->|Depends on| n263
+  n126 -->|Depends on| n254
   n126 -->|Depends on| n127
   n126 -->|Depends on| n124
   n126 -->|Depends on| n94
   n126 -->|Depends on| n91
   n126 -->|Depends on| n96
-  n126 -->|Depends on| n270
+  n126 -->|Depends on| n272
   n127 -->|Serves| n145
   n127 -->|Serves| n137
   n127 -->|Depends on| n135
@@ -592,14 +594,14 @@ flowchart TB
   n129 -->|Applied by| n14
   n129 -->|Applied by| n3
   n130 -->|Serves| n137
-  n130 -->|Applied by| n251
+  n130 -->|Applied by| n253
   n131 -->|Serves| n143
   n131 -->|Applied by| n76
   n131 -->|Applied by| n139
   n132 -->|Serves| n145
   n132 -->|Applied by| n15
   n132 -->|Applied by| n8
-  n132 -->|Applied by| n203
+  n132 -->|Applied by| n205
   n132 -->|Applied by| n5
   n133 -->|Serves| n145
   n133 -->|Applied by| n157
@@ -619,8 +621,8 @@ flowchart TB
   n146 -->|Verifies| n127
   n146 -->|Verifies| n124
   n146 -->|Verifies| n69
-  n146 -->|Verifies| n261
-  n146 -->|Verifies| n258
+  n146 -->|Verifies| n263
+  n146 -->|Verifies| n260
   n146 -->|Verifies| n41
   n146 -->|In| n18
   n146 -->|Depends on| n4
@@ -631,8 +633,8 @@ flowchart TB
   n146 -->|Depends on| n127
   n146 -->|Depends on| n124
   n146 -->|Depends on| n69
-  n146 -->|Depends on| n261
-  n146 -->|Depends on| n258
+  n146 -->|Depends on| n263
+  n146 -->|Depends on| n260
   n146 -->|Depends on| n80
   n146 -->|Depends on| n82
   n146 -->|Depends on| n83
@@ -704,7 +706,7 @@ flowchart TB
   n155 -->|Verifies| n124
   n155 -->|Verifies| n118
   n155 -->|Verifies| n114
-  n155 -->|Verifies| n261
+  n155 -->|Verifies| n263
   n155 -->|Verifies| n162
   n155 -->|In| n18
   n155 -->|Depends on| n10
@@ -754,7 +756,7 @@ flowchart TB
   n159 -->|Verifies| n124
   n159 -->|Verifies| n103
   n159 -->|Verifies| n100
-  n159 -->|Verifies| n252
+  n159 -->|Verifies| n254
   n159 -->|In| n18
   n159 -->|Depends on| n10
   n159 -->|Depends on| n19
@@ -764,17 +766,17 @@ flowchart TB
   n159 -->|Depends on| n164
   n159 -->|Depends on| n82
   n159 -->|Depends on| n95
-  n160 -->|Verifies| n259
-  n160 -->|Verifies| n258
-  n160 -->|Verifies| n256
   n160 -->|Verifies| n261
-  n160 -->|Verifies| n253
-  n160 -->|Verifies| n245
+  n160 -->|Verifies| n260
+  n160 -->|Verifies| n258
+  n160 -->|Verifies| n263
+  n160 -->|Verifies| n255
+  n160 -->|Verifies| n247
   n160 -->|Verifies| n10
   n160 -->|In| n18
   n160 -->|Depends on| n10
   n160 -->|Depends on| n19
-  n160 -->|Depends on| n256
+  n160 -->|Depends on| n258
   n160 -->|Depends on| n167
   n160 -->|Depends on| n97
   n160 -->|Depends on| n164
@@ -797,227 +799,231 @@ flowchart TB
   n169 -->|Serves| n145
   n170 -->|Serves| n145
   n171 -->|Serves| n145
-  n172 -->|Checks| n201
-  n172 -->|Signed by| n223
-  n173 -->|Chooses| n196
-  n173 -->|In| n186
+  n172 -->|Checks| n203
+  n172 -->|Signed by| n225
+  n173 -->|Chooses| n198
+  n173 -->|In| n188
   n175 -->|Serves| n145
   n176 -->|Serves| n145
   n177 -->|Reviews| n82
   n177 -->|Reviews| n83
-  n177 -->|By the role| n242
+  n177 -->|By the role| n244
   n178 -->|Serves| n138
   n179 -->|Serves| n145
   n180 -->|Written in| n92
   n181 -->|Serves| n145
-  n181 -->|Depends on| n218
-  n181 -->|Depends on| n223
-  n182 -->|Requires| n219
-  n182 -->|Deployed by| n238
-  n182 -->|Programs assembled for| n186
-  n182 -->|Follows the policy| n239
-  n183 -->|Written in| n92
-  n184 -->|Ships| n243
-  n184 -->|Follows the policy| n190
-  n185 -->|Serves| n145
-  n187 -->|Verifies| n198
-  n188 -->|Serves| n145
-  n188 -->|Applied by| n244
-  n188 -->|Applied by| n187
-  n189 -->|Serves| n145
-  n189 -->|Applied by| n199
-  n190 -->|Its obligations| n222
-  n191 -->|Checks| n201
-  n191 -->|Signed by| n205
-  n191 -->|Verifies| n264
-  n192 -->|In| n186
-  n193 -->|Ships| n201
-  n193 -->|Programs assembled for| n186
-  n193 -->|Follows the policy| n241
-  n194 -->|Verifies| n195
-  n194 -->|Verifies| n204
-  n194 -->|In| n18
-  n194 -->|Depends on| n195
-  n194 -->|Depends on| n201
-  n194 -->|Depends on| n204
-  n194 -->|Depends on| n236
-  n194 -->|Depends on| n76
-  n194 -->|Depends on| n235
-  n194 -->|Depends on| n231
-  n194 -->|Depends on| n232
-  n195 -->|Serves| n145
-  n195 -->|Part of| n209
-  n195 -->|Depends on| n201
-  n195 -->|Depends on| n76
-  n195 -->|Depends on| n204
-  n195 -->|Depends on| n202
-  n195 -->|Depends on| n236
-  n196 -->|Serves| n145
-  n196 -->|Depends on| n208
-  n198 -->|Depends on| n197
-  n199 -->|In| n186
-  n200 -->|Serves| n145
-  n201 -->|Produced by| n8
-  n203 -->|Checks| n201
-  n203 -->|Run by| n195
-  n203 -->|Verifies| n0
-  n203 -->|Verifies| n266
-  n204 -->|Serves| n145
-  n204 -->|Depends on| n9
-  n204 -->|Depends on| n70
-  n204 -->|Depends on| n125
+  n181 -->|Depends on| n220
+  n181 -->|Depends on| n225
+  n182 -->|Written in| n92
+  n184 -->|Requires| n221
+  n184 -->|Deployed by| n240
+  n184 -->|Programs assembled for| n188
+  n184 -->|Follows the policy| n241
+  n185 -->|Written in| n92
+  n186 -->|Ships| n245
+  n186 -->|Follows the policy| n192
+  n187 -->|Serves| n145
+  n189 -->|Verifies| n200
+  n190 -->|Serves| n145
+  n190 -->|Applied by| n246
+  n190 -->|Applied by| n189
+  n191 -->|Serves| n145
+  n191 -->|Applied by| n201
+  n192 -->|Its obligations| n224
+  n193 -->|Checks| n203
+  n193 -->|Signed by| n207
+  n193 -->|Verifies| n266
+  n194 -->|In| n188
+  n195 -->|Ships| n203
+  n195 -->|Programs assembled for| n188
+  n195 -->|Follows the policy| n243
+  n196 -->|Verifies| n197
+  n196 -->|Verifies| n206
+  n196 -->|In| n18
+  n196 -->|Depends on| n197
+  n196 -->|Depends on| n203
+  n196 -->|Depends on| n206
+  n196 -->|Depends on| n238
+  n196 -->|Depends on| n76
+  n196 -->|Depends on| n237
+  n196 -->|Depends on| n233
+  n196 -->|Depends on| n234
+  n197 -->|Serves| n145
+  n197 -->|Part of| n211
+  n197 -->|Depends on| n203
+  n197 -->|Depends on| n76
+  n197 -->|Depends on| n206
+  n197 -->|Depends on| n204
+  n197 -->|Depends on| n238
+  n198 -->|Serves| n145
+  n198 -->|Depends on| n210
+  n200 -->|Depends on| n199
+  n201 -->|In| n188
+  n202 -->|Serves| n145
+  n203 -->|Produced by| n8
+  n205 -->|Checks| n203
+  n205 -->|Run by| n197
+  n205 -->|Verifies| n0
+  n205 -->|Verifies| n268
   n206 -->|Serves| n145
-  n206 -->|Part of| n209
-  n206 -->|Depends on| n201
-  n206 -->|Depends on| n237
-  n206 -->|Depends on| n236
-  n207 -->|Verifies| n206
-  n207 -->|In| n18
-  n207 -->|Depends on| n206
-  n207 -->|Depends on| n201
-  n207 -->|Depends on| n237
-  n207 -->|Depends on| n235
-  n207 -->|Depends on| n231
-  n209 -->|Deployed in| n186
-  n210 -->|Ships| n201
-  n210 -->|Requires| n187
-  n210 -->|Deployed by| n206
-  n210 -->|Programs assembled for| n186
-  n210 -->|Follows the policy| n211
-  n211 -->|Its obligations| n176
-  n211 -->|Its obligations| n217
-  n211 -->|Its obligations| n228
-  n211 -->|Its obligations| n200
-  n211 -->|Its obligations| n185
-  n213 -->|Amends| n212
-  n214 -->|Runs elsewhere| n210
-  n215 -->|Runs elsewhere| n210
-  n215 -->|Then runs, each once the one before shipped| n221
-  n215 -->|Its writer's settings| n212
-  n215 -->|Makes available, once shipped| n201
-  n216 -->|Serves| n145
-  n217 -->|Serves| n145
-  n219 -->|Run by| n227
-  n220 -->|Its obligations| n169
-  n220 -->|Its obligations| n175
-  n220 -->|Its obligations| n216
-  n220 -->|Its obligations| n179
-  n220 -->|Its obligations| n178
-  n220 -->|Its obligations| n171
-  n220 -->|Its obligations| n228
-  n220 -->|Its obligations| n200
-  n220 -->|Its obligations| n185
-  n221 -->|Ships| n201
-  n221 -->|Requires| n187
-  n221 -->|Deployed by| n206
-  n221 -->|Programs assembled for| n186
-  n221 -->|Follows the policy| n220
-  n222 -->|Serves| n145
-  n225 -->|Amends| n224
-  n226 -->|Runs elsewhere| n184
-  n226 -->|Its writer's settings| n224
-  n227 -->|Serves| n145
-  n227 -->|Part of| n209
-  n227 -->|Depends on| n208
-  n227 -->|Depends on| n181
-  n227 -->|Depends on| n183
-  n228 -->|Serves| n145
-  n229 -->|Ships| n215
-  n229 -->|Ships| n214
-  n229 -->|Ships| n226
+  n206 -->|Depends on| n9
+  n206 -->|Depends on| n70
+  n206 -->|Depends on| n125
+  n208 -->|Serves| n145
+  n208 -->|Part of| n211
+  n208 -->|Depends on| n203
+  n208 -->|Depends on| n239
+  n208 -->|Depends on| n238
+  n209 -->|Verifies| n208
+  n209 -->|In| n18
+  n209 -->|Depends on| n208
+  n209 -->|Depends on| n203
+  n209 -->|Depends on| n239
+  n209 -->|Depends on| n237
+  n209 -->|Depends on| n233
+  n211 -->|Deployed in| n188
+  n212 -->|Ships| n203
+  n212 -->|Requires| n189
+  n212 -->|Deployed by| n208
+  n212 -->|Programs assembled for| n188
+  n212 -->|Follows the policy| n213
+  n213 -->|Its obligations| n176
+  n213 -->|Its obligations| n219
+  n213 -->|Its obligations| n230
+  n213 -->|Its obligations| n202
+  n213 -->|Its obligations| n187
+  n215 -->|Amends| n214
+  n216 -->|Runs elsewhere| n212
+  n217 -->|Runs elsewhere| n212
+  n217 -->|Then runs, each once the one before shipped| n223
+  n217 -->|Its writer's settings| n214
+  n217 -->|Makes available, once shipped| n203
+  n218 -->|Serves| n145
+  n219 -->|Serves| n145
+  n221 -->|Run by| n229
+  n222 -->|Its obligations| n169
+  n222 -->|Its obligations| n175
+  n222 -->|Its obligations| n218
+  n222 -->|Its obligations| n179
+  n222 -->|Its obligations| n178
+  n222 -->|Its obligations| n171
+  n222 -->|Its obligations| n230
+  n222 -->|Its obligations| n202
+  n222 -->|Its obligations| n187
+  n223 -->|Ships| n203
+  n223 -->|Requires| n189
+  n223 -->|Deployed by| n208
+  n223 -->|Programs assembled for| n188
+  n223 -->|Follows the policy| n222
+  n224 -->|Serves| n145
+  n227 -->|Amends| n226
+  n228 -->|Runs elsewhere| n186
+  n228 -->|Its writer's settings| n226
+  n229 -->|Serves| n145
+  n229 -->|Part of| n211
+  n229 -->|Depends on| n210
+  n229 -->|Depends on| n181
+  n229 -->|Depends on| n185
   n230 -->|Serves| n145
-  n230 -->|Applied by| n196
-  n230 -->|Applied by| n173
-  n231 -->|Written in| n92
-  n232 -->|Written in| n92
-  n233 -->|In| n18
-  n234 -->|Serves| n138
-  n234 -->|Serves| n145
-  n234 -->|Applied by| n210
-  n234 -->|Applied by| n221
-  n234 -->|Applied by| n203
-  n234 -->|Applied by| n191
-  n234 -->|Applied by| n177
-  n234 -->|Applied by| n195
-  n234 -->|Applied by| n206
-  n234 -->|Applied by| n174
-  n234 -->|Applied by| n168
-  n234 -->|Applied by| n215
-  n234 -->|Applied by| n214
-  n234 -->|Applied by| n229
-  n234 -->|Applied by| n192
-  n234 -->|Applied by| n233
-  n236 -->|Written in| n92
-  n238 -->|Serves| n145
-  n238 -->|Part of| n209
-  n238 -->|Depends on| n208
-  n238 -->|Depends on| n181
-  n238 -->|Depends on| n183
-  n239 -->|Its obligations| n217
-  n240 -->|Verifies| n227
-  n240 -->|Verifies| n238
-  n240 -->|Verifies| n181
-  n240 -->|In| n18
-  n240 -->|Depends on| n227
-  n240 -->|Depends on| n238
+  n231 -->|Ships| n217
+  n231 -->|Ships| n216
+  n231 -->|Ships| n228
+  n232 -->|Serves| n145
+  n232 -->|Applied by| n198
+  n232 -->|Applied by| n173
+  n233 -->|Written in| n92
+  n234 -->|Written in| n92
+  n235 -->|In| n18
+  n236 -->|Serves| n138
+  n236 -->|Serves| n145
+  n236 -->|Applied by| n212
+  n236 -->|Applied by| n223
+  n236 -->|Applied by| n205
+  n236 -->|Applied by| n193
+  n236 -->|Applied by| n177
+  n236 -->|Applied by| n197
+  n236 -->|Applied by| n208
+  n236 -->|Applied by| n174
+  n236 -->|Applied by| n168
+  n236 -->|Applied by| n217
+  n236 -->|Applied by| n216
+  n236 -->|Applied by| n231
+  n236 -->|Applied by| n194
+  n236 -->|Applied by| n235
+  n238 -->|Written in| n92
+  n240 -->|Serves| n145
+  n240 -->|Part of| n211
+  n240 -->|Depends on| n210
   n240 -->|Depends on| n181
-  n240 -->|Depends on| n218
-  n240 -->|Depends on| n183
-  n240 -->|Depends on| n180
-  n240 -->|Depends on| n232
-  n241 -->|Its obligations| n170
-  n244 -->|Chooses| n198
-  n244 -->|In| n186
-  n245 -->|Refines| n137
-  n245 -->|Depends on| n248
-  n246 -->|Accepts| n245
-  n247 -->|Serves| n137
-  n249 -->|Refines| n137
-  n249 -->|Depends on| n248
-  n250 -->|Accepts| n249
-  n251 -->|In| n13
-  n251 -->|In| n18
-  n252 -->|Serves| n145
-  n252 -->|Depends on| n95
-  n253 -->|Refines| n137
-  n253 -->|Depends on| n248
-  n253 -->|Depends on| n260
-  n254 -->|Accepts| n253
-  n255 -->|Accepts| n253
-  n256 -->|Serves| n137
-  n256 -->|Depends on| n247
-  n256 -->|Depends on| n249
+  n240 -->|Depends on| n185
+  n241 -->|Its obligations| n219
+  n242 -->|Verifies| n229
+  n242 -->|Verifies| n240
+  n242 -->|Verifies| n181
+  n242 -->|In| n18
+  n242 -->|Depends on| n229
+  n242 -->|Depends on| n240
+  n242 -->|Depends on| n181
+  n242 -->|Depends on| n220
+  n242 -->|Depends on| n185
+  n242 -->|Depends on| n180
+  n242 -->|Depends on| n234
+  n242 -->|Depends on| n210
+  n242 -->|Depends on| n183
+  n242 -->|Depends on| n182
+  n243 -->|Its obligations| n170
+  n246 -->|Chooses| n200
+  n246 -->|In| n188
+  n247 -->|Refines| n137
+  n247 -->|Depends on| n250
+  n248 -->|Accepts| n247
+  n249 -->|Serves| n137
+  n251 -->|Refines| n137
+  n251 -->|Depends on| n250
+  n252 -->|Accepts| n251
+  n253 -->|In| n13
+  n253 -->|In| n18
+  n254 -->|Serves| n145
+  n254 -->|Depends on| n95
+  n255 -->|Refines| n137
+  n255 -->|Depends on| n250
+  n255 -->|Depends on| n262
+  n256 -->|Accepts| n255
+  n257 -->|Accepts| n255
   n258 -->|Serves| n137
-  n258 -->|Serves| n145
-  n258 -->|Depends on| n94
-  n258 -->|Depends on| n91
-  n259 -->|Serves| n137
-  n259 -->|Serves| n145
-  n259 -->|Depends on| n16
-  n259 -->|Depends on| n256
-  n259 -->|Depends on| n261
-  n259 -->|Depends on| n258
-  n259 -->|Depends on| n245
-  n259 -->|Depends on| n253
-  n259 -->|Depends on| n142
+  n258 -->|Depends on| n249
+  n258 -->|Depends on| n251
+  n260 -->|Serves| n137
+  n260 -->|Serves| n145
+  n260 -->|Depends on| n94
+  n260 -->|Depends on| n91
+  n261 -->|Serves| n137
   n261 -->|Serves| n145
-  n261 -->|Depends on| n262
-  n264 -->|Implements| n11
-  n264 -->|Depends on| n263
-  n266 -->|Implements| n17
-  n266 -->|Uses| n271
-  n266 -->|Uses| n272
-  n266 -->|Depends on| n267
-  n266 -->|Depends on| n269
-  n266 -->|Depends on| n270
-  n266 -->|Depends on| n268
-  n273 -->|Serves| n145
-  n274 -->|In| n186
+  n261 -->|Depends on| n16
+  n261 -->|Depends on| n258
+  n261 -->|Depends on| n263
+  n261 -->|Depends on| n260
+  n261 -->|Depends on| n247
+  n261 -->|Depends on| n255
+  n261 -->|Depends on| n142
+  n263 -->|Serves| n145
+  n263 -->|Depends on| n264
+  n266 -->|Implements| n11
+  n266 -->|Depends on| n265
+  n268 -->|Implements| n17
+  n268 -->|Uses| n273
+  n268 -->|Uses| n274
+  n268 -->|Depends on| n269
+  n268 -->|Depends on| n271
+  n268 -->|Depends on| n272
+  n268 -->|Depends on| n270
   n275 -->|Serves| n145
-  n276 -->|In| n13
+  n276 -->|In| n188
   n277 -->|Serves| n145
-  n277 -->|Applied by| n274
-  n277 -->|Applied by| n276
+  n278 -->|In| n13
+  n279 -->|Serves| n145
+  n279 -->|Applied by| n276
+  n279 -->|Applied by| n278
   n23 -.->|Depends on| n33
   n24 -.->|Depends on| n25
   n24 -.->|Depends on| n33
@@ -1051,14 +1057,14 @@ flowchart TB
   n101 -.->|Depends on| n20
   n102 -.->|Depends on| n33
   n102 -.->|Depends on| n22
-  n169 -.->|Depends on| n210
-  n170 -.->|Depends on| n221
+  n169 -.->|Depends on| n212
+  n170 -.->|Depends on| n223
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
   classDef unknown fill:#e9edf0,stroke:#65707c,color:#17202a
   classDef neutral fill:#ffffff,stroke:#5a6672,color:#17202a
-  style n213,n225,n265 stroke-dasharray:4 3
+  style n215,n227,n267 stroke-dasharray:4 3
 ```
 
 *Each rank is one edge further from a goal than the rank above it. The nodes connected to no goal are at the very bottom.*
