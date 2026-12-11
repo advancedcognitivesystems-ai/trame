@@ -388,6 +388,13 @@ Decision · `BodySamples`
 - Value: { literal: { code: export default (o: O) => ({ owner: "trame", at: o.list[2] }), literals: "trame", 2, roles: property value, index }, hidden: { code: import { limit } from "./limits"
 export default () => limit, module: ./limits }, global: { code: export default (url: string) => fetch(url), name: fetch }, silent: const body = () => undefined, broken: export default ( => }
 
+### What a project publishes, in a scenario
+
+Decision · `ChosenSamples`
+
+- Decided by: trame
+- Value: { goal: product.NotesKept, decision: product.KeptFor, actor: product.Tester }
+
 ### Who a measure is recorded for
 
 Decision · `MeasureSamples`
@@ -446,7 +453,7 @@ Decision · `RunSamples`
 Decision · `ScenarioProjects`
 
 - Decided by: trame
-- Value: { library: ci, application: apps/poselia, started: examples/started, carrier: examples/kept }
+- Value: { library: ci, application: apps/poselia, started: examples/started, carrier: examples/kept, chosen: examples/chosen }
 
 ### Terraform modules to check
 
@@ -724,6 +731,16 @@ Scenario · `PageDelivered` · **held**
 - Verifies: Deliver, The names a bundle is led by
 - In: Test
 - Depends on: Deliver, Process log, Write log, The projects of the repository the scenarios enter, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios
+
+### Only the parts a project chooses are published
+
+Scenario · `PartsChosenPublished` · **held**
+
+- Owner: trame
+- Parameters: { publish: commands.Publish, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, projects: command-scenarios.ScenarioProjects, samples: command-scenarios.ChosenSamples, messages: messages.ScenarioMessages }
+- Verifies: Publish, Lock, Compiler
+- In: Test
+- Depends on: Publish, Process log, Write log, Process, Paths, Project layout, Trame's commands, The projects of the repository the scenarios enter, What a project publishes, in a scenario, Messages of the scenarios
 
 ### A program given the person who ships
 
@@ -1558,7 +1575,7 @@ Function · `CompilationApi` · **held**
 Function · `Compiler` · **held**
 
 - Owner: trame
-- Parameters: { encodings: std/system.NodeEncodings, specifiers: std/system.NodeModuleSpecifiers, values: std/algebra.ValueTypes, layout: conventions.Layout, severityOrder: (rule), cycles: engine.Cycles, references: engine.References, positions: engine.Positions, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, analysis: engine.StaticAnalysis, project: engine.Project, graph: engine.GraphApi, wiring: engine.Wiring, drivers: languages.Drivers, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, fingerprints: engine.Fingerprints, checks: signatures/seals.SealChecks, engines: engine.EngineFingerprint, runs: architecture.KeptRuns, platform: judgment/effects.PlatformEffects, packages: std/tooling.PackageSources, judged: engine.JudgedHarder, answeredByQueries: syntax.AnsweredByQueries, analyses: syntax.AnalysesOfTheEngine, captures: syntax.Captures, classing: branches.BranchClassing, code: branches.BranchesOfCode, coverage: architecture.CodeCoverage }
+- Parameters: { encodings: std/system.NodeEncodings, specifiers: std/system.NodeModuleSpecifiers, values: std/algebra.ValueTypes, layout: conventions.Layout, severityOrder: (rule), cycles: engine.Cycles, references: engine.References, positions: engine.Positions, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, analysis: engine.StaticAnalysis, project: engine.Project, graph: engine.GraphApi, wiring: engine.Wiring, drivers: languages.Drivers, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, fingerprints: engine.Fingerprints, checks: signatures/seals.SealChecks, engines: engine.EngineFingerprint, runs: architecture.KeptRuns, platform: judgment/effects.PlatformEffects, packages: std/tooling.PackageSources, judged: engine.JudgedHarder, answeredByQueries: syntax.AnsweredByQueries, analyses: syntax.AnalysesOfTheEngine, captures: syntax.Captures, classing: branches.BranchClassing, code: branches.BranchesOfCode, coverage: architecture.CodeCoverage, partPublished: (rule) }
 - Serves: A specification that runs
 - Depends on: Project layout, Sort problems by severity, Cycles, References, Positions, Module loader, File reading, Paths, Static reading, Project, Graph, Wiring, Drivers, Prelude, Messages of the compiler, Fingerprints, The fingerprint of an engine, Runs kept, Judged harder, What a check answered by a query reads, What the engine's analyses answer, Captures, How a branch is classed, The branches of code, What the code ran
 
@@ -2495,7 +2512,7 @@ Architecture decision · `MeasuredByV8OnTheMachine` · **held**
 
 - Decided by: trame
 - Context: The scenarios of a project run in the engine's process, on Node.js, whose inspector counts each block of the code that runs (V8's precise coverage) and whose source maps lead back to the TypeScript as written; the engine's own scenarios compile projects whose own scenarios are measured inside them, and a build of a project and the engine's scenario that compiles it must find the same.
-- Consequences: The engine measures with V8 (MeasuredByV8), on the machine and in its own scenarios. While V8 counts, no code of the process runs optimized (a build took twice as long, g157), and a function compiled before it counts has no counter for its blocks: a process counts from its start only when it is started to measure (since g158, the engine's measure, which trame coverage asks), and elsewhere a measure turns the counting on for itself and off after it. Each take of the counts, which starts them again from none for the whole process, adds what it counted to every measure open, so a measure inside another leaves the outer one whole. Each place is found through tsx's source map. A scenario plays V8's measure on a sample of two ways (CountedEachWay).
+- Consequences: The engine measures with V8 (MeasuredByV8), on the machine and in its own scenarios. While V8 counts, no code of the process runs optimized (a build took twice as long, g157), and a function compiled before it counts has no counter for its blocks: a process counts from its start only when it is started to measure (since g158, the engine's measure, which trame coverage asks), and elsewhere a measure turns the counting on for itself and off after it. Each take of the counts, which starts them again from none for the whole process, adds what it counted to every measure open, so a measure inside another leaves the outer one whole. What V8 counts is the process's, and so is the state of its counting, shared by every copy of the realization through the prelude (processWide, since g165): the engine that measures Trame loads its generation's copy, Trame's scenario of this measure loads Trame's, and until g165 the second turned V8's counting off under the first when its measure closed, leaving every function compiled after it without a counter for its blocks. Each place is found through tsx's source map. A scenario plays V8's measure on a sample of two ways (CountedEachWay).
 - Rejected: A process apart with NODE_V8_COVERAGE, converted by c8, two packages more, every scenario played again at each measure, nothing kept with a run; Counters written into the code as it is read (as Istanbul does), the code that runs would no longer be the code written, and every loader would have to do it
 - Serves: A technology is changed in one node
 - Applied by: V8's coverage, What the scenarios run is measured by V8
@@ -3281,6 +3298,17 @@ Architecture decision · `PreludeLayer` · **held**
 - Rejected: The prelude as nodes, it is what nodes are made of: the graph cannot produce it
 - Serves: A specification that runs
 - Applied by: Prelude, The prelude's public API, The frozen API, Laws
+
+### A project chooses the parts it publishes
+
+Architecture decision · `PublicationChosen` · **held**
+
+- Decided by: trame
+- Context: A product publishes everything its kinds say people decide: each value and each statement is then changed by an approved amendment. Trame, std and the libraries change their catalogs of words, the data of their scenarios and the bodies of their rules at each generation: frozen, every word added to the engine would wait for an approval, while what people decide there (their goals, their ADRs, the statements of their requirements and decisions) would be the same as a product's.
+- Consequences: The obligation of a project that applies Published says by kind the parts it publishes: every part its kind freezes (true), or those named (a field, or the statement); a kind not named publishes nothing, and without parameters every part is published, as before. The engine reads that choice from the project's own obligations: trame publish freezes those parts, trame.lock holds them still, and any other part changes freely, held by what verifies it. Whether a part is one is judgment's rule PartPublished, which Published applies too.
+- Rejected: Everything, as a product publishes, each word the engine says, each sample of a scenario, each body of a rule would wait for an approval at each generation; By the way a part changes (stated, cited, chosen), a decision's value and a catalog's words change the same way: a project could not publish one and leave the other; Everything but the modules named, what a kind is does not follow from the module it is in, and a module moved would change what is published
+- Serves: A single source of truth
+- Applied by: Compiler, Lock, Publish
 
 ### A rule's cases are measured
 

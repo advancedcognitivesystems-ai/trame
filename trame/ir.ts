@@ -359,6 +359,13 @@ export type CheckAnswer = ValueOf<typeof CheckAnswer>
 export const JudgmentPort = { hardening: "std/judgment.Hardening", inTheJudgment: "judgment/hardening.Hardening", inItsLibrary: "hardening.Hardening" } as const
 
 /**
+ * The family of obligations a project says what it publishes with (since g165, judgment 0.6.0), by its reference: in a
+ * project that imports the judgment library, and in the library itself. The parameters of each obligation of the
+ * project that applies it are the parts the project publishes: what trame publish freezes, and what trame.lock holds.
+ */
+export const PublishedFamily = { inAProject: "judgment/obligations.Published", inItsLibrary: "obligations.Published" } as const
+
+/**
  * The exposure of a project's own commands (E3, since g116), by its reference: std's ProgramCommands. An entry point a
  * command triggers, in a component exposed by it, is a command of the project: `trame <name>` runs it.
  */

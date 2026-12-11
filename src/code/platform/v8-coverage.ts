@@ -11,13 +11,16 @@
 // Taking the counts starts them again from none for the whole process: each take adds what it counted to every measure
 // open, whoever opened it, so that a measure inside another (a scenario of the engine that compiles a project whose
 // scenarios are measured) leaves the outer one whole. One measure at a time by a realization: what other work runs
-// meanwhile would be counted with it. A place's file is absolute, or from where its project is: then any script whose
+// meanwhile would be counted with it. What V8 counts is the process's, and so is its state, shared by every copy of
+// this body (since g165): the engine that measures Trame loads its generation's, Trame's scenario of this measure
+// Trame's own, and the second turned V8's counting off under the first when its measure closed. A place's file is absolute, or from where its project is: then any script whose
 // path ends with it is its file.
 
 import { Session } from "node:inspector/promises"
 import { findSourceMap } from "node:module"
 import { pathToFileURL } from "node:url"
 import { isAbsolute } from "node:path"
+import { processWide } from "../../../trame/kernel"
 import type { BodyOf } from "../../../trame/kernel"
 import type { V8Coverage } from "../../platform"
 
@@ -29,18 +32,22 @@ interface ScriptCoverage { scriptId: string; url: string; functions: { ranges: B
 /** A measure open: the places it counts, and what it counted so far. */
 interface Open { places: readonly { file: string; line: number; column: number }[]; counts: number[] }
 
-/** The measures open in the process, whichever realization opened them: every take of the counts adds to each. */
-const open = new Set<Open>()
-/** The mappings of each script read so far, and where each of its lines starts, by the script's identity in V8. */
-const known = new Map<string, { mappings: Mapping[]; starts: number[] }>()
-/**
- * The process's one session with the inspector, whether V8 counts, and the pieces of work it counts throughout: the
- * counting belongs to the whole process, whichever realization turned it on.
- */
-const inspector = { session: undefined as Session | undefined, on: false, held: new Set<object>() }
+/** V8's counting in this process, whichever copy of this body and whichever realization turned it on. */
+interface Counting {
+  /** The measures open in the process: every take of the counts adds to each. */
+  open: Set<Open>
+  /** The mappings of each script read so far, and where each of its lines starts, by the script's identity in V8. */
+  known: Map<string, { mappings: Mapping[]; starts: number[] }>
+  /** The process's one session with the inspector, whether V8 counts, and the pieces of work it counts throughout. */
+  inspector: { session: Session | undefined; on: boolean; held: Set<object> }
+}
 
 const body: BodyOf<typeof V8Coverage> = ({ protocol, maps, text, counts, sequences }) => {
   process.setSourceMapsEnabled(true)
+  // Under the name of the method that starts V8's counting: the same in every copy.
+  const { open, known, inspector } = processWide<Counting>(protocol.startPreciseCoverage, () => ({
+    open: new Set(), known: new Map(), inspector: { session: undefined, on: false, held: new Set() },
+  }))
   const session = () => {
     if (inspector.session) return inspector.session
     const s = new Session()

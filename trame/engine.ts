@@ -376,6 +376,18 @@ export interface RunningEngine<Route = unknown> {
 
 let running: RunningEngine | undefined
 
+const wide = new Map<string, unknown>()
+
+/**
+ * A value every copy of a body shares in this process, made once under its name (since g165). The engine's generation
+ * and the project it runs each load their own copy of a body, with state of its own; what belongs to the whole process
+ * (V8's counting, for one) lives here, in the prelude both load once.
+ */
+export function processWide<T>(name: string, make: () => T): T {
+  if (!wide.has(name)) wide.set(name, make())
+  return wide.get(name) as T
+}
+
 /** The engine running in this process, while it does; nothing when a program runs alone. */
 export function runningEngine<Route = unknown>(): RunningEngine<Route> | undefined {
   return running as RunningEngine<Route> | undefined

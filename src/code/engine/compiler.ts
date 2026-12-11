@@ -16,7 +16,7 @@ import type { Edge, GraphImpl, GraphState } from "./graph"
 import type { Api as WiringApi } from "./wiring"
 import type { Api as CyclesApi } from "./cycles"
 import type { Api as DriversApi, LiteralFound, LiteralSource } from "../languages/drivers"
-import { BranchClass, BranchRun, EvidenceSource, ParameterRead, AnyTarget, ArtifactField, ChangeWay, DeclarationPart, DeliveryField, EdgeMode, EdgeName, FieldType, KindHook, KindName, Moment, Origin, PackageField, PublicationState, QuantityEdge, QuantityField, ResolutionKind, ResolutionOutcome, Severity, Stage, HoleCode, JudgmentPort, EnvironmentField, BindingEdge, ActorField, BodyCheck, CheckAnswer, LanguageField, DecisionField } from "../../../trame/kernel"
+import { BranchClass, BranchRun, EvidenceSource, ParameterRead, AnyTarget, ArtifactField, ChangeWay, DeclarationPart, DeliveryField, EdgeMode, EdgeName, FieldType, KindHook, KindName, Moment, Origin, PackageField, PublicationState, QuantityEdge, QuantityField, ResolutionKind, ResolutionOutcome, Severity, Stage, HoleCode, JudgmentPort, PublishedFamily, ObligationField, EnvironmentField, BindingEdge, ActorField, BodyCheck, CheckAnswer, LanguageField, DecisionField } from "../../../trame/kernel"
 import type { AnyNode, AnyKind, BranchRan, Constant, Evidence, HoleSpec, LanguageDescription, MeasuredBranch, MeasuredNode, Noun, PartPublication, ProvidedBy, Reach, Resolution, StaticInfo, View } from "../../../trame/kernel"
 import type { Driver } from "../languages/drivers"
 import type { AnalysesOfTheEngine, AnsweredByQueries, Captures } from "../../syntax"
@@ -26,6 +26,7 @@ import type { CodeCoverage, CodePlace } from "../../architecture"
 import type { Api as ClassingApi } from "./branch-classes"
 import type { Branch } from "./graph"
 import type { PlatformEffects, MayDo } from "#judgment/effects"
+import type { PartPublished, PublishedParts } from "#judgment/obligations"
 import type { LanguageNames } from "../../conventions"
 import type { Fingerprints, References } from "../../engine"
 import type { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
@@ -211,6 +212,8 @@ export interface Loaded {
 
 export interface Deps {
   encodings: ProvidedBy<typeof NodeEncodings>
+  /** Whether a project publishes a part of a declaration, by its choice (since g165). */
+  partPublished: ProvidedBy<typeof PartPublished>
   /** Where a project's packages are installed: the lockfile names each one by its path there. */
   specifiers: ProvidedBy<typeof NodeModuleSpecifiers>
   values: ProvidedBy<typeof ValueTypes>
@@ -550,6 +553,13 @@ const body = (deps: Deps) => {
   function partsOf(root: string, nodes: AnyNode[], infos: Map<AnyNode, StaticInfo>): Map<AnyNode, readonly FrozenPart[]> {
     const parts = new Map<AnyNode, readonly FrozenPart[]>()
     const { squeeze } = deps.texts
+    // The parts the project publishes (since g165): those the parameters of its obligations that apply Published name,
+    // by kind; every part when none does, or one gives no parameters.
+    const family = new Set<string>(Object.values(PublishedFamily))
+    const own = (n: AnyNode) => references.library(optional(meta(n).module)) === undefined
+    const applying = nodes.filter((n) => own(n) && meta(n).def.name === KindName.obligation && family.has(refOf(meta(n).data[EdgeName.applies] as AnyNode)))
+    const chosen = applying.map((o) => (meta(o).data[ObligationField.params] as { parts?: PublishedParts } | undefined)?.parts)
+    const publishes = (kind: string, part: string) => deps.counts.isEmpty(chosen) || chosen.some((c) => deps.partPublished(c, kind, part))
     for (const n of nodes) {
       if (references.library(optional(meta(n).module)) !== undefined) continue
       const { def } = meta(n)
@@ -558,13 +568,13 @@ const body = (deps: Deps) => {
       const written = writtenOf(root, info)
       const frozen = (way: ChangeWay | undefined): way is ChangeWay => way !== undefined && way !== ChangeWay.code
       const fields = Object.entries(def.changes ?? {}).flatMap(([part, way]) => {
-        if (!frozen(way)) return []
+        if (!frozen(way) || !publishes(def.name, part)) return []
         const value = data[part]
         const text = info?.props[part]
         const as = values.isFunction(value) && text !== undefined ? squeeze(text) : written(value)
         return [{ part, way, fingerprint: deps.fingerprints.of(as) }]
       })
-      const statement = frozen(def.statement)
+      const statement = frozen(def.statement) && publishes(def.name, DeclarationPart.statement)
         ? [{ part: DeclarationPart.statement, way: def.statement, fingerprint: deps.fingerprints.of([info?.title, info?.description]) }]
         : []
       const all = [...statement, ...fields]

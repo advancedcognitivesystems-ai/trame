@@ -919,6 +919,19 @@
       }
     },
     {
+      "id": "command-scenarios.ChosenSamples",
+      "kind": "decision",
+      "title": "What a project publishes, in a scenario",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "goal": "product.NotesKept",
+          "decision": "product.KeptFor",
+          "actor": "product.Tester"
+        }
+      }
+    },
+    {
       "id": "command-scenarios.CommandLineChooses",
       "kind": "scenario",
       "title": "The command line",
@@ -1378,6 +1391,29 @@
       }
     },
     {
+      "id": "command-scenarios.PartsChosenPublished",
+      "kind": "scenario",
+      "title": "Only the parts a project chooses are published",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "publish": "commands.Publish",
+          "processLog": "architecture.ProcessLog",
+          "writeLog": "architecture.WriteLog",
+          "currentProcess": "architecture.Process",
+          "paths": "architecture.Paths",
+          "layout": "conventions.Layout",
+          "line": "conventions.TrameCommands",
+          "exitStatus": "std/system.ExitStatus",
+          "projects": "command-scenarios.ScenarioProjects",
+          "samples": "command-scenarios.ChosenSamples",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "command-scenarios.PersonSamples",
       "kind": "decision",
       "title": "Who a program is given, in the scenarios",
@@ -1676,7 +1712,8 @@
           "library": "ci",
           "application": "apps/poselia",
           "started": "examples/started",
-          "carrier": "examples/kept"
+          "carrier": "examples/kept",
+          "chosen": "examples/chosen"
         }
       }
     },
@@ -3975,7 +4012,8 @@
           "captures": "syntax.Captures",
           "classing": "branches.BranchClassing",
           "code": "branches.BranchesOfCode",
-          "coverage": "architecture.CodeCoverage"
+          "coverage": "architecture.CodeCoverage",
+          "partPublished": "(function)"
         },
         "body": {
           "file": "./code/engine/compiler.ts",
@@ -5987,7 +6025,7 @@
       "fields": {
         "owner": "trame",
         "context": "The scenarios of a project run in the engine's process, on Node.js, whose inspector counts each block of the code that runs (V8's precise coverage) and whose source maps lead back to the TypeScript as written; the engine's own scenarios compile projects whose own scenarios are measured inside them, and a build of a project and the engine's scenario that compiles it must find the same.",
-        "consequences": "The engine measures with V8 (MeasuredByV8), on the machine and in its own scenarios. While V8 counts, no code of the process runs optimized (a build took twice as long, g157), and a function compiled before it counts has no counter for its blocks: a process counts from its start only when it is started to measure (since g158, the engine's measure, which trame coverage asks), and elsewhere a measure turns the counting on for itself and off after it. Each take of the counts, which starts them again from none for the whole process, adds what it counted to every measure open, so a measure inside another leaves the outer one whole. Each place is found through tsx's source map. A scenario plays V8's measure on a sample of two ways (CountedEachWay).",
+        "consequences": "The engine measures with V8 (MeasuredByV8), on the machine and in its own scenarios. While V8 counts, no code of the process runs optimized (a build took twice as long, g157), and a function compiled before it counts has no counter for its blocks: a process counts from its start only when it is started to measure (since g158, the engine's measure, which trame coverage asks), and elsewhere a measure turns the counting on for itself and off after it. Each take of the counts, which starts them again from none for the whole process, adds what it counted to every measure open, so a measure inside another leaves the outer one whole. What V8 counts is the process's, and so is the state of its counting, shared by every copy of the realization through the prelude (processWide, since g165): the engine that measures Trame loads its generation's copy, Trame's scenario of this measure loads Trame's, and until g165 the second turned V8's counting off under the first when its measure closed, leaving every function compiled after it without a counter for its blocks. Each place is found through tsx's source map. A scenario plays V8's measure on a sample of two ways (CountedEachWay).",
         "rejected": {
           "A process apart with NODE_V8_COVERAGE, converted by c8": "two packages more, every scenario played again at each measure, nothing kept with a run",
           "Counters written into the code as it is read (as Istanbul does)": "the code that runs would no longer be the code written, and every loader would have to do it"
@@ -6975,6 +7013,22 @@
         "consequences": "The graph describes the prelude as a port; a body imports only its public API; a frozen program calls only its frozen API. The laws of kinds and views, and every generation that runs on it, protect it.",
         "rejected": {
           "The prelude as nodes": "it is what nodes are made of: the graph cannot produce it"
+        }
+      }
+    },
+    {
+      "id": "principles.PublicationChosen",
+      "kind": "adr",
+      "title": "A project chooses the parts it publishes",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A product publishes everything its kinds say people decide: each value and each statement is then changed by an approved amendment. Trame, std and the libraries change their catalogs of words, the data of their scenarios and the bodies of their rules at each generation: frozen, every word added to the engine would wait for an approval, while what people decide there (their goals, their ADRs, the statements of their requirements and decisions) would be the same as a product's.",
+        "consequences": "The obligation of a project that applies Published says by kind the parts it publishes: every part its kind freezes (true), or those named (a field, or the statement); a kind not named publishes nothing, and without parameters every part is published, as before. The engine reads that choice from the project's own obligations: trame publish freezes those parts, trame.lock holds them still, and any other part changes freely, held by what verifies it. Whether a part is one is judgment's rule PartPublished, which Published applies too.",
+        "rejected": {
+          "Everything, as a product publishes": "each word the engine says, each sample of a scenario, each body of a rule would wait for an approval at each generation",
+          "By the way a part changes (stated, cited, chosen)": "a decision's value and a catalog's words change the same way: a project could not publish one and leave the other",
+          "Everything but the modules named": "what a kind is does not follow from the module it is in, and a module moved would change what is published"
         }
       }
     },
@@ -14701,6 +14755,76 @@
       "kind": "deps"
     },
     {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "commands.Publish",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "engine.Lock",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "engine.Compiler",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "commands.Publish",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "architecture.ProcessLog",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "architecture.WriteLog",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "architecture.Process",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "conventions.Layout",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "command-scenarios.ScenarioProjects",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "command-scenarios.ChosenSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
       "from": "command-scenarios.ProgramsGivenThePerson",
       "to": "shipping.ProgramPerson",
       "kind": "verifies"
@@ -20463,6 +20587,26 @@
     {
       "from": "principles.PreludeLayer",
       "to": "engine.Laws",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.PublicationChosen",
+      "to": "product.SingleSource",
+      "kind": "serves"
+    },
+    {
+      "from": "principles.PublicationChosen",
+      "to": "engine.Compiler",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.PublicationChosen",
+      "to": "engine.Lock",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.PublicationChosen",
+      "to": "commands.Publish",
       "kind": "appliedBy"
     },
     {
