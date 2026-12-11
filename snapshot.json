@@ -771,8 +771,50 @@
           "output": "an engine run by a scenario",
           "runs": 40,
           "what": "A generation frozen in memory, by a scenario",
-          "shown": 3
+          "shown": 3,
+          "live": {
+            "machine": "libs/machine",
+            "team": "libs/team"
+          },
+          "beforeTheLaws": 8,
+          "reference": "built by the generation in place",
+          "candidate": "built by the candidate",
+          "second": "built again by the candidate",
+          "law": "a law broken in a scenario"
         }
+      }
+    },
+    {
+      "id": "command-scenarios.AdvanceStopsOrRefuses",
+      "kind": "scenario",
+      "title": "An advance that stops, or refuses its candidate",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "advance": "commands.Advance",
+          "processLog": "architecture.ProcessLog",
+          "writeLog": "architecture.WriteLog",
+          "terminalLog": "architecture.TerminalLog",
+          "currentProcess": "architecture.Process",
+          "paths": "architecture.Paths",
+          "layout": "conventions.Layout",
+          "reading": "architecture.FileReading",
+          "writing": "architecture.FileWriting",
+          "encodings": "std/system.NodeEncodings",
+          "line": "conventions.TrameCommands",
+          "exitStatus": "std/system.ExitStatus",
+          "advancing": "messages.AdvanceMessages",
+          "data": "command-scenarios.AdvanceSamples",
+          "pin": "generations.EnginePin",
+          "commands": "messages.CommandMessages",
+          "file": "std/text.TextFile",
+          "texts": "std/algebra.Texts",
+          "counts": "std/algebra.Counts",
+          "sequences": "std/algebra.Sequences",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -890,6 +932,7 @@
           "exitStatus": "std/system.ExitStatus",
           "samples": "command-scenarios.ViewSamples",
           "platform": "messages.PlatformMessages",
+          "kept": "conventions.KeptCommands",
           "sequences": "std/algebra.Sequences",
           "messages": "messages.ScenarioMessages"
         },
@@ -1196,7 +1239,11 @@
           "names": "conventions.LanguageNames",
           "specifiers": "std/system.NodeModuleSpecifiers",
           "language": "std/languages.TypeScript",
-          "texts": "std/algebra.Texts"
+          "texts": "std/algebra.Texts",
+          "writing": "architecture.FileWriting",
+          "encodings": "std/system.NodeEncodings",
+          "typeScript": "std/languages.TypeScriptConfiguration",
+          "file": "std/text.TextFile"
         },
         "body": "(function)"
       }
@@ -5662,7 +5709,7 @@
       "id": "platform.DiskReading",
       "kind": "implementation",
       "title": "System files, for reading",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "body": {
@@ -5675,7 +5722,7 @@
       "id": "platform.DiskTrees",
       "kind": "implementation",
       "title": "Trees on disk",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5693,7 +5740,7 @@
       "id": "platform.DiskWriting",
       "kind": "implementation",
       "title": "System files, for writing",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "body": {
@@ -6039,7 +6086,7 @@
       "id": "platform.NodeMachine",
       "kind": "binding",
       "title": "On a machine, Node.js reads, writes and runs",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.",
@@ -6080,7 +6127,7 @@
       "id": "platform.NodeProcess",
       "kind": "implementation",
       "title": "Node process",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6101,7 +6148,7 @@
       "id": "platform.NodePrograms",
       "kind": "implementation",
       "title": "Node programs",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6119,7 +6166,7 @@
       "id": "platform.NodeTerminal",
       "kind": "implementation",
       "title": "Node terminal",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6166,7 +6213,7 @@
       "id": "platform.NpmInstall",
       "kind": "implementation",
       "title": "npm installs",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6185,7 +6232,7 @@
       "id": "platform.NpmReports",
       "kind": "implementation",
       "title": "npm's reports",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6341,7 +6388,7 @@
       "id": "platform.RunsKeptOnDisk",
       "kind": "binding",
       "title": "On a machine, runs are kept on disk",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.",
@@ -6355,7 +6402,7 @@
       "id": "platform.RunsOnDisk",
       "kind": "implementation",
       "title": "Runs kept on disk",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6393,7 +6440,7 @@
       "id": "platform.SystemClock",
       "kind": "implementation",
       "title": "System clock",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6950,7 +6997,7 @@
       "id": "principles.RunsKept",
       "kind": "adr",
       "title": "A run is kept while what it reads is as it was",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).",
@@ -6995,7 +7042,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -10587,7 +10634,7 @@
       "id": "sdlc.CandidateKeepsTheLaws",
       "kind": "check",
       "title": "The candidate plays the laws",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -10596,7 +10643,7 @@
       "id": "sdlc.CandidateRunsOnTheMachine",
       "kind": "check",
       "title": "The candidate runs on the machine",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -10647,7 +10694,7 @@
       "id": "sdlc.EngineCandidate",
       "kind": "artifact",
       "title": "The candidate engine",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "out/local/trame-cli.ts"
@@ -10891,7 +10938,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -11771,7 +11818,6 @@
           "line": "conventions.TrameCommands",
           "project": "engine.Project",
           "layout": "conventions.Layout",
-          "pin": "generations.EnginePin",
           "reading": "architecture.FileReading",
           "paths": "architecture.Paths",
           "encodings": "std/system.NodeEncodings",
@@ -13315,6 +13361,91 @@
       "kind": "deps"
     },
     {
+      "from": "command-scenarios.AdvanceStopsOrRefuses",
+      "to": "commands.Advance",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.AdvanceStopsOrRefuses",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "command-scenarios.AdvanceStopsOrRefuses",
+      "to": "commands.Advance",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdvanceStopsOrRefuses",
+      "to": "architecture.ProcessLog",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdvanceStopsOrRefuses",
+      "to": "architecture.WriteLog",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdvanceStopsOrRefuses",
+      "to": "architecture.TerminalLog",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdvanceStopsOrRefuses",
+      "to": "architecture.Process",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdvanceStopsOrRefuses",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdvanceStopsOrRefuses",
+      "to": "conventions.Layout",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdvanceStopsOrRefuses",
+      "to": "architecture.FileReading",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdvanceStopsOrRefuses",
+      "to": "architecture.FileWriting",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdvanceStopsOrRefuses",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdvanceStopsOrRefuses",
+      "to": "messages.AdvanceMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdvanceStopsOrRefuses",
+      "to": "command-scenarios.AdvanceSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdvanceStopsOrRefuses",
+      "to": "generations.EnginePin",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdvanceStopsOrRefuses",
+      "to": "messages.CommandMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdvanceStopsOrRefuses",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
       "from": "command-scenarios.BodiesReadAndChecked",
       "to": "syntax.SyntaxReader",
       "kind": "verifies"
@@ -13397,6 +13528,11 @@
     {
       "from": "command-scenarios.CommandLineChooses",
       "to": "messages.PlatformMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.CommandLineChooses",
+      "to": "conventions.KeptCommands",
       "kind": "deps"
     },
     {
@@ -14247,6 +14383,11 @@
     {
       "from": "command-scenarios.ManifestWritten",
       "to": "conventions.LanguageNames",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ManifestWritten",
+      "to": "architecture.FileWriting",
       "kind": "deps"
     },
     {
@@ -24392,11 +24533,6 @@
     {
       "from": "shipping.ShipmentRunPlan",
       "to": "conventions.Layout",
-      "kind": "deps"
-    },
-    {
-      "from": "shipping.ShipmentRunPlan",
-      "to": "generations.EnginePin",
       "kind": "deps"
     },
     {

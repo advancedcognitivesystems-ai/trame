@@ -579,7 +579,7 @@ Consequences: The cases of a rule are played inside a measure of the code they r
 
 ### A run is kept while what it reads is as it was
 
-`RunsKept` · `src/principles.ts:536` · status: **held**
+`RunsKept` · `src/principles.ts:536` · status: **unknown**
 
 A scenario played, the reading of TypeScript, the examples of a syntax element are given back while the code they wire and the files their project reads are as they were: on disk on a machine, where commands run as separate processes, in the process in the scenarios, which leave nothing behind.
 
@@ -643,7 +643,7 @@ Consequences: A session of Claude Code merges through its proxy (AutoMergeInASes
 
 ### A version ships through the graph
 
-`ShippedThroughTheGraph` · `src/principles.ts:457` · status: **held**
+`ShippedThroughTheGraph` · `src/principles.ts:457` · status: **unknown**
 
 What makes a version available is declared in the project's graph: the artefacts it produces and what produces them (kind artifact), the checks a scenario in memory cannot make, run by a program of the SDLC or made by hand and signed by a role (kind check), the reviews and the role that gives them (kinds review and role), and the shipment that requires them and the programs that deploy it (kind shipment). trame ship and trame evidence record what was found, attributed to a person and tied to the fingerprint of what was seen; the next build reads it.
 

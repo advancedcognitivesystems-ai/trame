@@ -17,7 +17,7 @@ import {
 import { DoctorProbe, Asking, ClockAnswers, FilesAnswer, TreesAnswer, ProgramsAnswer, RunsAnswer, ServerAnswers, TimerAnswers, RegistryAnswers, InstallerAnswers } from "./doctor"
 import { SyntaxReader, BodyChecks } from "./syntax"
 import { TypeScriptWriter } from "./typescript"
-import { TypeScript } from "#std/languages"
+import { TypeScript, TypeScriptConfiguration } from "#std/languages"
 import { StringLiteral } from "#std/typescript"
 import { TerraformWriter, TerraformChecks, Terraform } from "./terraform"
 import { BuildComparison, PayloadDifferences, CommandWords, DevDebounce } from "#commands/commands"
@@ -36,7 +36,7 @@ import { SdlcEvidence, ShipmentRunPlan, ShippingRecords, ProgramPerson, MeasureR
 import { ExitStatus, NodeEncodings, NodeModuleSpecifiers } from "#std/system"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { ServerSentEvents, Http } from "#std/web"
-import { TrameCommands, Layout, LanguageNames, ProjectStart, FrozenApi, WhatAProjectTakes } from "./conventions"
+import { TrameCommands, Layout, LanguageNames, ProjectStart, FrozenApi, WhatAProjectTakes, KeptCommands } from "./conventions"
 import { LocalPaths, PackagesByOrigin, LocalRegistry } from "./platform"
 import { ScenarioMessages, DriverMessages, OutputMessages, CommandMessages, PlatformMessages, AdvanceMessages, CompilerMessages } from "./messages"
 import { GnuPositions, TextFile } from "#std/text"
@@ -436,6 +436,10 @@ export const RegistryFilled = scenario({
     const [extension] = language.extensions
     const [kernel] = Object.values(names.modules)
     check(messages.registryPublished(), r.status === exitStatus.success && [...writeLog.written().keys()].some((p) => p.endsWith(kernel + extension)))
+    // Published again, the version the registry holds stays as it is: the same files, the same count said.
+    const held = JSON.stringify([...writeLog.written().keys()].sort())
+    const again = await registry({ params: { command: line.registry }, body: { args: [samples.registry.generation] } })
+    check(messages.registryKeepsWhatItHolds(), again.status === exitStatus.success && again.body === r.body && JSON.stringify([...writeLog.written().keys()].sort()) === held)
   },
 })
 
@@ -587,8 +591,9 @@ export const ManifestWritten = scenario({
     manifest: WriteManifest, processLog: ProcessLog, writeLog: WriteLog, reading: FileReading, currentProcess: Process, paths: Paths, layout: Layout,
     projects: ScenarioProjects, samples: ProjectSamples, line: TrameCommands, exitStatus: ExitStatus, messages: ScenarioMessages,
     names: LanguageNames, specifiers: NodeModuleSpecifiers, language: TypeScript, texts: Texts,
+    writing: FileWriting, encodings: NodeEncodings, typeScript: TypeScriptConfiguration, file: TextFile,
   },
-  body: ({ manifest, processLog, writeLog, reading, currentProcess, paths, layout, projects, samples, line, exitStatus, messages, names, specifiers, language, texts }) => async (check) => {
+  body: ({ manifest, processLog, writeLog, reading, currentProcess, paths, layout, projects, samples, line, exitStatus, messages, names, specifiers, language, texts, writing, encodings, typeScript, file }) => async (check) => {
     processLog.enter(projects.application)
     processLog.answer(texts.empty, exitStatus.success)
     const home = currentProcess.cwd()
@@ -602,6 +607,19 @@ export const ManifestWritten = scenario({
     const [extension] = language.extensions
     const named = specifiers.imports + names.name + specifiers.separator + first
     check(messages.languageNamed(named), written.imports?.[named] !== undefined && reading.existsSync(paths.join(home, layout.libraryLinks, names.name, module + extension)))
+    // Its tsconfig.json written by hand, its configuration's libraries in another order: both written again, and a
+    // fresh engine reads the graph.
+    const tsconfig = paths.join(home, typeScript.file)
+    const configurationFile = paths.join(home, layout.configuration)
+    const configuration = JSON.parse(String(reading.readFileSync(configurationFile, encodings.utf8))) as { libraries?: Record<string, unknown> }
+    writing.writeFileSync(tsconfig, JSON.stringify({}))
+    writing.writeFileSync(configurationFile, JSON.stringify({ ...configuration, libraries: Object.fromEntries(Object.entries(configuration.libraries ?? {}).reverse()) }))
+    processLog.answer(texts.empty, exitStatus.success)
+    const before = processLog.started().length
+    const again = await manifest({ params: { command: line.manifest }, body: { args: [] } })
+    const derived = String(reading.readFileSync(configurationFile, encodings.utf8))
+    check(messages.configurationWrittenAgain(), again.status === exitStatus.success && String(reading.readFileSync(tsconfig, encodings.utf8)) !== JSON.stringify({}) &&
+      derived.endsWith(file.endOfLine) && processLog.started().length > before)
   },
 })
 
@@ -667,15 +685,17 @@ export const CommandLineChooses = scenario({
   env: Test,
   deps: {
     commandLine: CommandLine, terminalLog: TerminalLog, line: TrameCommands, exitStatus: ExitStatus, samples: ViewSamples, platform: PlatformMessages,
-    sequences: Sequences, messages: ScenarioMessages,
+    kept: KeptCommands, sequences: Sequences, messages: ScenarioMessages,
   },
-  body: ({ commandLine, terminalLog, line, exitStatus, samples, platform, sequences, messages }) => async (check) => {
-    const asked: { command: string; commands?: string; args: string[] }[] = []
-    const route = (name: string) => ({
+  body: ({ commandLine, terminalLog, line, exitStatus, samples, platform, kept, sequences, messages }) => async (check) => {
+    const asked: { command: string; commands?: string; args: string[]; builtIn?: string }[] = []
+    // A command answers success, or no status when it leaves the code to the system (a server that keeps running).
+    const quiet = {}
+    const route = (name: string, answer: { status?: number } = { status: exitStatus.success }) => ({
       trigger: { type: TriggerType.command, name },
       handler: async (req: { params: Record<string, string>; body?: unknown }) => {
-        asked.push({ command: req.params.command, commands: req.params.commands, args: (req.body as { args: string[] }).args })
-        return { status: exitStatus.success, body: undefined }
+        asked.push({ command: req.params.command, commands: req.params.commands, args: (req.body as { args: string[] }).args, builtIn: req.params.builtIn })
+        return { status: answer.status, body: undefined }
       },
     })
     const routes = [route(line.build), route(line.view), route(line.fallback)]
@@ -692,6 +712,25 @@ export const CommandLineChooses = scenario({
     terminalLog.type([samples.unknown])
     const refused = await commandLine.serve([route(line.build)] as never)
     check(messages.unknownWithoutFallback(samples.unknown), refused.code === exitStatus.failure && terminalLog.lines().includes(platform.unknownCommand(samples.unknown)))
+    // A command the engine keeps runs itself, the project never asked: its status, or none.
+    const [keptOne] = kept
+    terminalLog.type([keptOne])
+    const keptQuiet = await commandLine.serve([route(keptOne, quiet), route(line.fallback)] as never)
+    const unsaid = sequences.last(asked)
+    const keptAnswering = await commandLine.serve([route(keptOne), route(line.fallback)] as never)
+    const answering = sequences.last(asked)
+    check(messages.keptRunsItself(keptOne), unsaid?.command === keptOne && unsaid.builtIn === undefined && answering?.builtIn === undefined &&
+      keptQuiet.code === undefined && keptAnswering.code === exitStatus.success)
+    // Another command of the engine: the project asked first, answering nothing, the engine's runs; a word nobody answers
+    // is left to the system.
+    terminalLog.type([line.view])
+    const before = asked.length
+    const engineRan = await commandLine.serve([route(line.view), route(line.fallback, quiet)] as never)
+    const [askedFirst, ranThen] = asked.slice(before)
+    terminalLog.type([samples.unknown])
+    const unanswered = await commandLine.serve([route(line.view), route(line.fallback, quiet)] as never)
+    check(messages.engineRunsWhenTheProjectHasNone(line.view), askedFirst?.builtIn === line.view && ranThen?.command === line.view && ranThen.builtIn === undefined &&
+      engineRan.code === exitStatus.success && unanswered.code === undefined)
   },
 })
 
@@ -1351,11 +1390,23 @@ export const DoctorAsks = scenario({
 
 /**
  * What the engines an advance starts answer in a scenario
- * What each prints (a build, an assembly, the laws), how many may be started at most, what the promotion says.
+ * What each prints (a build, an assembly, the laws), how many may be started at most, what the promotion says. An
+ * advance that stops or refuses its candidate: the libraries Trame imports as they are there (by their path), the runs
+ * of an engine an advance makes besides theirs before the laws (the generation in place builds the example and Trame
+ * and assembles the candidate; the candidate builds them, reassembles itself, builds Trame again and reassembles
+ * itself again), what the generation in place, the candidate and its second build print, and the law that breaks.
  */
-export const AdvanceSamples = decision<{ output: string; runs: number; what: string; shown: number }>({
+export const AdvanceSamples = decision<{
+  output: string; runs: number; what: string; shown: number
+  live: Record<string, string>; beforeTheLaws: number; reference: string; candidate: string; second: string; law: string
+}>({
   owner: "trame",
-  value: { output: "an engine run by a scenario", runs: 40, what: "A generation frozen in memory, by a scenario", shown: 3 },
+  value: {
+    output: "an engine run by a scenario", runs: 40, what: "A generation frozen in memory, by a scenario", shown: 3,
+    live: { machine: "libs/machine", team: "libs/team" }, beforeTheLaws: 8,
+    reference: "built by the generation in place", candidate: "built by the candidate", second: "built again by the candidate",
+    law: "a law broken in a scenario",
+  },
 })
 
 /**
@@ -1398,5 +1449,78 @@ export const AdvanceInMemory = scenario({
     const engines = [...writeLog.written()].filter(([p]) => p.startsWith(paths.join(root, layout.generations)) && p.endsWith(paths.sep + layout.engine))
     const [[, record] = [texts.empty, texts.empty]] = engines
     check(messages.engineRecorded(), counts.one === engines.length && values.isText((JSON.parse(record) as { fingerprint?: unknown }).fingerprint))
+  },
+})
+
+/**
+ * An advance that stops, or refuses its candidate
+ * trame advance where Trame imports two libraries as they are and pins no generation: the last one builds first. Each
+ * run of an engine that fails stops the advance there, whichever it is. A candidate that builds differently and breaks
+ * a law, while an older generation no longer runs, is refused, the differences written to be read; one accepted with
+ * --accept and no --promote freezes nothing.
+ */
+export const AdvanceStopsOrRefuses = scenario({
+  owner: "trame",
+  verifies: [Advance],
+  env: Test,
+  deps: {
+    advance: Advance, processLog: ProcessLog, writeLog: WriteLog, terminalLog: TerminalLog, currentProcess: Process, paths: Paths, layout: Layout,
+    reading: FileReading, writing: FileWriting, encodings: NodeEncodings, line: TrameCommands, exitStatus: ExitStatus, advancing: AdvanceMessages,
+    data: AdvanceSamples, pin: EnginePin, commands: CommandMessages, file: TextFile, texts: Texts, counts: Counts, sequences: Sequences, messages: ScenarioMessages,
+  },
+  body: ({ advance, processLog, writeLog, terminalLog, currentProcess, paths, layout, reading, writing, encodings, line, exitStatus, advancing, data, pin, commands, file, texts, counts, sequences, messages }) => async (check) => {
+    processLog.enter(texts.empty)
+    const root = currentProcess.cwd()
+    // Trame's configuration in memory: the libraries named imported by their path, and no generation pinned.
+    const configurationFile = paths.join(root, layout.configuration)
+    const configuration = JSON.parse(String(reading.readFileSync(configurationFile, encodings.utf8))) as Record<string, unknown> & { libraries?: Record<string, unknown> }
+    const unpinned = Object.fromEntries(Object.entries(configuration).filter(([key]) => key !== pin.key))
+    const libraries = { ...configuration.libraries, ...Object.fromEntries(Object.entries(data.live).map(([name, path]) => [name, { path }])) }
+    writing.writeFileSync(configurationFile, JSON.stringify({ ...unpinned, libraries }))
+    const live = Object.values(data.live).map((path) => paths.join(root, path))
+
+    // A run of an engine that fails, at each place: the advance stops there, having started that one last.
+    const runs = live.length + live.length + data.beforeTheLaws
+    let stops = true
+    for (let k: number = counts.zero; k < runs; k = counts.next(k)) {
+      Array.from({ length: k }, () => processLog.answer(data.output, exitStatus.success))
+      processLog.answer(data.output, exitStatus.failure)
+      const before = processLog.started().length
+      const stopped = await advance({ params: { command: line.promotion }, body: { args: [] } })
+      stops = stops && stopped.status === exitStatus.failure && processLog.started().length - before === counts.next(k)
+    }
+    check(messages.eachFailedRunStops(runs), stops)
+    const [first] = processLog.started()
+    check(messages.lastGenerationWithoutPin(), first?.program.startsWith(paths.join(root, layout.generations)) === true && live.some((l) => first.cwd === l))
+
+    // A candidate that builds a library, the example and Trame differently, then Trame again differently, breaks a law
+    // and leaves an older generation that no longer runs: refused, the differences written.
+    const graphFile = paths.join(root, layout.graph)
+    const graph = JSON.parse(String(reading.readFileSync(graphFile, encodings.utf8))) as { nodes: { kind: string; status?: string }[] }
+    const [scenarioOf] = graph.nodes.filter((n) => n.kind === KindName.scenario)
+    writing.writeFileSync(graphFile, JSON.stringify({ ...graph, nodes: graph.nodes.map((n) => (n === scenarioOf ? { ...n, status: Status.violated } : n)) }))
+    // The first library built by the candidate as before, the others differently.
+    const [one] = live
+    const answered = [
+      ...live.map(() => data.reference), data.reference, data.reference, data.reference,
+      ...live.map((l) => (l === one ? data.reference : data.candidate)),
+      data.candidate, data.candidate, data.candidate, data.second, data.second,
+    ]
+    for (const output of answered) processLog.answer(output, exitStatus.success)
+    processLog.answer([data.output + commands.lawsHold(), texts.empty, data.law].join(file.endOfLine), exitStatus.failure)
+    processLog.answer(data.output, exitStatus.failure)
+    processLog.answer(data.output, exitStatus.success)
+    const from = terminalLog.lines().length
+    const refused = await advance({ params: { command: line.promotion }, body: { args: [] } })
+    const said = terminalLog.lines().slice(from)
+    check(messages.refusedWithItsDifferences(sequences.takeLast(said, data.shown)),
+      refused.status === exitStatus.failure && said.includes(advancing.notAccepted()) && said.includes(advancing.law(data.law)) &&
+      writeLog.written().has(paths.join(root, layout.differences)))
+
+    // Accepted with --accept, without --promote: nothing frozen.
+    Array.from({ length: data.runs }, () => processLog.answer(data.output, exitStatus.success))
+    const origins = () => [...writeLog.written().keys()].filter((p) => p.startsWith(paths.join(root, layout.generations)) && p.endsWith(layout.origin))
+    const accepted = await advance({ params: { command: line.promotion }, body: { args: [line.accept] } })
+    check(messages.acceptedWithoutPromoting(), accepted.status === exitStatus.success && terminalLog.lines().includes(advancing.succeeded()) && counts.isEmpty(origins()))
   },
 })
