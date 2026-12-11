@@ -2,10 +2,10 @@
 // For each exported constant: its comment (title, description), its line, its type arguments,
 // the text of its properties, and its references to the other exported constants.
 
-import type { Hashing, KeptResults, Paths, Prelude, RunStore, TypeScriptCompiler } from "../../architecture"
+import type { CompilerOptions, Hashing, KeptResults, Paths, Prelude, RunStore, TypeCheck, TypeScriptCompiler } from "../../architecture"
 import type ts from "typescript"
-import { BranchForm, BranchTest, CommandMark, ParameterRead, QuantityField, QuantityMark } from "../../../trame/kernel"
-import type { ProvidedBy, StaticInfo } from "../../../trame/kernel"
+import { BranchForm, BranchTest, CommandMark, ParameterRead, QuantityField, QuantityMark, TypeShapeKind } from "../../../trame/kernel"
+import type { ProvidedBy, StaticInfo, TypeShape } from "../../../trame/kernel"
 import type { CompilerMessages } from "../../messages"
 import type { Counts, Sequences, Texts } from "#std/algebra"
 import type { NodeEncodings, NodeModuleSpecifiers } from "#std/system"
@@ -108,8 +108,11 @@ export interface Deps {
   syntax: ProvidedBy<typeof TypeScriptSyntax>
   references: ProvidedBy<typeof References>
   file: ProvidedBy<typeof TextFile>
-  options: { types: readonly string[] }
+  /** The compiler's options as a tsconfig.json writes them. */
+  options: Omit<CompilerOptions, "typeRoots" | "paths">
   ts: TypeScriptCompiler
+  /** What checks a program (B3, since g162): a strategy of its own, TypeScript 6 or 7. */
+  check: TypeCheck
   /** Where a program's reading is kept while the process runs, with the digest of each file the compiler read. */
   kept: KeptResults
   /** Where it is kept beyond the process (on a machine, on disk), with the same digests. */
@@ -135,6 +138,8 @@ export interface Deps {
   prelude: { endings: readonly string[] }
   /** How deep the type of a cast is searched for a command. */
   commandDepth: number
+  /** How deep a type is read by its structure. */
+  shapeDepth: number
 }
 
 const body = (deps: Deps) => {
@@ -151,6 +156,54 @@ const body = (deps: Deps) => {
   const { docComment, commentEnd } = deps.syntax
   /** The reference of a node: its module, then its name. */
   const qualified = deps.references.join
+
+  /**
+   * A type by its structure (B3, since g162): a primitive by its name, a literal by its value, a union, an intersection,
+   * an array or a tuple by what they hold, a function by its first signature, an object by its members and what it
+   * holds under any key; the name it is written by beside it (an alias and its arguments, an interface). Deeper than
+   * decided, or met again inside itself, a type is named and read no further.
+   */
+  const shapeOf = (checker: ts.TypeChecker, type: ts.Type, at: ts.Node, depth: number = zero, seen: ReadonlySet<ts.Type> = new Set()): TypeShape => {
+    const named = (): TypeShape => ({ kind: TypeShapeKind.named, name: checker.typeToString(type) })
+    if (depth > deps.shapeDepth || seen.has(type)) return named()
+    const inside = new Set([...seen, type])
+    const shape = (t: ts.Type) => shapeOf(checker, t, at, deps.counts.next(depth), inside)
+    const alias = type.aliasSymbol
+      ? { name: type.aliasSymbol.getName(), ...(type.aliasTypeArguments ? { args: type.aliasTypeArguments.map(shape) } : {}) }
+      : undefined
+    const withAlias = (s: TypeShape): TypeShape => (alias ? { ...s, alias } : s)
+    if (type.flags & (ts.TypeFlags.Boolean | ts.TypeFlags.String | ts.TypeFlags.Number | ts.TypeFlags.BigInt | ts.TypeFlags.Void | ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Never | ts.TypeFlags.Unknown | ts.TypeFlags.Any | ts.TypeFlags.ESSymbol)) {
+      return withAlias({ kind: TypeShapeKind.primitive, name: checker.typeToString(type) })
+    }
+    if (type.isLiteral() || type.flags & ts.TypeFlags.BooleanLiteral) return withAlias({ kind: TypeShapeKind.literal, name: checker.typeToString(type) })
+    if (type.isUnion()) return withAlias({ kind: TypeShapeKind.union, of: type.types.map(shape) })
+    if (type.isIntersection()) return withAlias({ kind: TypeShapeKind.intersection, of: type.types.map(shape) })
+    if (checker.isArrayType(type)) return withAlias({ kind: TypeShapeKind.array, of: checker.getTypeArguments(type as ts.TypeReference).map(shape) })
+    if (checker.isTupleType(type)) return withAlias({ kind: TypeShapeKind.tuple, of: checker.getTypeArguments(type as ts.TypeReference).map(shape) })
+    const members = checker.getPropertiesOfType(type)
+    const [signature] = checker.getSignaturesOfType(type, ts.SignatureKind.Call)
+    if (signature && deps.counts.isEmpty(members)) {
+      return withAlias({
+        kind: TypeShapeKind.function,
+        params: signature.getParameters().map((p) => shape(checker.getTypeOfSymbolAtLocation(p, at))),
+        returns: shape(signature.getReturnType()),
+      })
+    }
+    if (type.flags & ts.TypeFlags.Object) {
+      const index = checker.getIndexInfosOfType(type).map((i) => i.type)
+      const [held] = index
+      const optional = members.filter((m) => m.flags & ts.SymbolFlags.Optional).map((m) => m.getName())
+      const declared = !alias && type.symbol && !(type.symbol.flags & ts.SymbolFlags.TypeLiteral) ? { alias: { name: type.symbol.getName() } } : {}
+      return withAlias({
+        kind: TypeShapeKind.object,
+        members: Object.fromEntries(members.map((m) => [m.getName(), shape(checker.getTypeOfSymbolAtLocation(m, at))])),
+        ...(deps.counts.any(optional) ? { optional } : {}),
+        ...(held ? { index: shape(held) } : {}),
+        ...declared,
+      })
+    }
+    return named()
+  }
 
   /** The title of a module: a documentation comment on one line, at the very start of its file ("/** Trame · Engine *\/"). */
   const moduleTitleOf = (text: string): string | undefined => {
@@ -208,6 +261,8 @@ const body = (deps: Deps) => {
     const typeRoots = [...new Set([root, deps.running.engine].flatMap(above))]
       .map((d) => join(d, specifiers.packages, deps.libraries.typeRoots))
       .filter((d) => ts.sys.directoryExists(d))
+    // The options the program is read and checked with, as a tsconfig.json writes them (B3, since g162).
+    const compilerOptions: CompilerOptions = { ...options, typeRoots, paths }
     const checkKey = digest(JSON.stringify([ts.version, root, modules, extra, paths, options.types, typeRoots]))
     const readKey = digest(JSON.stringify([[ts.version, root, modules, paths]]))
     const keptReading = keptUnder<Reading, WrittenReading>(root, readKey, readReading)
@@ -215,29 +270,14 @@ const body = (deps: Deps) => {
     if (keptReading && keptCheck?.uses && keptCheck.referenced && keptCheck.textAsCode && keptCheck.reaches && keptCheck.forgedCommands && keptCheck.branches) {
       return { ...keptReading, ...keptCheck, uses: new Map(keptCheck.uses), referenced: new Map(keptCheck.referenced), reaches: new Map(keptCheck.reaches), branches: new Map(keptCheck.branches) }
     }
-    const program = ts.createProgram([...files, ...extra], {
-      target: ts.ScriptTarget.ES2022,
-      module: ts.ModuleKind.ESNext,
-      moduleResolution: ts.ModuleResolutionKind.Bundler,
-      strict: true,
-      noEmit: true,
-      skipLibCheck: true,
-      // Only the types of Node are global: no other package of types is loaded, which makes the check much faster.
-      types: [...options.types],
-      typeRoots,
-      paths,
-    })
+    // Only the types of Node are global: no other package of types is loaded, which makes the check much faster.
+    const program = ts.createProgram([...files, ...extra], ts.convertCompilerOptionsFromJson(compilerOptions, root).options)
     const reading = keptReading ?? readProgram(program, modules, root)
     if (!keptReading) keep(root, readKey, digestsOf(files), reading, writtenReading(reading))
-    const typeErrors = keptCheck?.typeErrors ?? ts.getPreEmitDiagnostics(program)
-      .filter((d) => d.category === ts.DiagnosticCategory.Error && (!d.file || !d.file.fileName.includes(specifiers.packages)))
-      .map((d) => {
-        const where = d.file && d.start !== undefined
-          ? reference(relative(root, d.file.fileName), lineNumber(d.file.getLineAndCharacterOfPosition(d.start).line))
-          : undefined
-        const [first] = ts.flattenDiagnosticMessageText(d.messageText, endOfLine).split(endOfLine)
-        return messages.typeError(first, where)
-      })
+    // The errors of the program, as the strategy the graph chooses finds them (B3, since g162).
+    const typeErrors = keptCheck?.typeErrors ?? deps.check.errors({ root, files: [...files, ...extra], options: compilerOptions })
+      .filter((e) => !e.file || !e.file.includes(specifiers.packages))
+      .map((e) => messages.typeError(e.message, e.file && e.line !== undefined ? reference(relative(root, e.file), e.line) : undefined))
     const quantityErrors = keptCheck?.quantityErrors ?? mixedQuantities(program, modules, root, reading.infos)
     const { uses, referenced } = keptCheck?.uses && keptCheck.referenced ? keptCheck : usesOf(program, exportedOf(program, modules))
     const textAsCode = keptCheck?.textAsCode ?? textAsCodeIn(program, root)
@@ -882,10 +922,12 @@ const body = (deps: Deps) => {
         const called = head(checker.getSignaturesOfType(checker.getTypeAtLocation(vd.name), ts.SignatureKind.Call))
         if (called) {
           const answer = called.getReturnType()
+          const params = called.getParameters().map((p) => checker.getTypeOfSymbolAtLocation(p, vd))
           info.signature = {
-            params: called.getParameters().map((p) => checker.typeToString(checker.getTypeOfSymbolAtLocation(p, vd))),
+            params: params.map((t) => checker.typeToString(t)),
             returns: checker.typeToString(answer),
             decides: (answer.flags & ts.TypeFlags.BooleanLike) !== zero,
+            shapes: { params: params.map((t) => shapeOf(checker, t, vd)), returns: shapeOf(checker, answer, vd) },
           }
         }
 
@@ -900,6 +942,7 @@ const body = (deps: Deps) => {
         const init = vd.initializer
         if (init && ts.isCallExpression(init)) {
           info.typeArgs = (init.typeArguments ?? []).map((t) => t.getText(sf))
+          info.typeShapes = (init.typeArguments ?? []).map((t) => shapeOf(checker, checker.getTypeAtLocation(t), t))
           // The members of the type it names first: a port's contract, whose methods its consumers may call.
           const named = head(init.typeArguments ?? [])
           // A type open to any name (an index signature) names no member: nothing to limit.

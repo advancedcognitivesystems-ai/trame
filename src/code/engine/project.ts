@@ -117,7 +117,23 @@ const body = (deps: Deps) => {
     }
   }
 
-  return { projectDirs, isHome, languageModule }
+  /**
+   * Where each name leads for the TypeScript compiler (since g162, the compiler's until then): each library's name to its
+   * sources as they are on disk, whatever link the import map goes through; the project's own name to its own sources;
+   * the language's names to its files where they are: through the link of the package, the compiler would read the
+   * kinds and the kernel a second time, under another path, and two kernels' types never match. What the engine reads a
+   * project with, and what trame manifest writes into its tsconfig.json.
+   */
+  function typeScriptPaths(root: string, dirs: ProjectDirs): Record<string, string[]> {
+    const { imports, separator, pattern } = deps.specifiers
+    const sources = deps.layout.sources
+    const paths: Record<string, string[]> = Object.fromEntries(dirs.libraries.map((lib) => [imports + lib.name + separator + pattern, [join(lib.root, sources, pattern)]]))
+    if (dirs.name !== undefined) paths[imports + dirs.name + separator + pattern] = [join(root, sources, pattern)]
+    for (const [name, module] of Object.entries(deps.names.modules)) paths[imports + deps.names.name + separator + name] = [join(deps.prelude.root, module)]
+    return paths
+  }
+
+  return { projectDirs, isHome, languageModule, typeScriptPaths }
 }
 
 export type Api = ReturnType<typeof body>

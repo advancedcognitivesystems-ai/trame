@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 10 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 11 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Access · Accounts
 
@@ -416,10 +416,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.46.1
+- Version: 0.47.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.46.1
+- Its path: ../../std/releases/0.47.0
 - Serves: Callers known
 
 ## Access · Product

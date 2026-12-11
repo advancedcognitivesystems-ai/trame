@@ -33,7 +33,7 @@
     "#judgment/*": "./libs/judgment/releases/0.5.0/src/*.ts",
     "#machine/*": "./libs/machine/releases/0.1.1/src/*.ts",
     "#signatures/*": "./libs/signatures/releases/0.2.0/src/*.ts",
-    "#std/*": "./std/releases/0.46.1/src/*.ts",
+    "#std/*": "./std/releases/0.47.0/src/*.ts",
     "#team/*": "./libs/team/releases/0.1.0/src/*.ts",
     "#trame/internal": "./trame/internal.ts",
     "#trame/kernel": "./trame/kernel.ts",

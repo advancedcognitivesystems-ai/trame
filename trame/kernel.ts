@@ -13,7 +13,7 @@ import type {
 import {
   OPEN_KEY, DateRole, FieldType, JsonMark, Openness, RuleState, Severity, Stage, Status, Outcome, Validity, ViewGroup,
   Moment, Origin, ClaimOutcome, ClaimSide, ResolutionOutcome, WireMode, LiteralKind, PipelineStage, ChangeWay,
-  PublicationState, type BranchClass, type BranchForm, type BranchTest, type BranchRun, type BranchRan,
+  PublicationState, type BranchClass, type BranchForm, type BranchTest, type BranchRun, type BranchRan, type TypeShapeKind,
 } from "./ir"
 
 export { Hole, patchLeaves, getPath, isFileBody, isNode, isPlain }
@@ -487,6 +487,28 @@ export interface Reach {
   where: string
 }
 
+/**
+ * A type as the compiler reads it, by its structure (B3, since g162): what two declarations are compared by, whatever
+ * names or order they write it with. A text is what TypeScript writes of it, for people.
+ */
+export interface TypeShape {
+  readonly kind: TypeShapeKind
+  /** A primitive's name (string, number…), a literal's value as written, the name of a type whose reading stops. */
+  readonly name?: string
+  /** What a union, an intersection or a tuple holds, in TypeScript's order; an array's element. */
+  readonly of?: readonly TypeShape[]
+  /** An object's members, by name, and those it may leave out. */
+  readonly members?: Readonly<Record<string, TypeShape>>
+  readonly optional?: readonly string[]
+  /** What an object holds under any key (an index signature): Record<string, T>. */
+  readonly index?: TypeShape
+  /** A function's parameters, in order, and its answer. */
+  readonly params?: readonly TypeShape[]
+  readonly returns?: TypeShape
+  /** The name it is written by (an alias, an interface: Record, Reservation), with its arguments. */
+  readonly alias?: { readonly name: string; readonly args?: readonly TypeShape[] }
+}
+
 /** What reading the source code knows about a node. */
 export interface StaticInfo {
   file: string
@@ -494,6 +516,8 @@ export interface StaticInfo {
   title?: string
   description?: string
   typeArgs: string[]
+  /** The type arguments of its declaration by their structure, in order (B3, since g162). */
+  typeShapes?: TypeShape[]
   args: string[]
   props: Record<string, string>
   refs: { target: string; prop?: string }[]
@@ -504,7 +528,13 @@ export interface StaticInfo {
    * How a node that is called is called (a rule, a function): the types of its arguments and of its answer, as the
    * compiler writes them, and whether that answer is true or false. Since g81.
    */
-  signature?: { params: string[]; returns: string; decides: boolean }
+  signature?: {
+    params: string[]
+    returns: string
+    decides: boolean
+    /** The same by their structure (B3, since g162). */
+    shapes?: { params: TypeShape[]; returns: TypeShape }
+  }
   /** The members of the type its declaration names first (a port's contract: its methods). Since g83. */
   members?: string[]
 }

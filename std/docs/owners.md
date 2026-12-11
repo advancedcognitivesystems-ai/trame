@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 10 December 2026, and what they own.*
+*What each person must decide, settle or watch on 11 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 375 |
+| trame | 0 | 0 | 1 | 377 |
 
 <a id="trame"></a>
 
@@ -12,8 +12,6 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `shipment-awaits` | To ship: The standard library is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The standard library](sdlc.md#TheLibrary) | trame |  |
 | warning | `port-unrealized` | No realization, in any environment | [Where a package comes from](tooling.md#PackageSources) | trame |  |
 
 ### Owns
@@ -77,6 +75,7 @@
 | [HTML markup](languages.md#HtmlMarkup) | Language | **held** |
 | [tree-sitter queries](languages.md#TreeSitterQueries) | Standard |  |
 | [TypeScript](languages.md#TypeScript) | Language | **held** |
+| [TypeScript's configuration of a project](languages.md#TypeScriptConfiguration) | Standard |  |
 | [TypeScript's libraries of types](languages.md#TypeScriptLibraries) | Standard |  |
 | [Globals that reach outside](languages.md#WorldGlobals) | Vocabulary |  |
 | [YAML](languages.md#Yaml) | Standard |  |
@@ -180,6 +179,7 @@
 | [Version 0.45.0](releases.md#R0_45_0) | Release |  |
 | [Version 0.46.0](releases.md#R0_46_0) | Release |  |
 | [Version 0.46.1](releases.md#R0_46_1) | Release |  |
+| [Version 0.47.0](releases.md#R0_47_0) | Release |  |
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
@@ -292,7 +292,7 @@
 | [Its decisions applied](sdlc.md#DecisionsApplied) | Obligation |  |
 | [Its functions verified](sdlc.md#FunctionsVerified) | Obligation |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
-| [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
+| [The next version](sdlc.md#NextVersion) | Shipment | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
@@ -300,7 +300,7 @@
 | [Its requirements held](sdlc.md#RequirementsServed) | Obligation |  |
 | [Its rules held](sdlc.md#RulesHeld) | Obligation |  |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
-| [The standard library](sdlc.md#TheLibrary) | Artefact | **unknown** |
+| [The standard library](sdlc.md#TheLibrary) | Artefact | **held** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Exit status](system.md#ExitStatus) | Standard |  |
 | [Node.js process arguments](system.md#NodeArguments) | Standard |  |

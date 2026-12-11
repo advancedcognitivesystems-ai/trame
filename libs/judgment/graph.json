@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10",
+  "generated": "2026-12-11",
   "nodes": [
     {
       "id": "effects.Commands",
@@ -1020,9 +1020,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.46.1",
+        "version": "0.47.0",
         "joins": "library",
-        "at": "../../std/releases/0.46.1"
+        "at": "../../std/releases/0.47.0"
       },
       "diagnostics": []
     },
@@ -1561,7 +1561,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:69",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1768,7 +1768,9 @@
           "taken.TakenFromTheLibraries"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The judgment is unknown"
+      ]
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -1874,7 +1876,7 @@
       "kind": "artifact",
       "title": "The judgment",
       "source": "src/sdlc.ts:27",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1882,9 +1884,11 @@
       },
       "result": {
         "path": "src",
-        "code": "064ea1e3"
+        "code": "41935552"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",

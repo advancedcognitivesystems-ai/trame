@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 10 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 11 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -174,6 +174,13 @@ Port · `TerminalLog`
 
 - Owner: trame
 - Declared effects: 
+
+### Type checking
+
+Port · `TypeChecking`
+
+- Owner: trame
+- Declared effects: read, process
 
 ### TypeScript compiler
 
@@ -1161,10 +1168,10 @@ Entry point · `WriteManifest` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: manifest }
-- Parameters: { exitStatus: std/system.ExitStatus, preparation: commands.Preparation, npm: std/system.NpmManifest, layout: conventions.Layout, project: engine.Project, specifiers: std/system.NodeModuleSpecifiers, reading: architecture.FileReading, writing: architecture.FileWriting, packages: std/tooling.PackageSources, names: conventions.LanguageNames, prelude: architecture.Prelude, pin: generations.EnginePin, values: std/algebra.ValueTypes, counts: std/algebra.Counts, paths: architecture.Paths, encodings: std/system.NodeEncodings, installs: architecture.PackageInstalls, lock: packages.NpmLockfile, file: std/text.TextFile, json: std/text.JsonFormatting, language: std/languages.TypeScript, terminal: architecture.Terminal, messages: messages.CommandMessages, currentProcess: architecture.Process, events: std/system.NodeEvents, line: conventions.TrameCommands, texts: std/algebra.Texts }
+- Parameters: { exitStatus: std/system.ExitStatus, preparation: commands.Preparation, npm: std/system.NpmManifest, layout: conventions.Layout, project: engine.Project, specifiers: std/system.NodeModuleSpecifiers, reading: architecture.FileReading, writing: architecture.FileWriting, packages: std/tooling.PackageSources, names: conventions.LanguageNames, prelude: architecture.Prelude, pin: generations.EnginePin, values: std/algebra.ValueTypes, counts: std/algebra.Counts, paths: architecture.Paths, encodings: std/system.NodeEncodings, installs: architecture.PackageInstalls, lock: packages.NpmLockfile, file: std/text.TextFile, json: std/text.JsonFormatting, language: std/languages.TypeScript, terminal: architecture.Terminal, messages: messages.CommandMessages, currentProcess: architecture.Process, events: std/system.NodeEvents, line: conventions.TrameCommands, texts: std/algebra.Texts, typeScript: engine.TypeScriptOptions, configuration: std/languages.TypeScriptConfiguration }
 - Serves: A single source of truth
 - Part of: Trame on the command line
-- Depends on: Preparation, Project layout, Project, File reading, File writing, The language's names, Prelude, The engine a project runs, Paths, Packages installed, npm's lockfile, Terminal, Messages of the commands, Process, Trame's commands
+- Depends on: Preparation, Project layout, Project, File reading, File writing, The language's names, Prelude, The engine a project runs, Paths, Packages installed, npm's lockfile, Terminal, Messages of the commands, Process, Trame's commands, Options of the static reading
 
 ## Trame · Conventions
 
@@ -1493,7 +1500,8 @@ Decision · `PageHistory`
 Decision · `TypeScriptOptions`
 
 - Decided by: trame
-- Value: { types: node }
+- Value: { target: ES2022, module: ESNext, moduleResolution: Bundler, strict: true, noEmit: true, skipLibCheck: true, types: node }
+- Rejected: Each project's own tsconfig.json, the engine would read a project otherwise than its editor, and a project could loosen what the engine checks; esModuleInterop, nothing the engine reads imports a module of CommonJS by default
 
 ### The laws are requirements
 
@@ -1540,9 +1548,9 @@ Function · `CompilationApi` · **held**
 Function · `Compiler` · **held**
 
 - Owner: trame
-- Parameters: { encodings: std/system.NodeEncodings, specifiers: std/system.NodeModuleSpecifiers, values: std/algebra.ValueTypes, layout: conventions.Layout, severityOrder: (rule), cycles: engine.Cycles, references: engine.References, positions: engine.Positions, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, analysis: engine.StaticAnalysis, project: engine.Project, graph: engine.GraphApi, wiring: engine.Wiring, drivers: languages.Drivers, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, fingerprints: engine.Fingerprints, checks: signatures/seals.SealChecks, engines: engine.EngineFingerprint, runs: architecture.KeptRuns, platform: judgment/effects.PlatformEffects, names: conventions.LanguageNames, packages: std/tooling.PackageSources, judged: engine.JudgedHarder, answeredByQueries: syntax.AnsweredByQueries, analyses: syntax.AnalysesOfTheEngine, captures: syntax.Captures, classing: branches.BranchClassing, code: branches.BranchesOfCode, coverage: architecture.CodeCoverage }
+- Parameters: { encodings: std/system.NodeEncodings, specifiers: std/system.NodeModuleSpecifiers, values: std/algebra.ValueTypes, layout: conventions.Layout, severityOrder: (rule), cycles: engine.Cycles, references: engine.References, positions: engine.Positions, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, analysis: engine.StaticAnalysis, project: engine.Project, graph: engine.GraphApi, wiring: engine.Wiring, drivers: languages.Drivers, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, fingerprints: engine.Fingerprints, checks: signatures/seals.SealChecks, engines: engine.EngineFingerprint, runs: architecture.KeptRuns, platform: judgment/effects.PlatformEffects, packages: std/tooling.PackageSources, judged: engine.JudgedHarder, answeredByQueries: syntax.AnsweredByQueries, analyses: syntax.AnalysesOfTheEngine, captures: syntax.Captures, classing: branches.BranchClassing, code: branches.BranchesOfCode, coverage: architecture.CodeCoverage }
 - Serves: A specification that runs
-- Depends on: Project layout, Sort problems by severity, Cycles, References, Positions, Module loader, File reading, Paths, Static reading, Project, Graph, Wiring, Drivers, Prelude, Messages of the compiler, Fingerprints, The fingerprint of an engine, Runs kept, The language's names, Judged harder, What a check answered by a query reads, What the engine's analyses answer, Captures, How a branch is classed, The branches of code, What the code ran
+- Depends on: Project layout, Sort problems by severity, Cycles, References, Positions, Module loader, File reading, Paths, Static reading, Project, Graph, Wiring, Drivers, Prelude, Messages of the compiler, Fingerprints, The fingerprint of an engine, Runs kept, Judged harder, What a check answered by a query reads, What the engine's analyses answer, Captures, How a branch is classed, The branches of code, What the code ran
 
 ### Cycles
 
@@ -1710,10 +1718,10 @@ Function · `ShipmentPipeline` · **held**
 Function · `StaticAnalysis` · **held**
 
 - Owner: trame
-- Parameters: { specifiers: std/system.NodeModuleSpecifiers, syntax: std/typescript.TypeScriptSyntax, references: engine.References, file: std/text.TextFile, options: engine.TypeScriptOptions, ts: architecture.TypeScriptCompiler, kept: architecture.KeptResults, runs: architecture.RunStore, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, paths: architecture.Paths, positions: engine.Positions, docComment: conventions.DocComment, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, textAsCode: std/ecmascript.TextAsCode, libraries: std/languages.TypeScriptLibraries, prelude: conventions.PreludeApi, running: architecture.Prelude }
-- Constants: { commandDepth: { value: 3, meaning: How deep the type of a cast is searched for a command: itself, a member or what a function gives, and one step further } }
+- Parameters: { specifiers: std/system.NodeModuleSpecifiers, syntax: std/typescript.TypeScriptSyntax, references: engine.References, file: std/text.TextFile, options: engine.TypeScriptOptions, ts: architecture.TypeScriptCompiler, check: architecture.TypeChecking, kept: architecture.KeptResults, runs: architecture.RunStore, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, paths: architecture.Paths, positions: engine.Positions, docComment: conventions.DocComment, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, textAsCode: std/ecmascript.TextAsCode, libraries: std/languages.TypeScriptLibraries, prelude: conventions.PreludeApi, running: architecture.Prelude }
+- Constants: { commandDepth: { value: 3, meaning: How deep the type of a cast is searched for a command: itself, a member or what a function gives, and one step further }, shapeDepth: { value: 4, meaning: How deep a type is read by its structure (B3): its members, theirs, and two steps further; deeper, it is named } }
 - Serves: A specification that runs
-- Depends on: References, Options of the static reading, TypeScript compiler, Results kept, Where runs are kept, Hashing, Paths, Positions, Documentation comment, Messages of the compiler, The prelude's public API, Prelude
+- Depends on: References, Options of the static reading, TypeScript compiler, Type checking, Results kept, Where runs are kept, Hashing, Paths, Positions, Documentation comment, Messages of the compiler, The prelude's public API, Prelude
 
 ### Views
 
@@ -2307,10 +2315,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.46.1
+- Version: 0.47.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.46.1
+- Its path: std/releases/0.47.0
 - Serves: A single source of truth
 
 ### tsx
@@ -2524,16 +2532,25 @@ Function · `StoppedClock` · **held**
 - Implements: Clock
 - Depends on: Day of the scenarios, Time of the scenarios
 
+### Checked by TypeScript 6
+
+Implementation · `CheckedByTypeScriptSix` · **unknown**
+
+- Owner: trame
+- Parameters: { ts: architecture.TypeScriptCompiler, positions: engine.Positions, file: std/text.TextFile }
+- Implements: Type checking
+- Depends on: TypeScript compiler, Positions
+
 ### System files, for reading
 
-Implementation · `DiskReading` · **held**
+Implementation · `DiskReading` · **unknown**
 
 - Owner: trame
 - Implements: File reading
 
 ### Trees on disk
 
-Implementation · `DiskTrees` · **held**
+Implementation · `DiskTrees` · **unknown**
 
 - Owner: trame
 - Parameters: { diff: std/text.UnifiedDiff, node: std/system.NodeCli, events: std/system.NodeEvents }
@@ -2541,7 +2558,7 @@ Implementation · `DiskTrees` · **held**
 
 ### System files, for writing
 
-Implementation · `DiskWriting` · **held**
+Implementation · `DiskWriting` · **unknown**
 
 - Owner: trame
 - Implements: File writing
@@ -2615,7 +2632,7 @@ Implementation · `NodePaths` · **held**
 
 ### Node process
 
-Implementation · `NodeProcess` · **held**
+Implementation · `NodeProcess` · **unknown**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, node: std/system.NodeCli, runner: platform.TypeScriptRunner, variables: conventions.TrameEnvironment, exit: std/system.ExitStatus, values: std/algebra.ValueTypes }
@@ -2624,7 +2641,7 @@ Implementation · `NodeProcess` · **held**
 
 ### Node programs
 
-Implementation · `NodePrograms` · **held**
+Implementation · `NodePrograms` · **unknown**
 
 - Owner: trame
 - Parameters: { node: std/system.NodeCli, runner: platform.TypeScriptRunner, events: std/system.NodeEvents }
@@ -2633,7 +2650,7 @@ Implementation · `NodePrograms` · **held**
 
 ### Node terminal
 
-Implementation · `NodeTerminal` · **held**
+Implementation · `NodeTerminal` · **unknown**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, exitStatus: std/system.ExitStatus, events: std/system.NodeEvents, posix: std/system.Posix, messages: messages.PlatformMessages }
@@ -2651,7 +2668,7 @@ Implementation · `NoInstallsInTest` · **held**
 
 ### npm installs
 
-Implementation · `NpmInstall` · **held**
+Implementation · `NpmInstall` · **unknown**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, node: std/system.NodeCli, events: std/system.NodeEvents, exitStatus: std/system.ExitStatus }
@@ -2659,7 +2676,7 @@ Implementation · `NpmInstall` · **held**
 
 ### npm's reports
 
-Implementation · `NpmReports` · **held**
+Implementation · `NpmReports` · **unknown**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, values: std/algebra.ValueTypes, counts: std/algebra.Counts, punctuation: documents/language.Punctuation }
@@ -2697,7 +2714,7 @@ Implementation · `RunsInTheProcess` · **held**
 
 ### Runs kept on disk
 
-Implementation · `RunsOnDisk` · **held**
+Implementation · `RunsOnDisk` · **unknown**
 
 - Owner: trame
 - Parameters: { layout: conventions.Layout, files: platform.EngineFiles, engines: engine.EngineFingerprint, scope: engine.KeptRunsScope, encodings: std/system.NodeEncodings }
@@ -2706,7 +2723,7 @@ Implementation · `RunsOnDisk` · **held**
 
 ### System clock
 
-Implementation · `SystemClock` · **held**
+Implementation · `SystemClock` · **unknown**
 
 - Owner: trame
 - Parameters: { iso: std/measures.Iso8601, environment: conventions.TrameEnvironment, sequences: std/algebra.Sequences }
@@ -2765,12 +2782,12 @@ Technical choice · `AmendmentsInPlace` · **held**
 
 ### The TypeScript compiler reads the declarations
 
-Technical choice · `CompilerReadsDeclarations` · **held**
+Technical choice · `CompilerReadsDeclarations` · **unknown**
 
 - Decided by: trame
 - Context: The static analysis needs what only types say: the type argument of a decision, the documentation comment of a declaration, the module a reference points to.
 - Rejected: tree-sitter alone, it sees the syntax, not the types
-- Chooses: TypeScript compiler
+- Chooses: TypeScript compiler, Checked by TypeScript 6
 - In: Local, Test
 - Serves: A technology is changed in one node
 
@@ -2838,7 +2855,7 @@ Technical choice · `MeasuredByV8` · **held**
 
 ### On a machine, Node.js reads, writes and runs
 
-Technical choice · `NodeMachine` · **held**
+Technical choice · `NodeMachine` · **unknown**
 
 - Decided by: trame
 - Context: What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.
@@ -2898,7 +2915,7 @@ Technical choice · `RunsKeptInTheProcess` · **held**
 
 ### On a machine, runs are kept on disk
 
-Technical choice · `RunsKeptOnDisk` · **held**
+Technical choice · `RunsKeptOnDisk` · **unknown**
 
 - Decided by: trame
 - Context: The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.
@@ -3227,7 +3244,7 @@ Architecture decision · `PreludeLayer` · **held**
 
 ### A run is kept while what it reads is as it was
 
-Architecture decision · `RunsKept` · **held**
+Architecture decision · `RunsKept` · **unknown**
 
 - Decided by: trame
 - Context: A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).
@@ -6392,7 +6409,7 @@ Role · `Maintainers`
 
 ### The candidate engine
 
-Artefact · `EngineCandidate` · **held**
+Artefact · `EngineCandidate` · **unknown**
 
 - Owner: trame
 - Path: out/local/trame-cli.ts
@@ -6444,7 +6461,7 @@ Artefact · `TheEngine` · **unknown**
 
 ### The candidate plays the laws
 
-Check · `CandidateKeepsTheLaws` · **held**
+Check · `CandidateKeepsTheLaws` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -6453,7 +6470,7 @@ Check · `CandidateKeepsTheLaws` · **held**
 
 ### The candidate runs on the machine
 
-Check · `CandidateRunsOnTheMachine` · **held**
+Check · `CandidateRunsOnTheMachine` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine

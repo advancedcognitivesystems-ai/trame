@@ -278,6 +278,7 @@ const body = () => ({
   packagePackages: () => "Packages",
   packageName: () => "Name",
   packageVersion: () => "Version",
+  packageInstalledAs: () => "Installed as",
   packageUrl: () => "In the registry",
   packageInstalled: () => "Installed",
   packageUses: () => "Uses",

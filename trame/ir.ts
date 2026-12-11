@@ -292,6 +292,17 @@ export type BodyCheck = ValueOf<typeof BodyCheck>
 export const BranchClass = { word: "word", rule: "rule", business: "business", decided: "decided", answer: "answer", internal: "internal" } as const
 export type BranchClass = ValueOf<typeof BranchClass>
 
+/**
+ * The forms of a type read by its structure (B3, since g162): a primitive (string, number…), a literal, a union, an
+ * intersection, an array, a tuple, an object and its members, a function and its parameters and answer, or a type named
+ * where its reading stops (too deep, or met again inside itself).
+ */
+export const TypeShapeKind = {
+  primitive: "primitive", literal: "literal", union: "union", intersection: "intersection", array: "array", tuple: "tuple",
+  object: "object", function: "function", named: "named",
+} as const
+export type TypeShapeKind = ValueOf<typeof TypeShapeKind>
+
 /** The forms a branch takes in a body (since g155): an if, a conditional expression, a switch, a logical operator outside a condition, a catch. */
 export const BranchForm = { if: "if", conditional: "conditional", switch: "switch", logical: "logical", catch: "catch" } as const
 export type BranchForm = ValueOf<typeof BranchForm>
@@ -525,7 +536,7 @@ export const PublicationState = { published: "published", changed: "changed", un
 export type PublicationState = (typeof PublicationState)[keyof typeof PublicationState]
 /** How an amendment is declared (since g85): the function that makes one, and the names of what it says. */
 export const AmendmentField = { facade: "amend", owner: "owner", why: "why", from: "from", until: "until", source: "source" } as const
-export const PackageField = { name: "packageName", version: "version", ceiling: "holdsBelow", prepare: "prepare", effects: "declaredEffects", joins: "joins", from: "from", at: "at" } as const
+export const PackageField = { name: "packageName", installedAs: "installedAs", version: "version", ceiling: "holdsBelow", prepare: "prepare", effects: "declaredEffects", joins: "joins", from: "from", at: "at" } as const
 /** How a package of Trame takes part in a graph (since g91): the language it is written in, a library whose nodes join it. */
 export const PackageJoins = { language: "language", library: "library" } as const
 export type PackageJoins = ValueOf<typeof PackageJoins>

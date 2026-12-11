@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10",
+  "generated": "2026-12-11",
   "nodes": [
     {
       "id": "keys.KeyedProject",
@@ -278,9 +278,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.46.1",
+        "version": "0.47.0",
         "joins": "library",
-        "at": "../../std/releases/0.46.1"
+        "at": "../../std/releases/0.47.0"
       },
       "diagnostics": []
     },
@@ -1064,7 +1064,7 @@
       },
       "result": {
         "path": "src",
-        "code": "23717d62"
+        "code": "616c0cf3"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

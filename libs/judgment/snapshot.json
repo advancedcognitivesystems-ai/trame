@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-10",
+  "at": "2026-12-11",
   "nodes": [
     {
       "id": "effects.Commands",
@@ -807,9 +807,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.46.1",
+        "version": "0.47.0",
         "joins": "library",
-        "at": "../../std/releases/0.46.1"
+        "at": "../../std/releases/0.47.0"
       }
     },
     {
@@ -1212,7 +1212,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1297,7 +1297,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The judgment",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",

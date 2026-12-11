@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 10 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 11 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Geometry · Angles
 
@@ -73,7 +73,7 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.46.1
+- Version: 0.47.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once

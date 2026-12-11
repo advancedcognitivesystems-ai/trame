@@ -733,3 +733,16 @@ export const R0_46_1 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.47.0
+ */
+export const R0_47_0 = release({
+  owner: "trame",
+  version: "0.47.0",
+  date: "2026-12-11",
+  what: "npm's alias in a manifest (a package installed under another name), and TypeScript's configuration of a project (tsconfig.json), for B3",
+  fingerprint: "ff90705952e2ccc2",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

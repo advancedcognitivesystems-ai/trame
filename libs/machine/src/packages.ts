@@ -16,7 +16,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "16
  * The library the questions are written with: its extension point MachineNeeds, which they realize, and what it says
  * of the platform and of Git.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.46.1", joins: "library", at: "../../std/releases/0.46.1", serves: [AskedOnce] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.47.0", joins: "library", at: "../../std/releases/0.47.0", serves: [AskedOnce] })
 
 /**
  * The library of continuous integration

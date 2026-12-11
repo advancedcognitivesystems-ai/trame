@@ -8,9 +8,9 @@ import { fn } from "../kinds/function"
 import { binding } from "../kinds/binding"
 import { extensionPoint } from "../kinds/port"
 import { adr } from "../kinds/adr"
-import { Prelude, FileReading, FileWriting, Paths, ModuleLoader, TypeScriptCompiler, SyntaxTrees, Hashing, KeptResults, Process, Terminal, Clock, Bundler, CommandLine, WriteLog, TerminalLog, ProcessLog, Programs, FileTrees, PackageReports, PackageInstalls, Local, Test, Browser, RunStore, AmendmentPlace, CodeCoverage } from "./architecture"
+import { Prelude, FileReading, FileWriting, Paths, ModuleLoader, TypeScriptCompiler, TypeChecking, SyntaxTrees, Hashing, KeptResults, Process, Terminal, Clock, Bundler, CommandLine, WriteLog, TerminalLog, ProcessLog, Programs, FileTrees, PackageReports, PackageInstalls, Local, Test, Browser, RunStore, AmendmentPlace, CodeCoverage } from "./architecture"
 import { TypeScriptSyntax, DocBlock, ExportDeclaration, ConstDeclaration, Call, ObjectLiteral, Property, StringLiteral, InlineArray, NamedImport } from "#std/typescript"
-import { EngineFingerprint, KeptRunsScope, ProjectRuns } from "./engine"
+import { EngineFingerprint, KeptRunsScope, ProjectRuns, Positions } from "./engine"
 import { PageLoading } from "#std/platform"
 import { PackageSources, PackageOrigins, type PackageSource } from "#std/tooling"
 import { Http } from "#std/web"
@@ -105,6 +105,17 @@ export const RealTypeScript = implementation({
   owner: "trame", implements: [TypeScriptCompiler],
   packages: [TypeScriptPackage, NodeTypes],
   body: code.file("./code/platform/typescript.ts"),
+})
+
+/**
+ * Checked by TypeScript 6
+ * The program the files make, read with the options the engine decides, checked in the engine's process by the
+ * compiler that reads the declarations: its errors, each with its first line of text and its place.
+ */
+export const CheckedByTypeScriptSix = implementation({
+  owner: "trame", implements: [TypeChecking],
+  deps: { ts: TypeScriptCompiler, positions: Positions, file: TextFile },
+  body: code.file("./code/platform/checked-by-typescript-six.ts"),
 })
 
 /**
@@ -523,7 +534,7 @@ export const TsxRuns = binding({
  */
 export const CompilerReadsDeclarations = binding({
   owner: "trame",
-  chooses: [RealTypeScript],
+  chooses: [RealTypeScript, CheckedByTypeScriptSix],
   environments: [Local, Test],
   follows: [Adapter],
   serves: [ReplaceableTechnology],

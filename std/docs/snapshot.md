@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 10 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 11 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Standard library · Access
 
@@ -501,6 +501,16 @@ Standard · `TreeSitterQueries`
 - Address: https://tree-sitter.github.io/tree-sitter/using-parsers/queries/3-predicates-and-directives.html
 - Named in code blocks: scheme
 - Constants: { eq: { value: #eq?, meaning: The capture's text equals a string, or another capture's text }, notEq: { value: #not-eq?, meaning: The capture's text differs from a string, or from another capture's text }, anyEq: { value: #any-eq?, meaning: One of the quantified capture's nodes equals the string }, anyNotEq: { value: #any-not-eq?, meaning: One of the quantified capture's nodes differs from the string }, match: { value: #match?, meaning: The capture's text matches a regular expression }, notMatch: { value: #not-match?, meaning: The capture's text does not match a regular expression }, anyMatch: { value: #any-match?, meaning: One of the quantified capture's nodes matches the regular expression }, anyNotMatch: { value: #any-not-match?, meaning: One of the quantified capture's nodes does not match the regular expression }, anyOf: { value: #any-of?, meaning: The capture's text is one of the strings that follow }, notAnyOf: { value: #not-any-of?, meaning: The capture's text is none of the strings that follow }, is: { value: #is?, meaning: Asserts a property of the match (kept aside for the reader) }, isNot: { value: #is-not?, meaning: Refutes a property of the match (kept aside for the reader) }, set: { value: #set!, meaning: Sets a property on the match: a directive, not a filter } }
+
+### TypeScript's configuration of a project
+
+Standard · `TypeScriptConfiguration`
+
+- Maintained by: trame
+- Source: TypeScript, What is a tsconfig.json (compilerOptions, include, files)
+- Address: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html
+- Constants: { file: { value: tsconfig.json, meaning: Its name, in the project's directory }, options: { value: compilerOptions, meaning: The compiler's options }, include: { value: include, meaning: The directories and files it reads, from the project's directory }, files: { value: files, meaning: The files it reads, named one by one } }
+- Serves: A published value is cited, not copied
 
 ### TypeScript's libraries of types
 
@@ -1816,6 +1826,18 @@ Release · `R0_46_1`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.47.0
+
+Release · `R0_47_0`
+
+- Released by: trame
+- Version: 0.47.0
+- Released on: 2026-12-11
+- What changes: npm's alias in a manifest (a package installed under another name), and TypeScript's configuration of a project (tsconfig.json), for B3
+- Fingerprint: ff90705952e2ccc2
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.5.0
 
 Release · `R0_5_0`
@@ -2829,7 +2851,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The standard library
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -2837,7 +2859,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -3000,7 +3022,7 @@ Standard · `NpmManifest`
 - Maintained by: trame
 - Source: npm documentation: package.json (dependencies); Node.js documentation, Packages: "imports"
 - Address: https://docs.npmjs.com/cli/configuring-npm/package-json#dependencies
-- Constants: { dependencies: { value: dependencies, meaning: The packages the project needs to run, by name, each at its version }, imports: { value: imports, meaning: The package's import map: each specifier opened by # and where it leads }, type: { value: type, meaning: How Node.js reads the package's files of JavaScript and TypeScript: as ES modules, or as CommonJS when it is absent }, module: { value: module, meaning: The value of type that reads them as ES modules } }
+- Constants: { dependencies: { value: dependencies, meaning: The packages the project needs to run, by name, each at its version }, imports: { value: imports, meaning: The package's import map: each specifier opened by # and where it leads }, type: { value: type, meaning: How Node.js reads the package's files of JavaScript and TypeScript: as ES modules, or as CommonJS when it is absent }, module: { value: module, meaning: The value of type that reads them as ES modules }, alias: { value: npm:, meaning: Before a package and its version, in place of a version: the package installed under the name of the dependency (std 0.47.0) }, at: { value: @, meaning: Between a package and its version, after npm: } }
 - Serves: A published value is cited, not copied
 
 ### POSIX signals and errors

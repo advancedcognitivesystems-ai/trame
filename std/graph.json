@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10",
+  "generated": "2026-12-11",
   "nodes": [
     {
       "id": "access.Anyone",
@@ -1900,7 +1900,7 @@
       "id": "languages.BashScripts",
       "kind": "standard",
       "title": "Bash scripts",
-      "source": "src/languages.ts:448",
+      "source": "src/languages.ts:466",
       "fields": {
         "owner": "trame",
         "source": "GNU Bash Reference Manual (5.2): § 3.1.2 Quoting, § 3.2.5 Compound Commands (subshell), § 3.5.3 Shell Parameter Expansion (${parameter:?word}), § 4.3.1 The Set Builtin; env(1) for the #! line",
@@ -1978,7 +1978,7 @@
       "id": "languages.BashScriptsRead",
       "kind": "language",
       "title": "Bash",
-      "source": "src/languages.ts:534",
+      "source": "src/languages.ts:552",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2706,7 +2706,7 @@
       "id": "languages.TypeScript",
       "kind": "language",
       "title": "TypeScript",
-      "source": "src/languages.ts:244",
+      "source": "src/languages.ts:262",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3216,6 +3216,36 @@
       "diagnostics": []
     },
     {
+      "id": "languages.TypeScriptConfiguration",
+      "kind": "standard",
+      "title": "TypeScript's configuration of a project",
+      "source": "src/languages.ts:217",
+      "fields": {
+        "owner": "trame",
+        "source": "TypeScript, What is a tsconfig.json (compilerOptions, include, files)",
+        "url": "https://www.typescriptlang.org/docs/handbook/tsconfig-json.html",
+        "constants": {
+          "file": {
+            "value": "tsconfig.json",
+            "meaning": "Its name, in the project's directory"
+          },
+          "options": {
+            "value": "compilerOptions",
+            "meaning": "The compiler's options"
+          },
+          "include": {
+            "value": "include",
+            "meaning": "The directories and files it reads, from the project's directory"
+          },
+          "files": {
+            "value": "files",
+            "meaning": "The files it reads, named one by one"
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "languages.TypeScriptLibraries",
       "kind": "standard",
       "title": "TypeScript's libraries of types",
@@ -3241,7 +3271,7 @@
       "id": "languages.WorldGlobals",
       "kind": "vocabulary",
       "title": "Globals that reach outside",
-      "source": "src/languages.ts:217",
+      "source": "src/languages.ts:235",
       "fields": {
         "owner": "trame",
         "words": {
@@ -3268,7 +3298,7 @@
       "id": "languages.Yaml",
       "kind": "standard",
       "title": "YAML",
-      "source": "src/languages.ts:427",
+      "source": "src/languages.ts:445",
       "fields": {
         "owner": "trame",
         "source": "YAML Ain't Markup Language, version 1.2.2 (2021): § 5.4 line breaks, § 6.6 comments, § 8.1.2 literal style, § 8.2.1 block sequences, § 8.2.2 block mappings",
@@ -3306,7 +3336,7 @@
       "id": "languages.YamlDocuments",
       "kind": "language",
       "title": "YAML documents",
-      "source": "src/languages.ts:479",
+      "source": "src/languages.ts:497",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4961,6 +4991,21 @@
         "date": "2026-12-10",
         "what": "HTML: where a link opens (target, _blank)",
         "fingerprint": "976781c9c7a1f4ae",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_47_0",
+      "kind": "release",
+      "title": "Version 0.47.0",
+      "source": "src/releases.ts:740",
+      "fields": {
+        "owner": "trame",
+        "version": "0.47.0",
+        "date": "2026-12-11",
+        "what": "npm's alias in a manifest (a package installed under another name), and TypeScript's configuration of a project (tsconfig.json), for B3",
+        "fingerprint": "ff90705952e2ccc2",
         "language": "shared"
       },
       "diagnostics": []
@@ -7945,7 +7990,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:92",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -8229,6 +8274,7 @@
           "languages.HtmlMarkup",
           "languages.TreeSitterQueries",
           "languages.TypeScript",
+          "languages.TypeScriptConfiguration",
           "languages.TypeScriptLibraries",
           "languages.WorldGlobals",
           "languages.Yaml",
@@ -8492,9 +8538,7 @@
           "web.WebSpeechApi"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The standard library is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -8610,7 +8654,7 @@
       "kind": "artifact",
       "title": "The standard library",
       "source": "src/sdlc.ts:27",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -8618,11 +8662,9 @@
       },
       "result": {
         "path": "src",
-        "code": "fe61063c"
+        "code": "f6444474"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -8911,6 +8953,14 @@
           "module": {
             "value": "module",
             "meaning": "The value of type that reads them as ES modules"
+          },
+          "alias": {
+            "value": "npm:",
+            "meaning": "Before a package and its version, in place of a version: the package installed under the name of the dependency (std 0.47.0)"
+          },
+          "at": {
+            "value": "@",
+            "meaning": "Between a package and its version, after npm:"
           }
         }
       },
@@ -12354,6 +12404,11 @@
       "kind": "globals"
     },
     {
+      "from": "languages.TypeScriptConfiguration",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
       "from": "languages.TypeScriptLibraries",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -14375,6 +14430,46 @@
     },
     {
       "from": "releases.R0_46_1",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_47_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_47_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_47_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_47_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_47_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_47_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_47_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_47_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

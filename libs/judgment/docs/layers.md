@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 10 December 2026, ordered by distance to the goals.*
+*The graph in force on 11 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -91,14 +91,14 @@ flowchart TB
     n67["Its code verified<br/><small>Obligation</small>"]:::neutral
     n68["Its decisions applied<br/><small>Obligation</small>"]:::neutral
     n69["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n70["The next version<br/><small>Shipment</small>"]:::held
+    n70["The next version<br/><small>Shipment</small>"]:::unknown
     n71["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n72["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n73["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
     n74["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n75["Its requirements held<br/><small>Obligation</small>"]:::neutral
     n76["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n77["The judgment<br/><small>Artefact</small>"]:::held
+    n77["The judgment<br/><small>Artefact</small>"]:::unknown
     n78["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Judgment · What it takes"]

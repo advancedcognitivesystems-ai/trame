@@ -504,6 +504,7 @@ export const CommandMessages = catalog({
     lockfileFollows: (file: string) => `the packages installed, so that ${file} says what the graph names`,
     lockfileNotWritten: (file: string) => `the installer failed: ${file} does not say what the graph names`,
     librariesNamed: (libraries: number, file: string) => `${plural(libraries, { one: "library", other: "libraries" })} named in the import map of ${file}`,
+    typeScriptConfigured: (file: string) => `the options and the names of TypeScript, as the engine reads the project · written: ${file}`,
     deliveryRefusedForErrors: (errors: number) => `delivery refused: the graph holds ${plural(errors, { one: "error", other: "errors" })} (trame build lists them)`,
     noDelivery: (name: string | undefined, known: string[]) =>
       name ? `No delivery named ${name}${known.length ? `: ${known.join(", ")}` : ""}` : "The graph declares no delivery (kind delivery)",

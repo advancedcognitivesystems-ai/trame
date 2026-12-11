@@ -13,6 +13,8 @@ import type { FileReading, FileWriting, Layout, PackageInstalls, Paths, Prelude,
 import type { NpmLockfile } from "../../packages"
 import type { CommandMessages } from "../../messages"
 import type { NodeEncodings, NodeEvents, NodeModuleSpecifiers, NpmManifest } from "#std/system"
+import type { TypeScriptConfiguration } from "#std/languages"
+import type { TypeScriptOptions } from "../../engine"
 import type { Texts } from "#std/algebra"
 import type { TrameCommands } from "../../conventions"
 import type { TextFile } from "#std/text"
@@ -57,6 +59,9 @@ export interface Deps {
   events: ProvidedBy<typeof NodeEvents>
   line: ProvidedBy<typeof TrameCommands>
   texts: ProvidedBy<typeof Texts>
+  /** The options the engine reads and checks a project with (since g162), which its tsconfig.json says to an editor. */
+  typeScript: ProvidedBy<typeof TypeScriptOptions>
+  configuration: ProvidedBy<typeof TypeScriptConfiguration>
 }
 
 const body = (deps: Deps): Handler => async (req) => {
@@ -97,6 +102,26 @@ const body = (deps: Deps): Handler => async (req) => {
     imports[specifiers.imports + names.name + specifiers.separator + name] = specifiers.current + asSpecifier(join(language, module)) + extension
   }
   manifest[npm.imports] = Object.fromEntries(Object.entries(imports).sort(([a], [b]) => a.localeCompare(b)))
+  // TypeScript's configuration of the project (since g162): the options the engine decides, and where each name leads as
+  // the engine leads it, from the project's directory; what it reads: its sources, and the kinds, the views and the
+  // prelude it carries. An editor then reads the project as the engine does.
+  const { relative } = deps.paths
+  const fromRoot = (path: string) => {
+    const r = asSpecifier(relative(o.root, path))
+    return r.startsWith(specifiers.parent) ? r : specifiers.current + r
+  }
+  const within = (path: string) => !relative(o.root, path).startsWith(specifiers.parent)
+  const leads = deps.project.typeScriptPaths(o.root, dirs)
+  const carried = [...dirs.kinds, ...dirs.views, ...(deps.project.isHome(o.root) ? [deps.paths.dirname(deps.prelude.path)] : [])].filter(within).map((d) => asSpecifier(relative(o.root, d)))
+  const configured = JSON.stringify({
+    [deps.configuration.options]: { ...deps.typeScript, paths: Object.fromEntries(Object.entries(leads).map(([name, to]) => [name, to.map(fromRoot)])) },
+    [deps.configuration.include]: [...new Set([layout.sources, ...carried])],
+  }, undefined, deps.json.indentation) + deps.file.endOfLine
+  const tsconfig = join(o.root, deps.configuration.file)
+  if (!deps.reading.existsSync(tsconfig) || deps.reading.readFileSync(tsconfig, deps.encodings.utf8) !== configured) {
+    deps.writing.writeFileSync(tsconfig, configured)
+    deps.terminal.write(deps.messages.typeScriptConfigured(deps.configuration.file))
+  }
   // A Trame project is written in ES modules: without it, Node.js would read the files of a release as CommonJS.
   manifest[npm.type] ??= npm.module
   write(manifest)
@@ -151,7 +176,13 @@ const body = (deps: Deps): Handler => async (req) => {
   const all = c.libraries.flatMap((lib) => lib.nodes.map((n) => c.graph.view(n)))
   const versions = [...comp.all(KindName.package).nodes(), ...all.filter((v) => v.kind === KindName.package)]
     .filter((v) => text(v, PackageField.joins) === undefined)
-    .map((v): [string, string] => [String(v.field(PackageField.name)), String(v.field(PackageField.version))])
+    .map((v): [string, string] => {
+      // A package installed under another name beside another version of it (since g162): npm's alias names both.
+      const as = text(v, PackageField.installedAs)
+      const name = String(v.field(PackageField.name))
+      const version = String(v.field(PackageField.version))
+      return as === undefined ? [name, version] : [as, deps.texts.concat([npm.alias, name, npm.at, version])]
+    })
     .sort(([a], [b]) => a.localeCompare(b))
   write({ ...read(), [npm.dependencies]: Object.fromEntries(versions) })
   deps.terminal.write(deps.messages.manifestWritten(versions.length, layout.manifest))

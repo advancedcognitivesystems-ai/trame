@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 10 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 11 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Signatures · Scenarios of the keys
 
@@ -180,9 +180,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.46.1
+- Version: 0.47.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.46.1
+- Its path: ../../std/releases/0.47.0
 - Serves: Versions that hold
 
 ## Signatures · Product

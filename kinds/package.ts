@@ -10,6 +10,8 @@ const fields = {
   owner: field.owner(),
   [PackageField.name]: field.text(say.packageName()),
   [PackageField.version]: field.text(say.packageVersion()),
+  /** The name it is installed under, beside another version of the same package (npm's alias, since g162). */
+  [PackageField.installedAs]: optional(field.text(say.packageInstalledAs())),
   url: optional(field.text(say.packageUrl())),
   [PackageField.ceiling]: optional(field.text(say.packageHoldsBelow())),
   because: optional(field.text(say.packageBecause())),
@@ -43,6 +45,9 @@ const optionalText = (self: View, name: string, lib: Lib): string | undefined =>
   return lib.values.isText(x) ? x : undefined
 }
 
+/** The name a package is installed under: its own, or the one it is installed as beside another version of it. */
+const installedName = (self: View, lib: Lib): string => optionalText(self, F.installedAs, lib) ?? textOf(self, F.packageName, lib)
+
 /**
  * A package the code depends on: its name in the registry and the version the project installs. Its version is checked
  * against the project's lockfile; the registry's reports (trame audit) reach it as evidence, dated: its known
@@ -73,7 +78,7 @@ const kind = defineKind({
       const name = textOf(self, F.packageName, g.lib)
       return named !== undefined && newest !== undefined ? [hole.warning(HoleCode.packageNewer, say.packageNewerVersion(name, named, newest), self.owner)] : []
     }
-    const name = textOf(self, F.packageName, g.lib)
+    const name = installedName(self, g.lib)
     const version = textOf(self, F.version, g.lib)
     const installed = g.installed?.(name)
     const out = []
@@ -99,7 +104,7 @@ const kind = defineKind({
     if (optionalText(self, F.joins, g.lib) !== undefined) return undefined
     const audit = last(self, PackageReport.audit, g.lib)
     if (!audit) return Status.unknown
-    const installed = g.installed?.(textOf(self, F.packageName, g.lib))
+    const installed = g.installed?.(installedName(self, g.lib))
     if (audit.value > g.lib.counts.zero || (g.installed && installed !== textOf(self, F.version, g.lib))) return Status.violated
     return Status.held
   },
@@ -107,7 +112,8 @@ const kind = defineKind({
   render(self, g) {
     const { counts } = g.lib
     const name = textOf(self, F.packageName, g.lib)
-    const installed = g.installed?.(name)
+    const installedAs = optionalText(self, F.installedAs, g.lib)
+    const installed = g.installed?.(installedName(self, g.lib))
     const audit = last(self, PackageReport.audit, g.lib)
     const outdated = last(self, PackageReport.outdated, g.lib)
     const ceiling = optionalText(self, F.holdsBelow, g.lib)
@@ -117,7 +123,8 @@ const kind = defineKind({
       doc.facts([
         { label: say.packageName(), value: say.packageNamed(doc.ident(name), optionalText(self, F.url, g.lib)) },
         { label: say.packageVersion(), value: [doc.ident(textOf(self, F.version, g.lib))] },
-        { label: say.packageInstalled(), value: [installed !== undefined ? doc.ident(installed) : g.installed ? say.packageNotInstalled(name) : say.packageNotRead()] },
+        ...(installedAs !== undefined ? [{ label: say.packageInstalledAs(), value: [doc.ident(installedAs)] }] : []),
+        { label: say.packageInstalled(), value: [installed !== undefined ? doc.ident(installed) : g.installed ? say.packageNotInstalled(installedName(self, g.lib)) : say.packageNotRead()] },
         { label: say.packageAudit(), value: reported(audit, audit && audit.value > counts.zero ? audit.note ?? String(audit.value) : say.packageNone()) },
         { label: say.packageOutdated(), value: reported(outdated, outdated?.note || say.packageUpToDate()) },
         ...(ceiling !== undefined ? [{ label: say.packageHoldsBelow(), value: say.packageHeldBelow(doc.ident(ceiling), optionalText(self, F.because, g.lib)) }] : []),
