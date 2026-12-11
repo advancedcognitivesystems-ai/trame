@@ -567,7 +567,7 @@
       "id": "obligations.AppliedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the decisions applied",
-      "source": "src/obligations.ts:416",
+      "source": "src/obligations.ts:435",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -606,7 +606,7 @@
       "id": "obligations.CheckedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the artefacts checked",
-      "source": "src/obligations.ts:435",
+      "source": "src/obligations.ts:454",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -658,7 +658,7 @@
       "id": "obligations.IdentifiedCriteria",
       "kind": "acceptance",
       "title": "Criteria of who calls",
-      "source": "src/obligations.ts:301",
+      "source": "src/obligations.ts:317",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -692,7 +692,7 @@
       "id": "obligations.PartPublished",
       "kind": "requirement",
       "title": "Whether a project publishes a part",
-      "source": "src/obligations.ts:209",
+      "source": "src/obligations.ts:225",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -704,7 +704,7 @@
       "id": "obligations.PartPublishedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the parts a project publishes",
-      "source": "src/obligations.ts:348",
+      "source": "src/obligations.ts:364",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -726,6 +726,10 @@
         {
           "name": "A kind not named publishes nothing",
           "status": "passed"
+        },
+        {
+          "name": "What is stated and recorded is published, a decision's value and a catalog's words are not",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -734,7 +738,7 @@
       "id": "obligations.Preceded",
       "kind": "requirement",
       "title": "The artefacts a shipment ships were shipped first by those that precede it",
-      "source": "src/obligations.ts:247",
+      "source": "src/obligations.ts:263",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -746,7 +750,7 @@
       "id": "obligations.PrecededCriteria",
       "kind": "acceptance",
       "title": "Criteria of the stages",
-      "source": "src/obligations.ts:362",
+      "source": "src/obligations.ts:381",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -772,7 +776,7 @@
       "id": "obligations.Published",
       "kind": "requirement",
       "title": "What people decided is published",
-      "source": "src/obligations.ts:227",
+      "source": "src/obligations.ts:243",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -787,7 +791,7 @@
       "id": "obligations.PublishedCriteria",
       "kind": "acceptance",
       "title": "Criteria of what is published",
-      "source": "src/obligations.ts:327",
+      "source": "src/obligations.ts:343",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -844,7 +848,7 @@
       "id": "obligations.ReviewedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the data reviewed",
-      "source": "src/obligations.ts:425",
+      "source": "src/obligations.ts:444",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -878,7 +882,7 @@
       "id": "obligations.RuledCriteria",
       "kind": "acceptance",
       "title": "Criteria of the rules held",
-      "source": "src/obligations.ts:449",
+      "source": "src/obligations.ts:468",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -908,7 +912,7 @@
       "id": "obligations.SafeCriteria",
       "kind": "acceptance",
       "title": "Criteria of the packages safe",
-      "source": "src/obligations.ts:458",
+      "source": "src/obligations.ts:477",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -938,7 +942,7 @@
       "id": "obligations.ServedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the product served",
-      "source": "src/obligations.ts:401",
+      "source": "src/obligations.ts:420",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -979,7 +983,7 @@
       "id": "obligations.VerifiedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the code verified",
-      "source": "src/obligations.ts:376",
+      "source": "src/obligations.ts:395",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1643,7 +1647,7 @@
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
-      "source": "src/sdlc.ts:101",
+      "source": "src/sdlc.ts:111",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1660,7 +1664,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "source": "src/sdlc.ts:69",
+      "source": "src/sdlc.ts:79",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1867,6 +1871,7 @@
           "sdlc.PullRequestWorkflow",
           "sdlc.RequirementsServed",
           "sdlc.RunnersWritten",
+          "sdlc.StatementsPublished",
           "sdlc.VersionMode",
           "taken.Browser",
           "taken.CommandsTaken",
@@ -1883,7 +1888,7 @@
       "id": "sdlc.OurWayOfMerging",
       "kind": "binding",
       "title": "Merged once it holds, unless people decided",
-      "source": "src/sdlc.ts:95",
+      "source": "src/sdlc.ts:105",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -1904,7 +1909,7 @@
       "id": "sdlc.PullRequestsOnGitHub",
       "kind": "decision",
       "title": "How a pull request is checked on GitHub",
-      "source": "src/sdlc.ts:77",
+      "source": "src/sdlc.ts:87",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1935,7 +1940,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:118",
+      "source": "src/sdlc.ts:128",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1962,7 +1967,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:132",
+      "source": "src/sdlc.ts:142",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1979,6 +1984,41 @@
       "diagnostics": []
     },
     {
+      "id": "sdlc.StatementsPublished",
+      "kind": "obligation",
+      "title": "What it states, published",
+      "source": "src/sdlc.ts:63",
+      "fields": {
+        "owner": "trame",
+        "params": {
+          "parts": {
+            "goal": true,
+            "adr": true,
+            "assumption": true,
+            "requirement": [
+              "statement"
+            ],
+            "slo": [
+              "statement"
+            ],
+            "decision": [
+              "statement",
+              "rejected"
+            ],
+            "standard": true,
+            "quantity": true,
+            "actor": true,
+            "role": true,
+            "amendment": true,
+            "repeal": true,
+            "approval": true
+          }
+        },
+        "gaps": "error"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The judgment",
@@ -1991,7 +2031,7 @@
       },
       "result": {
         "path": "src",
-        "code": "d7b28f6a"
+        "code": "e07c4e4e"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -2001,7 +2041,7 @@
       "id": "sdlc.VersionMode",
       "kind": "policy",
       "title": "How a version is made",
-      "source": "src/sdlc.ts:62",
+      "source": "src/sdlc.ts:72",
       "fields": {
         "owner": "trame"
       },
@@ -2765,6 +2805,16 @@
       "kind": "ships"
     },
     {
+      "from": "sdlc.StatementsPublished",
+      "to": "obligations.Published",
+      "kind": "applies"
+    },
+    {
+      "from": "sdlc.StatementsPublished",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "sdlc.VersionMode",
       "to": "sdlc.CodeVerified",
       "kind": "obligations"
@@ -2782,6 +2832,11 @@
     {
       "from": "sdlc.VersionMode",
       "to": "sdlc.PackagesSafe",
+      "kind": "obligations"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.StatementsPublished",
       "kind": "obligations"
     },
     {

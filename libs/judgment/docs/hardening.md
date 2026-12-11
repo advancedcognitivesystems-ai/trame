@@ -35,7 +35,7 @@ The operations are written in `./code/hardening/raising.ts`.
 
 ### A project judges harder than the language, never softer
 
-`HarderNeverSofter` · `src/hardening.ts:113` · status: **held**
+`HarderNeverSofter` · `src/hardening.ts:113` · status: **held** · published
 
 A project raises the problems the language judges (a warning it will not leave, by its code), by a strategy of its own; the engine keeps the harder severity whatever the strategy answers.
 

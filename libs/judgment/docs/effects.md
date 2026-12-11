@@ -43,7 +43,7 @@ What code may do to the world, in one vocabulary: a port declares what each of i
 
 ### What the platform may do
 
-`PlatformEffects` · `src/effects.ts:59`
+`PlatformEffects` · `src/effects.ts:59` · published
 
 How Trame reads the documentation of Node.js (its modules), of the browsers (WHATWG, W3C: their globals) and of ECMA-262 (Math.random, Date.now, a date made of the current instant): what each module, each of its exports, each global may do, in the words of the vocabulary of effects. An implementation may do what the modules and the globals it reaches may do, and no more than its ports promise; one it reaches that nobody describes here, nor as a package of the graph, cannot be promised anything.
 

@@ -700,12 +700,21 @@ Obligation · `RequirementsServed`
 - Applies the family: The product a shipment serves holds
 - Serves: Versions that hold
 
+### What it states, published
+
+Obligation · `StatementsPublished`
+
+- Owner: trame
+- A gap weighs: error
+- Applies the family: What people decided is published
+- Serves: Versions that hold
+
 ### How a version is made
 
 Policy · `VersionMode`
 
 - Owner: trame
-- Its obligations: Its code verified, Its requirements held, Its decisions applied, Its packages safe
+- Its obligations: Its code verified, Its requirements held, Its decisions applied, Its packages safe, What it states, published
 
 ## Judgment · What it takes
 

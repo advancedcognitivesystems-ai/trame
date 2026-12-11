@@ -10,7 +10,7 @@
 
 ### What code may do, said once
 
-`EffectsSaidOnce` · `src/product.ts:31`
+`EffectsSaidOnce` · `src/product.ts:31` · published
 
 The effects code may have are one vocabulary: a port says what each of its methods may do in its words, the table of the platform says what each module and global may do, and a command another system interprets is marked with what it may do.
 
@@ -21,7 +21,7 @@ The effects code may have are one vocabulary: a port says what each of its metho
 
 ### Evidence holds what it says
 
-`EvidenceHolds` · `src/product.ts:38`
+`EvidenceHolds` · `src/product.ts:38` · published
 
 A record of evidence is sealed with what it says: one changed after it was recorded is told from one the engine wrote, and is not counted. The versions up to 0.4.0 held the seal; since 0.5.0 it is libs/signatures', a project's choice (C4).
 
@@ -32,7 +32,7 @@ A record of evidence is sealed with what it says: one changed after it was recor
 
 ### Each project judges as hard as it wants
 
-`JudgedAsAProjectWants` · `src/product.ts:23`
+`JudgedAsAProjectWants` · `src/product.ts:23` · published
 
 The language judges every project alike; a project raises what it judges by a way of its own, by the code of a problem, never lowering it, and that way is code played like any other.
 
@@ -43,7 +43,7 @@ The language judges every project alike; a project raises what it judges by a wa
 
 ### Rules applied, not written again
 
-`SharedRules` · `src/product.ts:16`
+`SharedRules` · `src/product.ts:16` · published
 
 The rules a project keeps on its graph (what must reach the product, what must never reach what, which effects a node may not have) are requirements of the library, each with its criteria: a project applies them with its own parameters, and its documents say what each rule asks.
 
@@ -55,10 +55,10 @@ The rules a project keeps on its graph (what must reach the product, what must n
 
 ### Versions that hold
 
-`VersionsThatHold` · `src/product.ts:45`
+`VersionsThatHold` · `src/product.ts:45` · published
 
 A version of the library is released only when what it holds is proven: its code verified, the requirements of its goals held, its decisions applied, its packages safe (C1).
 
 - Owner: trame
 - Served by: [commands](packages.md#commandsLibrary), [The library of continuous integration](packages.md#ContinuousIntegration), [documents](packages.md#documentsLibrary), [Trame](packages.md#Language), [The people of the repository](packages.md#People), [std](packages.md#StandardLibrary), [Version 0.1.0](releases.md#R0_1_0), [Version 0.2.0](releases.md#R0_2_0), [Version 0.3.0](releases.md#R0_3_0), [Version 0.4.0](releases.md#R0_4_0), [Version 0.5.0](releases.md#R0_5_0), [Version 0.6.0](releases.md#R0_6_0), [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided), [Taken from the libraries](taken.md#TakenFromTheLibraries)
-- Kept by the rule: [Its code verified](sdlc.md#CodeVerified), [Its decisions applied](sdlc.md#DecisionsApplied), [Its packages safe](sdlc.md#PackagesSafe), [Its requirements held](sdlc.md#RequirementsServed)
+- Kept by the rule: [Its code verified](sdlc.md#CodeVerified), [Its decisions applied](sdlc.md#DecisionsApplied), [Its packages safe](sdlc.md#PackagesSafe), [Its requirements held](sdlc.md#RequirementsServed), [What it states, published](sdlc.md#StatementsPublished)

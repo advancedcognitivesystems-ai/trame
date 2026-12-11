@@ -17,7 +17,7 @@
 
 ### A project judges harder than the language, never softer
 
-`HarderNeverSofter` · `src/hardening.ts:113` · status: **held**
+`HarderNeverSofter` · `src/hardening.ts:113` · status: **held** · published
 
 A project raises the problems the language judges (a warning it will not leave, by its code), by a strategy of its own; the engine keeps the harder severity whatever the strategy answers.
 
@@ -40,7 +40,7 @@ Consequences: A project chooses a realization of Hardening by a binding where it
 
 ### How the library's scenarios run
 
-`HowTheScenariosRun` · `src/scenarios.ts:146` · status: **held**
+`HowTheScenariosRun` · `src/scenarios.ts:146` · status: **held** · published
 
 The library judges itself as the language says, plays the strict way of judging through its port in an environment of its own.
 
@@ -62,7 +62,7 @@ Consequences: A project that judges harder chooses EveryWarning or one of its ow
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:101` · status: **held**
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:111` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 
@@ -85,7 +85,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:38` · status: **held**
+`TakenFromTheLibraries` · `src/taken.ts:38` · status: **held** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 

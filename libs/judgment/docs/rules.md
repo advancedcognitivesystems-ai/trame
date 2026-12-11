@@ -17,7 +17,7 @@
 
 ### As many links as asked
 
-`Linked` · `src/rules.ts:128` · status: **held**
+`Linked` · `src/rules.ts:128` · status: **held** · published
 
 Each node the rule judges has, one way, at least and at most the number of edges of this name given: an entry point that calls a third party is verified by a scenario. What it finds: each node with too few or too many, with the nodes it is linked to.
 
@@ -61,7 +61,7 @@ The scenarios run 6 of the 6 branches they measure each way.
 
 ### A node never reaches what it must not
 
-`NeverReaches` · `src/rules.ts:109` · status: **held**
+`NeverReaches` · `src/rules.ts:109` · status: **held** · published
 
 No node the rule judges reaches, through edges of the names given, any node of the targets, even from afar: a renderer never reaches the graph. What it finds: each node that does, with the targets it reaches.
 
@@ -102,7 +102,7 @@ The scenarios run 2 of the 2 branches they measure each way.
 
 ### A node reaches what it must
 
-`Reaches` · `src/rules.ts:93` · status: **held**
+`Reaches` · `src/rules.ts:93` · status: **held** · published
 
 Each node the rule judges reaches, through edges of the names given (followed one way, from node to node), at least one node of the targets: an ADR serves a goal, code reaches a requirement or an ADR. What it finds: each node that reaches none.
 
@@ -142,7 +142,7 @@ The scenarios run 1 of the 1 branch they measure each way.
 
 ### Effects a node may not have
 
-`WithoutEffects` · `src/rules.ts:149` · status: **held**
+`WithoutEffects` · `src/rules.ts:149` · status: **held** · published
 
 No node the rule judges has one of these effects, its own or through what it depends on: a read writes nothing, an engine function does not write to disk. What it finds: each node that has some, with the effects and the dependencies that bring them.
 
@@ -187,7 +187,7 @@ The scenarios run 3 of the 3 branches they measure each way.
 
 ### Words of a vocabulary
 
-`WordsOf` · `src/rules.ts:172` · status: **held**
+`WordsOf` · `src/rules.ts:172` · status: **held** · published
 
 The words a node lists in a field (the effects a port declares) are words of a vocabulary, or of the words given besides. What it finds: each node with words that are not, and those words.
 

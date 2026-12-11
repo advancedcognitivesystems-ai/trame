@@ -101,15 +101,16 @@ flowchart TB
     n77["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n78["Its requirements held<br/><small>Obligation</small>"]:::neutral
     n79["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n80["The judgment<br/><small>Artefact</small>"]:::unknown
-    n81["How a version is made<br/><small>Policy</small>"]:::neutral
+    n80["What it states, published<br/><small>Obligation</small>"]:::neutral
+    n81["The judgment<br/><small>Artefact</small>"]:::unknown
+    n82["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Judgment · What it takes"]
-    n82["Browser<br/><small>Environment</small>"]:::neutral
-    n83["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n84["Local<br/><small>Environment</small>"]:::neutral
-    n85["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n86["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n83["Browser<br/><small>Environment</small>"]:::neutral
+    n84["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n85["Local<br/><small>Environment</small>"]:::neutral
+    n86["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n87["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   end
   n0 -->|Serves| n37
   n0 -->|Depends on| n1
@@ -228,9 +229,9 @@ flowchart TB
   n71 -->|Serves| n41
   n72 -->|Serves| n41
   n72 -->|Applied by| n74
-  n73 -->|Ships| n80
-  n73 -->|Follows the policy| n81
-  n74 -->|In| n84
+  n73 -->|Ships| n81
+  n73 -->|Follows the policy| n82
+  n74 -->|In| n85
   n75 -->|Applies the family| n25
   n75 -->|Serves| n41
   n77 -->|Runs elsewhere| n73
@@ -238,15 +239,18 @@ flowchart TB
   n78 -->|Applies the family| n27
   n78 -->|Serves| n41
   n79 -->|Ships| n77
-  n81 -->|Its obligations| n70
-  n81 -->|Its obligations| n78
-  n81 -->|Its obligations| n71
-  n81 -->|Its obligations| n75
-  n83 -->|In| n84
-  n85 -->|In| n82
-  n86 -->|Serves| n41
-  n86 -->|Applied by| n83
-  n86 -->|Applied by| n85
+  n80 -->|Applies the family| n19
+  n80 -->|Serves| n41
+  n82 -->|Its obligations| n70
+  n82 -->|Its obligations| n78
+  n82 -->|Its obligations| n71
+  n82 -->|Its obligations| n75
+  n82 -->|Its obligations| n80
+  n84 -->|In| n85
+  n86 -->|In| n83
+  n87 -->|Serves| n41
+  n87 -->|Applied by| n84
+  n87 -->|Applied by| n86
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
