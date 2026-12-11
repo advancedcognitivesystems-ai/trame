@@ -963,10 +963,10 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.47.0
+- Version: 0.48.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.47.0
+- Its path: ../../std/releases/0.48.0
 - Serves: Practise yoga on one's own, guided
 
 ## Poselia · Practice
@@ -1442,6 +1442,13 @@ Scenario · `PracticeFollowsTheBreath` · **held**
 
 ## Poselia · SDLC
 
+### What GitHub does at the edges, in the scenarios
+
+Decision · `EnvironmentEdges`
+
+- Decided by: ghalaax
+- Value: { refusal: Must have admin rights to Repository., kept: { reviewers: , branches:  } }
+
 ### The machines Poselia is shipped from
 
 Decision · `OurMachines`
@@ -1654,6 +1661,13 @@ Message catalog · `EnvironmentChecks`
 - Owner: ghalaax
 - Written in: English
 
+### What the scenarios of the public environment check at the edges
+
+Message catalog · `EnvironmentEdgeChecks`
+
+- Owner: ghalaax
+- Written in: English
+
 ### What the environment's programs say
 
 Message catalog · `EnvironmentWords`
@@ -1754,10 +1768,10 @@ Scenario · `PlacingThePage` · **held**
 Scenario · `SettingThePublicEnvironment` · **held**
 
 - Owner: ghalaax
-- Parameters: { read: sdlc.ReadThePublicEnvironment, set: sdlc.SetThePublicEnvironment, decided: sdlc.EnvironmentDecided, environment: sdlc.PublicEnvironment, exit: std/system.ExitStatus, say: sdlc.EnvironmentWords, checks: sdlc.EnvironmentChecks, edges: sdlc.SdlcEdgeChecks, counts: std/algebra.Counts }
+- Parameters: { read: sdlc.ReadThePublicEnvironment, set: sdlc.SetThePublicEnvironment, decided: sdlc.EnvironmentDecided, environment: sdlc.PublicEnvironment, exit: std/system.ExitStatus, say: sdlc.EnvironmentWords, checks: sdlc.EnvironmentChecks, edges: sdlc.SdlcEdgeChecks, kept: std/repository.RepositoryKept, where: sdlc.PoseliaRepository, cases: sdlc.EnvironmentEdges, atTheEdges: sdlc.EnvironmentEdgeChecks, counts: std/algebra.Counts }
 - Verifies: Read the public environment, Set the public environment, The environment, as decided
 - In: Test
-- Depends on: Read the public environment, Set the public environment, The environment, as decided, Where the public version is shipped from on GitHub, What the environment's programs say, What the environment's scenario checks, What the scenarios of the SDLC check at the edges
+- Depends on: Read the public environment, Set the public environment, The environment, as decided, Where the public version is shipped from on GitHub, What the environment's programs say, What the environment's scenario checks, What the scenarios of the SDLC check at the edges, Poselia's repository, What GitHub does at the edges, in the scenarios, What the scenarios of the public environment check at the edges
 
 ### People who try it on a phone
 

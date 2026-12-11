@@ -2,7 +2,7 @@
   {
     "node": "accounts.AccountsAsRecords",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "efed3c02",
     "scenarios": [
@@ -66,12 +66,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "2b549cccbeba8f0c4146dd285c657c57b419aa249c5b42cc21127821cff3fb2f"
+    "seal": "f00c80fed97f06591d037e8e92a833313c4e8b3ea2d116251916cbbaa482a79d"
   },
   {
     "node": "accounts.BySession",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "3ad54111",
     "scenarios": [
@@ -100,12 +100,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ffd3b985d34cd5f85bc3b1ecd995f743db6d92fc90eaba0afe75090ca22b7032"
+    "seal": "4795265b100100af7b5eae37451cd7e815d13440b861651eee863a2e18a17a19"
   },
   {
     "node": "accounts.RootAccount",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "c9fdf887",
     "scenarios": [
@@ -133,12 +133,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a43ed4c0c556c18d57487fd05660e28d222e21f424633b9e391c7222bbe6bea2"
+    "seal": "9d7f0277e19e0afd497ae60e3b2e518d685598f7764b79bad1a0557744d45946"
   },
   {
     "node": "accounts.ScryptPasswords",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "9f713f66",
     "scenarios": [
@@ -173,12 +173,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "6bf5f1552d8505b744d318a88274974f946a07c7f34df4f5299f6812fad82973"
+    "seal": "bdf68ecb6f63f49c8c2abb973cbe285067782d0881d0cb01acb7341bbf95782f"
   },
   {
     "node": "admission.AdmittedByRoles",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "16e4b853",
     "scenarios": [
@@ -248,12 +248,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d6ecaca8d1fd4ca8722299f147580eebeeb70bb7eae09d47258208a64ea66d0a"
+    "seal": "1a727c7ce17211822b155b3b017d4f8575452bdc24fc2e79211104f4bc38184c"
   },
   {
     "node": "combining.DenyOverrides",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "538e59e1",
     "scenarios": [
@@ -296,12 +296,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9b8e1c97dcd08dec855760876c5c1910910226b677fa5698554d7ce9033edb13"
+    "seal": "120d199ddace48c05500a12c4862af350d8d0c48850de00537952597ae955ba1"
   },
   {
     "node": "combining.DenyUnlessPermit",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "be7ec658",
     "scenarios": [
@@ -317,12 +317,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "977673477cb07a77ddd8e03b7fa3ec24ad70d71b69a2ed60364dde4b74e4ea24"
+    "seal": "5017a9e93f7c609af9508b0a5a8e2c7f46102d1c864972a024a28dc589dd578b"
   },
   {
     "node": "combining.FirstApplicable",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "f9d08f0a",
     "scenarios": [
@@ -338,12 +338,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "41faa95edbf412ad78afb2315e8a5657ab99efced529850a4a22ce5b6e7f3323"
+    "seal": "91d86dd8fa9328d181c04ca15dee444e6c13a567ef7e680967dd072e4f843bdd"
   },
   {
     "node": "combining.PermitOverrides",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "1fdc534b",
     "scenarios": [
@@ -389,12 +389,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "03d5f850beadbf3e0d2c9b3daa28cac4c99f06d9f8b2ab1df23e318beb912f4c"
+    "seal": "2c73986f327cf09aa7109793265cc0a353889e3bcff1e5fb8ceaadf1e9cb7368"
   },
   {
     "node": "combining.PermitUnlessDeny",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "4f52abf8",
     "scenarios": [
@@ -410,12 +410,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3809efaeb8d9b348df624890079fe7b00e5cc79a7effe763350de84c02c2202f"
+    "seal": "54208cc683458a865bca5e6473e24d555bc9a8701e33a42ad5281e7c1874f741"
   },
   {
     "node": "identification.BearerToken",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "4c02a8ba",
     "scenarios": [
@@ -433,12 +433,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3b9a3d2453d36c718c762f55b081e52b1c064d614438687d9b2df7c3e2f7b008"
+    "seal": "9f468b9bbb788e9ede8ba08e3ffeb9f9345729a5401feb3ea5e643fdb94fdbb1"
   },
   {
     "node": "provider.ByProvider",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "f0dcc592",
     "scenarios": [
@@ -573,12 +573,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "0a5360059a983d9492c0305a762d7d51b8912df4036534902d6deab51e6a965d"
+    "seal": "f79cdb2cfd805fdc1ad8f80d4b1b4cc596a22d3fcaa42357e0e4bd2fb52c73eb"
   },
   {
     "node": "relations.RelationsHere",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "53a8c8c4",
     "scenarios": [
@@ -721,12 +721,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "0dda19ac8bea9eb5c600ca0e91862a4e1877ede078f410c086c0ad80bc25df37"
+    "seal": "6d96cd2e4ddf69a89d7f9ff6c0256c6a8b614601555971057b8da4e94e3686d6"
   },
   {
     "node": "scenarios.ScenarioAttributes",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "95976a2f",
     "scenarios": [
@@ -745,6 +745,6 @@
       }
     ],
     "signature": "attribution",
-    "seal": "92c100d292fb26f8d362b9f358d30851d84fa6583dc4b92d1a10abc8dfcabb16"
+    "seal": "e8149fcf6e27d79378742e8c47c83eb70bffdc39837cd2d00535db68f9b6800f"
   }
 ]

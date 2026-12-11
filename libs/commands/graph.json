@@ -598,9 +598,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.47.0",
+        "version": "0.48.0",
         "joins": "library",
-        "at": "../../std/releases/0.47.0"
+        "at": "../../std/releases/0.48.0"
       },
       "diagnostics": []
     },
@@ -1811,7 +1811,7 @@
       },
       "result": {
         "path": "src",
-        "code": "460d2a6b"
+        "code": "fee7b3f9"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

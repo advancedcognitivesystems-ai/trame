@@ -2,7 +2,7 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (11 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **44 days · 164 versions released · 1274 pieces of evidence**
+> **44 days · 164 versions released · 1275 pieces of evidence**
 
 ## 11 December 2026
 
@@ -97,6 +97,7 @@
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
+| Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
 | Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
 | Built | [The site's workflow](sdlc.md#SiteWorkflow) | claude |
 | Shipped | [The site's workflow](sdlc.md#SiteWorkflow) | claude |

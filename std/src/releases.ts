@@ -746,3 +746,16 @@ export const R0_47_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.48.0
+ */
+export const R0_48_0 = release({
+  owner: "trame",
+  version: "0.48.0",
+  date: "2026-12-11",
+  what: "Doubles that refuse: git, GitHub's pull requests and repository refuse as a scenario says; programs that fail on a word; every branch run both ways",
+  fingerprint: "4e55700db44421c9",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

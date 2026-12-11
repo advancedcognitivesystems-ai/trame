@@ -600,7 +600,9 @@
         },
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: kindOf(sketch, c) === KindName.check (src/obligations.ts:139, never the way not written)"
+      ]
     },
     {
       "id": "obligations.CheckedCriteria",
@@ -648,7 +650,9 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: sketch.nodes.find((n) => n.ref === component)?.field(FieldType.deps) (src/obligations.ts:183, never the way at line 183), kindOf(sketch, r) === KindName.entry (src/obligations.ts:185, never the way not written)"
+      ]
     },
     {
       "id": "obligations.IdentifiedCriteria",
@@ -867,7 +871,9 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: seen.has(to) (src/obligations.ts:56, never the way at line 56), seen.has(from) (src/obligations.ts:64, never the way at line 64)"
+      ]
     },
     {
       "id": "obligations.ServedCriteria",
@@ -1020,9 +1026,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.47.0",
+        "version": "0.48.0",
         "joins": "library",
-        "at": "../../std/releases/0.47.0"
+        "at": "../../std/releases/0.48.0"
       },
       "diagnostics": []
     },
@@ -1178,7 +1184,9 @@
         },
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: e.name === p.edge (src/rules.ts:136, never the way not written)"
+      ]
     },
     {
       "id": "rules.LinkedCriteria",
@@ -1216,6 +1224,7 @@
         "body": "(function)"
       },
       "diagnostics": [
+        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: p.way (src/rules.ts:116, never the way not written)",
         "warning: Computes the same kind of answer from the same kind of arguments as “A node reaches what it must” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so"
       ]
     },
@@ -1248,6 +1257,7 @@
         "body": "(function)"
       },
       "diagnostics": [
+        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: p.way (src/rules.ts:99, never the way not written)",
         "warning: Computes the same kind of answer from the same kind of arguments as “A node never reaches what it must not” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so"
       ]
     },
@@ -1286,7 +1296,9 @@
         },
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: counts.isEmpty(bad) (src/rules.ts:156, never the way at line 156), e.from === n.ref (src/rules.ts:159, never the way not written), d !== undefined (src/rules.ts:161, never the way not written)"
+      ]
     },
     {
       "id": "rules.WithoutEffectsCriteria",
@@ -1319,7 +1331,9 @@
         },
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: (p.vocabulary.field(VocabularyField.words) as Record<string, unknown> | undefined) (src/rules.ts:177, never the way at line 177), v instanceof Object (src/rules.ts:180, never the way at line 180), Array.isArray(x) (src/rules.ts:180, never the way at line 180)"
+      ]
     },
     {
       "id": "rules.WordsOfCriteria",
@@ -1884,7 +1898,7 @@
       },
       "result": {
         "path": "src",
-        "code": "e7cc2a95"
+        "code": "ebc20789"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -2864,11 +2878,5 @@
     }
   ],
   "resolutions": [],
-  "diagnostics": [
-    {
-      "severity": "warning",
-      "where": "evidence",
-      "what": "11 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
-    }
-  ]
+  "diagnostics": []
 }

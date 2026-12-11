@@ -74,6 +74,7 @@ What a scenario says is published, by login.
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |

@@ -93,7 +93,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.47.0",
+        "version": "0.48.0",
         "joins": "library",
         "from": "registry"
       },
@@ -243,7 +243,7 @@
       },
       "result": {
         "path": "src",
-        "code": "bb51f06b"
+        "code": "c8ff0710"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

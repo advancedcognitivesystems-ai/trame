@@ -29,7 +29,7 @@ import { Verified, Served, Applied, Reviewed, Checked, Ruled, Safe, Preceded, Pu
 import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { ShellScript } from "#ci/shell"
 import { Adapter, Plugin, Strategy, Command } from "#std/patterns"
-import { RepositoryApi, GitHubCliRepository, RepositoryInMemory, EnvironmentCompared, IdentityPlaces, GitHubCliRuns, type EnvironmentSettings, MergedUnlessDecided } from "#std/repository"
+import { RepositoryApi, RepositoryKept, GitHubCliRepository, RepositoryInMemory, EnvironmentCompared, IdentityPlaces, GitHubCliRuns, type EnvironmentSettings, MergedUnlessDecided } from "#std/repository"
 import { BringBack, BringingBackSettings } from "#std/commands"
 import { EvidenceInTheEngine } from "#std/engine"
 import { Html, Css } from "#std/html"
@@ -891,6 +891,28 @@ export const SdlcEdgeChecks = catalog({
 })
 
 /**
+ * What GitHub does at the edges, in the scenarios
+ * What GitHub answers when it refuses to set the environment (a token without the rights of an administrator), and the
+ * environment as a rule of GitHub's would leave it, whatever is asked: no reviewer, no branch.
+ */
+export const EnvironmentEdges = decision<{ refusal: string; kept: { reviewers: string[]; branches: string[] } }>({
+  owner: "ghalaax",
+  value: { refusal: "Must have admin rights to Repository.", kept: { reviewers: [], branches: [] } },
+})
+
+/**
+ * What the scenarios of the public environment check at the edges
+ */
+export const EnvironmentEdgeChecks = catalog({
+  owner: "ghalaax",
+  language: English,
+  messages: () => ({
+    refused: () => "Refused by GitHub, the environment is not set, and the call GitHub did not take is said",
+    keptOtherwise: () => "Kept otherwise by GitHub, the environment set is read back as it differs, and setting it fails",
+  }),
+})
+
+/**
  * The page is opened as a person would
  * In memory, without the page delivered, the check fails and says where it should be; once it is written, the browser
  * shows a page with its poses, sequences, player and landmarks: the check passes and says so; the same page raising an
@@ -931,7 +953,7 @@ export const OpeningThePage = scenario({
 /**
  * The public environment is set as decided
  * In memory, the environment nobody set is said missing; set, it holds what Poselia decides, its reviewers the logins
- * of the people who publish it.
+ * of the people who publish it. Refused by GitHub, setting it fails saying so; kept otherwise, it fails saying what differs.
  */
 export const SettingThePublicEnvironment = scenario({
   owner: "ghalaax",
@@ -939,9 +961,10 @@ export const SettingThePublicEnvironment = scenario({
   env: Test,
   deps: {
     read: ReadThePublicEnvironment, set: SetThePublicEnvironment, decided: EnvironmentDecided, environment: PublicEnvironment, exit: ExitStatus,
-    say: EnvironmentWords, checks: EnvironmentChecks, edges: SdlcEdgeChecks, counts: Counts,
+    say: EnvironmentWords, checks: EnvironmentChecks, edges: SdlcEdgeChecks, kept: RepositoryKept, where: PoseliaRepository, cases: EnvironmentEdges,
+    atTheEdges: EnvironmentEdgeChecks, counts: Counts,
   },
-  body: ({ read, set, decided, environment, exit, say, checks, edges, counts }) => async (check) => {
+  body: ({ read, set, decided, environment, exit, say, checks, edges, kept, where, cases, atTheEdges, counts }) => async (check) => {
     const before = await read({ params: {} })
     check(checks.missing(), before.status === exit.success && JSON.stringify(before.body) !== JSON.stringify([say.holds(environment.name)]))
     const done = await set({ params: {} })
@@ -949,6 +972,13 @@ export const SettingThePublicEnvironment = scenario({
       JSON.stringify(done.body) === JSON.stringify([say.holds(environment.name)]))
     const after = await read({ params: {} })
     check(edges.readOnceSet(), after.status === exit.success && JSON.stringify(after.body) === JSON.stringify([say.holds(environment.name)]))
+    kept.refusing(cases.refusal)
+    const refused = await set({ params: {} })
+    kept.refusing(undefined)
+    check(atTheEdges.refused(), refused.status === exit.failure && JSON.stringify(refused.body) === JSON.stringify([say.refused(cases.refusal)]))
+    kept.keeps(where.name, environment.name, cases.kept)
+    const otherwise = await set({ params: {} })
+    check(atTheEdges.keptOtherwise(), otherwise.status === exit.failure && counts.any(otherwise.body as readonly string[]))
   },
 })
 

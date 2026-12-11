@@ -2,7 +2,7 @@
   {
     "node": "published.KeysOfTheActors",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "f22a93d9",
     "scenarios": [
@@ -50,12 +50,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d640fa2d211ada60f54d257d82ae8120a9f91403dd7c8080afb802814bc57b90"
+    "seal": "4d38b747a72a76a9f6ff7fd232e90b4846f5075ab3d4617dcb2ba9fffb5d347b"
   },
   {
     "node": "seals.CanonicalRecord",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "38a9afbf",
     "scenarios": [
@@ -78,12 +78,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "54be21325018f755926665099ba445bc8a759395436e1b043bab0ab3c6f27619"
+    "seal": "02a851ce66a5466234418a8520488795e0c5cc3fd7a423f6bfe170cdade3ae91"
   },
   {
     "node": "seals.GitSigningKey",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "ea76e292",
     "scenarios": [
@@ -141,12 +141,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d261df5ce215555fca23a62cf9ca80a7a7830323d253f08e93ba40d9e8fd73b0"
+    "seal": "f66dc2b1cbaae1e9752f1a1db476d0ab072bb2ba7c0708ae7950c59b8adb955d"
   },
   {
     "node": "seals.SshSignatureCheck",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "0ecc76ed",
     "scenarios": [
@@ -182,12 +182,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "6b2b1919231972b85013251b1c9ea874eadca9fcfe6664fd2ad099605172bd5e"
+    "seal": "af697ca35f9626afc76037e87bb81bade26b9dd99e98e47f0bd29f0928fb636c"
   },
   {
     "node": "seals.SshSignatures",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "7de12f6f",
     "scenarios": [
@@ -204,6 +204,6 @@
       }
     ],
     "signature": "attribution",
-    "seal": "6b807cb31ab3d552fa01ddaec0c72403429ad2d99693c5df4ea096f0f20cb7aa"
+    "seal": "5726537aa4c2185ff6cffac4e4ed868279faf9c95be72f6fb3bfdfa245e2a338"
   }
 ]

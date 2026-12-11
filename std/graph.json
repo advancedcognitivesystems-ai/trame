@@ -558,9 +558,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: x.weight <= zero (src/code/algorithms/seeded-draws.ts:44, never the way at line 44)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "algorithms.Sha256",
@@ -614,9 +612,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: run === undefined (src/code/commands/bring-back.ts:12, never the way at line 12), answer.records (src/code/commands/bring-back.ts:29, never the way at line 29), answer.dossiers (src/code/commands/bring-back.ts:30, never the way at line 30)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.BringingBackSettings",
@@ -713,9 +709,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 4 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: (req as CommandRequest).body?.options (src/code/commands/make-site.ts:11, never the way at line 11), (await run(g.dir, exporting, [engine.export, path(back(g.dir), page(g.at))])) !== exit.success (src/code/commands/make-site.ts:25, never the way at line 26), (await run(a.dir, shipping, [engine.ship, a.shipment, ...person])) !== exit.success (src/code/commands/make-site.ts:33, never the way at line 33), !files.exists(file) (src/code/commands/make-site.ts:35, never the way at line 35)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.MergePullRequest",
@@ -745,9 +739,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 8 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: named !== undefined && !Number.isInteger(named) (src/code/commands/merge-pull-request.ts:15, never the way at line 15), number === undefined (src/code/commands/merge-pull-request.ts:17, never the way at line 17), !read (src/code/commands/merge-pull-request.ts:19, never the way at line 19), runs === undefined (src/code/commands/merge-pull-request.ts:24, never the way at line 24), (await pulls.files(repository, number)) (src/code/commands/merge-pull-request.ts:32, never the way at line 32), !(await pulls.merge(repository, number, method)) (src/code/commands/merge-pull-request.ts:36, never the way at line 36), branch === read.head (src/code/commands/merge-pull-request.ts:38, never the way not written), (await branches.update(read.base)) (src/code/commands/merge-pull-request.ts:38, never the way at line 38)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.OpenPullRequest",
@@ -777,9 +769,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 5 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !title (src/code/commands/open-pull-request.ts:11, never the way at line 11), changed === undefined (src/code/commands/open-pull-request.ts:18, never the way at line 18), description (src/code/commands/open-pull-request.ts:32, never the way not written), !made (src/code/commands/open-pull-request.ts:33, never the way at line 33), (await pulls.mergeOnceItHolds(repository, made.number, method)) (src/code/commands/open-pull-request.ts:38, never the way at line 38)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Propagate",
@@ -808,9 +798,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 8 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: at === undefined (src/code/commands/propagate.ts:14, never the way at line 14), !person (src/code/commands/propagate.ts:15, never the way at line 15), files.exists(described(p)) (src/code/commands/propagate.ts:20, never the way at line 20), text (src/code/commands/propagate.ts:23, never the way at line 23), (JSON.parse(text) as { libraries?: Record<string, unknown> }).libraries (src/code/commands/propagate.ts:23, never the way at line 23), needs.get(p.name) (src/code/commands/propagate.ts:28, never the way at line 28), (await run(p, writing, [engine.ship, p.runners, engine.by, person])) !== exit.success (src/code/commands/propagate.ts:54, never the way at line 54), (await run(p, building, [engine.build], p.day ? { [engine.today]: p.day } : undefined)) !== exit.success (src/code/commands/propagate.ts:57, never the way at line 58)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.PropagationSettings",
@@ -5011,6 +4999,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_48_0",
+      "kind": "release",
+      "title": "Version 0.48.0",
+      "source": "src/releases.ts:753",
+      "fields": {
+        "owner": "trame",
+        "version": "0.48.0",
+        "date": "2026-12-11",
+        "what": "Doubles that refuse: git, GitHub's pull requests and repository refuse as a scenario says; programs that fail on a word; every branch run both ways",
+        "fingerprint": "4e55700db44421c9",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "releases.R0_5_0",
       "kind": "release",
       "title": "Version 0.5.0",
@@ -5089,7 +5092,7 @@
       "id": "repository.AutoMerge",
       "kind": "port",
       "title": "The automatic merge",
-      "source": "src/repository.ts:656",
+      "source": "src/repository.ts:681",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -5106,7 +5109,7 @@
       "id": "repository.AutoMergeByGitHubCli",
       "kind": "implementation",
       "title": "The automatic merge, by GitHub's command line",
-      "source": "src/repository.ts:697",
+      "source": "src/repository.ts:722",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5128,7 +5131,7 @@
       "id": "repository.AutoMergeInAClaudeSession",
       "kind": "implementation",
       "title": "The automatic merge, in a session of Claude Code",
-      "source": "src/repository.ts:707",
+      "source": "src/repository.ts:732",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5151,7 +5154,7 @@
       "id": "repository.Branches",
       "kind": "port",
       "title": "The branches",
-      "source": "src/repository.ts:454",
+      "source": "src/repository.ts:466",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -5183,7 +5186,7 @@
       "id": "repository.BranchesInMemory",
       "kind": "function",
       "title": "Branches kept in memory",
-      "source": "src/repository.ts:521",
+      "source": "src/repository.ts:536",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5195,7 +5198,7 @@
       "id": "repository.BranchesKept",
       "kind": "port",
       "title": "The branches a scenario keeps",
-      "source": "src/repository.ts:515",
+      "source": "src/repository.ts:529",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -5236,7 +5239,7 @@
       "id": "repository.EvidenceArtefacts",
       "kind": "decision",
       "title": "The artefact that keeps a shipment's evidence",
-      "source": "src/repository.ts:825",
+      "source": "src/repository.ts:862",
       "fields": {
         "owner": "trame",
         "value": {
@@ -5254,7 +5257,7 @@
       "id": "repository.GitCliBranches",
       "kind": "implementation",
       "title": "Git's branches",
-      "source": "src/repository.ts:498",
+      "source": "src/repository.ts:510",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5276,7 +5279,7 @@
       "id": "repository.GitCommandLine",
       "kind": "standard",
       "title": "Git's command line",
-      "source": "src/repository.ts:467",
+      "source": "src/repository.ts:479",
       "fields": {
         "owner": "trame",
         "source": "Git manual: git (--version), git-rev-parse (--abbrev-ref), git-push (--set-upstream), git-fetch, git-diff (--name-only, A...B: since the merge base), git-checkout, git-merge (--ff-only)",
@@ -5358,7 +5361,7 @@
       "id": "repository.GitHubAutoMerge",
       "kind": "standard",
       "title": "GitHub's ways of asking a merge once it holds",
-      "source": "src/repository.ts:664",
+      "source": "src/repository.ts:689",
       "fields": {
         "owner": "trame",
         "source": "GitHub CLI manual: gh pr merge (--auto, --merge, --squash, --rebase, --repo); the proxy of a Claude Code session, answering a call to GraphQL: PUT /repos/{owner}/{repo}/pulls/{n}/ccr/auto_merge",
@@ -5408,7 +5411,7 @@
       "id": "repository.GitHubCliPullRequests",
       "kind": "implementation",
       "title": "GitHub's pull requests, by its command line",
-      "source": "src/repository.ts:687",
+      "source": "src/repository.ts:712",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5455,7 +5458,7 @@
       "id": "repository.GitHubCliRuns",
       "kind": "implementation",
       "title": "GitHub's command line, for runs",
-      "source": "src/repository.ts:892",
+      "source": "src/repository.ts:929",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5479,7 +5482,7 @@
       "id": "repository.GitHubCommitsOfAPath",
       "kind": "standard",
       "title": "GitHub's history of a path",
-      "source": "src/repository.ts:964",
+      "source": "src/repository.ts:1001",
       "fields": {
         "owner": "trame",
         "source": "GitHub Docs, Differences between commit views (the history of a file or directory: the commits of a branch that changed it)",
@@ -5509,7 +5512,7 @@
       "id": "repository.GitHubPagesSite",
       "kind": "standard",
       "title": "A site on GitHub Pages",
-      "source": "src/repository.ts:810",
+      "source": "src/repository.ts:847",
       "fields": {
         "owner": "trame",
         "source": "GitHub Docs, Creating a GitHub Pages site: the entry file (index.html) at the top of the source",
@@ -5527,7 +5530,7 @@
       "id": "repository.GitHubPullRequestsApi",
       "kind": "standard",
       "title": "GitHub's API for pull requests",
-      "source": "src/repository.ts:604",
+      "source": "src/repository.ts:629",
       "fields": {
         "owner": "trame",
         "source": "GitHub REST API: Pulls (List pull requests: head, state; Create a pull request: title, head, base, body; number, html_url; Get a pull request: head.ref, head.sha, base.ref, state; List pull requests files: filename; Merge a pull request: merge_method), Checks (List check runs for a Git reference: check_runs, name, status, conclusion); GitHub CLI manual: gh api (--method, --input, a query)",
@@ -5915,7 +5918,7 @@
       "id": "repository.GitHubRunsCli",
       "kind": "standard",
       "title": "GitHub's runs and attestations",
-      "source": "src/repository.ts:867",
+      "source": "src/repository.ts:904",
       "fields": {
         "owner": "trame",
         "source": "GitHub CLI manual: gh run download (--repo, --pattern, --dir); gh attestation verify (--repo)",
@@ -5969,7 +5972,7 @@
       "id": "repository.HistoryOnGitHub",
       "kind": "function",
       "title": "A project's history on GitHub",
-      "source": "src/repository.ts:982",
+      "source": "src/repository.ts:1019",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5985,7 +5988,7 @@
       "id": "repository.HistoryWhereTheRepositoryKeepsIt",
       "kind": "adr",
       "title": "A page carries its day; its history is where the repository keeps it",
-      "source": "src/repository.ts:995",
+      "source": "src/repository.ts:1032",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6096,7 +6099,7 @@
       "id": "repository.PlaceOnGitHubSettings",
       "kind": "port",
       "title": "Where a project is on GitHub",
-      "source": "src/repository.ts:957",
+      "source": "src/repository.ts:994",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -6107,7 +6110,7 @@
       "id": "repository.PullRequests",
       "kind": "port",
       "title": "Pull requests",
-      "source": "src/repository.ts:591",
+      "source": "src/repository.ts:616",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -6154,7 +6157,7 @@
       "id": "repository.PullRequestsInMemory",
       "kind": "function",
       "title": "Pull requests kept in memory",
-      "source": "src/repository.ts:739",
+      "source": "src/repository.ts:766",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6165,15 +6168,13 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: changes.get(known.get(number)?.head ?? texts.empty) (src/repository.ts:767, never the way at line 767), known.get(number)?.head (src/repository.ts:767, never the way at line 767), !read?.open (src/repository.ts:770, never the way at line 770)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "repository.PullRequestsKept",
       "kind": "port",
       "title": "The pull requests a scenario keeps",
-      "source": "src/repository.ts:730",
+      "source": "src/repository.ts:757",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -6231,21 +6232,19 @@
       "id": "repository.RepositoryInMemory",
       "kind": "function",
       "title": "A repository kept in memory",
-      "source": "src/repository.ts:404",
+      "source": "src/repository.ts:409",
       "status": "held",
       "fields": {
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: states.get(repository) (src/repository.ts:424, never the way at line 424)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "repository.RepositoryKept",
       "kind": "port",
       "title": "The repositories a scenario keeps",
-      "source": "src/repository.ts:395",
+      "source": "src/repository.ts:399",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -6276,7 +6275,7 @@
       "id": "repository.RepositoryThroughItsApi",
       "kind": "adr",
       "title": "A repository is set by its project's graph",
-      "source": "src/repository.ts:791",
+      "source": "src/repository.ts:828",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6293,7 +6292,7 @@
       "id": "repository.Runs",
       "kind": "port",
       "title": "The runs of a repository",
-      "source": "src/repository.ts:860",
+      "source": "src/repository.ts:897",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -6312,7 +6311,7 @@
       "id": "repository.RunsBroughtBack",
       "kind": "adr",
       "title": "What a run kept comes back by a pull request",
-      "source": "src/repository.ts:930",
+      "source": "src/repository.ts:967",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6329,7 +6328,7 @@
       "id": "repository.RunsInMemory",
       "kind": "function",
       "title": "Runs kept in memory",
-      "source": "src/repository.ts:913",
+      "source": "src/repository.ts:950",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6341,7 +6340,7 @@
       "id": "repository.RunsKept",
       "kind": "port",
       "title": "The runs a scenario keeps",
-      "source": "src/repository.ts:907",
+      "source": "src/repository.ts:944",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -6512,9 +6511,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !handler (src/code/running/server-in-memory.ts:37, never the way at line 37), chunk !== undefined (src/code/running/server-in-memory.ts:54, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "running.ServerKept",
@@ -6571,7 +6568,7 @@
       "id": "scenarios.ByAPersonPlayed",
       "kind": "binding",
       "title": "Each way of merging where it is played",
-      "source": "src/scenarios.ts:959",
+      "source": "src/scenarios.ts:1188",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -6582,7 +6579,7 @@
       "id": "scenarios.CallerKeptInMemory",
       "kind": "scenario",
       "title": "Who calls, kept in memory",
-      "source": "src/scenarios.ts:420",
+      "source": "src/scenarios.ts:527",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6605,7 +6602,7 @@
       "id": "scenarios.DeviceInMemory",
       "kind": "scenario",
       "title": "The device, in memory",
-      "source": "src/scenarios.ts:658",
+      "source": "src/scenarios.ts:819",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6647,7 +6644,7 @@
       "id": "scenarios.DrawsKeepTheirPromise",
       "kind": "scenario",
       "title": "Seeded draws keep their promise",
-      "source": "src/scenarios.ts:630",
+      "source": "src/scenarios.ts:791",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6683,7 +6680,7 @@
       "id": "scenarios.EachWayOfMergingPlayed",
       "kind": "adr",
       "title": "Every way of merging is played",
-      "source": "src/scenarios.ts:1006",
+      "source": "src/scenarios.ts:1235",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6699,12 +6696,13 @@
       "id": "scenarios.EnvironmentInMemoryKeeps",
       "kind": "scenario",
       "title": "An environment kept in memory",
-      "source": "src/scenarios.ts:607",
+      "source": "src/scenarios.ts:760",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
           "repository": "repository.RepositoryApi",
+          "kept": "repository.RepositoryKept",
           "compared": "repository.EnvironmentCompared",
           "data": "scenarios.ScenarioData",
           "checks": "scenarios.ScenarioChecks",
@@ -6724,6 +6722,14 @@
         {
           "name": "An environment with other reviewers and branches differs from the settings in both",
           "status": "passed"
+        },
+        {
+          "name": "An environment GitHub refuses to set is not set, and the refusal is answered",
+          "status": "passed"
+        },
+        {
+          "name": "An environment GitHub keeps otherwise is read back as GitHub keeps it, whatever was asked",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -6732,7 +6738,7 @@
       "id": "scenarios.FormatsOfTheScenarios",
       "kind": "binding",
       "title": "The formats of the scenarios",
-      "source": "src/scenarios.ts:781",
+      "source": "src/scenarios.ts:968",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6744,7 +6750,7 @@
       "id": "scenarios.HistoryOfTheScenarios",
       "kind": "binding",
       "title": "The scenarios' history, on GitHub",
-      "source": "src/scenarios.ts:794",
+      "source": "src/scenarios.ts:981",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6756,7 +6762,7 @@
       "id": "scenarios.HistoryOnGitHubPlayed",
       "kind": "scenario",
       "title": "A project's history on GitHub",
-      "source": "src/scenarios.ts:808",
+      "source": "src/scenarios.ts:995",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6779,7 +6785,7 @@
       "id": "scenarios.HowTheScenariosRun",
       "kind": "adr",
       "title": "How the library's scenarios run",
-      "source": "src/scenarios.ts:896",
+      "source": "src/scenarios.ts:1125",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6796,7 +6802,7 @@
       "id": "scenarios.InMemory",
       "kind": "binding",
       "title": "In memory",
-      "source": "src/scenarios.ts:54",
+      "source": "src/scenarios.ts:55",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6808,7 +6814,7 @@
       "id": "scenarios.LanguageJudgment",
       "kind": "binding",
       "title": "Judged as the language says",
-      "source": "src/scenarios.ts:97",
+      "source": "src/scenarios.ts:98",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6820,7 +6826,7 @@
       "id": "scenarios.LanguagesRead",
       "kind": "scenario",
       "title": "The languages read by the engine",
-      "source": "src/scenarios.ts:718",
+      "source": "src/scenarios.ts:888",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6859,7 +6865,7 @@
       "id": "scenarios.LinesReadAnswersWritten",
       "kind": "scenario",
       "title": "A command's line read, its answer written",
-      "source": "src/scenarios.ts:854",
+      "source": "src/scenarios.ts:1048",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6872,7 +6878,8 @@
           "standard": "tooling.StandardOptions",
           "exit": "system.ExitStatus",
           "say": "tooling.LineWords",
-          "checks": "scenarios.ScenarioChecks"
+          "checks": "scenarios.ScenarioChecks",
+          "counts": "algebra.Counts"
         },
         "body": "(function)"
       },
@@ -6882,11 +6889,31 @@
           "status": "passed"
         },
         {
+          "name": "A line of a command that declares nothing, or of another trigger, is read with no argument nor option of its own",
+          "status": "passed"
+        },
+        {
+          "name": "An option that takes no value is true when named; one that takes a value, named last, is true too",
+          "status": "passed"
+        },
+        {
           "name": "A line that lacks an argument the command needs, or names an option nobody declares, is refused in the library's words",
           "status": "passed"
         },
         {
           "name": "Documents a command answers are written in the format the line names, the first chosen when it names none; a word nobody chose is refused",
+          "status": "passed"
+        },
+        {
+          "name": "Several documents are written in JSON as their list",
+          "status": "passed"
+        },
+        {
+          "name": "A route triggered otherwise than by a command is kept as it is",
+          "status": "passed"
+        },
+        {
+          "name": "An answer that holds no documents is given back as it is; a request without its line reads an empty one",
           "status": "passed"
         }
       ],
@@ -6896,7 +6923,7 @@
       "id": "scenarios.MergedByAPersonPlayed",
       "kind": "scenario",
       "title": "Merged by a person, played",
-      "source": "src/scenarios.ts:966",
+      "source": "src/scenarios.ts:1195",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6919,7 +6946,7 @@
       "id": "scenarios.MergedOnceItHolds",
       "kind": "scenario",
       "title": "A pull request merged once it holds",
-      "source": "src/scenarios.ts:380",
+      "source": "src/scenarios.ts:453",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6928,6 +6955,7 @@
           "merge": "commands.MergePullRequest",
           "branches": "repository.BranchesKept",
           "pulls": "repository.PullRequestsKept",
+          "requests": "repository.PullRequests",
           "data": "scenarios.ScenarioData",
           "say": "commands.CommandWords",
           "checks": "scenarios.ScenarioChecks",
@@ -6938,7 +6966,27 @@
       },
       "result": [
         {
+          "name": "A pull request named otherwise than by its number is refused, saying how to name it",
+          "status": "passed"
+        },
+        {
+          "name": "A branch without a pull request has nothing to merge",
+          "status": "passed"
+        },
+        {
+          "name": "A number GitHub does not know is said unread",
+          "status": "passed"
+        },
+        {
+          "name": "A pull request whose checks cannot be read is not merged",
+          "status": "passed"
+        },
+        {
           "name": "A pull request is not merged while no check ran on its last commit, nor while one failed or still runs",
+          "status": "passed"
+        },
+        {
+          "name": "A merge GitHub refuses is said refused, and nothing is merged",
           "status": "passed"
         },
         {
@@ -6948,6 +6996,22 @@
         {
           "name": "A pull request merged is no longer open: merging it again is refused",
           "status": "passed"
+        },
+        {
+          "name": "A pull request whose files cannot be read is merged as one that changes nothing people decided",
+          "status": "passed"
+        },
+        {
+          "name": "Merged by its number from another branch, the base is not checked out",
+          "status": "passed"
+        },
+        {
+          "name": "When the base cannot be checked out after the merge, it is said",
+          "status": "passed"
+        },
+        {
+          "name": "The files of a pull request nobody opened, or of one whose files nobody said, are none",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -6956,7 +7020,7 @@
       "id": "scenarios.MergedUnlessDecidedPlayed",
       "kind": "scenario",
       "title": "Merged unless people decided, played",
-      "source": "src/scenarios.ts:992",
+      "source": "src/scenarios.ts:1221",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6979,7 +7043,7 @@
       "id": "scenarios.MergedWhenItHoldsPlayed",
       "kind": "scenario",
       "title": "Merged when it holds, played",
-      "source": "src/scenarios.ts:979",
+      "source": "src/scenarios.ts:1208",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7002,7 +7066,7 @@
       "id": "scenarios.MergingByAPerson",
       "kind": "environment",
       "title": "Merged by a person",
-      "source": "src/scenarios.ts:946",
+      "source": "src/scenarios.ts:1175",
       "fields": {
         "owner": "trame"
       },
@@ -7012,7 +7076,7 @@
       "id": "scenarios.MergingChecks",
       "kind": "catalog",
       "title": "What the scenarios of merging check",
-      "source": "src/scenarios.ts:932",
+      "source": "src/scenarios.ts:1161",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -7023,7 +7087,7 @@
       "id": "scenarios.MergingSamples",
       "kind": "decision",
       "title": "Ways of merging, played",
-      "source": "src/scenarios.ts:913",
+      "source": "src/scenarios.ts:1142",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7069,10 +7133,35 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.NoFormatChosen",
+      "kind": "scenario",
+      "title": "Documents without a format",
+      "source": "src/scenarios.ts:1105",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "lines": "tooling.CommandLines",
+          "sample": "scenarios.ScenarioCommand",
+          "exit": "system.ExitStatus",
+          "say": "tooling.LineWords",
+          "checks": "scenarios.ScenarioChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "Where no format is chosen, documents are refused, saying so",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.PropagatedInOrder",
       "kind": "scenario",
       "title": "A version carried across the projects",
-      "source": "src/scenarios.ts:544",
+      "source": "src/scenarios.ts:666",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7091,6 +7180,14 @@
       },
       "result": [
         {
+          "name": "Without a person to carry the versions for, nothing is carried, and the library says how to name them",
+          "status": "passed"
+        },
+        {
+          "name": "A project without a configuration, or whose configuration names no library, imports nothing: it is carried by what it reads alone",
+          "status": "passed"
+        },
+        {
           "name": "Each project is carried after the libraries it imports and the projects it reads, built at its day when it has one",
           "status": "passed"
         },
@@ -7101,6 +7198,14 @@
         {
           "name": "A step that fails stops the propagation there, saying where",
           "status": "passed"
+        },
+        {
+          "name": "Files that run elsewhere that cannot be written again stop the propagation there",
+          "status": "passed"
+        },
+        {
+          "name": "A build that fails stops the propagation there",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -7109,7 +7214,7 @@
       "id": "scenarios.PullRequestOpened",
       "kind": "scenario",
       "title": "A pull request opened",
-      "source": "src/scenarios.ts:342",
+      "source": "src/scenarios.ts:393",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7127,7 +7232,15 @@
       },
       "result": [
         {
+          "name": "Without a title, no pull request is opened, and the library says how to give one",
+          "status": "passed"
+        },
+        {
           "name": "A branch that changes nothing people decided is pushed, its pull request opened into the base, and GitHub asked to merge it once it holds",
+          "status": "passed"
+        },
+        {
+          "name": "What a pull request changes, when given, opens its description",
           "status": "passed"
         },
         {
@@ -7141,6 +7254,22 @@
         {
           "name": "On the base itself, nothing is pushed nor opened",
           "status": "passed"
+        },
+        {
+          "name": "A branch git cannot push opens nothing",
+          "status": "passed"
+        },
+        {
+          "name": "A branch whose changes cannot be read opens nothing",
+          "status": "passed"
+        },
+        {
+          "name": "A pull request GitHub refuses to open is said refused",
+          "status": "passed"
+        },
+        {
+          "name": "When GitHub refuses to merge it once it holds, the pull request found is still given, and the refusal said",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -7149,7 +7278,7 @@
       "id": "scenarios.ReadInTheEngine",
       "kind": "binding",
       "title": "Read by the engine that builds",
-      "source": "src/scenarios.ts:84",
+      "source": "src/scenarios.ts:85",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7161,7 +7290,7 @@
       "id": "scenarios.RepositoryInMemoryKeeps",
       "kind": "scenario",
       "title": "A repository kept in memory",
-      "source": "src/scenarios.ts:583",
+      "source": "src/scenarios.ts:729",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7183,6 +7312,14 @@
         {
           "name": "Settings applied are kept, and the repository read back holds them all, its pages when asked",
           "status": "passed"
+        },
+        {
+          "name": "A repository nobody set is read as unprotected, with nothing set",
+          "status": "passed"
+        },
+        {
+          "name": "Settings GitHub refuses are not applied, and the refusal is answered",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -7191,7 +7328,7 @@
       "id": "scenarios.RunningInMemory",
       "kind": "scenario",
       "title": "Running, in memory",
-      "source": "src/scenarios.ts:740",
+      "source": "src/scenarios.ts:910",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7216,11 +7353,19 @@
           "status": "passed"
         },
         {
+          "name": "A request before any server listens is refused",
+          "status": "passed"
+        },
+        {
           "name": "A server started in memory listens on the port it was given",
           "status": "passed"
         },
         {
           "name": "A text posted reaches the server, which answers it once it has read it all: its status, its headers and what it wrote",
+          "status": "passed"
+        },
+        {
+          "name": "An answer ended without a last chunk gives what was written before",
           "status": "passed"
         },
         {
@@ -7238,7 +7383,7 @@
       "id": "scenarios.RunsBroughtBackWhenAttested",
       "kind": "scenario",
       "title": "A run brought back only when GitHub attests it",
-      "source": "src/scenarios.ts:452",
+      "source": "src/scenarios.ts:559",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7257,6 +7402,10 @@
         "body": "(function)"
       },
       "result": [
+        {
+          "name": "Without a run named, nothing is brought back, and the library says how to name one",
+          "status": "passed"
+        },
         {
           "name": "A run that cannot be read, or that kept nothing, is refused in the library's words",
           "status": "passed"
@@ -7284,7 +7433,7 @@
       "id": "scenarios.ScenarioBringingBack",
       "kind": "function",
       "title": "Where the scenarios' runs are brought back from",
-      "source": "src/scenarios.ts:297",
+      "source": "src/scenarios.ts:348",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7299,7 +7448,7 @@
       "id": "scenarios.ScenarioChecks",
       "kind": "catalog",
       "title": "What the library's scenarios check",
-      "source": "src/scenarios.ts:114",
+      "source": "src/scenarios.ts:115",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -7310,7 +7459,7 @@
       "id": "scenarios.ScenarioCommand",
       "kind": "decision",
       "title": "A command's line, in the scenarios",
-      "source": "src/scenarios.ts:823",
+      "source": "src/scenarios.ts:1011",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7334,6 +7483,10 @@
                 "name": "lang",
                 "meaning": "the language",
                 "takes": "a tag"
+              },
+              {
+                "name": "all",
+                "meaning": "every node"
               }
             ]
           },
@@ -7377,13 +7530,33 @@
               "Fast",
               "--format",
               "pdf"
+            ],
+            "switched": [
+              "Fast",
+              "--all"
+            ],
+            "cut": [
+              "Fast",
+              "--lang"
             ]
           },
           "read": {
             "argument": "node",
             "given": "Fast",
             "option": "lang",
-            "value": "fr"
+            "value": "fr",
+            "switch": "all"
+          },
+          "others": {
+            "plain": {
+              "type": "command",
+              "name": "plain"
+            },
+            "routed": {
+              "type": "http",
+              "method": "GET",
+              "path": "/show"
+            }
           }
         }
       },
@@ -7393,7 +7566,7 @@
       "id": "scenarios.ScenarioData",
       "kind": "decision",
       "title": "What the library's scenarios are given",
-      "source": "src/scenarios.ts:172",
+      "source": "src/scenarios.ts:210",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7409,16 +7582,16 @@
           },
           "weighted": [
             {
+              "item": "never",
+              "weight": 0
+            },
+            {
               "item": "light",
               "weight": 1
             },
             {
               "item": "heavy",
               "weight": 3
-            },
-            {
-              "item": "never",
-              "weight": 0
             }
           ],
           "never": "never",
@@ -7438,7 +7611,8 @@
           "file": {
             "path": "dist/page.html",
             "text": "<p>a page</p>",
-            "copy": "public/index.html"
+            "copy": "public/index.html",
+            "missing": "dist/none.html"
           },
           "page": {
             "path": "dist/page.html",
@@ -7446,7 +7620,9 @@
             "count": 12,
             "text": "Mountain",
             "error": "The page broke",
-            "language": "fr"
+            "language": "fr",
+            "unscripted": "dist/other.html",
+            "lacking": ".sequences li"
           },
           "repository": {
             "name": "owner/project",
@@ -7482,7 +7658,9 @@
               "protected",
               "approvals",
               "checks"
-            ]
+            ],
+            "other": "owner/other",
+            "refusal": "Must have admin rights to Repository."
           },
           "environment": {
             "settings": {
@@ -7503,7 +7681,11 @@
             "differs": [
               "reviewers",
               "branches"
-            ]
+            ],
+            "kept": {
+              "reviewers": [],
+              "branches": []
+            }
           },
           "pullRequest": {
             "way": {
@@ -7537,7 +7719,11 @@
               "url": "https://github.com/owner/project/pull/7"
             },
             "elsewhere": "more-work",
-            "check": "project"
+            "check": "project",
+            "description": "Why it changes",
+            "notANumber": "seven",
+            "unknown": 99,
+            "unopened": "unopened"
           },
           "propagation": {
             "settings": {
@@ -7598,6 +7784,11 @@
               "dir": "apps/app",
               "path": "apps/app/trame.json",
               "to": "{\"libraries\":{\"lib\":{\"path\":\"../../libs/lib\",\"version\":\"0.2.0\"}}}"
+            },
+            "bare": {
+              "path": "examples/example/trame.json",
+              "text": "{}",
+              "dir": "examples/example"
             }
           },
           "callers": {
@@ -7692,10 +7883,7 @@
                 "records": 2,
                 "dossiers": 1
               },
-              {
-                "records": 1,
-                "dossiers": 0
-              }
+              {}
             ],
             "refusal": "a seal is broken"
           },
@@ -7729,7 +7917,7 @@
       "id": "scenarios.ScenarioLanguage",
       "kind": "decision",
       "title": "The language of the library's scenarios",
-      "source": "src/scenarios.ts:109",
+      "source": "src/scenarios.ts:110",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7742,7 +7930,7 @@
       "id": "scenarios.ScenarioPlaceOnGitHub",
       "kind": "function",
       "title": "Where the scenarios' project is on GitHub",
-      "source": "src/scenarios.ts:317",
+      "source": "src/scenarios.ts:368",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7757,7 +7945,7 @@
       "id": "scenarios.ScenarioPropagation",
       "kind": "function",
       "title": "How the scenarios' versions are carried",
-      "source": "src/scenarios.ts:287",
+      "source": "src/scenarios.ts:338",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7772,7 +7960,7 @@
       "id": "scenarios.ScenarioPullRequests",
       "kind": "function",
       "title": "How the scenarios' pull requests are opened",
-      "source": "src/scenarios.ts:277",
+      "source": "src/scenarios.ts:328",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7787,7 +7975,7 @@
       "id": "scenarios.ScenarioSettings",
       "kind": "binding",
       "title": "The scenarios' settings",
-      "source": "src/scenarios.ts:327",
+      "source": "src/scenarios.ts:378",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7799,7 +7987,7 @@
       "id": "scenarios.ScenarioSite",
       "kind": "function",
       "title": "How the scenarios' site is made",
-      "source": "src/scenarios.ts:307",
+      "source": "src/scenarios.ts:358",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7814,7 +8002,7 @@
       "id": "scenarios.SiteMadeFromItsProjects",
       "kind": "scenario",
       "title": "A site made from its projects",
-      "source": "src/scenarios.ts:508",
+      "source": "src/scenarios.ts:617",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7836,11 +8024,23 @@
           "status": "passed"
         },
         {
+          "name": "An app whose delivery wrote no file stops the site, saying which file",
+          "status": "passed"
+        },
+        {
           "name": "Each project's graph is exported into the site from its directory, then the app is delivered and shipped to the site for the same person, and its file is served there",
           "status": "passed"
         },
         {
+          "name": "An app its project cannot ship to the site stops it there",
+          "status": "passed"
+        },
+        {
           "name": "A step that fails stops the site there, and the library says which",
+          "status": "passed"
+        },
+        {
+          "name": "A graph that cannot be exported stops the site before any app",
           "status": "passed"
         }
       ],
@@ -7850,7 +8050,7 @@
       "id": "scenarios.Test",
       "kind": "environment",
       "title": "Test",
-      "source": "src/scenarios.ts:48",
+      "source": "src/scenarios.ts:49",
       "fields": {
         "owner": "trame",
         "evaluates": true
@@ -7861,7 +8061,7 @@
       "id": "scenarios.ToolingInMemory",
       "kind": "scenario",
       "title": "The tooling, in memory",
-      "source": "src/scenarios.ts:692",
+      "source": "src/scenarios.ts:853",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7871,7 +8071,9 @@
           "browser": "tooling.HeadlessBrowser",
           "script": "tooling.BrowserScripted",
           "data": "scenarios.ScenarioData",
-          "checks": "scenarios.ScenarioChecks"
+          "checks": "scenarios.ScenarioChecks",
+          "texts": "algebra.Texts",
+          "counts": "algebra.Counts"
         },
         "body": "(function)"
       },
@@ -7883,6 +8085,14 @@
         {
           "name": "A page scripted shows what it was given: its elements, their text, its errors; the clicks and the choices are kept",
           "status": "passed"
+        },
+        {
+          "name": "A file never written reads empty, is copied empty, and is fingerprinted as an empty text",
+          "status": "passed"
+        },
+        {
+          "name": "A page the scenario wrote nothing for shows nothing and raises no error; a selector a page lacks finds nothing",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -7891,7 +8101,7 @@
       "id": "scenarios.WaitingAsAPersonWould",
       "kind": "binding",
       "title": "Waiting on the machine",
-      "source": "src/scenarios.ts:70",
+      "source": "src/scenarios.ts:71",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7903,7 +8113,7 @@
       "id": "scenarios.WhenItHolds",
       "kind": "environment",
       "title": "Merged when it holds",
-      "source": "src/scenarios.ts:952",
+      "source": "src/scenarios.ts:1181",
       "fields": {
         "owner": "trame"
       },
@@ -7913,8 +8123,18 @@
       "id": "scenarios.WhenItHoldsPlayed",
       "kind": "binding",
       "title": "Merged when it holds, where it is played",
-      "source": "src/scenarios.ts:961",
+      "source": "src/scenarios.ts:1190",
       "status": "held",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.WithoutFormats",
+      "kind": "environment",
+      "title": "Without formats",
+      "source": "src/scenarios.ts:1099",
       "fields": {
         "owner": "trame"
       },
@@ -7990,7 +8210,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:92",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -8208,6 +8428,11 @@
             "obligation": "sdlc.FunctionsVerified"
           },
           {
+            "node": "scenarios.NoFormatChosen",
+            "via": "tooling.CommandLineRead",
+            "obligation": "sdlc.FunctionsVerified"
+          },
+          {
             "node": "tooling.PlaywrightPackage",
             "via": "tooling.PlaywrightBrowser",
             "obligation": "sdlc.PackagesSafe"
@@ -8407,6 +8632,7 @@
           "scenarios.MergingByAPerson",
           "scenarios.MergingChecks",
           "scenarios.MergingSamples",
+          "scenarios.NoFormatChosen",
           "scenarios.PropagatedInOrder",
           "scenarios.PullRequestOpened",
           "scenarios.ReadInTheEngine",
@@ -8429,6 +8655,7 @@
           "scenarios.WaitingAsAPersonWould",
           "scenarios.WhenItHolds",
           "scenarios.WhenItHoldsPlayed",
+          "scenarios.WithoutFormats",
           "sdlc.CallersIdentified",
           "sdlc.DataReviewed",
           "sdlc.DecisionsApplied",
@@ -8538,9 +8765,7 @@
           "web.WebSpeechApi"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The standard library is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -8656,7 +8881,7 @@
       "kind": "artifact",
       "title": "The standard library",
       "source": "src/sdlc.ts:27",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -8664,11 +8889,9 @@
       },
       "result": {
         "path": "src",
-        "code": "f87b01d2"
+        "code": "c94bd0a5"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -9275,15 +9498,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: only !== undefined && counts.isEmpty(more) (src/code/tooling/answers-in-json.ts:21, never the way at line 21)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "tooling.BrowserInMemory",
       "kind": "function",
       "title": "A browser kept in memory",
-      "source": "src/tooling.ts:486",
+      "source": "src/tooling.ts:491",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -9292,15 +9513,13 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: pages.get(path) (src/tooling.ts:498, never the way at line 498), page.elements[selector]?.count (src/tooling.ts:501, never the way at line 501)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "tooling.BrowserScripted",
       "kind": "port",
       "title": "Browser script",
-      "source": "src/tooling.ts:479",
+      "source": "src/tooling.ts:484",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -9339,9 +9558,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 6 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: trigger.type === TriggerType.command (src/code/tooling/command-line.ts:20, never the way at line 20), declared?.options (src/code/tooling/command-line.ts:21, never the way at line 21), option.takes (src/code/tooling/command-line.ts:44, never the way at line 44), rest.shift() (src/code/tooling/command-line.ts:44, never the way at line 44), option.takes && value !== true (src/code/tooling/command-line.ts:51, never the way not written), declared?.arguments (src/code/tooling/command-line.ts:53, never the way at line 53)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "tooling.CommandLines",
@@ -9366,9 +9583,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 5 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: values.isObject(body) (src/code/tooling/command-lines.ts:28, never the way not written), r.trigger.type !== TriggerType.command (src/code/tooling/command-lines.ts:30, never the way at line 30), (req.body as { args?: readonly string[] } | undefined)?.args (src/code/tooling/command-lines.ts:33, never the way at line 33), !isDocuments(answer.body) (src/code/tooling/command-lines.ts:38, never the way at line 38), values.isText(asked) (src/code/tooling/command-lines.ts:42, never the way at line 42)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "tooling.CommandsInTheEngine",
@@ -9444,9 +9659,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: files.get(path) (src/tooling.ts:271, never the way at line 271), files.get(from) (src/tooling.ts:273, never the way at line 273), files.get(path) (src/tooling.ts:274, never the way at line 274)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "tooling.FilesKept",
@@ -9463,7 +9676,7 @@
       "id": "tooling.HeadlessBrowser",
       "kind": "port",
       "title": "Headless browser",
-      "source": "src/tooling.ts:383",
+      "source": "src/tooling.ts:388",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -9480,7 +9693,7 @@
       "id": "tooling.HeadlessChromium",
       "kind": "decision",
       "title": "Chromium without a screen",
-      "source": "src/tooling.ts:415",
+      "source": "src/tooling.ts:420",
       "fields": {
         "owner": "trame",
         "value": {
@@ -9611,7 +9824,7 @@
       "id": "tooling.PackageOrigins",
       "kind": "vocabulary",
       "title": "Where a package comes from",
-      "source": "src/tooling.ts:566",
+      "source": "src/tooling.ts:571",
       "fields": {
         "owner": "trame",
         "words": {
@@ -9625,7 +9838,7 @@
       "id": "tooling.PackageSources",
       "kind": "port",
       "title": "Where a package comes from",
-      "source": "src/tooling.ts:556",
+      "source": "src/tooling.ts:561",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -9650,7 +9863,7 @@
       "id": "tooling.PlaywrightApi",
       "kind": "standard",
       "title": "Playwright's API",
-      "source": "src/tooling.ts:400",
+      "source": "src/tooling.ts:405",
       "fields": {
         "owner": "trame",
         "source": "Playwright documentation, class Page, event \"pageerror\"",
@@ -9668,7 +9881,7 @@
       "id": "tooling.PlaywrightBrowser",
       "kind": "implementation",
       "title": "Chromium, driven by Playwright",
-      "source": "src/tooling.ts:429",
+      "source": "src/tooling.ts:434",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -9688,7 +9901,7 @@
       "id": "tooling.PlaywrightBrowserInstalled",
       "kind": "implementation",
       "title": "Playwright's browser, installed",
-      "source": "src/tooling.ts:454",
+      "source": "src/tooling.ts:459",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -9705,7 +9918,7 @@
       "id": "tooling.PlaywrightPackage",
       "kind": "package",
       "title": "Playwright",
-      "source": "src/tooling.ts:390",
+      "source": "src/tooling.ts:395",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -9760,7 +9973,7 @@
       "id": "tooling.ProgramRunsInMemory",
       "kind": "function",
       "title": "Programs run in memory",
-      "source": "src/tooling.ts:335",
+      "source": "src/tooling.ts:337",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -9776,11 +9989,12 @@
       "id": "tooling.ProgramRunsKept",
       "kind": "port",
       "title": "The programs a scenario keeps: the file it says a program writes is written when that program runs.",
-      "source": "src/tooling.ts:328",
+      "source": "src/tooling.ts:330",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
           "failIn": [],
+          "succeedIn": [],
           "writeIn": [
             "write"
           ],
@@ -9830,7 +10044,7 @@
       "id": "tooling.ToolingAsPorts",
       "kind": "adr",
       "title": "The SDLC's tooling is realized once",
-      "source": "src/tooling.ts:581",
+      "source": "src/tooling.ts:586",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -9843,7 +10057,7 @@
       "id": "tooling.ToolWords",
       "kind": "catalog",
       "title": "What the library's tools say",
-      "source": "src/tooling.ts:439",
+      "source": "src/tooling.ts:444",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -14478,6 +14692,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_48_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_48_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_48_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_48_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_48_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_48_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_48_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_48_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_5_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -15499,6 +15753,11 @@
     },
     {
       "from": "scenarios.EnvironmentInMemoryKeeps",
+      "to": "repository.RepositoryKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EnvironmentInMemoryKeeps",
       "to": "repository.EnvironmentCompared",
       "kind": "deps"
     },
@@ -15858,6 +16117,11 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.LinesReadAnswersWritten",
+      "to": "algebra.Counts",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.MergedByAPersonPlayed",
       "to": "repository.MergedByAPerson",
       "kind": "verifies"
@@ -15930,6 +16194,11 @@
     {
       "from": "scenarios.MergedOnceItHolds",
       "to": "repository.PullRequestsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.MergedOnceItHolds",
+      "to": "repository.PullRequests",
       "kind": "deps"
     },
     {
@@ -16011,6 +16280,46 @@
       "from": "scenarios.MergingChecks",
       "to": "scenarios.ScenarioLanguage",
       "kind": "language"
+    },
+    {
+      "from": "scenarios.NoFormatChosen",
+      "to": "tooling.CommandLines",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.NoFormatChosen",
+      "to": "tooling.CommandLineRead",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.NoFormatChosen",
+      "to": "scenarios.WithoutFormats",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.NoFormatChosen",
+      "to": "tooling.CommandLines",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NoFormatChosen",
+      "to": "scenarios.ScenarioCommand",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NoFormatChosen",
+      "to": "system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NoFormatChosen",
+      "to": "tooling.LineWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NoFormatChosen",
+      "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
     },
     {
       "from": "scenarios.PropagatedInOrder",
@@ -16590,6 +16899,16 @@
     {
       "from": "scenarios.ToolingInMemory",
       "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ToolingInMemory",
+      "to": "algebra.Texts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ToolingInMemory",
+      "to": "algebra.Counts",
       "kind": "deps"
     },
     {

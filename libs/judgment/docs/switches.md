@@ -22,13 +22,13 @@ What the body receives, or what a port answers with it: the product's data
 | Node | Branches | Run both ways |
 |---|---|---|
 | [The artefacts a shipment ships are checked](obligations.md#Checked) | 1 | 0 |
-| [Who calls a shipment's programs is identified](obligations.md#Identified) | 3 | 0 |
-| [What people decided is published](obligations.md#Published) | 1 | 0 |
-| [The project's rules hold](obligations.md#Ruled) | 1 | 0 |
+| [Who calls a shipment's programs is identified](obligations.md#Identified) | 3 | 1 |
+| [What people decided is published](obligations.md#Published) | 1 | 1 |
+| [The project's rules hold](obligations.md#Ruled) | 1 | 1 |
 | [The product a shipment serves holds](obligations.md#Served) | 2 | 0 |
-| [The code a shipment ships is verified](obligations.md#Verified) | 1 | 0 |
-| [As many links as asked](rules.md#Linked) | 6 | 0 |
-| [A node never reaches what it must not](rules.md#NeverReaches) | 2 | 0 |
+| [The code a shipment ships is verified](obligations.md#Verified) | 1 | 1 |
+| [As many links as asked](rules.md#Linked) | 6 | 5 |
+| [A node never reaches what it must not](rules.md#NeverReaches) | 2 | 1 |
 | [A node reaches what it must](rules.md#Reaches) | 1 | 0 |
 | [Effects a node may not have](rules.md#WithoutEffects) | 3 | 0 |
-| [Words of a vocabulary](rules.md#WordsOf) | 6 | 0 |
+| [Words of a vocabulary](rules.md#WordsOf) | 6 | 3 |

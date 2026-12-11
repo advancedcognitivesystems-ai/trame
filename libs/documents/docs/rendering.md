@@ -140,6 +140,7 @@ Consequences: The words of a document are said once, by the renderer; a new form
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/std/docs/taken.md#Local) | [Mermaid diagrams](#MermaidDiagrams) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken) |
 | [Browser](taken.md#Browser) | none | — |
@@ -173,6 +174,7 @@ What docs/ and the snapshot are written in: a review compares them line by line.
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/std/docs/taken.md#Local) | [Markdown writer](#MarkdownSyntax) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken) |
 | [Browser](taken.md#Browser) | none | — |
@@ -204,6 +206,7 @@ What docs/ and the snapshot are written in: a review compares them line by line.
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/std/docs/taken.md#Local) | [Figures in SVG](#SvgFigures) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken) |
 | [Browser](taken.md#Browser) | none | — |
@@ -237,6 +240,7 @@ What the page shows a document in, formatted: the engine writes it, the page put
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/std/docs/taken.md#Local) | [HTML writer](#HtmlSyntax) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken) |
 | [Browser](taken.md#Browser) | none | — |
@@ -268,6 +272,7 @@ What the page shows a document in, formatted: the engine writes it, the page put
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/std/docs/taken.md#Local) | [Figures as text](#TextFigures) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken) |
 | [Browser](taken.md#Browser) | none | — |
@@ -301,6 +306,7 @@ What a command prints: a summary, a view.
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/std/docs/taken.md#Local) | [Plain text writer](#PlainTextSyntax) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken) |
 | [Browser](taken.md#Browser) | none | — |

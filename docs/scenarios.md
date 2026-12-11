@@ -309,11 +309,12 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.47.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.47.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.47.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Browser](../std/releases/0.47.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.47.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.48.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.48.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.48.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.48.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.48.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.48.0/docs/taken.md#Local) | none | — |
 
 - Owner: trame
 - Extension point: true
@@ -370,7 +371,7 @@ Context: An extension point is answered by every realization one choice makes, i
 - Decided by: trame
 - Chooses: [The second sample add-on](#SecondSampleAddOn), [The first sample add-on](#FirstSampleAddOn)
 - In: [Test](architecture.md#Test)
-- Follows: [Plugin](../std/releases/0.47.0/docs/patterns.md#Plugin)
+- Follows: [Plugin](../std/releases/0.48.0/docs/patterns.md#Plugin)
 - Applies: [What a command does is played in memory first](principles.md#PlayedInMemoryFirst)
 
 ## Scenarios
@@ -422,7 +423,7 @@ The example's API assembled: the entry point whose audience carries a person is 
 </details>
 
 - Owner: trame
-- Parameters: `compiler` ← [Compiler](engine.md#Compiler) · `currentProcess` ← [Process](architecture.md#Process) · `assembly` ← [Assembly](engine.md#Assembly) · `clock` ← [Clock](architecture.md#Clock) · `given` ← [An entry point for callers to identify, in the example](#AdmittedEntry) · `counts` ← [Counts](../std/releases/0.47.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
+- Parameters: `compiler` ← [Compiler](engine.md#Compiler) · `currentProcess` ← [Process](architecture.md#Process) · `assembly` ← [Assembly](engine.md#Assembly) · `clock` ← [Clock](architecture.md#Clock) · `given` ← [An entry point for callers to identify, in the example](#AdmittedEntry) · `counts` ← [Counts](../std/releases/0.48.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
 - Body: inline, in the declaration
 - Effects: asynchronous, execution, keeps, process, read, time
 - Verifies: [Assembly](engine.md#Assembly), [TypeScript writer](typescript.md#TypeScriptWriter)
@@ -450,7 +451,7 @@ The example compiled on a day an amendment of a rule's body is in force: the rul
 </details>
 
 - Owner: trame
-- Parameters: `compiler` ← [Compiler](engine.md#Compiler) · `currentProcess` ← [Process](architecture.md#Process) · `assembly` ← [Assembly](engine.md#Assembly) · `frozen` ← [The frozen API](conventions.md#FrozenApi) · `given` ← [A day an amendment of a body is in force](#AmendedDay) · `counts` ← [Counts](../std/releases/0.47.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
+- Parameters: `compiler` ← [Compiler](engine.md#Compiler) · `currentProcess` ← [Process](architecture.md#Process) · `assembly` ← [Assembly](engine.md#Assembly) · `frozen` ← [The frozen API](conventions.md#FrozenApi) · `given` ← [A day an amendment of a body is in force](#AmendedDay) · `counts` ← [Counts](../std/releases/0.48.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
 - Body: inline, in the declaration
 - Effects: asynchronous, execution, keeps, process, read
 - Verifies: [Compiler](engine.md#Compiler), [Wiring](engine.md#Wiring), [Assembly](engine.md#Assembly), [TypeScript writer](typescript.md#TypeScriptWriter)
@@ -481,7 +482,7 @@ The classing played on the samples: the word of a setting compared with a consta
 </details>
 
 - Owner: trame
-- Parameters: `classing` ← [How a branch is classed](branches.md#BranchClassing) · `given` ← [Branches to class](#BranchSamples) · `compiler` ← [Compiler](engine.md#Compiler) · `currentProcess` ← [Process](architecture.md#Process) · `clock` ← [Clock](architecture.md#Clock) · `counts` ← [Counts](../std/releases/0.47.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
+- Parameters: `classing` ← [How a branch is classed](branches.md#BranchClassing) · `given` ← [Branches to class](#BranchSamples) · `compiler` ← [Compiler](engine.md#Compiler) · `currentProcess` ← [Process](architecture.md#Process) · `clock` ← [Clock](architecture.md#Clock) · `counts` ← [Counts](../std/releases/0.48.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
 - Body: inline, in the declaration
 - Effects: asynchronous, execution, keeps, process, read, time
 - Verifies: [How a branch is classed](branches.md#BranchClassing), [Compiler](engine.md#Compiler), [Static reading](engine.md#StaticAnalysis)
@@ -512,7 +513,7 @@ The compiler assembled from this graph loads the reservations project (its files
 </details>
 
 - Owner: trame
-- Parameters: `compiler` ← [Compiler](engine.md#Compiler) · `currentProcess` ← [Process](architecture.md#Process) · `clock` ← [Clock](architecture.md#Clock) · `shape` ← [Shape of the example](#ExampleShape) · `counts` ← [Counts](../std/releases/0.47.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
+- Parameters: `compiler` ← [Compiler](engine.md#Compiler) · `currentProcess` ← [Process](architecture.md#Process) · `clock` ← [Clock](architecture.md#Clock) · `shape` ← [Shape of the example](#ExampleShape) · `counts` ← [Counts](../std/releases/0.48.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
 - Body: inline, in the declaration
 - Effects: asynchronous, execution, keeps, process, read, time
 - Verifies: [Compiler](engine.md#Compiler), [Project](engine.md#Project), [Static reading](engine.md#StaticAnalysis), [Wiring](engine.md#Wiring), [Graph](engine.md#GraphApi), [TypeScript compiler](platform.md#RealTypeScript), [tsx loader](platform.md#TsxLoader), [Trame's prelude](platform.md#TramePrelude), [Files in memory, over the disk](platform.md#MemoryFiles), [Node paths](platform.md#NodePaths), [Example process](platform.md#ExampleProcess), [Results kept in the process](platform.md#ResultsInTheProcess)
@@ -574,7 +575,7 @@ A day is written in full, short and as its month in the decided language; a list
 </details>
 
 - Owner: trame
-- Parameters: `dates` ← [Dates](../libs/documents/releases/0.8.0/docs/language.md#Dates) · `lists` ← [Lists](../libs/documents/releases/0.8.0/docs/language.md#Lists) · `units` ← [Values with their units](../libs/documents/releases/0.8.0/docs/language.md#Units) · `visible` ← [Visible text](documents.md#VisibleText) · `punctuation` ← [Punctuation](../libs/documents/releases/0.8.0/docs/language.md#Punctuation) · `language` ← [The language the documents are written in](../libs/documents/releases/0.8.0/docs/language.md#DocumentsWrittenIn) · `versions` ← [Order of versions](packages.md#VersionOrder) · `data` ← [How the documents write what they show, checked](#DocumentWordsData) · `symbols` ← [Symbols of units](../std/releases/0.47.0/docs/measures.md#UnitSymbols) · `texts` ← [Texts](../std/releases/0.47.0/docs/algebra.md#Texts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
+- Parameters: `dates` ← [Dates](../libs/documents/releases/0.8.0/docs/language.md#Dates) · `lists` ← [Lists](../libs/documents/releases/0.8.0/docs/language.md#Lists) · `units` ← [Values with their units](../libs/documents/releases/0.8.0/docs/language.md#Units) · `visible` ← [Visible text](documents.md#VisibleText) · `punctuation` ← [Punctuation](../libs/documents/releases/0.8.0/docs/language.md#Punctuation) · `language` ← [The language the documents are written in](../libs/documents/releases/0.8.0/docs/language.md#DocumentsWrittenIn) · `versions` ← [Order of versions](packages.md#VersionOrder) · `data` ← [How the documents write what they show, checked](#DocumentWordsData) · `symbols` ← [Symbols of units](../std/releases/0.48.0/docs/measures.md#UnitSymbols) · `texts` ← [Texts](../std/releases/0.48.0/docs/algebra.md#Texts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
 - Body: inline, in the declaration
 - Verifies: [Dates](../libs/documents/releases/0.8.0/docs/language.md#Dates), [Lists](../libs/documents/releases/0.8.0/docs/language.md#Lists), [Values with their units](../libs/documents/releases/0.8.0/docs/language.md#Units), [Visible text](documents.md#VisibleText), [Punctuation](../libs/documents/releases/0.8.0/docs/language.md#Punctuation), [Order of versions](packages.md#VersionOrder), [In the language decided](../libs/documents/releases/0.8.0/docs/language.md#InTheDecidedLanguage)
 - In: [Test](architecture.md#Test)
@@ -633,7 +634,7 @@ The engine's API, asked for the example at the day the stopped clock shows, give
 </details>
 
 - Owner: trame
-- Parameters: `preparation` ← [Preparation](commands.md#Preparation) · `expected` ← [Expected differences on the example](#ExpectedDifferences) · `layout` ← [Project layout](conventions.md#Layout) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `currentProcess` ← [Process](architecture.md#Process) · `encodings` ← [Node.js character encodings](../std/releases/0.47.0/docs/system.md#NodeEncodings) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
+- Parameters: `preparation` ← [Preparation](commands.md#Preparation) · `expected` ← [Expected differences on the example](#ExpectedDifferences) · `layout` ← [Project layout](conventions.md#Layout) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `currentProcess` ← [Process](architecture.md#Process) · `encodings` ← [Node.js character encodings](../std/releases/0.48.0/docs/system.md#NodeEncodings) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
 - Body: inline, in the declaration
 - Effects: asynchronous, execution, keeps, process, read, terminal, time
 - Verifies: [Preparation](commands.md#Preparation), [Compilation API](engine.md#CompilationApi), [Views](engine.md#Views), [Machine outputs](engine.md#MachineOutputs), [Lock](engine.md#Lock), [Stopped clock](platform.md#StoppedClock)
@@ -661,7 +662,7 @@ The example's API assembled: the guards of an entry point are written before its
 </details>
 
 - Owner: trame
-- Parameters: `compiler` ← [Compiler](engine.md#Compiler) · `currentProcess` ← [Process](architecture.md#Process) · `assembly` ← [Assembly](engine.md#Assembly) · `clock` ← [Clock](architecture.md#Clock) · `given` ← [An entry point guarded by rules, in the example](#GuardedEntry) · `frozen` ← [The frozen API](conventions.md#FrozenApi) · `counts` ← [Counts](../std/releases/0.47.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
+- Parameters: `compiler` ← [Compiler](engine.md#Compiler) · `currentProcess` ← [Process](architecture.md#Process) · `assembly` ← [Assembly](engine.md#Assembly) · `clock` ← [Clock](architecture.md#Clock) · `given` ← [An entry point guarded by rules, in the example](#GuardedEntry) · `frozen` ← [The frozen API](conventions.md#FrozenApi) · `counts` ← [Counts](../std/releases/0.48.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
 - Body: inline, in the declaration
 - Effects: asynchronous, execution, keeps, process, read, time
 - Verifies: [Assembly](engine.md#Assembly), [TypeScript writer](typescript.md#TypeScriptWriter)
@@ -713,7 +714,7 @@ A way of judging that raises a missing owner to an error and would lower a liter
 </details>
 
 - Owner: trame
-- Parameters: `laws` ← [Laws](engine.md#Laws) · `compiler` ← [Compiler](engine.md#Compiler) · `currentProcess` ← [Process](architecture.md#Process) · `clock` ← [Clock](architecture.md#Clock) · `counts` ← [Counts](../std/releases/0.47.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
+- Parameters: `laws` ← [Laws](engine.md#Laws) · `compiler` ← [Compiler](engine.md#Compiler) · `currentProcess` ← [Process](architecture.md#Process) · `clock` ← [Clock](architecture.md#Clock) · `counts` ← [Counts](../std/releases/0.48.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
 - Body: inline, in the declaration
 - Effects: asynchronous, execution, keeps, process, read, time
 - Verifies: [Laws](engine.md#Laws)
@@ -742,7 +743,7 @@ The type check the graph chooses (TypeScript 7, in a process of its own) finds t
 </details>
 
 - Owner: trame
-- Parameters: `check` ← [Type checking](architecture.md#TypeChecking) · `six` ← [Checked by TypeScript 6](platform.md#CheckedByTypeScriptSix) · `options` ← [Options of the static reading](engine.md#TypeScriptOptions) · `samples` ← [A file with a type error](#TypedSamples) · `currentProcess` ← [Process](architecture.md#Process) · `paths` ← [Paths](architecture.md#Paths) · `counts` ← [Counts](../std/releases/0.47.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
+- Parameters: `check` ← [Type checking](architecture.md#TypeChecking) · `six` ← [Checked by TypeScript 6](platform.md#CheckedByTypeScriptSix) · `options` ← [Options of the static reading](engine.md#TypeScriptOptions) · `samples` ← [A file with a type error](#TypedSamples) · `currentProcess` ← [Process](architecture.md#Process) · `paths` ← [Paths](architecture.md#Paths) · `counts` ← [Counts](../std/releases/0.48.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
 - Body: inline, in the declaration
 - Effects: process, read
 - Verifies: [Checked by TypeScript 6](platform.md#CheckedByTypeScriptSix), [Checked by TypeScript 7](platform.md#CheckedByTypeScriptSeven)

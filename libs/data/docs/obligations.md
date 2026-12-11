@@ -29,6 +29,8 @@ Each entity the shipment reaches (what its programs store or read, kept outside 
 
 - Data: 1
 
+The scenarios run 1 of the 1 branch they measure each way.
+
 - Owner: trame
 - Parameters: `kinds` ← [The kinds the library carries](#DataKinds)
 - Refines: [Data described once](product.md#DataDescribedOnce)

@@ -64,10 +64,8 @@ Two versions compared part by part, as numbers, from the major (a part one of th
 
 - Data: 5
 
-The scenarios run 5 of the 5 branches they measure each way.
-
 - Owner: trame
-- Parameters: `semver` ← [Semantic versioning](../std/releases/0.47.0/docs/measures.md#SemanticVersioning) · `counts` ← [Counts](../std/releases/0.47.0/docs/algebra.md#Counts)
+- Parameters: `semver` ← [Semantic versioning](../std/releases/0.48.0/docs/measures.md#SemanticVersioning) · `counts` ← [Counts](../std/releases/0.48.0/docs/algebra.md#Counts)
 - Body: inline, in the declaration
 - Serves: [A single source of truth](product.md#SingleSource)
 - Used by: [Audit the packages](commands.md#Audit), [Upgrade](commands.md#Upgrade), [Graph](engine.md#GraphApi), [The documents write in the decided language](scenarios.md#DocumentWords)
@@ -340,14 +338,14 @@ How the evidence Trame writes is sealed (C4): the ways of libs/signatures, which
 The structures, standards, patterns and ports Trame's graph and its engine build on, at the version Trame pins: std ships its versions apart, and Trame moves to a new one once it is released (E1). Reached by its path in this repository, at the version it froze.
 
 - Name: `std`
-- Version: `0.47.0`
+- Version: `0.48.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: none known (2026-12-11)
 - Latest version: this one (2026-12-11)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `std/releases/0.47.0`
+- Its path: `std/releases/0.48.0`
 
 - Owner: trame
 - Serves: [A single source of truth](product.md#SingleSource)

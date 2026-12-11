@@ -1838,6 +1838,18 @@ Release · `R0_47_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.48.0
+
+Release · `R0_48_0`
+
+- Released by: trame
+- Version: 0.48.0
+- Released on: 2026-12-11
+- What changes: Doubles that refuse: git, GitHub's pull requests and repository refuse as a scenario says; programs that fail on a word; every branch run both ways
+- Fingerprint: 4e55700db44421c9
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.5.0
 
 Release · `R0_5_0`
@@ -2412,14 +2424,14 @@ Decision · `MergingSamples`
 Decision · `ScenarioCommand`
 
 - Decided by: trame
-- Value: { trigger: { type: command, name: show, help: Shows a node, arguments: { name: node, meaning: the node shown }, { name: depth, meaning: how far, optional: true }, options: { name: lang, meaning: the language, takes: a tag } }, document: { id: show, view: show, group: summary, title: A node, blocks: { type: para, content: Shown. } }, lines: { full: Fast, --lang, fr, bare: Fast, lacking: --lang, fr, unknown: Fast, --colour, formatted: Fast, --format, json, elsewhere: Fast, --format, pdf }, read: { argument: node, given: Fast, option: lang, value: fr } }
+- Value: { trigger: { type: command, name: show, help: Shows a node, arguments: { name: node, meaning: the node shown }, { name: depth, meaning: how far, optional: true }, options: { name: lang, meaning: the language, takes: a tag }, { name: all, meaning: every node } }, document: { id: show, view: show, group: summary, title: A node, blocks: { type: para, content: Shown. } }, lines: { full: Fast, --lang, fr, bare: Fast, lacking: --lang, fr, unknown: Fast, --colour, formatted: Fast, --format, json, elsewhere: Fast, --format, pdf, switched: Fast, --all, cut: Fast, --lang }, read: { argument: node, given: Fast, option: lang, value: fr, switch: all }, others: { plain: { type: command, name: plain }, routed: { type: http, method: GET, path: /show } } }
 
 ### What the library's scenarios are given
 
 Decision · `ScenarioData`
 
 - Decided by: trame
-- Value: { seeds: 1, 2, text: a seed, draws: 200, bounds: { lo: 1, hi: 6 }, weighted: { item: light, weight: 1 }, { item: heavy, weight: 3 }, { item: never, weight: 0 }, never: never, preference: { name: voice, value: off, unset: pace }, sentence: { text: Breathe in, language: en }, turned: 0.5, 0.25, file: { path: dist/page.html, text: <p>a page</p>, copy: public/index.html }, page: { path: dist/page.html, selector: .poses li, count: 12, text: Mountain, error: The page broke, language: fr }, repository: { name: owner/project, settings: { branch: main, checks: project, library, upToDate: false, approvals: 1, method: merge, autoMerge: true, deletesMerged: true, pages: true }, left: { methods: merge, squash, autoMerge: false, deletesMerged: true, protected: false, checks: library, upToDate: false }, differs: methods, autoMerge, protected, approvals, checks }, environment: { settings: { name: public, reviewers: someone, branch: main }, other: { name: public, reviewers: someone, else, branch: release }, differs: reviewers, branches }, pullRequest: { way: { repository: owner/project, base: main, method: merge, lock: trame.lock, projects: { name: project, dir: . }, { name: app, dir: apps/app } }, branch: work, title: A change, free: src/product.ts, apps/app/src/app.ts, decided: apps/app/trame.lock, apps/app/src/app.ts, open: { number: 7, url: https://github.com/owner/project/pull/7 }, elsewhere: more-work, check: project }, propagation: { settings: { engine: { launcher: trame.sh, upgrade: upgrade, ship: ship, build: build, by: --by, today: TRAME_TODAY }, configuration: trame.json, references: trame.json, src/packages.ts, projects: { name: project, dir: ., reads: example, runners: RunnersWritten }, { name: example, dir: examples/example, day: 2026-10-30, runners: RunnersWritten }, { name: app, dir: apps/app, runners: RunnersWritten }, { name: lib, dir: libs/lib } }, by: --by, person: ada, described: { ./trame.json: {"libraries":{"lib":"libs/lib"}}, examples/example/trame.json: {"libraries":{"lib":"../../libs/lib","app":"../../apps/app"}}, apps/app/trame.json: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.1.0"}}}, libs/lib/trame.json: {"libraries":{"app":{"path":"../../apps/app","version":"0.1.0"}}} }, order: app, lib, example, project, moves: { dir: apps/app, path: apps/app/trame.json, to: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.2.0"}}} } }, callers: { person: ada, other: grace }, site: { settings: { engine: { launcher: trame.sh, export: export, deliver: deliver, ship: ship, by: --by, for: --for }, dir: site, graphs: { dir: ., at:  }, { dir: libs/lib, at: graphs/lib }, apps: { dir: apps/app, shipment: OnTheSite, file: dist/app.html, at: app } }, by: a-runner, person: ada, page: <p>the app</p>, app: apps/app/dist/app.html, exports: { dir: ., page: site/index.html }, { dir: libs/lib, page: ../../site/graphs/lib/index.html }, served: site/app/index.html }, bringing: { way: { repository: owner/project }, run: 41, unread: 40, empty: 42, doubted: 43, unattested: 45, refused: 44, kept: { artefact: preview-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true }, { path: shipments/Preview.json, text: {}, attested: true } }, { artefact: public-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true } }, answers: { records: 2, dossiers: 1 }, { records: 1, dossiers: 0 }, refusal: a seal is broken }, sheet: { written: :root { --ink: black; } p { color: var(--ink); }, cut: p { color: var(--ink }, served: { port: 4173, path: /, status: 200, header: content-type, media: text/plain, text: a page, wait: 10 }, history: { place: { repository: owner/project, branch: main, path: libs/a-library/docs }, url: https://github.com/owner/project/commits/main/libs/a-library/docs, name: GitHub } }
+- Value: { seeds: 1, 2, text: a seed, draws: 200, bounds: { lo: 1, hi: 6 }, weighted: { item: never, weight: 0 }, { item: light, weight: 1 }, { item: heavy, weight: 3 }, never: never, preference: { name: voice, value: off, unset: pace }, sentence: { text: Breathe in, language: en }, turned: 0.5, 0.25, file: { path: dist/page.html, text: <p>a page</p>, copy: public/index.html, missing: dist/none.html }, page: { path: dist/page.html, selector: .poses li, count: 12, text: Mountain, error: The page broke, language: fr, unscripted: dist/other.html, lacking: .sequences li }, repository: { name: owner/project, settings: { branch: main, checks: project, library, upToDate: false, approvals: 1, method: merge, autoMerge: true, deletesMerged: true, pages: true }, left: { methods: merge, squash, autoMerge: false, deletesMerged: true, protected: false, checks: library, upToDate: false }, differs: methods, autoMerge, protected, approvals, checks, other: owner/other, refusal: Must have admin rights to Repository. }, environment: { settings: { name: public, reviewers: someone, branch: main }, other: { name: public, reviewers: someone, else, branch: release }, differs: reviewers, branches, kept: { reviewers: , branches:  } }, pullRequest: { way: { repository: owner/project, base: main, method: merge, lock: trame.lock, projects: { name: project, dir: . }, { name: app, dir: apps/app } }, branch: work, title: A change, free: src/product.ts, apps/app/src/app.ts, decided: apps/app/trame.lock, apps/app/src/app.ts, open: { number: 7, url: https://github.com/owner/project/pull/7 }, elsewhere: more-work, check: project, description: Why it changes, notANumber: seven, unknown: 99, unopened: unopened }, propagation: { settings: { engine: { launcher: trame.sh, upgrade: upgrade, ship: ship, build: build, by: --by, today: TRAME_TODAY }, configuration: trame.json, references: trame.json, src/packages.ts, projects: { name: project, dir: ., reads: example, runners: RunnersWritten }, { name: example, dir: examples/example, day: 2026-10-30, runners: RunnersWritten }, { name: app, dir: apps/app, runners: RunnersWritten }, { name: lib, dir: libs/lib } }, by: --by, person: ada, described: { ./trame.json: {"libraries":{"lib":"libs/lib"}}, examples/example/trame.json: {"libraries":{"lib":"../../libs/lib","app":"../../apps/app"}}, apps/app/trame.json: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.1.0"}}}, libs/lib/trame.json: {"libraries":{"app":{"path":"../../apps/app","version":"0.1.0"}}} }, order: app, lib, example, project, moves: { dir: apps/app, path: apps/app/trame.json, to: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.2.0"}}} }, bare: { path: examples/example/trame.json, text: {}, dir: examples/example } }, callers: { person: ada, other: grace }, site: { settings: { engine: { launcher: trame.sh, export: export, deliver: deliver, ship: ship, by: --by, for: --for }, dir: site, graphs: { dir: ., at:  }, { dir: libs/lib, at: graphs/lib }, apps: { dir: apps/app, shipment: OnTheSite, file: dist/app.html, at: app } }, by: a-runner, person: ada, page: <p>the app</p>, app: apps/app/dist/app.html, exports: { dir: ., page: site/index.html }, { dir: libs/lib, page: ../../site/graphs/lib/index.html }, served: site/app/index.html }, bringing: { way: { repository: owner/project }, run: 41, unread: 40, empty: 42, doubted: 43, unattested: 45, refused: 44, kept: { artefact: preview-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true }, { path: shipments/Preview.json, text: {}, attested: true } }, { artefact: public-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true } }, answers: { records: 2, dossiers: 1 }, {  }, refusal: a seal is broken }, sheet: { written: :root { --ink: black; } p { color: var(--ink); }, cut: p { color: var(--ink }, served: { port: 4173, path: /, status: 200, header: content-type, media: text/plain, text: a page, wait: 10 }, history: { place: { repository: owner/project, branch: main, path: libs/a-library/docs }, url: https://github.com/owner/project/commits/main/libs/a-library/docs, name: GitHub } }
 
 ### The language of the library's scenarios
 
@@ -2629,6 +2641,12 @@ Environment · `WhenItHolds`
 
 - Owner: trame
 
+### Without formats
+
+Environment · `WithoutFormats`
+
+- Owner: trame
+
 ### Who calls, kept in memory
 
 Scenario · `CallerKeptInMemory` · **held**
@@ -2664,10 +2682,10 @@ Scenario · `DrawsKeepTheirPromise` · **held**
 Scenario · `EnvironmentInMemoryKeeps` · **held**
 
 - Owner: trame
-- Parameters: { repository: repository.RepositoryApi, compared: repository.EnvironmentCompared, data: scenarios.ScenarioData, checks: scenarios.ScenarioChecks, counts: algebra.Counts }
+- Parameters: { repository: repository.RepositoryApi, kept: repository.RepositoryKept, compared: repository.EnvironmentCompared, data: scenarios.ScenarioData, checks: scenarios.ScenarioChecks, counts: algebra.Counts }
 - Verifies: A repository kept in memory, An environment compared with its settings
 - In: Test
-- Depends on: A repository on GitHub, An environment compared with its settings, What the library's scenarios are given, What the library's scenarios check, Counts
+- Depends on: A repository on GitHub, The repositories a scenario keeps, An environment compared with its settings, What the library's scenarios are given, What the library's scenarios check, Counts
 
 ### A project's history on GitHub
 
@@ -2694,10 +2712,10 @@ Scenario · `LanguagesRead` · **held**
 Scenario · `LinesReadAnswersWritten` · **held**
 
 - Owner: trame
-- Parameters: { lines: tooling.CommandLines, read: tooling.CommandLineRead, sample: scenarios.ScenarioCommand, json: text.JsonFormatting, long: tooling.LongOptions, standard: tooling.StandardOptions, exit: system.ExitStatus, say: tooling.LineWords, checks: scenarios.ScenarioChecks }
+- Parameters: { lines: tooling.CommandLines, read: tooling.CommandLineRead, sample: scenarios.ScenarioCommand, json: text.JsonFormatting, long: tooling.LongOptions, standard: tooling.StandardOptions, exit: system.ExitStatus, say: tooling.LineWords, checks: scenarios.ScenarioChecks, counts: algebra.Counts }
 - Verifies: Commands, their lines read and their answers written, A command's line, read, Documents in JSON
 - In: Test
-- Depends on: Commands, their lines read and their answers written, A command's line, read, A command's line, in the scenarios, JSON formatting, Long options, The options of every command, Exit status, What std's exposures say of a line, What the library's scenarios check
+- Depends on: Commands, their lines read and their answers written, A command's line, read, A command's line, in the scenarios, JSON formatting, Long options, The options of every command, Exit status, What std's exposures say of a line, What the library's scenarios check, Counts
 
 ### Merged by a person, played
 
@@ -2714,10 +2732,10 @@ Scenario · `MergedByAPersonPlayed` · **held**
 Scenario · `MergedOnceItHolds` · **held**
 
 - Owner: trame
-- Parameters: { open: commands.OpenPullRequest, merge: commands.MergePullRequest, branches: repository.BranchesKept, pulls: repository.PullRequestsKept, data: scenarios.ScenarioData, say: commands.CommandWords, checks: scenarios.ScenarioChecks, counts: algebra.Counts, exit: system.ExitStatus }
+- Parameters: { open: commands.OpenPullRequest, merge: commands.MergePullRequest, branches: repository.BranchesKept, pulls: repository.PullRequestsKept, requests: repository.PullRequests, data: scenarios.ScenarioData, say: commands.CommandWords, checks: scenarios.ScenarioChecks, counts: algebra.Counts, exit: system.ExitStatus }
 - Verifies: Merge a pull request, Open a pull request, Branches kept in memory, Pull requests kept in memory, How the scenarios' pull requests are opened
 - In: Test
-- Depends on: Open a pull request, Merge a pull request, The branches a scenario keeps, The pull requests a scenario keeps, What the library's scenarios are given, What the library's commands say, What the library's scenarios check, Counts, Exit status
+- Depends on: Open a pull request, Merge a pull request, The branches a scenario keeps, The pull requests a scenario keeps, Pull requests, What the library's scenarios are given, What the library's commands say, What the library's scenarios check, Counts, Exit status
 
 ### Merged unless people decided, played
 
@@ -2738,6 +2756,16 @@ Scenario · `MergedWhenItHoldsPlayed` · **held**
 - Verifies: Merged when it holds
 - In: Merged when it holds
 - Depends on: How a pull request is merged, Ways of merging, played, What the scenarios of merging check
+
+### Documents without a format
+
+Scenario · `NoFormatChosen` · **held**
+
+- Owner: trame
+- Parameters: { lines: tooling.CommandLines, sample: scenarios.ScenarioCommand, exit: system.ExitStatus, say: tooling.LineWords, checks: scenarios.ScenarioChecks }
+- Verifies: Commands, their lines read and their answers written, A command's line, read
+- In: Without formats
+- Depends on: Commands, their lines read and their answers written, A command's line, in the scenarios, Exit status, What std's exposures say of a line, What the library's scenarios check
 
 ### A version carried across the projects
 
@@ -2804,10 +2832,10 @@ Scenario · `SiteMadeFromItsProjects` · **held**
 Scenario · `ToolingInMemory` · **held**
 
 - Owner: trame
-- Parameters: { files: tooling.Files, kept: tooling.FilesKept, browser: tooling.HeadlessBrowser, script: tooling.BrowserScripted, data: scenarios.ScenarioData, checks: scenarios.ScenarioChecks }
+- Parameters: { files: tooling.Files, kept: tooling.FilesKept, browser: tooling.HeadlessBrowser, script: tooling.BrowserScripted, data: scenarios.ScenarioData, checks: scenarios.ScenarioChecks, texts: algebra.Texts, counts: algebra.Counts }
 - Verifies: Files kept in memory, A browser kept in memory
 - In: Test
-- Depends on: Project files, Files written, Headless browser, Browser script, What the library's scenarios are given, What the library's scenarios check
+- Depends on: Project files, Files written, Headless browser, Browser script, What the library's scenarios are given, What the library's scenarios check, Texts, Counts
 
 ## Standard library · SDLC
 
@@ -2851,7 +2879,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The standard library
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -2859,7 +2887,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -3290,7 +3318,7 @@ Port · `ProgramRuns`
 Port · `ProgramRunsKept`
 
 - Owner: trame
-- Declared effects: { failIn: , writeIn: write, runs:  }
+- Declared effects: { failIn: , succeedIn: , writeIn: write, runs:  }
 
 ### What repairs a project
 

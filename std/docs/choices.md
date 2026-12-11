@@ -2,68 +2,68 @@
 
 *What answers each port in each environment on 11 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **12 technical choices for 58 ports, in 5 environments**
+> **12 technical choices for 58 ports, in 6 environments**
 
-| Port | Test | Merged by a person | Merged when it holds | Local | Browser |
-|---|---|---|---|---|---|
-| [Who calls](access.md#TheCaller) | [The caller kept in memory](access.md#CallerInMemory) | — | — | — | — |
-| [How pull requests are opened](commands.md#PullRequestSettings) | [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests) | — | — | — | — |
-| [How a version is carried](commands.md#PropagationSettings) | [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation) | — | — | — | — |
-| [How runs are brought back](commands.md#BringingBackSettings) | [Where the scenarios' runs are brought back from](scenarios.md#ScenarioBringingBack) | — | — | — | — |
-| [How a site is made](commands.md#SiteSettings) | [How the scenarios' site is made](scenarios.md#ScenarioSite) | — | — | — | — |
-| [The project at hand](engine.md#TheProject) | — | — | — | [The project the engine prepared](engine.md#ProjectInTheEngine) | — |
-| [The project's evidence](engine.md#ProjectEvidence) | [Evidence kept in memory](engine.md#EvidenceInMemory) | — | — | — | — |
-| [The evidence a scenario keeps](engine.md#EvidenceKept) | [Evidence kept in memory](engine.md#EvidenceInMemory) | — | — | — | — |
-| [Reading a language](engine.md#LanguageReading) | [Read by the engine](engine.md#ReadByTheEngine) | — | — | [Read by the engine](engine.md#ReadByTheEngine) | — |
-| [Loading of a page](platform.md#PageLoading) | — | — | — | — | [The browser loads the page](platform.md#BrowserLoading) |
-| [Preferences](platform.md#PreferencesStore) | [Preferences kept in memory](platform.md#MemoryPreferences) | — | — | — | — |
-| [Speech](platform.md#SpeechVoice) | [A voice that writes down](platform.md#WrittenSpeech) | — | — | — | — |
-| [What was said](platform.md#SpeechHeard) | [A voice that writes down](platform.md#WrittenSpeech) | — | — | — | — |
-| [Screen kept awake](platform.md#ScreenAwake) | [The screen kept awake, in memory](platform.md#AwakeInMemory) | — | — | — | — |
-| [Whether the screen is kept awake](platform.md#ScreenKeptAwake) | [The screen kept awake, in memory](platform.md#AwakeInMemory) | — | — | — | — |
-| [Animation frames](platform.md#AnimationFrames) | [Frames turned by hand](platform.md#FramesByHand) | — | — | — | — |
-| [Time turned by hand](platform.md#TimeTurned) | [Frames turned by hand](platform.md#FramesByHand) | — | — | — | — |
-| [How a pull request is merged](repository.md#Merging) | [Merged once it holds, unless people decided](repository.md#MergedUnlessDecided) | [Merged by a person](repository.md#MergedByAPerson) | [Merged when it holds](repository.md#MergedWhenItHolds) | [Merged once it holds, unless people decided](repository.md#MergedUnlessDecided) | — |
-| [A repository on GitHub](repository.md#RepositoryApi) | [A repository kept in memory](repository.md#RepositoryInMemory) | — | — | — | — |
-| [The repositories a scenario keeps](repository.md#RepositoryKept) | [A repository kept in memory](repository.md#RepositoryInMemory) | — | — | — | — |
-| [The branches](repository.md#Branches) | [Branches kept in memory](repository.md#BranchesInMemory) | — | — | — | — |
-| [The branches a scenario keeps](repository.md#BranchesKept) | [Branches kept in memory](repository.md#BranchesInMemory) | — | — | — | — |
-| [Pull requests](repository.md#PullRequests) | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | — | — | — | — |
-| [The pull requests a scenario keeps](repository.md#PullRequestsKept) | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | — | — | — | — |
-| [The runs of a repository](repository.md#Runs) | [Runs kept in memory](repository.md#RunsInMemory) | — | — | — | — |
-| [The runs a scenario keeps](repository.md#RunsKept) | [Runs kept in memory](repository.md#RunsInMemory) | — | — | — | — |
-| [Where a project is on GitHub](repository.md#PlaceOnGitHubSettings) | [Where the scenarios' project is on GitHub](scenarios.md#ScenarioPlaceOnGitHub) | — | — | — | — |
-| [The clock](running.md#TheClock) | [A clock stopped](running.md#ClockStopped) | — | — | [The machine's clock](running.md#MachineClock) | — |
-| [Timers](running.md#Waiting) | [The machine's timers](running.md#MachineTimers) | — | — | [The machine's timers](running.md#MachineTimers) | — |
-| [Serving HTTP](running.md#HttpServing) | [A server in memory](running.md#ServerInMemory) | — | — | [A server of Node.js](running.md#NodeHttpServing) | — |
-| [Printing as it goes](running.md#LinesPrinted) | [Lines kept](running.md#LinesInMemory) | — | — | [The standard output](running.md#StandardOutput) | — |
-| [The server asked](running.md#ServerKept) | [A server in memory](running.md#ServerInMemory) | — | — | — | — |
-| [The lines printed](running.md#LinesKept) | [Lines kept](running.md#LinesInMemory) | — | — | — | — |
-| [Commands of a program](tooling.md#ProgramCommands) | — | — | — | [Commands run in the engine](tooling.md#CommandsInTheEngine) | — |
-| [Formats of an answer](tooling.md#AnswerFormats) | [Documents in JSON](tooling.md#AnswersInJson) | — | — | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](tooling.md#AnswersInJson) | — |
-| [Where the earlier versions are read](tooling.md#EarlierVersions) | [A project's history on GitHub](repository.md#HistoryOnGitHub) | — | — | — | — |
-| [Project files](tooling.md#Files) | [Files kept in memory](tooling.md#FilesInMemory) | — | — | [The machine's files](tooling.md#MachineFiles) | — |
-| [Files written](tooling.md#FilesKept) | [Files kept in memory](tooling.md#FilesInMemory) | — | — | — | — |
-| [Programs run](tooling.md#ProgramRuns) | [Programs run in memory](tooling.md#ProgramRunsInMemory) | — | — | — | — |
-| [The programs a scenario keeps: the file it says a program writes is written when that program runs.](tooling.md#ProgramRunsKept) | [Programs run in memory](tooling.md#ProgramRunsInMemory) | — | — | — | — |
-| [Headless browser](tooling.md#HeadlessBrowser) | [A browser kept in memory](tooling.md#BrowserInMemory) | — | — | — | — |
-| [Browser script](tooling.md#BrowserScripted) | [A browser kept in memory](tooling.md#BrowserInMemory) | — | — | — | — |
-| [Window of the page](../.trame/documents/docs/browser.md#PageWindow) | — | — | — | — | [The browser's window](../.trame/documents/docs/browser.md#BrowserWindow) |
-| [Memory of the page](../.trame/documents/docs/browser.md#PageMemory) | — | — | — | — | [Local storage](../.trame/documents/docs/browser.md#BrowserMemory) |
-| [Feed of the graph](../.trame/documents/docs/browser.md#GraphFeed) | — | — | — | — | [The globals of the page, and trame dev](../.trame/documents/docs/browser.md#BrowserFeed) |
-| [Amendments from the page](../.trame/documents/docs/browser.md#PageAmendments) | — | — | — | — | [Amendments sent to trame dev](../.trame/documents/docs/browser.md#BrowserAmendments) |
-| [Evidence from the page](../.trame/documents/docs/browser.md#PageEvidence) | — | — | — | — | [Evidence sent to trame dev](../.trame/documents/docs/browser.md#BrowserEvidence) |
-| [Decompression](../.trame/documents/docs/browser.md#Decompression) | — | — | — | — | [The browser's gzip](../.trame/documents/docs/browser.md#BrowserDecompression) |
-| [The language of the documents](../.trame/documents/docs/language.md#DocumentLanguage) | — | — | — | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) |
-| [Packing the graph](../.trame/documents/docs/page.md#GraphPacking) | — | — | — | [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64) | — |
-| [The page's style sheets](../.trame/documents/docs/page.md#PageSheets) | — | — | — | [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary) | — |
-| [Syntax of the documents written as files](../.trame/documents/docs/rendering.md#FileSyntax) | — | — | — | [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax) | — |
-| [Syntax of the terminal](../.trame/documents/docs/rendering.md#TerminalSyntax) | — | — | — | [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax) | — |
-| [Figures of the documents written as files](../.trame/documents/docs/rendering.md#FileFigures) | — | — | — | [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams) | — |
-| [Figures of the terminal](../.trame/documents/docs/rendering.md#TerminalFigures) | — | — | — | [Figures as text](../.trame/documents/docs/rendering.md#TextFigures) | — |
-| [Syntax of the page](../.trame/documents/docs/rendering.md#PageSyntax) | — | — | — | [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax) | — |
-| [Figures of the page](../.trame/documents/docs/rendering.md#PageFigures) | — | — | — | [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures) | — |
-| [Hardening](../.trame/judgment/docs/hardening.md#Hardening) | [As the language says](../.trame/judgment/docs/hardening.md#AsTheLanguageSays) | — | — | — | — |
+| Port | Test | Without formats | Merged by a person | Merged when it holds | Local | Browser |
+|---|---|---|---|---|---|---|
+| [Who calls](access.md#TheCaller) | [The caller kept in memory](access.md#CallerInMemory) | — | — | — | — | — |
+| [How pull requests are opened](commands.md#PullRequestSettings) | [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests) | — | — | — | — | — |
+| [How a version is carried](commands.md#PropagationSettings) | [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation) | — | — | — | — | — |
+| [How runs are brought back](commands.md#BringingBackSettings) | [Where the scenarios' runs are brought back from](scenarios.md#ScenarioBringingBack) | — | — | — | — | — |
+| [How a site is made](commands.md#SiteSettings) | [How the scenarios' site is made](scenarios.md#ScenarioSite) | — | — | — | — | — |
+| [The project at hand](engine.md#TheProject) | — | — | — | — | [The project the engine prepared](engine.md#ProjectInTheEngine) | — |
+| [The project's evidence](engine.md#ProjectEvidence) | [Evidence kept in memory](engine.md#EvidenceInMemory) | — | — | — | — | — |
+| [The evidence a scenario keeps](engine.md#EvidenceKept) | [Evidence kept in memory](engine.md#EvidenceInMemory) | — | — | — | — | — |
+| [Reading a language](engine.md#LanguageReading) | [Read by the engine](engine.md#ReadByTheEngine) | — | — | — | [Read by the engine](engine.md#ReadByTheEngine) | — |
+| [Loading of a page](platform.md#PageLoading) | — | — | — | — | — | [The browser loads the page](platform.md#BrowserLoading) |
+| [Preferences](platform.md#PreferencesStore) | [Preferences kept in memory](platform.md#MemoryPreferences) | — | — | — | — | — |
+| [Speech](platform.md#SpeechVoice) | [A voice that writes down](platform.md#WrittenSpeech) | — | — | — | — | — |
+| [What was said](platform.md#SpeechHeard) | [A voice that writes down](platform.md#WrittenSpeech) | — | — | — | — | — |
+| [Screen kept awake](platform.md#ScreenAwake) | [The screen kept awake, in memory](platform.md#AwakeInMemory) | — | — | — | — | — |
+| [Whether the screen is kept awake](platform.md#ScreenKeptAwake) | [The screen kept awake, in memory](platform.md#AwakeInMemory) | — | — | — | — | — |
+| [Animation frames](platform.md#AnimationFrames) | [Frames turned by hand](platform.md#FramesByHand) | — | — | — | — | — |
+| [Time turned by hand](platform.md#TimeTurned) | [Frames turned by hand](platform.md#FramesByHand) | — | — | — | — | — |
+| [How a pull request is merged](repository.md#Merging) | [Merged once it holds, unless people decided](repository.md#MergedUnlessDecided) | — | [Merged by a person](repository.md#MergedByAPerson) | [Merged when it holds](repository.md#MergedWhenItHolds) | [Merged once it holds, unless people decided](repository.md#MergedUnlessDecided) | — |
+| [A repository on GitHub](repository.md#RepositoryApi) | [A repository kept in memory](repository.md#RepositoryInMemory) | — | — | — | — | — |
+| [The repositories a scenario keeps](repository.md#RepositoryKept) | [A repository kept in memory](repository.md#RepositoryInMemory) | — | — | — | — | — |
+| [The branches](repository.md#Branches) | [Branches kept in memory](repository.md#BranchesInMemory) | — | — | — | — | — |
+| [The branches a scenario keeps](repository.md#BranchesKept) | [Branches kept in memory](repository.md#BranchesInMemory) | — | — | — | — | — |
+| [Pull requests](repository.md#PullRequests) | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | — | — | — | — | — |
+| [The pull requests a scenario keeps](repository.md#PullRequestsKept) | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | — | — | — | — | — |
+| [The runs of a repository](repository.md#Runs) | [Runs kept in memory](repository.md#RunsInMemory) | — | — | — | — | — |
+| [The runs a scenario keeps](repository.md#RunsKept) | [Runs kept in memory](repository.md#RunsInMemory) | — | — | — | — | — |
+| [Where a project is on GitHub](repository.md#PlaceOnGitHubSettings) | [Where the scenarios' project is on GitHub](scenarios.md#ScenarioPlaceOnGitHub) | — | — | — | — | — |
+| [The clock](running.md#TheClock) | [A clock stopped](running.md#ClockStopped) | — | — | — | [The machine's clock](running.md#MachineClock) | — |
+| [Timers](running.md#Waiting) | [The machine's timers](running.md#MachineTimers) | — | — | — | [The machine's timers](running.md#MachineTimers) | — |
+| [Serving HTTP](running.md#HttpServing) | [A server in memory](running.md#ServerInMemory) | — | — | — | [A server of Node.js](running.md#NodeHttpServing) | — |
+| [Printing as it goes](running.md#LinesPrinted) | [Lines kept](running.md#LinesInMemory) | — | — | — | [The standard output](running.md#StandardOutput) | — |
+| [The server asked](running.md#ServerKept) | [A server in memory](running.md#ServerInMemory) | — | — | — | — | — |
+| [The lines printed](running.md#LinesKept) | [Lines kept](running.md#LinesInMemory) | — | — | — | — | — |
+| [Commands of a program](tooling.md#ProgramCommands) | — | — | — | — | [Commands run in the engine](tooling.md#CommandsInTheEngine) | — |
+| [Formats of an answer](tooling.md#AnswerFormats) | [Documents in JSON](tooling.md#AnswersInJson) | — | — | — | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](tooling.md#AnswersInJson) | — |
+| [Where the earlier versions are read](tooling.md#EarlierVersions) | [A project's history on GitHub](repository.md#HistoryOnGitHub) | — | — | — | — | — |
+| [Project files](tooling.md#Files) | [Files kept in memory](tooling.md#FilesInMemory) | — | — | — | [The machine's files](tooling.md#MachineFiles) | — |
+| [Files written](tooling.md#FilesKept) | [Files kept in memory](tooling.md#FilesInMemory) | — | — | — | — | — |
+| [Programs run](tooling.md#ProgramRuns) | [Programs run in memory](tooling.md#ProgramRunsInMemory) | — | — | — | — | — |
+| [The programs a scenario keeps: the file it says a program writes is written when that program runs.](tooling.md#ProgramRunsKept) | [Programs run in memory](tooling.md#ProgramRunsInMemory) | — | — | — | — | — |
+| [Headless browser](tooling.md#HeadlessBrowser) | [A browser kept in memory](tooling.md#BrowserInMemory) | — | — | — | — | — |
+| [Browser script](tooling.md#BrowserScripted) | [A browser kept in memory](tooling.md#BrowserInMemory) | — | — | — | — | — |
+| [Window of the page](../.trame/documents/docs/browser.md#PageWindow) | — | — | — | — | — | [The browser's window](../.trame/documents/docs/browser.md#BrowserWindow) |
+| [Memory of the page](../.trame/documents/docs/browser.md#PageMemory) | — | — | — | — | — | [Local storage](../.trame/documents/docs/browser.md#BrowserMemory) |
+| [Feed of the graph](../.trame/documents/docs/browser.md#GraphFeed) | — | — | — | — | — | [The globals of the page, and trame dev](../.trame/documents/docs/browser.md#BrowserFeed) |
+| [Amendments from the page](../.trame/documents/docs/browser.md#PageAmendments) | — | — | — | — | — | [Amendments sent to trame dev](../.trame/documents/docs/browser.md#BrowserAmendments) |
+| [Evidence from the page](../.trame/documents/docs/browser.md#PageEvidence) | — | — | — | — | — | [Evidence sent to trame dev](../.trame/documents/docs/browser.md#BrowserEvidence) |
+| [Decompression](../.trame/documents/docs/browser.md#Decompression) | — | — | — | — | — | [The browser's gzip](../.trame/documents/docs/browser.md#BrowserDecompression) |
+| [The language of the documents](../.trame/documents/docs/language.md#DocumentLanguage) | — | — | — | — | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) |
+| [Packing the graph](../.trame/documents/docs/page.md#GraphPacking) | — | — | — | — | [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64) | — |
+| [The page's style sheets](../.trame/documents/docs/page.md#PageSheets) | — | — | — | — | [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary) | — |
+| [Syntax of the documents written as files](../.trame/documents/docs/rendering.md#FileSyntax) | — | — | — | — | [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax) | — |
+| [Syntax of the terminal](../.trame/documents/docs/rendering.md#TerminalSyntax) | — | — | — | — | [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax) | — |
+| [Figures of the documents written as files](../.trame/documents/docs/rendering.md#FileFigures) | — | — | — | — | [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams) | — |
+| [Figures of the terminal](../.trame/documents/docs/rendering.md#TerminalFigures) | — | — | — | — | [Figures as text](../.trame/documents/docs/rendering.md#TextFigures) | — |
+| [Syntax of the page](../.trame/documents/docs/rendering.md#PageSyntax) | — | — | — | — | [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax) | — |
+| [Figures of the page](../.trame/documents/docs/rendering.md#PageFigures) | — | — | — | — | [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures) | — |
+| [Hardening](../.trame/judgment/docs/hardening.md#Hardening) | [As the language says](../.trame/judgment/docs/hardening.md#AsTheLanguageSays) | — | — | — | — | — |
 
 | Pattern | Status | Followed by |
 |---|---|---|
@@ -81,7 +81,7 @@
 
 ### In memory
 
-`InMemory` · `src/scenarios.ts:54` · status: **held**
+`InMemory` · `src/scenarios.ts:55` · status: **held**
 
 In the library's scenarios, each port of a device or of the tooling is answered by its realization kept in memory.
 
@@ -120,7 +120,7 @@ Context: A realization kept in memory is what a project's scenarios run in place
 
 ### Waiting on the machine
 
-`WaitingAsAPersonWould` · `src/scenarios.ts:70` · status: **held**
+`WaitingAsAPersonWould` · `src/scenarios.ts:71` · status: **held**
 
 In the library's scenarios, a function waited for is called by Node.js's timers: a scenario waits as a person would.
 
@@ -143,7 +143,7 @@ Context: A wait kept in memory would call at once what a person waits for: the s
 
 ### Read by the engine that builds
 
-`ReadInTheEngine` · `src/scenarios.ts:84` · status: **held**
+`ReadInTheEngine` · `src/scenarios.ts:85` · status: **held**
 
 Where the library's build evaluates, its languages (HTML, CSS) are read by the engine that compiles it: their examples, and what the syntax elements of a library write in them.
 
@@ -166,7 +166,7 @@ Context: Reading a language is the engine's: the grammar and its reader are the 
 
 ### Judged as the language says
 
-`LanguageJudgment` · `src/scenarios.ts:97` · status: **held**
+`LanguageJudgment` · `src/scenarios.ts:98` · status: **held**
 
 Where the library's build evaluates, it raises nothing: each problem as the language judges it.
 
@@ -189,7 +189,7 @@ Context: The library raises nothing the language does not: its warnings are poin
 
 ### The scenarios' settings
 
-`ScenarioSettings` · `src/scenarios.ts:327` · status: **held**
+`ScenarioSettings` · `src/scenarios.ts:378` · status: **held**
 
 Where the library's scenarios run, its commands read the settings the scenarios give.
 
@@ -216,7 +216,7 @@ Context: A command of the library reads its settings through its ports: a scenar
 
 ### The formats of the scenarios
 
-`FormatsOfTheScenarios` · `src/scenarios.ts:781` · status: **held**
+`FormatsOfTheScenarios` · `src/scenarios.ts:968` · status: **held**
 
 In the library's scenarios, a command's documents are written in JSON, the format the library offers.
 
@@ -239,7 +239,7 @@ Context: The library offers one format of its own; Markdown and text are libs/do
 
 ### The scenarios' history, on GitHub
 
-`HistoryOfTheScenarios` · `src/scenarios.ts:794` · status: **held**
+`HistoryOfTheScenarios` · `src/scenarios.ts:981` · status: **held**
 
 In the library's scenarios, a project's earlier versions are read on GitHub, where the scenarios say it is.
 
@@ -262,7 +262,7 @@ Context: The library offers one place a project's history is read at, GitHub: it
 
 ### Each way of merging where it is played
 
-`ByAPersonPlayed` · `src/scenarios.ts:959` · status: **held**
+`ByAPersonPlayed` · `src/scenarios.ts:1188` · status: **held**
 
 The ways of merging by a person and once it holds, each chosen in an environment of its own; the way unless people decided is chosen where the other scenarios run.
 
@@ -285,7 +285,7 @@ Context:
 
 ### Merged when it holds, where it is played
 
-`WhenItHoldsPlayed` · `src/scenarios.ts:961` · status: **held**
+`WhenItHoldsPlayed` · `src/scenarios.ts:1190` · status: **held**
 
 In [Merged when it holds](scenarios.md#WhenItHolds):
 

@@ -678,6 +678,16 @@
     "sdlc.EnvironmentDecided": {
       "constants": "6a09e667"
     },
+    "sdlc.EnvironmentEdgeChecks": {
+      "messages": "9fb9297e"
+    },
+    "sdlc.EnvironmentEdges": {
+      "statement": "c11ae70d",
+      "value": "9fc3fdf5",
+      "review": "6a09e667",
+      "range": "6a09e667",
+      "rejected": "6a09e667"
+    },
     "sdlc.EnvironmentWords": {
       "messages": "bef20d2a"
     },

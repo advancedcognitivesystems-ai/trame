@@ -22,17 +22,17 @@ const body: BodyOf<typeof Propagate> = ({ settings, files, programs, say, exit, 
     const text = read(p)
     return text ? Object.keys((JSON.parse(text) as { libraries?: Record<string, unknown> }).libraries ?? {}) : []
   }
-  const needs = new Map(projects.map((p) => [p.name, [...librariesOf(p), ...(p.reads ?? [])].filter((n) => named.has(n) && n !== p.name)]))
+  const needing = projects.map((p) => ({ project: p, needs: [...librariesOf(p), ...(p.reads ?? [])].filter((n) => named.has(n) && n !== p.name) }))
   const ordered: ProjectToPropagate[] = []
   const done = new Set<string>()
-  const waiting = (p: ProjectToPropagate) => (needs.get(p.name) ?? []).filter((n) => !done.has(n)).length
+  const waiting = (x: { needs: readonly string[] }) => x.needs.filter((n) => !done.has(n)).length
   for (const _ of projects) {
     // Ready when all it needs is done; when none is (two that import each other), the one that waits for the fewest,
     // the first decided among them.
-    const [next] = projects.filter((p) => !done.has(p.name)).sort((a, b) => waiting(a) - waiting(b))
+    const [next] = needing.filter((x) => !done.has(x.project.name)).sort((a, b) => waiting(a) - waiting(b))
     if (next) {
-      ordered.push(next)
-      done.add(next.name)
+      ordered.push(next.project)
+      done.add(next.project.name)
     }
   }
 

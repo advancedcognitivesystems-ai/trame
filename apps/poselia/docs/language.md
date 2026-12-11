@@ -17,7 +17,7 @@
 | tag | en |
 
 - Decided by: ghalaax
-- Language of: [Words in English](#WordsEn), [What the scenarios check of the landmarks, decided otherwise](scenarios.md#DecidedOtherwiseChecks), [What the scenarios check at the edges](scenarios.md#EdgeChecks), [What the scenarios check](scenarios.md#ScenarioChecks), [What the environment's scenario checks](sdlc.md#EnvironmentChecks), [What the environment's programs say](sdlc.md#EnvironmentWords), [What the scenarios of the SDLC check](sdlc.md#SdlcChecks), [What the scenarios of the SDLC check at the edges](sdlc.md#SdlcEdgeChecks), [What the programs of the SDLC say](sdlc.md#SdlcWords)
+- Language of: [Words in English](#WordsEn), [What the scenarios check of the landmarks, decided otherwise](scenarios.md#DecidedOtherwiseChecks), [What the scenarios check at the edges](scenarios.md#EdgeChecks), [What the scenarios check](scenarios.md#ScenarioChecks), [What the environment's scenario checks](sdlc.md#EnvironmentChecks), [What the scenarios of the public environment check at the edges](sdlc.md#EnvironmentEdgeChecks), [What the environment's programs say](sdlc.md#EnvironmentWords), [What the scenarios of the SDLC check](sdlc.md#SdlcChecks), [What the scenarios of the SDLC check at the edges](sdlc.md#SdlcEdgeChecks), [What the programs of the SDLC say](sdlc.md#SdlcWords)
 - Used by: [The language of the home page](scenarios.md#HomeLanguage), [A practice follows the breath](scenarios.md#PracticeFollowsTheBreath)
 
 <a id="French"></a>

@@ -416,10 +416,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.47.0
+- Version: 0.48.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.47.0
+- Its path: ../../std/releases/0.48.0
 - Serves: Callers known
 
 ## Access · Product

@@ -117,6 +117,7 @@ Tells whether a reservation is already cancelled, and records a cancellation wit
 | [Merged by a person](../../../std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../../../std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../../../std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../../../std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../../../std/docs/taken.md#Browser) | none | — |
 | [Local](../../../std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
@@ -168,6 +169,7 @@ The current time.
 | [Merged by a person](../../../std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../../../std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../../../std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../../../std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../../../std/docs/taken.md#Browser) | none | — |
 | [Local](../../../std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
@@ -219,6 +221,7 @@ Serves entry points on a port.
 | [Merged by a person](../../../std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../../../std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../../../std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../../../std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../../../std/docs/taken.md#Browser) | none | — |
 | [Local](../../../std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
@@ -270,6 +273,7 @@ Refunds a driver. One call per idempotency key.
 | [Merged by a person](../../../std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../../../std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../../../std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../../../std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../../../std/docs/taken.md#Browser) | none | — |
 | [Local](../../../std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
@@ -321,6 +325,7 @@ The calls made to the provider. It exists only where the provider is simulated.
 | [Merged by a person](../../../std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../../../std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../../../std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../../../std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../../../std/docs/taken.md#Browser) | none | — |
 | [Local](../../../std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
@@ -371,6 +376,7 @@ Finds a reservation by its identifier.
 | [Merged by a person](../../../std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../../../std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../../../std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../../../std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../../../std/docs/taken.md#Browser) | none | — |
 | [Local](../../../std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |

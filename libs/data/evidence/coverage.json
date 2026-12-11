@@ -2,7 +2,7 @@
   {
     "node": "documents.Conforms",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "88c4e83d",
     "scenarios": [
@@ -119,12 +119,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "37af7d03d2aaf8b70073bea7d6914dadb5907a9ba52b8ed9b0ac78e7c1d9681f"
+    "seal": "2c21f2c4f7aceca948e40945386adfe1251d1156017c65f0a327eb235bbc2e96"
   },
   {
     "node": "documents.DocumentsInPreferences",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "3170bd7f",
     "scenarios": [
@@ -188,12 +188,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "bb6b391c5abdf33afd50c8300c6e059b000f39856cec392ba551b8d98d905d9c"
+    "seal": "3d248168c8573058735aa7908587dde67255f62be8c16b0f7638b1d12315f1c7"
   },
   {
     "node": "documents.Migrate",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "723aaead",
     "scenarios": [
@@ -238,12 +238,33 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4e5ceeee1d0fc53c8523467473d9bf000263f7a323ba1e1c505f9b31897f85c5"
+    "seal": "09f0bb1974cb5d73bd232ed33d95b0904b185c84853ee70375d3b2a5f2f1b8eb"
+  },
+  {
+    "node": "obligations.Migrated",
+    "source": "measured",
+    "at": "2026-12-11",
+    "by": "claude",
+    "fingerprint": "e0af638f",
+    "scenarios": [
+      "obligations.MigratedCriteria"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 29,
+        "column": 40,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "4632f44358907265fce39efe0f5b58f1075ac9451737abb2f0cba29b1a02da84"
   },
   {
     "node": "records.PostgresTables",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "1cc2a50b",
     "scenarios": [
@@ -299,12 +320,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d7c04c95c73ae4d26a4cf9668eb2eb811660e133287603dd02c20344b557a804"
+    "seal": "dffd9091db0273e614a6b20616fe5906f4fe2281965f2f7fc90a59c75f8051f2"
   },
   {
     "node": "records.RecordsInSql",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "bae36860",
     "scenarios": [
@@ -593,12 +614,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "1a42ff3d292bd20ff3e0540aeaabaf5a25feacb8fd145699b398a6d8681fa8d5"
+    "seal": "576e7264742fe4b26e4ab79937afef5a957625f8c118ccade1589b7607d63add"
   },
   {
     "node": "records.SeedOfTheEntity",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "ac03f08c",
     "scenarios": [
@@ -616,12 +637,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f03ef97d769e05a0b6ef0fd7fb94473a1c674615215bc79668c3227e886f74c7"
+    "seal": "321a2abaaaaa714ff678e4ea06d6241e1f6cf5bf3a9eec1ed32a161f3703284a"
   },
   {
     "node": "records.SqliteInMemory",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "539700a9",
     "scenarios": [
@@ -640,12 +661,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "cede435026c9d3b25b28b667bf18f08ec2fe8768b8ddda88226a6a86933f41b4"
+    "seal": "670e2366209f97e1c89c5abaa5ac801e786cb068fb13aa1c4c89469972651337"
   },
   {
     "node": "records.SqliteTables",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "aa2f644f",
     "scenarios": [
@@ -701,6 +722,6 @@
       }
     ],
     "signature": "attribution",
-    "seal": "cc32a1e82cbdc25cd966b5fe3460b91d9138add4533ad1e8a12705e4bceaf095"
+    "seal": "88722f74dca22646045239f592ced89f3d3dfbba6711c76d3d200e46e785c719"
   }
 ]

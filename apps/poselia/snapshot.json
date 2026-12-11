@@ -3877,10 +3877,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.47.0",
+        "version": "0.48.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.47.0"
+        "at": "../../std/releases/0.48.0"
       }
     },
     {
@@ -4942,6 +4942,30 @@
       }
     },
     {
+      "id": "sdlc.EnvironmentEdgeChecks",
+      "kind": "catalog",
+      "title": "What the scenarios of the public environment check at the edges",
+      "fields": {
+        "owner": "ghalaax",
+        "messages": "(function)"
+      }
+    },
+    {
+      "id": "sdlc.EnvironmentEdges",
+      "kind": "decision",
+      "title": "What GitHub does at the edges, in the scenarios",
+      "fields": {
+        "owner": "ghalaax",
+        "value": {
+          "refusal": "Must have admin rights to Repository.",
+          "kept": {
+            "reviewers": [],
+            "branches": []
+          }
+        }
+      }
+    },
+    {
       "id": "sdlc.EnvironmentSet",
       "kind": "shipment",
       "title": "The public environment, set",
@@ -5692,6 +5716,10 @@
           "say": "sdlc.EnvironmentWords",
           "checks": "sdlc.EnvironmentChecks",
           "edges": "sdlc.SdlcEdgeChecks",
+          "kept": "std/repository.RepositoryKept",
+          "where": "sdlc.PoseliaRepository",
+          "cases": "sdlc.EnvironmentEdges",
+          "atTheEdges": "sdlc.EnvironmentEdgeChecks",
           "counts": "std/algebra.Counts"
         },
         "body": "(function)"
@@ -8860,6 +8888,11 @@
       "kind": "deps"
     },
     {
+      "from": "sdlc.EnvironmentEdgeChecks",
+      "to": "language.English",
+      "kind": "language"
+    },
+    {
       "from": "sdlc.EnvironmentSet",
       "to": "sdlc.PublicEnvironmentRead",
       "kind": "requires"
@@ -9612,6 +9645,21 @@
     {
       "from": "sdlc.SettingThePublicEnvironment",
       "to": "sdlc.SdlcEdgeChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.SettingThePublicEnvironment",
+      "to": "sdlc.PoseliaRepository",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.SettingThePublicEnvironment",
+      "to": "sdlc.EnvironmentEdges",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.SettingThePublicEnvironment",
+      "to": "sdlc.EnvironmentEdgeChecks",
       "kind": "deps"
     },
     {

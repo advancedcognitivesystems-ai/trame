@@ -115,6 +115,7 @@ The language the documents are written in, which the views speak: its tag and it
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](../.trame/std/docs/taken.md#Browser) | [In the language decided](#InTheDecidedLanguage) | [What the libraries offer, taken: ThePageInABrowser](../.trame/std/docs/taken.md#PageTaken) |
 | [Local](../.trame/std/docs/taken.md#Local) | [In the language decided](#InTheDecidedLanguage) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken) |
 | [Browser](taken.md#Browser) | [In the language decided](#InTheDecidedLanguage) | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
