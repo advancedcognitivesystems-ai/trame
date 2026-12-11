@@ -15,7 +15,6 @@ import { KeysCheckedOnAMachine, SigningKeysOnGitHub } from "#signatures/publishe
 import { JsonFormatting } from "#std/text"
 import { Layout, TrameCommands } from "./conventions"
 import { Fingerprints, Project } from "./engine"
-import { EnginePin } from "./generations"
 import { Sha256 } from "#std/algorithms"
 import { NodeEncodings, Posix } from "#std/system"
 import { Counts, Sequences, ValueTypes } from "#std/algebra"
@@ -208,7 +207,7 @@ export const ShipmentRunPlan = fn({
   owner: "trame",
   serves: [ExecutableSpecification],
   deps: {
-    line: TrameCommands, project: Project, layout: Layout, pin: EnginePin, reading: FileReading, paths: Paths, encodings: NodeEncodings,
+    line: TrameCommands, project: Project, layout: Layout, reading: FileReading, paths: Paths, encodings: NodeEncodings,
     values: ValueTypes, sequences: Sequences, posix: Posix, formats: AnswerFormats, media: MediaTypes, long: LongOptions, standard: StandardOptions,
   },
   body: code.file<typeof import("./code/commands/run-plan").default>("./code/commands/run-plan.ts"),

@@ -21,8 +21,6 @@ export interface Deps {
   line: ProvidedBy<typeof TrameCommands>
   project: ProjectApi
   layout: Layout
-  /** The key of a project's configuration that names the generation it pins. */
-  pin: { key: string }
   reading: FileReading
   paths: Paths
   encodings: ProvidedBy<typeof NodeEncodings>
@@ -36,7 +34,7 @@ export interface Deps {
   standard: ProvidedBy<typeof StandardOptions>
 }
 
-const body = ({ line, project, layout, pin, reading, paths, encodings, values, sequences, posix, formats, media, long, standard }: Deps) => {
+const body = ({ line, project, layout, reading, paths, encodings, values, sequences, posix, formats, media, long, standard }: Deps) => {
   /** The review asked in Markdown, when a format writes it (since g135: its word is the format's, its option std's). */
   const markdown = formats.find((f) => f.media === media.markdown)
   const inMarkdown = markdown === undefined ? [] : [long.prefix + standard.format.name, markdown.word]
@@ -45,16 +43,16 @@ const body = ({ line, project, layout, pin, reading, paths, encodings, values, s
   const read = (file: string) => (reading.existsSync(file) ? reading.readFileSync(file, encodings.utf8) : undefined)
 
   return (root: string, comp: Compilation, pipeline: Pipeline, written: View, file: string): RunPlan => {
-    const configuration = JSON.parse(read(join(root, layout.configuration)) ?? JSON.stringify({})) as Record<string, unknown>
-    const pinned = configuration[pin.key]
+    // The generation the project pins and its libraries, as its configuration says.
+    const dirs = project.projectDirs(root)
     // Each directory by its real path (since g98): a project reaches its generation and its libraries through links
     // (.trame/trame, .trame/std), and the place of a link says nothing of where its target is in the repository.
     const real = (dir: string) => (reading.existsSync(dir) ? reading.realpathSync(dir) : dir)
     // The generation lives under the repository's generations: the repository is two directories above it.
-    const generation = values.isText(pinned) ? real(resolve(root, pinned)) : root
+    const generation = dirs.engine === undefined ? root : real(dirs.engine)
     const repository = dirname(dirname(generation))
     const from = (to: string, base = repository) => relative(base, to) || posix.currentDirectory
-    const libraries = project.projectDirs(root).libraries.map((l) => ({ ...l, home: real(l.home) }))
+    const libraries = dirs.libraries.map((l) => ({ ...l, home: real(l.home) }))
     const locked = (dir: string) => reading.existsSync(join(dir, layout.lockfile))
     const settingsOf = (v: View) => sequences.head(comp.from(v).out(ArtifactEdge.settings).nodes())
 

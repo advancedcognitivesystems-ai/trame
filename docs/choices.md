@@ -252,7 +252,7 @@ Consequences: Node's built-in modules appear only in these implementations; movi
 
 ### On a machine, Node.js reads, writes and runs
 
-`NodeMachine` · `src/platform.ts:404` · status: **held**
+`NodeMachine` · `src/platform.ts:404` · status: **unknown**
 
 On the machine where trame is started, Node.js reads and writes the files, copies and compares trees, starts processes and other engines, serves HTTP, shows the terminal and gives the time.
 
@@ -384,7 +384,7 @@ Consequences: A scenario is played again only when the code it wires or a file i
 
 ### On a machine, runs are kept on disk
 
-`RunsKeptOnDisk` · `src/platform.ts:471` · status: **held**
+`RunsKeptOnDisk` · `src/platform.ts:471` · status: **unknown**
 
 In [Local](architecture.md#Local):
 
@@ -1008,7 +1008,7 @@ Context: A program of the SDLC is code like the engine's: its scenarios play it 
 
 ### Merged once it holds, unless people decided
 
-`OurWayOfMerging` · `src/sdlc.ts:476` · status: **held**
+`OurWayOfMerging` · `src/sdlc.ts:482` · status: **held**
 
 GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows are written (std 0.44.0, ci 0.13.0).
 
@@ -1030,7 +1030,7 @@ Context:
 
 ### The site Trame takes from std
 
-`SiteOfStd` · `src/sdlc.ts:728` · status: **held**
+`SiteOfStd` · `src/sdlc.ts:734` · status: **held**
 
 make-site, on the machine, with Trame's settings.
 
@@ -1058,7 +1058,7 @@ Context: The pages of the graphs were exported by hand, one project at a time, a
 
 ### The commands Trame takes from std
 
-`CommandsOfStd` · `src/sdlc.ts:863` · status: **held**
+`CommandsOfStd` · `src/sdlc.ts:869` · status: **held**
 
 pull-request, merge and propagate, on the machine and in a session of Claude Code, with Trame's settings.
 
@@ -1089,7 +1089,7 @@ Context: Opening a pull request and carrying a version across the repository wer
 
 ### The commands Trame takes from libs/commands
 
-`CommandsWrittenOnce` · `src/sdlc.ts:879` · status: **unknown**
+`CommandsWrittenOnce` · `src/sdlc.ts:885` · status: **unknown**
 
 The commands every project runs (plan, build, snapshot, view, payload, export, dev), with what they need on a machine: libs/commands' composition, taken whole (since commands 0.6.0), in the engine's process on the project the engine prepared for it.
 
@@ -1143,7 +1143,7 @@ Consequences: Chosen for Local only: the dispatch asks for no environment. The e
 
 ### The repository's work on a machine
 
-`RepositoryWorkOnAMachine` · `src/sdlc.ts:893` · status: **unknown**
+`RepositoryWorkOnAMachine` · `src/sdlc.ts:899` · status: **unknown**
 
 Git's command line for the branches, GitHub's for the pull requests, Node to run trame.sh in each project, and the machine's files; on the machine and in a session.
 
@@ -1168,7 +1168,7 @@ Context: A pull request is opened, and a version carried, from the repository ch
 
 ### GitHub merges once it holds, asked by its command line
 
-`AutoMergeOnTheMachine` · `src/sdlc.ts:905` · status: **unknown**
+`AutoMergeOnTheMachine` · `src/sdlc.ts:911` · status: **unknown**
 
 On a person's machine, gh pr merge --auto: GitHub's GraphQL.
 
@@ -1190,7 +1190,7 @@ Context: GitHub asks the automatic merge by GraphQL, which GitHub's command line
 
 ### GitHub merges once it holds, asked in a session
 
-`AutoMergeInASession` · `src/sdlc.ts:917` · status: **unknown**
+`AutoMergeInASession` · `src/sdlc.ts:923` · status: **unknown**
 
 In a session of Claude Code, the route of its proxy: GraphQL is refused there.
 
@@ -1212,7 +1212,7 @@ Context: A session's proxy refuses GitHub's GraphQL, and offers PUT on the pull 
 
 ### Trame's settings in the scenarios
 
-`OurSettingsInTheScenarios` · `src/sdlc.ts:929` · status: **held**
+`OurSettingsInTheScenarios` · `src/sdlc.ts:935` · status: **held**
 
 In the scenarios, std's commands read Trame's settings as on the machine.
 
@@ -1237,7 +1237,7 @@ Context: What the settings give is played before a command of std reads them on 
 
 ### Trame's history, on GitHub
 
-`OurHistoryOnGitHub` · `src/sdlc.ts:942` · status: **held**
+`OurHistoryOnGitHub` · `src/sdlc.ts:948` · status: **held**
 
 Trame's page links to the commits of its main branch that changed its documents: each day and each version before, as GitHub keeps them.
 
@@ -1260,7 +1260,7 @@ Context:
 
 ### Where Trame is, on the machine
 
-`OurPlaceChosen` · `src/sdlc.ts:954` · status: **held**
+`OurPlaceChosen` · `src/sdlc.ts:960` · status: **held**
 
 Where its commands run, Trame's place on GitHub is the one its graph decides.
 
@@ -1285,7 +1285,7 @@ Context:
 
 ### Trame's ways of sealing
 
-`OurWaysOfSealing` · `src/shipping.ts:115` · status: **held**
+`OurWaysOfSealing` · `src/shipping.ts:114` · status: **held**
 
 On the machine, a record is signed by the key git signs with when its signer declares it, sealed by attribution otherwise (C4, since g161): the engine's own ways, after a project's, and Trame's as a project.
 
@@ -1309,7 +1309,7 @@ Context: A person who signs their commits with an SSH key signs their evidence w
 
 ### The ways of sealing, in the scenarios
 
-`SealedInTheScenarios` · `src/shipping.ts:128` · status: **held**
+`SealedInTheScenarios` · `src/shipping.ts:127` · status: **held**
 
 In the scenarios, records are sealed by attribution: no key is at hand.
 
@@ -1332,7 +1332,7 @@ Context:
 
 ### Every way, checked
 
-`EveryWayChecked` · `src/shipping.ts:134` · status: **held**
+`EveryWayChecked` · `src/shipping.ts:133` · status: **held**
 
 The engine checks each record by the way it names: every way libs/signatures offers.
 
@@ -1356,7 +1356,7 @@ Context:
 
 ### The key git signs with
 
-`GitsKeyAtHand` · `src/shipping.ts:142` · status: **held**
+`GitsKeyAtHand` · `src/shipping.ts:141` · status: **held**
 
 On the machine, the key at hand is the one git signs commits with.
 
@@ -1379,7 +1379,7 @@ Context:
 
 ### No key, in the scenarios
 
-`NoKeyInTheScenarios` · `src/shipping.ts:148` · status: **held**
+`NoKeyInTheScenarios` · `src/shipping.ts:147` · status: **held**
 
 In the scenarios, the key at hand is the one a scenario gives: none.
 
@@ -1402,7 +1402,7 @@ Context:
 
 ### Our keys, read on GitHub
 
-`OurKeysOnGitHub` · `src/shipping.ts:155` · status: **unknown**
+`OurKeysOnGitHub` · `src/shipping.ts:154` · status: **unknown**
 
 libs/signatures' command keys where Trame's commands run, the keys of the repository's people read on GitHub, where each one is known (C4, signatures 0.2.0).
 

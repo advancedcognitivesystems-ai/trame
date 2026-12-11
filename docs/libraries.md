@@ -29,6 +29,8 @@ A module of a library joins the graph that imports it under the library's name, 
 
 - Data: 1
 
+The scenarios run 1 of the 1 branch they measure each way.
+
 - Owner: trame
 - Parameters: `counts` ← [Counts](../std/releases/0.48.0/docs/algebra.md#Counts)
 - Refines: [What is generic is written once](product.md#WrittenOnce)

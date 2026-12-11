@@ -364,7 +364,7 @@ Decision · `AdoptionSamples`
 Decision · `AdvanceSamples`
 
 - Decided by: trame
-- Value: { output: an engine run by a scenario, runs: 40, what: A generation frozen in memory, by a scenario, shown: 3 }
+- Value: { output: an engine run by a scenario, runs: 40, what: A generation frozen in memory, by a scenario, shown: 3, live: { machine: libs/machine, team: libs/team }, beforeTheLaws: 8, reference: built by the generation in place, candidate: built by the candidate, second: built again by the candidate, law: a law broken in a scenario }
 
 ### What an amendment is checked with
 
@@ -505,6 +505,16 @@ Scenario · `AdvanceInMemory` · **held**
 - In: Test
 - Depends on: Advance, Process log, Write log, Terminal log, Process, Paths, Project layout, File reading, File writing, Trame's commands, Messages of an advance, What the engines an advance starts answer in a scenario, Messages of the scenarios
 
+### An advance that stops, or refuses its candidate
+
+Scenario · `AdvanceStopsOrRefuses` · **held**
+
+- Owner: trame
+- Parameters: { advance: commands.Advance, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, terminalLog: architecture.TerminalLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, reading: architecture.FileReading, writing: architecture.FileWriting, encodings: std/system.NodeEncodings, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, advancing: messages.AdvanceMessages, data: command-scenarios.AdvanceSamples, pin: generations.EnginePin, commands: messages.CommandMessages, file: std/text.TextFile, texts: std/algebra.Texts, counts: std/algebra.Counts, sequences: std/algebra.Sequences, messages: messages.ScenarioMessages }
+- Verifies: Advance
+- In: Test
+- Depends on: Advance, Process log, Write log, Terminal log, Process, Paths, Project layout, File reading, File writing, Trame's commands, Messages of an advance, What the engines an advance starts answer in a scenario, The engine a project runs, Messages of the commands, Messages of the scenarios
+
 ### A body is read and checked
 
 Scenario · `BodiesReadAndChecked` · **held**
@@ -520,10 +530,10 @@ Scenario · `BodiesReadAndChecked` · **held**
 Scenario · `CommandLineChooses` · **held**
 
 - Owner: trame
-- Parameters: { commandLine: architecture.CommandLine, terminalLog: architecture.TerminalLog, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, samples: command-scenarios.ViewSamples, platform: messages.PlatformMessages, sequences: std/algebra.Sequences, messages: messages.ScenarioMessages }
+- Parameters: { commandLine: architecture.CommandLine, terminalLog: architecture.TerminalLog, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, samples: command-scenarios.ViewSamples, platform: messages.PlatformMessages, kept: conventions.KeptCommands, sequences: std/algebra.Sequences, messages: messages.ScenarioMessages }
 - Verifies: Command line, Terminal in memory
 - In: Test
-- Depends on: Command line, Terminal log, Trame's commands, Views asked of the example, Messages of the platform, Messages of the scenarios
+- Depends on: Command line, Terminal log, Trame's commands, Views asked of the example, Messages of the platform, The commands the engine keeps, Messages of the scenarios
 
 ### A component assembled
 
@@ -660,10 +670,10 @@ Scenario · `LibraryReleased` · **held**
 Scenario · `ManifestWritten` · **held**
 
 - Owner: trame
-- Parameters: { manifest: commands.WriteManifest, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, reading: architecture.FileReading, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, projects: command-scenarios.ScenarioProjects, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, messages: messages.ScenarioMessages, names: conventions.LanguageNames, specifiers: std/system.NodeModuleSpecifiers, language: std/languages.TypeScript, texts: std/algebra.Texts }
+- Parameters: { manifest: commands.WriteManifest, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, reading: architecture.FileReading, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, projects: command-scenarios.ScenarioProjects, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, messages: messages.ScenarioMessages, names: conventions.LanguageNames, specifiers: std/system.NodeModuleSpecifiers, language: std/languages.TypeScript, texts: std/algebra.Texts, writing: architecture.FileWriting, encodings: std/system.NodeEncodings, typeScript: std/languages.TypeScriptConfiguration, file: std/text.TextFile }
 - Verifies: Write the manifest, Packages by their origin, Packages by their local path, No installer in test
 - In: Test
-- Depends on: Write the manifest, Process log, Write log, File reading, Process, Paths, Project layout, The projects of the repository the scenarios enter, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios, The language's names
+- Depends on: Write the manifest, Process log, Write log, File reading, Process, Paths, Project layout, The projects of the repository the scenarios enter, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios, The language's names, File writing
 
 ### Measured on demand
 
@@ -2564,14 +2574,14 @@ Implementation · `CheckedByTypeScriptSix`
 
 ### System files, for reading
 
-Implementation · `DiskReading` · **held**
+Implementation · `DiskReading` · **unknown**
 
 - Owner: trame
 - Implements: File reading
 
 ### Trees on disk
 
-Implementation · `DiskTrees` · **held**
+Implementation · `DiskTrees` · **unknown**
 
 - Owner: trame
 - Parameters: { diff: std/text.UnifiedDiff, node: std/system.NodeCli, events: std/system.NodeEvents }
@@ -2579,7 +2589,7 @@ Implementation · `DiskTrees` · **held**
 
 ### System files, for writing
 
-Implementation · `DiskWriting` · **held**
+Implementation · `DiskWriting` · **unknown**
 
 - Owner: trame
 - Implements: File writing
@@ -2653,7 +2663,7 @@ Implementation · `NodePaths` · **held**
 
 ### Node process
 
-Implementation · `NodeProcess` · **held**
+Implementation · `NodeProcess` · **unknown**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, node: std/system.NodeCli, runner: platform.TypeScriptRunner, variables: conventions.TrameEnvironment, exit: std/system.ExitStatus, values: std/algebra.ValueTypes }
@@ -2662,7 +2672,7 @@ Implementation · `NodeProcess` · **held**
 
 ### Node programs
 
-Implementation · `NodePrograms` · **held**
+Implementation · `NodePrograms` · **unknown**
 
 - Owner: trame
 - Parameters: { node: std/system.NodeCli, runner: platform.TypeScriptRunner, events: std/system.NodeEvents }
@@ -2671,7 +2681,7 @@ Implementation · `NodePrograms` · **held**
 
 ### Node terminal
 
-Implementation · `NodeTerminal` · **held**
+Implementation · `NodeTerminal` · **unknown**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, exitStatus: std/system.ExitStatus, events: std/system.NodeEvents, posix: std/system.Posix, messages: messages.PlatformMessages }
@@ -2689,7 +2699,7 @@ Implementation · `NoInstallsInTest` · **held**
 
 ### npm installs
 
-Implementation · `NpmInstall` · **held**
+Implementation · `NpmInstall` · **unknown**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, node: std/system.NodeCli, events: std/system.NodeEvents, exitStatus: std/system.ExitStatus }
@@ -2697,7 +2707,7 @@ Implementation · `NpmInstall` · **held**
 
 ### npm's reports
 
-Implementation · `NpmReports` · **held**
+Implementation · `NpmReports` · **unknown**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, values: std/algebra.ValueTypes, counts: std/algebra.Counts, punctuation: documents/language.Punctuation }
@@ -2735,7 +2745,7 @@ Implementation · `RunsInTheProcess` · **held**
 
 ### Runs kept on disk
 
-Implementation · `RunsOnDisk` · **held**
+Implementation · `RunsOnDisk` · **unknown**
 
 - Owner: trame
 - Parameters: { layout: conventions.Layout, files: platform.EngineFiles, engines: engine.EngineFingerprint, scope: engine.KeptRunsScope, encodings: std/system.NodeEncodings }
@@ -2744,7 +2754,7 @@ Implementation · `RunsOnDisk` · **held**
 
 ### System clock
 
-Implementation · `SystemClock` · **held**
+Implementation · `SystemClock` · **unknown**
 
 - Owner: trame
 - Parameters: { iso: std/measures.Iso8601, environment: conventions.TrameEnvironment, sequences: std/algebra.Sequences }
@@ -2876,7 +2886,7 @@ Technical choice · `MeasuredByV8` · **held**
 
 ### On a machine, Node.js reads, writes and runs
 
-Technical choice · `NodeMachine` · **held**
+Technical choice · `NodeMachine` · **unknown**
 
 - Decided by: trame
 - Context: What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.
@@ -2936,7 +2946,7 @@ Technical choice · `RunsKeptInTheProcess` · **held**
 
 ### On a machine, runs are kept on disk
 
-Technical choice · `RunsKeptOnDisk` · **held**
+Technical choice · `RunsKeptOnDisk` · **unknown**
 
 - Decided by: trame
 - Context: The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.
@@ -3285,7 +3295,7 @@ Architecture decision · `RulesCasesMeasured` · **held**
 
 ### A run is kept while what it reads is as it was
 
-Architecture decision · `RunsKept` · **held**
+Architecture decision · `RunsKept` · **unknown**
 
 - Decided by: trame
 - Context: A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).
@@ -3318,7 +3328,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **held**
+Architecture decision · `ShippedThroughTheGraph` · **unknown**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -6532,7 +6542,7 @@ Role · `Maintainers`
 
 ### The candidate engine
 
-Artefact · `EngineCandidate` · **held**
+Artefact · `EngineCandidate` · **unknown**
 
 - Owner: trame
 - Path: out/local/trame-cli.ts
@@ -6584,7 +6594,7 @@ Artefact · `TheEngine` · **unknown**
 
 ### The candidate plays the laws
 
-Check · `CandidateKeepsTheLaws` · **held**
+Check · `CandidateKeepsTheLaws` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -6593,7 +6603,7 @@ Check · `CandidateKeepsTheLaws` · **held**
 
 ### The candidate runs on the machine
 
-Check · `CandidateRunsOnTheMachine` · **held**
+Check · `CandidateRunsOnTheMachine` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -6661,7 +6671,7 @@ Shipment · `IntoMain` · **unknown**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **held**
+Shipment · `NextGeneration` · **unknown**
 
 - Owner: trame
 - Target: generation
@@ -6852,9 +6862,9 @@ Function · `SdlcEvidence` · **held**
 Function · `ShipmentRunPlan` · **held**
 
 - Owner: trame
-- Parameters: { line: conventions.TrameCommands, project: engine.Project, layout: conventions.Layout, pin: generations.EnginePin, reading: architecture.FileReading, paths: architecture.Paths, encodings: std/system.NodeEncodings, values: std/algebra.ValueTypes, sequences: std/algebra.Sequences, posix: std/system.Posix, formats: std/tooling.AnswerFormats, media: std/web.MediaTypes, long: std/tooling.LongOptions, standard: std/tooling.StandardOptions }
+- Parameters: { line: conventions.TrameCommands, project: engine.Project, layout: conventions.Layout, reading: architecture.FileReading, paths: architecture.Paths, encodings: std/system.NodeEncodings, values: std/algebra.ValueTypes, sequences: std/algebra.Sequences, posix: std/system.Posix, formats: std/tooling.AnswerFormats, media: std/web.MediaTypes, long: std/tooling.LongOptions, standard: std/tooling.StandardOptions }
 - Serves: A specification that runs
-- Depends on: Trame's commands, Project, Project layout, The engine a project runs, File reading, Paths
+- Depends on: Trame's commands, Project, Project layout, File reading, Paths
 
 ### Every way, checked
 

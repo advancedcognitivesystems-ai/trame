@@ -202,6 +202,8 @@ A view has a name of its own and a label; it belongs to the node's views, or say
 
 - Data: 2
 
+The scenarios run 2 of the 2 branches they measure each way.
+
 - Owner: trame
 - Refines: [Kinds and views that can be trusted](#TrustedExtensions)
 - Used by: [Views](engine.md#Views)

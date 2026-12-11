@@ -406,6 +406,12 @@ export const OpeningTheGraphPage = scenario({
     const failed = await open({ params: {} })
     const found = failed.body as string[]
     check(messages.graphPageFails(), failed.status === exit.failure && found.includes(say.noFigure()) && found.includes(say.pageError(data.error)))
+    // A page that shows nothing: each part missing is said, the figure's document first, the figure never looked for.
+    script.show(page.path, { elements: {}, errors: [] })
+    const empty = await open({ params: {} })
+    const missing = empty.body as string[]
+    check(messages.emptyGraphPageSaysAll(), empty.status === exit.failure &&
+      JSON.stringify(missing) === JSON.stringify([say.noDocuments(), say.noDocument(), say.noNodes(), say.noFigureDocument()]))
   },
 })
 
