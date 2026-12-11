@@ -9,7 +9,7 @@
 // is given the person who ships, and whom for, when its line declares them (since g150).
 
 import {
-  KindName, EdgeName, Severity, Status, ShipmentField, ReviewEdge, ArtifactEdge, EntryField, EvidenceSource, SignatureType, TriggerType, PipelineStage,
+  KindName, EdgeName, Severity, Status, ShipmentField, ReviewEdge, ArtifactEdge, EntryField, EvidenceSource, TriggerType, PipelineStage,
   CheckEdge, RoleField, daysBetween, type Delegation, type ProvidedBy, type View, type Compilation, type Pipeline, type RunPlan, type DeployedResult, type LanguageDescription,
 } from "../../../trame/kernel"
 import type { GnuPositions } from "#std/text"
@@ -24,6 +24,7 @@ import type { Api as PreparationApi } from "./preparation"
 import type { Api as AssemblyApi } from "../engine/assembly"
 import type { Api as AssemblerApi } from "./assembler"
 import type { Api as SdlcApi, Entry } from "./sdlc-evidence"
+import type { Api as SealingApi } from "./sealing"
 import type { Api as EnginesApi } from "../engine/engine-fingerprint"
 import type { Api as RunPlanApi } from "./run-plan"
 import type { Api as ProjectCommandsApi } from "./project-commands"
@@ -53,6 +54,8 @@ export interface Deps {
   /** A component prepared with the periods of its program (since g106). */
   assembler: AssemblerApi
   sdlc: SdlcApi
+  /** How the records it writes are sealed: the project's ways, then the engine's (C4, since g161). */
+  sealing: SealingApi
   /** What a runner elsewhere needs to run a shipment, which a writer gives a form. */
   runPlan: RunPlanApi
   bundler: Bundler
@@ -96,14 +99,16 @@ const body = (deps: Deps): Handler => async (req) => {
   const ref = found.ref
   const out = (v: View, edge: string) => comp.from(v).out(edge).nodes()
   // Given for someone (--for, C4): theirs, with the agent who gave it named; the evidence of a program is no role's.
-  const signed = o.for === undefined ? { by, signature: SignatureType.attribution } : { by: o.for, through: [by], signature: SignatureType.attribution }
+  const signed = o.for === undefined ? { by } : { by: o.for, through: [by] }
+  // How each record is sealed: the project's ways, then the engine's (C4, since g161).
+  const seal = await deps.sealing.sealer(c, o.root, o.envName)
   const save = (file: string, text: string) => {
     deps.writing.mkdirSync(dirname(file), { recursive: true })
     deps.writing.writeFileSync(file, text)
     return file
   }
   const record = (entries: readonly Entry[]) => {
-    const { file, text } = sdlc.added(o.root, entries)
+    const { file, text } = sdlc.added(o.root, entries, seal)
     return save(file, text)
   }
 

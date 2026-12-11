@@ -3,11 +3,10 @@
 // measure speaks of the code as it was when it was measured). Refused to an actor the graph does not declare, when it
 // declares some, and when the measure could not be made. It writes nothing: the command that asks records the text.
 
-import { BranchRun, EvidenceSource, SignatureType } from "../../../trame/kernel"
+import { BranchRun, EvidenceSource } from "../../../trame/kernel"
 import type { Measure, ProvidedBy } from "../../../trame/kernel"
 import type { FileReading, Layout, Paths } from "../../architecture"
 import type { CommandMessages } from "../../messages"
-import type { Signatures } from "#judgment/seals"
 import type { NodeEncodings } from "#std/system"
 import type { Counts } from "#std/algebra"
 import type { Entry } from "./sdlc-evidence"
@@ -20,7 +19,6 @@ export interface Deps {
   paths: Paths
   encodings: ProvidedBy<typeof NodeEncodings>
   json: { indentation: number }
-  signatures: Signatures
   counts: ProvidedBy<typeof Counts>
   messages: ProvidedBy<typeof CommandMessages>
 }
@@ -31,10 +29,10 @@ export type Recorded =
   | { refused?: undefined; file: string; text: string; recorded: number }
 
 const body = (deps: Deps) => {
-  const { layout, reading, signatures, counts, messages } = deps
+  const { layout, reading, counts, messages } = deps
 
   /** The file of measures where it is now, the nodes of this measure in place of their measures before. */
-  function recorded(root: string, today: string, measure: Measure, by: string, actors: readonly string[]): Recorded {
+  function recorded(root: string, today: string, measure: Measure, by: string, actors: readonly string[], seal: (e: Entry) => Entry): Recorded {
     if (measure.error !== undefined) return { refused: measure.error }
     if (counts.any(actors) && !actors.includes(by)) return { refused: messages.measureByUndeclared(by) }
     const file = deps.paths.join(root, layout.evidence, deps.records.file + layout.evidenceExtension)
@@ -44,9 +42,8 @@ const body = (deps: Deps) => {
         // What it found: how many branches the project asks to be run each way that the scenarios do not.
         value: n.branches.filter((b) => b.asked && b.run !== BranchRun.both).length,
         ran: n.branches.map(({ line, column, run, left, unwrittenLeft }) => ({ line, column, run, left, ...(unwrittenLeft ? { unwrittenLeft } : {}) })),
-        signature: SignatureType.attribution,
       }
-      return { ...e, seal: signatures.seal({ ...e }) }
+      return seal(e)
     })
     const before = reading.existsSync(file) ? (JSON.parse(reading.readFileSync(file, deps.encodings.utf8)) as Entry[]) : []
     const measured = new Set(entries.map((e) => e.node))

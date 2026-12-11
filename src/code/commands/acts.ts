@@ -14,6 +14,7 @@ import type { Api as GivingApi } from "./giving"
 import type { Api as BringingApi } from "./bringing"
 import type { Api as SdlcApi } from "./sdlc-evidence"
 import type { Api as MeasureRecordsApi } from "./measure-records"
+import type { Api as SealingApi } from "./sealing"
 import type { TextFile } from "#std/text"
 import type { ValueTypes } from "#std/algebra"
 
@@ -23,6 +24,8 @@ export interface Deps {
   bringing: BringingApi
   sdlc: SdlcApi
   measures: MeasureRecordsApi
+  /** How the records an act writes are sealed: the project's ways, then the engine's (C4, since g161). */
+  sealing: SealingApi
   paths: Paths
   values: ProvidedBy<typeof ValueTypes>
   file: ProvidedBy<typeof TextFile>
@@ -42,7 +45,7 @@ const body = (deps: Deps) => {
       evidence: async (asked) => {
         const gives = deps.giving.give(ctx, { ...asked, today: o.today })
         if (gives.refused !== undefined) return { refused: gives.refused.join(file.endOfLine) }
-        const added = deps.sdlc.added(o.root, gives.entries)
+        const added = deps.sdlc.added(o.root, gives.entries, await deps.sealing.sealer(ctx.c, o.root, o.envName))
         write(added.file, added.text)
         return { recorded: gives.entries.length, file: paths.relative(o.root, added.file) }
       },
@@ -51,7 +54,7 @@ const body = (deps: Deps) => {
         const brings = deps.bringing.bring(o.root, brought)
         if (brings.refused !== undefined) return { refused: brings.refused.join(file.endOfLine) }
         if (brings.entries.length) {
-          const added = deps.sdlc.added(o.root, brings.entries)
+          const added = deps.sdlc.added(o.root, brings.entries, await deps.sealing.sealer(ctx.c, o.root, o.envName))
           write(added.file, added.text)
         }
         for (const d of brings.dossiers) write(d.file, d.text)
@@ -60,7 +63,7 @@ const body = (deps: Deps) => {
       // A measure of what the scenarios run, as the evidence of the actor who asked it (since g158).
       recordMeasure: async (measure, asked) => {
         const actors = ctx.c.graph.all(KindName.actor).nodes().map((v) => v.field(ActorField.handle)).filter(deps.values.isText)
-        const r = deps.measures.recorded(o.root, o.today, measure, asked.by, actors)
+        const r = deps.measures.recorded(o.root, o.today, measure, asked.by, actors, await deps.sealing.sealer(ctx.c, o.root, o.envName))
         if (r.refused !== undefined) return { refused: r.refused }
         write(r.file, r.text)
         return { recorded: r.recorded, file: paths.relative(o.root, r.file) }

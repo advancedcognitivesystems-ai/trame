@@ -231,14 +231,14 @@ The grammar the engine reads std's HtmlMarkup with (since g129: the language is 
 What judges a graph beside the language (P4): the families of obligations Trame's shipments derive, the rules of its architecture, the effects of its ports and the table of the platform the engine reads, the seal of its evidence; at the version Trame uses, by its path in the repository.
 
 - Name: `judgment`
-- Version: `0.4.0`
+- Version: `0.5.0`
 - Installed: Not installed in the project: its lockfile lists no judgment
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `libs/judgment/releases/0.4.0`
+- Its path: `libs/judgment/releases/0.5.0`
 
 - Owner: trame
 - Serves: [A single source of truth](product.md#SingleSource)
@@ -300,6 +300,27 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 - How it joins the graph: `library`
 - Where it comes from: `path`
 - Its path: `libs/team/releases/0.1.0`
+
+- Owner: trame
+- Serves: [A single source of truth](product.md#SingleSource)
+
+<a id="SignaturesLibrary"></a>
+
+### The signatures
+
+`SignaturesLibrary` · `src/packages.ts:236`
+
+How the evidence Trame writes is sealed (C4): the ways of libs/signatures, which a project orders and the engine checks, every one; at the version Trame uses, by its path in the repository.
+
+- Name: `signatures`
+- Version: `0.2.0`
+- Installed: Not installed in the project: its lockfile lists no signatures
+- Vulnerabilities: No report yet: trame audit asks the registry
+- Latest version: No report yet: trame audit asks the registry
+- What it may do: not said: an implementation that imports it cannot promise anything
+- How it joins the graph: `library`
+- Where it comes from: `path`
+- Its path: `libs/signatures/releases/0.2.0`
 
 - Owner: trame
 - Serves: [A single source of truth](product.md#SingleSource)

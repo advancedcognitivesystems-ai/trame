@@ -10,7 +10,8 @@ import { fn } from "../kinds/function"
 import { binding } from "../kinds/binding"
 import { ExecutableSpecification } from "./product"
 import { FileReading, Paths, Hashing, Local, Test } from "./architecture"
-import { Signatures, Attribution } from "#judgment/seals"
+import { Signatures, SealChecks, Attribution, AttributionCheck, SshSignatures, SshSignatureCheck, GitSigningKey, KeyInMemory } from "#signatures/seals"
+import { KeysCheckedOnAMachine, SigningKeysOnGitHub } from "#signatures/published"
 import { JsonFormatting } from "#std/text"
 import { Layout, TrameCommands } from "./conventions"
 import { Fingerprints, Project } from "./engine"
@@ -18,7 +19,7 @@ import { EnginePin } from "./generations"
 import { Sha256 } from "#std/algorithms"
 import { NodeEncodings, Posix } from "#std/system"
 import { Counts, Sequences, ValueTypes } from "#std/algebra"
-import { Adapter } from "#std/patterns"
+import { Adapter, Plugin, Strategy } from "#std/patterns"
 import { CommandMessages } from "./messages"
 
 // The SDLC of a project is in its graph: the artefacts it produces (kind artifact), the checks a scenario in memory
@@ -85,7 +86,7 @@ export const MeasureRecording = fn({
   serves: [ExecutableSpecification],
   deps: {
     layout: Layout, records: MeasureRecords, reading: FileReading, paths: Paths, encodings: NodeEncodings, json: JsonFormatting,
-    signatures: Signatures, counts: Counts, messages: CommandMessages,
+    counts: Counts, messages: CommandMessages,
   },
   body: code.file<typeof import("./code/commands/measure-records").default>("./code/commands/measure-records.ts"),
 })
@@ -107,21 +108,58 @@ export const ProgramBundle = decision<{ platform: "node"; format: "esm"; package
 })
 
 /**
- * Evidence sealed by attribution
- * Who gives evidence is attributed, and each record sealed with what it says, by the engine that writes it.
+ * Trame's ways of sealing
+ * On the machine, a record is signed by the key git signs with when its signer declares it, sealed by attribution
+ * otherwise (C4, since g161): the engine's own ways, after a project's, and Trame's as a project.
  */
-export const SealedByAttribution = binding({
+export const OurWaysOfSealing = binding({
   owner: "trame",
-  chooses: [Attribution],
-  environments: [Local, Test],
-  follows: [Adapter],
+  chooses: [SshSignatures, Attribution],
+  environments: [Local],
+  follows: [Plugin],
   serves: [ExecutableSpecification],
-  context: "The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it, and AGENTS.md could only ask not to.",
-  consequences: "Each record carries its seal; the compiler counts a record only while its seal matches, and says which one does not. A signature with a key is another realization of the same port, chosen here.",
-  rejected: {
-    "A key now": "where keys live is a question still open; the seal changes nothing to how a record is given",
-    "No seal, a rule in AGENTS.md": "a rule nobody checks protects nothing",
-  },
+  context: "A person who signs their commits with an SSH key signs their evidence with it; an agent or a runner holds no durable key.",
+})
+
+/**
+ * The ways of sealing, in the scenarios
+ * In the scenarios, records are sealed by attribution: no key is at hand.
+ */
+export const SealedInTheScenarios = binding({ owner: "trame", chooses: [Attribution], environments: [Test], follows: [Plugin], serves: [ExecutableSpecification] })
+
+/**
+ * Every way, checked
+ * The engine checks each record by the way it names: every way libs/signatures offers.
+ */
+export const EveryWayChecked = binding({
+  owner: "trame", chooses: [AttributionCheck, SshSignatureCheck], environments: [Local, Test], follows: [Plugin], serves: [ExecutableSpecification],
+})
+
+/**
+ * The key git signs with
+ * On the machine, the key at hand is the one git signs commits with.
+ */
+export const GitsKeyAtHand = binding({ owner: "trame", chooses: [GitSigningKey], environments: [Local], follows: [Adapter], serves: [ExecutableSpecification] })
+
+/**
+ * No key, in the scenarios
+ * In the scenarios, the key at hand is the one a scenario gives: none.
+ */
+export const NoKeyInTheScenarios = binding({ owner: "trame", chooses: [KeyInMemory], environments: [Test], follows: [Strategy], serves: [ExecutableSpecification] })
+
+/**
+ * Our keys, read on GitHub
+ * libs/signatures' command keys where Trame's commands run, the keys of the repository's people read on GitHub, where
+ * each one is known (C4, signatures 0.2.0).
+ */
+export const OurKeysOnGitHub = binding({
+  owner: "trame",
+  takes: [KeysCheckedOnAMachine],
+  chooses: [SigningKeysOnGitHub],
+  environments: [Local],
+  follows: [Plugin],
+  serves: [ExecutableSpecification],
+  context: "The repository's people are known on GitHub, which publishes the SSH keys each one signs with: a key declared on an actor is one of them.",
 })
 
 /**
@@ -137,7 +175,7 @@ export const SdlcEvidence = fn({
   serves: [ExecutableSpecification],
   deps: {
     layout: Layout, records: ShippingRecords, reading: FileReading, paths: Paths, hashing: Hashing, sha256: Sha256,
-    encodings: NodeEncodings, json: JsonFormatting, fingerprints: Fingerprints, signatures: Signatures,
+    encodings: NodeEncodings, json: JsonFormatting, fingerprints: Fingerprints,
   },
   body: code.file<typeof import("./code/commands/sdlc-evidence").default>("./code/commands/sdlc-evidence.ts"),
 })

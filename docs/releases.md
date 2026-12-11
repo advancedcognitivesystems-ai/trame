@@ -1453,6 +1453,27 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 159](#G159)
+- Assembled: [Generation 161](#G161)
+
+<a id="G161"></a>
+
+### Generation 161
+
+`G161` · `src/releases.ts:2398`
+
+Evidence sealed by the ways a project chooses (C4): libs/signatures' extension point Signatures, chosen where the commands run (Trame: SSH signatures with the key git signs with, then attribution), each record checked by the way it names, a signature counted only by a key its signer's actor declares (the actor's new field keys)
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 160](#G160).
+
+- Version: `g161`
+- Released on: 10 December 2026
+- Fingerprint: `649e2f5301216eb5`
+- Language: the repository's, shared
+- Language archived: `15f948633a56e165`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 160](#G160)
 
 <a id="G17"></a>
 

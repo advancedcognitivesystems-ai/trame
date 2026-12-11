@@ -38,7 +38,7 @@ Decides 5 branches of the code:
 
 ### A catalog counts in its language
 
-`CountsInTheLanguage` · `src/messages.ts:949` · status: **held**
+`CountsInTheLanguage` · `src/messages.ts:950` · status: **held**
 
 A count and its noun follow the plural rules of the language the catalog is written in, with the forms the catalog writes for each category; nothing below the catalogs presumes a language.
 
@@ -61,7 +61,7 @@ Consequences: A catalog that counts receives the decided language and counts by 
 
 ### Messages of an advance
 
-`AdvanceMessages` · `src/messages.ts:860`
+`AdvanceMessages` · `src/messages.ts:861`
 
 What trame advance says as it goes, and what a generation says of itself.
 
@@ -373,6 +373,7 @@ What the commands print: summaries, usage, refusals.
     promotedChanged: (title: string, path: string, before: string[]) =>
       `${title}: ${path} is not the file last built, which ${before.join(", ")} must ship first: ship it again, then this one`,
     checkRan: (title: string, passed: boolean) => `${passed ? "passed" : "FAILED"}: ${title}`,
+    unsealed: (node: string, by: string) => `No way of sealing seals the record on ${node} for ${by}: nothing is recorded`,
     broughtSealBroken: (node: string, at: string) => `A record brought back on ${node}, of ${at}, does not match its seal: nothing is brought back`,
     broughtDossierMisnamed: (path: string) => `A dossier brought back is not where dossiers are (${path}): nothing is brought back`,
     evidenceRecorded: (count: number, file: string) => `${plural(count, { one: "piece of evidence", other: "pieces of evidence" })} recorded in ${file}`,
@@ -423,7 +424,7 @@ What the commands print: summaries, usage, refusals.
 - Owner: trame
 - Parameters: `language` ← [Language](#Language)
 - Written in: [Language](#Language)
-- Used by: [A component assembled](command-scenarios.md#ComponentAssembled), [Declarations published](command-scenarios.md#DeclarationsPublished), [The doctor](command-scenarios.md#DoctorAsks), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of the project](command-scenarios.md#ProjectCommandRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [The add-ons of a command the engine keeps](commands.md#AddOns), [Advance](commands.md#Advance), [Amend](commands.md#Amend), [An amendment prepared](commands.md#Amending), [Assemble a component](commands.md#Assemble), [Assembler](commands.md#Assembler), [Audit the packages](commands.md#Audit), [A command of the project, or a view](commands.md#CommandOrView), [Deliver](commands.md#Deliver), [Ask the machine](commands.md#Doctor), [Evidence brought back](commands.md#EvidenceBringing), [Evidence given](commands.md#EvidenceGiving), [Examples](commands.md#Examples), [Help](commands.md#Help), [Start a project](commands.md#Init), [Preparation](commands.md#Preparation), [The project's commands](commands.md#ProjectCommands), [The project's page](commands.md#ProjectPage), [Publish](commands.md#Publish), [Record evidence](commands.md#RecordEvidence), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [Ship](commands.md#Ship), [What a project takes, written](commands.md#Taking), [Test the laws](commands.md#TestKinds), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest), [Asking](doctor.md#Asking), [The clock gives the day](doctor.md#ClockAnswers), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [The registry answers about the packages](doctor.md#RegistryAnswers), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A server listens on a port the system gives](doctor.md#ServerAnswers), [The time passes](doctor.md#TimerAnswers), [A directory copied is the same as the original](doctor.md#TreesAnswer), [A shipment's pipeline](engine.md#ShipmentPipeline), [A measure recorded](shipping.md#MeasureRecording)
+- Used by: [A component assembled](command-scenarios.md#ComponentAssembled), [Declarations published](command-scenarios.md#DeclarationsPublished), [The doctor](command-scenarios.md#DoctorAsks), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of the project](command-scenarios.md#ProjectCommandRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [The add-ons of a command the engine keeps](commands.md#AddOns), [Advance](commands.md#Advance), [Amend](commands.md#Amend), [An amendment prepared](commands.md#Amending), [Assemble a component](commands.md#Assemble), [Assembler](commands.md#Assembler), [Audit the packages](commands.md#Audit), [A command of the project, or a view](commands.md#CommandOrView), [Deliver](commands.md#Deliver), [Ask the machine](commands.md#Doctor), [Evidence brought back](commands.md#EvidenceBringing), [Evidence given](commands.md#EvidenceGiving), [How the evidence a command writes is sealed](commands.md#EvidenceSealing), [Examples](commands.md#Examples), [Help](commands.md#Help), [Start a project](commands.md#Init), [Preparation](commands.md#Preparation), [The project's commands](commands.md#ProjectCommands), [The project's page](commands.md#ProjectPage), [Publish](commands.md#Publish), [Record evidence](commands.md#RecordEvidence), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [Ship](commands.md#Ship), [What a project takes, written](commands.md#Taking), [Test the laws](commands.md#TestKinds), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest), [Asking](doctor.md#Asking), [The clock gives the day](doctor.md#ClockAnswers), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [The registry answers about the packages](doctor.md#RegistryAnswers), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A server listens on a port the system gives](doctor.md#ServerAnswers), [The time passes](doctor.md#TimerAnswers), [A directory copied is the same as the original](doctor.md#TreesAnswer), [A shipment's pipeline](engine.md#ShipmentPipeline), [A measure recorded](shipping.md#MeasureRecording)
 - Applies: [A catalog counts in its language](#CountsInTheLanguage), [The words are in catalogs](principles.md#WordsInCatalogs)
 
 <a id="CompilerMessages"></a>
@@ -658,7 +659,7 @@ What the drivers say about a body: hidden dependencies, access to the platform, 
 
 ### Words of Trame's views
 
-`EngineViewWords` · `src/messages.ts:651`
+`EngineViewWords` · `src/messages.ts:652`
 
 What the views of Trame's own graph say: the catalogue of literals, the versions of the engine.
 
@@ -671,7 +672,7 @@ The messages are written in `../engine-views/words.ts`.
 
 ### Words of the kinds
 
-`KindWords` · `src/messages.ts:631`
+`KindWords` · `src/messages.ts:632`
 
 What the kinds say: their labels, the labels of their fields and edges, what their holes say, what they render. The kinds are files of the language, outside the graph: their words are a catalog all the same, which they call; a kind writes no text of its own.
 
@@ -778,7 +779,7 @@ What the machine outputs, the lock, the payload, the date bundle, the difference
 
 ### Messages of the platform
 
-`PlatformMessages` · `src/messages.ts:661`
+`PlatformMessages` · `src/messages.ts:662`
 
 What the implementations of the ports say (the command line, the terminal, the processes).
 
@@ -815,7 +816,7 @@ What the implementations of the ports say (the command line, the terminal, the p
 
 ### Messages of the scenarios
 
-`ScenarioMessages` · `src/messages.ts:687`
+`ScenarioMessages` · `src/messages.ts:688`
 
 The names of the checks that the engine's scenarios make.
 
@@ -1067,7 +1068,7 @@ What the loading of views and the compilation API say.
 
 ### Words of the views
 
-`ViewWords` · `src/messages.ts:641`
+`ViewWords` · `src/messages.ts:642`
 
 What the views say: their titles, their introductions, their headings, what they say of the graph.
 

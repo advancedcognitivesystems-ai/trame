@@ -290,37 +290,37 @@ Decides 71 branches of the code:
 - [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:429`, Rule, `!deps.reading.existsSync(deps.paths.join(at, configuration))`
 - [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:432`, Rule, `!read`
 - [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:467`, Rule, `c.published`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:312`, Rule, `!existsSync(file)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:315`, Rule, `lock.packages`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:316`, Rule, `path.startsWith(under)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:329`, Rule, `!existsSync(dir)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:331`, Rule, `!f.endsWith(deps.layout.evidenceExtension)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:334`, Rule, `e.seal !== undefined && deps.signatures.seal({ ...e }) !== e.seal`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:338`, Rule, `e.source === EvidenceSource.measured`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:342`, Rule, `out.get(e.node)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:405`, Rule, `!isNode(v)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:406`, Rule, `!meta(v).id`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:422`, Rule, `i`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:424`, Rule, `u`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:426`, Rule, `named_`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:428`, Rule, `r`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:430`, Rule, `b`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:576`, Rule, `!existsSync(file)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1259`, Rule, `driver.asked?.({ key: file, file })`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1260`, Rule, `any(asked)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1299`, Rule, `values.isObject(raw)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1300`, Rule, `values.isNumber(factor)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1305`, Rule, `catalog`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1380`, Rule, `!ownCode(n) || !g.from(g.view(n)).in(EdgeName.verifies).where((v) => v.kind === KindName.scenario).exists()`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1486`, Rule, `x.on`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1487`, Rule, `x.owner ?? ownerOf(on)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1503`, Rule, `deps.counts.isEmpty(handles)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1508`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1519`, Rule, `e.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1522`, Rule, `evaluating`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1523`, Rule, `b.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1530`, Rule, `evaluating && strategy`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1538`, Rule, `judge`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:315`, Rule, `!existsSync(file)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:318`, Rule, `lock.packages`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:319`, Rule, `path.startsWith(under)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:353`, Rule, `!existsSync(dir)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:355`, Rule, `!f.endsWith(deps.layout.evidenceExtension)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:358`, Rule, `e.seal !== undefined && !holds(e, e.seal)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:362`, Rule, `e.source === EvidenceSource.measured`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:366`, Rule, `out.get(e.node)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:429`, Rule, `!isNode(v)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:430`, Rule, `!meta(v).id`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:446`, Rule, `i`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:448`, Rule, `u`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:450`, Rule, `named_`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:452`, Rule, `r`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:454`, Rule, `b`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:600`, Rule, `!existsSync(file)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1283`, Rule, `driver.asked?.({ key: file, file })`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1284`, Rule, `any(asked)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1323`, Rule, `values.isObject(raw)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1324`, Rule, `values.isNumber(factor)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1329`, Rule, `catalog`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1404`, Rule, `!ownCode(n) || !g.from(g.view(n)).in(EdgeName.verifies).where((v) => v.kind === KindName.scenario).exists()`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1510`, Rule, `x.on`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1511`, Rule, `x.owner ?? ownerOf(on)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1527`, Rule, `deps.counts.isEmpty(handles)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1532`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1543`, Rule, `e.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1546`, Rule, `evaluating`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1547`, Rule, `b.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1554`, Rule, `evaluating && strategy`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1562`, Rule, `judge`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:356`, Rule, `byPath`
 - [Lock](engine.md#Lock), `src/code/engine/lock.ts:52`, Rule, `!exists(root)`
 - [Lock](engine.md#Lock), `src/code/engine/lock.ts:74`, Rule, `lock.published[refOf(node)] === undefined`

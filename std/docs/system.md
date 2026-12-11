@@ -83,7 +83,7 @@ Source: Node.js documentation, Buffer: buffers and character encodings · `https
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [Attribution](../.trame/judgment/docs/seals.md#Attribution), [GitHub's command line, for runs](repository.md#GitHubCliRuns), [The machine's files](tooling.md#MachineFiles)
+- Used by: [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [GitHub's command line, for runs](repository.md#GitHubCliRuns), [The machine's files](tooling.md#MachineFiles)
 
 <a id="NodeEvents"></a>
 

@@ -2722,10 +2722,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "joins": "library",
         "from": "path",
-        "at": "../libs/judgment/releases/0.4.0"
+        "at": "../libs/judgment/releases/0.5.0"
       }
     },
     {
@@ -2735,10 +2735,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "160",
+        "version": "161",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g160"
+        "at": "../generations/g161"
       }
     },
     {

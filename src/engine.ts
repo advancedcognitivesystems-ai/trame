@@ -14,7 +14,7 @@ import { Http, MediaTypes, ServerSentEvents, Uri } from "#std/web"
 import { Mulberry32, MultiplicativeHash, DepthFirstSearch, Sha256 } from "#std/algorithms"
 import { EcmaScript, EcmaScriptReservedWords, TextAsCode } from "#std/ecmascript"
 import { PlatformEffects } from "#judgment/effects"
-import { Signatures } from "#judgment/seals"
+import { SealChecks } from "#signatures/seals"
 import { BranchClassing, BranchesOfCode } from "./branches"
 import { PackageSources } from "#std/tooling"
 import { TextFile, GnuPositions, JsonFormatting } from "#std/text"
@@ -276,7 +276,7 @@ export const Compiler = fn({
   deps: { encodings: NodeEncodings, specifiers: NodeModuleSpecifiers, values: ValueTypes, layout: Layout, severityOrder: SeverityOrder, cycles: Cycles, references: References,
     positions: Positions, loader: ModuleLoader, reading: FileReading, paths: Paths, analysis: StaticAnalysis, project: Project, graph: GraphApi,
     wiring: Wiring, drivers: Drivers, prelude: Prelude, counts: Counts, sequences: Sequences, texts: Texts, messages: CompilerMessages,
-    fingerprints: Fingerprints, signatures: Signatures, engines: EngineFingerprint, runs: KeptRuns, platform: PlatformEffects, names: LanguageNames,
+    fingerprints: Fingerprints, checks: SealChecks, engines: EngineFingerprint, runs: KeptRuns, platform: PlatformEffects, names: LanguageNames,
     packages: PackageSources, judged: JudgedHarder, answeredByQueries: AnsweredByQueries, analyses: AnalysesOfTheEngine, captures: Captures,
     classing: BranchClassing, code: BranchesOfCode, coverage: CodeCoverage,
   },

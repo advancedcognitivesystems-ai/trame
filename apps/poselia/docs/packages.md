@@ -78,14 +78,14 @@ The vectors and the angles the body computes with.
 The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment library, which left std at 0.35.0 (P4), at the version the project uses.
 
 - Name: `judgment`
-- Version: `0.4.0`
+- Version: `0.5.0`
 - Installed: Not installed in the project: its lockfile lists no judgment
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../../libs/judgment/releases/0.4.0`
+- Its path: `../../libs/judgment/releases/0.5.0`
 
 - Owner: trame
 - Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)
@@ -99,14 +99,14 @@ The families of obligations the project's versions are judged by, its rules and 
 The language Poselia is written in, at the generation it pins: reached by its path in Trame's repository.
 
 - Name: `trame`
-- Version: `160`
+- Version: `161`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
 - Where it comes from: `path`
-- Its path: `../../generations/g160`
+- Its path: `../../generations/g161`
 
 - Owner: ghalaax
 - Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)

@@ -15,6 +15,12 @@ gantt
     In force : 2026-12-07, 2027-01-09
   section C7  libs/access is a project of the repository; its check is required on each pull request
     In force : 2026-12-07, 2027-01-09
+  section C4  libs/signatures is a project of the repository, carried after the libraries it imports
+    In force : 2026-12-10, 2027-01-09
+  section C4  libs/signatures is a project of the repository, whose graph the site exports
+    In force : 2026-12-10, 2027-01-09
+  section C4  libs/signatures is a project of the repository; its check is required on each pull request
+    In force : 2026-12-10, 2027-01-09
   section Date of the graph
     10 December 2026 : milestone, 2026-12-10, 0d
 ```

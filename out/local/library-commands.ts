@@ -4,42 +4,42 @@
 // It does not compile the graph at startup. No dated change of the graph after its date reaches it.
 
 import { frozen } from "../../trame/internal"
-import { HtmlAttributes, HtmlElement, HtmlEndTag, HtmlStartTag } from "../../libs/documents/releases/0.7.0/src/html.ts"
-import { Dates, InTheDecidedLanguage, Lists, Punctuation, Units } from "../../libs/documents/releases/0.7.0/src/language.ts"
-import { Anchor, BacktickString, BlankLine, BlockQuote, Blocks, CodeBlock, CodeSpan, Details, Emphasis, Heading, Link, ListItem, RelativeReference, Small, StrongEmphasis, Table, TableCell, TableDelimiterRow, TableRow } from "../../libs/documents/releases/0.7.0/src/markdown.ts"
-import { ClassDefinition, Flowchart, Gantt, GanttName, GanttSection, GanttTask, MermaidLabel, MermaidLink, MermaidNode, Milestone, NodeStyle, StyleProperties, Subgraph } from "../../libs/documents/releases/0.7.0/src/mermaid.ts"
-import { FileRendering, TerminalRendering } from "../../libs/documents/releases/0.7.0/src/rendering.ts"
-import { CodeLines, Columns, ItemLine, PaddedCell, PathStep, TerminalLines, TreeBranch } from "../../libs/documents/releases/0.7.0/src/text.ts"
+import { HtmlAttributes, HtmlElement, HtmlEndTag, HtmlStartTag } from "../../libs/documents/releases/0.8.0/src/html.ts"
+import { Dates, InTheDecidedLanguage, Lists, Punctuation, Units } from "../../libs/documents/releases/0.8.0/src/language.ts"
+import { Anchor, BacktickString, BlankLine, BlockQuote, Blocks, CodeBlock, CodeSpan, Details, Emphasis, Heading, Link, ListItem, RelativeReference, Small, StrongEmphasis, Table, TableCell, TableDelimiterRow, TableRow } from "../../libs/documents/releases/0.8.0/src/markdown.ts"
+import { ClassDefinition, Flowchart, Gantt, GanttName, GanttSection, GanttTask, MermaidLabel, MermaidLink, MermaidNode, Milestone, NodeStyle, StyleProperties, Subgraph } from "../../libs/documents/releases/0.8.0/src/mermaid.ts"
+import { FileRendering, TerminalRendering } from "../../libs/documents/releases/0.8.0/src/rendering.ts"
+import { CodeLines, Columns, ItemLine, PaddedCell, PathStep, TerminalLines, TreeBranch } from "../../libs/documents/releases/0.8.0/src/text.ts"
 import { OurPropagation, OurPullRequests, OurSite } from "../../src/sdlc.ts"
-import { CommandWords, LibraryCommands } from "../../std/releases/0.45.0/src/commands.ts"
-import { MergedUnlessDecided } from "../../std/releases/0.45.0/src/repository.ts"
-import { LineWords } from "../../std/releases/0.45.0/src/tooling.ts"
-import body_counts from "../../std/releases/0.45.0/src/code/algebra/counts.ts"
-import body_sequences from "../../std/releases/0.45.0/src/code/algebra/sequences.ts"
-import body_commandLineRead from "../../std/releases/0.45.0/src/code/tooling/command-line.ts"
-import body_valueTypes from "../../std/releases/0.45.0/src/code/algebra/values.ts"
-import body_texts from "../../std/releases/0.45.0/src/code/algebra/texts.ts"
-import body_renderingMessages from "../../libs/documents/releases/0.7.0/src/code/rendering/messages.ts"
-import body_common from "../../libs/documents/releases/0.7.0/src/code/rendering/common.ts"
-import body_rendering from "../../libs/documents/releases/0.7.0/src/code/rendering/document.ts"
-import body_textFigures from "../../libs/documents/releases/0.7.0/src/code/rendering/text-figures.ts"
-import body_plainTextSyntax from "../../libs/documents/releases/0.7.0/src/code/rendering/text.ts"
-import body_answersAtATerminal from "../../libs/documents/releases/0.7.0/src/code/rendering/answers-at-a-terminal.ts"
-import body_mermaidDiagrams from "../../libs/documents/releases/0.7.0/src/code/rendering/mermaid.ts"
-import body_markdownSyntax from "../../libs/documents/releases/0.7.0/src/code/rendering/markdown.ts"
-import body_answersInMarkdown from "../../libs/documents/releases/0.7.0/src/code/rendering/answers-in-markdown.ts"
-import body_answersInJson from "../../std/releases/0.45.0/src/code/tooling/answers-in-json.ts"
-import body_commandLines from "../../std/releases/0.45.0/src/code/tooling/command-lines.ts"
-import body_commandsInTheEngine from "../../std/releases/0.45.0/src/code/tooling/engine-commands.ts"
-import body_machineFiles from "../../std/releases/0.45.0/src/code/tooling/machine-files.ts"
-import body_nodeProgramRuns from "../../std/releases/0.45.0/src/code/tooling/node-program-runs.ts"
-import body_makeSite from "../../std/releases/0.45.0/src/code/commands/make-site.ts"
-import body_gitCliBranches from "../../std/releases/0.45.0/src/code/tooling/git-cli-branches.ts"
-import body_autoMergeByGitHubCli from "../../std/releases/0.45.0/src/code/tooling/auto-merge-by-github-cli.ts"
-import body_gitHubCliPullRequests from "../../std/releases/0.45.0/src/code/tooling/github-cli-pull-requests.ts"
-import body_mergePullRequest from "../../std/releases/0.45.0/src/code/commands/merge-pull-request.ts"
-import body_openPullRequest from "../../std/releases/0.45.0/src/code/commands/open-pull-request.ts"
-import body_propagate from "../../std/releases/0.45.0/src/code/commands/propagate.ts"
+import { CommandWords, LibraryCommands } from "../../std/releases/0.46.1/src/commands.ts"
+import { MergedUnlessDecided } from "../../std/releases/0.46.1/src/repository.ts"
+import { LineWords } from "../../std/releases/0.46.1/src/tooling.ts"
+import body_counts from "../../std/releases/0.46.1/src/code/algebra/counts.ts"
+import body_sequences from "../../std/releases/0.46.1/src/code/algebra/sequences.ts"
+import body_commandLineRead from "../../std/releases/0.46.1/src/code/tooling/command-line.ts"
+import body_valueTypes from "../../std/releases/0.46.1/src/code/algebra/values.ts"
+import body_texts from "../../std/releases/0.46.1/src/code/algebra/texts.ts"
+import body_renderingMessages from "../../libs/documents/releases/0.8.0/src/code/rendering/messages.ts"
+import body_common from "../../libs/documents/releases/0.8.0/src/code/rendering/common.ts"
+import body_rendering from "../../libs/documents/releases/0.8.0/src/code/rendering/document.ts"
+import body_textFigures from "../../libs/documents/releases/0.8.0/src/code/rendering/text-figures.ts"
+import body_plainTextSyntax from "../../libs/documents/releases/0.8.0/src/code/rendering/text.ts"
+import body_answersAtATerminal from "../../libs/documents/releases/0.8.0/src/code/rendering/answers-at-a-terminal.ts"
+import body_mermaidDiagrams from "../../libs/documents/releases/0.8.0/src/code/rendering/mermaid.ts"
+import body_markdownSyntax from "../../libs/documents/releases/0.8.0/src/code/rendering/markdown.ts"
+import body_answersInMarkdown from "../../libs/documents/releases/0.8.0/src/code/rendering/answers-in-markdown.ts"
+import body_answersInJson from "../../std/releases/0.46.1/src/code/tooling/answers-in-json.ts"
+import body_commandLines from "../../std/releases/0.46.1/src/code/tooling/command-lines.ts"
+import body_commandsInTheEngine from "../../std/releases/0.46.1/src/code/tooling/engine-commands.ts"
+import body_machineFiles from "../../std/releases/0.46.1/src/code/tooling/machine-files.ts"
+import body_nodeProgramRuns from "../../std/releases/0.46.1/src/code/tooling/node-program-runs.ts"
+import body_makeSite from "../../std/releases/0.46.1/src/code/commands/make-site.ts"
+import body_gitCliBranches from "../../std/releases/0.46.1/src/code/tooling/git-cli-branches.ts"
+import body_autoMergeByGitHubCli from "../../std/releases/0.46.1/src/code/tooling/auto-merge-by-github-cli.ts"
+import body_gitHubCliPullRequests from "../../std/releases/0.46.1/src/code/tooling/github-cli-pull-requests.ts"
+import body_mergePullRequest from "../../std/releases/0.46.1/src/code/commands/merge-pull-request.ts"
+import body_openPullRequest from "../../std/releases/0.46.1/src/code/commands/open-pull-request.ts"
+import body_propagate from "../../std/releases/0.46.1/src/code/commands/propagate.ts"
 
 // "Exit status" · standard
 const exitStatus = {"success":0,"failure":1}
@@ -124,7 +124,7 @@ const mermaidFigures = {"idPrefix":"n","directions":{"layers":"down","tree":"dow
 // "Palette" · decision
 const palette = {"light":{"bg":"#f3f5f6","panel":"#ffffff","ink":"#17202a","muted":"#5a6672","line":"#d9e0e5","accent":"#34509a","accent-soft":"#e5ebf7","ok":"#26734a","ok-soft":"#e1f1e7","warn":"#9a6200","warn-soft":"#fbf0d9","bad":"#ad2a22","bad-soft":"#f9e3e1","unk":"#65707c","unk-soft":"#e9edf0","term-bg":"#121820","term-ink":"#d8dee5","term-dim":"#7f8b97"},"dark":{"bg":"#0e1217","panel":"#151b22","ink":"#e4e9ee","muted":"#98a3ae","line":"#29323c","accent":"#93abef","accent-soft":"#1e2a44","ok":"#7fd19b","ok-soft":"#173325","warn":"#f2c063","warn-soft":"#3a2d12","bad":"#f08a80","bad-soft":"#3d1c1a","unk":"#a5afb9","unk-soft":"#222a33","term-bg":"#0a0e13","term-ink":"#d8dee5","term-dim":"#7f8b97"},"statuses":{"held":{"fill":"ok-soft","stroke":"ok"},"blocked":{"fill":"warn-soft","stroke":"warn"},"violated":{"fill":"bad-soft","stroke":"bad"},"unknown":{"fill":"unk-soft","stroke":"unk"},"neutral":{"fill":"panel","stroke":"muted"}},"ink":"ink"}
 // "HTML" · standard
-const html = {"lessThan":"<","greaterThan":">","space":" ","id":"id","class":"class","hidden":"hidden","lang":"lang","div":"div","span":"span","p":"p","a":"a","href":"href","mark":"mark","code":"code","time":"time","datetime":"datetime","ul":"ul","li":"li","dl":"dl","dt":"dt","dd":"dd","table":"table","thead":"thead","tbody":"tbody","tr":"tr","th":"th","td":"td","pre":"pre","details":"details","summary":"summary","section":"section","article":"article","figure":"figure","figcaption":"figcaption","button":"button","type":"type","buttonType":"button","tabindex":"tabindex","focusable":"0","style":"style","window":"window","module":"module","b":"b","small":"small","h2":"h2","ol":"ol","select":"select","option":"option","optgroup":"optgroup","form":"form","textarea":"textarea","textType":"text","numberType":"number","dateType":"date","name":"name","input":"input","datalist":"datalist","label":"label","value":"value","selected":"selected","disabled":"disabled","title":"title","list":"list","placeholder":"placeholder","search":"search","h1":"h1","h3":"h3","header":"header","main":"main","footer":"footer","nav":"nav"}
+const html = {"lessThan":"<","greaterThan":">","space":" ","id":"id","class":"class","hidden":"hidden","lang":"lang","div":"div","span":"span","p":"p","a":"a","href":"href","target":"target","blank":"_blank","mark":"mark","code":"code","time":"time","datetime":"datetime","ul":"ul","li":"li","dl":"dl","dt":"dt","dd":"dd","table":"table","thead":"thead","tbody":"tbody","tr":"tr","th":"th","td":"td","pre":"pre","details":"details","summary":"summary","section":"section","article":"article","figure":"figure","figcaption":"figcaption","button":"button","type":"type","buttonType":"button","tabindex":"tabindex","focusable":"0","style":"style","window":"window","module":"module","b":"b","small":"small","h2":"h2","ol":"ol","select":"select","option":"option","optgroup":"optgroup","form":"form","textarea":"textarea","textType":"text","numberType":"number","dateType":"date","name":"name","input":"input","datalist":"datalist","label":"label","value":"value","selected":"selected","disabled":"disabled","title":"title","list":"list","placeholder":"placeholder","search":"search","h1":"h1","h3":"h3","header":"header","main":"main","footer":"footer","nav":"nav"}
 // "Attributes" · syntax element
 const htmlAttributes = await frozen.body(HtmlAttributes)({ equals: "=", quote: "\"", standard: html, texts })
 // "Start tag" · syntax element
@@ -230,7 +230,7 @@ const siteFiles = {"path":"site"}
 // "What the repository's site holds" · decision
 const siteParts = {"root":"trame","graphs":"graphs","apps":[{"project":"poselia","shipment":"OnTheSite","file":"dist/poselia.html","at":"poselia"}]}
 // "The repository's projects" · decision
-const repositoryProjects = [{"name":"trame","dir":".","runners":"RunnersWritten","reads":["reservations"]},{"name":"std","dir":"std","runners":"RunnersWritten"},{"name":"ci","dir":"ci","runners":"RunnersWritten"},{"name":"team","dir":"libs/team","runners":"RunnersWritten"},{"name":"data","dir":"libs/data","runners":"RunnersWritten"},{"name":"machine","dir":"libs/machine","runners":"RunnersWritten"},{"name":"judgment","dir":"libs/judgment","runners":"RunnersWritten"},{"name":"commands","dir":"libs/commands","runners":"RunnersWritten"},{"name":"documents","dir":"libs/documents","runners":"RunnersWritten"},{"name":"access","dir":"libs/access","runners":"RunnersWritten"},{"name":"geometry","dir":"libs/geometry"},{"name":"reservations","dir":"examples/reservations","runners":"RunnersWritten","scenarios":true},{"name":"poselia","dir":"apps/poselia","runners":"RunnersWritten"}]
+const repositoryProjects = [{"name":"trame","dir":".","runners":"RunnersWritten","reads":["reservations"]},{"name":"std","dir":"std","runners":"RunnersWritten"},{"name":"ci","dir":"ci","runners":"RunnersWritten"},{"name":"team","dir":"libs/team","runners":"RunnersWritten"},{"name":"data","dir":"libs/data","runners":"RunnersWritten"},{"name":"machine","dir":"libs/machine","runners":"RunnersWritten"},{"name":"judgment","dir":"libs/judgment","runners":"RunnersWritten"},{"name":"commands","dir":"libs/commands","runners":"RunnersWritten"},{"name":"documents","dir":"libs/documents","runners":"RunnersWritten"},{"name":"access","dir":"libs/access","runners":"RunnersWritten"},{"name":"signatures","dir":"libs/signatures","runners":"RunnersWritten"},{"name":"geometry","dir":"libs/geometry"},{"name":"reservations","dir":"examples/reservations","runners":"RunnersWritten","scenarios":true},{"name":"poselia","dir":"apps/poselia","runners":"RunnersWritten"}]
 // "Project layout" · decision
 const layout = {"sources":"src","documents":"docs","documentExtension":".md","output":"out","provision":"provision","evidence":"evidence","evidenceExtension":".json","wordJoint":"-","kinds":"kinds","views":"views","configuration":"trame.json","lock":"trame.lock","graph":"graph.json","snapshot":"snapshot.json","page":"trame-page.html","prelude":"trame","generations":"generations","generation":"g","origin":"ORIGIN.md","engine":"engine.json","differences":"differences.diff","languages":"languages","manifest":"package.json","lockfile":"package-lock.json","releases":"releases","libraryLinks":".trame","runs":"runs","runExtension":".json","launcher":"trame.sh"}
 // "Trame's commands" · standard
@@ -260,7 +260,7 @@ const makeSite = await body_makeSite({ settings: frozen.limited(ourSite, ["apps"
 // "Trame's repository" · decision
 const theRepository = {"name":"advancedcognitivesystems-ai/trame"}
 // "How the repository merges into main" · decision
-const mainBranch = {"branch":"main","checks":["trame","std","ci","data","team","machine","commands","documents","judgment","access","reservations","poselia"],"upToDate":false,"approvals":0,"method":"merge","autoMerge":true,"deletesMerged":true,"pages":true}
+const mainBranch = {"branch":"main","checks":["trame","std","ci","data","team","machine","commands","documents","judgment","access","signatures","reservations","poselia"],"upToDate":false,"approvals":0,"method":"merge","autoMerge":true,"deletesMerged":true,"pages":true}
 // "How Trame's pull requests are opened" · function, for "How pull requests are opened"
 const ourPullRequests = await frozen.body(OurPullRequests)({ repository: theRepository, main: mainBranch, layout, projects: repositoryProjects })
 // "Git's command line" · standard

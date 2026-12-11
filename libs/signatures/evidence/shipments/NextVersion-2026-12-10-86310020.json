@@ -1,0 +1,141 @@
+{
+  "shipment": "sdlc.NextVersion",
+  "title": "The next version",
+  "target": "version",
+  "at": "2026-12-10",
+  "by": "claude",
+  "signature": "attribution",
+  "artifacts": [
+    {
+      "node": "sdlc.TheLibrary",
+      "path": "src",
+      "fingerprint": "d6eec78382244b62d04d43422a2b2e3c0b01e32da2c87e948fd3d8cdc6db8dd8"
+    }
+  ],
+  "foundations": {
+    "problems": 0
+  },
+  "obligations": [
+    {
+      "node": "sdlc.TheLibrary",
+      "kind": "artifact",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-10",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "d6eec78382244b62d04d43422a2b2e3c0b01e32da2c87e948fd3d8cdc6db8dd8",
+          "code": "9a3972b5",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "332c1eaf373f29a5",
+          "seal": "0ed9a5106ff156de91809a8379f9e1a5152d8cb7e199f11fb373f42f958e5eb0"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.SealedInTheProjectsOrder",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "seals.Attribution",
+      "outcome": [
+        {
+          "name": "Without a key at hand, the SSH way seals nothing, and attribution seals the record; its check holds, and no longer once the record is changed",
+          "status": "passed"
+        },
+        {
+          "name": "A key at hand the graph does not declare as the signer's signs nothing",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.SignaturesChecked",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "seals.CanonicalRecord",
+      "outcome": [
+        {
+          "name": "A signature ssh-keygen made holds for the record it signed, by the key it holds, and no longer once the record is changed",
+          "status": "passed"
+        },
+        {
+          "name": "A seal that is no SSH signature does not hold, and says no key",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.GitsKeyAsTheMachineHasIt",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "seals.GitSigningKey",
+      "outcome": [
+        {
+          "name": "Git's key is none, or a key whose file is named and whose public part is its type and its key",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.PlayedAsAProjectRuns",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "scenarios.EveryWayChecked"
+    },
+    {
+      "node": "sdlc.MergedByPeopleWhenTheyDecided",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "sdlc.OurWayOfMerging"
+    },
+    {
+      "node": "seals.SealedByTheWaysChosen",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "seals.Attribution"
+    },
+    {
+      "node": "taken.TakenFromTheLibraries",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "taken.TakenFromTheLibraries",
+          "source": "adopted",
+          "fingerprint": "ccd26d79",
+          "at": "2026-12-10",
+          "value": 1,
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "eb81bb802e0370655fb2363dfd0a1802241aa6f32b75a08e459997b16e4458e2"
+        }
+      ],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "taken.CommandsTaken"
+    }
+  ],
+  "deployed": []
+}

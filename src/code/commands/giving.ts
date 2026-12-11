@@ -7,7 +7,7 @@
 // own work when the role forbids it, is refused. It writes nothing: the command that asks records what it gives.
 
 import {
-  KindName, CheckEdge, ReviewEdge, RoleField, EvidenceSource, SignatureType, AdrEdge, ActorField, ActorEdge, daysBetween, type Delegation, type ProvidedBy, type View,
+  KindName, CheckEdge, ReviewEdge, RoleField, EvidenceSource, AdrEdge, ActorField, ActorEdge, daysBetween, type Delegation, type ProvidedBy, type View,
   type Compilation, type EvidenceAsked,
 } from "../../../trame/kernel"
 import type { CommandMessages } from "../../messages"
@@ -62,7 +62,6 @@ const body = (deps: Deps) => {
       const principal = asked.for ?? by
       const given = {
         at: asked.today, value: verdict === line.failed ? zero : one, by: principal, ...(asked.for === undefined ? {} : { through: [by] }),
-        signature: SignatureType.attribution,
         ...(asked.note === undefined ? {} : { note: asked.note }), ...(asked.url === undefined ? {} : { url: asked.url }),
       }
       const lastBuilt = (a: View) => last(a.evidence.filter((e) => e.source === EvidenceSource.built))?.fingerprint

@@ -2,7 +2,7 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (10 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **43 days · 160 versions released · 1163 pieces of evidence**
+> **43 days · 161 versions released · 1185 pieces of evidence**
 
 ## 10 December 2026
 
@@ -10,20 +10,30 @@
 |---|---|---|
 | Released as g159 | [Generation 159](releases.md#G159) | trame |
 | Released as g160 | [Generation 160](releases.md#G160) | trame |
+| Released as g161 | [Generation 161](releases.md#G161) | trame |
 | Deployed | [Advance](commands.md#Advance) | claude |
 | Deployed | [Advance](commands.md#Advance) | claude |
+| Deployed | [Advance](commands.md#Advance) | claude |
+| Deployed | [Advance](commands.md#Advance) | claude |
+| Evidence given | [Evidence is sealed as its project chooses](principles.md#EvidenceSealed) | claude |
+| Evidence given | [Evidence is sealed as its project chooses](principles.md#EvidenceSealed) | claude |
+| Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
 | Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
 | Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
 | Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
 | Check passed | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | claude |
 | Check passed | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | claude |
 | Check passed | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | claude |
+| Check passed | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | claude |
+| Check passed | [What the scenarios run is measured](sdlc.md#CoverageMeasured) | claude |
 | Check passed | [What the scenarios run is measured](sdlc.md#CoverageMeasured) | claude |
 | Built | [The candidate engine](sdlc.md#EngineCandidate) | claude |
 | Built | [The candidate engine](sdlc.md#EngineCandidate) | claude |
 | Shipped | [The candidate engine](sdlc.md#EngineCandidate) | claude |
 | Shipped | [The candidate engine](sdlc.md#EngineCandidate) | claude |
 | Built | [The candidate engine](sdlc.md#EngineCandidate) | claude |
+| Built | [The candidate engine](sdlc.md#EngineCandidate) | claude |
+| Shipped | [The candidate engine](sdlc.md#EngineCandidate) | claude |
 | Built | [The graph page](sdlc.md#GraphPage) | claude |
 | Built | [The graph page](sdlc.md#GraphPage) | claude |
 | Built | [The graph page](sdlc.md#GraphPage) | claude |
@@ -31,6 +41,12 @@
 | Built | [The graph page](sdlc.md#GraphPage) | claude |
 | Shipped | [The graph page](sdlc.md#GraphPage) | claude |
 | Built | [The graph page](sdlc.md#GraphPage) | claude |
+| Built | [The graph page](sdlc.md#GraphPage) | claude |
+| Shipped | [The graph page](sdlc.md#GraphPage) | claude |
+| Built | [The graph page](sdlc.md#GraphPage) | claude |
+| Shipped | [The graph page](sdlc.md#GraphPage) | claude |
+| Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
+| Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
 | Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
 | Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
 | Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
@@ -39,8 +55,15 @@
 | Check passed | [The machine has what Trame needs](sdlc.md#MachineAsked) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
+| Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
+| Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Evidence given | [Trame's page carries its day, and links to its history](sdlc.md#OurPageLinksItsHistory) | claude |
 | Check passed | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | claude |
+| Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
+| Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
+| Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
+| Built | [The site's workflow](sdlc.md#SiteWorkflow) | claude |
+| Shipped | [The site's workflow](sdlc.md#SiteWorkflow) | claude |
 | Built | [The engine](sdlc.md#TheEngine) | claude |
 | Built | [The engine](sdlc.md#TheEngine) | claude |
 
@@ -363,7 +386,7 @@
 | Evidence given | [web-tree-sitter](packages.md#WebTreeSitterPackage) |  |
 | Evidence given | [Grammar of YAML](packages.md#YamlGrammar) |  |
 | Evidence given | [Grammar of YAML](packages.md#YamlGrammar) |  |
-| Evidence given | [Evidence is sealed](principles.md#EvidenceSealed) | claude |
+| Evidence given | [Evidence is sealed as its project chooses](principles.md#EvidenceSealed) | claude |
 | Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
 | Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
 | Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |

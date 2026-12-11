@@ -3,16 +3,16 @@
 import { AnswerFormats, LongOptions, StandardOptions } from "#std/tooling"
 import { MediaTypes } from "#std/web"
 import type { Bundle, Evidence, Measure as MeasureGiven, Payload, Pipeline } from "../trame/kernel"
-import { ActorField, AmendmentField, BundleMode, EvidenceSource, SignatureType, HoleCode, KindName, PipelineStage, Severity, ShipmentEdge, Status, TriggerType, ViewName } from "../trame/kernel"
+import { ActorField, AmendmentField, BundleMode, EvidenceSource, HoleCode, KindName, PipelineStage, Severity, ShipmentEdge, Status, TriggerType, ViewName } from "../trame/kernel"
 import { scenario } from "../kinds/scenario"
 import { decision } from "../kinds/decision"
 import { Process, WriteLog, TerminalLog, ProcessLog, Test, Clock, FileReading, FileWriting, FileTrees, Paths, CommandLine, AmendmentPlace } from "./architecture"
-import { Signatures, Attribution } from "#judgment/seals"
+import { Signatures, SealChecks, Attribution, AttributionCheck, type EvidenceRecord, type SealChecking, type SealWay } from "#signatures/seals"
 import { PayloadBuilder, Assembly, Project, Compiler, Lock, References, DateBundle, Watching, ShipmentPipeline, Views, EngineFingerprint, ProjectRuns, FreshMeasure, Relaunched } from "./engine"
 import {
   CommandOrView, RenderView, Assemble, Assembler, TestKinds, Publish, Audit, Release, WriteManifest, Run,
   Deliver, Ship, RecordEvidence, EvidenceGiving, EvidenceBringing, Doctor, Advance, Amend, Amending, Init, ReferencesModule, Registry, Upgrade,
-  ProjectCommands, Help, Examples, ExampleRewriting, Preparation, AddOns, Taking, ProjectPage, Measure, ProjectActs,
+  ProjectCommands, Help, Examples, ExampleRewriting, Preparation, AddOns, Taking, ProjectPage, Measure, ProjectActs, EvidenceSealing,
 } from "./commands"
 import { DoctorProbe, Asking, ClockAnswers, FilesAnswer, TreesAnswer, ProgramsAnswer, RunsAnswer, ServerAnswers, TimerAnswers, RegistryAnswers, InstallerAnswers } from "./doctor"
 import { SyntaxReader, BodyChecks } from "./syntax"
@@ -43,6 +43,17 @@ import { GnuPositions, TextFile } from "#std/text"
 
 // The commands run by the described engine on the example, in memory: what they print, what they write, what they
 // refuse. Each scenario says what it verifies, and runs it (a node it does not wire, it may not claim).
+
+
+/** Whether a record's seal holds, checked by the way the record names (C4, since g161). */
+const sealHolds = (checks: readonly SealChecking[], e: object & { seal?: unknown; signature?: unknown }): boolean =>
+  typeof e.seal === typeof String() && !!checks.find((c) => c.way === e.signature)?.check({ ...e } as EvidenceRecord, String(e.seal)).holds
+
+/** A record sealed by the first way that seals it for who it is by, as the engine seals it. */
+const sealWith = <R extends EvidenceRecord>(ways: readonly SealWay[], record: R): R & { signature: string; seal: string } => {
+  const sealed = ways.map((w) => w.seal(record, { by: String(record.by), keys: [] })).find((x) => x !== undefined)
+  return { ...record, signature: String(sealed?.way), seal: String(sealed?.seal) }
+}
 
 /**
  * Bodies the reader is given
@@ -718,11 +729,11 @@ export const PageDelivered = scenario({
  */
 export const ShipmentsRun = scenario({
   owner: "trame",
-  verifies: [Ship, RecordEvidence, EvidenceGiving, SdlcEvidence, ShipmentPipeline, ShipmentRunPlan, NodeHashing, Attribution, EngineFingerprint],
+  verifies: [Ship, RecordEvidence, EvidenceGiving, SdlcEvidence, EvidenceSealing, ShipmentPipeline, ShipmentRunPlan, NodeHashing, Attribution, EngineFingerprint],
   env: Test,
   deps: {
     ship: Ship, evidence: RecordEvidence, processLog: ProcessLog, writeLog: WriteLog, terminalLog: TerminalLog, currentProcess: Process, paths: Paths, trees: FileTrees,
-    signatures: Signatures, writing: FileWriting, compiler: Compiler, clock: Clock, compilerMessages: CompilerMessages,
+    checks: SealChecks, writing: FileWriting, compiler: Compiler, clock: Clock, compilerMessages: CompilerMessages,
     layout: Layout, records: ShippingRecords, projects: ScenarioProjects, samples: ProjectSamples, line: TrameCommands, exitStatus: ExitStatus,
     texts: Texts, counts: Counts, values: ValueTypes, messages: ScenarioMessages,
   },
@@ -743,7 +754,7 @@ export const ShipmentsRun = scenario({
     const built = recorded().filter((e) => e.source === EvidenceSource.built)
     check(messages.builtWithItsCode(), d.counts.any(built) && built.every((e) => d.values.isText(e.code)))
     const sealed = recorded()
-    check(messages.recordsSealed(), d.counts.any(sealed) && sealed.every((e) => d.values.isText(e.seal) && d.signatures.seal({ ...e }) === e.seal))
+    check(messages.recordsSealed(), d.counts.any(sealed) && sealed.every((e) => d.values.isText(e.seal) && sealHolds(d.checks, e)))
     // A record changed by hand: the compiler no longer counts it, and says which.
     const [first, ...rest] = sealed
     const before = writeLog.written().get(file) ?? JSON.stringify(sealed)
@@ -823,7 +834,7 @@ export const AdoptionRecorded = scenario({
   env: Test,
   deps: {
     evidence: RecordEvidence, writeLog: WriteLog, currentProcess: Process, paths: Paths, layout: Layout, records: ShippingRecords,
-    samples: AdoptionSamples, line: TrameCommands, exitStatus: ExitStatus, signatures: Signatures, counts: Counts, messages: ScenarioMessages,
+    samples: AdoptionSamples, line: TrameCommands, exitStatus: ExitStatus, checks: SealChecks, counts: Counts, messages: ScenarioMessages,
   },
   body: (d) => async (check) => {
     const { writeLog, paths, layout, records, line, messages, counts, samples } = d
@@ -836,7 +847,7 @@ export const AdoptionRecorded = scenario({
     const given = await d.evidence({ params: { command: line.evidence }, body: { args: [samples.decision, line.adopted, line.by, samples.owner] } })
     const [entry] = recorded()
     check(messages.adoptionRecorded(samples.owner), given.status === d.exitStatus.success && entry?.by === samples.owner &&
-      entry.fingerprint !== undefined && entry.seal === d.signatures.seal({ ...entry }))
+      entry.fingerprint !== undefined && sealHolds(d.checks, entry))
   },
 })
 
@@ -864,7 +875,7 @@ export const MeasuredOnDemand = scenario({
   deps: {
     measure: Measure, preparation: Preparation, acts: ProjectActs, place: AmendmentPlace, terminalLog: TerminalLog, processLog: ProcessLog,
     writing: FileWriting, reading: FileReading, paths: Paths, layout: Layout, records: MeasureRecords, line: TrameCommands, exitStatus: ExitStatus,
-    samples: MeasureSamples, signatures: Signatures, encodings: NodeEncodings, texts: Texts, values: ValueTypes, counts: Counts, messages: ScenarioMessages,
+    samples: MeasureSamples, checks: SealChecks, encodings: NodeEncodings, texts: Texts, values: ValueTypes, counts: Counts, messages: ScenarioMessages,
   },
   body: (d) => async (check) => {
     const { preparation, line, messages, counts, samples } = d
@@ -895,7 +906,7 @@ export const MeasuredOnDemand = scenario({
     const after = await preparation.prepare(o)
     const read = after.c.graph.branches?.() ?? []
     check(messages.measureRecordedAndRead(samples.by), recorded?.recorded === entries.length && counts.any(entries) &&
-      entries.every((e) => e.by === samples.by && e.source === EvidenceSource.measured && e.seal === d.signatures.seal({ ...e })) &&
+      entries.every((e) => e.by === samples.by && e.source === EvidenceSource.measured && sealHolds(d.checks, e)) &&
       counts.isEmpty(awaited(after)) && read.some((b) => b.run !== undefined))
     // The API's measure: the engine started again, what it prints given back; a process that fails, why.
     const given = preparation.api({ o, ctx: after }).prepared()
@@ -919,14 +930,15 @@ export const EvidenceBroughtBack = scenario({
   verifies: [EvidenceBringing, SdlcEvidence, Attribution],
   env: Test,
   deps: {
-    bringing: EvidenceBringing, sdlc: SdlcEvidence, writing: FileWriting, currentProcess: Process, paths: Paths, layout: Layout, signatures: Signatures,
+    bringing: EvidenceBringing, sdlc: SdlcEvidence, writing: FileWriting, currentProcess: Process, paths: Paths, layout: Layout, ways: Signatures, checks: SealChecks,
     clock: Clock, samples: AdoptionSamples, projects: ProjectSamples, counts: Counts, messages: ScenarioMessages,
   },
   body: (d) => async (check) => {
     const { bringing, sdlc, paths, layout, samples, projects, counts, messages } = d
     const root = d.currentProcess.cwd()
-    const record = { node: samples.decision, source: EvidenceSource.adopted, at: d.clock.today(), value: counts.one, by: samples.owner, signature: SignatureType.attribution }
-    const sealed = { ...record, seal: d.signatures.seal({ ...record }) }
+    const said = { node: samples.decision, source: EvidenceSource.adopted, at: d.clock.today(), value: counts.one, by: samples.owner }
+    const sealed = sealWith(d.ways, said)
+    const { seal: _, ...record } = sealed
     // The files of the evidence a run kept, by their paths from that directory.
     const evidence = (records: readonly unknown[]) => ({ path: paths.basename(sdlc.file(root)), text: JSON.stringify(records) })
     const dossier = { path: paths.join(paths.basename(sdlc.dossiers(root)), projects.shipments.preview + layout.evidenceExtension), text: JSON.stringify(record) }
@@ -935,15 +947,15 @@ export const EvidenceBroughtBack = scenario({
     // A record from before seals, which the project holds as it is written (since g152).
     const old = { ...record, value: counts.zero }
     if (first.entries?.length) {
-      const { file, text } = sdlc.added(root, first.entries)
+      const { file, text } = sdlc.added(root, first.entries, (e) => e)
       d.writing.writeFileSync(file, JSON.stringify([...(JSON.parse(text) as unknown[]), old]))
     }
     const again = bringing.bring(root, { files: [evidence([sealed])] })
     check(messages.broughtBackAdded(), counts.single(first.entries ?? []) && counts.single(first.dossiers ?? []) && entry?.by === samples.owner &&
-      d.signatures.seal({ ...entry }) === sealed.seal && counts.isEmpty(again.entries ?? [sealed]))
+      entry?.seal === sealed.seal && sealHolds(d.checks, entry) && counts.isEmpty(again.entries ?? [sealed]))
     const held = bringing.bring(root, { files: [evidence([old, sealed])] })
     check(messages.broughtBackHeldLeft(), held.refused === undefined && counts.isEmpty(held.entries ?? [old]))
-    const broken = bringing.bring(root, { files: [evidence([{ ...sealed, by: samples.stranger, seal: d.signatures.seal({ ...old }) }])] })
+    const broken = bringing.bring(root, { files: [evidence([{ ...sealed, by: samples.stranger, seal: sealWith(d.ways, old).seal }])] })
     check(messages.broughtBackBrokenRefused(), counts.single(broken.refused ?? []))
     const misnamed = bringing.bring(root, { files: [{ ...dossier, path: paths.join(paths.dirname(dossier.path), layout.evidence, paths.basename(dossier.path)) }] })
     check(messages.broughtBackMisnamedRefused(), counts.single(misnamed.refused ?? []))
@@ -962,7 +974,7 @@ export const EvidenceForSomeone = scenario({
   env: Test,
   deps: {
     evidence: RecordEvidence, writeLog: WriteLog, currentProcess: Process, paths: Paths, layout: Layout, records: ShippingRecords,
-    samples: ProjectSamples, line: TrameCommands, exitStatus: ExitStatus, signatures: Signatures, counts: Counts, messages: ScenarioMessages,
+    samples: ProjectSamples, line: TrameCommands, exitStatus: ExitStatus, checks: SealChecks, counts: Counts, messages: ScenarioMessages,
   },
   body: (d) => async (check) => {
     const { writeLog, paths, layout, records, line, messages, counts } = d
@@ -985,7 +997,7 @@ export const EvidenceForSomeone = scenario({
     const mine = recorded()
     const [entry] = mine
     check(messages.givenForSomeone(agent, person), given.status === d.exitStatus.success && counts.single(mine) && entry?.by === person &&
-      JSON.stringify(entry?.through) === JSON.stringify([agent]) && entry?.seal === d.signatures.seal({ ...entry }))
+      JSON.stringify(entry?.through) === JSON.stringify([agent]) && !!entry && sealHolds(d.checks, entry))
     check(messages.delegationOverRefused(agent), await refused([node, line.passed, line.by, agent, line.for, person, line.at, after]))
   },
 })
@@ -1244,7 +1256,7 @@ export const KindsCarried = scenario({
       const { file, text } = d.sdlc.added(root, [{
         node: first.carried.ref, at: d.clock.today(), source: EvidenceSource.shipped, value: d.counts.one, fingerprint: d.sdlc.of(description),
         subject: kept.subject, by: kept.by, kept: description,
-      }])
+      }], (e) => e)
       d.writing.writeFileSync(file, text)
     }
     keep(kept.decided)

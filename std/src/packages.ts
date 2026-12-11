@@ -11,7 +11,7 @@ import { RealizedOnce, VersionsThatHold } from "./product"
  * owner moves it when a version of the library needs a newer language.
  */
 export const Language = pkg({
-  owner: "trame", packageName: "trame", version: "160", joins: "language", from: "path", at: "../generations/g160",
+  owner: "trame", packageName: "trame", version: "161", joins: "language", from: "path", at: "../generations/g161",
   serves: [RealizedOnce],
 })
 
@@ -40,6 +40,6 @@ export const People = pkg({
  * which left std at 0.35.0 (P4), at the version std's graph reads.
  */
 export const Judgment = pkg({
-  owner: "trame", packageName: "judgment", version: "0.4.0", joins: "library", from: "path", at: "../libs/judgment/releases/0.4.0",
+  owner: "trame", packageName: "judgment", version: "0.5.0", joins: "library", from: "path", at: "../libs/judgment/releases/0.5.0",
   serves: [VersionsThatHold],
 })

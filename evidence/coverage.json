@@ -4,7 +4,7 @@
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "80fef72a",
+    "fingerprint": "998788c8",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -53,7 +53,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -68,6 +67,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -231,7 +235,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "01780a227f28a0ff3b852e5441d63a72d358135c21e851229c4ad6a9fcabacb6"
+    "seal": "bf09e125a0514162c9af83fb4d23af62c0a784c2d3ad0c643650ae1e89c506d1"
   },
   {
     "node": "branches.TwoWays",
@@ -260,13 +264,47 @@
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "1efcb341",
+    "fingerprint": "72eb311a",
     "scenarios": [
+      "command-scenarios.AdoptionRecorded",
       "command-scenarios.DoctorAsks",
+      "command-scenarios.EvidenceForSomeone",
+      "command-scenarios.LibraryReleased",
+      "command-scenarios.MeasuredOnDemand",
+      "command-scenarios.PackagesAudited",
+      "command-scenarios.PackagesUpgraded",
+      "command-scenarios.PageAsTheProjectAssemblesIt",
+      "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
-      "command-scenarios.ProjectStarted"
+      "command-scenarios.ProjectStarted",
+      "command-scenarios.ShipmentsRun",
+      "command-scenarios.StagesShipped",
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended",
+      "commands/scenarios.BuildWritesTheDocuments",
+      "commands/scenarios.CoverageOfTheSmallProject",
+      "commands/scenarios.DevServesThePage",
+      "commands/scenarios.PageExported",
+      "commands/scenarios.PayloadOfTheSmallProject",
+      "commands/scenarios.PlanAfterTheSameBuild",
+      "commands/scenarios.PlanSaysWhatChanges",
+      "commands/scenarios.PlanWithoutABuild",
+      "commands/scenarios.SnapshotTaken",
+      "commands/scenarios.ViewAnswersItsDocument",
+      "documents/scenarios.AnswersWritten",
+      "documents/scenarios.DocumentsInThePage",
+      "documents/scenarios.DocumentsRendered",
+      "documents/scenarios.LanguageWritten",
+      "documents/scenarios.TheExplorerDraws",
+      "documents/scenarios.ThePageIsMade",
+      "judgment/scenarios.CommandsMade",
+      "judgment/scenarios.JudgedAsTheLanguage",
+      "judgment/scenarios.JudgedStrictly",
+      "scenarios.AddOnsInOrder",
+      "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun"
     ],
-    "value": 6,
+    "value": 5,
     "ran": [
       {
         "line": 42,
@@ -317,9 +355,8 @@
       {
         "line": 61,
         "column": 8,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 63,
@@ -353,14 +390,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b72a1acaddcf950f1b3ec2439247196c6302aca9a5f3af3bf0e3df9bb3d6a669"
+    "seal": "3d6128aae7efa797f045d4f7c35d040add94c6f1d10f7b322d83722d33719e5a"
   },
   {
     "node": "commands.Advance",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "2ab16948",
+    "fingerprint": "770bd1fe",
     "scenarios": [
       "command-scenarios.AdvanceInMemory"
     ],
@@ -721,9 +758,8 @@
         "line": 331,
         "column": 8,
         "run": "one-way",
-        "left": [
-          333
-        ]
+        "left": [],
+        "unwrittenLeft": true
       },
       {
         "line": 339,
@@ -795,14 +831,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a8dc58e74aa93ae181406dd44194c57d10b2990222029b55fbb19ab35d49a8a7"
+    "seal": "b0e7edc210c64a8d252c2c141c72ab2db3b7a0c70176aa7c991c1b356482c464"
   },
   {
     "node": "commands.Amend",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "4dd7efc8",
+    "fingerprint": "93ccae06",
     "scenarios": [
       "command-scenarios.ValueAmended",
       "commands/scenarios.BuildWritesTheDocuments",
@@ -824,9 +860,9 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody"
+      "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun"
     ],
     "value": 7,
     "ran": [
@@ -881,14 +917,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b33c97ea31a2fe4443be02a63e0863e8215a80d8c45e3f3f456296614ff2c2f5"
+    "seal": "a96fbb0eb0381f3f65475d6e0a5b255f9d124e623e3a035484a8edb4485d9587"
   },
   {
     "node": "commands.Amending",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "47a0ed54",
+    "fingerprint": "16fa973a",
     "scenarios": [
       "command-scenarios.ValueAmended",
       "commands/scenarios.BuildWritesTheDocuments",
@@ -910,9 +946,9 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody"
+      "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun"
     ],
     "value": 16,
     "ran": [
@@ -1080,14 +1116,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "2440ed4aec15649ffb483c9cabeb13a20075bfa64b51a379c5ee2c46c8e1ecee"
+    "seal": "53d6d6a3148395f9a160708c4ca6f1f9f305ffe4ed9ced24badd70dbca155aaa"
   },
   {
     "node": "commands.Assembler",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "cfcf96ed",
+    "fingerprint": "6ff1eac9",
     "scenarios": [
       "command-scenarios.ComponentAssembled",
       "command-scenarios.ComponentRun",
@@ -1121,9 +1157,9 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody"
+      "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun"
     ],
     "value": 4,
     "ran": [
@@ -1241,16 +1277,18 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3f0a1aca27b8e93308ed5ed9dc728f0780b56b17021cf7df46447ba395528068"
+    "seal": "8247e678a1cee6f4e00c8af72830c53bfa5fb2eebcab53c2be726ece716189cb"
   },
   {
     "node": "commands.Audit",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "12d62dbf",
+    "fingerprint": "243afb3c",
     "scenarios": [
-      "command-scenarios.PackagesAudited"
+      "command-scenarios.PackagesAudited",
+      "command-scenarios.PackagesUpgraded",
+      "command-scenarios.PageAsTheProjectAssemblesIt"
     ],
     "value": 3,
     "ran": [
@@ -1339,14 +1377,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a2418c61b06dad7366e1551bb0cdd080b10abd26efc0ecfbe28b304b3b5a3c36"
+    "seal": "a426db02930587d3a27f0f4eda8771264c449984447df481c2ab3a35819c0c71"
   },
   {
     "node": "commands.CommandOrView",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "17406f8a",
+    "fingerprint": "bb2a45ab",
     "scenarios": [
       "command-scenarios.LibraryCommandRun",
       "command-scenarios.ProjectCommandRun",
@@ -1463,14 +1501,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "323528445f67612331aa21acb64e55a892dcb78efbed2cf289f82f199a6d964d"
+    "seal": "e904bff467f762850d341be36ca44c0518d8b68df48d689c7ad32e343790db1d"
   },
   {
     "node": "commands.Deliver",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "41c44a5a",
+    "fingerprint": "eab60e09",
     "scenarios": [
       "command-scenarios.PageDelivered",
       "command-scenarios.ProgramsGivenThePerson",
@@ -1497,9 +1535,9 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody"
+      "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun"
     ],
     "value": 8,
     "ran": [
@@ -1588,14 +1626,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "6f009e103872a62fd153d0ed22060223b32a0cb67001e008222d93284714864a"
+    "seal": "78f52392aad0c6fc84848cf2cca07bbdf0fbbcea4e8852c05d20bb1fa1ae707a"
   },
   {
     "node": "commands.Doctor",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "9e98719a",
+    "fingerprint": "0ee7a084",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -1638,76 +1676,76 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5f15a643dcafd39547fc78fd8aca1a38da5caeb0426f428103a08245858c6aed"
+    "seal": "a3c19d41c76f43dd4a172ad1597d8cb5206ddace16fabdf62f8a619074f9ea85"
   },
   {
     "node": "commands.EvidenceBringing",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "adc43baf",
+    "fingerprint": "ed69cefa",
     "scenarios": [
       "command-scenarios.EvidenceBroughtBack"
     ],
     "value": 3,
     "ran": [
       {
-        "line": 37,
+        "line": 38,
         "column": 18,
         "run": "both",
         "left": []
       },
       {
-        "line": 38,
+        "line": 39,
         "column": 21,
         "run": "one-way",
         "left": [
-          39
+          40
         ]
       },
       {
-        "line": 40,
+        "line": 41,
         "column": 17,
         "run": "one-way",
         "left": [
-          41
+          42
         ]
       },
       {
-        "line": 44,
+        "line": 45,
         "column": 41,
         "run": "both",
         "left": []
       },
       {
-        "line": 45,
-        "column": 39,
+        "line": 47,
+        "column": 6,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 46,
+        "line": 49,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 52,
+        "line": 55,
         "column": 8,
         "run": "both",
         "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "f5534215bcf32c3179b9ee9b66ca7d2c51714e4fb676fc24473cf46d1fade8d1"
+    "seal": "fcdac85e6cdc687a6d16cdec3ea520145950fe69965ad0fb48d6b7b53f54cffb"
   },
   {
     "node": "commands.EvidenceGiving",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "522d9065",
+    "fingerprint": "2470cdc3",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -1734,9 +1772,9 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody"
+      "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun"
     ],
     "value": 14,
     "ran": [
@@ -1777,54 +1815,60 @@
         "left": []
       },
       {
-        "line": 65,
+        "line": 64,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 65,
+        "line": 64,
         "column": 71,
         "run": "both",
         "left": []
       },
       {
-        "line": 75,
+        "line": 74,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 77,
+        "line": 76,
         "column": 23,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 77,
+        "column": 12,
         "run": "both",
         "left": []
       },
       {
         "line": 78,
         "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 79,
-        "column": 12,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 81,
+        "line": 80,
         "column": 31,
         "run": "both",
         "left": []
       },
       {
-        "line": 82,
+        "line": 81,
         "column": 49,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
+      },
+      {
+        "line": 82,
+        "column": 14,
+        "run": "both",
+        "left": []
       },
       {
         "line": 83,
@@ -1833,36 +1877,39 @@
         "left": []
       },
       {
-        "line": 84,
-        "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 84,
+        "line": 83,
         "column": 32,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 88,
+        "line": 87,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 93,
+        "line": 92,
         "column": 12,
         "run": "never",
         "left": [
-          95
+          94
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 93,
+        "column": 24,
+        "run": "never",
+        "left": [
+          94
         ],
         "unwrittenLeft": true
       },
       {
         "line": 94,
-        "column": 24,
+        "column": 27,
         "run": "never",
         "left": [
           95
@@ -1871,7 +1918,7 @@
       },
       {
         "line": 95,
-        "column": 27,
+        "column": 14,
         "run": "never",
         "left": [
           96
@@ -1879,39 +1926,36 @@
         "unwrittenLeft": true
       },
       {
-        "line": 96,
-        "column": 14,
-        "run": "never",
-        "left": [
-          97
-        ],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 98,
+        "line": 97,
         "column": 82,
         "run": "never",
         "left": [
-          99,
-          99
+          98,
+          98
         ]
       },
       {
-        "line": 107,
+        "line": 106,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 110,
+        "line": 109,
         "column": 15,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 114,
+        "line": 113,
         "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 114,
+        "column": 12,
         "run": "both",
         "left": []
       },
@@ -1922,26 +1966,27 @@
         "left": []
       },
       {
-        "line": 116,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 120,
+        "line": 119,
         "column": 10,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 123,
+        "line": 122,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 126,
+        "line": 125,
+        "column": 10,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 134,
         "column": 10,
         "run": "one-way",
         "left": [],
@@ -1949,13 +1994,6 @@
       },
       {
         "line": 135,
-        "column": 10,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 136,
         "column": 12,
         "run": "one-way",
         "left": [],
@@ -1968,7 +2006,7 @@
         "left": []
       },
       {
-        "line": 141,
+        "line": 140,
         "column": 10,
         "run": "one-way",
         "left": [],
@@ -1976,7 +2014,104 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3f700b477b7098a47fa51ef1d78db9500f6c89b60a3e052e57070bede8a980bb"
+    "seal": "ccd5e26c0460c7369bd3accdebf633abbf4b2e8a9989a9e048ca06470e350b83"
+  },
+  {
+    "node": "commands.EvidenceSealing",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "da3c082a",
+    "scenarios": [
+      "command-scenarios.AdoptionRecorded",
+      "command-scenarios.EvidenceForSomeone",
+      "command-scenarios.LibraryReleased",
+      "command-scenarios.MeasuredOnDemand",
+      "command-scenarios.PackagesAudited",
+      "command-scenarios.PackagesUpgraded",
+      "command-scenarios.PageAsTheProjectAssemblesIt",
+      "command-scenarios.ProjectCommandRun",
+      "command-scenarios.ProjectRepaired",
+      "command-scenarios.ProjectStarted",
+      "command-scenarios.ShipmentsRun",
+      "command-scenarios.StagesShipped",
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended",
+      "commands/scenarios.BuildWritesTheDocuments",
+      "commands/scenarios.CoverageOfTheSmallProject",
+      "commands/scenarios.DevServesThePage",
+      "commands/scenarios.PageExported",
+      "commands/scenarios.PayloadOfTheSmallProject",
+      "commands/scenarios.PlanAfterTheSameBuild",
+      "commands/scenarios.PlanSaysWhatChanges",
+      "commands/scenarios.PlanWithoutABuild",
+      "commands/scenarios.SnapshotTaken",
+      "commands/scenarios.ViewAnswersItsDocument",
+      "documents/scenarios.AnswersWritten",
+      "documents/scenarios.DocumentsInThePage",
+      "documents/scenarios.DocumentsRendered",
+      "documents/scenarios.LanguageWritten",
+      "documents/scenarios.TheExplorerDraws",
+      "documents/scenarios.ThePageIsMade",
+      "judgment/scenarios.CommandsMade",
+      "judgment/scenarios.JudgedAsTheLanguage",
+      "judgment/scenarios.JudgedStrictly",
+      "scenarios.AddOnsInOrder",
+      "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun"
+    ],
+    "value": 3,
+    "ran": [
+      {
+        "line": 33,
+        "column": 13,
+        "run": "one-way",
+        "left": [
+          34
+        ]
+      },
+      {
+        "line": 33,
+        "column": 47,
+        "run": "one-way",
+        "left": [
+          34
+        ]
+      },
+      {
+        "line": 38,
+        "column": 20,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 39,
+        "column": 11,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 48,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 50,
+        "column": 41,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 54,
+        "column": 12,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      }
+    ],
+    "signature": "attribution",
+    "seal": "406d7b9da515ee03fa51017c1a2381835f65a117ffbb1725ae584096b6beff79"
   },
   {
     "node": "commands.ExampleRewriting",
@@ -2061,7 +2196,7 @@
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "ef29a055",
+    "fingerprint": "abfdf910",
     "scenarios": [
       "command-scenarios.ExamplesMet"
     ],
@@ -2139,14 +2274,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "67bbecd75bb6ad732e7c2125da444c65bda059b9dddc7406904dfbeb8220fde9"
+    "seal": "2bc5b9023bf1152be8bb982d2a17804fc21e75d18835bd2002672d8b1ff55069"
   },
   {
     "node": "commands.Help",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "0d3eab4c",
+    "fingerprint": "63f53fad",
     "scenarios": [
       "command-scenarios.LibraryCommandRun",
       "command-scenarios.ProjectCommandRun",
@@ -2205,14 +2340,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4c78ccb06862f6eaa597918d9af967c71f0141551557e2abfc4685aa49ebcd85"
+    "seal": "06deae9ed1ec8cba2f1f24fb94d09d6084836308a5089f8a3d3f9c8358fe1522"
   },
   {
     "node": "commands.Init",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "ca6a7259",
+    "fingerprint": "ed1b9cf6",
     "scenarios": [
       "command-scenarios.ProjectRepaired",
       "command-scenarios.ProjectStarted"
@@ -2375,17 +2510,19 @@
       }
     ],
     "signature": "attribution",
-    "seal": "47527866e38eaa927dbd506ee3eea014eb983c4c2aae99cef09cbf6752b5585e"
+    "seal": "4545a7a3d99393bf3fbf92d9eecea0e7438b9744a73202a0ed0e46d60309eddf"
   },
   {
     "node": "commands.Measure",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "ccb06d57",
+    "fingerprint": "659226c5",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand",
-      "command-scenarios.PackagesAudited"
+      "command-scenarios.PackagesAudited",
+      "command-scenarios.PackagesUpgraded",
+      "command-scenarios.PageAsTheProjectAssemblesIt"
     ],
     "value": 0,
     "ran": [
@@ -2397,14 +2534,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d1250facf4a77857e6e9455100208044bd9280a13cee413cdee5fa2b08c07b54"
+    "seal": "e4b18dd0a7a8ec00d3444cf5c012f0c004d2edf1707c7cf2789571a5627258e3"
   },
   {
     "node": "commands.Preparation",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "746751c7",
+    "fingerprint": "2ffb9be6",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -2453,9 +2590,9 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -2464,25 +2601,7 @@
       "sdlc.OpeningTheGraphPage",
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
-      "sdlc.SettingTheRepository",
-      "std/scenarios.CallerKeptInMemory",
-      "std/scenarios.DeviceInMemory",
-      "std/scenarios.DrawsKeepTheirPromise",
-      "std/scenarios.EnvironmentInMemoryKeeps",
-      "std/scenarios.HistoryOnGitHubPlayed",
-      "std/scenarios.LanguagesRead",
-      "std/scenarios.LinesReadAnswersWritten",
-      "std/scenarios.MergedByAPersonPlayed",
-      "std/scenarios.MergedOnceItHolds",
-      "std/scenarios.MergedUnlessDecidedPlayed",
-      "std/scenarios.MergedWhenItHoldsPlayed",
-      "std/scenarios.PropagatedInOrder",
-      "std/scenarios.PullRequestOpened",
-      "std/scenarios.RepositoryInMemoryKeeps",
-      "std/scenarios.RunningInMemory",
-      "std/scenarios.RunsBroughtBackWhenAttested",
-      "std/scenarios.SiteMadeFromItsProjects",
-      "std/scenarios.ToolingInMemory"
+      "sdlc.SettingTheRepository"
     ],
     "value": 14,
     "ran": [
@@ -2831,49 +2950,51 @@
       }
     ],
     "signature": "attribution",
-    "seal": "477430aebfc67bd49846a14d0234a3159af992294143fba57df097570708cfc0"
+    "seal": "713dde3956090d26451defbe2f1946e9b904de28d7f64958a919e037417c0541"
   },
   {
     "node": "commands.ProjectActs",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "3d74bc84",
+    "fingerprint": "b22168ba",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand",
-      "command-scenarios.PackagesAudited"
+      "command-scenarios.PackagesAudited",
+      "command-scenarios.PackagesUpgraded",
+      "command-scenarios.PageAsTheProjectAssemblesIt"
     ],
     "value": 4,
     "ran": [
       {
-        "line": 43,
+        "line": 46,
         "column": 12,
         "run": "never",
         "left": [
-          44
+          47
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 51,
+        "line": 54,
         "column": 12,
         "run": "never",
         "left": [
-          52
+          55
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 52,
+        "line": 55,
         "column": 12,
         "run": "never",
         "left": [
-          54
+          57
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 63,
+        "line": 66,
         "column": 12,
         "run": "one-way",
         "left": [],
@@ -2881,14 +3002,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8fe4eb327fbf75a32fdb28817ba5dd3481a3cad3bec4230837d4c2c6992d8e07"
+    "seal": "5d7476361a841b98c6d76d0d8ac824ba1fea3d977214a97d49acccfa1bb328f6"
   },
   {
     "node": "commands.ProjectCommands",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "1f3d0d0b",
+    "fingerprint": "f4ad6569",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -2906,9 +3027,9 @@
       "command-scenarios.PackagesAudited",
       "command-scenarios.PackagesUpgraded",
       "command-scenarios.ProjectCommandRun",
+      "command-scenarios.ProjectRepaired",
       "command-scenarios.PublishedValueChanged",
       "command-scenarios.ShipmentsRun",
-      "command-scenarios.StagesShipped",
       "scenarios.GraphLikeBefore"
     ],
     "value": 1,
@@ -2988,14 +3109,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "013ed6ec445e43c08bfbc40e802f8ce0f0cf29c8874e1485f63ad980ab82c28f"
+    "seal": "6f670c0fc18eb45f692ed8e2926b395b7ffdb70638645254de80d60637334ae8"
   },
   {
     "node": "commands.ProjectPage",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "8e0d4793",
+    "fingerprint": "28bac46d",
     "scenarios": [
       "command-scenarios.PageAsTheProjectAssemblesIt",
       "command-scenarios.ProjectCommandRun",
@@ -3024,9 +3145,9 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody"
+      "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun"
     ],
     "value": 7,
     "ran": [
@@ -3095,14 +3216,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "73b0022618382488597fc1307f8111f24c08611f313c904b0bf2508dcdae6665"
+    "seal": "0d3ac029071a6f132ab25e6958ece3eac33134022718725b7c9d1aada5490682"
   },
   {
     "node": "commands.Publish",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "a9bce978",
+    "fingerprint": "4ecf3f1a",
     "scenarios": [
       "command-scenarios.DeclarationsPublished",
       "command-scenarios.PublishedValueChanged"
@@ -3142,14 +3263,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "782f7344f1c283ab54e35cec3d4ec7a97bc479bfec24c38e6b412a6bf10b75ae"
+    "seal": "8f0f4fa573f6b2efeedcf07b70d6ef27cf52f0b98f9c98a608eecc2ece792c15"
   },
   {
     "node": "commands.RecordEvidence",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "faf15065",
+    "fingerprint": "8b4a70a1",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -3158,63 +3279,63 @@
     "value": 0,
     "ran": [
       {
-        "line": 31,
+        "line": 34,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 32,
+        "line": 35,
         "column": 6,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 36,
-        "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 36,
-        "column": 56,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 37,
-        "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 37,
-        "column": 71,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 37,
-        "column": 122,
         "run": "both",
         "left": []
       },
       {
         "line": 39,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 39,
+        "column": 56,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 40,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 40,
+        "column": 71,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 40,
+        "column": 122,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 42,
         "column": 6,
         "run": "both",
         "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "c13dfecdd62b98534972fa7b9d77d5c28c6874cff0d5cc199392f486700d583a"
+    "seal": "99e5929fa7e784b5d2785b6155dfdb211da7523f08d0d31ef02a6e1d4a15dad9"
   },
   {
     "node": "commands.ReferencesModule",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "8aeda2aa",
+    "fingerprint": "4501a0d3",
     "scenarios": [
       "command-scenarios.ProjectStarted"
     ],
@@ -3255,17 +3376,16 @@
       }
     ],
     "signature": "attribution",
-    "seal": "94c0a5041df4af9b2f0042dc768d0953877f9f3aa60061b43ecf86fdad63238f"
+    "seal": "793a75269f2c18974f702560909374b2a045505735c442df0187aa424ecb26a6"
   },
   {
     "node": "commands.Registry",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "c789aed9",
+    "fingerprint": "e98634f7",
     "scenarios": [
-      "command-scenarios.RegistryFilled",
-      "command-scenarios.ShipmentsRun"
+      "command-scenarios.RegistryFilled"
     ],
     "value": 4,
     "ran": [
@@ -3305,14 +3425,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d595f093ff36a59bc65ec1773b1ca7ec7986041dde0c9ac37f3db748b944f86a"
+    "seal": "225b7dd034468c265de6e2cc537b1b42710f3e573166a1a37103de807a15caa3"
   },
   {
     "node": "commands.Release",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "002f0a9a",
+    "fingerprint": "5200bc8a",
     "scenarios": [
       "command-scenarios.LibraryReleased"
     ],
@@ -3428,14 +3548,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "108535bb677b02dc2a579f24a6519f688af29a1809bb101da9ceb5de1f0f3631"
+    "seal": "443816c0b70c961dd1fdf37741d9b3c8cf3b5f969ce5e9d9c4d759bb2f6806a7"
   },
   {
     "node": "commands.RenderView",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "e9d39f7a",
+    "fingerprint": "ae28d631",
     "scenarios": [
       "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
@@ -3478,14 +3598,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "2aa4b1904d06783c545ab2b6a5e70583584843f977794567b0ae0e1977597a59"
+    "seal": "b4e2ce024afa2514cd47964b3212845608a098d60c8af4543226b733824464e1"
   },
   {
     "node": "commands.Run",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "d5680742",
+    "fingerprint": "80b1aee8",
     "scenarios": [
       "command-scenarios.ComponentRun"
     ],
@@ -3501,14 +3621,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "86f9270d7ea0de0136cab62b3bd7586d066f0d0686eda54f252e252d6fac11d2"
+    "seal": "5fa3d8890bcd6f1bff9fbb117342da47e05f8474e29f01a1213dbf105876facd"
   },
   {
     "node": "commands.Ship",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "46ac853b",
+    "fingerprint": "322e8a64",
     "scenarios": [
       "command-scenarios.LibraryReleased",
       "command-scenarios.ShipmentsRun",
@@ -3534,39 +3654,35 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody"
+      "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun"
     ],
-    "value": 27,
+    "value": 32,
     "ran": [
       {
-        "line": 90,
-        "column": 6,
-        "run": "both",
-        "left": []
-      },
-      {
         "line": 93,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 96,
         "column": 46,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          97
+        ]
       },
       {
-        "line": 94,
+        "line": 97,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 98,
+        "line": 101,
         "column": 17,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 113,
-        "column": 6,
         "run": "both",
         "left": []
       },
@@ -3577,68 +3693,67 @@
         "left": []
       },
       {
-        "line": 121,
-        "column": 10,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
         "line": 123,
-        "column": 21,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 124,
-        "column": 10,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 126,
-        "column": 27,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 127,
-        "column": 48,
-        "run": "never",
-        "left": [
-          128
-        ],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 128,
-        "column": 10,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 134,
-        "column": 39,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 135,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 144,
-        "column": 8,
+        "line": 126,
+        "column": 10,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 145,
+        "line": 128,
+        "column": 21,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 129,
+        "column": 10,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 131,
+        "column": 27,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 132,
+        "column": 48,
+        "run": "never",
+        "left": [
+          133
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 133,
+        "column": 10,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 139,
+        "column": 39,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 140,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 149,
         "column": 8,
         "run": "one-way",
         "left": [],
@@ -3652,108 +3767,102 @@
         "unwrittenLeft": true
       },
       {
-        "line": 152,
+        "line": 155,
         "column": 8,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 158,
+        "line": 157,
+        "column": 8,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 163,
         "column": 17,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 159,
+        "line": 164,
         "column": 16,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 176,
+        "line": 181,
         "column": 8,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 178,
+        "line": 183,
         "column": 22,
         "run": "both",
         "left": []
       },
       {
-        "line": 182,
+        "line": 187,
         "column": 8,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 191,
+        "line": 196,
         "column": 96,
         "run": "never",
         "left": [
-          192
+          197
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 197,
+        "line": 202,
         "column": 11,
         "run": "both",
         "left": []
       },
       {
-        "line": 205,
+        "line": 210,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 210,
+        "line": 215,
         "column": 10,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 216,
+        "line": 221,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 217,
+        "line": 222,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 217,
+        "line": 222,
         "column": 71,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 218,
-        "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 220,
-        "column": 10,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 222,
+        "line": 223,
         "column": 8,
         "run": "both",
         "left": []
@@ -3767,206 +3876,229 @@
       },
       {
         "line": 227,
-        "column": 81,
+        "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 233,
-        "column": 46,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 233,
-        "column": 78,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 237,
+        "line": 230,
         "column": 10,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 241,
+        "line": 232,
+        "column": 81,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 238,
+        "column": 46,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 238,
+        "column": 78,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 242,
+        "column": 10,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 246,
         "column": 12,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 247,
+        "line": 252,
         "column": 24,
         "run": "both",
         "left": []
       },
       {
-        "line": 250,
+        "line": 255,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 257,
+        "line": 262,
         "column": 17,
         "run": "both",
         "left": []
       },
       {
-        "line": 265,
+        "line": 270,
         "column": 31,
-        "run": "both",
-        "left": []
+        "run": "never",
+        "left": [
+          271,
+          271
+        ]
       },
       {
-        "line": 265,
+        "line": 270,
         "column": 104,
-        "run": "both",
-        "left": []
+        "run": "never",
+        "left": [
+          271,
+          271
+        ]
       },
       {
-        "line": 269,
+        "line": 274,
         "column": 96,
         "run": "never",
         "left": [
-          270
+          275
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 274,
+        "line": 279,
         "column": 38,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 275,
+        "line": 280,
         "column": 20,
         "run": "both",
         "left": []
       },
       {
-        "line": 276,
+        "line": 281,
         "column": 91,
         "run": "both",
         "left": []
       },
       {
-        "line": 289,
+        "line": 294,
         "column": 61,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          295
+        ]
       },
       {
-        "line": 291,
+        "line": 296,
         "column": 20,
         "run": "both",
         "left": []
       },
       {
-        "line": 293,
+        "line": 298,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 294,
+        "line": 299,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 296,
+        "line": 301,
         "column": 35,
         "run": "never",
         "left": [
-          297
+          302
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 306,
+        "line": 311,
         "column": 6,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 314,
-        "column": 25,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 314,
-        "column": 88,
         "run": "both",
         "left": []
       },
       {
         "line": 319,
+        "column": 25,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 319,
+        "column": 88,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 324,
         "column": 8,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 329,
+        "line": 334,
         "column": 4,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 336,
-        "column": 10,
         "run": "one-way",
         "left": [
-          337
+          335
         ]
       },
       {
-        "line": 338,
+        "line": 341,
         "column": 10,
         "run": "one-way",
         "left": [
-          339
+          342
         ]
       },
       {
-        "line": 352,
+        "line": 343,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          344
+        ]
+      },
+      {
+        "line": 357,
         "column": 18,
         "run": "both",
         "left": []
       },
       {
-        "line": 352,
+        "line": 357,
         "column": 46,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 355,
+        "line": 360,
         "column": 11,
         "run": "never",
         "left": [
-          356,
-          356
+          361,
+          361
         ]
       }
     ],
     "signature": "attribution",
-    "seal": "03effbd8729277c5c7ed576f35183b87daf8bacb8b8c4992d15995c7ef1a74f7"
+    "seal": "0c49642d32d574b45e71a6d83b54cf41848ba47315a3bbecd41eb2448dec0306"
   },
   {
     "node": "commands.Taking",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "1a9e78ed",
+    "fingerprint": "ea11efa2",
     "scenarios": [
       "command-scenarios.ProjectRepaired",
       "command-scenarios.ProjectStarted"
@@ -4174,14 +4306,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e627edff2d8a08af1e202172fd2f5ea965367fa63e5e2c9a9905132991d1854c"
+    "seal": "8cbe0fdb65eb977aa7cb781d13a07a620354b7e5764b4b8527d14e6b6e9e2374"
   },
   {
     "node": "commands.TestKinds",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "a54e31cd",
+    "fingerprint": "ffec834e",
     "scenarios": [
       "command-scenarios.LawsTested"
     ],
@@ -4213,14 +4345,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b9bf5a57589e3212db1037d8fada9d64c2a5d10072a8dc3176d59a383987414b"
+    "seal": "113c8ef2fa7ca9fd0b6b9c737ca2b50cd178a43b8863bbecd6b645fdddd5774b"
   },
   {
     "node": "commands.Upgrade",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "e7173d26",
+    "fingerprint": "0d81877f",
     "scenarios": [
       "command-scenarios.PackagesUpgraded",
       "command-scenarios.PageAsTheProjectAssemblesIt"
@@ -4315,14 +4447,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3acfced0878b6370069961f1647e39d4790d02382bb8172908c75175e294854c"
+    "seal": "18fadceb729a416ec79ef60904ba94605aade3650b43d26735543ccb6d0f569e"
   },
   {
     "node": "commands.WriteManifest",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "fd1b1554",
+    "fingerprint": "aab7f30a",
     "scenarios": [
       "command-scenarios.ManifestWritten"
     ],
@@ -4485,44 +4617,18 @@
       }
     ],
     "signature": "attribution",
-    "seal": "869b88cfefeae68075e57149be8b411859a3198d595638ad013de17a67a11c39"
+    "seal": "1dc772616ef139981fb02db59f608ce81b5b82e674176a6dd595f98e77609eba"
   },
   {
     "node": "delivery.NamesLed",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "141bc40a",
+    "fingerprint": "84347997",
     "scenarios": [
       "command-scenarios.PageAsTheProjectAssemblesIt",
       "command-scenarios.PageDelivered",
-      "command-scenarios.ProgramsGivenThePerson",
-      "command-scenarios.ShipmentsRun",
-      "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked",
-      "command-scenarios.ValueAmended",
-      "commands/scenarios.BuildWritesTheDocuments",
-      "commands/scenarios.CoverageOfTheSmallProject",
-      "commands/scenarios.DevServesThePage",
-      "commands/scenarios.PageExported",
-      "commands/scenarios.PayloadOfTheSmallProject",
-      "commands/scenarios.PlanAfterTheSameBuild",
-      "commands/scenarios.PlanSaysWhatChanges",
-      "commands/scenarios.PlanWithoutABuild",
-      "commands/scenarios.SnapshotTaken",
-      "commands/scenarios.ViewAnswersItsDocument",
-      "documents/scenarios.AnswersWritten",
-      "documents/scenarios.DocumentsInThePage",
-      "documents/scenarios.DocumentsRendered",
-      "documents/scenarios.LanguageWritten",
-      "documents/scenarios.TheExplorerDraws",
-      "documents/scenarios.ThePageIsMade",
-      "judgment/scenarios.CommandsMade",
-      "judgment/scenarios.JudgedAsTheLanguage",
-      "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
-      "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody"
+      "command-scenarios.ProgramsGivenThePerson"
     ],
     "value": 0,
     "ran": [
@@ -4534,14 +4640,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "1de563ebf855a6fcaae72068b9f9021b7209636e6d7ed72c69570051c53469ba"
+    "seal": "c1490391b54f3234b62a9bccca5553945eecd5cbc44612dfe101ed5079cdedc5"
   },
   {
     "node": "doctor.Asking",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "176c3910",
+    "fingerprint": "2f21578e",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4557,14 +4663,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d307e249daac4b0738f817a35c3a5a00e44f0432d57fe3d0cc5c6e3c8fb110f8"
+    "seal": "e0d21ee67c402e763d2afb8afa7185e1497e73407886b30134ec6b0585afc3e2"
   },
   {
     "node": "doctor.InstallerAnswers",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "6d581a14",
+    "fingerprint": "a9437e8a",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4579,14 +4685,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "c919e9a6a07a3bdf94740b16991aec282186f6ea5aa1766a2642b1647904e011"
+    "seal": "cd0fb2870ef2ae02b5af4d79f1579afb6fe2e652b09b85bbb4c2a2507bd4621b"
   },
   {
     "node": "doctor.ProgramsAnswer",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "a6d06c3c",
+    "fingerprint": "4b587b22",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4600,14 +4706,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "1d6e37903da3d6d158edd5c68e7986be8a0a64c0de6b8048c90a6b590d58a142"
+    "seal": "e09150058269602a0c02c05173eeee010aa8a551f49ba740594418d04dce15c0"
   },
   {
     "node": "doctor.RunsAnswer",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "ea532c86",
+    "fingerprint": "bd5bfc98",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4622,14 +4728,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "294e01d5daf6095c918788f463ba10fba116d1053eb65691eccf93f15e984c6e"
+    "seal": "ddd146e3bc23461023ee0a642ffeaf07ddfd23b5899a28ea69ae95478d2ed911"
   },
   {
     "node": "doctor.TreesAnswer",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "2a649020",
+    "fingerprint": "cf8411be",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4644,14 +4750,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4e561cc0e32072fe4990331e3e32fadf7577a875f8b7aed9007512a7531e13a2"
+    "seal": "96f6e4b6d20aadcb99a2e94aecad10470317c519773ec03a4d43f90166799b34"
   },
   {
     "node": "documents.VisibleText",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "90554e78",
+    "fingerprint": "24565767",
     "scenarios": [
       "scenarios.DocumentWords",
       "scenarios.EngineReckons",
@@ -4664,6 +4770,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -4699,14 +4810,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "47941f67e43f16e1528a780699b98f0121b8fc80f5941fbc9d1653efad232d16"
+    "seal": "6cb0efc35e05145e03d001bdd848dc14eaee28873491d7460155eec8a7446f44"
   },
   {
     "node": "engine.Assembly",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "30559b60",
+    "fingerprint": "be5f379c",
     "scenarios": [
       "command-scenarios.ComponentAssembled",
       "command-scenarios.ComponentRun",
@@ -4740,7 +4851,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -4751,25 +4861,7 @@
       "sdlc.OpeningTheGraphPage",
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
-      "sdlc.SettingTheRepository",
-      "std/scenarios.CallerKeptInMemory",
-      "std/scenarios.DeviceInMemory",
-      "std/scenarios.DrawsKeepTheirPromise",
-      "std/scenarios.EnvironmentInMemoryKeeps",
-      "std/scenarios.HistoryOnGitHubPlayed",
-      "std/scenarios.LanguagesRead",
-      "std/scenarios.LinesReadAnswersWritten",
-      "std/scenarios.MergedByAPersonPlayed",
-      "std/scenarios.MergedOnceItHolds",
-      "std/scenarios.MergedUnlessDecidedPlayed",
-      "std/scenarios.MergedWhenItHoldsPlayed",
-      "std/scenarios.PropagatedInOrder",
-      "std/scenarios.PullRequestOpened",
-      "std/scenarios.RepositoryInMemoryKeeps",
-      "std/scenarios.RunningInMemory",
-      "std/scenarios.RunsBroughtBackWhenAttested",
-      "std/scenarios.SiteMadeFromItsProjects",
-      "std/scenarios.ToolingInMemory"
+      "sdlc.SettingTheRepository"
     ],
     "value": 10,
     "ran": [
@@ -5111,14 +5203,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4785d708ab12616c5f0c840e0b136438941aa50b21c822612ef379c9ce6a7b9e"
+    "seal": "45d181f0e21cea1abff4dd4948294ace91c2e9ba8de67ed5fb17699ddd92917e"
   },
   {
     "node": "engine.CompilationApi",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "3504a8dd",
+    "fingerprint": "16203b97",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -5166,9 +5258,9 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -5177,25 +5269,7 @@
       "sdlc.OpeningTheGraphPage",
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
-      "sdlc.SettingTheRepository",
-      "std/scenarios.CallerKeptInMemory",
-      "std/scenarios.DeviceInMemory",
-      "std/scenarios.DrawsKeepTheirPromise",
-      "std/scenarios.EnvironmentInMemoryKeeps",
-      "std/scenarios.HistoryOnGitHubPlayed",
-      "std/scenarios.LanguagesRead",
-      "std/scenarios.LinesReadAnswersWritten",
-      "std/scenarios.MergedByAPersonPlayed",
-      "std/scenarios.MergedOnceItHolds",
-      "std/scenarios.MergedUnlessDecidedPlayed",
-      "std/scenarios.MergedWhenItHoldsPlayed",
-      "std/scenarios.PropagatedInOrder",
-      "std/scenarios.PullRequestOpened",
-      "std/scenarios.RepositoryInMemoryKeeps",
-      "std/scenarios.RunningInMemory",
-      "std/scenarios.RunsBroughtBackWhenAttested",
-      "std/scenarios.SiteMadeFromItsProjects",
-      "std/scenarios.ToolingInMemory"
+      "sdlc.SettingTheRepository"
     ],
     "value": 34,
     "ran": [
@@ -5942,14 +6016,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "2b2c11796091cbdd1bfa58be25de03f68089da793ed8694c0825d850ecec3451"
+    "seal": "1f24b2c20f6064c2f0268ab102de592e1bca0058fc502995324880703f2cd433"
   },
   {
     "node": "engine.Compiler",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "3314df4d",
+    "fingerprint": "f2fc6c5f",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -5998,7 +6072,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -6013,6 +6086,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -6032,17 +6110,11 @@
       "std/scenarios.SiteMadeFromItsProjects",
       "std/scenarios.ToolingInMemory"
     ],
-    "value": 53,
+    "value": 56,
     "ran": [
       {
-        "line": 280,
+        "line": 283,
         "column": 53,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 285,
-        "column": 4,
         "run": "both",
         "left": []
       },
@@ -6053,614 +6125,599 @@
         "left": []
       },
       {
-        "line": 305,
+        "line": 291,
+        "column": 4,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 308,
         "column": 29,
         "run": "both",
         "left": []
       },
       {
-        "line": 311,
+        "line": 314,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 314,
+        "line": 317,
         "column": 34,
         "run": "both",
         "left": []
       },
       {
-        "line": 315,
+        "line": 318,
         "column": 29,
         "run": "both",
         "left": []
       },
       {
         "line": 328,
-        "column": 8,
+        "column": 10,
         "run": "both",
         "left": []
       },
       {
         "line": 330,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 333,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 337,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 341,
-        "column": 29,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 351,
-        "column": 35,
-        "run": "never",
-        "left": [
-          352,
-          352
-        ]
-      },
-      {
-        "line": 361,
-        "column": 37,
-        "run": "one-way",
-        "left": [
-          362
-        ]
-      },
-      {
-        "line": 367,
-        "column": 55,
-        "run": "one-way",
-        "left": [
-          368
-        ]
-      },
-      {
-        "line": 389,
         "column": 23,
         "run": "both",
         "left": []
       },
       {
-        "line": 390,
+        "line": 345,
+        "column": 22,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 346,
+        "column": 13,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 346,
+        "column": 74,
+        "run": "never",
+        "left": [
+          347
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 352,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 354,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 357,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 361,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 365,
+        "column": 29,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 375,
+        "column": 35,
+        "run": "never",
+        "left": [
+          376,
+          376
+        ]
+      },
+      {
+        "line": 385,
+        "column": 37,
+        "run": "one-way",
+        "left": [
+          386
+        ]
+      },
+      {
+        "line": 391,
+        "column": 55,
+        "run": "one-way",
+        "left": [
+          392
+        ]
+      },
+      {
+        "line": 413,
+        "column": 23,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 414,
         "column": 8,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 404,
+        "line": 428,
         "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 405,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 421,
-        "column": 10,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 423,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 425,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 427,
-        "column": 10,
         "run": "both",
         "left": []
       },
       {
         "line": 429,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 445,
+        "column": 10,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 447,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 437,
+        "line": 449,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 438,
+        "line": 451,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 453,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 461,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 462,
         "column": 35,
         "run": "both",
         "left": []
       },
       {
-        "line": 443,
+        "line": 467,
         "column": 45,
         "run": "both",
         "left": []
       },
       {
-        "line": 441,
+        "line": 465,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 454,
+        "line": 478,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 477,
+        "line": 501,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 480,
+        "line": 504,
         "column": 69,
         "run": "both",
         "left": []
       },
       {
-        "line": 504,
+        "line": 528,
         "column": 80,
         "run": "both",
         "left": []
       },
       {
-        "line": 512,
+        "line": 536,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 513,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 514,
-        "column": 21,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 515,
-        "column": 21,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 516,
-        "column": 15,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 518,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 519,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 535,
+        "line": 537,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
         "line": 538,
-        "column": 19,
+        "column": 21,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 539,
+        "column": 21,
         "run": "both",
         "left": []
       },
       {
         "line": 540,
-        "column": 71,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 541,
-        "column": 36,
+        "column": 15,
         "run": "both",
         "left": []
       },
       {
         "line": 542,
-        "column": 12,
-        "run": "one-way",
-        "left": [
-          543
-        ]
-      },
-      {
-        "line": 545,
-        "column": 19,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 548,
-        "column": 24,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 552,
         "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 543,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 559,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 562,
+        "column": 19,
         "run": "both",
         "left": []
       },
       {
         "line": 564,
-        "column": 10,
+        "column": 71,
         "run": "both",
         "left": []
       },
       {
         "line": 565,
-        "column": 10,
-        "run": "one-way",
-        "left": [
-          566
-        ]
-      },
-      {
-        "line": 567,
-        "column": 20,
-        "run": "one-way",
-        "left": [
-          568
-        ]
-      },
-      {
-        "line": 567,
-        "column": 68,
-        "run": "one-way",
-        "left": [
-          568
-        ]
-      },
-      {
-        "line": 575,
-        "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 584,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 586,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 589,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 593,
-        "column": 19,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 596,
-        "column": 22,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 600,
-        "column": 31,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 601,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 602,
-        "column": 42,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 612,
-        "column": 13,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 612,
-        "column": 78,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 617,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 619,
-        "column": 37,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 622,
-        "column": 28,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 622,
-        "column": 51,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 623,
-        "column": 29,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 639,
-        "column": 6,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 639,
         "column": 36,
         "run": "both",
         "left": []
       },
       {
-        "line": 639,
-        "column": 59,
+        "line": 566,
+        "column": 12,
         "run": "one-way",
         "left": [
-          640
+          567
         ]
       },
       {
-        "line": 642,
+        "line": 569,
+        "column": 19,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 572,
+        "column": 24,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 576,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 645,
+        "line": 588,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 589,
         "column": 10,
         "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "left": [
+          590
+        ]
       },
       {
-        "line": 645,
-        "column": 50,
+        "line": 591,
+        "column": 20,
+        "run": "one-way",
+        "left": [
+          592
+        ]
+      },
+      {
+        "line": 591,
+        "column": 68,
+        "run": "one-way",
+        "left": [
+          592
+        ]
+      },
+      {
+        "line": 599,
+        "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 648,
-        "column": 52,
+        "line": 608,
+        "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 649,
+        "line": 610,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 613,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 617,
+        "column": 19,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 620,
+        "column": 22,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 624,
+        "column": 31,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 625,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 626,
+        "column": 42,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 636,
         "column": 13,
         "run": "both",
         "left": []
       },
       {
-        "line": 652,
+        "line": 636,
+        "column": 78,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 641,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 652,
-        "column": 41,
+        "line": 643,
+        "column": 37,
         "run": "both",
         "left": []
       },
       {
-        "line": 653,
-        "column": 10,
+        "line": 646,
+        "column": 28,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 646,
+        "column": 51,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 647,
+        "column": 29,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 663,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 663,
+        "column": 36,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 663,
+        "column": 59,
         "run": "one-way",
         "left": [
-          654
+          664
         ]
       },
       {
-        "line": 655,
-        "column": 10,
-        "run": "one-way",
-        "left": [
-          656
-        ]
-      },
-      {
-        "line": 655,
-        "column": 60,
-        "run": "never",
-        "left": [
-          656,
-          656
-        ]
-      },
-      {
-        "line": 656,
+        "line": 666,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 656,
-        "column": 31,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 656,
-        "column": 32,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 656,
-        "column": 81,
-        "run": "one-way",
-        "left": [
-          657
-        ]
-      },
-      {
-        "line": 660,
-        "column": 31,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 682,
+        "line": 669,
         "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 689,
-        "column": 34,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 704,
-        "column": 26,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 704,
-        "column": 57,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 704,
-        "column": 86,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 705,
-        "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 709,
-        "column": 16,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 711,
-        "column": 16,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 713,
-        "column": 16,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 716,
-        "column": 16,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 721,
-        "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 723,
-        "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 725,
-        "column": 16,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 726,
-        "column": 18,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 731,
-        "column": 69,
+        "line": 669,
+        "column": 50,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 672,
+        "column": 52,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 673,
+        "column": 13,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 676,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 676,
+        "column": 41,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 677,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          678
+        ]
+      },
+      {
+        "line": 679,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          680
+        ]
+      },
+      {
+        "line": 679,
+        "column": 60,
+        "run": "never",
+        "left": [
+          680,
+          680
+        ]
+      },
+      {
+        "line": 680,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 680,
+        "column": 31,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 680,
+        "column": 32,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 680,
+        "column": 81,
+        "run": "one-way",
+        "left": [
+          681
+        ]
+      },
+      {
+        "line": 684,
+        "column": 31,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 706,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 713,
+        "column": 34,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 728,
+        "column": 26,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 728,
+        "column": 57,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 728,
+        "column": 86,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 729,
+        "column": 14,
         "run": "both",
         "left": []
       },
@@ -6671,558 +6728,579 @@
         "left": []
       },
       {
-        "line": 739,
-        "column": 24,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 740,
-        "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 742,
-        "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 746,
-        "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 747,
-        "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 747,
-        "column": 32,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 749,
-        "column": 27,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 751,
-        "column": 39,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 752,
-        "column": 19,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 752,
-        "column": 82,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 766,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 768,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 769,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 770,
-        "column": 15,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 778,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 780,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 781,
-        "column": 12,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 784,
-        "column": 22,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 785,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 787,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 792,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 793,
-        "column": 14,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 799,
-        "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 811,
-        "column": 53,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 824,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 827,
-        "column": 14,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 827,
-        "column": 35,
-        "run": "never",
-        "left": [
-          828
-        ],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 835,
-        "column": 27,
-        "run": "never",
-        "left": [
-          836
-        ],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 840,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 841,
-        "column": 18,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 853,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 855,
-        "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 857,
+        "line": 735,
         "column": 16,
         "run": "both",
         "left": []
       },
       {
-        "line": 863,
-        "column": 55,
+        "line": 737,
+        "column": 16,
         "run": "both",
         "left": []
       },
       {
-        "line": 864,
-        "column": 73,
+        "line": 740,
+        "column": 16,
         "run": "both",
         "left": []
       },
       {
-        "line": 866,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 872,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 874,
-        "column": 45,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 876,
+        "line": 745,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 882,
-        "column": 29,
+        "line": 747,
+        "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 887,
-        "column": 56,
+        "line": 749,
+        "column": 16,
         "run": "both",
         "left": []
       },
       {
-        "line": 894,
+        "line": 750,
+        "column": 18,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 755,
+        "column": 69,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 757,
+        "column": 16,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 763,
+        "column": 24,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 764,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 766,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 770,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 771,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 771,
+        "column": 32,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 773,
+        "column": 27,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 775,
+        "column": 39,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 776,
+        "column": 19,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 776,
+        "column": 82,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 790,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
+        "line": 792,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 793,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 794,
+        "column": 15,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 802,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 804,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 805,
+        "column": 12,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 808,
+        "column": 22,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 809,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 811,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 816,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 817,
+        "column": 14,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 823,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 835,
+        "column": 53,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 848,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 851,
+        "column": 14,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 851,
+        "column": 35,
+        "run": "never",
+        "left": [
+          852
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 859,
+        "column": 27,
+        "run": "never",
+        "left": [
+          860
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 864,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 865,
+        "column": 18,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 877,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 879,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 881,
+        "column": 16,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 887,
+        "column": 55,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 888,
+        "column": 73,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 890,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 896,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
         "line": 898,
+        "column": 45,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 900,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 906,
+        "column": 29,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 911,
+        "column": 56,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 918,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 922,
         "column": 6,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 902,
+        "line": 926,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 903,
+        "line": 927,
         "column": 23,
         "run": "one-way",
         "left": [
-          904
+          928
         ]
       },
       {
-        "line": 908,
+        "line": 932,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 909,
+        "line": 933,
         "column": 21,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 910,
+        "line": 934,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 915,
+        "line": 939,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 916,
+        "line": 940,
         "column": 8,
         "run": "one-way",
         "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 919,
-        "column": 14,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 920,
-        "column": 10,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 926,
-        "column": 56,
-        "run": "never",
-        "left": [
-          927
-        ],
         "unwrittenLeft": true
       },
       {
         "line": 943,
+        "column": 14,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 944,
+        "column": 10,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 950,
+        "column": 56,
+        "run": "never",
+        "left": [
+          951
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 967,
         "column": 8,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 949,
+        "line": 973,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 950,
+        "line": 974,
         "column": 23,
         "run": "both",
         "left": []
       },
       {
-        "line": 950,
+        "line": 974,
         "column": 45,
         "run": "both",
         "left": []
       },
       {
-        "line": 951,
+        "line": 975,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 958,
+        "line": 982,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 987,
+        "line": 1011,
         "column": 17,
         "run": "both",
         "left": []
       },
       {
-        "line": 991,
+        "line": 1015,
         "column": 94,
         "run": "both",
         "left": []
       },
       {
-        "line": 1007,
+        "line": 1031,
         "column": 36,
         "run": "both",
         "left": []
       },
       {
-        "line": 1009,
+        "line": 1033,
         "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 1013,
+        "line": 1037,
         "column": 31,
         "run": "both",
         "left": []
       },
       {
-        "line": 1013,
+        "line": 1037,
         "column": 42,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1014,
+        "line": 1038,
         "column": 10,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 1016,
-        "column": 29,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1016,
-        "column": 64,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 1018,
-        "column": 14,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
         "line": 1040,
-        "column": 22,
-        "run": "never",
-        "left": [
-          1041
-        ],
+        "column": 29,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1040,
+        "column": 64,
+        "run": "one-way",
+        "left": [],
         "unwrittenLeft": true
       },
       {
         "line": 1042,
-        "column": 20,
+        "column": 14,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 1064,
+        "column": 22,
         "run": "never",
         "left": [
-          1043
+          1065
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1056,
+        "line": 1066,
+        "column": 20,
+        "run": "never",
+        "left": [
+          1067
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 1080,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 1056,
+        "line": 1080,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 1058,
+        "line": 1082,
         "column": 12,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1065,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1066,
-        "column": 74,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1068,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1069,
-        "column": 46,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1075,
-        "column": 15,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1075,
-        "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1077,
-        "column": 15,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 1085,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1086,
+        "line": 1089,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
         "line": 1090,
-        "column": 12,
+        "column": 74,
         "run": "both",
         "left": []
       },
       {
         "line": 1092,
-        "column": 24,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1101,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1102,
-        "column": 35,
+        "line": 1093,
+        "column": 46,
+        "run": "one-way",
+        "left": [
+          1094
+        ]
+      },
+      {
+        "line": 1099,
+        "column": 15,
         "run": "both",
         "left": []
+      },
+      {
+        "line": 1099,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1101,
+        "column": 15,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
       },
       {
         "line": 1109,
@@ -7232,430 +7310,428 @@
       },
       {
         "line": 1110,
-        "column": 22,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1111,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1120,
+        "line": 1114,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1121,
+        "line": 1116,
+        "column": 24,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1125,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1126,
+        "column": 35,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1133,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1134,
+        "column": 22,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1135,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1144,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1122,
+        "line": 1145,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1146,
         "column": 74,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1127,
+        "line": 1151,
         "column": 24,
         "run": "both",
         "left": []
       },
       {
-        "line": 1128,
+        "line": 1152,
         "column": 26,
         "run": "both",
         "left": []
       },
       {
-        "line": 1129,
+        "line": 1153,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 1132,
+        "line": 1156,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 1134,
+        "line": 1158,
         "column": 26,
         "run": "both",
         "left": []
       },
       {
-        "line": 1135,
+        "line": 1159,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 1136,
+        "line": 1160,
         "column": 99,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1149,
+        "line": 1173,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1150,
+        "line": 1174,
         "column": 37,
         "run": "both",
         "left": []
       },
       {
-        "line": 1152,
+        "line": 1176,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 1154,
-        "column": 22,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1155,
-        "column": 122,
-        "run": "one-way",
-        "left": [
-          1156
-        ]
-      },
-      {
-        "line": 1157,
-        "column": 22,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1157,
-        "column": 30,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1157,
-        "column": 143,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1158,
-        "column": 88,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1162,
-        "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1167,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1168,
-        "column": 26,
-        "run": "one-way",
-        "left": [
-          1169
-        ]
-      },
-      {
-        "line": 1169,
-        "column": 17,
-        "run": "one-way",
-        "left": [
-          1170
-        ]
-      },
-      {
-        "line": 1171,
-        "column": 12,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 1171,
-        "column": 49,
-        "run": "one-way",
-        "left": [
-          1172
-        ]
-      },
-      {
-        "line": 1176,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
         "line": 1178,
-        "column": 12,
+        "column": 22,
         "run": "both",
         "left": []
       },
       {
         "line": 1179,
+        "column": 122,
+        "run": "one-way",
+        "left": [
+          1180
+        ]
+      },
+      {
+        "line": 1181,
+        "column": 22,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1181,
+        "column": 30,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1181,
+        "column": 143,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1182,
+        "column": 88,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1186,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1191,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1192,
+        "column": 26,
+        "run": "one-way",
+        "left": [
+          1193
+        ]
+      },
+      {
+        "line": 1193,
         "column": 17,
+        "run": "one-way",
+        "left": [
+          1194
+        ]
+      },
+      {
+        "line": 1195,
+        "column": 12,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1189,
-        "column": 10,
+        "line": 1195,
+        "column": 49,
+        "run": "one-way",
+        "left": [
+          1196
+        ]
+      },
+      {
+        "line": 1200,
+        "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1197,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1201,
+        "line": 1202,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
         "line": 1203,
+        "column": 17,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 1213,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1221,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1225,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1227,
         "column": 43,
         "run": "both",
         "left": []
       },
       {
-        "line": 1203,
+        "line": 1227,
         "column": 77,
         "run": "both",
         "left": []
       },
       {
-        "line": 1207,
+        "line": 1231,
         "column": 149,
         "run": "one-way",
         "left": [
-          1208
+          1232
         ]
       },
       {
-        "line": 1211,
+        "line": 1235,
         "column": 34,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1216,
+        "line": 1240,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1218,
+        "line": 1242,
         "column": 43,
         "run": "both",
         "left": []
       },
       {
-        "line": 1228,
+        "line": 1252,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1230,
+        "line": 1254,
         "column": 33,
         "run": "both",
         "left": []
       },
       {
-        "line": 1231,
+        "line": 1255,
         "column": 14,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1237,
+        "line": 1261,
         "column": 52,
         "run": "both",
         "left": []
       },
       {
-        "line": 1241,
+        "line": 1265,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1243,
+        "line": 1267,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1248,
+        "line": 1272,
         "column": 32,
         "run": "both",
         "left": []
       },
       {
-        "line": 1252,
+        "line": 1276,
         "column": 69,
         "run": "both",
         "left": []
       },
       {
-        "line": 1258,
+        "line": 1282,
         "column": 22,
         "run": "both",
         "left": []
       },
       {
-        "line": 1259,
+        "line": 1283,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1260,
+        "line": 1284,
         "column": 30,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1269,
+        "line": 1293,
         "column": 31,
         "run": "both",
         "left": []
       },
       {
-        "line": 1277,
+        "line": 1301,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1282,
+        "line": 1306,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 1287,
+        "line": 1311,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1295,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1298,
-        "column": 21,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1299,
-        "column": 58,
-        "run": "one-way",
-        "left": [
-          1300
-        ]
-      },
-      {
-        "line": 1304,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1304,
-        "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1315,
-        "column": 24,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1316,
+        "line": 1319,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
         "line": 1322,
-        "column": 55,
+        "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 1325,
+        "line": 1323,
+        "column": 58,
+        "run": "one-way",
+        "left": [
+          1324
+        ]
+      },
+      {
+        "line": 1328,
         "column": 12,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 1330,
-        "column": 20,
         "run": "both",
         "left": []
       },
       {
-        "line": 1332,
-        "column": 39,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 1333,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1344,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1347,
+        "line": 1328,
         "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1339,
+        "column": 24,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1340,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1346,
+        "column": 55,
         "run": "both",
         "left": []
       },
@@ -7667,411 +7743,449 @@
         "unwrittenLeft": true
       },
       {
-        "line": 1366,
-        "column": 15,
-        "run": "one-way",
-        "left": [
-          1367
-        ]
-      },
-      {
-        "line": 1373,
-        "column": 40,
+        "line": 1354,
+        "column": 20,
         "run": "both",
         "left": []
       },
       {
-        "line": 1373,
-        "column": 72,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1374,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1375,
-        "column": 13,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1375,
-        "column": 66,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1375,
-        "column": 90,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1379,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1382,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1387,
-        "column": 14,
+        "line": 1356,
+        "column": 39,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1388,
-        "column": 48,
-        "run": "never",
-        "left": [
-          1389
-        ],
-        "unwrittenLeft": true
+        "line": 1357,
+        "column": 10,
+        "run": "both",
+        "left": []
       },
       {
-        "line": 1389,
-        "column": 42,
+        "line": 1368,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1371,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1373,
+        "column": 12,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
         "line": 1390,
+        "column": 15,
+        "run": "one-way",
+        "left": [
+          1391
+        ]
+      },
+      {
+        "line": 1397,
+        "column": 40,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1397,
+        "column": 72,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1398,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1399,
+        "column": 13,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1399,
+        "column": 66,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1399,
+        "column": 90,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1403,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1406,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1411,
         "column": 14,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1392,
+        "line": 1412,
+        "column": 48,
+        "run": "never",
+        "left": [
+          1413
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 1413,
+        "column": 42,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 1414,
+        "column": 14,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 1416,
         "column": 127,
         "run": "both",
         "left": []
       },
       {
-        "line": 1397,
+        "line": 1421,
         "column": 61,
         "run": "both",
         "left": []
       },
       {
-        "line": 1401,
+        "line": 1425,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1402,
+        "line": 1426,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1402,
+        "line": 1426,
         "column": 54,
         "run": "both",
         "left": []
       },
       {
-        "line": 1410,
+        "line": 1434,
         "column": 18,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1411,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1414,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1418,
-        "column": 16,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1421,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1425,
-        "column": 46,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1425,
-        "column": 51,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1426,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1427,
-        "column": 163,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1432,
-        "column": 37,
-        "run": "one-way",
-        "left": [
-          1433
-        ]
-      },
-      {
-        "line": 1434,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
         "line": 1435,
-        "column": 50,
+        "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1436,
-        "column": 13,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1441,
-        "column": 10,
+        "line": 1438,
+        "column": 12,
         "run": "both",
         "left": []
       },
       {
         "line": 1442,
+        "column": 16,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1445,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1449,
+        "column": 46,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1449,
+        "column": 51,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1450,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1451,
+        "column": 163,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1456,
+        "column": 37,
+        "run": "one-way",
+        "left": [
+          1457
+        ]
+      },
+      {
+        "line": 1458,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1459,
+        "column": 50,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1460,
+        "column": 13,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1465,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1466,
         "column": 49,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1445,
+        "line": 1469,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1446,
+        "line": 1470,
         "column": 14,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1447,
+        "line": 1471,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 1451,
+        "line": 1475,
         "column": 59,
         "run": "both",
         "left": []
       },
       {
-        "line": 1454,
+        "line": 1478,
         "column": 24,
         "run": "both",
         "left": []
       },
       {
-        "line": 1455,
+        "line": 1479,
         "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 1457,
+        "line": 1481,
         "column": 38,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1463,
+        "line": 1487,
         "column": 40,
         "run": "never",
         "left": [
-          1464,
-          1464
+          1488,
+          1488
         ]
       },
       {
-        "line": 1470,
+        "line": 1494,
         "column": 15,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1471,
+        "line": 1495,
         "column": 16,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1477,
+        "line": 1501,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1480,
+        "line": 1504,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 1482,
+        "line": 1506,
         "column": 12,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1485,
+        "line": 1509,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 1486,
+        "line": 1510,
         "column": 116,
         "run": "both",
         "left": []
       },
       {
-        "line": 1494,
+        "line": 1518,
         "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 1495,
+        "line": 1519,
         "column": 13,
         "run": "both",
         "left": []
       },
       {
-        "line": 1502,
+        "line": 1526,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 1503,
+        "line": 1527,
         "column": 10,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1507,
+        "line": 1531,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1518,
+        "line": 1542,
         "column": 64,
         "run": "both",
         "left": []
       },
       {
-        "line": 1521,
+        "line": 1545,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 1522,
+        "line": 1546,
         "column": 20,
         "run": "both",
         "left": []
       },
       {
-        "line": 1529,
+        "line": 1553,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 1532,
+        "line": 1556,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 1537,
+        "line": 1561,
         "column": 20,
         "run": "both",
         "left": []
       },
       {
-        "line": 1537,
+        "line": 1561,
         "column": 68,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1545,
+        "line": 1569,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1549,
+        "line": 1573,
         "column": 35,
         "run": "one-way",
         "left": [
-          1550
+          1574
         ]
       }
     ],
     "signature": "attribution",
-    "seal": "dc251dff7c3409e0261e9e712fe22c2a066a5f0117c3bbcc529bc4ccbaebb5b0"
+    "seal": "93bc47cc950f4c2c0fc87471821473a6d6226b5b156b6fca986a9c7aba4b630e"
   },
   {
     "node": "engine.Cycles",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "2954ceac",
+    "fingerprint": "f2275cd7",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -8110,7 +8224,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "fcb6a8c5a01ccf2a64432f789bbe30f9e4574e95956a17e442b841b87f5d36dc"
+    "seal": "b95eed60f5ba1db7f6eeae3b0be24b84ff17a4269099357c5d0d5d7fae3341a5"
   },
   {
     "node": "engine.DateBundle",
@@ -8175,7 +8289,7 @@
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "7067d3af",
+    "fingerprint": "316b5f0b",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -8225,7 +8339,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -8240,6 +8353,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -8322,14 +8440,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "be82f02a644ec1cbc4985babbb160d8033838bad890a228ae17ca942fc4907bb"
+    "seal": "99b43492cad05584baf51ec99483d290c80df2cb6a1a2073c61e2116f7752de6"
   },
   {
     "node": "engine.Fingerprints",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "267608c5",
+    "fingerprint": "c1bd3361",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -8354,6 +8472,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -8395,14 +8518,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "98196213cd9dcaa8bfa2c82ae7bfc3da5a8fceb93a5303a2f8e5e002804e148b"
+    "seal": "3129ec4c3e4fb21c05fa36fa54e6772bcf1bdc8f19e1bd8e8aa8d2d4d6f89b66"
   },
   {
     "node": "engine.FreshMeasure",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "127f312f",
+    "fingerprint": "8144c3e0",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand",
       "command-scenarios.PackagesAudited",
@@ -8438,9 +8561,9 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -8449,25 +8572,7 @@
       "sdlc.OpeningTheGraphPage",
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
-      "sdlc.SettingTheRepository",
-      "std/scenarios.CallerKeptInMemory",
-      "std/scenarios.DeviceInMemory",
-      "std/scenarios.DrawsKeepTheirPromise",
-      "std/scenarios.EnvironmentInMemoryKeeps",
-      "std/scenarios.HistoryOnGitHubPlayed",
-      "std/scenarios.LanguagesRead",
-      "std/scenarios.LinesReadAnswersWritten",
-      "std/scenarios.MergedByAPersonPlayed",
-      "std/scenarios.MergedOnceItHolds",
-      "std/scenarios.MergedUnlessDecidedPlayed",
-      "std/scenarios.MergedWhenItHoldsPlayed",
-      "std/scenarios.PropagatedInOrder",
-      "std/scenarios.PullRequestOpened",
-      "std/scenarios.RepositoryInMemoryKeeps",
-      "std/scenarios.RunningInMemory",
-      "std/scenarios.RunsBroughtBackWhenAttested",
-      "std/scenarios.SiteMadeFromItsProjects",
-      "std/scenarios.ToolingInMemory"
+      "sdlc.SettingTheRepository"
     ],
     "value": 3,
     "ran": [
@@ -8501,14 +8606,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9b8014aca149d6bb3ace6a2135abb12a61744705f622a31c5236446f239facfb"
+    "seal": "890f27abd2282d1c61335dd5b8bfadb14e6036120cfacfe20f1d51534eb362fa"
   },
   {
     "node": "engine.GraphApi",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "7575edec",
+    "fingerprint": "6947ee0e",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -8557,7 +8662,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -8572,6 +8676,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -8591,7 +8700,7 @@
       "std/scenarios.SiteMadeFromItsProjects",
       "std/scenarios.ToolingInMemory"
     ],
-    "value": 22,
+    "value": 24,
     "ran": [
       {
         "line": 159,
@@ -8652,8 +8761,10 @@
       {
         "line": 220,
         "column": 54,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          221
+        ]
       },
       {
         "line": 227,
@@ -8848,8 +8959,10 @@
       {
         "line": 386,
         "column": 45,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          387
+        ]
       },
       {
         "line": 387,
@@ -9087,14 +9200,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4cddec9f746febddb378942e7002ad3a8f24cd92707c9780c2211fa3d173af1b"
+    "seal": "7dd6366e7acaeed6f630f06c333b14946ebd25d4fbc7d8501600212c55a7d67d"
   },
   {
     "node": "engine.JudgedHarder",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "4aec56ed",
+    "fingerprint": "71e0f4ef",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -9141,7 +9254,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -9156,6 +9268,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -9215,14 +9332,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "0fb129dc91bb2b22438fd625333c871534a2262e888fbeb4cfe05b45b6188bf6"
+    "seal": "7421c01eba7c38d2fb280435abb1b1eebd6d208fb4e7c5ed5b2630e14d48eba4"
   },
   {
     "node": "engine.Laws",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "f2d44c7a",
+    "fingerprint": "e72df780",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -9270,9 +9387,9 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -9281,25 +9398,7 @@
       "sdlc.OpeningTheGraphPage",
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
-      "sdlc.SettingTheRepository",
-      "std/scenarios.CallerKeptInMemory",
-      "std/scenarios.DeviceInMemory",
-      "std/scenarios.DrawsKeepTheirPromise",
-      "std/scenarios.EnvironmentInMemoryKeeps",
-      "std/scenarios.HistoryOnGitHubPlayed",
-      "std/scenarios.LanguagesRead",
-      "std/scenarios.LinesReadAnswersWritten",
-      "std/scenarios.MergedByAPersonPlayed",
-      "std/scenarios.MergedOnceItHolds",
-      "std/scenarios.MergedUnlessDecidedPlayed",
-      "std/scenarios.MergedWhenItHoldsPlayed",
-      "std/scenarios.PropagatedInOrder",
-      "std/scenarios.PullRequestOpened",
-      "std/scenarios.RepositoryInMemoryKeeps",
-      "std/scenarios.RunningInMemory",
-      "std/scenarios.RunsBroughtBackWhenAttested",
-      "std/scenarios.SiteMadeFromItsProjects",
-      "std/scenarios.ToolingInMemory"
+      "sdlc.SettingTheRepository"
     ],
     "value": 25,
     "ran": [
@@ -9820,14 +9919,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5a0def48582072bc2a3fcd86079f616d56a9d7c412442886c0b818866db17307"
+    "seal": "36d3568ec2dcf744e5dcca9daefcca940816303e2d67fcc5ae5cac172dea1e71"
   },
   {
     "node": "engine.Lock",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "1d168261",
+    "fingerprint": "a15e5b2b",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -9875,9 +9974,9 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -9886,25 +9985,7 @@
       "sdlc.OpeningTheGraphPage",
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
-      "sdlc.SettingTheRepository",
-      "std/scenarios.CallerKeptInMemory",
-      "std/scenarios.DeviceInMemory",
-      "std/scenarios.DrawsKeepTheirPromise",
-      "std/scenarios.EnvironmentInMemoryKeeps",
-      "std/scenarios.HistoryOnGitHubPlayed",
-      "std/scenarios.LanguagesRead",
-      "std/scenarios.LinesReadAnswersWritten",
-      "std/scenarios.MergedByAPersonPlayed",
-      "std/scenarios.MergedOnceItHolds",
-      "std/scenarios.MergedUnlessDecidedPlayed",
-      "std/scenarios.MergedWhenItHoldsPlayed",
-      "std/scenarios.PropagatedInOrder",
-      "std/scenarios.PullRequestOpened",
-      "std/scenarios.RepositoryInMemoryKeeps",
-      "std/scenarios.RunningInMemory",
-      "std/scenarios.RunsBroughtBackWhenAttested",
-      "std/scenarios.SiteMadeFromItsProjects",
-      "std/scenarios.ToolingInMemory"
+      "sdlc.SettingTheRepository"
     ],
     "value": 10,
     "ran": [
@@ -10060,14 +10141,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "590b7dc50f0ecd22c1a789738b31ade8a2b41adab20666a1c000ea59073052c1"
+    "seal": "65c8bc0f00b45900ac52b6d9f450eb90f459c8c1558c8f6c2d1734f4773bada2"
   },
   {
     "node": "engine.MachineOutputs",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "a32f4ebd",
+    "fingerprint": "54743718",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EngineApiGiven",
@@ -10100,9 +10181,9 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -10111,25 +10192,7 @@
       "sdlc.OpeningTheGraphPage",
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
-      "sdlc.SettingTheRepository",
-      "std/scenarios.CallerKeptInMemory",
-      "std/scenarios.DeviceInMemory",
-      "std/scenarios.DrawsKeepTheirPromise",
-      "std/scenarios.EnvironmentInMemoryKeeps",
-      "std/scenarios.HistoryOnGitHubPlayed",
-      "std/scenarios.LanguagesRead",
-      "std/scenarios.LinesReadAnswersWritten",
-      "std/scenarios.MergedByAPersonPlayed",
-      "std/scenarios.MergedOnceItHolds",
-      "std/scenarios.MergedUnlessDecidedPlayed",
-      "std/scenarios.MergedWhenItHoldsPlayed",
-      "std/scenarios.PropagatedInOrder",
-      "std/scenarios.PullRequestOpened",
-      "std/scenarios.RepositoryInMemoryKeeps",
-      "std/scenarios.RunningInMemory",
-      "std/scenarios.RunsBroughtBackWhenAttested",
-      "std/scenarios.SiteMadeFromItsProjects",
-      "std/scenarios.ToolingInMemory"
+      "sdlc.SettingTheRepository"
     ],
     "value": 0,
     "ran": [
@@ -10243,14 +10306,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "1b31704ac50a4358346bd782db00e992d7268af98eddb1ffe58dd98ef8311902"
+    "seal": "563a10ea68dfe77b8c58baeffb113ed26c69ef8f2e5496635d26627bad0d5593"
   },
   {
     "node": "engine.PayloadBuilder",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "47b42ed4",
+    "fingerprint": "a0dc194d",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EngineApiGiven",
@@ -10283,9 +10346,9 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody"
+      "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun"
     ],
     "value": 4,
     "ran": [
@@ -10342,14 +10405,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "7c225644e7b7cee195501ae8857c6e8a48a7b0f64093e6a84acaf70eb8a5967c"
+    "seal": "5041a7878be9556866dff170cf529b7811dabdd8a7ae4508dcef8c09f7a7561d"
   },
   {
     "node": "engine.Project",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "6e2658c2",
+    "fingerprint": "a821a786",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -10399,7 +10462,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -10414,6 +10476,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -10510,14 +10577,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "dacf023b1742e631f66e7a6626fb203922adc0bbe3c736c86417f51917b06279"
+    "seal": "178442853e4cc20171eba6d5111170a8a4273c608d47f2e3d276bfd3660c46a8"
   },
   {
     "node": "engine.ProjectRuns",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "73095416",
+    "fingerprint": "582725e2",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -10532,6 +10599,9 @@
       "command-scenarios.LibraryCommandRun",
       "command-scenarios.LibraryReleased",
       "command-scenarios.ManifestWritten",
+      "command-scenarios.MeasuredOnDemand",
+      "command-scenarios.PackagesAudited",
+      "command-scenarios.PackagesUpgraded",
       "command-scenarios.PageAsTheProjectAssemblesIt",
       "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
@@ -10561,7 +10631,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -10576,6 +10645,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -10635,14 +10709,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f5fc7f0252cba3dd073894e1dffa6eaa825d45152b973312a1929c24d9bad9e2"
+    "seal": "3f0985dcd0b8b0157308f701ccaf2ce950ad46b2cbea7392a38b7dc9b8e337cc"
   },
   {
     "node": "engine.References",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "b331831f",
+    "fingerprint": "a9acaa23",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -10690,7 +10764,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -10706,6 +10779,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -10780,14 +10858,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a328b85ae2e891a6634a966e75ebc03c241a156bfe8d4a674b4ab8a0a9a6bd62"
+    "seal": "8437ef74a483fd8ba6e9a971301ccaf6cbfa4214dc4b1d8e25470489054f46ff"
   },
   {
     "node": "engine.ShipmentPipeline",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "87aa5749",
+    "fingerprint": "6ef25bf0",
     "scenarios": [
       "command-scenarios.EngineApiGiven",
       "command-scenarios.LawsTested",
@@ -10815,9 +10893,9 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody"
+      "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun"
     ],
     "value": 0,
     "ran": [
@@ -10925,14 +11003,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "93c3ca09835532c962c97677a7966c8f2eb54d99fd2021cc6c805613a36d0a46"
+    "seal": "2336f02e07ae8213de7098fa44cae94c7a5fd1c92845e9ed1b68f83f1def8b5e"
   },
   {
     "node": "engine.StaticAnalysis",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "90dea6a8",
+    "fingerprint": "db2036ca",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -10981,7 +11059,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -10996,6 +11073,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -12416,14 +12498,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "c84552a33df1452cad0bbfb51560284a0e5eea129ed079ed217c96a4d51dce13"
+    "seal": "c9b1a704d11da5af7e05d95467e78d067fdaee6dc2d8b81ec1ae132ee1445192"
   },
   {
     "node": "engine.Views",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "1e0834fb",
+    "fingerprint": "aa006d51",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -12471,9 +12553,9 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -12482,25 +12564,7 @@
       "sdlc.OpeningTheGraphPage",
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
-      "sdlc.SettingTheRepository",
-      "std/scenarios.CallerKeptInMemory",
-      "std/scenarios.DeviceInMemory",
-      "std/scenarios.DrawsKeepTheirPromise",
-      "std/scenarios.EnvironmentInMemoryKeeps",
-      "std/scenarios.HistoryOnGitHubPlayed",
-      "std/scenarios.LanguagesRead",
-      "std/scenarios.LinesReadAnswersWritten",
-      "std/scenarios.MergedByAPersonPlayed",
-      "std/scenarios.MergedOnceItHolds",
-      "std/scenarios.MergedUnlessDecidedPlayed",
-      "std/scenarios.MergedWhenItHoldsPlayed",
-      "std/scenarios.PropagatedInOrder",
-      "std/scenarios.PullRequestOpened",
-      "std/scenarios.RepositoryInMemoryKeeps",
-      "std/scenarios.RunningInMemory",
-      "std/scenarios.RunsBroughtBackWhenAttested",
-      "std/scenarios.SiteMadeFromItsProjects",
-      "std/scenarios.ToolingInMemory"
+      "sdlc.SettingTheRepository"
     ],
     "value": 4,
     "ran": [
@@ -12707,14 +12771,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "30d3f5d56f76da192ad2d56be13e9965c85545a5881a6a3a7b3c94a13763218f"
+    "seal": "fb31c808b33753535961e95c1f1f38d9cbe34ebaafcae664d0b0e3a2ea74d0fb"
   },
   {
     "node": "engine.Watching",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "7e08718c",
+    "fingerprint": "8fbfa9e4",
     "scenarios": [
       "command-scenarios.EngineApiGiven"
     ],
@@ -12746,14 +12810,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "de4e9eb1280d78263528d4e53ffaab80df044ccc21e17414e0f686a35c73e0aa"
+    "seal": "0094f12a51aa6592738a2c5efa8bcc564f2a31ed7520b45f484cc3383d223952"
   },
   {
     "node": "engine.Wiring",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "d371149d",
+    "fingerprint": "ac4b9e39",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -12803,7 +12867,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -12818,6 +12881,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -13104,14 +13172,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d503eb38a15e2de4dcbcaf2994892c45bc6eb493d21d993c2337fe4a4ec46e9c"
+    "seal": "e6301a581314cc1181b52b1f6aebedaf0ffb924df9f2e34f0d36917afeca96c8"
   },
   {
     "node": "generations.ReleaseRecords",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "2f326bd4",
+    "fingerprint": "4d829092",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.LibraryReleased"
@@ -13182,14 +13250,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "338fa5b5daec72c323b552b304ca55ff62dad0afd5017e4448fa6b70880bd509"
+    "seal": "d9ebd75f37c57d28b1970404762f7635c7f61338e021ff8f4c6006314edf1099"
   },
   {
     "node": "languages.Drivers",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "d2b5a973",
+    "fingerprint": "4a7a91f1",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -13238,7 +13306,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -13253,6 +13320,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -13406,14 +13478,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9fd5772953e968a93fb3631d437efffbabfca59bf1fb1da8b2434bcee89ff821"
+    "seal": "301966b3eb8e4f6a89d51286424657478cac6625357d48eadfb4b5a74ac1e8d1"
   },
   {
     "node": "packages.VersionOrder",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "14b4e3b0",
+    "fingerprint": "883e1df2",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -13462,7 +13534,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -13479,6 +13550,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -13532,14 +13608,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3bac41cae83da2e6c57657e2f1030af066afb8e6f2bebd5bc8e1133174534f11"
+    "seal": "1eccdc065a53260166f26e3d6532416c36ce3110b68dd256d46088122887fe2d"
   },
   {
     "node": "platform.ExampleProcess",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "0d815293",
+    "fingerprint": "5df911de",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.ComponentRun",
@@ -13579,7 +13655,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -13589,25 +13664,7 @@
       "sdlc.OpeningTheGraphPage",
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
-      "sdlc.SettingTheRepository",
-      "std/scenarios.CallerKeptInMemory",
-      "std/scenarios.DeviceInMemory",
-      "std/scenarios.DrawsKeepTheirPromise",
-      "std/scenarios.EnvironmentInMemoryKeeps",
-      "std/scenarios.HistoryOnGitHubPlayed",
-      "std/scenarios.LanguagesRead",
-      "std/scenarios.LinesReadAnswersWritten",
-      "std/scenarios.MergedByAPersonPlayed",
-      "std/scenarios.MergedOnceItHolds",
-      "std/scenarios.MergedUnlessDecidedPlayed",
-      "std/scenarios.MergedWhenItHoldsPlayed",
-      "std/scenarios.PropagatedInOrder",
-      "std/scenarios.PullRequestOpened",
-      "std/scenarios.RepositoryInMemoryKeeps",
-      "std/scenarios.RunningInMemory",
-      "std/scenarios.RunsBroughtBackWhenAttested",
-      "std/scenarios.SiteMadeFromItsProjects",
-      "std/scenarios.ToolingInMemory"
+      "sdlc.SettingTheRepository"
     ],
     "value": 1,
     "ran": [
@@ -13632,14 +13689,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8a948fa0f92f48d35b13d46887da6570ca4eea3777259cb2b0d7069e295c721e"
+    "seal": "19f557f1e3688a7d74aa3f4d666d2ccf0cee774efb15bed29e16b0a91f4b7593"
   },
   {
     "node": "platform.InPlaceSources",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "d1b07f8d",
+    "fingerprint": "55d4cac3",
     "scenarios": [
       "command-scenarios.ValueAmended",
       "commands/scenarios.BuildWritesTheDocuments",
@@ -13661,9 +13718,9 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody"
+      "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun"
     ],
     "value": 1,
     "ran": [
@@ -13718,14 +13775,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "da098052edbea3bcf65cc07d657c4d8089c9179c6e615ae9c45521e4b03d71d8"
+    "seal": "1a6594425bd2a05ce8ca5c4a9dcb92ec5902bb428fcc0b720cf33bdb72b6a4b3"
   },
   {
     "node": "platform.LocalPaths",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "5e34f34b",
+    "fingerprint": "387cf66f",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -13775,7 +13832,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -13790,6 +13846,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -13851,14 +13912,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "125a166ded69c35c519c6a2ffffa8e372a666a22fe980e366ab9a8ec616d0c8d"
+    "seal": "4cb736f8d2dbef6da5bb71c86bc14fb4c1e8249f0e819abcf0161b07457d18b7"
   },
   {
     "node": "platform.LocalRegistry",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "cda972c1",
+    "fingerprint": "01059b3e",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.LibraryReleased",
@@ -13896,7 +13957,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -13932,14 +13992,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "aadb02ebed7dbd5248f8e343d30ba9b1aee40976e8f61de3716221d1b0b7fe0e"
+    "seal": "e02ee757d2e4ac4c29be604711ab202867db42d1076c570787b2a181128770bf"
   },
   {
     "node": "platform.MemoryFiles",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "6a849fc8",
+    "fingerprint": "f78afae0",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -13990,7 +14050,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -14005,6 +14064,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -14024,7 +14088,7 @@
       "std/scenarios.SiteMadeFromItsProjects",
       "std/scenarios.ToolingInMemory"
     ],
-    "value": 9,
+    "value": 8,
     "ran": [
       {
         "line": 23,
@@ -14091,10 +14155,8 @@
       {
         "line": 66,
         "column": 44,
-        "run": "one-way",
-        "left": [
-          67
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 67,
@@ -14218,7 +14280,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "0bfaf93c18e30ade8b31c76f752f648ab7ef7daf638d82004037cf6d82576e88"
+    "seal": "810ac7a24467247c868ca38770a91139a971d752cead6016db104d9e2c446c1f"
   },
   {
     "node": "platform.NodeCommandLine",
@@ -14313,7 +14375,7 @@
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "5d21b21a",
+    "fingerprint": "834a2b1e",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14363,7 +14425,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -14378,6 +14439,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -14419,14 +14485,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a7a679a908a86bfcf99a97b7d635095f4b02c6dff82a4ecbdb7782e8522f298c"
+    "seal": "b4c903c848dc4eeeb418a9905688a98ae524f17f735e7bc70c37f9e15d5b8f70"
   },
   {
     "node": "platform.TsxLoader",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "15f4eb6c",
+    "fingerprint": "726082e1",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14477,7 +14543,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -14494,6 +14559,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -14615,14 +14685,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b1d2f50db59d1666acac597315d171cd274a001031592c15a233e623ba133dd0"
+    "seal": "daf3a0aa3869977ead4dd74ec472326afe571f114ecbf68ba20baa572647fb3a"
   },
   {
     "node": "platform.V8Coverage",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "6b9c74e6",
+    "fingerprint": "c520650f",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand",
       "command-scenarios.PackagesAudited",
@@ -14658,7 +14728,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -14676,6 +14745,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -14838,14 +14912,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "05e37cecdce31b68cbb698d2f0f1905aaf91c9a7beb4fcb36d59792407e7c704"
+    "seal": "03c344c4846aa3c25e7c9cf20bb0bb51b57984317c9a41d43ef50529a224688e"
   },
   {
     "node": "platform.WebTreeSitter",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "5a8a8e28",
+    "fingerprint": "a8d62c6c",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14896,7 +14970,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -14911,6 +14984,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -14983,7 +15061,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a5661bedb8a926078547a9752466648098c8720924746c1973af7044262deece"
+    "seal": "dcb11e1e3939e32dfc8da797db1f20282f41f702d7735042d89b32ab4f21f63d"
   },
   {
     "node": "sdlc.AdvanceAGeneration",
@@ -15153,11 +15231,16 @@
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "f4c0e5a2",
+    "fingerprint": "805f0392",
     "scenarios": [
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -15180,20 +15263,20 @@
     "value": 0,
     "ran": [
       {
-        "line": 835,
+        "line": 848,
         "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 840,
+        "line": 853,
         "column": 55,
         "run": "both",
         "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "ec0fc62508491df154f59b651cca760c0315cc372ed1bb0ceabf4c899561be18"
+    "seal": "a635228cd696e6e92f719214e38d4ca9f2982b81c5f7c2910b6a59be7f1796ae"
   },
   {
     "node": "sdlc.OurSite",
@@ -15207,13 +15290,13 @@
     "value": 1,
     "ran": [
       {
-        "line": 705,
+        "line": 718,
         "column": 37,
         "run": "both",
         "left": []
       },
       {
-        "line": 706,
+        "line": 719,
         "column": 40,
         "run": "one-way",
         "left": [],
@@ -15221,7 +15304,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "fb6451d4ee395b4140917ee56e77c380781d1d58a8dc78a3a50d274c1bb96a7f"
+    "seal": "eeffcab6e688c88edf96a3abfc69652ccf21defbc91e28ba8df962c17658396d"
   },
   {
     "node": "sdlc.ReadTheRepositorySettings",
@@ -15270,10 +15353,12 @@
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "b2e5cfa3",
+    "fingerprint": "c4ce016c",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand",
       "command-scenarios.PackagesAudited",
+      "command-scenarios.PackagesUpgraded",
+      "command-scenarios.PageAsTheProjectAssemblesIt",
       "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
       "command-scenarios.ProjectStarted",
@@ -15300,60 +15385,60 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody"
+      "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun"
     ],
     "value": 4,
     "ran": [
       {
-        "line": 37,
+        "line": 35,
         "column": 8,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 38,
+        "line": 36,
         "column": 8,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 44,
+        "line": 42,
         "column": 40,
         "run": "never",
         "left": [
-          45
+          43
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 45,
+        "line": 43,
         "column": 108,
         "run": "never",
         "left": [
-          46,
-          46
+          44,
+          44
         ]
       },
       {
-        "line": 50,
+        "line": 47,
         "column": 19,
         "run": "both",
         "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "425c4c2975d9990d67a7f2a836d85e8e114a2cd097ef10b33bb0e0053c0494a0"
+    "seal": "3e376c1df183e731905dee4435a953eda9a196eb455ca709448dbaee2e299388"
   },
   {
     "node": "shipping.ProgramPerson",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "9193e13e",
+    "fingerprint": "c6f71bbc",
     "scenarios": [
       "command-scenarios.ProgramsGivenThePerson",
       "command-scenarios.ShipmentsRun",
@@ -15379,9 +15464,9 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody"
+      "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun"
     ],
     "value": 1,
     "ran": [
@@ -15412,14 +15497,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "2bc70d7b3be1ad03399138c8dc082b192678afcad694b3720fe64120830b5cbf"
+    "seal": "90bcbae4e64854eb72f1e9faacaa1f2920268d956c87f4148478f25e025bac3a"
   },
   {
     "node": "shipping.SdlcEvidence",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "a14522ac",
+    "fingerprint": "93339f92",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceBroughtBack",
@@ -15449,58 +15534,58 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody"
+      "scenarios.AdmissionWrittenBeforeTheBody",
+      "scenarios.AmendedBodiesRun"
     ],
     "value": 0,
     "ran": [
       {
-        "line": 37,
+        "line": 34,
         "column": 4,
         "run": "both",
         "left": []
       },
       {
-        "line": 56,
+        "line": 53,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 57,
+        "line": 54,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 69,
+        "line": 66,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 80,
+        "line": 77,
         "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 83,
+        "line": 81,
         "column": 24,
         "run": "both",
         "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "c86898630a0b9d5de097cc9166416eeab0d4bc8d63c55eed778b819177fc86f3"
+    "seal": "9f9130662d684aa27c194f002e30b09b37ba3402b7a3a556c0e9a0c3fe754a8b"
   },
   {
     "node": "shipping.ShipmentRunPlan",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "a84ce78f",
+    "fingerprint": "6e49fb08",
     "scenarios": [
       "command-scenarios.LibraryReleased",
       "command-scenarios.ShipmentsRun",
@@ -15526,7 +15611,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -15659,14 +15743,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "dd0fcc2eefc10106bd5abb54500ac416aef52fced893de4d149abfd395969821"
+    "seal": "4a31f1fee9c1716ddce4d091b4f2e5ee13f3ec8837b269359f32520c96b2d46f"
   },
   {
     "node": "syntax.BodyChecks",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "c60e7033",
+    "fingerprint": "9520e311",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.BodiesReadAndChecked",
@@ -15716,7 +15800,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -15731,6 +15814,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -15802,14 +15890,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "facb575d0e3c811a832831371f82688f25b9cbacccb6c3a7a58c07fa928f2454"
+    "seal": "8485ef28b6d2304158cfa624b445c4672b2e83337914ad38464efc92d0e4036e"
   },
   {
     "node": "syntax.SyntaxReader",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "9682fad5",
+    "fingerprint": "13e003b1",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -15860,7 +15948,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -15875,6 +15962,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -16287,14 +16379,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a008a29bdfde5d2b1c65a7e5fa6b431fc77acf3522cfd2e6a101896bcf698b1e"
+    "seal": "c8fd618c53235e105d303d9e1426a50d68152de11371ec5c3b4315f6a2096a39"
   },
   {
     "node": "terraform.TerraformChecks",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "9655bc73",
+    "fingerprint": "f5850d11",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -16341,7 +16433,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -16356,6 +16447,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -16581,14 +16677,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "407cecb78abb4331adf544b285bb164c5fb54496a7887229d716b181023dc37a"
+    "seal": "eaba43c276912a7bcae7e189923d99840a8c1fb88b2197f0e8d4642ba99d9de4"
   },
   {
     "node": "terraform.TerraformWriter",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "877220a7",
+    "fingerprint": "3bb2a4fc",
     "scenarios": [
       "command-scenarios.ComponentAssembled"
     ],
@@ -16620,14 +16716,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "2db96735116809206d517be3350eae7c38174194694d27baf734e2e33e996a39"
+    "seal": "1742977fb807123dd6bbb633ea4c23152e3fb67aa44631953c13331f72deab3c"
   },
   {
     "node": "typescript.TypeScriptWriter",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "3f9c824c",
+    "fingerprint": "f60a9568",
     "scenarios": [
       "command-scenarios.ComponentAssembled",
       "command-scenarios.ComponentRun",
@@ -16663,7 +16759,6 @@
       "judgment/scenarios.CommandsMade",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
-      "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -16677,6 +16772,11 @@
       "sdlc.OurCommandsSettled",
       "sdlc.OurHistoryLinked",
       "sdlc.SettingTheRepository",
+      "signatures/keys.KeysAsTheirPeoplePublish",
+      "signatures/keys.KeysNotAsPublished",
+      "signatures/scenarios.GitsKeyAsTheMachineHasIt",
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
       "std/scenarios.CallerKeptInMemory",
       "std/scenarios.DeviceInMemory",
       "std/scenarios.DrawsKeepTheirPromise",
@@ -16696,7 +16796,7 @@
       "std/scenarios.SiteMadeFromItsProjects",
       "std/scenarios.ToolingInMemory"
     ],
-    "value": 3,
+    "value": 6,
     "ran": [
       {
         "line": 80,
@@ -16707,8 +16807,10 @@
       {
         "line": 98,
         "column": 10,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          99
+        ]
       },
       {
         "line": 100,
@@ -16736,8 +16838,10 @@
       {
         "line": 107,
         "column": 36,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          108
+        ]
       },
       {
         "line": 117,
@@ -16766,8 +16870,10 @@
       {
         "line": 128,
         "column": 39,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          129
+        ]
       },
       {
         "line": 130,
@@ -16899,6 +17005,6 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5821ffaf9f6cbcf662ddb9da06fa92e3334a1b19e115126170d2bd5cf1436341"
+    "seal": "79aca189b3ad14d272372d7294a4e03d3c1776f7dbf4dcb449975a426359cca6"
   }
 ]

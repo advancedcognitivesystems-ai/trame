@@ -224,6 +224,16 @@ export const DocumentRenderers = pkg({
  * the version Trame uses, by its path in the repository.
  */
 export const Judgment = pkg({
-  owner: "trame", packageName: "judgment", version: "0.4.0", joins: "library", from: "path", at: "libs/judgment/releases/0.4.0",
+  owner: "trame", packageName: "judgment", version: "0.5.0", joins: "library", from: "path", at: "libs/judgment/releases/0.5.0",
+  serves: [SingleSource],
+})
+
+/**
+ * The signatures
+ * How the evidence Trame writes is sealed (C4): the ways of libs/signatures, which a project orders and the engine
+ * checks, every one; at the version Trame uses, by its path in the repository.
+ */
+export const SignaturesLibrary = pkg({
+  owner: "trame", packageName: "signatures", version: "0.2.0", joins: "library", from: "path", at: "libs/signatures/releases/0.2.0",
   serves: [SingleSource],
 })

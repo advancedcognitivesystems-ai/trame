@@ -23,12 +23,13 @@ import { EngineQuestions } from "./doctor"
 import { DocumentsInOurLanguage } from "./documents"
 import { StdLanguagesRead } from "./syntax"
 import { SampleAddOnsInOrder } from "./scenarios"
-import { SealedByAttribution } from "./shipping"
+import { OurWaysOfSealing, SealedInTheScenarios, EveryWayChecked, GitsKeyAtHand, NoKeyInTheScenarios, OurKeysOnGitHub } from "./shipping"
 import {
   SdlcInMemory, OurSettingsInTheScenarios, SdlcOnTheMachine, RepositoryWorkOnAMachine, AutoMergeOnTheMachine, AutoMergeInASession,
   CommandsOfStd, CommandsWrittenOnce, WhatTheMachineMustHave,
 } from "./sdlc"
-import { SealedWithWhatItSays } from "#judgment/seals"
+import { SealedByTheWaysChosen } from "#signatures/seals"
+import { KeysCheckedWherePublished } from "#signatures/published"
 import { EngineAsAProvider } from "#std/engine"
 import { CommandsOfALibrary } from "#std/commands"
 import { CommandsTakenWhole } from "#commands/compositions"
@@ -543,22 +544,22 @@ export const RunsKept = adr({
 })
 
 /**
- * Evidence is sealed
- * Each record of evidence is sealed with what it says (an attribution: its SHA-256), the judgment library's port
- * Signatures realized so until keys are decided: a record changed afterwards no longer matches its seal and is not
- * counted.
+ * Evidence is sealed as its project chooses
+ * Each record of evidence is sealed by the first of the project's ways that can for its signer, then the engine's: by
+ * the key git signs with when its signer declares it, by attribution otherwise; the engine checks every record by the
+ * way it names (C4, since g161; by attribution alone since g72).
  */
 export const EvidenceSealed = adr({
   owner: "trame",
-  context: "The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it (g72).",
-  consequences: "A record that no longer matches its seal is an error naming it. How a runner of GitHub signs, and where a person's keys live, are other realizations of the same port, to come with D2.",
+  context: "The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it (g72). An attribution tells it, and proves no one's identity; a person who signs their commits by key could not sign their evidence.",
+  consequences: "A record that no longer holds its seal, or holds a key its signer never declared, is an error naming it. Trame's people declare their public keys on their actors, each their own; an agent and a runner of GitHub seal by attribution. Each merge into main checks the keys declared against those GitHub publishes (KeysAsPublished).",
   rejected: {
-    "A key now": "where keys live is a question still open; the seal changes nothing to how a record is given",
+    "Attribution alone, a law": "how evidence is signed is a project's strategy",
     "No seal, a rule in AGENTS.md": "a rule nobody checks protects nothing",
   },
   serves: [ExecutableSpecification],
-  adopts: [SealedWithWhatItSays],
-  appliedBy: [SealedByAttribution],
+  adopts: [SealedByTheWaysChosen, KeysCheckedWherePublished],
+  appliedBy: [OurWaysOfSealing, SealedInTheScenarios, EveryWayChecked, GitsKeyAtHand, NoKeyInTheScenarios, OurKeysOnGitHub],
 })
 
 /**

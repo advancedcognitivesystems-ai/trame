@@ -240,6 +240,7 @@ export const HoleCode = {
   personUndeclared: "person-undeclared",
   actorDeclaredTwice: "actor-declared-twice",
   actorSortUnknown: "actor-sort-unknown",
+  actorKeyForm: "actor-key-form",
   teamWithoutMembers: "team-without-members",
   delegationOutsideRole: "delegation-outside-role",
   delegationUnbounded: "delegation-unbounded",
@@ -375,6 +376,8 @@ export const EngineCommands = { programs: "std/tooling.CommandsInTheEngine", inI
 export const KeptCommandPoints = {
   machine: { programs: "std/tooling.MachineNeeds", inItsLibrary: "tooling.MachineNeeds" },
   repairs: { programs: "std/tooling.ProjectRepairs", inItsLibrary: "tooling.ProjectRepairs" },
+  /** How a project seals the evidence it writes (C4, since g161): libs/signatures' ways, which its choice orders. */
+  seals: { programs: "signatures/seals.Signatures", inItsLibrary: "seals.Signatures" },
 } as const
 
 /**
@@ -554,7 +557,7 @@ export type DeliveryField = ValueOf<typeof DeliveryField>
 
 /**
  * The names of the SDLC's kinds' fields and edges, which the kinds and the engine both read: a role (its people, whether
- * they may review their own work, the signature its evidence carries), an artefact (its path, its media type, what
+ * they may review their own work, who may act for them), an artefact (its path, its media type, what
  * produces it; written by a writer, the shipment it runs elsewhere, the settings the writer is given, and what that place
  * makes available once the shipment shipped), a check (its steps, what it checks, the program that runs it, the role that signs it), a review (what it
  * reviews, by which role, how many approvals), a shipment (its target, what it ships, what it requires, what deploys it,
@@ -562,7 +565,7 @@ export type DeliveryField = ValueOf<typeof DeliveryField>
  * parameters, what a gap weighs) and a policy (its obligations); and the trigger of an entry point, which trame ship
  * reads to run it.
  */
-export const RoleField = { people: "people", notAuthor: "notAuthor", signature: "signature", delegations: "delegations" } as const
+export const RoleField = { people: "people", notAuthor: "notAuthor", delegations: "delegations" } as const
 /**
  * Who may act for whom in a role (C4, since g115): an agent (its handle) gives the role's evidence for one of its people,
  * until a day; the evidence is that person's, the agent named with it.
@@ -662,7 +665,7 @@ export const OwnedField = { ownedBy: "ownedBy" } as const
  * Who acts (C4, since g113): an actor's handle (the text an owner, a role's people, a piece of evidence give), what it is,
  * the members of a team, its identities elsewhere (its login on GitHub); the engine reads the names.
  */
-export const ActorField = { handle: "handle", sort: "sort", identities: "identities" } as const
+export const ActorField = { handle: "handle", sort: "sort", identities: "identities", keys: "keys" } as const
 export const ActorEdge = { members: "members" } as const
 /** What an actor is: a person, a team of actors, an agent acting for people, a machine. */
 export const ActorSort = { person: "person", team: "team", agent: "agent", machine: "machine" } as const
@@ -682,10 +685,6 @@ export type EvidenceSource = ValueOf<typeof EvidenceSource>
  */
 export const PipelineStage = { produce: "produce", check: "check", prove: "prove", deploy: "deploy", record: "record" } as const
 export type PipelineStage = ValueOf<typeof PipelineStage>
-
-/** How a piece of evidence is signed: attributed (who, when, on which fingerprint); a cryptographic signature later. */
-export const SignatureType = { attribution: "attribution" } as const
-export type SignatureType = ValueOf<typeof SignatureType>
 
 /** How a release reaches the language it runs on: through the repository's (shared), or a copy of its own. */
 export const LanguageUse = { shared: "shared", own: "own" } as const

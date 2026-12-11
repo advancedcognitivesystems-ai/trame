@@ -29,7 +29,7 @@ classed") says how, and section 5e how to write code that keeps it.
 | `trame.json` | The project: its libraries (`"libraries"`), the generation it pins (`"engine"`), the kinds and views it carries besides the language's | you |
 | `package.json` | The project as a package: the import map of the language (`#trame/*`) and of its libraries (`#std/*`), the packages of the graph | `trame manifest` |
 | `libs/` | Libraries of a domain (`libs/geometry`: vectors, angles; `libs/data`: the data a product keeps, and its kind `entity`; `libs/team`: the repository's people; `libs/machine`: the questions a project asks of its machine; `libs/access`: who
-calls a product and what each may do, C7; `libs/commands`: the commands every project runs, on std's ports of the engine; `libs/documents`: what renders a graph's documents, in the language the views speak, and the page that shows them; `libs/judgment`: what judges a graph beside the language, P4), each a project of its own | you |
+calls a product and what each may do, C7; `libs/commands`: the commands every project runs, on std's ports of the engine; `libs/documents`: what renders a graph's documents, in the language the views speak, and the page that shows them; `libs/judgment`: what judges a graph beside the language, P4; `libs/signatures`: how evidence is sealed, a project's choice, and whether the keys its actors declare are those their people publish, C4), each a project of its own | you |
 | `std/` | The standard library: a Trame project of its own (structures, standards, patterns) that Trame and the example import | you |
 | `ci/` | The library of writers that run a shipment elsewhere (GitHub Actions, Bash), from the plan the engine computes | you |
 | `docs/`, `graph.json`, `snapshot.json` | What a build writes: documents for people, the graph and its snapshot for tools and agents | the build only |
@@ -148,7 +148,7 @@ A project declares how a version of it ships (ADR "A version ships through the g
 
 | Kind | What it says | Its evidence |
 |---|---|---|
-| `role` | who holds it (`people`), whether they may review their own work (`notAuthor`), how evidence is signed, who may act for one of its people until a day (`delegations: [{ agent, for, until }]`, C4, g115) | — |
+| `role` | who holds it (`people`), whether they may review their own work (`notAuthor`), who may act for one of its people until a day (`delegations: [{ agent, for, until }]`, C4, g115); how its evidence is sealed is the project's choice (libs/signatures, g161) | — |
 | `artifact` | what is produced (`path`, or where its delivery writes it), its media type, what produces it (`producedBy`: a delivery, an entry point, a component, a release), or a version of the project itself (`version: true`, its sources: all its code, which the shipment that ships it reaches whole, g101), the programs it `carries` when its producer does not say (a page exported carries its component, for the browser), the `environment` a component it is is assembled for when not its shipment's (the page's program, for the browser); wired, it gives `{ path, media }`, so a program names the artefact, never its path | `built`: the SHA-256 of the file (of its files, for a directory), with the code it was made from (g70) and the engine that made it (g72): it holds while that code is the code as it is and the project pins that engine |
 | `check` | what a scenario in memory cannot check: run by a program of the SDLC (`runs`), by a command the engine keeps (`command: EngineCommand.doctor`, g122: it proves the project's add-ons to that command) or made by hand (`steps`), signed by a role (`by`), on artefacts (`on`); the code it proves (`verifies`): what its program runs on a machine, or what its artefacts carry | `check`: passed or failed, for the artefacts as last built from the code as it is, by its program as it is (g70) |
 | `review` | what must be reviewed (`of`: the rows of a dataset in each language, or a node as written), by which role, by how many of its people (`approvals`, one) | `review` on the subject: each row and language, tied to the fingerprint of what was seen; each person's latest counts, a change asked holds it back |
@@ -207,8 +207,18 @@ records what a person gives, refused to someone not of the role (or the author, 
 `trame dev`, the page gives it too (C4, g146, documents and commands 0.7.0): a card of a check made by hand, a review or
 an adoption carries what it takes (`givable`: its verdicts, its signers, a dataset's rows), and its form is recorded by
 the engine's API (`evidence`) as the command records it. Each
-record either writes is sealed (g72: the judgment's port `Signatures`, realized by its `Attribution`: the SHA-256 of what the record says): a
-record changed afterwards no longer matches its seal, is not counted, and is an error naming it. Never write `evidence/`
+record either writes is sealed (g72), by the ways the project chooses (C4, g161): add-ons of libs/signatures' extension
+point `Signatures` (`#signatures/seals`) in the environment where its commands run, in the order its choice writes
+them, the first that seals a record for its signer winning. `SshSignatures` signs with the key git signs the person's
+commits with (`gpg.format ssh`, `user.signingKey`) when the person's actor declares it (`keys: ["ssh-ed25519 AAAA…"]`,
+the type and the key, without comment), as `ssh-keygen -Y sign` does for the namespace `trame-evidence`;
+`Attribution` (the SHA-256 of what the record says) seals every other record. Each record says the way that sealed it
+(`signature`); the engine checks it by that way (`SealChecks`) and counts a signature only by a key its signer, or the
+agent it went through, declares: a record changed afterwards no longer matches its seal, is not counted, and is an
+error naming it. Trame chooses `OurWaysOfSealing` (SSH, then attribution) on a machine, attribution in its scenarios;
+an agent in a container thrown away and a runner of GitHub hold no key, and seal by attribution. Each person declares
+their own key on their actor, never another's. Whether the keys declared are those GitHub publishes is libs/signatures'
+command `keys` (`PublishedKeys`, `SigningKeysOnGitHub`), which Trame's check `KeysAsPublished` runs at each merge. Never write `evidence/`
 by hand, and never record evidence in someone else's name: attribute what you run to yourself. An agent gives
 evidence for one of a role's people only under a delegation of that role still in force (C4, g115): `trame evidence
 <check> passed --by lea --for karim` records it as karim's, `through: ["lea"]` sealed with it (as OAuth's token exchange
@@ -477,7 +487,7 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
 - **A choice is a concept.** When there are several ways to do something, and someone could choose another, name the
   concept: a port, its strategies (its realizations) and a binding that says which one applies where, as Trame does for
   technologies. A choice of value stays a decision, with the options it rejected. What nobody would change is just code:
-  do not make a concept of it. Where amendments of the graph go, how a package is fetched, how evidence is signed, how a
+  do not make a concept of it. Where amendments of the graph go, how a package is fetched, how evidence is sealed (libs/signatures, g161), how a
   pull request is merged (std's `Merging`, 0.44.0): each is a port with its strategies, the first one in place, the
   others to come. A realization is reached through its port (g155): a node other than a scenario that depends on a
   realization itself chose it where no binding sees it (`realization-reached-directly`, an error); several strategies

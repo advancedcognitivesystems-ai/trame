@@ -1,0 +1,246 @@
+{
+  "shipment": "sdlc.NextVersion",
+  "title": "The next version",
+  "target": "version",
+  "at": "2026-12-10",
+  "by": "claude",
+  "artifacts": [
+    {
+      "node": "sdlc.TheLibrary",
+      "path": "src",
+      "fingerprint": "371107d10f8e7ce002e7e757423537ccf1e1eefda064873455b4b4b0e1080b0f"
+    }
+  ],
+  "foundations": {
+    "problems": 0
+  },
+  "obligations": [
+    {
+      "node": "sdlc.TheLibrary",
+      "kind": "artifact",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-10",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "d6eec78382244b62d04d43422a2b2e3c0b01e32da2c87e948fd3d8cdc6db8dd8",
+          "code": "9a3972b5",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "332c1eaf373f29a5",
+          "seal": "0ed9a5106ff156de91809a8379f9e1a5152d8cb7e199f11fb373f42f958e5eb0"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-10",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "d6eec78382244b62d04d43422a2b2e3c0b01e32da2c87e948fd3d8cdc6db8dd8",
+          "subject": "sdlc.NextVersion",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "a699dba93f1c0b6697e7414c3571b3ec7f7adc3a0b372a7f1132a264d2afe9d9"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-10",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "6393f2e450209a302a714ecf65988e16622f8dadcaa2aadc8b3b2d2c7866d7c1",
+          "code": "5344fe05",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "332c1eaf373f29a5",
+          "seal": "1510a7f02143b09dd1be005961217fba78fdd17ddc20bda212ecfb3fd63be6bc"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-10",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "6393f2e450209a302a714ecf65988e16622f8dadcaa2aadc8b3b2d2c7866d7c1",
+          "subject": "sdlc.NextVersion",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "41103ee4bbf8763f20c5731c7b61426d363ff03f98eccc1f31c6ffaea3a123cf"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-10",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "371107d10f8e7ce002e7e757423537ccf1e1eefda064873455b4b4b0e1080b0f",
+          "code": "5c2f4ce5",
+          "by": "claude",
+          "engine": "0abdc07369f9fbb5",
+          "signature": "attribution",
+          "seal": "4682c2c4a75b9d8d62ae020181bd550c24703bc5cdafae66b1672307e8bea170"
+        }
+      ]
+    },
+    {
+      "node": "keys.KeysAsTheirPeoplePublish",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "keys.KeysPublishedHere",
+      "outcome": [
+        {
+          "name": "Every key the actors declare published where they are known, the command says each one, and succeeds",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "keys.KeysNotAsPublished",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "keys.KeysPublishedHere",
+      "outcome": [
+        {
+          "name": "A key not among those published where its actor is known, the command says so, and fails",
+          "status": "passed"
+        },
+        {
+          "name": "A key nobody answers for, the command says it is unread, and fails",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.SealedInTheProjectsOrder",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "seals.Attribution",
+      "outcome": [
+        {
+          "name": "Without a key at hand, the SSH way seals nothing, and attribution seals the record; its check holds, and no longer once the record is changed",
+          "status": "passed"
+        },
+        {
+          "name": "A key at hand the graph does not declare as the signer's signs nothing",
+          "status": "passed"
+        },
+        {
+          "name": "A record given through an agent is sealed by attribution with whom it went through, and holds",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.SignaturesChecked",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "seals.CanonicalRecord",
+      "outcome": [
+        {
+          "name": "A signature ssh-keygen made holds for the record it signed, by the key it holds, and no longer once the record is changed",
+          "status": "passed"
+        },
+        {
+          "name": "A seal that is no SSH signature does not hold, and says no key",
+          "status": "passed"
+        },
+        {
+          "name": "A signature made for another namespace than evidence's does not hold, and says no key",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.GitsKeyAsTheMachineHasIt",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "seals.GitSigningKey",
+      "outcome": [
+        {
+          "name": "Git's key is none, or a key whose file is named and whose public part is its type and its key",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "keys.KeysPlayedOnAGraph",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "keys.KeysCompiledByTheEngine"
+    },
+    {
+      "node": "published.KeysCheckedWherePublished",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "published.KeysCheckedHere"
+    },
+    {
+      "node": "scenarios.PlayedAsAProjectRuns",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "scenarios.EveryWayChecked"
+    },
+    {
+      "node": "sdlc.MergedByPeopleWhenTheyDecided",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "sdlc.OurWayOfMerging"
+    },
+    {
+      "node": "seals.SealedByTheWaysChosen",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "seals.Attribution"
+    },
+    {
+      "node": "taken.TakenFromTheLibraries",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "taken.TakenFromTheLibraries",
+          "source": "adopted",
+          "fingerprint": "ccd26d79",
+          "at": "2026-12-10",
+          "value": 1,
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "eb81bb802e0370655fb2363dfd0a1802241aa6f32b75a08e459997b16e4458e2"
+        }
+      ],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "taken.CommandsTaken"
+    }
+  ],
+  "deployed": []
+}

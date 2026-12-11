@@ -224,6 +224,20 @@ check left unanswered warns on each body of that language. Terraform's modules g
 they call, what their resources may do, the types of their variables), TypeScript what Terraform had (a dependency
 passed and never used).
 
+**How evidence is sealed is a project's strategy** (C4, g161, signatures 0.1.0–0.2.0). Attribution was a law of the
+engine: every record carried the SHA-256 of what it says, which tells a record changed by hand and proves no one's
+identity. The seal left `libs/judgment` for `libs/signatures` (`#signatures/*`), where it is one way among others: a
+project chooses its ways in order, add-ons of the extension point `Signatures` in the environment where its commands
+run, and the first that seals a record for its signer seals it. `SshSignatures` signs with the key git signs the
+person's commits with (`gpg.format ssh`, `user.signingKey`), as `ssh-keygen -Y sign` does (OpenSSH's SSHSIG, for the
+namespace `trame-evidence`), when that key is one the person's actor declares (`keys`, a field of the kind `actor`);
+`Attribution` seals every other record. Each record says which way sealed it (`signature`), and the engine knows every
+way (`SealChecks`, checked by Node.js alone): a record changed afterwards, or signed by a key its signer never declared,
+is not counted. An agent in a container thrown away and a runner of GitHub hold no durable key: their evidence is
+sealed by attribution, and says so. Whether the keys the actors declare are those their people publish is a check a
+project runs, not a build: libs/signatures' command `keys` looks for each one where its actor is known (an add-on of
+`PublishedKeys`: GitHub's signing keys, `SigningKeysOnGitHub`), and Trame's merge into main requires it.
+
 **A library is imported by its name** (g56, ADR "A library is imported by its name"). Code writes
 `import { Counts } from "#std/algebra"`, never a path into the library; `trame manifest` writes the import map of the
 project's `package.json` from its `trame.json` (`"#std/*": "./std/src/*.ts"`, or through a link under `.trame/` when the
@@ -454,8 +468,8 @@ English, waiting for the friends who will review them.
 How a version becomes available is in the project's graph too (g62, ADR "A version ships through the graph"). The
 language gives the kinds; each project declares its own life cycle with them:
 
-- a **role** says who holds it, whether they may review their own work, how their evidence is signed (an attribution
-  today: who, when, on which fingerprint; the graph can ask for a cryptographic signature later);
+- a **role** says who holds it, whether they may review their own work, and who may act for one of its people until a
+  day; how its evidence is sealed is the project's choice (libs/signatures: a person's SSH key, attribution otherwise);
 - an **artifact** is what a version produces (Poselia's page, Trame's candidate engine), where it lives (or where its
   delivery writes it) and what produces it; wired into a program, it gives its path: a script names the artefact, not
   a path;

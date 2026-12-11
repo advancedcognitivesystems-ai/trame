@@ -25,6 +25,7 @@ import { OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, Prop
 import { ProjectInTheEngine } from "#std/engine"
 import { Plan as PlanWrittenOnce, Export as ExportWrittenOnce, Coverage as CoverageWrittenOnce } from "#commands/commands"
 import { CommandsOnAMachine } from "#commands/compositions"
+import { KeysOfTheActors, SigningKeysOnGitHub } from "#signatures/published"
 import { GitCliBranches, GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession, MergedUnlessDecided } from "#std/repository"
 import { HistoryOnGitHub, PlaceOnGitHubSettings, HistoryWhereTheRepositoryKeepsIt } from "#std/repository"
 import { EarlierVersions } from "#std/tooling"
@@ -246,6 +247,18 @@ export const PlanRunsInTheEngine = check({
 })
 
 /**
+ * The keys our people declare are those GitHub publishes
+ * libs/signatures' command keys, run by the engine that ships, on the project it prepared: each public key an actor of
+ * the graph declares (libs/team's people) is looked for among the SSH signing keys GitHub publishes for its login (C4,
+ * signatures 0.2.0). A key copied wrong, or one its person no longer signs with, keeps the merge; while nobody declares
+ * one, nothing is read.
+ */
+export const KeysAsPublished = check({
+  owner: "trame", on: [], runs: KeysOfTheActors, by: Maintainers,
+  verifies: [SigningKeysOnGitHub],
+})
+
+/**
  * What the scenarios run is measured
  * The library's coverage, run by the engine that ships, on the project it prepared: the engine measures Trame in a
  * process of its own and records what the scenarios ran as evidence (since g158). A generation ships with a measure that
@@ -432,7 +445,7 @@ export const MergeMode = policy({ owner: "trame", obligations: [EngineVerified, 
  * A pull request into main: it merges once it holds, as the repository's settings say (D1). The programs of the SDLC
  * it reaches are those of this machine.
  */
-export const IntoMain = shipment({ owner: "trame", target: "main", ships: [TheEngine], requires: [MachineAsked, PlanRunsInTheEngine], policy: MergeMode, environment: Local })
+export const IntoMain = shipment({ owner: "trame", target: "main", ships: [TheEngine], requires: [MachineAsked, PlanRunsInTheEngine, KeysAsPublished], policy: MergeMode, environment: Local })
 
 /**
  * How a pull request is checked on GitHub
@@ -1109,3 +1122,18 @@ export const SiteOnGitHubAmendment = amend(SiteOnGitHub, { value: { alsoInstalls
  * C7: libs/access is a project of the repository, carried after the libraries it imports
  */
 export const RepositoryProjectsAmendment = amend(RepositoryProjects, { value: [{ name: "trame", dir: ".", runners: "RunnersWritten", reads: ["reservations"] }, { name: "std", dir: "std", runners: "RunnersWritten" }, { name: "ci", dir: "ci", runners: "RunnersWritten" }, { name: "team", dir: "libs/team", runners: "RunnersWritten" }, { name: "data", dir: "libs/data", runners: "RunnersWritten" }, { name: "machine", dir: "libs/machine", runners: "RunnersWritten" }, { name: "judgment", dir: "libs/judgment", runners: "RunnersWritten" }, { name: "commands", dir: "libs/commands", runners: "RunnersWritten" }, { name: "documents", dir: "libs/documents", runners: "RunnersWritten" }, { name: "access", dir: "libs/access", runners: "RunnersWritten" }, { name: "geometry", dir: "libs/geometry" }, { name: "reservations", dir: "examples/reservations", runners: "RunnersWritten", scenarios: true }, { name: "poselia", dir: "apps/poselia", runners: "RunnersWritten" }] }, { owner: "claude", why: "C7: libs/access is a project of the repository, carried after the libraries it imports", from: "2026-12-07" })
+
+/**
+ * C4: libs/signatures is a project of the repository; its check is required on each pull request
+ */
+export const MainBranchAmendment3 = amend(MainBranch, { value: { checks: ["trame", "std", "ci", "data", "team", "machine", "commands", "documents", "judgment", "access", "signatures", "reservations", "poselia"] } }, { owner: "claude", why: "C4: libs/signatures is a project of the repository; its check is required on each pull request", from: "2026-12-10", replaces: [MainBranchAmendment2] })
+
+/**
+ * C4: libs/signatures is a project of the repository, whose graph the site exports
+ */
+export const SiteOnGitHubAmendment2 = amend(SiteOnGitHub, { value: { alsoInstalls: ["std", "ci", "libs/team", "libs/data", "libs/machine", "libs/judgment", "libs/commands", "libs/documents", "libs/access", "libs/signatures", "examples/reservations", "apps/poselia"] } }, { owner: "claude", why: "C4: libs/signatures is a project of the repository, whose graph the site exports", from: "2026-12-10", replaces: [SiteOnGitHubAmendment] })
+
+/**
+ * C4: libs/signatures is a project of the repository, carried after the libraries it imports
+ */
+export const RepositoryProjectsAmendment2 = amend(RepositoryProjects, { value: [{ name: "trame", dir: ".", runners: "RunnersWritten", reads: ["reservations"] }, { name: "std", dir: "std", runners: "RunnersWritten" }, { name: "ci", dir: "ci", runners: "RunnersWritten" }, { name: "team", dir: "libs/team", runners: "RunnersWritten" }, { name: "data", dir: "libs/data", runners: "RunnersWritten" }, { name: "machine", dir: "libs/machine", runners: "RunnersWritten" }, { name: "judgment", dir: "libs/judgment", runners: "RunnersWritten" }, { name: "commands", dir: "libs/commands", runners: "RunnersWritten" }, { name: "documents", dir: "libs/documents", runners: "RunnersWritten" }, { name: "access", dir: "libs/access", runners: "RunnersWritten" }, { name: "signatures", dir: "libs/signatures", runners: "RunnersWritten" }, { name: "geometry", dir: "libs/geometry" }, { name: "reservations", dir: "examples/reservations", runners: "RunnersWritten", scenarios: true }, { name: "poselia", dir: "apps/poselia", runners: "RunnersWritten" }] }, { owner: "claude", why: "C4: libs/signatures is a project of the repository, carried after the libraries it imports", from: "2026-12-10", replaces: [RepositoryProjectsAmendment] })

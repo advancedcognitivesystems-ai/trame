@@ -661,7 +661,7 @@
       "id": "browser.OurPageAssembled",
       "kind": "adr",
       "title": "Trame's page, assembled",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.",
@@ -675,7 +675,7 @@
       "id": "browser.TheBrowserRunsThePage",
       "kind": "binding",
       "title": "The browser runs the page",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere."
@@ -698,7 +698,7 @@
           "samples": "command-scenarios.AdoptionSamples",
           "line": "conventions.TrameCommands",
           "exitStatus": "std/system.ExitStatus",
-          "signatures": "judgment/seals.Signatures",
+          "checks": "signatures/seals.SealChecks",
           "counts": "std/algebra.Counts",
           "messages": "messages.ScenarioMessages"
         },
@@ -1003,7 +1003,8 @@
           "currentProcess": "architecture.Process",
           "paths": "architecture.Paths",
           "layout": "conventions.Layout",
-          "signatures": "judgment/seals.Signatures",
+          "ways": "signatures/seals.Signatures",
+          "checks": "signatures/seals.SealChecks",
           "clock": "architecture.Clock",
           "samples": "command-scenarios.AdoptionSamples",
           "projects": "command-scenarios.ProjectSamples",
@@ -1030,7 +1031,7 @@
           "samples": "command-scenarios.ProjectSamples",
           "line": "conventions.TrameCommands",
           "exitStatus": "std/system.ExitStatus",
-          "signatures": "judgment/seals.Signatures",
+          "checks": "signatures/seals.SealChecks",
           "counts": "std/algebra.Counts",
           "messages": "messages.ScenarioMessages"
         },
@@ -1210,7 +1211,7 @@
           "line": "conventions.TrameCommands",
           "exitStatus": "std/system.ExitStatus",
           "samples": "command-scenarios.MeasureSamples",
-          "signatures": "judgment/seals.Signatures",
+          "checks": "signatures/seals.SealChecks",
           "encodings": "std/system.NodeEncodings",
           "texts": "std/algebra.Texts",
           "values": "std/algebra.ValueTypes",
@@ -1636,7 +1637,7 @@
           "currentProcess": "architecture.Process",
           "paths": "architecture.Paths",
           "trees": "architecture.FileTrees",
-          "signatures": "judgment/seals.Signatures",
+          "checks": "signatures/seals.SealChecks",
           "writing": "architecture.FileWriting",
           "compiler": "engine.Compiler",
           "clock": "architecture.Clock",
@@ -2111,7 +2112,7 @@
           "reading": "architecture.FileReading",
           "paths": "architecture.Paths",
           "encodings": "std/system.NodeEncodings",
-          "signatures": "judgment/seals.Signatures",
+          "checks": "signatures/seals.SealChecks",
           "values": "std/algebra.ValueTypes",
           "messages": "messages.CommandMessages"
         },
@@ -2138,6 +2139,25 @@
         },
         "body": {
           "file": "./code/commands/giving.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "commands.EvidenceSealing",
+      "kind": "function",
+      "title": "How the evidence a command writes is sealed",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "ways": "signatures/seals.Signatures",
+          "addOns": "commands.AddOns",
+          "values": "std/algebra.ValueTypes",
+          "messages": "messages.CommandMessages"
+        },
+        "body": {
+          "file": "./code/commands/sealing.ts",
           "language": "typescript"
         }
       }
@@ -2387,6 +2407,7 @@
           "bringing": "commands.EvidenceBringing",
           "sdlc": "shipping.SdlcEvidence",
           "measures": "shipping.MeasureRecording",
+          "sealing": "commands.EvidenceSealing",
           "paths": "architecture.Paths",
           "values": "std/algebra.ValueTypes",
           "file": "std/text.TextFile"
@@ -2486,6 +2507,7 @@
           "preparation": "commands.Preparation",
           "giving": "commands.EvidenceGiving",
           "sdlc": "shipping.SdlcEvidence",
+          "sealing": "commands.EvidenceSealing",
           "writing": "architecture.FileWriting",
           "paths": "architecture.Paths",
           "terminal": "architecture.Terminal",
@@ -2669,6 +2691,7 @@
           "assembly": "engine.Assembly",
           "assembler": "commands.Assembler",
           "sdlc": "shipping.SdlcEvidence",
+          "sealing": "commands.EvidenceSealing",
           "runPlan": "shipping.ShipmentRunPlan",
           "holds": "(function)",
           "bundler": "architecture.Bundler",
@@ -3880,7 +3903,7 @@
           "texts": "std/algebra.Texts",
           "messages": "messages.CompilerMessages",
           "fingerprints": "engine.Fingerprints",
-          "signatures": "judgment/seals.Signatures",
+          "checks": "signatures/seals.SealChecks",
           "engines": "engine.EngineFingerprint",
           "runs": "architecture.KeptRuns",
           "platform": "judgment/effects.PlatformEffects",
@@ -5270,10 +5293,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/judgment/releases/0.4.0"
+        "at": "libs/judgment/releases/0.5.0"
       }
     },
     {
@@ -5355,6 +5378,19 @@
         "joins": "library",
         "from": "path",
         "at": "libs/team/releases/0.1.0"
+      }
+    },
+    {
+      "id": "packages.SignaturesLibrary",
+      "kind": "package",
+      "title": "The signatures",
+      "fields": {
+        "owner": "trame",
+        "packageName": "signatures",
+        "version": "0.2.0",
+        "joins": "library",
+        "from": "path",
+        "at": "libs/signatures/releases/0.2.0"
       }
     },
     {
@@ -5545,7 +5581,7 @@
       "id": "platform.DiskReading",
       "kind": "implementation",
       "title": "System files, for reading",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": {
@@ -5558,7 +5594,7 @@
       "id": "platform.DiskTrees",
       "kind": "implementation",
       "title": "Trees on disk",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5576,7 +5612,7 @@
       "id": "platform.DiskWriting",
       "kind": "implementation",
       "title": "System files, for writing",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": {
@@ -5922,7 +5958,7 @@
       "id": "platform.NodeMachine",
       "kind": "binding",
       "title": "On a machine, Node.js reads, writes and runs",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.",
@@ -5963,7 +5999,7 @@
       "id": "platform.NodeProcess",
       "kind": "implementation",
       "title": "Node process",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5984,7 +6020,7 @@
       "id": "platform.NodePrograms",
       "kind": "implementation",
       "title": "Node programs",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6002,7 +6038,7 @@
       "id": "platform.NodeTerminal",
       "kind": "implementation",
       "title": "Node terminal",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6049,7 +6085,7 @@
       "id": "platform.NpmInstall",
       "kind": "implementation",
       "title": "npm installs",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6068,7 +6104,7 @@
       "id": "platform.NpmReports",
       "kind": "implementation",
       "title": "npm's reports",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6224,7 +6260,7 @@
       "id": "platform.RunsKeptOnDisk",
       "kind": "binding",
       "title": "On a machine, runs are kept on disk",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.",
@@ -6238,7 +6274,7 @@
       "id": "platform.RunsOnDisk",
       "kind": "implementation",
       "title": "Runs kept on disk",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6276,7 +6312,7 @@
       "id": "platform.SystemClock",
       "kind": "implementation",
       "title": "System clock",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6565,14 +6601,14 @@
     {
       "id": "principles.EvidenceSealed",
       "kind": "adr",
-      "title": "Evidence is sealed",
-      "status": "held",
+      "title": "Evidence is sealed as its project chooses",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
-        "context": "The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it (g72).",
-        "consequences": "A record that no longer matches its seal is an error naming it. How a runner of GitHub signs, and where a person's keys live, are other realizations of the same port, to come with D2.",
+        "context": "The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it (g72). An attribution tells it, and proves no one's identity; a person who signs their commits by key could not sign their evidence.",
+        "consequences": "A record that no longer holds its seal, or holds a key its signer never declared, is an error naming it. Trame's people declare their public keys on their actors, each their own; an agent and a runner of GitHub seal by attribution. Each merge into main checks the keys declared against those GitHub publishes (KeysAsPublished).",
         "rejected": {
-          "A key now": "where keys live is a question still open; the seal changes nothing to how a record is given",
+          "Attribution alone, a law": "how evidence is signed is a project's strategy",
           "No seal, a rule in AGENTS.md": "a rule nobody checks protects nothing"
         }
       }
@@ -6681,7 +6717,7 @@
       "id": "principles.MachineQuestionsAsAddOns",
       "kind": "adr",
       "title": "Every question of the machine is an add-on",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it: what a project needs of its machine was not the engine's to know.",
@@ -6809,7 +6845,7 @@
       "id": "principles.RunsKept",
       "kind": "adr",
       "title": "A run is kept while what it reads is as it was",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).",
@@ -8099,6 +8135,20 @@
         "fingerprint": "5facbee554138ff9",
         "language": "shared",
         "archive": "81bee72845596f1c"
+      }
+    },
+    {
+      "id": "releases.G161",
+      "kind": "release",
+      "title": "Generation 161",
+      "fields": {
+        "owner": "trame",
+        "version": "g161",
+        "date": "2026-12-10",
+        "what": "Evidence sealed by the ways a project chooses (C4): libs/signatures' extension point Signatures, chosen where the commands run (Trame: SSH signatures with the key git signs with, then attribution), each record checked by the way it names, a signature counted only by a key its signer's actor declares (the actor's new field keys)",
+        "fingerprint": "649e2f5301216eb5",
+        "language": "shared",
+        "archive": "15f948633a56e165"
       }
     },
     {
@@ -10323,7 +10373,7 @@
       "id": "sdlc.CandidateKeepsTheLaws",
       "kind": "check",
       "title": "The candidate plays the laws",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -10332,7 +10382,7 @@
       "id": "sdlc.CandidateRunsOnTheMachine",
       "kind": "check",
       "title": "The candidate runs on the machine",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -10383,7 +10433,7 @@
       "id": "sdlc.EngineCandidate",
       "kind": "artifact",
       "title": "The candidate engine",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "out/local/trame-cli.ts"
@@ -10424,7 +10474,7 @@
       "id": "sdlc.GraphPage",
       "kind": "artifact",
       "title": "The graph page",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "trame-page.html",
@@ -10446,7 +10496,7 @@
       "id": "sdlc.GraphPageOpens",
       "kind": "check",
       "title": "The graph page opens",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -10511,6 +10561,15 @@
       }
     },
     {
+      "id": "sdlc.KeysAsPublished",
+      "kind": "check",
+      "title": "The keys our people declare are those GitHub publishes",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
       "id": "sdlc.LanguageServed",
       "kind": "obligation",
       "title": "The language serves what it says",
@@ -10522,7 +10581,7 @@
       "id": "sdlc.MachineAsked",
       "kind": "check",
       "title": "The machine has what Trame needs",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "command": "doctor"
@@ -10547,6 +10606,7 @@
             "documents",
             "judgment",
             "access",
+            "signatures",
             "reservations",
             "poselia"
           ],
@@ -10761,7 +10821,7 @@
       "id": "sdlc.OurMachineSettings",
       "kind": "function",
       "title": "What the machine runs, for Trame",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -10930,7 +10990,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -11024,6 +11084,11 @@
             "runners": "RunnersWritten"
           },
           {
+            "name": "signatures",
+            "dir": "libs/signatures",
+            "runners": "RunnersWritten"
+          },
+          {
             "name": "geometry",
             "dir": "libs/geometry"
           },
@@ -11102,7 +11167,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -11228,6 +11293,7 @@
             "libs/commands",
             "libs/documents",
             "libs/access",
+            "libs/signatures",
             "examples/reservations",
             "apps/poselia"
           ]
@@ -11277,7 +11343,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
@@ -11322,10 +11388,28 @@
       "id": "sdlc.WhatTheMachineMustHave",
       "kind": "binding",
       "title": "What the machine must also have",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it; the pull requests and the propagation need Git, and the engine's loader Node 22."
+      }
+    },
+    {
+      "id": "shipping.EveryWayChecked",
+      "kind": "binding",
+      "title": "Every way, checked",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "shipping.GitsKeyAtHand",
+      "kind": "binding",
+      "title": "The key git signs with",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
       }
     },
     {
@@ -11342,7 +11426,6 @@
           "paths": "architecture.Paths",
           "encodings": "std/system.NodeEncodings",
           "json": "std/text.JsonFormatting",
-          "signatures": "judgment/seals.Signatures",
           "counts": "std/algebra.Counts",
           "messages": "messages.CommandMessages"
         },
@@ -11364,6 +11447,35 @@
         "rejected": {
           "In the SDLC's file": "a measure of each node at each run would outweigh the rest, and the page carries that file's history"
         }
+      }
+    },
+    {
+      "id": "shipping.NoKeyInTheScenarios",
+      "kind": "binding",
+      "title": "No key, in the scenarios",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "shipping.OurKeysOnGitHub",
+      "kind": "binding",
+      "title": "Our keys, read on GitHub",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "context": "The repository's people are known on GitHub, which publishes the SSH keys each one signs with: a key declared on an actor is one of them."
+      }
+    },
+    {
+      "id": "shipping.OurWaysOfSealing",
+      "kind": "binding",
+      "title": "Trame's ways of sealing",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A person who signs their commits with an SSH key signs their evidence with it; an agent or a runner holds no durable key."
       }
     },
     {
@@ -11417,8 +11529,7 @@
           "sha256": "std/algorithms.Sha256",
           "encodings": "std/system.NodeEncodings",
           "json": "std/text.JsonFormatting",
-          "fingerprints": "engine.Fingerprints",
-          "signatures": "judgment/seals.Signatures"
+          "fingerprints": "engine.Fingerprints"
         },
         "body": {
           "file": "./code/commands/sdlc-evidence.ts",
@@ -11427,18 +11538,12 @@
       }
     },
     {
-      "id": "shipping.SealedByAttribution",
+      "id": "shipping.SealedInTheScenarios",
       "kind": "binding",
-      "title": "Evidence sealed by attribution",
+      "title": "The ways of sealing, in the scenarios",
       "status": "held",
       "fields": {
-        "owner": "trame",
-        "context": "The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it, and AGENTS.md could only ask not to.",
-        "consequences": "Each record carries its seal; the compiler counts a record only while its seal matches, and says which one does not. A signature with a key is another realization of the same port, chosen here.",
-        "rejected": {
-          "A key now": "where keys live is a question still open; the seal changes nothing to how a record is given",
-          "No seal, a rule in AGENTS.md": "a rule nobody checks protects nothing"
-        }
+        "owner": "trame"
       }
     },
     {
@@ -14657,6 +14762,11 @@
     },
     {
       "from": "command-scenarios.ShipmentsRun",
+      "to": "commands.EvidenceSealing",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.ShipmentsRun",
       "to": "engine.ShipmentPipeline",
       "kind": "verifies"
     },
@@ -15556,6 +15666,21 @@
       "kind": "deps"
     },
     {
+      "from": "commands.EvidenceSealing",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.EvidenceSealing",
+      "to": "commands.AddOns",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.EvidenceSealing",
+      "to": "messages.CommandMessages",
+      "kind": "deps"
+    },
+    {
       "from": "commands.ExampleRewriting",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -15962,6 +16087,11 @@
     },
     {
       "from": "commands.ProjectActs",
+      "to": "commands.EvidenceSealing",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.ProjectActs",
       "to": "architecture.Paths",
       "kind": "deps"
     },
@@ -16088,6 +16218,11 @@
     {
       "from": "commands.RecordEvidence",
       "to": "shipping.SdlcEvidence",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.RecordEvidence",
+      "to": "commands.EvidenceSealing",
       "kind": "deps"
     },
     {
@@ -16363,6 +16498,11 @@
     {
       "from": "commands.Ship",
       "to": "shipping.SdlcEvidence",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Ship",
+      "to": "commands.EvidenceSealing",
       "kind": "deps"
     },
     {
@@ -18436,6 +18576,11 @@
       "kind": "serves"
     },
     {
+      "from": "packages.SignaturesLibrary",
+      "to": "product.SingleSource",
+      "kind": "serves"
+    },
+    {
       "from": "packages.StandardLibrary",
       "to": "product.SingleSource",
       "kind": "serves"
@@ -19487,7 +19632,32 @@
     },
     {
       "from": "principles.EvidenceSealed",
-      "to": "shipping.SealedByAttribution",
+      "to": "shipping.OurWaysOfSealing",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.EvidenceSealed",
+      "to": "shipping.SealedInTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.EvidenceSealed",
+      "to": "shipping.EveryWayChecked",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.EvidenceSealed",
+      "to": "shipping.GitsKeyAtHand",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.EvidenceSealed",
+      "to": "shipping.NoKeyInTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.EvidenceSealed",
+      "to": "shipping.OurKeysOnGitHub",
       "kind": "appliedBy"
     },
     {
@@ -20868,6 +21038,16 @@
     {
       "from": "releases.G160",
       "to": "releases.G159",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G161",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G161",
+      "to": "releases.G160",
       "kind": "assembledBy"
     },
     {
@@ -22907,6 +23087,11 @@
     },
     {
       "from": "sdlc.IntoMain",
+      "to": "sdlc.KeysAsPublished",
+      "kind": "requires"
+    },
+    {
+      "from": "sdlc.IntoMain",
       "to": "architecture.Local",
       "kind": "environment"
     },
@@ -22914,6 +23099,11 @@
       "from": "sdlc.IntoMain",
       "to": "sdlc.MergeMode",
       "kind": "policy"
+    },
+    {
+      "from": "sdlc.KeysAsPublished",
+      "to": "sdlc.Maintainers",
+      "kind": "by"
     },
     {
       "from": "sdlc.LanguageServed",
@@ -23621,6 +23811,31 @@
       "kind": "environments"
     },
     {
+      "from": "shipping.EveryWayChecked",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "shipping.EveryWayChecked",
+      "to": "architecture.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "shipping.EveryWayChecked",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "shipping.GitsKeyAtHand",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "shipping.GitsKeyAtHand",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
       "from": "shipping.MeasureRecording",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -23649,6 +23864,36 @@
       "from": "shipping.MeasureRecording",
       "to": "messages.CommandMessages",
       "kind": "deps"
+    },
+    {
+      "from": "shipping.NoKeyInTheScenarios",
+      "to": "architecture.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "shipping.NoKeyInTheScenarios",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "shipping.OurKeysOnGitHub",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "shipping.OurKeysOnGitHub",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "shipping.OurWaysOfSealing",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "shipping.OurWaysOfSealing",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
     },
     {
       "from": "shipping.ProgramPerson",
@@ -23696,17 +23941,12 @@
       "kind": "deps"
     },
     {
-      "from": "shipping.SealedByAttribution",
-      "to": "architecture.Local",
-      "kind": "environments"
-    },
-    {
-      "from": "shipping.SealedByAttribution",
+      "from": "shipping.SealedInTheScenarios",
       "to": "architecture.Test",
       "kind": "environments"
     },
     {
-      "from": "shipping.SealedByAttribution",
+      "from": "shipping.SealedInTheScenarios",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
     },

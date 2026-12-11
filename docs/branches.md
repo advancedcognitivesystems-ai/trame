@@ -27,9 +27,9 @@ The kinds whose bodies are the product's code, which scenarios verify: an entry 
 
 Decides 3 branches of the code:
 
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1015`, Rule, `!ownCode(n)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1198`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1380`, Rule, `!ownCode(n) || !g.from(g.view(n)).in(EdgeName.verifies).where((v) => v.kind === KindName.scenario).exists()`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1039`, Rule, `!ownCode(n)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1222`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1404`, Rule, `!ownCode(n) || !g.from(g.view(n)).in(EdgeName.verifies).where((v) => v.kind === KindName.scenario).exists()`
 
 - Decided by: trame
 - Rejected: Every body, a scenario's branches are what verifies the code, a catalog's choose words: neither is a way of doing of the product

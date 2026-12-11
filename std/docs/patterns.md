@@ -45,13 +45,12 @@ A choice that follows it has realizations that touch the platform (implementatio
 | [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine) | has the shape |
 | [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead) | has the shape |
 | [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead) | has the shape |
-| [Sealed by attribution](../.trame/judgment/docs/scenarios.md#SealedInTheScenarios) | has the shape |
 | [Read by the engine that builds](scenarios.md#ReadInTheEngine) | has the shape |
 | [Waiting on the machine](scenarios.md#WaitingAsAPersonWould) | has the shape |
 
 - Maintained by: trame
 - Serves: [Known designs, named](product.md#KnownDesigns)
-- Followed by: [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead), [Sealed by attribution](../.trame/judgment/docs/scenarios.md#SealedInTheScenarios), [Read by the engine that builds](scenarios.md#ReadInTheEngine), [Waiting on the machine](scenarios.md#WaitingAsAPersonWould)
+- Followed by: [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead), [Read by the engine that builds](scenarios.md#ReadInTheEngine), [Waiting on the machine](scenarios.md#WaitingAsAPersonWould)
 
 <a id="Bridge"></a>
 

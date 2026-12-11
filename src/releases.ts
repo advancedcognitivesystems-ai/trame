@@ -2391,3 +2391,18 @@ export const G160 = release({
   archive: "81bee72845596f1c",
   assembledBy: G159,
 })
+
+/**
+ * Generation 161
+ */
+export const G161 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g161",
+  date: "2026-12-10",
+  what: "Evidence sealed by the ways a project chooses (C4): libs/signatures' extension point Signatures, chosen where the commands run (Trame: SSH signatures with the key git signs with, then attribution), each record checked by the way it names, a signature counted only by a key its signer's actor declares (the actor's new field keys)",
+  fingerprint: "649e2f5301216eb5",
+  language: "shared",
+  archive: "15f948633a56e165",
+  assembledBy: G160,
+})

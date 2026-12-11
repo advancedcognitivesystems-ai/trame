@@ -12,7 +12,7 @@
 | warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: l.startsWith(importKeyword) && l.includes(spec) (src/code/platform/in-place-sources.ts:21, never the way not written) | [Amendments in place](#InPlaceSources) | to be assigned |  |
 | warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: at (src/code/platform/local-paths.ts:14, never the way at line 14) | [Packages by their local path](#LocalPaths) | to be assigned |  |
 | warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: !reading.existsSync(at) (src/code/platform/local-registry.ts:25, never the way not written) | [Packages from the local registry](#LocalRegistry) | to be assigned |  |
-| warning | `branch-untested` | 9 branches the scenarios do not run each way: play the case that takes the way left: !gone(path) (src/code/platform/memory-files.ts:32, never the way not written), !gone(join(dir, f)) (src/code/platform/memory-files.ts:42, never the way not written), sequences.head(relative(dir, f).split(sep)) (src/code/platform/memory-files.ts:67, never the way at line 67), !gone(path) (src/code/platform/memory-files.ts:71, never the way not written), under(path, w.path) (src/code/platform/memory-files.ts:84, never the way not written), text === empty (src/code/platform/memory-files.ts:89, never run), !isDirectory(x) && !isDirectory(y) (src/code/platform/memory-files.ts:156, never the way at line 156), read(x) === read(y) (src/code/platform/memory-files.ts:156, never run), exists(path) (src/code/platform/memory-files.ts:158, never the way at line 158) | [Files in memory, over the disk](#MemoryFiles) | to be assigned |  |
+| warning | `branch-untested` | 8 branches the scenarios do not run each way: play the case that takes the way left: !gone(path) (src/code/platform/memory-files.ts:32, never the way not written), !gone(join(dir, f)) (src/code/platform/memory-files.ts:42, never the way not written), !gone(path) (src/code/platform/memory-files.ts:71, never the way not written), under(path, w.path) (src/code/platform/memory-files.ts:84, never the way not written), text === empty (src/code/platform/memory-files.ts:89, never run), !isDirectory(x) && !isDirectory(y) (src/code/platform/memory-files.ts:156, never the way at line 156), read(x) === read(y) (src/code/platform/memory-files.ts:156, never run), exists(path) (src/code/platform/memory-files.ts:158, never the way at line 158) | [Files in memory, over the disk](#MemoryFiles) | to be assigned |  |
 | warning | `branch-untested` | 6 branches the scenarios do not run each way: play the case that takes the way left: r.trigger.type === TriggerType.command (src/code/platform/command-line.ts:14, never the way not written), own && (kept.includes(name) \|\| !fallback) (src/code/platform/command-line.ts:20, never the way at line 21), response.status === undefined (src/code/platform/command-line.ts:22, never run), own && asked.status === undefined (src/code/platform/command-line.ts:30, never the way at line 31), response.status === undefined (src/code/platform/command-line.ts:32, never run), asked.status === undefined (src/code/platform/command-line.ts:34, never the way at line 34) | [Command line](#NodeCommandLine) | to be assigned |  |
 | warning | `branch-untested` | 5 branches the scenarios do not run each way: play the case that takes the way left: name.startsWith(before) (src/code/platform/tsx-loader.ts:20, never the way not written), dir === d (src/code/platform/tsx-loader.ts:36, never the way not written), parentURL === undefined (src/code/platform/tsx-loader.ts:46, never the way at line 46), existsSync(dir) (src/code/platform/tsx-loader.ts:54, never the way at line 54), existsSync(dir) (src/code/platform/tsx-loader.ts:56, never the way at line 56) | [tsx loader](#TsxLoader) | to be assigned |  |
 | warning | `branch-untested` | 12 branches the scenarios do not run each way: play the case that takes the way left: !map (src/code/platform/v8-coverage.ts:107, never the way not written), !sourceMap (src/code/platform/v8-coverage.ts:109, never the way not written), m.sourceLine === p.line (src/code/platform/v8-coverage.ts:122, never the way not written), found (src/code/platform/v8-coverage.ts:123, never the way not written), !isAbsolute(p.file) (src/code/platform/v8-coverage.ts:133, never the way not written), byUrl.get(url) (src/code/platform/v8-coverage.ts:135, never the way not written), byUrl.get(script.url) (src/code/platform/v8-coverage.ts:138, never the way not written), counts.isEmpty(asked) (src/code/platform/v8-coverage.ts:139, never the way not written), offset === undefined (src/code/platform/v8-coverage.ts:144, never the way not written), b.startOffset <= offset (src/code/platform/v8-coverage.ts:145, never the way not written), m.counts[i] (src/code/platform/v8-coverage.ts:147, never the way not written), sequences.head(holding)?.count (src/code/platform/v8-coverage.ts:147, never the way not written) | [V8's coverage](#V8Coverage) | to be assigned |  |
@@ -253,12 +253,16 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.4.0/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.4.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.4.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.5.0/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.5.0/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.5.0/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.5.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -344,7 +348,7 @@ The scenarios ask no registry: no package is reported on.
 
 ### System files, for reading
 
-`DiskReading` · `src/platform.ts:76` · status: **unknown**
+`DiskReading` · `src/platform.ts:76` · status: **held**
 
 - Owner: trame
 - Body: `./code/platform/disk-reading.ts` (typescript)
@@ -356,7 +360,7 @@ The scenarios ask no registry: no package is reported on.
 
 ### Trees on disk
 
-`DiskTrees` · `src/platform.ts:193` · status: **unknown**
+`DiskTrees` · `src/platform.ts:193` · status: **held**
 
 Copies, links and removes with Node's file system; compares with GNU diff.
 
@@ -375,7 +379,7 @@ Copies, links and removes with Node's file system; compares with GNU diff.
 
 ### System files, for writing
 
-`DiskWriting` · `src/platform.ts:165` · status: **unknown**
+`DiskWriting` · `src/platform.ts:165` · status: **held**
 
 - Owner: trame
 - Body: `./code/platform/disk-writing.ts` (typescript)
@@ -477,7 +481,7 @@ What the engine writes stays in memory and is read back first; the disk undernea
 - Data: 27
 - Answer: 1
 
-The scenarios run 20 of the 29 branches they measure each way.
+The scenarios run 21 of the 29 branches they measure each way.
 
 - Owner: trame
 - Parameters: `paths` ← [Paths](architecture.md#Paths) · `temporary` ← [Temporary directories in memory](#MemoryTemporary) · `diff` ← [Unified differences](../std/releases/0.46.1/docs/text.md#UnifiedDiff) · `file` ← [Text file](../std/releases/0.46.1/docs/text.md#TextFile) · `events` ← [Node.js events](../std/releases/0.46.1/docs/system.md#NodeEvents) · `encodings` ← [Node.js character encodings](../std/releases/0.46.1/docs/system.md#NodeEncodings) · `texts` ← [Texts](../std/releases/0.46.1/docs/algebra.md#Texts) · `counts` ← [Counts](../std/releases/0.46.1/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.46.1/docs/algebra.md#Sequences) · `values` ← [Types of values](../std/releases/0.46.1/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the platform](messages.md#PlatformMessages)
@@ -539,7 +543,7 @@ The scenarios run 4 of the 10 branches they measure each way.
 
 ### Node process
 
-`NodeProcess` · `src/platform.ts:173` · status: **unknown**
+`NodeProcess` · `src/platform.ts:173` · status: **held**
 
 6 branches:
 
@@ -557,7 +561,7 @@ The scenarios run 4 of the 10 branches they measure each way.
 
 ### Node programs
 
-`NodePrograms` · `src/platform.ts:183` · status: **unknown**
+`NodePrograms` · `src/platform.ts:183` · status: **held**
 
 Another engine, run with the same loader; what it prints on its standard output is read, its errors reach the terminal.
 
@@ -576,7 +580,7 @@ Another engine, run with the same loader; what it prints on its standard output 
 
 ### Node terminal
 
-`NodeTerminal` · `src/platform.ts:202` · status: **unknown**
+`NodeTerminal` · `src/platform.ts:202` · status: **held**
 
 2 branches:
 
@@ -609,7 +613,7 @@ The scenarios install nothing: an installation asked succeeds and writes, in mem
 
 ### npm installs
 
-`NpmInstall` · `src/platform.ts:135` · status: **unknown**
+`NpmInstall` · `src/platform.ts:135` · status: **held**
 
 The packages a project's manifest names, installed by npm's command line in the project's directory, which writes what it installed into the lockfile; without the registry's audit, which trame audit asks.
 
@@ -628,7 +632,7 @@ The packages a project's manifest names, installed by npm's command line in the 
 
 ### npm's reports
 
-`NpmReports` · `src/platform.ts:145` · status: **unknown**
+`NpmReports` · `src/platform.ts:145` · status: **held**
 
 The registry's reports on the packages a project installs, asked of npm's command line.
 
@@ -712,7 +716,7 @@ One map for the whole process, by keys that already tell the projects and the st
 
 ### Runs kept on disk
 
-`RunsOnDisk` · `src/platform.ts:354` · status: **unknown**
+`RunsOnDisk` · `src/platform.ts:354` · status: **held**
 
 Under the project's library links, one directory per engine (found from where its code is), one file per run: the next build, the assembly after a build and the generation that builds the same graph again find what was played.
 
@@ -734,7 +738,7 @@ Under the project's library links, one directory per engine (found from where it
 
 ### System clock
 
-`SystemClock` · `src/platform.ts:211` · status: **unknown**
+`SystemClock` · `src/platform.ts:211` · status: **held**
 
 1 branch:
 
@@ -1053,7 +1057,7 @@ Context:
 
 ### On a machine, Node.js reads, writes and runs
 
-`NodeMachine` · `src/platform.ts:379` · status: **unknown**
+`NodeMachine` · `src/platform.ts:379` · status: **held**
 
 On the machine where trame is started, Node.js reads and writes the files, copies and compares trees, starts processes and other engines, serves HTTP, shows the terminal and gives the time.
 
@@ -1209,7 +1213,7 @@ Consequences: What a scenario of a scenario's project played is found again in t
 
 ### On a machine, runs are kept on disk
 
-`RunsKeptOnDisk` · `src/platform.ts:446` · status: **unknown**
+`RunsKeptOnDisk` · `src/platform.ts:446` · status: **held**
 
 In [Local](architecture.md#Local):
 

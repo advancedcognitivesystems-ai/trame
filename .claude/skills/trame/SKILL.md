@@ -120,7 +120,8 @@ on a decision's word in a body.
   its environment of a browser, with an ADR that adopts the libraries' decisions; `trame init` writes them
   (`src/taken.ts`). A composition is a choice that names no environment: what it chooses is judged on it. A command of
   the project named like a view is asked first; `trame view <name>` asks the view.
-- What judges is `libs/judgment` (`#judgment/*`, P4): obligations, rules, `Hardening`, effects, the seal. A body's
+- What judges is `libs/judgment` (`#judgment/*`, P4): obligations, rules, `Hardening`, effects; how evidence is sealed is
+  `libs/signatures` (`#signatures/*`, C4, g161), a project's choice. A body's
   contract (g144): each `language` says how its driver answers each check every body owes (`answers`); what it leaves
   unanswered warns on each of its bodies (`check-unanswered`), an answer the engine cannot keep is an error; a TypeScript
   dependency passed and never used is warned. YAML and Bash are std's languages: what ci's writers write is read back.
@@ -224,7 +225,9 @@ How a version becomes available is declared in the graph, with the kinds `role`,
   where it ships; what it carries) is the code as it is, a check while its artefacts do and its program is the one that
   ran. After changing that code, ship again; evidence recorded before g70 has no code and is taken as stale.
 - **Evidence is sealed and names its engine** (g72, g73): each record `trame ship` or `trame evidence` writes carries a
-  seal; a record changed by hand is not counted, and is an error naming it. What a program of the engine builds or
+  seal and the way that made it, by the ways the project chooses (libs/signatures' `Signatures`, C4, g161: an SSH
+  signature with the key git signs with when the person's actor declares it in `keys`, attribution otherwise); a record
+  changed by hand, or signed by a key nobody declares, is not counted, and is an error naming it. What a program of the engine builds or
   checks names that engine by the fingerprint of its code (`engine.json` in each generation): it holds while the
   project pins that engine, so after moving a project to another generation, ship again. `trame ship` judges what it
   just built by the engine that built it; a build judges by the engine the project pins.

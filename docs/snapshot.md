@@ -325,7 +325,7 @@ Function · `TwoWays` · **held**
 
 ### Trame's page, assembled
 
-Architecture decision · `OurPageAssembled` · **unknown**
+Architecture decision · `OurPageAssembled` · **held**
 
 - Decided by: trame
 - Context: The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.
@@ -336,7 +336,7 @@ Architecture decision · `OurPageAssembled` · **unknown**
 
 ### The browser runs the page
 
-Technical choice · `TheBrowserRunsThePage` · **unknown**
+Technical choice · `TheBrowserRunsThePage` · **held**
 
 - Decided by: trame
 - Context: The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere.
@@ -483,7 +483,7 @@ Decision · `ViewSamples`
 Scenario · `AdoptionRecorded` · **held**
 
 - Owner: trame
-- Parameters: { evidence: commands.RecordEvidence, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, records: shipping.ShippingRecords, samples: command-scenarios.AdoptionSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, signatures: judgment/seals.Signatures, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Parameters: { evidence: commands.RecordEvidence, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, records: shipping.ShippingRecords, samples: command-scenarios.AdoptionSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, checks: signatures/seals.SealChecks, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
 - Verifies: Record evidence, Evidence given
 - In: Test
 - Depends on: Record evidence, Write log, Process, Paths, Project layout, Where the SDLC's evidence is kept, What an adoption is checked with, Trame's commands, Messages of the scenarios
@@ -573,7 +573,7 @@ Scenario · `EngineApiGiven` · **held**
 Scenario · `EvidenceBroughtBack` · **held**
 
 - Owner: trame
-- Parameters: { bringing: commands.EvidenceBringing, sdlc: shipping.SdlcEvidence, writing: architecture.FileWriting, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, signatures: judgment/seals.Signatures, clock: architecture.Clock, samples: command-scenarios.AdoptionSamples, projects: command-scenarios.ProjectSamples, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Parameters: { bringing: commands.EvidenceBringing, sdlc: shipping.SdlcEvidence, writing: architecture.FileWriting, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, ways: signatures/seals.Signatures, checks: signatures/seals.SealChecks, clock: architecture.Clock, samples: command-scenarios.AdoptionSamples, projects: command-scenarios.ProjectSamples, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
 - Verifies: Evidence brought back, Evidence of the SDLC
 - In: Test
 - Depends on: Evidence brought back, Evidence of the SDLC, File writing, Process, Paths, Project layout, Clock, What an adoption is checked with, What the scenarios ask of those projects, Messages of the scenarios
@@ -583,7 +583,7 @@ Scenario · `EvidenceBroughtBack` · **held**
 Scenario · `EvidenceForSomeone` · **held**
 
 - Owner: trame
-- Parameters: { evidence: commands.RecordEvidence, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, records: shipping.ShippingRecords, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, signatures: judgment/seals.Signatures, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Parameters: { evidence: commands.RecordEvidence, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, records: shipping.ShippingRecords, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, checks: signatures/seals.SealChecks, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
 - Verifies: Record evidence, Evidence given
 - In: Test
 - Depends on: Record evidence, Write log, Process, Paths, Project layout, Where the SDLC's evidence is kept, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios
@@ -663,7 +663,7 @@ Scenario · `ManifestWritten` · **held**
 Scenario · `MeasuredOnDemand` · **held**
 
 - Owner: trame
-- Parameters: { measure: commands.Measure, preparation: commands.Preparation, acts: commands.ProjectActs, place: architecture.AmendmentPlace, terminalLog: architecture.TerminalLog, processLog: architecture.ProcessLog, writing: architecture.FileWriting, reading: architecture.FileReading, paths: architecture.Paths, layout: conventions.Layout, records: shipping.MeasureRecords, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, samples: command-scenarios.MeasureSamples, signatures: judgment/seals.Signatures, encodings: std/system.NodeEncodings, texts: std/algebra.Texts, values: std/algebra.ValueTypes, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Parameters: { measure: commands.Measure, preparation: commands.Preparation, acts: commands.ProjectActs, place: architecture.AmendmentPlace, terminalLog: architecture.TerminalLog, processLog: architecture.ProcessLog, writing: architecture.FileWriting, reading: architecture.FileReading, paths: architecture.Paths, layout: conventions.Layout, records: shipping.MeasureRecords, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, samples: command-scenarios.MeasureSamples, checks: signatures/seals.SealChecks, encodings: std/system.NodeEncodings, texts: std/algebra.Texts, values: std/algebra.ValueTypes, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
 - Verifies: Measure what the scenarios run, Preparation, A measure in a fresh process, The engine started again, A measure recorded, What a person may do to a project, through the API, Compiler
 - In: Test
 - Depends on: Measure what the scenarios run, Preparation, What a person may do to a project, through the API, Where an amendment goes, Terminal log, Process log, File writing, File reading, Paths, Project layout, Where measures are kept, Trame's commands, Who a measure is recorded for, Messages of the scenarios
@@ -773,8 +773,8 @@ Scenario · `RegistryFilled` · **held**
 Scenario · `ShipmentsRun` · **held**
 
 - Owner: trame
-- Parameters: { ship: commands.Ship, evidence: commands.RecordEvidence, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, terminalLog: architecture.TerminalLog, currentProcess: architecture.Process, paths: architecture.Paths, trees: architecture.FileTrees, signatures: judgment/seals.Signatures, writing: architecture.FileWriting, compiler: engine.Compiler, clock: architecture.Clock, compilerMessages: messages.CompilerMessages, layout: conventions.Layout, records: shipping.ShippingRecords, projects: command-scenarios.ScenarioProjects, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, texts: std/algebra.Texts, counts: std/algebra.Counts, values: std/algebra.ValueTypes, messages: messages.ScenarioMessages }
-- Verifies: Ship, Record evidence, Evidence given, Evidence of the SDLC, A shipment's pipeline, The plan of a run elsewhere, SHA-256 hashes, The fingerprint of an engine
+- Parameters: { ship: commands.Ship, evidence: commands.RecordEvidence, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, terminalLog: architecture.TerminalLog, currentProcess: architecture.Process, paths: architecture.Paths, trees: architecture.FileTrees, checks: signatures/seals.SealChecks, writing: architecture.FileWriting, compiler: engine.Compiler, clock: architecture.Clock, compilerMessages: messages.CompilerMessages, layout: conventions.Layout, records: shipping.ShippingRecords, projects: command-scenarios.ScenarioProjects, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, texts: std/algebra.Texts, counts: std/algebra.Counts, values: std/algebra.ValueTypes, messages: messages.ScenarioMessages }
+- Verifies: Ship, Record evidence, Evidence given, Evidence of the SDLC, How the evidence a command writes is sealed, A shipment's pipeline, The plan of a run elsewhere, SHA-256 hashes, The fingerprint of an engine
 - In: Test
 - Depends on: Ship, Record evidence, Process log, Write log, Terminal log, Process, Paths, File trees, File writing, Compiler, Clock, Messages of the compiler, Project layout, Where the SDLC's evidence is kept, The projects of the repository the scenarios enter, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios
 
@@ -853,7 +853,7 @@ Function · `Assembler` · **held**
 Function · `EvidenceBringing` · **held**
 
 - Owner: trame
-- Parameters: { sdlc: shipping.SdlcEvidence, reading: architecture.FileReading, paths: architecture.Paths, encodings: std/system.NodeEncodings, signatures: judgment/seals.Signatures, values: std/algebra.ValueTypes, messages: messages.CommandMessages }
+- Parameters: { sdlc: shipping.SdlcEvidence, reading: architecture.FileReading, paths: architecture.Paths, encodings: std/system.NodeEncodings, checks: signatures/seals.SealChecks, values: std/algebra.ValueTypes, messages: messages.CommandMessages }
 - Serves: Ship only what holds
 - Depends on: Evidence of the SDLC, File reading, Paths, Messages of the commands
 
@@ -865,6 +865,15 @@ Function · `EvidenceGiving` · **held**
 - Parameters: { line: conventions.TrameCommands, sdlc: shipping.SdlcEvidence, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, messages: messages.CommandMessages }
 - Serves: Ship only what holds
 - Depends on: Trame's commands, Evidence of the SDLC, Messages of the commands
+
+### How the evidence a command writes is sealed
+
+Function · `EvidenceSealing` · **held**
+
+- Owner: trame
+- Parameters: { ways: signatures/seals.Signatures, addOns: commands.AddOns, values: std/algebra.ValueTypes, messages: messages.CommandMessages }
+- Serves: A specification that runs
+- Depends on: The add-ons of a command the engine keeps, Messages of the commands
 
 ### Rewriting an example
 
@@ -889,9 +898,9 @@ Function · `Preparation` · **held**
 Function · `ProjectActs` · **held**
 
 - Owner: trame
-- Parameters: { amending: commands.Amending, giving: commands.EvidenceGiving, bringing: commands.EvidenceBringing, sdlc: shipping.SdlcEvidence, measures: shipping.MeasureRecording, paths: architecture.Paths, values: std/algebra.ValueTypes, file: std/text.TextFile }
+- Parameters: { amending: commands.Amending, giving: commands.EvidenceGiving, bringing: commands.EvidenceBringing, sdlc: shipping.SdlcEvidence, measures: shipping.MeasureRecording, sealing: commands.EvidenceSealing, paths: architecture.Paths, values: std/algebra.ValueTypes, file: std/text.TextFile }
 - Serves: A specification that runs
-- Depends on: An amendment prepared, Evidence given, Evidence brought back, Evidence of the SDLC, A measure recorded, Paths
+- Depends on: An amendment prepared, Evidence given, Evidence brought back, Evidence of the SDLC, A measure recorded, How the evidence a command writes is sealed, Paths
 
 ### The project's commands
 
@@ -1075,10 +1084,10 @@ Entry point · `RecordEvidence` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: evidence }
-- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, giving: commands.EvidenceGiving, sdlc: shipping.SdlcEvidence, writing: architecture.FileWriting, paths: architecture.Paths, terminal: architecture.Terminal, messages: messages.CommandMessages }
+- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, giving: commands.EvidenceGiving, sdlc: shipping.SdlcEvidence, sealing: commands.EvidenceSealing, writing: architecture.FileWriting, paths: architecture.Paths, terminal: architecture.Terminal, messages: messages.CommandMessages }
 - Serves: Ship only what holds
 - Part of: Trame on the command line
-- Depends on: Trame's commands, Preparation, Evidence given, Evidence of the SDLC, File writing, Paths, Terminal, Messages of the commands
+- Depends on: Trame's commands, Preparation, Evidence given, Evidence of the SDLC, How the evidence a command writes is sealed, File writing, Paths, Terminal, Messages of the commands
 
 ### Fill the registry
 
@@ -1119,10 +1128,10 @@ Entry point · `Ship` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: ship }
-- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, deliver: commands.Deliver, assembly: engine.Assembly, assembler: commands.Assembler, sdlc: shipping.SdlcEvidence, runPlan: shipping.ShipmentRunPlan, holds: (rule), bundler: architecture.Bundler, led: delivery.NamesLed, programBundle: shipping.ProgramBundle, currentProcess: architecture.Process, projectCommands: commands.ProjectCommands, events: std/system.NodeEvents, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, terminal: architecture.Terminal, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, engines: engine.EngineFingerprint, messages: messages.CommandMessages, page: commands.ProjectPage, reader: syntax.SyntaxReader, gnu: std/text.GnuPositions, person: shipping.ProgramPerson, acts: commands.ProjectActs, place: architecture.AmendmentPlace }
+- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, deliver: commands.Deliver, assembly: engine.Assembly, assembler: commands.Assembler, sdlc: shipping.SdlcEvidence, sealing: commands.EvidenceSealing, runPlan: shipping.ShipmentRunPlan, holds: (rule), bundler: architecture.Bundler, led: delivery.NamesLed, programBundle: shipping.ProgramBundle, currentProcess: architecture.Process, projectCommands: commands.ProjectCommands, events: std/system.NodeEvents, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, terminal: architecture.Terminal, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, engines: engine.EngineFingerprint, messages: messages.CommandMessages, page: commands.ProjectPage, reader: syntax.SyntaxReader, gnu: std/text.GnuPositions, person: shipping.ProgramPerson, acts: commands.ProjectActs, place: architecture.AmendmentPlace }
 - Serves: Ship only what holds
 - Part of: Trame on the command line
-- Depends on: Trame's commands, Preparation, Deliver, Assembly, Assembler, Evidence of the SDLC, The plan of a run elsewhere, Ship only what holds, Bundler, The names a bundle is led by, The fingerprint of a program, Process, The project's commands, File reading, File writing, Paths, Terminal, The fingerprint of an engine, Messages of the commands, The project's page, Syntax reader, Who a program is given, What a person may do to a project, through the API, Where an amendment goes
+- Depends on: Trame's commands, Preparation, Deliver, Assembly, Assembler, Evidence of the SDLC, How the evidence a command writes is sealed, The plan of a run elsewhere, Ship only what holds, Bundler, The names a bundle is led by, The fingerprint of a program, Process, The project's commands, File reading, File writing, Paths, Terminal, The fingerprint of an engine, Messages of the commands, The project's page, Syntax reader, Who a program is given, What a person may do to a project, through the API, Where an amendment goes
 
 ### Test the laws
 
@@ -1531,7 +1540,7 @@ Function · `CompilationApi` · **held**
 Function · `Compiler` · **held**
 
 - Owner: trame
-- Parameters: { encodings: std/system.NodeEncodings, specifiers: std/system.NodeModuleSpecifiers, values: std/algebra.ValueTypes, layout: conventions.Layout, severityOrder: (rule), cycles: engine.Cycles, references: engine.References, positions: engine.Positions, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, analysis: engine.StaticAnalysis, project: engine.Project, graph: engine.GraphApi, wiring: engine.Wiring, drivers: languages.Drivers, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, fingerprints: engine.Fingerprints, signatures: judgment/seals.Signatures, engines: engine.EngineFingerprint, runs: architecture.KeptRuns, platform: judgment/effects.PlatformEffects, names: conventions.LanguageNames, packages: std/tooling.PackageSources, judged: engine.JudgedHarder, answeredByQueries: syntax.AnsweredByQueries, analyses: syntax.AnalysesOfTheEngine, captures: syntax.Captures, classing: branches.BranchClassing, code: branches.BranchesOfCode, coverage: architecture.CodeCoverage }
+- Parameters: { encodings: std/system.NodeEncodings, specifiers: std/system.NodeModuleSpecifiers, values: std/algebra.ValueTypes, layout: conventions.Layout, severityOrder: (rule), cycles: engine.Cycles, references: engine.References, positions: engine.Positions, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, analysis: engine.StaticAnalysis, project: engine.Project, graph: engine.GraphApi, wiring: engine.Wiring, drivers: languages.Drivers, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, fingerprints: engine.Fingerprints, checks: signatures/seals.SealChecks, engines: engine.EngineFingerprint, runs: architecture.KeptRuns, platform: judgment/effects.PlatformEffects, names: conventions.LanguageNames, packages: std/tooling.PackageSources, judged: engine.JudgedHarder, answeredByQueries: syntax.AnsweredByQueries, analyses: syntax.AnalysesOfTheEngine, captures: syntax.Captures, classing: branches.BranchClassing, code: branches.BranchesOfCode, coverage: architecture.CodeCoverage }
 - Serves: A specification that runs
 - Depends on: Project layout, Sort problems by severity, Cycles, References, Positions, Module loader, File reading, Paths, Static reading, Project, Graph, Wiring, Drivers, Prelude, Messages of the compiler, Fingerprints, The fingerprint of an engine, Runs kept, The language's names, Judged harder, What a check answered by a query reads, What the engine's analyses answer, Captures, How a branch is classed, The branches of code, What the code ran
 
@@ -2238,10 +2247,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.4.0
+- Version: 0.5.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/judgment/releases/0.4.0
+- Its path: libs/judgment/releases/0.5.0
 - Serves: A single source of truth
 
 ### The questions of the machine
@@ -2278,6 +2287,18 @@ Package · `People`
 - How it joins the graph: library
 - Where it comes from: path
 - Its path: libs/team/releases/0.1.0
+- Serves: A single source of truth
+
+### The signatures
+
+Package · `SignaturesLibrary`
+
+- Owner: trame
+- Name: signatures
+- Version: 0.2.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: libs/signatures/releases/0.2.0
 - Serves: A single source of truth
 
 ### The standard library
@@ -2505,14 +2526,14 @@ Function · `StoppedClock` · **held**
 
 ### System files, for reading
 
-Implementation · `DiskReading` · **unknown**
+Implementation · `DiskReading` · **held**
 
 - Owner: trame
 - Implements: File reading
 
 ### Trees on disk
 
-Implementation · `DiskTrees` · **unknown**
+Implementation · `DiskTrees` · **held**
 
 - Owner: trame
 - Parameters: { diff: std/text.UnifiedDiff, node: std/system.NodeCli, events: std/system.NodeEvents }
@@ -2520,7 +2541,7 @@ Implementation · `DiskTrees` · **unknown**
 
 ### System files, for writing
 
-Implementation · `DiskWriting` · **unknown**
+Implementation · `DiskWriting` · **held**
 
 - Owner: trame
 - Implements: File writing
@@ -2594,7 +2615,7 @@ Implementation · `NodePaths` · **held**
 
 ### Node process
 
-Implementation · `NodeProcess` · **unknown**
+Implementation · `NodeProcess` · **held**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, node: std/system.NodeCli, runner: platform.TypeScriptRunner, variables: conventions.TrameEnvironment, exit: std/system.ExitStatus, values: std/algebra.ValueTypes }
@@ -2603,7 +2624,7 @@ Implementation · `NodeProcess` · **unknown**
 
 ### Node programs
 
-Implementation · `NodePrograms` · **unknown**
+Implementation · `NodePrograms` · **held**
 
 - Owner: trame
 - Parameters: { node: std/system.NodeCli, runner: platform.TypeScriptRunner, events: std/system.NodeEvents }
@@ -2612,7 +2633,7 @@ Implementation · `NodePrograms` · **unknown**
 
 ### Node terminal
 
-Implementation · `NodeTerminal` · **unknown**
+Implementation · `NodeTerminal` · **held**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, exitStatus: std/system.ExitStatus, events: std/system.NodeEvents, posix: std/system.Posix, messages: messages.PlatformMessages }
@@ -2630,7 +2651,7 @@ Implementation · `NoInstallsInTest` · **held**
 
 ### npm installs
 
-Implementation · `NpmInstall` · **unknown**
+Implementation · `NpmInstall` · **held**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, node: std/system.NodeCli, events: std/system.NodeEvents, exitStatus: std/system.ExitStatus }
@@ -2638,7 +2659,7 @@ Implementation · `NpmInstall` · **unknown**
 
 ### npm's reports
 
-Implementation · `NpmReports` · **unknown**
+Implementation · `NpmReports` · **held**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, values: std/algebra.ValueTypes, counts: std/algebra.Counts, punctuation: documents/language.Punctuation }
@@ -2676,7 +2697,7 @@ Implementation · `RunsInTheProcess` · **held**
 
 ### Runs kept on disk
 
-Implementation · `RunsOnDisk` · **unknown**
+Implementation · `RunsOnDisk` · **held**
 
 - Owner: trame
 - Parameters: { layout: conventions.Layout, files: platform.EngineFiles, engines: engine.EngineFingerprint, scope: engine.KeptRunsScope, encodings: std/system.NodeEncodings }
@@ -2685,7 +2706,7 @@ Implementation · `RunsOnDisk` · **unknown**
 
 ### System clock
 
-Implementation · `SystemClock` · **unknown**
+Implementation · `SystemClock` · **held**
 
 - Owner: trame
 - Parameters: { iso: std/measures.Iso8601, environment: conventions.TrameEnvironment, sequences: std/algebra.Sequences }
@@ -2817,7 +2838,7 @@ Technical choice · `MeasuredByV8` · **held**
 
 ### On a machine, Node.js reads, writes and runs
 
-Technical choice · `NodeMachine` · **unknown**
+Technical choice · `NodeMachine` · **held**
 
 - Decided by: trame
 - Context: What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.
@@ -2877,7 +2898,7 @@ Technical choice · `RunsKeptInTheProcess` · **held**
 
 ### On a machine, runs are kept on disk
 
-Technical choice · `RunsKeptOnDisk` · **unknown**
+Technical choice · `RunsKeptOnDisk` · **held**
 
 - Decided by: trame
 - Context: The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.
@@ -3020,16 +3041,16 @@ Architecture decision · `EveryLiteralDeclared` · **held**
 - Serves: A single source of truth
 - Applied by: Compiler, Syntax reader
 
-### Evidence is sealed
+### Evidence is sealed as its project chooses
 
-Architecture decision · `EvidenceSealed` · **held**
+Architecture decision · `EvidenceSealed` · **unknown**
 
 - Decided by: trame
-- Context: The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it (g72).
-- Consequences: A record that no longer matches its seal is an error naming it. How a runner of GitHub signs, and where a person's keys live, are other realizations of the same port, to come with D2.
-- Rejected: A key now, where keys live is a question still open; the seal changes nothing to how a record is given; No seal, a rule in AGENTS.md, a rule nobody checks protects nothing
+- Context: The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it (g72). An attribution tells it, and proves no one's identity; a person who signs their commits by key could not sign their evidence.
+- Consequences: A record that no longer holds its seal, or holds a key its signer never declared, is an error naming it. Trame's people declare their public keys on their actors, each their own; an agent and a runner of GitHub seal by attribution. Each merge into main checks the keys declared against those GitHub publishes (KeysAsPublished).
+- Rejected: Attribution alone, a law, how evidence is signed is a project's strategy; No seal, a rule in AGENTS.md, a rule nobody checks protects nothing
 - Serves: A specification that runs
-- Applied by: Evidence sealed by attribution
+- Applied by: Trame's ways of sealing, The ways of sealing, in the scenarios, Every way, checked, The key git signs with, No key, in the scenarios, Our keys, read on GitHub
 
 ### Generations: frozen engines
 
@@ -3108,7 +3129,7 @@ Architecture decision · `LibrariesByName` · **held**
 
 ### Every question of the machine is an add-on
 
-Architecture decision · `MachineQuestionsAsAddOns` · **held**
+Architecture decision · `MachineQuestionsAsAddOns` · **unknown**
 
 - Decided by: trame
 - Context: On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it: what a project needs of its machine was not the engine's to know.
@@ -3206,7 +3227,7 @@ Architecture decision · `PreludeLayer` · **held**
 
 ### A run is kept while what it reads is as it was
 
-Architecture decision · `RunsKept` · **unknown**
+Architecture decision · `RunsKept` · **held**
 
 - Decided by: trame
 - Context: A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).
@@ -4358,6 +4379,20 @@ Release · `G160`
 - Language archived: 81bee72845596f1c
 - Releases: Trame on the command line
 - Assembled by: Generation 159
+
+### Generation 161
+
+Release · `G161`
+
+- Released by: trame
+- Version: g161
+- Released on: 2026-12-10
+- What changes: Evidence sealed by the ways a project chooses (C4): libs/signatures' extension point Signatures, chosen where the commands run (Trame: SSH signatures with the key git signs with, then attribution), each record checked by the way it names, a signature counted only by a key its signer's actor declares (the actor's new field keys)
+- Fingerprint: 649e2f5301216eb5
+- Language: shared
+- Language archived: 15f948633a56e165
+- Releases: Trame on the command line
+- Assembled by: Generation 160
 
 ### Generation 17
 
@@ -5981,7 +6016,7 @@ Decision · `HowAGenerationAdvances`
 Decision · `MainBranch`
 
 - Decided by: trame
-- Value: { branch: main, checks: trame, std, ci, data, team, machine, commands, documents, judgment, access, reservations, poselia, upToDate: false, approvals: 0, method: merge, autoMerge: true, deletesMerged: true, pages: true }
+- Value: { branch: main, checks: trame, std, ci, data, team, machine, commands, documents, judgment, access, signatures, reservations, poselia, upToDate: false, approvals: 0, method: merge, autoMerge: true, deletesMerged: true, pages: true }
 - Rejected: Squashed, a branch would merge as one commit, and the generations it advances are each a commit; An approval required, the person who opens a pull request with their own account cannot approve it; Up to date with main first, each pull request would merge main into itself again, and run its checks again, whenever another one merged; The check of geometry, geometry runs from the registry of a machine, which a runner of GitHub does not have yet; Pages now, the site that gathers Trame's graph and Poselia's preview is still to be decided
 
 ### The machines Trame runs on
@@ -6005,7 +6040,7 @@ Decision · `PullRequestsOnGitHub`
 Decision · `RepositoryProjects`
 
 - Decided by: trame
-- Value: { name: trame, dir: ., runners: RunnersWritten, reads: reservations }, { name: std, dir: std, runners: RunnersWritten }, { name: ci, dir: ci, runners: RunnersWritten }, { name: team, dir: libs/team, runners: RunnersWritten }, { name: data, dir: libs/data, runners: RunnersWritten }, { name: machine, dir: libs/machine, runners: RunnersWritten }, { name: judgment, dir: libs/judgment, runners: RunnersWritten }, { name: commands, dir: libs/commands, runners: RunnersWritten }, { name: documents, dir: libs/documents, runners: RunnersWritten }, { name: access, dir: libs/access, runners: RunnersWritten }, { name: geometry, dir: libs/geometry }, { name: reservations, dir: examples/reservations, runners: RunnersWritten, scenarios: true }, { name: poselia, dir: apps/poselia, runners: RunnersWritten }
+- Value: { name: trame, dir: ., runners: RunnersWritten, reads: reservations }, { name: std, dir: std, runners: RunnersWritten }, { name: ci, dir: ci, runners: RunnersWritten }, { name: team, dir: libs/team, runners: RunnersWritten }, { name: data, dir: libs/data, runners: RunnersWritten }, { name: machine, dir: libs/machine, runners: RunnersWritten }, { name: judgment, dir: libs/judgment, runners: RunnersWritten }, { name: commands, dir: libs/commands, runners: RunnersWritten }, { name: documents, dir: libs/documents, runners: RunnersWritten }, { name: access, dir: libs/access, runners: RunnersWritten }, { name: signatures, dir: libs/signatures, runners: RunnersWritten }, { name: geometry, dir: libs/geometry }, { name: reservations, dir: examples/reservations, runners: RunnersWritten, scenarios: true }, { name: poselia, dir: apps/poselia, runners: RunnersWritten }
 - Rejected: Found on the disk, by their trame.json, a generation keeps a copy of the example, which is not a project of the repository; In the order they are carried, the order follows from the libraries each one imports; what one reads besides is said
 
 ### The repository left by hand, in the scenario
@@ -6020,7 +6055,7 @@ Decision · `RepositoryScenarioData`
 Decision · `SiteOnGitHub`
 
 - Decided by: trame
-- Value: { on: { manual: true, branches: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 1 }, runner: github-actions, pages: true, alsoInstalls: std, ci, libs/team, libs/data, libs/machine, libs/judgment, libs/commands, libs/documents, libs/access, examples/reservations, apps/poselia }
+- Value: { on: { manual: true, branches: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 1 }, runner: github-actions, pages: true, alsoInstalls: std, ci, libs/team, libs/data, libs/machine, libs/judgment, libs/commands, libs/documents, libs/access, libs/signatures, examples/reservations, apps/poselia }
 - Rejected: On a schedule, the site would show main as it was hours before; The site kept as an artefact for days, GitHub serves it once deployed: the artefact is only how it reaches Pages
 
 ### What the repository's site holds
@@ -6090,7 +6125,7 @@ Function · `GraphPageSelectors` · **held**
 
 ### What the machine runs, for Trame
 
-Function · `OurMachineSettings` · **held**
+Function · `OurMachineSettings` · **unknown**
 
 - Owner: trame
 - Parameters: { machines: sdlc.OurMachines }
@@ -6290,7 +6325,7 @@ Technical choice · `SiteOfStd` · **held**
 
 ### What the machine must also have
 
-Technical choice · `WhatTheMachineMustHave` · **held**
+Technical choice · `WhatTheMachineMustHave` · **unknown**
 
 - Decided by: trame
 - Context: On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it; the pull requests and the propagation need Git, and the engine's loader Node 22.
@@ -6357,7 +6392,7 @@ Role · `Maintainers`
 
 ### The candidate engine
 
-Artefact · `EngineCandidate` · **unknown**
+Artefact · `EngineCandidate` · **held**
 
 - Owner: trame
 - Path: out/local/trame-cli.ts
@@ -6365,7 +6400,7 @@ Artefact · `EngineCandidate` · **unknown**
 
 ### The graph page
 
-Artefact · `GraphPage` · **unknown**
+Artefact · `GraphPage` · **held**
 
 - Owner: trame
 - Path: trame-page.html
@@ -6373,7 +6408,7 @@ Artefact · `GraphPage` · **unknown**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -6390,7 +6425,7 @@ Artefact · `SiteFiles` · **unknown**
 
 ### The site's workflow
 
-Artefact · `SiteWorkflow` · **unknown**
+Artefact · `SiteWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-site.yml
@@ -6409,7 +6444,7 @@ Artefact · `TheEngine` · **unknown**
 
 ### The candidate plays the laws
 
-Check · `CandidateKeepsTheLaws` · **unknown**
+Check · `CandidateKeepsTheLaws` · **held**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -6418,7 +6453,7 @@ Check · `CandidateKeepsTheLaws` · **unknown**
 
 ### The candidate runs on the machine
 
-Check · `CandidateRunsOnTheMachine` · **unknown**
+Check · `CandidateRunsOnTheMachine` · **held**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -6435,16 +6470,23 @@ Check · `CoverageMeasured` · **unknown**
 
 ### The graph page opens
 
-Check · `GraphPageOpens` · **unknown**
+Check · `GraphPageOpens` · **held**
 
 - Owner: trame
 - Checks: The graph page
 - Run by: Open the graph page
 - Signed by: Trame's maintainers
 
+### The keys our people declare are those GitHub publishes
+
+Check · `KeysAsPublished` · **unknown**
+
+- Owner: trame
+- Signed by: Trame's maintainers
+
 ### The machine has what Trame needs
 
-Check · `MachineAsked` · **held**
+Check · `MachineAsked` · **unknown**
 
 - Owner: trame
 - Run by the engine's command: doctor
@@ -6473,7 +6515,7 @@ Shipment · `IntoMain` · **unknown**
 - Owner: trame
 - Target: main
 - Ships: The engine
-- Requires: The machine has what Trame needs, trame plan runs in the engine
+- Requires: The machine has what Trame needs, trame plan runs in the engine, The keys our people declare are those GitHub publishes
 - Programs assembled for: Local
 - Follows the policy: How a change merges
 
@@ -6502,7 +6544,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository
@@ -6643,7 +6685,7 @@ Acceptance criteria · `ShipOnlyWhatHoldsCriteria` · **held**
 Function · `MeasureRecording` · **held**
 
 - Owner: trame
-- Parameters: { layout: conventions.Layout, records: shipping.MeasureRecords, reading: architecture.FileReading, paths: architecture.Paths, encodings: std/system.NodeEncodings, json: std/text.JsonFormatting, signatures: judgment/seals.Signatures, counts: std/algebra.Counts, messages: messages.CommandMessages }
+- Parameters: { layout: conventions.Layout, records: shipping.MeasureRecords, reading: architecture.FileReading, paths: architecture.Paths, encodings: std/system.NodeEncodings, json: std/text.JsonFormatting, counts: std/algebra.Counts, messages: messages.CommandMessages }
 - Serves: A specification that runs
 - Depends on: Project layout, Where measures are kept, File reading, Paths, Messages of the commands
 
@@ -6661,7 +6703,7 @@ Function · `ProgramPerson` · **held**
 Function · `SdlcEvidence` · **held**
 
 - Owner: trame
-- Parameters: { layout: conventions.Layout, records: shipping.ShippingRecords, reading: architecture.FileReading, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, json: std/text.JsonFormatting, fingerprints: engine.Fingerprints, signatures: judgment/seals.Signatures }
+- Parameters: { layout: conventions.Layout, records: shipping.ShippingRecords, reading: architecture.FileReading, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, json: std/text.JsonFormatting, fingerprints: engine.Fingerprints }
 - Serves: A specification that runs
 - Depends on: Project layout, Where the SDLC's evidence is kept, File reading, Paths, Hashing, Fingerprints
 
@@ -6674,15 +6716,54 @@ Function · `ShipmentRunPlan` · **held**
 - Serves: A specification that runs
 - Depends on: Trame's commands, Project, Project layout, The engine a project runs, File reading, Paths
 
-### Evidence sealed by attribution
+### Every way, checked
 
-Technical choice · `SealedByAttribution` · **held**
+Technical choice · `EveryWayChecked` · **held**
 
 - Decided by: trame
-- Context: The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it, and AGENTS.md could only ask not to.
-- Consequences: Each record carries its seal; the compiler counts a record only while its seal matches, and says which one does not. A signature with a key is another realization of the same port, chosen here.
-- Rejected: A key now, where keys live is a question still open; the seal changes nothing to how a record is given; No seal, a rule in AGENTS.md, a rule nobody checks protects nothing
 - In: Local, Test
+- Serves: A specification that runs
+
+### The key git signs with
+
+Technical choice · `GitsKeyAtHand` · **held**
+
+- Decided by: trame
+- In: Local
+- Serves: A specification that runs
+
+### No key, in the scenarios
+
+Technical choice · `NoKeyInTheScenarios` · **held**
+
+- Decided by: trame
+- In: Test
+- Serves: A specification that runs
+
+### Our keys, read on GitHub
+
+Technical choice · `OurKeysOnGitHub` · **unknown**
+
+- Decided by: trame
+- Context: The repository's people are known on GitHub, which publishes the SSH keys each one signs with: a key declared on an actor is one of them.
+- In: Local
+- Serves: A specification that runs
+
+### Trame's ways of sealing
+
+Technical choice · `OurWaysOfSealing` · **held**
+
+- Decided by: trame
+- Context: A person who signs their commits with an SSH key signs their evidence with it; an agent or a runner holds no durable key.
+- In: Local
+- Serves: A specification that runs
+
+### The ways of sealing, in the scenarios
+
+Technical choice · `SealedInTheScenarios` · **held**
+
+- Decided by: trame
+- In: Test
 - Serves: A specification that runs
 
 ## Trame · Standards

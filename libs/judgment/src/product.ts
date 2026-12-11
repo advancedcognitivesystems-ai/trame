@@ -33,7 +33,7 @@ export const EffectsSaidOnce = goal({ owner: "trame" })
 /**
  * Evidence holds what it says
  * A record of evidence is sealed with what it says: one changed after it was recorded is told from one the engine wrote,
- * and is not counted.
+ * and is not counted. The versions up to 0.4.0 held the seal; since 0.5.0 it is libs/signatures', a project's choice (C4).
  */
 export const EvidenceHolds = goal({ owner: "trame" })
 

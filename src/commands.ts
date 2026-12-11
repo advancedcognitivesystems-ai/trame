@@ -8,7 +8,7 @@ import { ExecutableSpecification, SingleSource, SeverityOrder, StrategiesOfTheir
 import { decision } from "../kinds/decision"
 import { adr } from "../kinds/adr"
 import { TrameCli, Terminal, Process, Clock, FileReading, FileWriting, Paths, Hashing, Programs, FileTrees, PackageReports, PackageInstalls, Bundler, KeptRuns, AmendmentPlace, Prelude, TypeScriptCompiler, CodeCoverage } from "./architecture"
-import { Signatures } from "#judgment/seals"
+import { Signatures, SealChecks } from "#signatures/seals"
 import { Compiler, CompilationApi, Laws, Views, Lock, MachineOutputs, PayloadBuilder, DateBundle, FreshMeasure, Watching, Assembly, Fingerprint, References, Project, EngineFingerprint, Wiring, ShipmentPipeline, JudgedHarder, Fingerprints } from "./engine"
 import { SyntaxReader } from "./syntax"
 import { BuildComparison, ViewRefused, SameAsToday, DevPort } from "#commands/commands"
@@ -64,6 +64,19 @@ export const AddOns = fn({
   serves: [ExecutableSpecification],
   deps: { wiring: Wiring, counts: Counts, messages: CommandMessages },
   body: code.file<typeof import("./code/commands/add-ons").default>("./code/commands/add-ons.ts"),
+})
+
+/**
+ * How the evidence a command writes is sealed
+ * By the ways the project chooses, in their order (libs/signatures' Signatures, wired in its graph where its commands
+ * run), then by the engine's own: the first that seals a record for its signer (the agent who gives it for someone, or
+ * who it is by), with the public keys the graph declares for them. A record already sealed keeps its seal (C4, g161).
+ */
+export const EvidenceSealing = fn({
+  owner: "trame",
+  serves: [ExecutableSpecification],
+  deps: { ways: Signatures, addOns: AddOns, values: ValueTypes, messages: CommandMessages },
+  body: code.file<typeof import("./code/commands/sealing").default>("./code/commands/sealing.ts"),
 })
 
 /**
@@ -254,7 +267,7 @@ export const EvidenceGiving = fn({
 export const EvidenceBringing = fn({
   owner: "trame",
   serves: [ShipOnlyWhatHolds],
-  deps: { sdlc: SdlcEvidence, reading: FileReading, paths: Paths, encodings: NodeEncodings, signatures: Signatures, values: ValueTypes, messages: CommandMessages },
+  deps: { sdlc: SdlcEvidence, reading: FileReading, paths: Paths, encodings: NodeEncodings, checks: SealChecks, values: ValueTypes, messages: CommandMessages },
   body: code.file<typeof import("./code/commands/bringing").default>("./code/commands/bringing.ts"),
 })
 
@@ -267,8 +280,8 @@ export const RecordEvidence = entryPoint({
   owner: "trame", in: TrameCli, for: Anyone, serves: [ShipOnlyWhatHolds],
   trigger: command(commandNames.evidence),
   deps: {
-    exitStatus: ExitStatus, line: TrameCommands, preparation: Preparation, giving: EvidenceGiving, sdlc: SdlcEvidence, writing: FileWriting, paths: Paths,
-    terminal: Terminal, messages: CommandMessages,
+    exitStatus: ExitStatus, line: TrameCommands, preparation: Preparation, giving: EvidenceGiving, sdlc: SdlcEvidence, sealing: EvidenceSealing, writing: FileWriting,
+    paths: Paths, terminal: Terminal, messages: CommandMessages,
   },
   body: code.file<typeof import("./code/commands/evidence").default>("./code/commands/evidence.ts"),
 })
@@ -471,7 +484,10 @@ export const Run = entryPoint({
 export const ProjectActs = fn({
   owner: "trame",
   serves: [ExecutableSpecification],
-  deps: { amending: Amending, giving: EvidenceGiving, bringing: EvidenceBringing, sdlc: SdlcEvidence, measures: MeasureRecording, paths: Paths, values: ValueTypes, file: TextFile },
+  deps: {
+    amending: Amending, giving: EvidenceGiving, bringing: EvidenceBringing, sdlc: SdlcEvidence, measures: MeasureRecording, sealing: EvidenceSealing, paths: Paths,
+    values: ValueTypes, file: TextFile,
+  },
   body: code.file<typeof import("./code/commands/acts").default>("./code/commands/acts.ts"),
 })
 
@@ -488,7 +504,8 @@ export const Ship = entryPoint({
   owner: "trame", in: TrameCli, for: Anyone, serves: [ShipOnlyWhatHolds],
   trigger: command(commandNames.ship),
   deps: {
-    exitStatus: ExitStatus, line: TrameCommands, preparation: Preparation, deliver: Deliver, assembly: Assembly, assembler: Assembler, sdlc: SdlcEvidence, runPlan: ShipmentRunPlan,
+    exitStatus: ExitStatus, line: TrameCommands, preparation: Preparation, deliver: Deliver, assembly: Assembly, assembler: Assembler, sdlc: SdlcEvidence, sealing: EvidenceSealing,
+    runPlan: ShipmentRunPlan,
     holds: ShipOnlyWhatHolds, bundler: Bundler, led: NamesLed, programBundle: ProgramBundle,
     currentProcess: Process, projectCommands: ProjectCommands, events: NodeEvents, reading: FileReading, writing: FileWriting, paths: Paths, encodings: NodeEncodings, terminal: Terminal,
     sequences: Sequences, counts: Counts, values: ValueTypes, engines: EngineFingerprint, messages: CommandMessages, page: ProjectPage,

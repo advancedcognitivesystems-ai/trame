@@ -577,6 +577,7 @@ export const CommandMessages = catalog({
     promotedChanged: (title: string, path: string, before: string[]) =>
       `${title}: ${path} is not the file last built, which ${before.join(", ")} must ship first: ship it again, then this one`,
     checkRan: (title: string, passed: boolean) => `${passed ? "passed" : "FAILED"}: ${title}`,
+    unsealed: (node: string, by: string) => `No way of sealing seals the record on ${node} for ${by}: nothing is recorded`,
     broughtSealBroken: (node: string, at: string) => `A record brought back on ${node}, of ${at}, does not match its seal: nothing is brought back`,
     broughtDossierMisnamed: (path: string) => `A dossier brought back is not where dossiers are (${path}): nothing is brought back`,
     evidenceRecorded: (count: number, file: string) => `${plural(count, { one: "piece of evidence", other: "pieces of evidence" })} recorded in ${file}`,

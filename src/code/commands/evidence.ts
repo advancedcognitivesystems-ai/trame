@@ -10,6 +10,7 @@ import type { TrameCommands } from "../../conventions"
 import type { Api as PreparationApi } from "./preparation"
 import type { Api as SdlcApi } from "./sdlc-evidence"
 import type { Api as GivingApi } from "./giving"
+import type { Api as SealingApi } from "./sealing"
 
 export interface Deps {
   /** The status the command returns to the system (POSIX). */
@@ -18,6 +19,8 @@ export interface Deps {
   preparation: PreparationApi
   giving: GivingApi
   sdlc: SdlcApi
+  /** How the records it writes are sealed: the project's ways, then the engine's (C4, since g161). */
+  sealing: SealingApi
   writing: FileWriting
   paths: Paths
   terminal: Terminal
@@ -38,7 +41,7 @@ const body = (deps: Deps): Handler => async (req) => {
     ...(o.language === undefined ? {} : { language: o.language }), ...(o.note === undefined ? {} : { note: o.note }), ...(o.url === undefined ? {} : { url: o.url }),
   })
   if (gives.refused !== undefined) return refuse(o, gives.refused)
-  const { file, text } = deps.sdlc.added(o.root, gives.entries)
+  const { file, text } = deps.sdlc.added(o.root, gives.entries, await deps.sealing.sealer(ctx.c, o.root, o.envName))
   deps.writing.mkdirSync(deps.paths.dirname(file), { recursive: true })
   deps.writing.writeFileSync(file, text)
   deps.terminal.write(messages.evidenceRecorded(gives.entries.length, deps.paths.relative(o.root, file)))

@@ -7,7 +7,7 @@
 
 import type { Api as JudgedApi, Judge } from "./judged-harder"
 import type { FileReading, KeptRuns, Layout, ModuleLoader, Paths, Prelude } from "../../architecture"
-import type { Signatures } from "#judgment/seals"
+import type { SealChecking } from "#signatures/seals"
 import type { Api as EnginesApi } from "./engine-fingerprint"
 import type { Api as AnalysisApi } from "./static-analysis"
 import type { Api as ProjectApi } from "./project"
@@ -234,8 +234,11 @@ export interface Deps {
   texts: ProvidedBy<typeof Texts>
   messages: ProvidedBy<typeof CompilerMessages>
   fingerprints: ProvidedBy<typeof Fingerprints>
-  /** How a record of evidence is sealed: a record whose seal no longer matches is not counted. */
-  signatures: Signatures
+  /**
+   * Every way of sealing the engine knows (C4, since g161): a record is checked by the way it names, and not counted
+   * when its seal no longer holds what it says, or holds a key its signer never declared.
+   */
+  checks: readonly SealChecking[]
   /** The fingerprint a generation records of its engine. */
   engines: EnginesApi
   /** Where the runs of a project (its scenarios played) are kept, and for as long as what they read is as it was. */
@@ -317,11 +320,32 @@ const body = (deps: Deps) => {
       .map(([path, p]): [string, string] => [path.slice(path.lastIndexOf(under) + under.length), p.version!]))
   }
 
+  /** The public keys each actor declares, by its handle, among the nodes loaded (C4, since g161). */
+  function keysOf(nodes: readonly AnyNode[]): Map<string, readonly string[]> {
+    const keys = new Map<string, readonly string[]>()
+    for (const n of nodes) {
+      const { def, data } = meta(n)
+      const handle = data[ActorField.handle]
+      if (def.name !== KindName.actor || !deps.values.isText(handle)) continue
+      const declared = data[ActorField.keys]
+      keys.set(handle, Array.isArray(declared) ? declared.filter(deps.values.isText) : [])
+    }
+    return keys
+  }
+
   /**
-   * The evidence of a project, by node; and the records whose seal no longer matches what they say (changed after they
-   * were recorded), which are not counted. A record without a seal was written before evidence was sealed (g72).
+   * The evidence of a project, by node; and the records whose seal no longer holds what they say (changed after they
+   * were recorded), or holds a key its signer never declared, which are not counted. Each record is checked by the way
+   * it names (since g161). A record without a seal was written before evidence was sealed (g72).
    */
-  function readEvidence(root: string): { evidence: Map<string, Evidence[]>; broken: (Evidence & { node: string })[]; measures: (Evidence & { node: string })[] } {
+  function readEvidence(root: string, nodes: readonly AnyNode[]): { evidence: Map<string, Evidence[]>; broken: (Evidence & { node: string })[]; measures: (Evidence & { node: string })[] } {
+    const keys = keysOf(nodes)
+    /** Whether a seal holds: by the way the record names, with a key, when it holds one, its signer declares. */
+    const holds = (e: Evidence, seal: string) => {
+      const checked = deps.checks.find((c) => c.way === e.signature)?.check({ ...e }, seal)
+      const [agent] = e.through ?? []
+      return !!checked?.holds && (checked.key === undefined || !!keys.get(agent ?? String(e.by))?.includes(checked.key))
+    }
     const out = new Map<string, Evidence[]>()
     const broken: (Evidence & { node: string })[] = []
     const measures: (Evidence & { node: string })[] = []
@@ -331,7 +355,7 @@ const body = (deps: Deps) => {
       if (!f.endsWith(deps.layout.evidenceExtension)) continue
       const list = JSON.parse(readFileSync(join(dir, f), encodings.utf8)) as (Evidence & { node: string })[]
       for (const e of list) {
-        if (e.seal !== undefined && deps.signatures.seal({ ...e }) !== e.seal) {
+        if (e.seal !== undefined && !holds(e, e.seal)) {
           broken.push(e)
           continue
         }
@@ -344,7 +368,7 @@ const body = (deps: Deps) => {
     }
     return { evidence: out, broken, measures }
   }
-  const loadEvidence = (root: string): Map<string, Evidence[]> => readEvidence(root).evidence
+  const loadEvidence = (root: string, nodes: readonly AnyNode[]): Map<string, Evidence[]> => readEvidence(root, nodes).evidence
 
   const byRef = (a: AnyNode, b: AnyNode) => refOf(a).localeCompare(refOf(b))
   const uniq = <T>(list: T[]) => [...new Set(list)]
@@ -451,7 +475,7 @@ const body = (deps: Deps) => {
       versions,
       code: codeOf(root, nodes, infos),
       parts: partsOf(root, nodes, infos),
-      root, modules: own.map((m) => m.module), moduleTitle, nodes, anonymous, infos, rests, typeErrors, quantityErrors, textAsCode, forgedCommands, uses, referenced, reaches, branches, ...readEvidence(root), installed: loadInstalled(root),
+      root, modules: own.map((m) => m.module), moduleTitle, nodes, anonymous, infos, rests, typeErrors, quantityErrors, textAsCode, forgedCommands, uses, referenced, reaches, branches, ...readEvidence(root, nodes), installed: loadInstalled(root),
       engine: dirs.engine === undefined ? undefined : deps.engines.recorded(dirs.engine),
       libraries: libraries.map(({ name, root: at, path, version, files }) => ({ name, root: at, path, version, modules: files.map((m) => m.module) })),
       bodies: new Map([...bodies].map(([language, { sources }]) => [language, sources])),
