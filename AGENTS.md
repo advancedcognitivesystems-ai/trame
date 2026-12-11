@@ -64,7 +64,7 @@ Run from the project's directory, through the pinned generation:
 ./trame.sh assemble <component> --env <environment>
 ./trame.sh audit                       # the registry's reports on the packages, kept as evidence
 ./trame.sh coverage --by <name> [--at <date>]   # what the scenarios run, measured in a process of its own, recorded as your evidence (libs/commands', g158)
-./trame.sh manifest                    # the packages of the graph and the import map of the language and its libraries, written into package.json; installs them when the lockfile disagrees (g100)
+./trame.sh manifest                    # the packages of the graph and the import map of the language and its libraries, written into package.json; installs them when the lockfile disagrees (g100); the project's tsconfig.json, as the engine reads it (g162)
 ./trame.sh upgrade [package…]          # each package of Trame the project references to the newest version its origin holds, then the manifest (g100)
 ../trame.sh init "Title" --by <owner>  # in an empty directory: starts a project (trame.json, src/product.ts, the guide, the skill, package.json); in a project, repairs what it lacks, never over a file (g120); in both, what it takes from the libraries (src/taken.ts, g139)
 ./trame.sh release <version> "what" --by <name>   # in a library: ships its version, then freezes it, with its documents (g101)
@@ -75,7 +75,7 @@ Run from the project's directory, through the pinned generation:
 ./trame.sh amend <node> <path> <value> --why "…" --by <name> [--from <date>] [--until <date>] [--source "…"] [--dry-run] [--accept]
                                        # changes a chosen value by an amendment, said first (g85); in trame dev, from the page (g86)
 ./trame.sh advance --by <name> [--accept] [--promote "what changes"]   # in Trame: the next generation, in one command (section 7)
-npx tsc --noEmit -p .                  # types, before any build
+npx tsc --noEmit -p .                  # types, before any build: TypeScript 7.1's tsc since g163, the project's tsconfig.json written by trame manifest
 ```
 
 A build that is refused (a kind that breaks its laws, an error that stops it) writes nothing: the documents on disk are
@@ -446,6 +446,18 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   the graph passes each variable has the type it declares (`TerraformTypes`). YAML and Bash are std's languages (std
   0.36.0, `YamlDocuments`, `BashScriptsRead`, with their standards, ci's until then): ci's writers name them, their
   examples are read back in them, and `trame ship` reads back the file a writer writes before writing it (g145).
+- **Types are read by their structure, and checked by TypeScript 7** (B3, g162–g163). The static reading gives each
+  declaration's type arguments and each callable node's arguments and answer by their structure too (the prelude's
+  `TypeShape`: `decl.typeShapes`, `decl.signature.shapes`), and the kinds compare structures (`sameShape`; a decision's
+  keys named by `recordKeyOf`), never a type's text. Checking the types is the port `TypeChecking`: TypeScript 6 in the
+  engine's process (`CheckedByTypeScriptSix`) or TypeScript 7.1 in a process of its own (`CheckedByTypeScriptSeven`,
+  which Trame chooses: under a second for Trame's graph, against five), given the engine's options and files as the
+  project's configuration, written nowhere; the declarations are still read by TypeScript 6 (ADR "Types checked by
+  TypeScript 7"). The compiler's options are the decision `TypeScriptOptions`, in a tsconfig.json's form: `trame
+  manifest` writes each project's tsconfig.json from them and from where the engine leads each name (std 0.47.0's
+  `TypeScriptConfiguration`), so that an editor reads the project as the engine does. A package installed beside
+  another version of itself says the name it is installed under (`installedAs: "typescript7"`, npm's alias, std
+  0.47.0's `NpmManifest.alias`).
 - **No code made of a text** (since g82): `eval`, `Function`, a value's `constructor` refuse the build, anywhere.
 - **A technology is chosen in one node**: a binding, which follows a pattern (Strategy, Adapter, Bridge, Abstract
   Factory, Repository) and is checked against its shape. Code that uses a port never names what answers it.
@@ -740,7 +752,8 @@ Kinds and views are files, not nodes; they hold no literal either. They get the 
   (two kinds that import each other then load in any order).
 - **Values**: `g.lib` — `values` (type tests), `counts`, `sequences`, `texts`, `lists`, `punctuation`, `dates`,
   `positions`, `references` (paths), `settings`, `draws`, `layout`, `declarations` (the language code is shown in),
-  `versions`, `units`, `shown` (visible text).
+  `versions`, `units`, `shown` (visible text). A type by its structure: `self.decl?.typeShapes`, `self.decl?.signature?.shapes`,
+  compared with the prelude's `sameShape`, never by its text (B3, g162).
 - **Words**: in `kinds/words.ts`, `views/words.ts`, `engine-views/words.ts`; a sentence with pieces returns `Inline[]`.
 - **Holes**: a hole names its code first, then what it says and its owner: `hole.warning(HoleCode.ownerMissing,
   say.ownerMissing(), self.owner)`. A new problem gets a new word of `HoleCode` (a library's kind, a word of its own
@@ -1063,6 +1076,14 @@ elements), a port answered differently in several environments is answered as in
   unless a shipment of the app meant to change them. Its site (`site/`) is never committed.
 - A project's decision that adopts a library's names it by its package (`import { CommandsOfALibrary } from
   "#std/commands"`) and still applies its own bindings: adopting alone backs no choice of the project.
+
+- `npx tsc` runs TypeScript 7.1's compiler since g163: the package installed as `typescript7` owns the bin `tsc`; the
+  engine reads the declarations with TypeScript 6's API (`import ts from "typescript"`), which keeps its own.
+- A package installed under another name (`installedAs`) is declared only once the generation in place writes npm's
+  alias (g162): an older manifest would write it under its own name, over the other version of the package.
+- TypeScript 7.1's API reads a project right only as a configured project: a program made from options alone
+  (`createPrograms`) loses Node's types and reads the kernel twice. `CheckedByTypeScriptSeven` serves the engine's
+  configuration in place of the project's tsconfig.json, through the API's file system, and opens it as a project.
 
 ## 10. Reading further
 

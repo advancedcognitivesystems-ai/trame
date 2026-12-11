@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11",
+  "generated": "2026-10-30",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -687,9 +687,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: x > limit (src/code/samples/two-ways.ts:8, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "branches.TwoWaysLimit",
@@ -767,7 +765,7 @@
       "kind": "adr",
       "title": "Trame's page, assembled",
       "source": "src/browser.ts:30",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.",
@@ -779,14 +777,16 @@
       "result": {
         "adopted": "86a21de0"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Adopts The page is assembled and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence browser.OurPageAssembled adopted --by trame)"
+      ]
     },
     {
       "id": "browser.TheBrowserRunsThePage",
       "kind": "binding",
       "title": "The browser runs the page",
       "source": "src/browser.ts:18",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere."
@@ -4651,7 +4651,9 @@
       "result": {
         "adopted": "3227d2c7"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Adopts The documents' choices, taken whole and The documents speak the views' language: its owner has not adopted it yet (trame evidence documents.PunctuationOfTheLanguage adopted --by trame)"
+      ]
     },
     {
       "id": "documents.VisibleText",
@@ -4822,9 +4824,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 4 branches the scenarios do not run each way: play the case that takes the way left: mode === BundleMode.export (src/code/engine/date-bundle.ts:28, never run), status !== success (src/code/engine/date-bundle.ts:29, never run), (err || out).trim() (src/code/engine/date-bundle.ts:29, never run), err (src/code/engine/date-bundle.ts:29, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.EditorLeftovers",
@@ -6431,7 +6431,7 @@
       "kind": "package",
       "title": "Grammar of Bash",
       "source": "src/packages.ts:79",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "packageName": "tree-sitter-bash",
@@ -6439,7 +6439,9 @@
         "url": "https://www.npmjs.com/package/tree-sitter-bash",
         "declaredEffects": []
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: No report yet: trame audit asks the registry"
+      ]
     },
     {
       "id": "packages.ContinuousIntegration",
@@ -6743,7 +6745,7 @@
       "kind": "package",
       "title": "TypeScript 7",
       "source": "src/packages.ts:35",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "packageName": "typescript",
@@ -6756,7 +6758,7 @@
         ]
       },
       "diagnostics": [
-        "warning: 1 breaking release behind the latest (7.0.2), reported on 2026-12-11"
+        "warning: No report yet: trame audit asks the registry"
       ]
     },
     {
@@ -6798,7 +6800,7 @@
       "kind": "package",
       "title": "Grammar of YAML",
       "source": "src/packages.ts:85",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "packageName": "@tree-sitter-grammars/tree-sitter-yaml",
@@ -6806,7 +6808,9 @@
         "url": "https://www.npmjs.com/package/@tree-sitter-grammars/tree-sitter-yaml",
         "declaredEffects": []
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: No report yet: trame audit asks the registry"
+      ]
     },
     {
       "id": "page.PageBundle",
@@ -6892,7 +6896,7 @@
       "kind": "implementation",
       "title": "Checked by TypeScript 7",
       "source": "src/platform.ts:128",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7830,7 +7834,7 @@
       "kind": "binding",
       "title": "tree-sitter reads the bodies",
       "source": "src/platform.ts:515",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Bodies are written in several languages (TypeScript, Terraform, CSS) and read alike, by one reader and the queries of each language.",
@@ -7885,7 +7889,7 @@
       "kind": "binding",
       "title": "Types checked by TypeScript 7",
       "source": "src/platform.ts:563",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       },
@@ -7929,7 +7933,7 @@
       "kind": "implementation",
       "title": "tree-sitter in WebAssembly",
       "source": "src/platform.ts:139",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -8009,7 +8013,9 @@
       "result": {
         "adopted": "00c7505b"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Adopts The commands, taken whole and A library offers commands, a project chooses them: its owner has not adopted it yet (trame evidence principles.CommandsFromLibraries adopted --by trame)"
+      ]
     },
     {
       "id": "principles.DataAsDatasets",
@@ -8076,7 +8082,9 @@
       "result": {
         "adopted": "49d3d0ac"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Adopts The engine is a provider: its owner has not adopted it yet (trame evidence principles.EngineProvidesForTrame adopted --by trame)"
+      ]
     },
     {
       "id": "principles.EveryChoiceAStrategy",
@@ -8130,7 +8138,9 @@
       "result": {
         "adopted": "fbda653a"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Adopts Keys checked where their people publish them and Evidence sealed as its project chooses: its owner has not adopted it yet (trame evidence principles.EvidenceSealed adopted --by trame)"
+      ]
     },
     {
       "id": "principles.GenerationLayer",
@@ -8426,7 +8436,9 @@
       "result": {
         "adopted": "de2591c0"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Adopts A repository is set by its project's graph and The SDLC's tooling is realized once: its owner has not adopted it yet (trame evidence principles.SdlcWithStdTooling adopted --by trame)"
+      ]
     },
     {
       "id": "principles.ShippedThroughTheGraph",
@@ -8485,7 +8497,7 @@
       "kind": "adr",
       "title": "Types checked by TypeScript 7",
       "source": "src/principles.ts:553",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Checking the types of Trame's graph took five seconds of TypeScript 6 at each build that changed its code, in the engine's process, which also reads the declarations. TypeScript 7 checks it in under a second, but in a process of its own: each question asked of its checker crosses to it (0.07 ms, against 0.015 ms in the engine's process), and the static reading asks its questions one by one.",
@@ -11491,7 +11503,9 @@
       "result": {
         "adopted": "dd7e8853"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Adopts One renderer, its syntax a choice: its owner has not adopted it yet (trame evidence rendering.RenderedByTheLibrary adopted --by trame)"
+      ]
     },
     {
       "id": "rendering.TerminalFiguresAsText",
@@ -12790,14 +12804,16 @@
       "kind": "check",
       "title": "What the scenarios run is measured",
       "source": "src/sdlc.ts:267",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       },
       "result": {
         "code": "4c452930"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To run: trame ship runs it on the artefacts it checks"
+      ]
     },
     {
       "id": "sdlc.EngineCallersIdentified",
@@ -12870,7 +12886,7 @@
       "kind": "artifact",
       "title": "The graph page",
       "source": "src/sdlc.ts:289",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "trame-page.html",
@@ -12880,7 +12896,9 @@
         "path": "trame-page.html",
         "code": "a5892031"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.GraphPageOpening",
@@ -12900,14 +12918,16 @@
       "kind": "check",
       "title": "The graph page opens",
       "source": "src/sdlc.ts:373",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       },
       "result": {
         "code": "69c5412c"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+      ]
     },
     {
       "id": "sdlc.GraphPageScenarioData",
@@ -13856,7 +13876,7 @@
         "code": "1b5a8d9f"
       },
       "diagnostics": [
-        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+        "warning: To run: trame ship runs it on the artefacts it checks"
       ]
     },
     {
@@ -13878,8 +13898,6 @@
             "commands",
             "documents",
             "judgment",
-            "access",
-            "signatures",
             "reservations",
             "poselia"
           ],
@@ -13888,7 +13906,7 @@
           "method": "merge",
           "autoMerge": true,
           "deletesMerged": true,
-          "pages": true
+          "pages": false
         },
         "rejected": {
           "Squashed": "a branch would merge as one commit, and the generations it advances are each a commit",
@@ -13898,20 +13916,6 @@
           "Pages now": "the site that gathers Trame's graph and Poselia's preview is still to be decided"
         }
       },
-      "amendedBy": [
-        {
-          "by": "sdlc.MainBranchAmendment3",
-          "paths": [
-            "value.checks"
-          ]
-        },
-        {
-          "by": "sdlc.MainBranchAmendment",
-          "paths": [
-            "value.pages"
-          ]
-        }
-      ],
       "diagnostics": []
     },
     {
@@ -13929,7 +13933,7 @@
           }
         }
       },
-      "active": true,
+      "active": false,
       "diagnostics": [
         "warning: Awaits the approval of trame, who answers for “How the repository merges into main”"
       ]
@@ -13962,7 +13966,7 @@
           }
         }
       },
-      "active": true,
+      "active": false,
       "diagnostics": [
         "warning: Awaits the approval of trame, who answers for “How the repository merges into main”"
       ]
@@ -13996,7 +14000,7 @@
           }
         }
       },
-      "active": true,
+      "active": false,
       "diagnostics": [
         "warning: Awaits the approval of trame, who answers for “How the repository merges into main”"
       ]
@@ -14895,8 +14899,15 @@
       },
       "diagnostics": [
         "warning: To ship: The candidate engine is unknown",
+        "warning: To ship: The graph page is unknown",
+        "warning: To ship: What the scenarios run is measured is unknown",
+        "warning: To ship: Types checked by TypeScript 7 is unknown",
         "warning: To ship: The candidate plays the laws is unknown",
-        "warning: To ship: The candidate runs on the machine is unknown"
+        "warning: To ship: The candidate runs on the machine is unknown",
+        "warning: To ship: The graph page opens is unknown",
+        "warning: To ship: TypeScript 7 is unknown",
+        "warning: To ship: Grammar of Bash is unknown",
+        "warning: To ship: Grammar of YAML is unknown"
       ]
     },
     {
@@ -15110,7 +15121,9 @@
       "result": {
         "adopted": "88ec0bdb"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Adopts A page carries its day; its history is where the repository keeps it: its owner has not adopted it yet (trame evidence sdlc.OurPageLinksItsHistory adopted --by trame)"
+      ]
     },
     {
       "id": "sdlc.OurPlaceChosen",
@@ -15238,7 +15251,7 @@
         "code": "a4c3fc32"
       },
       "diagnostics": [
-        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+        "warning: To run: trame ship runs it on the artefacts it checks"
       ]
     },
     {
@@ -15292,7 +15305,7 @@
         "code": "eda35fc0"
       },
       "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+        "warning: Not built yet: trame ship builds it"
       ]
     },
     {
@@ -15380,16 +15393,6 @@
             "runners": "RunnersWritten"
           },
           {
-            "name": "access",
-            "dir": "libs/access",
-            "runners": "RunnersWritten"
-          },
-          {
-            "name": "signatures",
-            "dir": "libs/signatures",
-            "runners": "RunnersWritten"
-          },
-          {
             "name": "geometry",
             "dir": "libs/geometry"
           },
@@ -15410,14 +15413,6 @@
           "In the order they are carried": "the order follows from the libraries each one imports; what one reads besides is said"
         }
       },
-      "amendedBy": [
-        {
-          "by": "sdlc.RepositoryProjectsAmendment2",
-          "paths": [
-            "value"
-          ]
-        }
-      ],
       "diagnostics": []
     },
     {
@@ -15502,7 +15497,7 @@
           ]
         }
       },
-      "active": true,
+      "active": false,
       "diagnostics": [
         "warning: Awaits the approval of trame, who answers for “The repository's projects”"
       ]
@@ -15594,7 +15589,7 @@
           ]
         }
       },
-      "active": true,
+      "active": false,
       "diagnostics": [
         "warning: Awaits the approval of trame, who answers for “The repository's projects”"
       ]
@@ -15612,7 +15607,7 @@
         "code": "118be2e3"
       },
       "diagnostics": [
-        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+        "warning: To run: trame ship runs it on the artefacts it checks"
       ]
     },
     {
@@ -15911,8 +15906,6 @@
             "libs/judgment",
             "libs/commands",
             "libs/documents",
-            "libs/access",
-            "libs/signatures",
             "examples/reservations",
             "apps/poselia"
           ]
@@ -15922,14 +15915,6 @@
           "The site kept as an artefact for days": "GitHub serves it once deployed: the artefact is only how it reaches Pages"
         }
       },
-      "amendedBy": [
-        {
-          "by": "sdlc.SiteOnGitHubAmendment2",
-          "paths": [
-            "value.alsoInstalls"
-          ]
-        }
-      ],
       "diagnostics": []
     },
     {
@@ -15959,7 +15944,7 @@
           }
         }
       },
-      "active": true,
+      "active": false,
       "diagnostics": [
         "warning: Awaits the approval of trame, who answers for “When the site is made on GitHub”"
       ]
@@ -15992,7 +15977,7 @@
           }
         }
       },
-      "active": true,
+      "active": false,
       "diagnostics": [
         "warning: Awaits the approval of trame, who answers for “When the site is made on GitHub”"
       ]
@@ -16090,7 +16075,7 @@
         "code": "38f7e772"
       },
       "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+        "warning: Not built yet: trame ship builds it"
       ]
     },
     {
@@ -16109,7 +16094,7 @@
         "code": "9a5c002b"
       },
       "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+        "warning: Not built yet: trame ship builds it"
       ]
     },
     {
@@ -32053,22 +32038,26 @@
     {
       "from": "sdlc.MainBranchAmendment",
       "to": "sdlc.MainBranch",
-      "kind": "amends"
+      "kind": "amends",
+      "active": false
     },
     {
       "from": "sdlc.MainBranchAmendment2",
       "to": "sdlc.MainBranch",
-      "kind": "amends"
+      "kind": "amends",
+      "active": false
     },
     {
       "from": "sdlc.MainBranchAmendment3",
       "to": "sdlc.MainBranch",
-      "kind": "amends"
+      "kind": "amends",
+      "active": false
     },
     {
       "from": "sdlc.MainBranchAmendment3",
       "to": "sdlc.MainBranchAmendment2",
-      "kind": "replaces"
+      "kind": "replaces",
+      "active": false
     },
     {
       "from": "sdlc.MergedByPeopleWhenTheyDecided",
@@ -32758,17 +32747,20 @@
     {
       "from": "sdlc.RepositoryProjectsAmendment",
       "to": "sdlc.RepositoryProjects",
-      "kind": "amends"
+      "kind": "amends",
+      "active": false
     },
     {
       "from": "sdlc.RepositoryProjectsAmendment2",
       "to": "sdlc.RepositoryProjects",
-      "kind": "amends"
+      "kind": "amends",
+      "active": false
     },
     {
       "from": "sdlc.RepositoryProjectsAmendment2",
       "to": "sdlc.RepositoryProjectsAmendment",
-      "kind": "replaces"
+      "kind": "replaces",
+      "active": false
     },
     {
       "from": "sdlc.RepositoryRead",
@@ -33033,17 +33025,20 @@
     {
       "from": "sdlc.SiteOnGitHubAmendment",
       "to": "sdlc.SiteOnGitHub",
-      "kind": "amends"
+      "kind": "amends",
+      "active": false
     },
     {
       "from": "sdlc.SiteOnGitHubAmendment2",
       "to": "sdlc.SiteOnGitHub",
-      "kind": "amends"
+      "kind": "amends",
+      "active": false
     },
     {
       "from": "sdlc.SiteOnGitHubAmendment2",
       "to": "sdlc.SiteOnGitHubAmendment",
-      "kind": "replaces"
+      "kind": "replaces",
+      "active": false
     },
     {
       "from": "sdlc.SiteOnPages",
@@ -34173,96 +34168,14 @@
       "to": "std/text.TextFile",
       "kind": "refines",
       "inferred": true
-    },
-    {
-      "from": "sdlc.MainBranchAmendment2",
-      "to": "sdlc.MainBranchAmendment3",
-      "kind": "overlaps",
-      "derived": true
-    },
-    {
-      "from": "sdlc.RepositoryProjectsAmendment",
-      "to": "sdlc.RepositoryProjectsAmendment2",
-      "kind": "overlaps",
-      "derived": true
-    },
-    {
-      "from": "sdlc.SiteOnGitHubAmendment",
-      "to": "sdlc.SiteOnGitHubAmendment2",
-      "kind": "overlaps",
-      "derived": true
     }
   ],
-  "resolutions": [
-    {
-      "target": "sdlc.MainBranch",
-      "paths": [
-        "value.checks"
-      ],
-      "claimants": [
-        "sdlc.MainBranchAmendment2",
-        "sdlc.MainBranchAmendment3"
-      ],
-      "outcome": "applied",
-      "applied": [
-        "sdlc.MainBranchAmendment3"
-      ],
-      "replaced": [
-        {
-          "by": "sdlc.MainBranchAmendment3",
-          "replaced": "sdlc.MainBranchAmendment2"
-        }
-      ],
-      "reason": "\"C4: libs/signatures is a project of the repository; its check is required on each pull request\" replaces \"C7: libs/access is a project of the repository; its check is required on each pull request\""
-    },
-    {
-      "target": "sdlc.RepositoryProjects",
-      "paths": [
-        "value"
-      ],
-      "claimants": [
-        "sdlc.RepositoryProjectsAmendment",
-        "sdlc.RepositoryProjectsAmendment2"
-      ],
-      "outcome": "applied",
-      "applied": [
-        "sdlc.RepositoryProjectsAmendment2"
-      ],
-      "replaced": [
-        {
-          "by": "sdlc.RepositoryProjectsAmendment2",
-          "replaced": "sdlc.RepositoryProjectsAmendment"
-        }
-      ],
-      "reason": "\"C4: libs/signatures is a project of the repository, carried after the libraries it imports\" replaces \"C7: libs/access is a project of the repository, carried after the libraries it imports\""
-    },
-    {
-      "target": "sdlc.SiteOnGitHub",
-      "paths": [
-        "value.alsoInstalls"
-      ],
-      "claimants": [
-        "sdlc.SiteOnGitHubAmendment",
-        "sdlc.SiteOnGitHubAmendment2"
-      ],
-      "outcome": "applied",
-      "applied": [
-        "sdlc.SiteOnGitHubAmendment2"
-      ],
-      "replaced": [
-        {
-          "by": "sdlc.SiteOnGitHubAmendment2",
-          "replaced": "sdlc.SiteOnGitHubAmendment"
-        }
-      ],
-      "reason": "\"C4: libs/signatures is a project of the repository, whose graph the site exports\" replaces \"C7: libs/access is a project of the repository, whose graph the site exports\""
-    }
-  ],
+  "resolutions": [],
   "diagnostics": [
     {
       "severity": "warning",
       "where": "evidence",
-      "what": "89 nodes of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
+      "what": "91 nodes of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
     }
   ]
 }

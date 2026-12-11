@@ -1,6 +1,6 @@
 # Switches
 
-*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 11 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
+*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 30 October 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
 > **1997 branches in 113 bodies; 0 strategies hidden**
 
@@ -24,7 +24,7 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [How a branch is classed](branches.md#BranchClassing) | `src/code/engine/branch-classes.ts:44` | a presence | `gives.kinds[kind]` | [What a dependency brings a branch](branches.md#WhatADependencyGives) | not measured |
 | [How a branch is classed](branches.md#BranchClassing) | `src/code/engine/branch-classes.ts:72` | a truth | `refused.classes.includes(c)` | [Which branches are refused](branches.md#BranchesRefused) | not measured |
 | [How a branch is classed](branches.md#BranchClassing) | `src/code/engine/branch-classes.ts:91` | a truth | `tested.classes.includes(c)` | [Which branches the scenarios run both ways](branches.md#BranchesTested) | not measured |
-| [A sample of two ways](branches.md#TwoWays) | `src/code/samples/two-ways.ts:8` | a threshold | `x > limit` | [The limit of the sample of two ways](branches.md#TwoWaysLimit) | never |
+| [A sample of two ways](branches.md#TwoWays) | `src/code/samples/two-ways.ts:8` | a threshold | `x > limit` | [The limit of the sample of two ways](branches.md#TwoWaysLimit) | not measured |
 | [Advance](commands.md#Advance) | `src/code/commands/advance.ts:121` | a truth | `deps.values.isText(pinned)` | [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | not measured |
 | [Advance](commands.md#Advance) | `src/code/commands/advance.ts:141` | an equality | `r.status !== deps.exitStatus.success` | [Day of the scenarios](platform.md#TestDay) | not measured |
 | [Advance](commands.md#Advance) | `src/code/commands/advance.ts:184` | a presence | `built === undefined` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | not measured |

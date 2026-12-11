@@ -2421,3 +2421,18 @@ export const G162 = release({
   archive: "1a01498815abefd4",
   assembledBy: G161,
 })
+
+/**
+ * Generation 163
+ */
+export const G163 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g163",
+  date: "2026-12-11",
+  what: "B3: TypeScript 7.1 checks the types of each project in a process of its own (CheckedByTypeScriptSeven, installed as typescript7), the reading staying with TypeScript 6",
+  fingerprint: "c681f13873e876ca",
+  language: "shared",
+  archive: "21c2da2863f33039",
+  assembledBy: G162,
+})
