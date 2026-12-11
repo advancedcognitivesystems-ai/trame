@@ -61,7 +61,7 @@ const kind = defineKind({
 
   render(self, g) {
     const { values, references, sequences, counts } = g.lib
-    const typeArg = sequences.head(self.decl?.typeArgs)
+    const typeArg = sequences.head(self.decl?.typeShapes)
     const unit = self.quantityOf?.(F.value)
     // Next to each value: who redefined it, or the fact that it is contested.
     const amended = new Map<string, View>()

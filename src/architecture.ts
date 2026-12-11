@@ -109,6 +109,34 @@ export interface ModuleLoader {
   resolve(specifier: string, from: string): string | undefined
 }
 export type TypeScriptCompiler = typeof import("typescript")
+/** The compiler's options as a tsconfig.json writes them (B3, since g162), with where each name leads. */
+export interface CompilerOptions {
+  readonly target: string
+  readonly module: string
+  readonly moduleResolution: string
+  readonly strict: boolean
+  readonly noEmit: boolean
+  readonly skipLibCheck: boolean
+  readonly types: readonly string[]
+  readonly typeRoots?: readonly string[]
+  readonly paths?: Readonly<Record<string, readonly string[]>>
+}
+/** A program to check: the files of a project, from its root, and the options it is read with. */
+export interface TypeCheckAsked {
+  readonly root: string
+  readonly files: readonly string[]
+  readonly options: CompilerOptions
+}
+/** An error of the compiler: what it says first, the file it is in and its line, from one, when it has a place. */
+export interface TypeError {
+  readonly message: string
+  readonly file?: string
+  readonly line?: number
+}
+export interface TypeCheck {
+  /** The errors of the program these files make, read with these options. */
+  errors(asked: TypeCheckAsked): readonly TypeError[]
+}
 export type Hashing = Pick<typeof import("node:crypto"), "createHash">
 export interface KeptResults {
   /** What was kept under this key, if anything. */
@@ -288,6 +316,14 @@ export const SyntaxTrees = port<SyntaxTrees>({ owner: "trame", declaredEffects: 
  * Reads the code of the graph and checks it.
  */
 export const TypeScriptCompiler = port<TypeScriptCompiler>({ owner: "trame", declaredEffects: effects("read") })
+
+/**
+ * Type checking
+ * The errors of a project's program, as a compiler of TypeScript finds them (B3, since g162): a strategy the engine's
+ * graph chooses, TypeScript 6 in the engine's process or TypeScript 7 in a process of its own. Reading the declarations
+ * stays with the TypeScript compiler, in the engine's process.
+ */
+export const TypeChecking = port<TypeCheck>({ owner: "trame", declaredEffects: effects("read", "process") })
 
 /**
  * Hashing

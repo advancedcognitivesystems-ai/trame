@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-10",
+  "at": "2026-12-11",
   "nodes": [
     {
       "id": "machine.GitInstalled",
@@ -157,9 +157,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "161",
+        "version": "163",
         "joins": "language",
-        "at": "../../generations/g161"
+        "at": "../../generations/g163"
       }
     },
     {
@@ -182,9 +182,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.46.1",
+        "version": "0.47.0",
         "joins": "library",
-        "at": "../../std/releases/0.46.1"
+        "at": "../../std/releases/0.47.0"
       }
     },
     {
@@ -296,7 +296,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/machine-pull-request.yml",
@@ -307,7 +307,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"

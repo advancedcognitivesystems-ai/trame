@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-10",
+  "at": "2026-12-11",
   "nodes": [
     {
       "id": "access.Anyone",
@@ -2366,6 +2366,34 @@
       }
     },
     {
+      "id": "languages.TypeScriptConfiguration",
+      "kind": "standard",
+      "title": "TypeScript's configuration of a project",
+      "fields": {
+        "owner": "trame",
+        "source": "TypeScript, What is a tsconfig.json (compilerOptions, include, files)",
+        "url": "https://www.typescriptlang.org/docs/handbook/tsconfig-json.html",
+        "constants": {
+          "file": {
+            "value": "tsconfig.json",
+            "meaning": "Its name, in the project's directory"
+          },
+          "options": {
+            "value": "compilerOptions",
+            "meaning": "The compiler's options"
+          },
+          "include": {
+            "value": "include",
+            "meaning": "The directories and files it reads, from the project's directory"
+          },
+          "files": {
+            "value": "files",
+            "meaning": "The files it reads, named one by one"
+          }
+        }
+      }
+    },
+    {
       "id": "languages.TypeScriptLibraries",
       "kind": "standard",
       "title": "TypeScript's libraries of types",
@@ -2735,10 +2763,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "161",
+        "version": "163",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g161"
+        "at": "../generations/g163"
       }
     },
     {
@@ -3826,6 +3854,19 @@
         "date": "2026-12-10",
         "what": "HTML: where a link opens (target, _blank)",
         "fingerprint": "976781c9c7a1f4ae",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_47_0",
+      "kind": "release",
+      "title": "Version 0.47.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.47.0",
+        "date": "2026-12-11",
+        "what": "npm's alias in a manifest (a package installed under another name), and TypeScript's configuration of a project (tsconfig.json), for B3",
+        "fingerprint": "ff90705952e2ccc2",
         "language": "shared"
       }
     },
@@ -6398,7 +6439,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-pull-request.yml",
@@ -6425,7 +6466,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -6710,6 +6751,14 @@
           "module": {
             "value": "module",
             "meaning": "The value of type that reads them as ES modules"
+          },
+          "alias": {
+            "value": "npm:",
+            "meaning": "Before a package and its version, in place of a version: the package installed under the name of the dependency (std 0.47.0)"
+          },
+          "at": {
+            "value": "@",
+            "meaning": "Between a package and its version, after npm:"
           }
         }
       }
@@ -9550,6 +9599,11 @@
       "kind": "globals"
     },
     {
+      "from": "languages.TypeScriptConfiguration",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
       "from": "languages.TypeScriptLibraries",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -11571,6 +11625,46 @@
     },
     {
       "from": "releases.R0_46_1",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_47_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_47_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_47_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_47_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_47_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_47_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_47_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_47_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

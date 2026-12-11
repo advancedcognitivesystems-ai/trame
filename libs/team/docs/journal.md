@@ -1,8 +1,16 @@
 # Journal
 
-*What happened to the project, day by day, the latest first, up to the date of the graph (10 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
+*What happened to the project, day by day, the latest first, up to the date of the graph (11 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **17 days · 1 version released · 85 pieces of evidence**
+> **18 days · 1 version released · 88 pieces of evidence**
+
+## 11 December 2026
+
+| What | Node | By |
+|---|---|---|
+| Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
+| Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
+| Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
 
 ## 10 December 2026
 

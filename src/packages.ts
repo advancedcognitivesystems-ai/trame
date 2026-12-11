@@ -27,6 +27,17 @@ export const TypeScriptPackage = pkg({
 })
 
 /**
+ * TypeScript 7
+ * The compiler rewritten in Go, at its release candidate, run in a process of its own through its synchronous API: it
+ * checks a project's types six times faster than TypeScript 6 (B3). Installed beside TypeScript 6, which still reads the
+ * declarations in the engine's process, under a name of its own.
+ */
+export const TypeScriptSevenPackage = pkg({
+  owner: "trame", packageName: "typescript", installedAs: "typescript7", version: "7.1.1-rc", url: "https://www.npmjs.com/package/typescript",
+  declaredEffects: ["read", "process"],
+})
+
+/**
  * esbuild
  * Bundles the page's program into one module.
  */
@@ -148,7 +159,7 @@ export const VersionOrder = fn({
  * repository, at the version it froze.
  */
 export const StandardLibrary = pkg({
-  owner: "trame", packageName: "std", version: "0.46.1", joins: "library", from: "path", at: "std/releases/0.46.1", serves: [SingleSource],
+  owner: "trame", packageName: "std", version: "0.47.0", joins: "library", from: "path", at: "std/releases/0.47.0", serves: [SingleSource],
 })
 
 /**

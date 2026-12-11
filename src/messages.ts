@@ -504,6 +504,7 @@ export const CommandMessages = catalog({
     lockfileFollows: (file: string) => `the packages installed, so that ${file} says what the graph names`,
     lockfileNotWritten: (file: string) => `the installer failed: ${file} does not say what the graph names`,
     librariesNamed: (libraries: number, file: string) => `${plural(libraries, { one: "library", other: "libraries" })} named in the import map of ${file}`,
+    typeScriptConfigured: (file: string) => `the options and the names of TypeScript, as the engine reads the project · written: ${file}`,
     deliveryRefusedForErrors: (errors: number) => `delivery refused: the graph holds ${plural(errors, { one: "error", other: "errors" })} (trame build lists them)`,
     noDelivery: (name: string | undefined, known: string[]) =>
       name ? `No delivery named ${name}${known.length ? `: ${known.join(", ")}` : ""}` : "The graph declares no delivery (kind delivery)",
@@ -693,6 +694,8 @@ export const ScenarioMessages = catalog({
     const plural = plurals(language.tag)
     return {
     typeScriptAcceptsTheExample: () => "TypeScript accepts the example",
+    typesCheckedAlike: () => "TypeScript 7 finds the error of a file as TypeScript 6 finds it: the same words, the same file, the same line",
+    missingFileSaid: () => "A file that is not there is an error with no line, for TypeScript 7 as for TypeScript 6",
     exampleNodes: (nodes: number, scenarios: number) => `The example has ${plural(nodes, { one: "node", other: "nodes" })}, ${plural(scenarios, { one: "scenario", other: "scenarios" })} among them`,
     noErrorInTheExample: () => "No error in the example",
     exampleScenariosHold: () => "The scenarios of the example hold",

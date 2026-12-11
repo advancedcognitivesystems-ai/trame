@@ -11,13 +11,13 @@ import { fn } from "../kinds/function"
 import { binding } from "../kinds/binding"
 import { extensionPoint } from "../kinds/port"
 import { Plugin } from "#std/patterns"
-import { Process, Clock, FileReading, Paths, WriteLog, TerminalLog, Test, CodeCoverage } from "./architecture"
+import { Process, Clock, FileReading, Paths, WriteLog, TerminalLog, Test, CodeCoverage, TypeChecking } from "./architecture"
 import {
   Compiler, Laws, Project, StaticAnalysis, Wiring, GraphApi, CompilationApi, Views, MachineOutputs, Lock, Cycles, Generator, Fingerprints,
   References, Positions, JudgedHarder,
 } from "./engine"
 import { Preparation } from "./commands"
-import { Assembly } from "./engine"
+import { Assembly, TypeScriptOptions } from "./engine"
 import { TypeScriptWriter } from "./typescript"
 import { FrozenApi } from "./conventions"
 import { ExitStatus, NodeEncodings } from "#std/system"
@@ -25,7 +25,7 @@ import { CommandMessages, ScenarioMessages } from "./messages"
 import { Lists, Dates } from "#documents/language"
 import { Counts, Texts } from "#std/algebra"
 import { TrameCommands, Layout } from "./conventions"
-import { RealTypeScript, TsxLoader, TramePrelude, NodePaths, ExampleProcess, MemoryFiles, MemoryTerminal, StoppedClock, ResultsInTheProcess } from "./platform"
+import { RealTypeScript, TsxLoader, TramePrelude, NodePaths, ExampleProcess, MemoryFiles, MemoryTerminal, StoppedClock, ResultsInTheProcess, CheckedByTypeScriptSix, CheckedByTypeScriptSeven } from "./platform"
 import { FileRendering, Common, MarkdownSyntax, MermaidDiagrams } from "#documents/rendering"
 import { VisibleText } from "./documents"
 import { Punctuation, Units, DocumentsWrittenIn, InTheDecidedLanguage } from "#documents/language"
@@ -577,3 +577,36 @@ export const ExampleShapeAmendment = amend(ExampleShape, { value: { scenarios: 9
 export const GuardedEntryLimited = amend(GuardedEntry, {
   value: { guards: [{ effect: "permit", rule: "rules.NotStartedYet" }, { effect: "deny", rule: "rules.OnAnUltraCharger" }, { effect: "deny", rule: "rules.AboveTheirLimit" }] },
 }, { owner: "claude", why: "C7, the end: the example's support cancels only up to the agent's limit, a third rule that guards (AboveTheirLimit)" })
+
+/**
+ * A file with a type error
+ * The file of Trame's repository that holds one type error, which no project reads, and one that is not there: beside
+ * the example, where the scenarios run.
+ */
+export const TypedSamples = decision<{ dir: string; broken: string; missing: string }>({
+  owner: "trame",
+  value: { dir: "../typed", broken: "broken.ts", missing: "missing.ts" },
+})
+
+/**
+ * TypeScript 7 checks as TypeScript 6 does
+ * The type check the graph chooses (TypeScript 7, in a process of its own) finds the error of a file as TypeScript 6
+ * finds it in the engine's process: the same words, in the same file, at the same line; a file that is not there, an
+ * error with no line for both (B3).
+ */
+export const TypesCheckedAsTypeScriptSixChecks = scenario({
+  owner: "trame",
+  verifies: [CheckedByTypeScriptSix, CheckedByTypeScriptSeven],
+  env: Test,
+  deps: { check: TypeChecking, six: CheckedByTypeScriptSix, options: TypeScriptOptions, samples: TypedSamples, currentProcess: Process, paths: Paths, counts: Counts, messages: ScenarioMessages },
+  body: ({ check, six, options, samples, currentProcess, paths, counts, messages }) => async (it) => {
+    const root = paths.join(currentProcess.cwd(), samples.dir)
+    const broken = { root, files: [paths.join(root, samples.broken)], options }
+    const seven = check.errors(broken)
+    const [found] = seven
+    it(messages.typesCheckedAlike(), counts.single(seven) && found?.line !== undefined && JSON.stringify(seven) === JSON.stringify(six.errors(broken)))
+    const missing = { root, files: [paths.join(root, samples.missing)], options }
+    const both = [...check.errors(missing), ...six.errors(missing)]
+    it(messages.missingFileSaid(), counts.several(both) && both.every((e) => e.line === undefined))
+  },
+})

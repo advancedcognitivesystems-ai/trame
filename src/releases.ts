@@ -1419,7 +1419,7 @@ export const G96 = release({
   date: "2026-11-03",
   what: "the engine no longer uses the prelude's units (a number of no quantity is written as it is) and reads the language through its real paths; a release holds no manifest; Trame on std 0.14.0",
   fingerprint: "d4c7b4274e8a52a3",
-  language: "shared",
+  language: "own",
   archive: "b4ae1cf9bc47d1f7",
   assembledBy: G95,
 })
@@ -1434,7 +1434,7 @@ export const G97 = release({
   date: "2026-11-03",
   what: "the language has one form: the prelude's units and the rule written as the function itself are gone; older generations that relied on them run on their archived language",
   fingerprint: "f75cc6f9f159b789",
-  language: "shared",
+  language: "own",
   archive: "f4872eb1ea3a5e35",
   assembledBy: G96,
 })
@@ -1449,7 +1449,7 @@ export const G98 = release({
   date: "2026-11-03",
   what: "the files that run a shipment elsewhere read a project's directories by their real paths, and prepare a package where it is installed",
   fingerprint: "39230ba992ae1fce",
-  language: "shared",
+  language: "own",
   archive: "f4872eb1ea3a5e35",
   assembledBy: G97,
 })
@@ -1464,7 +1464,7 @@ export const G99 = release({
   date: "2026-11-03",
   what: "each program assembled has a launcher, what Node.js runs: it leads the names of packages as the engine does (the language, each library as the project reads it), then runs the program; a library published once runs as a peer wherever its program runs",
   fingerprint: "0e54a0035869c5d7",
-  language: "shared",
+  language: "own",
   archive: "20b57a86634eb57a",
   assembledBy: G98,
 })
@@ -1479,7 +1479,7 @@ export const G100 = release({
   date: "2026-11-03",
   what: "C1: trame upgrade moves each package of Trame a project references to the newest version its origin holds, and a reference behind is warned; the manifest keeps the lockfile with what it names (port PackageInstalls, npm first)",
   fingerprint: "0230ee2457e71187",
-  language: "shared",
+  language: "own",
   archive: "edf977f48addb616",
   assembledBy: G99,
 })
@@ -1494,7 +1494,7 @@ export const G101 = release({
   date: "2026-11-04",
   what: "A library ships its versions through its own graph: trame release ships the version first and freezes nothing while it does not hold (C1)",
   fingerprint: "61ccef44eb3a4fe9",
-  language: "shared",
+  language: "own",
   archive: "9e3693eedd0bd609",
   assembledBy: G100,
 })
@@ -1509,7 +1509,7 @@ export const G102 = release({
   date: "2026-11-04",
   what: "Trame on std 0.16.0; the records of a library's releases are not part of what a version holds",
   fingerprint: "0331f6a9b921c466",
-  language: "shared",
+  language: "own",
   archive: "549bac6ef9c0c701",
   assembledBy: G101,
 })
@@ -1524,7 +1524,7 @@ export const G103 = release({
   date: "2026-11-08",
   what: "Stages: a shipment waits for those that precede it to ship first the same file, promoted rather than built again (C2)",
   fingerprint: "587be81cb34e0f66",
-  language: "shared",
+  language: "own",
   archive: "a0de014b518441e2",
   assembledBy: G102,
 })
@@ -1539,7 +1539,7 @@ export const G104 = release({
   date: "2026-11-09",
   what: "A library carries kinds; what a review judges of a row; a deployment keeps what an entity's description is (C3a, C3b)",
   fingerprint: "89930b21acc7f015",
-  language: "shared",
+  language: "own",
   archive: "9638f5eb088605da",
   assembledBy: G103,
 })
@@ -1554,7 +1554,7 @@ export const G105 = release({
   date: "2026-11-10",
   what: "an amended body runs amended, assembled too; only a deployment keeps a description; a version's code holds the kinds it writes",
   fingerprint: "b287b518746a2b3f",
-  language: "shared",
+  language: "own",
   archive: "09556b41ea46b0ac",
   assembledBy: G104,
 })
@@ -1569,7 +1569,7 @@ export const G106 = release({
   date: "2026-11-12",
   what: "a program switches at the dates its graph changes, each period built at startup; an amendment's end is announced",
   fingerprint: "27c84c5508a06037",
-  language: "shared",
+  language: "own",
   archive: "905de57a97b7019b",
   assembledBy: G105,
 })
@@ -1584,7 +1584,7 @@ export const G107 = release({
   date: "2026-11-18",
   what: "C6: every entry point says its audience (kind audience, edge for); the reach is derived from the trigger; an audience that does not carry the identity the data it reaches is owned by, or the system called by a person, is an error; the family Identified; a version holds only its own project's nodes",
   fingerprint: "365787978eff400e",
-  language: "shared",
+  language: "own",
   archive: "8a10289d172e9505",
   assembledBy: G106,
 })
@@ -1599,7 +1599,7 @@ export const G108 = release({
   date: "2026-11-18",
   what: "D1: a publication freezes, part by part, what the kind of each declaration says people decide (chosen, cited, stated), its code left free; a migration publishes again a form, never a value",
   fingerprint: "900fc84c2df0bdb5",
-  language: "shared",
+  language: "own",
   archive: "f57520d042348d7c",
   differences: "differences.diff",
   assembledBy: G107,
@@ -1615,7 +1615,7 @@ export const G109 = release({
   date: "2026-11-19",
   what: "D1: the run plan carries the review of a branch, written in Markdown, which a place that reviews a pull request writes against the lock of the branch it merges into",
   fingerprint: "1044691fc5b09d47",
-  language: "shared",
+  language: "own",
   archive: "48b53a6cd95905bc",
   assembledBy: G108,
 })
@@ -1630,7 +1630,7 @@ export const G110 = release({
   date: "2026-11-19",
   what: "D1: the run plan says the nodes a file written comes from (the artefact, the decision of its settings, the file that declares them)",
   fingerprint: "ea7f70d71823986b",
-  language: "shared",
+  language: "own",
   archive: "b86153ccec9980c7",
   assembledBy: G109,
 })
@@ -1645,7 +1645,7 @@ export const G111 = release({
   date: "2026-11-20",
   what: "C4, the codes: every problem the language and the engine raise has its code (HoleCode, a vocabulary of the prelude), carried by the holes, the diagnostics and the issues, shown in the documents and the terminal; a law plays that every hole has one",
   fingerprint: "1d80bb2f140d4091",
-  language: "shared",
+  language: "own",
   archive: "7d8c76a685022809",
   differences: "differences.diff",
   assembledBy: G110,
@@ -1661,7 +1661,7 @@ export const G112 = release({
   date: "2026-11-20",
   what: "C4, the judgment: a project judges harder than the language, never softer; the engine asks the realization of std's Hardening a binding of the project chooses where its build evaluates (JudgedHarder), keeps the harder severity with the one the language gave, and says when a way would lower one, answers no severity or fails",
   fingerprint: "46bcf9ff280e1d8a",
-  language: "shared",
+  language: "own",
   archive: "3dbc458ad3bb8f3f",
   assembledBy: G111,
 })
@@ -1676,7 +1676,7 @@ export const G113 = release({
   date: "2026-11-20",
   what: "C4, the actors: the language holds the kind actor (a person, a team, an agent, a machine; its handle, a team's members, its identities); the compiler checks each owner of the project's nodes against the actors the graph declares, a role its people; trame init declares whoever starts a project",
   fingerprint: "a60ba2b9a14b062d",
-  language: "shared",
+  language: "own",
   archive: "b0ead947077d2a4b",
   differences: "differences.diff",
   assembledBy: G112,
@@ -1692,7 +1692,7 @@ export const G114 = release({
   date: "2026-11-21",
   what: "A project's own name leads to its own sources (in the engine and the manifest): a library it imports may name it, as team names the ci that writes its workflow, so ci imports team instead of declaring the same actors again",
   fingerprint: "f9147dfc45d61df4",
-  language: "shared",
+  language: "own",
   archive: "b0ead947077d2a4b",
   assembledBy: G113,
 })
@@ -1707,7 +1707,7 @@ export const G115 = release({
   date: "2026-11-21",
   what: "C4, on behalf of someone: a role says who may act for one of its people until a day (delegations); trame evidence and trame ship take --for, the evidence theirs and the agent named with it, sealed (through)",
   fingerprint: "b020b81cbbc519f2",
-  language: "shared",
+  language: "own",
   archive: "90ba5b1d790e9acb",
   assembledBy: G114,
 })
@@ -1722,7 +1722,7 @@ export const G116 = release({
   date: "2026-11-21",
   what: "E3, part 1: trame <name> runs a command of the project (an entry point of a component std's ProgramCommands exposes, assembled for its environment); a name the engine or a view already answers is an error (command-hidden); trame help",
   fingerprint: "74156ba66627e032",
-  language: "shared",
+  language: "own",
   archive: "448ee554dabc9b98",
   assembledBy: G115,
 })
@@ -1737,7 +1737,7 @@ export const G117 = release({
   date: "2026-11-22",
   what: "E3, part 2a: a project runs the commands of a library it chooses by a binding (its component assembled for the choice's environment with only those commands); std's pull-request and propagate, taken by Trame and the example",
   fingerprint: "347b98a909d2510c",
-  language: "shared",
+  language: "own",
   archive: "1f89c7a53ffc47e7",
   assembledBy: G116,
 })
@@ -1752,7 +1752,7 @@ export const G118 = release({
   date: "2026-11-22",
   what: "E3, part 2b: trame examples [--accept]; the step the next generation deploys is named promote (trame advance becomes Trame's own command); after an upgrade moved the pin, the manifest runs on the engine the project pins now, through the launcher",
   fingerprint: "182c7edba5fb4066",
-  language: "shared",
+  language: "own",
   archive: "317984c94a100587",
   assembledBy: G117,
 })
@@ -1767,7 +1767,7 @@ export const G119 = release({
   date: "2026-11-24",
   what: "Commands run in the engine: a program whose exposure is std's CommandsInTheEngine is imported in the engine's process with the engine's modules; a command of the project replaces the engine's of the same name, only init, doctor, help and manifest are kept (E3, part 3)",
   fingerprint: "9a33b5635b7ae610",
-  language: "shared",
+  language: "own",
   archive: "d93ba19ab02eaa48",
   assembledBy: G118,
 })
@@ -1782,7 +1782,7 @@ export const G120 = release({
   date: "2026-11-25",
   what: "Extension points: a port every realization of one choice answers, in order; trame doctor asks the project's add-ons, trame init repairs a project already there and calls its add-ons (E3, part 3)",
   fingerprint: "5c1c57f2bb2e666a",
-  language: "shared",
+  language: "own",
   archive: "0b29fd7d79d778bf",
   assembledBy: G119,
 })
@@ -1797,7 +1797,7 @@ export const G121 = release({
   date: "2026-11-25",
   what: "The language types a realization of an extension point by its one contract (Realizes, RealizedBy): published with the generation, for the projects run from the registry (E3, part 3)",
   fingerprint: "ff10868da2067157",
-  language: "shared",
+  language: "own",
   archive: "896211f06bdb0fd1",
   assembledBy: G120,
 })
@@ -1812,7 +1812,7 @@ export const G122 = release({
   date: "2026-11-25",
   what: "A check runs a command the engine keeps and verifies the project's add-ons to it; trame doctor's questions are add-ons of the engine's own extension point (E3, part 3)",
   fingerprint: "d5cd96fe091a0108",
-  language: "shared",
+  language: "own",
   archive: "0118572b49b3ed10",
   differences: "differences.diff",
   assembledBy: G121,
@@ -1828,7 +1828,7 @@ export const G123 = release({
   date: "2026-11-25",
   what: "The engine reads std 0.26.0's table of the platform: Node's versions described, for the questions of the machine (E3, part 3)",
   fingerprint: "49458fb9c60cfe88",
-  language: "shared",
+  language: "own",
   archive: "0118572b49b3ed10",
   assembledBy: G122,
 })
@@ -1843,7 +1843,7 @@ export const G124 = release({
   date: "2026-11-26",
   what: "the engine gives its API: the project as the dispatch prepared it, another compiled at a date; it runs while it compiles and while a command runs",
   fingerprint: "0112be07f77af87b",
-  language: "shared",
+  language: "own",
   archive: "7bde1a1bb4e93030",
   assembledBy: G123,
 })
@@ -1858,7 +1858,7 @@ export const G125 = release({
   date: "2026-11-26",
   what: "the engine's API names a project by its package and a path in it, refuses a directory that is no project, and keeps nothing beside a project it compiles for a scenario",
   fingerprint: "302c35a5994d05a6",
-  language: "shared",
+  language: "own",
   archive: "83cab083efe384d2",
   assembledBy: G124,
 })
@@ -1873,7 +1873,7 @@ export const G126 = release({
   date: "2026-11-26",
   what: "a project that lies in the sources of another keeps its runs beside that other: nothing is written into sources",
   fingerprint: "df7157abba49e884",
-  language: "shared",
+  language: "own",
   archive: "83cab083efe384d2",
   assembledBy: G125,
 })
@@ -1888,7 +1888,7 @@ export const G127 = release({
   date: "2026-11-26",
   what: "trame ship assembles a library's component for a check, by its reference, with the commands the project chose of it",
   fingerprint: "40a6114196329fb9",
-  language: "shared",
+  language: "own",
   archive: "83cab083efe384d2",
   assembledBy: G126,
 })
@@ -1903,7 +1903,7 @@ export const G128 = release({
   date: "2026-11-26",
   what: "the engine's API gives its reader of languages; a language's reader may be a port",
   fingerprint: "137d864134b2044b",
-  language: "shared",
+  language: "own",
   archive: "059fee84b1865ef7",
   assembledBy: G127,
 })
@@ -1918,7 +1918,7 @@ export const G129 = release({
   date: "2026-11-26",
   what: "std's languages read by the engine, the documents' language from libs/documents; a project compiled through the API gives the views back",
   fingerprint: "73e039b544e87476",
-  language: "shared",
+  language: "own",
   archive: "33f89a045e47daa4",
   assembledBy: G128,
 })
@@ -1933,7 +1933,7 @@ export const G130 = release({
   date: "2026-11-27",
   what: "Every choice backed by an architecture decision of its project (choice-unbacked), which may adopt a library's; the engine's plan and amend compare builds with libs/commands' comparison, the copy gone",
   fingerprint: "15cd22e74cfcf32d",
-  language: "shared",
+  language: "own",
   archive: "59658b2c5f486d08",
   assembledBy: G129,
 })
@@ -1948,7 +1948,7 @@ export const G131 = release({
   date: "2026-11-27",
   what: "The renderers come from libs/documents 0.2.0 (one renderer given a syntax, Markdown with Mermaid, the terminal's text, their words and format decisions, the palette); the page gives the library's renderer its syntax; Trame's reference syntax is std's",
   fingerprint: "c7a44d11238f242f",
-  language: "shared",
+  language: "own",
   archive: "59658b2c5f486d08",
   assembledBy: G130,
 })
@@ -1963,7 +1963,7 @@ export const G132 = release({
   date: "2026-11-27",
   what: "The engine's API gives a compiled project's documents (the views' documents with where each card is) and one view's document or why there is none; the engine's view answers through it",
   fingerprint: "c8ae3abb70c8704d",
-  language: "shared",
+  language: "own",
   archive: "c4eba3cff58c1b7b",
   assembledBy: G131,
 })
@@ -1978,7 +1978,7 @@ export const G133 = release({
   date: "2026-11-27",
   what: "A component that names no environment is offered to other projects: the project that declares it has nowhere to assemble it, and the engine's command of that name answers there",
   fingerprint: "03060a6259d03b8e",
-  language: "shared",
+  language: "own",
   archive: "c4eba3cff58c1b7b",
   assembledBy: G132,
 })
@@ -1993,7 +1993,7 @@ export const G134 = release({
   date: "2026-11-27",
   what: "A project's command named like a command of the engine it does not keep is asked before a view of that name: libs/commands' snapshot replaces the engine's",
   fingerprint: "a6aa5835fd172aa0",
-  language: "shared",
+  language: "own",
   archive: "c4eba3cff58c1b7b",
   assembledBy: G133,
 })
@@ -2008,7 +2008,7 @@ export const G135 = release({
   date: "2026-11-28",
   what: "trame help <command> presents what a project's command reads on its line; the engine's view writes with the formats chosen on std's AnswerFormats and says a refusal in libs/commands' words; --format is std's option of every command; --at leaves the line forwarded to a project's command",
   fingerprint: "841d450c9bc4ca2f",
-  language: "shared",
+  language: "own",
   archive: "5c959e9d1badf723",
   assembledBy: G134,
 })
@@ -2023,7 +2023,7 @@ export const G136 = release({
   date: "2026-11-28",
   what: "The engine's API gives what a page and its commands need: a text read back (readText), a project's documents without those of each node, its payload, the dates a page offers, the project at another date, its title, compiled at each date in a fresh process, watched, amended; the page's program bundled",
   fingerprint: "d3bef5611a8c90e5",
-  language: "shared",
+  language: "own",
   archive: "df24f8b6168b2e25",
   assembledBy: G135,
 })
@@ -2038,7 +2038,7 @@ export const G137 = release({
   date: "2026-11-28",
   what: "The page is libs/documents' (documents 0.5.0): the engine wires the library's page, bundles the program it assembles for Browser from the library's component, makes a page with the engine running; payload, export and dev are libs/commands' (0.5.0), which Trame takes; the engine's own use the library's pieces and std's server and timers; the API says what a project's watch follows and the engine's name; a component whose exposure no environment of its project realizes is offered",
   fingerprint: "693b28fe1d81a5b9",
-  language: "shared",
+  language: "own",
   archive: "f9f3c0209197cb7e",
   assembledBy: G136,
 })
@@ -2053,7 +2053,7 @@ export const G138 = release({
   date: "2026-11-29",
   what: "TypeScript is std's (std 0.34.0): the language and its syntax elements, which the engine's writer composes its programs with; the page's scripts read back again (documents 0.5.2)",
   fingerprint: "1cb6f74526bd7f10",
-  language: "shared",
+  language: "own",
   archive: "f9f3c0209197cb7e",
   assembledBy: G137,
 })
@@ -2068,7 +2068,7 @@ export const G139 = release({
   date: "2026-11-29",
   what: "Compositions taken whole: init writes what a project takes; a command dispatched despite errors out of its reach, asked before a view of its name; the page assembled by each project",
   fingerprint: "65a071ec122ba4b6",
-  language: "shared",
+  language: "own",
   archive: "74f7f96426e79144",
   assembledBy: G138,
 })
@@ -2083,7 +2083,7 @@ export const G140 = release({
   date: "2026-11-29",
   what: "The engine keeps none of plan, build, snapshot, view, payload, export and dev: every project runs libs/commands'",
   fingerprint: "9fc8f53a75fb7780",
-  language: "shared",
+  language: "own",
   archive: "74f7f96426e79144",
   assembledBy: G139,
 })
@@ -2098,7 +2098,7 @@ export const G141 = release({
   date: "2026-11-30",
   what: "An adoption is its owner's evidence, tied to what it adopts; a generation records the libraries it was made with",
   fingerprint: "e89876dc34ea7ce4",
-  language: "shared",
+  language: "own",
   archive: "cbbda95ca5e115af",
   assembledBy: G140,
 })
@@ -2113,7 +2113,7 @@ export const G142 = release({
   date: "2026-11-30",
   what: "One of the team that owns a decision adopts it, a library's team too; no generation freezes a page's program, each project assembles its own",
   fingerprint: "0122c331c02e4802",
-  language: "shared",
+  language: "own",
   archive: "cbbda95ca5e115af",
   assembledBy: G141,
 })
@@ -2128,7 +2128,7 @@ export const G143 = release({
   date: "2026-12-01",
   what: "The engine reads the judgment library (P4): obligations, rules, effects and the seal from #judgment; Hardening found wherever the project's graph holds it; trame help lines its meanings up",
   fingerprint: "a47d1536f620800b",
-  language: "shared",
+  language: "own",
   archive: "a77025c524957559",
   assembledBy: G142,
 })
@@ -2143,7 +2143,7 @@ export const G144 = release({
   date: "2026-12-01",
   what: "A body's contract (P4): each language says how its driver answers the checks every body owes, the engine keeps what it can and warns on each body for the rest; Terraform's called modules, resources and variable types checked; a dependency passed and never used warned; the grammars of Bash and YAML",
   fingerprint: "941b6da88c5cb0aa",
-  language: "shared",
+  language: "own",
   archive: "c26fd2dff0531a1e",
   differences: "differences.diff",
   assembledBy: G143,
@@ -2159,7 +2159,7 @@ export const G145 = release({
   date: "2026-12-01",
   what: "trame ship reads back what a writer writes in the language it names (YAML, Bash: std's since 0.36.0) before writing it; Trame on std 0.36.1 and ci 0.9.0",
   fingerprint: "ea41695685b31e27",
-  language: "shared",
+  language: "own",
   archive: "c26fd2dff0531a1e",
   assembledBy: G144,
 })
@@ -2174,7 +2174,7 @@ export const G146 = release({
   date: "2026-12-04",
   what: "The engine's API records evidence a person gives from the page, as trame evidence does; each card says what evidence it takes",
   fingerprint: "91d9f0f2472f8805",
-  language: "shared",
+  language: "own",
   archive: "ea8ac455a5f06264",
   assembledBy: G145,
 })
@@ -2189,7 +2189,7 @@ export const G147 = release({
   date: "2026-12-05",
   what: "The run plan prepares the machine for what a check that runs trame doctor verifies: Playwright's browser, for the question that asks it",
   fingerprint: "666e55baecb8f8ef",
-  language: "shared",
+  language: "own",
   archive: "ea8ac455a5f06264",
   assembledBy: G146,
 })
@@ -2204,7 +2204,7 @@ export const G148 = release({
   date: "2026-12-05",
   what: "An artefact written by a writer runs stages after its shipment (thenRuns), each with its own plan; the plan says the option for whom; trame ship checks a delegation of the role for a check it records for someone",
   fingerprint: "43d6599415f11596",
-  language: "shared",
+  language: "own",
   archive: "a4d3a00a3ace66b9",
   assembledBy: G147,
 })
@@ -2219,7 +2219,7 @@ export const G149 = release({
   date: "2026-12-05",
   what: "The engine's API brings back what a run elsewhere kept: the files of its evidence, the records not held yet, sealed as they were, and the dossiers",
   fingerprint: "6d84ab871951099e",
-  language: "shared",
+  language: "own",
   archive: "01254cf04a5f24ec",
   assembledBy: G148,
 })
@@ -2234,7 +2234,7 @@ export const G150 = release({
   date: "2026-12-05",
   what: "trame ship gives a program it runs the person who ships, and whom for, when its line declares --by and --for",
   fingerprint: "28179197376e6311",
-  language: "shared",
+  language: "own",
   archive: "01254cf04a5f24ec",
   assembledBy: G149,
 })
@@ -2249,7 +2249,7 @@ export const G151 = release({
   date: "2026-12-05",
   what: "the page's program is found in the library that offers it, as its own graph names it",
   fingerprint: "8ae303b26796fc27",
-  language: "shared",
+  language: "own",
   archive: "01254cf04a5f24ec",
   assembledBy: G150,
 })
@@ -2264,7 +2264,7 @@ export const G152 = release({
   date: "2026-12-06",
   what: "a record the project already holds, sealed or from before seals, is left as it is before a record brought back is checked against its seal",
   fingerprint: "cdf91a9f32eb3974",
-  language: "shared",
+  language: "own",
   archive: "01254cf04a5f24ec",
   assembledBy: G151,
 })
@@ -2279,7 +2279,7 @@ export const G153 = release({
   date: "2026-12-06",
   what: "an audience admits roles; the program asks a component's admission before the body of an entry point whose audience carries an identity, and gives the body the caller (C7)",
   fingerprint: "5bc1afc069bc481e",
-  language: "shared",
+  language: "own",
   archive: "956ce63cc2ddaed6",
   assembledBy: G152,
 })
@@ -2294,7 +2294,7 @@ export const G154 = release({
   date: "2026-12-07",
   what: "An entry point's guards: its rules, in their order, each with its effect, built with the program and handed to the admission before the body (C7, part 2)",
   fingerprint: "a6f8d1fa14e81725",
-  language: "shared",
+  language: "own",
   archive: "83b3407bcb9afc0c",
   assembledBy: G153,
 })
@@ -2309,7 +2309,7 @@ export const G155 = release({
   date: "2026-12-08",
   what: "Every branch of a body classed by what decides it (the check of branches): the word of a decision compared is a strategy hidden in the body, refused (strategy-hidden); a realization reached directly and a choice without its ADR are errors; the view switches catalogues the branches",
   fingerprint: "1362f55ab2e3364e",
-  language: "shared",
+  language: "own",
   archive: "eecd797856b2bdf2",
   differences: "differences.diff",
   assembledBy: G154,
@@ -2325,7 +2325,7 @@ export const G156 = release({
   date: "2026-12-08",
   what: "What the scenarios run is measured: each branch records where it is reached and where its ways start, a scenario is played inside a measure of the code it runs, and a branch of a rule, data or a decided flag a way of which no scenario took is warned (branch-untested); the platform's table describes Node.js's inspector",
   fingerprint: "4d1c27ce176b3bea",
-  language: "shared",
+  language: "own",
   archive: "9cd4ba24e3080334",
   assembledBy: G155,
 })
@@ -2340,7 +2340,7 @@ export const G157 = release({
   date: "2026-12-08",
   what: "V8 measures what the scenarios run: Node.js's inspector counts each block of code, each place found through tsx's source map, measures nesting whole; a rule, a data branch or a decided flag that the scenarios run one way only is warned",
   fingerprint: "b5f60386c6ed6b94",
-  language: "shared",
+  language: "own",
   archive: "9cd4ba24e3080334",
   differences: "differences.diff",
   assembledBy: G156,
@@ -2356,7 +2356,7 @@ export const G158 = release({
   date: "2026-12-09",
   what: "A build measures nothing: the engine's measure, in a process of its own, says what the scenarios run; recorded as sealed evidence, every build reads it while it speaks of the code as it is, and code no measure speaks of awaits one",
   fingerprint: "fba7bdbdd023c482",
-  language: "shared",
+  language: "own",
   archive: "81bee72845596f1c",
   differences: "differences.diff",
   assembledBy: G157,
@@ -2372,7 +2372,7 @@ export const G159 = release({
   date: "2026-12-10",
   what: "A generation ships with what its scenarios run measured: NextGeneration requires CoverageMeasured, and trame ship gives a check's program in the engine the acts a command of the project has, so the measure is recorded",
   fingerprint: "e93aa520e95b30cf",
-  language: "shared",
+  language: "own",
   archive: "81bee72845596f1c",
   assembledBy: G158,
 })
@@ -2387,7 +2387,7 @@ export const G160 = release({
   date: "2026-12-10",
   what: "A measure is made by the engine the project pins, through the launcher: during an advance the generation in place measures the candidate's graph, whose code it does not run",
   fingerprint: "5facbee554138ff9",
-  language: "shared",
+  language: "own",
   archive: "81bee72845596f1c",
   assembledBy: G159,
 })
@@ -2405,4 +2405,34 @@ export const G161 = release({
   language: "shared",
   archive: "15f948633a56e165",
   assembledBy: G160,
+})
+
+/**
+ * Generation 162
+ */
+export const G162 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g162",
+  date: "2026-12-11",
+  what: "B3: types read by their structure (the prelude's TypeShape, given by the static reading), the type check a strategy of its own (TypeChecking, TypeScript 6 first), a package installed under another name (installedAs), the project's tsconfig.json written by trame manifest",
+  fingerprint: "e630f9830cb130f5",
+  language: "shared",
+  archive: "1a01498815abefd4",
+  assembledBy: G161,
+})
+
+/**
+ * Generation 163
+ */
+export const G163 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g163",
+  date: "2026-12-11",
+  what: "B3: TypeScript 7.1 checks the types of each project in a process of its own (CheckedByTypeScriptSeven, installed as typescript7), the reading staying with TypeScript 6",
+  fingerprint: "c681f13873e876ca",
+  language: "shared",
+  archive: "21c2da2863f33039",
+  assembledBy: G162,
 })

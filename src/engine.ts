@@ -23,7 +23,7 @@ import { ExitStatus, NodeEncodings, NodeEvents, NodeModuleSpecifiers } from "#st
 import { Iso8601 } from "#std/measures"
 import { Layout, DefaultRank, DocComment, ViewGroupOrder, TrameCommands, StepNames, PreludeApi, LanguageNames } from "./conventions"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
-import { Prelude, FileReading, Paths, ModuleLoader, TypeScriptCompiler, Hashing, KeptResults, Process, Terminal, Clock, KeptRuns, RunStore, CodeCoverage } from "./architecture"
+import { Prelude, FileReading, Paths, ModuleLoader, TypeScriptCompiler, TypeChecking, type CompilerOptions, Hashing, KeptResults, Process, Terminal, Clock, KeptRuns, RunStore, CodeCoverage } from "./architecture"
 import { Language, CompilerMessages, LawMessages, ViewMessages, OutputMessages, CommandMessages } from "./messages"
 import { Dates, Lists } from "#documents/language"
 import { Drivers } from "./languages"
@@ -177,9 +177,19 @@ export const GraphApi = fn({
 
 /**
  * Options of the static reading
- * The ambient types the TypeScript compiler loads to read the project: Node's (the package @types/node).
+ * What the TypeScript compiler reads and checks a project with, as a tsconfig.json writes them (B3, since g162: the
+ * engine's code held all but the types): ECMAScript 2022, its modules resolved as a bundler does, strict, nothing
+ * emitted, the libraries' declarations not checked; the ambient types: Node's (the package @types/node). trame
+ * manifest writes them into the project's tsconfig.json, so that an editor reads the project as the engine does.
  */
-export const TypeScriptOptions = decision<{ types: readonly string[] }>({ owner: "trame", value: { types: ["node"] } })
+export const TypeScriptOptions = decision<Omit<CompilerOptions, "typeRoots" | "paths">>({
+  owner: "trame",
+  value: { target: "ES2022", module: "ESNext", moduleResolution: "Bundler", strict: true, noEmit: true, skipLibCheck: true, types: ["node"] },
+  rejected: {
+    "Each project's own tsconfig.json": "the engine would read a project otherwise than its editor, and a project could loosen what the engine checks",
+    "esModuleInterop": "nothing the engine reads imports a module of CommonJS by default",
+  },
+})
 
 /**
  * Static reading
@@ -191,12 +201,13 @@ export const StaticAnalysis = fn({
   serves: [ExecutableSpecification],
   deps: {
     specifiers: NodeModuleSpecifiers, syntax: TypeScriptSyntax, references: References, file: TextFile,
-    options: TypeScriptOptions, ts: TypeScriptCompiler, kept: KeptResults, runs: RunStore, hashing: Hashing, sha256: Sha256, encodings: NodeEncodings,
+    options: TypeScriptOptions, ts: TypeScriptCompiler, check: TypeChecking, kept: KeptResults, runs: RunStore, hashing: Hashing, sha256: Sha256, encodings: NodeEncodings,
     paths: Paths, positions: Positions, docComment: DocComment, counts: Counts, sequences: Sequences, texts: Texts, messages: CompilerMessages,
     textAsCode: TextAsCode, libraries: TypeScriptLibraries, prelude: PreludeApi, running: Prelude,
   },
   constants: {
     commandDepth: { value: 3, meaning: "How deep the type of a cast is searched for a command: itself, a member or what a function gives, and one step further" },
+    shapeDepth: { value: 4, meaning: "How deep a type is read by its structure (B3): its members, theirs, and two steps further; deeper, it is named" },
   },
   body: code.file<typeof import("./code/engine/static-analysis").default>("./code/engine/static-analysis.ts"),
 })
@@ -276,7 +287,7 @@ export const Compiler = fn({
   deps: { encodings: NodeEncodings, specifiers: NodeModuleSpecifiers, values: ValueTypes, layout: Layout, severityOrder: SeverityOrder, cycles: Cycles, references: References,
     positions: Positions, loader: ModuleLoader, reading: FileReading, paths: Paths, analysis: StaticAnalysis, project: Project, graph: GraphApi,
     wiring: Wiring, drivers: Drivers, prelude: Prelude, counts: Counts, sequences: Sequences, texts: Texts, messages: CompilerMessages,
-    fingerprints: Fingerprints, checks: SealChecks, engines: EngineFingerprint, runs: KeptRuns, platform: PlatformEffects, names: LanguageNames,
+    fingerprints: Fingerprints, checks: SealChecks, engines: EngineFingerprint, runs: KeptRuns, platform: PlatformEffects,
     packages: PackageSources, judged: JudgedHarder, answeredByQueries: AnsweredByQueries, analyses: AnalysesOfTheEngine, captures: Captures,
     classing: BranchClassing, code: BranchesOfCode, coverage: CodeCoverage,
   },

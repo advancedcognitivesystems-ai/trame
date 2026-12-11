@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10",
+  "generated": "2026-12-11",
   "nodes": [
     {
       "id": "machine.GitInstalled",
@@ -178,9 +178,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "161",
+        "version": "163",
         "joins": "language",
-        "at": "../../generations/g161"
+        "at": "../../generations/g163"
       },
       "diagnostics": []
     },
@@ -207,9 +207,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.46.1",
+        "version": "0.47.0",
         "joins": "library",
-        "at": "../../std/releases/0.46.1"
+        "at": "../../std/releases/0.47.0"
       },
       "diagnostics": []
     },
@@ -377,7 +377,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:93",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/machine-pull-request.yml",
@@ -387,14 +387,16 @@
         "path": "../../.github/workflows/machine-pull-request.yml",
         "code": "113de07c"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:107",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -407,7 +409,9 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The pull requests' workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.TheLibrary",
@@ -422,7 +426,7 @@
       },
       "result": {
         "path": "src",
-        "code": "5fdba6b1"
+        "code": "e6d1c82e"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

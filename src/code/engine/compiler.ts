@@ -245,8 +245,6 @@ export interface Deps {
   runs: KeptRuns
   /** What the platform's modules and globals may do (since g83): an implementation may do what what it reaches may do. */
   platform: ProvidedBy<typeof PlatformEffects>
-  /** How a project names the language: the compiler is led to its files. */
-  names: ProvidedBy<typeof LanguageNames>
   /** Where each package of Trame comes from: asked which versions it holds, for a reference to warn of a newer one. */
   packages: PackageSource
   /** How a project judges harder than the language (C4, since g112). */
@@ -406,16 +404,12 @@ const body = (deps: Deps) => {
       ...dirs.kinds.flatMap(tsFiles), ...dirs.views.flatMap(tsFiles), ...bodyFiles(join(root, sources)),
       ...libraries.flatMap((lib) => bodyFiles(join(lib.root, sources))),
     ])]
-    // Where each library's name leads, for the TypeScript compiler: its sources as they are on disk.
-    const { imports, separator, pattern } = deps.specifiers
-    const paths = Object.fromEntries(libraries.map((lib) => [imports + lib.name + separator + pattern, [join(lib.root, sources, pattern)]]))
+    // Where each name leads for the TypeScript compiler: the libraries', the project's own (since g114), the language's
+    // (since g88), as the project's configuration says (since g162).
+    const paths = deps.project.typeScriptPaths(root, dirs)
     // The project's own name leads to its own sources (since g114): a library it imports may name it, as team names the
     // ci that writes its workflow, and ci imports team.
     const ownSources = dirs.name === undefined ? {} : { [dirs.name]: join(root, sources) }
-    if (dirs.name !== undefined) paths[imports + dirs.name + separator + pattern] = [join(root, sources, pattern)]
-    // And the language's names (since g88), to its files where they are: through the link of the package, the compiler
-    // would read the kinds and the kernel a second time, under another path, and two kernels' types never match.
-    for (const [name, module] of Object.entries(deps.names.modules)) paths[imports + deps.names.name + separator + name] = [join(deps.prelude.root, module)]
     // Node.js is led the same way, for the files of the project and of its libraries (since g92).
     loader.lead({ ...Object.fromEntries(libraries.map((lib) => [lib.name, join(lib.root, sources)])), ...ownSources }, [root, ...libraries.map((lib) => lib.root)])
     const { infos: analysis, moduleTitle, rests, typeErrors, quantityErrors, uses: used, referenced: named, textAsCode, reaches: reachedBy, forgedCommands, branches: branchedBy } = analyze(modules, extra, root, paths)
@@ -665,7 +659,8 @@ const body = (deps: Deps) => {
     const packages = new Map<string, readonly string[] | undefined>()
     for (const n of nodes) {
       if (meta(n).def.name !== KindName.package) continue
-      const name = meta(n).data[PackageField.name]
+      // A package installed under another name (npm's alias, since g162) is imported by that name.
+      const name = meta(n).data[PackageField.installedAs] ?? meta(n).data[PackageField.name]
       const declared = meta(n).data[PackageField.effects]
       if (values.isText(name)) packages.set(name, Array.isArray(declared) ? declared : undefined)
     }

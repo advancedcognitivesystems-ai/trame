@@ -94,7 +94,8 @@ on a decision's word in a body.
 - A new project starts with `trame init "Title" --by <owner>` in an empty directory (its configuration, a first
   module with its goal, this guide, the manifest); a library of a domain goes under `libs/` (`libs/geometry`).
 - Every package names what it uses: `#trame/kernel`, `#trame/kinds/<kind>` for the language, `#std/<module>` for a
-  library; never a relative path out of the package (refused). `trame manifest` writes where each name leads.
+  library; never a relative path out of the package (refused). `trame manifest` writes where each name leads, and
+  the project's tsconfig.json as the engine reads it (g162).
 - The packages of Trame a project uses are `package` nodes of its graph (`joins`, `from`, `at`, `version`): change a
   version there, then `trame manifest` places it and writes `trame.json`; never edit `trame.json`'s references by hand.
   `from: "registry"` takes the version published under `~/.trame/registry` (`trame release <version> "what" --by <name>` in a library
@@ -278,7 +279,10 @@ pull request, never by copying `evidence/` by hand. The repository's site is mad
 
 ## Checking
 
-- `npx tsc --noEmit -p .`, then build (in Trame's own repository: the example at the day of the scenarios,
+- Types are read by their structure (`decl.typeShapes`, `decl.signature.shapes`, compared with `sameShape`), and
+  checked by TypeScript 7.1 in a process of its own, the strategy Trame chooses of the port `TypeChecking` (B3,
+  g162–g163); the declarations are still read by TypeScript 6.
+- `npx tsc --noEmit -p .` (TypeScript 7.1's tsc), then build (in Trame's own repository: the example at the day of the scenarios,
   `TRAME_TODAY=2026-10-30`, the decision `TestDay`, since its documents are what the scenarios compare a build with;
   then std, ci and Trame at today's date). Trust `docs/` only if the output ends with `written: …`: a refused build
   leaves the old documents.

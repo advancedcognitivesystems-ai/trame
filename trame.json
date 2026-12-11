@@ -33,9 +33,9 @@
       "version": "0.2.0"
     },
     "std": {
-      "at": "std/releases/0.46.1",
-      "version": "0.46.1"
+      "at": "std/releases/0.47.0",
+      "version": "0.47.0"
     }
   },
-  "engine": "generations/g161"
+  "engine": "generations/g163"
 }

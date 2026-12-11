@@ -210,6 +210,24 @@ export const TypeScriptLibraries = standard({
 })
 
 /**
+ * TypeScript's configuration of a project
+ * The file in a project's directory that tells the compiler, and the editors that run it, what to read and how (std
+ * 0.47.0): its options, the directories and files it reads.
+ */
+export const TypeScriptConfiguration = standard({
+  owner: "trame",
+  serves: [CitedNotCopied],
+  source: "TypeScript, What is a tsconfig.json (compilerOptions, include, files)",
+  url: "https://www.typescriptlang.org/docs/handbook/tsconfig-json.html",
+  constants: {
+    file: { value: "tsconfig.json", meaning: "Its name, in the project's directory" },
+    options: { value: "compilerOptions", meaning: "The compiler's options" },
+    include: { value: "include", meaning: "The directories and files it reads, from the project's directory" },
+    files: { value: "files", meaning: "The files it reads, named one by one" },
+  },
+})
+
+/**
  * Globals that reach outside
  * The globals through which a body would touch the world: the network, the process, the time, randomness, storage.
  * Only the kinds that may touch the platform (implementations) use them; the TypeScript queries watch each one.

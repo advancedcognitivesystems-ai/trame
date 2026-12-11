@@ -224,6 +224,22 @@ check left unanswered warns on each body of that language. Terraform's modules g
 they call, what their resources may do, the types of their variables), TypeScript what Terraform had (a dependency
 passed and never used).
 
+**Types are read by their structure, and checked by TypeScript 7** (B3, g162–g163, std 0.47.0). A type the kinds compare
+was a text: the parameters and the answer of a rule (two rules that look alike, g81), the type arguments of a
+declaration (the keys of a decision's table, read from `Record<Language, …>` by a pattern). The static reading now gives
+each one by its structure as well, the prelude's `TypeShape` (a primitive, a literal, a union, an intersection, an array,
+a tuple, an object and its members, a function and its parameters and answer, a type named where the reading stops, the
+name it is written by beside it); the kinds compare structures (`sameShape`), whatever names or order a declaration
+writes them in. Checking the types became a port of its own, `TypeChecking`: TypeScript 6 in the engine's process is one
+strategy, TypeScript 7.1 (the compiler rewritten in Go, at its release candidate, installed beside TypeScript 6 as
+`typescript7`: a package's `installedAs`, npm's alias) another, which the engine's graph chooses: it checks Trame's graph
+in under a second, against five with TypeScript 6, in a process of its own that reads the engine's options and files as
+the project's configuration, written nowhere. The reading stays with TypeScript 6: each question asked of the checker of
+TypeScript 7 crosses to its process, and the reading asks thousands one by one (ADR "Types checked by TypeScript 7").
+The compiler's options are a decision (`TypeScriptOptions`, in the form a tsconfig.json writes them), and `trame
+manifest` writes each project's tsconfig.json from them and from where the engine leads each name, so that an editor
+reads a project as the engine does.
+
 **How evidence is sealed is a project's strategy** (C4, g161, signatures 0.1.0–0.2.0). Attribution was a law of the
 engine: every record carried the SHA-256 of what it says, which tells a record changed by hand and proves no one's
 identity. The seal left `libs/judgment` for `libs/signatures` (`#signatures/*`), where it is one way among others: a
@@ -792,9 +808,9 @@ and they went from 775 literals to none (g52):
 The prelude presumes no language either (g52, ADR "A catalog counts in its language"): a catalog counts by the plural
 rules of the language it is written in (`plurals(language)`, CLDR through Intl, each form written), joins lists with
 `messages.Lists`, and dates always say their language; the English plural rule, `joinList`, `formatUnit` and the default
-language left it. Two decisions wait for their moment: the static analysis giving each declaration its type, structured,
-instead of the kinds reading a type's text (with TypeScript 7), and a project declaring the language of its documents
-(when a second language is needed).
+language left it. The static analysis gives each declaration its type, structured, since g162 (B3: the prelude's
+`TypeShape`), and the kinds read it instead of a type's text; a project declares the language of its documents since
+documents 0.6.0.
 
 ## The laws are requirements
 
@@ -1458,15 +1474,13 @@ declarations with), the types of Node below 23 (they follow the Node.js that run
 
 ## What comes next
 
-- **Types read by their text, the language of a project's documents**: decided, waiting for TypeScript 7 and for a
-  second language.
 - **A realization serves the ports it names**: to reuse a writer for another audience (Markdown in the terminal), that
   port is added to it, then the choice changed: two nodes, not one.
 - **The design scale** was taken as it was; folding it (3 px into 4, 13 px into 13.5…) is now a change of decisions,
   visible in the graph.
-- **TypeScript 7**: moving the static analysis to the API of the compiler rewritten in Go, once it is stable: 7.0
-  shipped without one; 7.1 brings it (`typescript/sync`), in beta since October, its final release announced for late
-  November.
+- **TypeScript 7 for the reading too**: since g163 TypeScript 7.1 checks the types (B3), and the declarations are
+  still read by TypeScript 6 in the engine's process. The reading moves once it asks its questions of the checker
+  together, file by file: one by one, each crosses to the compiler's process.
 - **Delivery**: the targets after the page: a web application (PWA), then Capacitor for Android and iOS.
 - **The model**: two requirements that say they answer the same question, played on each other's cases, a
   disagreement settled as an overlap; a decision changed from the page, written into the repository as an amendment

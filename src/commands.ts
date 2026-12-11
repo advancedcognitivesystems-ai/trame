@@ -9,7 +9,7 @@ import { decision } from "../kinds/decision"
 import { adr } from "../kinds/adr"
 import { TrameCli, Terminal, Process, Clock, FileReading, FileWriting, Paths, Hashing, Programs, FileTrees, PackageReports, PackageInstalls, Bundler, KeptRuns, AmendmentPlace, Prelude, TypeScriptCompiler, CodeCoverage } from "./architecture"
 import { Signatures, SealChecks } from "#signatures/seals"
-import { Compiler, CompilationApi, Laws, Views, Lock, MachineOutputs, PayloadBuilder, DateBundle, FreshMeasure, Watching, Assembly, Fingerprint, References, Project, EngineFingerprint, Wiring, ShipmentPipeline, JudgedHarder, Fingerprints } from "./engine"
+import { Compiler, CompilationApi, Laws, Views, Lock, MachineOutputs, PayloadBuilder, DateBundle, FreshMeasure, Watching, Assembly, Fingerprint, References, Project, EngineFingerprint, Wiring, ShipmentPipeline, JudgedHarder, Fingerprints, TypeScriptOptions } from "./engine"
 import { SyntaxReader } from "./syntax"
 import { BuildComparison, ViewRefused, SameAsToday, DevPort } from "#commands/commands"
 import { PageBundle, PageProgram } from "./page"
@@ -32,7 +32,7 @@ import { PackageAudit, VersionOrder, NpmLockfile } from "./packages"
 import { CommandMessages, AdvanceMessages, OutputMessages } from "./messages"
 import { TerminalText, TerminalColumns, PaddedCell, Columns } from "#documents/text"
 import { ExampleRoot, TestDay } from "./platform"
-import { TypeScript } from "#std/languages"
+import { TypeScript, TypeScriptConfiguration } from "#std/languages"
 import { StringLiteral, TypeScriptSyntax, ModuleTitle, DocBlock, ExportDeclaration, ConstDeclaration, Call, ObjectLiteral, ObjectBlock, Property, NamedImport, InlineArray, MemberAccess } from "#std/typescript"
 import { Drivers } from "./languages"
 import { Advancement, AcceptCandidate, EnginePin, LanguageSharing, Releases, ReleaseRecords } from "./generations"
@@ -220,7 +220,7 @@ export const WriteManifest = entryPoint({
     reading: FileReading, writing: FileWriting, packages: PackageSources, names: LanguageNames, prelude: Prelude, pin: EnginePin, values: ValueTypes, counts: Counts,
     paths: Paths, encodings: NodeEncodings, installs: PackageInstalls, lock: NpmLockfile,
     file: TextFile, json: JsonFormatting, language: TypeScript, terminal: Terminal, messages: CommandMessages, currentProcess: Process, events: NodeEvents,
-    line: TrameCommands, texts: Texts,
+    line: TrameCommands, texts: Texts, typeScript: TypeScriptOptions, configuration: TypeScriptConfiguration,
   },
   body: code.file<typeof import("./code/commands/manifest").default>("./code/commands/manifest.ts"),
 })

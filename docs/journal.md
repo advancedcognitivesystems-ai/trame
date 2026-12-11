@@ -1,8 +1,84 @@
 # Journal
 
-*What happened to the project, day by day, the latest first, up to the date of the graph (10 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
+*What happened to the project, day by day, the latest first, up to the date of the graph (11 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **43 days · 161 versions released · 1185 pieces of evidence**
+> **44 days · 163 versions released · 1254 pieces of evidence**
+
+## 11 December 2026
+
+| What | Node | By |
+|---|---|---|
+| Released as g162 | [Generation 162](releases.md#G162) | trame |
+| Released as g163 | [Generation 163](releases.md#G163) | trame |
+| Deployed | [Advance](commands.md#Advance) | claude |
+| Deployed | [Advance](commands.md#Advance) | claude |
+| Deployed | [Advance](commands.md#Advance) | claude |
+| Deployed | [Advance](commands.md#Advance) | claude |
+| Evidence given | [Grammar of Bash](packages.md#BashGrammar) |  |
+| Evidence given | [Grammar of Bash](packages.md#BashGrammar) |  |
+| Evidence given | [The library of continuous integration](packages.md#ContinuousIntegration) |  |
+| Evidence given | [The library of continuous integration](packages.md#ContinuousIntegration) |  |
+| Evidence given | [Grammar of CSS](packages.md#CssGrammar) |  |
+| Evidence given | [Grammar of CSS](packages.md#CssGrammar) |  |
+| Evidence given | [The renderers of documents](packages.md#DocumentRenderers) |  |
+| Evidence given | [The renderers of documents](packages.md#DocumentRenderers) |  |
+| Evidence given | [esbuild](packages.md#EsbuildPackage) |  |
+| Evidence given | [esbuild](packages.md#EsbuildPackage) |  |
+| Evidence given | [The commands every project runs](packages.md#GenericCommands) |  |
+| Evidence given | [The commands every project runs](packages.md#GenericCommands) |  |
+| Evidence given | [Grammar of HCL](packages.md#HclGrammar) |  |
+| Evidence given | [Grammar of HCL](packages.md#HclGrammar) |  |
+| Evidence given | [Grammar of HTML](packages.md#HtmlGrammar) |  |
+| Evidence given | [Grammar of HTML](packages.md#HtmlGrammar) |  |
+| Evidence given | [The judgment](packages.md#Judgment) |  |
+| Evidence given | [The judgment](packages.md#Judgment) |  |
+| Evidence given | [The questions of the machine](packages.md#Machine) |  |
+| Evidence given | [The questions of the machine](packages.md#Machine) |  |
+| Evidence given | [Types of Node.js](packages.md#NodeTypes) |  |
+| Evidence given | [Types of Node.js](packages.md#NodeTypes) |  |
+| Evidence given | [The people of the repository](packages.md#People) |  |
+| Evidence given | [The people of the repository](packages.md#People) |  |
+| Evidence given | [The signatures](packages.md#SignaturesLibrary) |  |
+| Evidence given | [The signatures](packages.md#SignaturesLibrary) |  |
+| Evidence given | [The standard library](packages.md#StandardLibrary) |  |
+| Evidence given | [The standard library](packages.md#StandardLibrary) |  |
+| Evidence given | [tsx](packages.md#TsxPackage) |  |
+| Evidence given | [tsx](packages.md#TsxPackage) |  |
+| Evidence given | [Grammar of TypeScript](packages.md#TypeScriptGrammar) |  |
+| Evidence given | [Grammar of TypeScript](packages.md#TypeScriptGrammar) |  |
+| Evidence given | [TypeScript](packages.md#TypeScriptPackage) |  |
+| Evidence given | [TypeScript](packages.md#TypeScriptPackage) |  |
+| Evidence given | [TypeScript 7](packages.md#TypeScriptSevenPackage) |  |
+| Evidence given | [TypeScript 7](packages.md#TypeScriptSevenPackage) |  |
+| Evidence given | [web-tree-sitter](packages.md#WebTreeSitterPackage) |  |
+| Evidence given | [web-tree-sitter](packages.md#WebTreeSitterPackage) |  |
+| Evidence given | [Grammar of YAML](packages.md#YamlGrammar) |  |
+| Evidence given | [Grammar of YAML](packages.md#YamlGrammar) |  |
+| Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
+| Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
+| Check passed | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | claude |
+| Check passed | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | claude |
+| Check passed | [What the scenarios run is measured](sdlc.md#CoverageMeasured) | claude |
+| Built | [The candidate engine](sdlc.md#EngineCandidate) | claude |
+| Shipped | [The candidate engine](sdlc.md#EngineCandidate) | claude |
+| Built | [The candidate engine](sdlc.md#EngineCandidate) | claude |
+| Shipped | [The candidate engine](sdlc.md#EngineCandidate) | claude |
+| Built | [The graph page](sdlc.md#GraphPage) | claude |
+| Shipped | [The graph page](sdlc.md#GraphPage) | claude |
+| Built | [The graph page](sdlc.md#GraphPage) | claude |
+| Shipped | [The graph page](sdlc.md#GraphPage) | claude |
+| Built | [The graph page](sdlc.md#GraphPage) | claude |
+| Shipped | [The graph page](sdlc.md#GraphPage) | claude |
+| Built | [The graph page](sdlc.md#GraphPage) | claude |
+| Shipped | [The graph page](sdlc.md#GraphPage) | claude |
+| Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
+| Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
+| Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
+| Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
+| Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
+| Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
+| Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
+| Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 
 ## 10 December 2026
 

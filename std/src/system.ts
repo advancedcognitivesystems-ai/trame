@@ -180,5 +180,7 @@ export const NpmManifest = standard({
     imports: { value: "imports", meaning: "The package's import map: each specifier opened by # and where it leads" },
     type: { value: "type", meaning: "How Node.js reads the package's files of JavaScript and TypeScript: as ES modules, or as CommonJS when it is absent" },
     module: { value: "module", meaning: "The value of type that reads them as ES modules" },
+    alias: { value: "npm:", meaning: "Before a package and its version, in place of a version: the package installed under the name of the dependency (std 0.47.0)" },
+    at: { value: "@", meaning: "Between a package and its version, after npm:" },
   },
 })

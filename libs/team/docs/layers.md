@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 10 December 2026, ordered by distance to the goals.*
+*The graph in force on 11 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -26,8 +26,8 @@ flowchart TB
     n10["The next version<br/><small>Shipment</small>"]:::unknown
     n11["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n12["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n13["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n14["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n13["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n14["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
     n15["The people of the repository<br/><small>Artefact</small>"]:::unknown
   end
   subgraph taken["Team · What it takes"]
