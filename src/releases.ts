@@ -2452,3 +2452,18 @@ export const G164 = release({
   differences: "differences.diff",
   assembledBy: G163,
 })
+
+/**
+ * Generation 165
+ */
+export const G165 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g165",
+  date: "2026-12-11",
+  what: "A project chooses the parts it publishes (the parameters of its obligation that applies Published, judgment 0.6.0), and V8's counting is the process's, shared by every copy of its body",
+  fingerprint: "1e070bac8b92f476",
+  language: "shared",
+  archive: "8bfb7013379fbe61",
+  assembledBy: G164,
+})
