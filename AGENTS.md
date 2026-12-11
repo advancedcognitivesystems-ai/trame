@@ -1081,6 +1081,11 @@ elements), a port answered differently in several environments is answered as in
   engine reads the declarations with TypeScript 6's API (`import ts from "typescript"`), which keeps its own.
 - A package installed under another name (`installedAs`) is declared only once the generation in place writes npm's
   alias (g162): an older manifest would write it under its own name, over the other version of the package.
+- tsx reads the nearest tsconfig.json above the directory a process starts in, and follows its paths: a project of the
+  repository without its own (std, the first time g163 moved it) was read with Trame's, whose paths lead `#std/*` to
+  the version Trame imports, and its graph found the nodes its libraries choose "without a name". Each project's
+  manifest writes its own (g162): after moving a project to a generation, run `trame manifest` there if `trame upgrade`
+  did not.
 - TypeScript 7.1's API reads a project right only as a configured project: a program made from options alone
   (`createPrograms`) loses Node's types and reads the kernel twice. `CheckedByTypeScriptSeven` serves the engine's
   configuration in place of the project's tsconfig.json, through the API's file system, and opens it as a project.
