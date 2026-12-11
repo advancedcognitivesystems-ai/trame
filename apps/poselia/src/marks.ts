@@ -130,6 +130,27 @@ export const MarkOnBodyCriteria = acceptance({
   },
 })
 
+/** Criteria of a landmark on the body, for its lines */
+export const MarkOnBodyLines = acceptance({
+  accepts: MarkOnBody,
+  owner: "ghalaax",
+  criteria: (criterion) => {
+    const lunge: Shape = {
+      pelvis: [-0.44, 0.33], spine: [22, 36, 50, 66], arms: { at: [0.03, 0.035, 0.2], hand: 0, palm: 0 },
+      legs: { front: { at: [0, 0.065, 0.07], foot: 0, toes: 0 }, back: { at: [-1.205, 0.145, 0.1], foot: -70, toes: 0 } },
+    }
+    const k = KeyOf(lunge)
+    const b = BodyAt(k, k, 0)
+    const sides: Sides = { front: "L", back: "R" }
+    const words = { fr: "x", en: "x" }
+    const shin = (dashed: boolean) => MarkOnBody({ title: words, text: words, at: { at: Point.knee, side: Which.back }, label: [0, 0.1, 0.1],
+      shapes: [{ line: [{ at: Point.knee, side: Which.back }, { at: Point.ankle, side: Which.back }], dashed }] }, b, sides)
+    const pieces = (dashed: boolean) => shin(dashed).segments.filter((s) => !s.soft).length
+    criterion("A line from one spot to the next is drawn in one piece", () => pieces(false) === 1)
+    criterion("A dashed line is drawn in several dashes", () => pieces(true) > 1)
+  },
+})
+
 /**
  * The landmarks of a pose
  * What the stage draws of a pose's landmarks on the body as it is, in the language the app speaks: each landmark's

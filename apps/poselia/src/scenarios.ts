@@ -4,7 +4,7 @@ import { decision } from "#trame/kinds/decision"
 import { fn } from "#trame/kinds/function"
 import { binding } from "#trame/kinds/binding"
 import { catalog } from "#trame/kinds/catalog"
-import { scenario } from "#trame/kinds/scenario"
+import { scenario, decides } from "#trame/kinds/scenario"
 import { DeviceLanguages, MemoryPreferences, PreferencesStore, FramesByHand, TimeTurned, WrittenSpeech, SpeechHeard, AwakeInMemory, ScreenKeptAwake } from "#std/platform"
 import { Strategy, AbstractFactory } from "#std/patterns"
 import { Counts, Sequences } from "#std/algebra"
@@ -19,7 +19,7 @@ import { BodyAt, SurfaceHeights, Touching, Movement, SteppingLeg, PlantedLeg, Ha
 import { ShowSettings, SettingsViewOf, PersonBreath, VoiceChoice, MeasuredBreath, AdjustedBreath, MarksChoice } from "./settings"
 import { AppLanguage, InterfaceWords, TextInTheLanguage, PreferenceNames, French, English, WordsFr, WordsEn } from "./language"
 import { Poses, Sequences as SequenceRows, MakesSense, LeadingLegOf, CuePlaceholders } from "./content"
-import { MarksOn, MarkOnBody } from "./marks"
+import { MarksOn, MarkOnBody, MarksWhen } from "./marks"
 import { ShowComposer, ComposerViewOf, DrawnSequence, ComposedSequence, BreathOfMove, HoldingDefaults } from "./composing"
 import { Leg } from "./body"
 import type { BreathPattern } from "./product"
@@ -582,5 +582,48 @@ export const ComposedStays = scenario({
     const again = shown.composerShown()?.view
     const names = (v: ComposerView | undefined) => JSON.stringify(v?.chosen.map((c) => c.name))
     check(say.composedKept(), again !== composed && names(again) === names(composed))
+  },
+})
+
+/**
+ * What the scenarios check of the landmarks, decided otherwise
+ */
+export const DecidedOtherwiseChecks = catalog({
+  owner: "ghalaax",
+  language: English,
+  messages: () => ({
+    noMarksMoving: () => "Where nobody wants the landmarks on a body that moves, a practice that flows draws none while it plays",
+    marksAtAPause: () => "Paused, it draws them on the body as it is",
+    noMarksHeld: () => "Where nobody wants them on a body still, a pose held draws none",
+  }),
+})
+
+/**
+ * Landmarks where nobody wants them
+ * With the landmarks wanted neither on the body still nor on the body moving: a practice that flows draws none while it
+ * plays, and draws them on the body as it is once paused; a sequence learnt draws none while a pose is held.
+ */
+export const LandmarksDecidedOtherwise = scenario({
+  owner: "ghalaax",
+  verifies: [MomentOf, PlayPractice],
+  env: Test,
+  given: [decides(MarksWhen, { still: false, moving: false })],
+  deps: { home: ShowHome, shown: ViewsShown, time: TimeTurned, moments: HoldMoments, words: WordsEn, say: DecidedOtherwiseChecks, sequences: Sequences },
+  body: ({ home, shown, time, moments, words, say, sequences }) => async (check) => {
+    await home({ params: {} })
+    const start = shown.last()
+    const [sequence] = start?.view.sequences ?? []
+    start?.actions.play(sequence?.id ?? words.appName())
+    time.turn(moments.sample)
+    const moving = sequences.last(shown.moments())
+    check(say.noMarksMoving(), moving !== undefined && moving.marking && moving.playing && !moving.holding && moving.marks === undefined)
+    shown.player()?.actions.pause()
+    const paused = sequences.last(shown.moments())
+    check(say.marksAtAPause(), paused !== undefined && !paused.playing && !paused.holding && paused.marks !== undefined)
+    shown.player()?.actions.back()
+    shown.last()?.actions.learn(sequence?.id ?? words.appName())
+    time.turn(moments.learnt)
+    const held = sequences.last(shown.moments())
+    check(say.noMarksHeld(), held !== undefined && held.marking && held.holding && held.marks === undefined)
   },
 })

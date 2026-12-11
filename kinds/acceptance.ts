@@ -38,9 +38,13 @@ export const acceptance = defineKind({
   changes: { [F.criteria]: ChangeWay.chosen },
 
   async evaluate(self, g): Promise<Result[]> {
-    const list: [string, Check][] = []
-    self.criteria((name, check) => list.push([name, check]))
-    const play = (): Result[] => list.map(([name, check]): Result => {
+    // The criteria are written, then each checked: what they compute before their checks is played as much as the checks.
+    const play = (): Result[] => {
+      const list: [string, Check][] = []
+      self.criteria((name, check) => list.push([name, check]))
+      return checked(list)
+    }
+    const checked = (list: [string, Check][]): Result[] => list.map(([name, check]): Result => {
       try {
         return { name, status: check() ? Outcome.passed : Outcome.failed }
       } catch (e) {

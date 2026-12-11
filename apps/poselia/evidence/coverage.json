@@ -4,13 +4,14 @@
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "2d860240",
+    "fingerprint": "f8c85ff7",
     "scenarios": [
       "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.ComposedStays",
       "scenarios.HoldThePoses",
       "scenarios.HomeLanguage",
+      "scenarios.LandmarksDecidedOtherwise",
       "scenarios.LearnTheSequence",
       "scenarios.PersonSettings",
       "scenarios.PracticeFollowsTheBreath"
@@ -37,16 +38,17 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f6a77ae5b135b9093722e82d186f73a54b4aa556993a30007c069eab979ea5cd"
+    "seal": "0d4751bc128618ece5a6a19c44b5889ccfda487f2650b4353633b5002ad43fbc"
   },
   {
     "node": "app.ShowHome",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "4a4c5203",
+    "fingerprint": "a9bf3484",
     "scenarios": [
       "scenarios.BodyStaysOnTheFloor",
+      "scenarios.LandmarksDecidedOtherwise",
       "scenarios.LearnTheSequence",
       "scenarios.PersonSettings",
       "scenarios.PracticeFollowsTheBreath"
@@ -69,139 +71,33 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f86b3d884bbc58839f57b340b31f27652c3184133f80db0f17a3a39ac86fbf7e"
+    "seal": "174c14ca78de182a3ebdb92f721728e18e515b5ff8e0cb4ba9b5122cf27ae787"
   },
   {
     "node": "body.BodyAt",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "45bc3925",
+    "fingerprint": "7d445685",
     "scenarios": [
+      "body.BodyAtAtItsLimits",
+      "body.BodyAtCriteria",
+      "body.LimbsReachCriteria",
+      "body.RestsOnWhatItNamesCriteria",
+      "body.RestsOnWhatItNamesUnsided",
+      "body.SpotOnCriteria",
+      "body.SurfaceHeightsCriteria",
+      "composing.BreathOfMoveCriteria",
+      "content.MakesSenseCriteria",
+      "marks.MarkOnBodyCriteria",
+      "marks.MarkOnBodyLines",
       "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.ComposedStays",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses",
       "scenarios.HomeLanguage",
-      "scenarios.LearnTheSequence",
-      "scenarios.PersonSettings",
-      "scenarios.PracticeFollowsTheBreath"
-    ],
-    "value": 1,
-    "ran": [
-      {
-        "line": 651,
-        "column": 35,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 652,
-        "column": 40,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 654,
-        "column": 17,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 655,
-        "column": 17,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 659,
-        "column": 18,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 666,
-        "column": 17,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 667,
-        "column": 17,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 672,
-        "column": 24,
-        "run": "one-way",
-        "left": [
-          673
-        ]
-      },
-      {
-        "line": 673,
-        "column": 46,
-        "run": "both",
-        "left": []
-      }
-    ],
-    "signature": "attribution",
-    "seal": "e5adf92b729b083f5eb8b6564df3f8b30f10818fe73d788a51a79a649716ab42"
-  },
-  {
-    "node": "body.FootOnItsWay",
-    "source": "measured",
-    "at": "2026-12-11",
-    "by": "claude",
-    "fingerprint": "839e152b",
-    "scenarios": [
-      "scenarios.BodyStaysOnTheFloor",
-      "scenarios.DrawnSequencesMakeSense",
-      "scenarios.HoldThePoses"
-    ],
-    "value": 2,
-    "ran": [
-      {
-        "line": 567,
-        "column": 8,
-        "run": "one-way",
-        "left": [
-          568
-        ]
-      },
-      {
-        "line": 571,
-        "column": 13,
-        "run": "one-way",
-        "left": [
-          572
-        ]
-      },
-      {
-        "line": 579,
-        "column": 17,
-        "run": "both",
-        "left": []
-      }
-    ],
-    "signature": "attribution",
-    "seal": "9b67de43eb829d7dce47c16b869b08c62d939b32722feae3de6e7bcf6b9d2cec"
-  },
-  {
-    "node": "body.HandOnItsWay",
-    "source": "measured",
-    "at": "2026-12-11",
-    "by": "claude",
-    "fingerprint": "7242def8",
-    "scenarios": [
-      "scenarios.AtTheEdges",
-      "scenarios.BodyStaysOnTheFloor",
-      "scenarios.ComposedStays",
-      "scenarios.DrawnSequencesMakeSense",
-      "scenarios.HoldThePoses",
-      "scenarios.HomeLanguage",
+      "scenarios.LandmarksDecidedOtherwise",
       "scenarios.LearnTheSequence",
       "scenarios.PersonSettings",
       "scenarios.PracticeFollowsTheBreath"
@@ -209,123 +105,262 @@
     "value": 0,
     "ran": [
       {
-        "line": 435,
-        "column": 8,
+        "line": 693,
+        "column": 35,
         "run": "both",
         "left": []
       },
       {
-        "line": 445,
-        "column": 6,
+        "line": 694,
+        "column": 40,
         "run": "both",
         "left": []
       },
       {
-        "line": 447,
-        "column": 94,
+        "line": 696,
+        "column": 17,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 697,
+        "column": 17,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 701,
+        "column": 18,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 708,
+        "column": 17,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 709,
+        "column": 17,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 714,
+        "column": 24,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 715,
+        "column": 46,
         "run": "both",
         "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "348e9aa8ce5841239dbb7d0250a353159248228abc9acb9c47326d066e7b18e2"
+    "seal": "983e313f04d8e48f14b2409c9375e5dcd6ecd49fd4bda2e1be861eab62fe65c3"
   },
   {
-    "node": "body.KeyOf",
+    "node": "body.FootOnItsWay",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "5b14def5",
+    "fingerprint": "cc0e19c0",
     "scenarios": [
+      "body.BodyAtCriteria",
+      "body.FootOnItsWayAtItsLimits",
+      "body.FootOnItsWayCriteria",
+      "content.MakesSenseCriteria",
+      "scenarios.BodyStaysOnTheFloor",
+      "scenarios.DrawnSequencesMakeSense",
+      "scenarios.HoldThePoses"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 587,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 591,
+        "column": 13,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 599,
+        "column": 17,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "053d130d0b3dafeb94894ed12fe16a7f7ccfa71f0f8ae19b2ba1c275b1d747ee"
+  },
+  {
+    "node": "body.HandOnItsWay",
+    "source": "measured",
+    "at": "2026-12-11",
+    "by": "claude",
+    "fingerprint": "07ad3f8b",
+    "scenarios": [
+      "body.BodyAtAtItsLimits",
+      "body.BodyAtCriteria",
+      "body.HandOnItsWayCriteria",
+      "body.LimbsReachCriteria",
+      "body.RestsOnWhatItNamesCriteria",
+      "body.RestsOnWhatItNamesUnsided",
+      "body.SpotOnCriteria",
+      "body.SurfaceHeightsCriteria",
+      "composing.BreathOfMoveCriteria",
+      "content.MakesSenseCriteria",
+      "marks.MarkOnBodyCriteria",
+      "marks.MarkOnBodyLines",
       "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.ComposedStays",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses",
       "scenarios.HomeLanguage",
+      "scenarios.LandmarksDecidedOtherwise",
       "scenarios.LearnTheSequence",
       "scenarios.PersonSettings",
       "scenarios.PracticeFollowsTheBreath"
     ],
-    "value": 3,
+    "value": 0,
     "ran": [
       {
-        "line": 383,
+        "line": 445,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 455,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 457,
+        "column": 94,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "584b279ddd525674387c6e47e88521ff5033731a835aff834def0b4f9e21ebeb"
+  },
+  {
+    "node": "body.KeyOf",
+    "source": "measured",
+    "at": "2026-12-11",
+    "by": "claude",
+    "fingerprint": "549eea4e",
+    "scenarios": [
+      "body.BodyAtAtItsLimits",
+      "body.BodyAtCriteria",
+      "body.KeyOfCriteria",
+      "body.LimbsReachCriteria",
+      "body.RestsOnWhatItNamesCriteria",
+      "body.RestsOnWhatItNamesUnsided",
+      "body.SpotOnCriteria",
+      "body.SurfaceHeightsCriteria",
+      "composing.BreathOfMoveCriteria",
+      "content.MakesSenseCriteria",
+      "marks.MarkOnBodyCriteria",
+      "marks.MarkOnBodyLines",
+      "scenarios.AtTheEdges",
+      "scenarios.BodyStaysOnTheFloor",
+      "scenarios.ComposedStays",
+      "scenarios.DrawnSequencesMakeSense",
+      "scenarios.HoldThePoses",
+      "scenarios.HomeLanguage",
+      "scenarios.LandmarksDecidedOtherwise",
+      "scenarios.LearnTheSequence",
+      "scenarios.PersonSettings",
+      "scenarios.PracticeFollowsTheBreath"
+    ],
+    "value": 1,
+    "ran": [
+      {
+        "line": 393,
         "column": 34,
         "run": "both",
         "left": []
       },
       {
-        "line": 384,
+        "line": 394,
         "column": 17,
         "run": "both",
         "left": []
       },
       {
-        "line": 385,
+        "line": 395,
         "column": 18,
         "run": "both",
         "left": []
       },
       {
-        "line": 386,
+        "line": 396,
         "column": 17,
         "run": "both",
         "left": []
       },
       {
-        "line": 388,
+        "line": 398,
         "column": 109,
         "run": "both",
         "left": []
       },
       {
-        "line": 393,
+        "line": 403,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 393,
+        "line": 403,
         "column": 79,
         "run": "one-way",
         "left": [
-          394
+          404
         ]
       },
       {
-        "line": 398,
+        "line": 408,
         "column": 23,
         "run": "both",
         "left": []
       },
       {
-        "line": 398,
+        "line": 408,
         "column": 47,
-        "run": "one-way",
-        "left": [
-          399
-        ]
+        "run": "both",
+        "left": []
       },
       {
-        "line": 398,
+        "line": 408,
         "column": 95,
-        "run": "one-way",
-        "left": [
-          399
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "8ffb6385586723a6313f71979da6ffd01e8d416400e1cd049e62ef722c75795a"
+    "seal": "b2e3dde901d0cc4df8a343bfcedb3ce665afad31240c7cf718af9b76a1f23207"
   },
   {
     "node": "body.MatSpace",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "4d847146",
+    "fingerprint": "52ccb30c",
     "scenarios": [
+      "marks.MarkOnBodyCriteria",
       "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.HoldThePoses"
@@ -340,110 +375,271 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f36cd9246abc56573d6d946474ce86e7d6a4913f5665529251ff8d76aeaf4e9b"
+    "seal": "f765dddba62c08a0dade334da0fc644f24cb58bdd22b15040110388d0e17b69d"
   },
   {
     "node": "body.PlantedLeg",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "b9436f08",
+    "fingerprint": "e022019d",
     "scenarios": [
+      "body.BodyAtAtItsLimits",
+      "body.BodyAtCriteria",
+      "body.LimbsReachCriteria",
+      "body.PlantedLegAtItsLimits",
+      "body.PlantedLegCriteria",
+      "body.RestsOnWhatItNamesCriteria",
+      "body.RestsOnWhatItNamesUnsided",
+      "body.SpotOnCriteria",
+      "body.SurfaceHeightsCriteria",
+      "composing.BreathOfMoveCriteria",
+      "content.MakesSenseCriteria",
+      "marks.MarkOnBodyCriteria",
+      "marks.MarkOnBodyLines",
       "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.ComposedStays",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses",
       "scenarios.HomeLanguage",
+      "scenarios.LandmarksDecidedOtherwise",
       "scenarios.LearnTheSequence",
       "scenarios.PersonSettings",
       "scenarios.PracticeFollowsTheBreath"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
       {
-        "line": 529,
+        "line": 539,
         "column": 52,
-        "run": "one-way",
-        "left": [
-          530
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "67fb502d08053b0cd878e23e0f0a054aa913714e15316faa38b567f1621c5fc8"
+    "seal": "670f1e2042bef0fca995bace363d53bbb67ba941f624001b391d080120c57bc8"
+  },
+  {
+    "node": "body.RestsOnWhatItNames",
+    "source": "measured",
+    "at": "2026-12-11",
+    "by": "claude",
+    "fingerprint": "efdb521e",
+    "scenarios": [
+      "body.RestsOnWhatItNamesCriteria",
+      "body.RestsOnWhatItNamesUnsided"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 843,
+        "column": 40,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 846,
+        "column": 13,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 851,
+        "column": 50,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "9db391d1c25acbf85c39eb07cab62f62311222bb118752b4ba525ab2c64ecfc4"
+  },
+  {
+    "node": "body.SidesOf",
+    "source": "measured",
+    "at": "2026-12-11",
+    "by": "claude",
+    "fingerprint": "1a62d2b7",
+    "scenarios": [
+      "body.SidesOfCriteria",
+      "scenarios.BodyStaysOnTheFloor",
+      "scenarios.HoldThePoses",
+      "scenarios.LandmarksDecidedOtherwise",
+      "scenarios.LearnTheSequence",
+      "scenarios.PersonSettings",
+      "scenarios.PracticeFollowsTheBreath"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 962,
+        "column": 18,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 963,
+        "column": 19,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 964,
+        "column": 11,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "a52f9147719aafe34f5875bf612b7c03e199e1466a826068eb8b4d1df51ad762"
+  },
+  {
+    "node": "body.SpotOn",
+    "source": "measured",
+    "at": "2026-12-11",
+    "by": "claude",
+    "fingerprint": "2a72bf00",
+    "scenarios": [
+      "body.SpotOnCriteria",
+      "marks.MarkOnBodyCriteria",
+      "marks.MarkOnBodyLines",
+      "scenarios.BodyStaysOnTheFloor",
+      "scenarios.HoldThePoses",
+      "scenarios.LandmarksDecidedOtherwise",
+      "scenarios.LearnTheSequence",
+      "scenarios.PersonSettings",
+      "scenarios.PracticeFollowsTheBreath"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 993,
+        "column": 40,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 995,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 997,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 997,
+        "column": 24,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 998,
+        "column": 22,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 999,
+        "column": 11,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "d10895b6d47524bd6f8a68aea62bfb6f6a87505c76e737938b68464f4239b45e"
   },
   {
     "node": "body.SteppingLeg",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "722ed821",
+    "fingerprint": "6bcfa113",
     "scenarios": [
+      "body.BodyAtCriteria",
+      "body.SteppingLegAtItsLimits",
+      "body.SteppingLegCriteria",
+      "content.MakesSenseCriteria",
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
       {
-        "line": 612,
+        "line": 644,
         "column": 17,
-        "run": "one-way",
-        "left": [
-          613
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "8451cf4620c4bf73f51787372e6af03aa8e2662ae67b104b69aae441961d9f63"
+    "seal": "5e66851ee81a870070900ed11dafb6f27817f97b0dd7c2512009cdf78cb2de38"
   },
   {
     "node": "body.TwoBones",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "f4e7ceac",
+    "fingerprint": "bab810fc",
     "scenarios": [
+      "body.BodyAtAtItsLimits",
+      "body.BodyAtCriteria",
+      "body.LimbsReachCriteria",
+      "body.PlantedLegAtItsLimits",
+      "body.PlantedLegCriteria",
+      "body.RestsOnWhatItNamesCriteria",
+      "body.RestsOnWhatItNamesUnsided",
+      "body.SpotOnCriteria",
+      "body.SteppingLegAtItsLimits",
+      "body.SteppingLegCriteria",
+      "body.SurfaceHeightsCriteria",
+      "body.TwoBonesAtItsLimits",
+      "body.TwoBonesCriteria",
+      "composing.BreathOfMoveCriteria",
+      "content.MakesSenseCriteria",
+      "marks.MarkOnBodyCriteria",
+      "marks.MarkOnBodyLines",
       "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.ComposedStays",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses",
       "scenarios.HomeLanguage",
+      "scenarios.LandmarksDecidedOtherwise",
       "scenarios.LearnTheSequence",
       "scenarios.PersonSettings",
       "scenarios.PracticeFollowsTheBreath"
     ],
-    "value": 2,
+    "value": 0,
     "ran": [
       {
         "line": 322,
         "column": 23,
-        "run": "one-way",
-        "left": [
-          323
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 327,
         "column": 22,
-        "run": "one-way",
-        "left": [
-          328
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "d2e0e7a157090b5392549864468c1d96b1e5d12f1ea10d4972d3a1960c9af889"
+    "seal": "50824211d78d3aa0ab47adb0f912de334ab750beae923b0ce36e4bd21d27b9c3"
   },
   {
     "node": "composing.BreathOfMove",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "a30efca1",
+    "fingerprint": "66a048f9",
     "scenarios": [
+      "composing.BreathOfMoveCriteria",
       "scenarios.AtTheEdges",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses"
@@ -458,7 +654,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3826ea8e77bb7a96b2a18ce89366451570e5b122e331a901fd64eab25bb2e566"
+    "seal": "cece1b48f976a4cf7e3f07a5e7f7935f1349eee44810e36260bdd566b58bab74"
   },
   {
     "node": "composing.ComposedSequence",
@@ -636,8 +832,10 @@
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "3056f336",
+    "fingerprint": "b292ab50",
     "scenarios": [
+      "content.LeadingLegOfCriteria",
+      "content.MakesSenseCriteria",
       "scenarios.AtTheEdges",
       "scenarios.ComposedStays",
       "scenarios.DrawnSequencesMakeSense",
@@ -653,15 +851,16 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f0199f9f90d088a974e90d345614e9821e6e368f9a42d54ef565571bc19a879f"
+    "seal": "4bd572bde22bacf6234f88864e3247cc1955ac2ed85be5ffbd379a6c98282ca4"
   },
   {
     "node": "content.MakesSense",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "844e8ade",
+    "fingerprint": "d589457b",
     "scenarios": [
+      "content.MakesSenseCriteria",
       "scenarios.AtTheEdges",
       "scenarios.ComposedStays",
       "scenarios.DrawnSequencesMakeSense",
@@ -689,14 +888,40 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a430ba55ba70fab81d3dc150c10866155b92dbeebdc0ce6534af1796402b42d9"
+    "seal": "d365a29263091935f252ee6536882b483f153dcce4ebe5438b623fc4eb6cc9fe"
+  },
+  {
+    "node": "content.Spoken",
+    "source": "measured",
+    "at": "2026-12-11",
+    "by": "claude",
+    "fingerprint": "a8f6dfac",
+    "scenarios": [
+      "content.SpokenCriteria",
+      "practice.BreathsToSayCriteria",
+      "scenarios.DrawnSequencesMakeSense",
+      "scenarios.HoldThePoses",
+      "scenarios.LandmarksDecidedOtherwise",
+      "scenarios.LearnTheSequence"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 74,
+        "column": 53,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "5c4255b1411833f4e92d24bd55c04b5923410045580d35fd4aa2bb12375a883c"
   },
   {
     "node": "language.InterfaceWords",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "16ee01af",
+    "fingerprint": "91fb4068",
     "scenarios": [
       "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
@@ -704,6 +929,7 @@
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses",
       "scenarios.HomeLanguage",
+      "scenarios.LandmarksDecidedOtherwise",
       "scenarios.LearnTheSequence",
       "scenarios.PersonSettings",
       "scenarios.PracticeFollowsTheBreath"
@@ -718,14 +944,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9a79744d9799e7873102a378974dbfaf347e0a79cef8a9d3399bbb1581fd65a3"
+    "seal": "59cc518367531833b06e23df6bdc3737f07c6d58c3c2f08efbffe4d89db7265f"
   },
   {
     "node": "language.TextInTheLanguage",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "1dae63fd",
+    "fingerprint": "972e57da",
     "scenarios": [
       "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
@@ -733,6 +959,7 @@
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses",
       "scenarios.HomeLanguage",
+      "scenarios.LandmarksDecidedOtherwise",
       "scenarios.LearnTheSequence",
       "scenarios.PersonSettings",
       "scenarios.PracticeFollowsTheBreath"
@@ -747,22 +974,25 @@
       }
     ],
     "signature": "attribution",
-    "seal": "345c0af0e611d54032c686d460a3c3dba50a8d06d8999cd3a8c9407e521b5a77"
+    "seal": "7647ec5eae10f5503d298652304e29a3f731e8977a300692484c7517a21fa8f4"
   },
   {
     "node": "marks.MarkOnBody",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "80ea3856",
+    "fingerprint": "67aaa2b4",
     "scenarios": [
+      "marks.MarkOnBodyCriteria",
+      "marks.MarkOnBodyLines",
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.HoldThePoses",
+      "scenarios.LandmarksDecidedOtherwise",
       "scenarios.LearnTheSequence",
       "scenarios.PersonSettings",
       "scenarios.PracticeFollowsTheBreath"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
       {
         "line": 77,
@@ -779,10 +1009,8 @@
       {
         "line": 78,
         "column": 59,
-        "run": "one-way",
-        "left": [
-          79
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 79,
@@ -804,7 +1032,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "fa0355c60596462cddbae160ccfd3c96897c47bc4e84810c7f1f991c2692add3"
+    "seal": "d5deeaf215200436fc0ac7eb9a5118326372e7ed648384da80f731c8db9da456"
   },
   {
     "node": "marks.MarksOn",
@@ -834,16 +1062,47 @@
     "seal": "0edda6f1b382f49068d6070a98b84a69db4fb02e4088ccaaa8f2c7c3fe702bb5"
   },
   {
-    "node": "practice.HoldPhases",
+    "node": "practice.Eased",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "24ea16cd",
+    "fingerprint": "ba56151f",
     "scenarios": [
+      "practice.EasedCriteria",
       "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses",
+      "scenarios.LandmarksDecidedOtherwise",
+      "scenarios.LearnTheSequence",
+      "scenarios.PersonSettings",
+      "scenarios.PracticeFollowsTheBreath"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 83,
+        "column": 11,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "d708aa494be5cfa0c749811ce54c3e4e8f1bd545f14c63179d360c9b09fb2816"
+  },
+  {
+    "node": "practice.HoldPhases",
+    "source": "measured",
+    "at": "2026-12-11",
+    "by": "claude",
+    "fingerprint": "544f24bd",
+    "scenarios": [
+      "practice.HoldPhasesCriteria",
+      "scenarios.AtTheEdges",
+      "scenarios.BodyStaysOnTheFloor",
+      "scenarios.DrawnSequencesMakeSense",
+      "scenarios.HoldThePoses",
+      "scenarios.LandmarksDecidedOtherwise",
       "scenarios.LearnTheSequence",
       "scenarios.PersonSettings",
       "scenarios.PracticeFollowsTheBreath"
@@ -872,24 +1131,54 @@
       }
     ],
     "signature": "attribution",
-    "seal": "bd536ee523d71bbfb0bd2936fbffb98b123f3377820a79b024d17c2079201d95"
+    "seal": "5fc104a6114bf78a87acfe49ba18089068e6da081232eb3fbba50be1017ab1b0"
+  },
+  {
+    "node": "practice.MomentAt",
+    "source": "measured",
+    "at": "2026-12-11",
+    "by": "claude",
+    "fingerprint": "e1dd90c5",
+    "scenarios": [
+      "practice.MomentAtCriteria",
+      "scenarios.AtTheEdges",
+      "scenarios.BodyStaysOnTheFloor",
+      "scenarios.DrawnSequencesMakeSense",
+      "scenarios.HoldThePoses",
+      "scenarios.LandmarksDecidedOtherwise",
+      "scenarios.LearnTheSequence",
+      "scenarios.PersonSettings",
+      "scenarios.PracticeFollowsTheBreath"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 38,
+        "column": 10,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "4fc14d2c8675b6388d0438826a28f4fc970b7258b3f0a813e09080a97a4ee1f5"
   },
   {
     "node": "practice.MomentOf",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "d82275d0",
+    "fingerprint": "e52c8f07",
     "scenarios": [
       "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses",
+      "scenarios.LandmarksDecidedOtherwise",
       "scenarios.LearnTheSequence",
       "scenarios.PersonSettings",
       "scenarios.PracticeFollowsTheBreath"
     ],
-    "value": 2,
+    "value": 0,
     "ran": [
       {
         "line": 39,
@@ -954,32 +1243,29 @@
       {
         "line": 94,
         "column": 45,
-        "run": "one-way",
-        "left": [
-          95
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 94,
         "column": 80,
-        "run": "one-way",
-        "left": [
-          95
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "d6557f5ef295c46460ecfe6554ece9b686887823e116e874d19361898a42e878"
+    "seal": "98d1071893b9e8fb5309112731d32dd1a1ec02dd9e1016ecf9917049fe4a5fe5"
   },
   {
     "node": "practice.PlayPractice",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "763dbc18",
+    "fingerprint": "68f3be4f",
     "scenarios": [
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.HoldThePoses",
+      "scenarios.LandmarksDecidedOtherwise",
       "scenarios.LearnTheSequence",
       "scenarios.PersonSettings",
       "scenarios.PracticeFollowsTheBreath"
@@ -1099,19 +1385,20 @@
       }
     ],
     "signature": "attribution",
-    "seal": "58c699d7bfba85bffd239437075573e899ed6e8423fec629fad280080a986369"
+    "seal": "5dafb58a649fba7f18f1dc6d4b45e6c5a26c9dc9a64ea3b33be3853729ed12e4"
   },
   {
     "node": "practice.PracticeOf",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "d717411c",
+    "fingerprint": "696da48b",
     "scenarios": [
       "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses",
+      "scenarios.LandmarksDecidedOtherwise",
       "scenarios.LearnTheSequence",
       "scenarios.PersonSettings",
       "scenarios.PracticeFollowsTheBreath"
@@ -1138,7 +1425,98 @@
       }
     ],
     "signature": "attribution",
-    "seal": "7787652351e48717b212e9f7f6c2a0830799a16821f843db2705b2c766d1d2ac"
+    "seal": "fa6735cf150a1cbc1769a503fa0afb4f1afcbda783bf226a98939d27c7e77099"
+  },
+  {
+    "node": "product.BreathOf",
+    "source": "measured",
+    "at": "2026-12-11",
+    "by": "claude",
+    "fingerprint": "c344128c",
+    "scenarios": [
+      "product.BreathOfCriteria",
+      "scenarios.AtTheEdges",
+      "scenarios.BodyStaysOnTheFloor",
+      "scenarios.DrawnSequencesMakeSense",
+      "scenarios.HoldThePoses",
+      "scenarios.LandmarksDecidedOtherwise",
+      "scenarios.LearnTheSequence",
+      "scenarios.PersonSettings",
+      "scenarios.PracticeFollowsTheBreath"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 81,
+        "column": 17,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 85,
+        "column": 36,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 86,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 87,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 88,
+        "column": 8,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "5d962d66d199c030224aa806ca43f89bb664d77c7662d63c623b670b82d71742"
+  },
+  {
+    "node": "product.ChosenLanguage",
+    "source": "measured",
+    "at": "2026-12-11",
+    "by": "claude",
+    "fingerprint": "864bbebb",
+    "scenarios": [
+      "product.ChosenLanguageCriteria",
+      "product.ChosenLanguageWithoutLanguages",
+      "scenarios.AtTheEdges",
+      "scenarios.BodyStaysOnTheFloor",
+      "scenarios.ComposedStays",
+      "scenarios.DrawnSequencesMakeSense",
+      "scenarios.HoldThePoses",
+      "scenarios.HomeLanguage",
+      "scenarios.LandmarksDecidedOtherwise",
+      "scenarios.LearnTheSequence",
+      "scenarios.PersonSettings",
+      "scenarios.PracticeFollowsTheBreath"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 125,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 126,
+        "column": 11,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "9a2b433b7cc5c67287688fe8e273c269b4b1d95eaf63ffee25228a5ceb932523"
   },
   {
     "node": "sdlc.EnvironmentDecided",
@@ -1298,34 +1676,63 @@
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "e87600a4",
+    "fingerprint": "63128dee",
     "scenarios": [
-      "scenarios.PersonSettings"
+      "scenarios.PersonSettings",
+      "settings.AdjustedBreathCriteria"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
       {
         "line": 94,
         "column": 18,
-        "run": "one-way",
-        "left": [
-          95
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "1edc97aebe245d1f33a75aaff7280829c7aba74294160ab904afd5e0ed8c867f"
+    "seal": "7d2fcb247dc21bbb5ea973b8a679ef471c837568f0b0dd4648996897f1524fba"
+  },
+  {
+    "node": "settings.BreathWithinBounds",
+    "source": "measured",
+    "at": "2026-12-11",
+    "by": "claude",
+    "fingerprint": "f70c0f62",
+    "scenarios": [
+      "scenarios.PersonSettings",
+      "settings.BreathWithinBoundsCriteria"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 67,
+        "column": 53,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 68,
+        "column": 11,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "2b73b33099a2cbd9c23a2b7a2762fcb3445d1f54281b93b25cd7b077ecb90c33"
   },
   {
     "node": "settings.MeasuredBreath",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "c0264af0",
+    "fingerprint": "488ab298",
     "scenarios": [
-      "scenarios.PersonSettings"
+      "scenarios.PersonSettings",
+      "settings.MeasuredBreathCriteria",
+      "settings.MeasuredBreathUneven"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
       {
         "line": 132,
@@ -1348,25 +1755,24 @@
       {
         "line": 140,
         "column": 31,
-        "run": "one-way",
-        "left": [
-          141
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "2aa074e640ac46b311ba0dddbfd117644f72a6a02a0aab9a476b2a440e1dd5d7"
+    "seal": "71b7d230cbf19774257778199e2f4903e67f66eea48ee57e4ca29ffe18ac20b9"
   },
   {
     "node": "settings.PersonBreath",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "a4f30f68",
+    "fingerprint": "e35a629f",
     "scenarios": [
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.ComposedStays",
       "scenarios.HoldThePoses",
+      "scenarios.LandmarksDecidedOtherwise",
       "scenarios.LearnTheSequence",
       "scenarios.PersonSettings",
       "scenarios.PracticeFollowsTheBreath"
@@ -1374,14 +1780,14 @@
     "value": 0,
     "ran": [
       {
-        "line": 184,
+        "line": 196,
         "column": 13,
         "run": "both",
         "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "88cdd3555a4cd6fb03f9ffac44c85b365dcbf0e9791bdeabbb35de8a0a06906e"
+    "seal": "6e1ae51292e48740c59cad7f556e3f95e43f24a67afa2a1a769f506907111c7d"
   },
   {
     "node": "settings.SettingsViewOf",
@@ -1443,11 +1849,12 @@
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "56002eeb",
+    "fingerprint": "3ac2aaec",
     "scenarios": [
       "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.HoldThePoses",
+      "scenarios.LandmarksDecidedOtherwise",
       "scenarios.LearnTheSequence",
       "scenarios.PersonSettings",
       "scenarios.PracticeFollowsTheBreath"
@@ -1455,25 +1862,25 @@
     "value": 0,
     "ran": [
       {
-        "line": 206,
+        "line": 218,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 212,
+        "line": 224,
         "column": 24,
         "run": "both",
         "left": []
       },
       {
-        "line": 213,
+        "line": 225,
         "column": 22,
         "run": "both",
         "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "60ea37fd0d52ee946fb8873d73624e4be05cad863578b372a8c536b6b33ef895"
+    "seal": "bacdd35b0a586f09b995b177b731de87900221b3fd23a6fc25f7ade95e2579c2"
   }
 ]

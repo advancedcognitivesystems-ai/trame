@@ -1427,6 +1427,7 @@ The page as it is, for its author and the few people they show it to, the way of
 | [Learning a sequence](scenarios.md#LearnTheSequence) | **held** | [The code shown is verified, a gap said](#CodeVerifiedSaid), for [The landmarks the person chose](settings.md#MarksChoice) |
 | [Sequences drawn by lot](scenarios.md#DrawnSequencesMakeSense) | **held** | [The code shown is verified, a gap said](#CodeVerifiedSaid), for [A practice](practice.md#PracticeOf) |
 | [A practice follows the breath](scenarios.md#PracticeFollowsTheBreath) | **held** | [The code shown is verified, a gap said](#CodeVerifiedSaid), for [A practice](practice.md#PracticeOf) |
+| [Landmarks where nobody wants them](scenarios.md#LandmarksDecidedOtherwise) | **held** | [The code shown is verified, a gap said](#CodeVerifiedSaid), for [The moment of a practice](practice.md#MomentOf) |
 | [What was composed stays](scenarios.md#ComposedStays) | **held** | [The code shown is verified, a gap said](#CodeVerifiedSaid), for [Show the composer](composing.md#ShowComposer) |
 | [The page is opened as a person would](#OpeningThePage) | **held** | [The code shown is verified, a gap said](#CodeVerifiedSaid), for [Open the page](#OpenThePage) |
 | [The page is placed where it is served](#PlacingThePage) | **held** | [The code shown is verified, a gap said](#CodeVerifiedSaid), for [Place the page](#PlaceThePage) |
@@ -1475,6 +1476,7 @@ The page for anyone, the way of a public version: the page the preview shipped f
 | [Learning a sequence](scenarios.md#LearnTheSequence) | **held** | [The code shown is verified](#CodeVerified), for [The landmarks the person chose](settings.md#MarksChoice) |
 | [Sequences drawn by lot](scenarios.md#DrawnSequencesMakeSense) | **held** | [The code shown is verified](#CodeVerified), for [A practice](practice.md#PracticeOf) |
 | [A practice follows the breath](scenarios.md#PracticeFollowsTheBreath) | **held** | [The code shown is verified](#CodeVerified), for [A practice](practice.md#PracticeOf) |
+| [Landmarks where nobody wants them](scenarios.md#LandmarksDecidedOtherwise) | **held** | [The code shown is verified](#CodeVerified), for [The moment of a practice](practice.md#MomentOf) |
 | [What was composed stays](scenarios.md#ComposedStays) | **held** | [The code shown is verified](#CodeVerified), for [Show the composer](composing.md#ShowComposer) |
 | [The page is opened as a person would](#OpeningThePage) | **held** | [The code shown is verified](#CodeVerified), for [Open the page](#OpenThePage) |
 | [The page is placed where it is served](#PlacingThePage) | **held** | [The code shown is verified](#CodeVerified), for [Place the page](#PlaceThePage) |

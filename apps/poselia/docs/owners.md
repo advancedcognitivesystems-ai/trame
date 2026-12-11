@@ -8,7 +8,7 @@
 | People who try it on a phone | 0 | 0 | 1 | 0 |
 | Who publishes Poselia | 0 | 0 | 1 | 0 |
 | claude | 0 | 0 | 0 | 2 |
-| ghalaax | 0 | 0 | 27 | 264 |
+| ghalaax | 0 | 0 | 26 | 275 |
 | trame | 0 | 0 | 1 | 1 |
 
 <a id="A teacher who practises"></a>
@@ -78,7 +78,6 @@ Nothing to decide or watch.
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `coverage-awaited` | 9 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | ghalaax |  |
 | warning | `adoption-awaited` | Adopts An entity is described once: its owner has not adopted it yet (trame evidence principles.KeptOnThePhone adopted --by ghalaax) | [What the app keeps stays on the device](principles.md#KeptOnThePhone) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The public environment, read is unknown | [The public environment, set](sdlc.md#EnvironmentSet) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia is unknown | [Into the main branch](sdlc.md#IntoMain) | ghalaax |  |
@@ -133,11 +132,13 @@ Nothing to decide or watch.
 | [The angle at a joint](body.md#AngleBetween) | Requirement | **held** |
 | [Criteria of the angle at a joint](body.md#AngleBetweenCriteria) | Acceptance criteria | **held** |
 | [The body between two poses](body.md#BodyAt) | Requirement | **held** |
+| [Criteria of the body between two poses, at its limits](body.md#BodyAtAtItsLimits) | Acceptance criteria | **held** |
 | [Criteria of the body between two poses](body.md#BodyAtCriteria) | Acceptance criteria | **held** |
 | [Measures of the body](body.md#BodyMeasures) | Decision |  |
 | [How a foot's way is read](body.md#FootAngles) | Decision |  |
 | [A foot from its angles](body.md#FootOf) | Function | **held** |
 | [A foot on its way](body.md#FootOnItsWay) | Requirement | **held** |
+| [Criteria of a foot on its way, at its limits](body.md#FootOnItsWayAtItsLimits) | Acceptance criteria | **held** |
 | [Criteria of a foot on its way](body.md#FootOnItsWayCriteria) | Acceptance criteria | **held** |
 | [A hand on its way](body.md#HandOnItsWay) | Requirement | **held** |
 | [Criteria of a hand on its way](body.md#HandOnItsWayCriteria) | Acceptance criteria | **held** |
@@ -152,10 +153,12 @@ Nothing to decide or watch.
 | [The space of the mat](body.md#MatSpace) | Function | **held** |
 | [How a body moves](body.md#Movement) | Decision |  |
 | [A leg on its foot](body.md#PlantedLeg) | Requirement | **held** |
+| [Criteria of a leg on its foot, at its limits](body.md#PlantedLegAtItsLimits) | Acceptance criteria | **held** |
 | [Criteria of a leg on its foot](body.md#PlantedLegCriteria) | Acceptance criteria | **held** |
 | [The points of a rest](body.md#RestPoints) | Decision |  |
 | [A pose rests on what it names](body.md#RestsOnWhatItNames) | Requirement | **held** |
 | [Criteria of a pose that rests on what it names](body.md#RestsOnWhatItNamesCriteria) | Acceptance criteria | **held** |
+| [Criteria of a pose that rests on what it names, for what has no side](body.md#RestsOnWhatItNamesUnsided) | Acceptance criteria | **held** |
 | [The names of the sides](body.md#SideNames) | Decision |  |
 | [The legs in front and behind](body.md#SidesOf) | Requirement | **held** |
 | [Criteria of the legs in front and behind](body.md#SidesOfCriteria) | Acceptance criteria | **held** |
@@ -163,6 +166,7 @@ Nothing to decide or watch.
 | [Criteria of where a spot is](body.md#SpotOnCriteria) | Acceptance criteria | **held** |
 | [Where a spot of the body is](body.md#SpotPlaces) | Decision |  |
 | [A leg that steps](body.md#SteppingLeg) | Requirement | **held** |
+| [Criteria of a leg that steps, at its limits](body.md#SteppingLegAtItsLimits) | Acceptance criteria | **held** |
 | [Criteria of a leg that steps](body.md#SteppingLegCriteria) | Acceptance criteria | **held** |
 | [The heights of the body's surface](body.md#SurfaceHeights) | Requirement | **held** |
 | [Criteria of the heights of the body's surface](body.md#SurfaceHeightsCriteria) | Acceptance criteria | **held** |
@@ -170,6 +174,7 @@ Nothing to decide or watch.
 | [The trunk from its angles](body.md#TrunkOf) | Requirement | **held** |
 | [Criteria of the trunk from its angles](body.md#TrunkOfCriteria) | Acceptance criteria | **held** |
 | [A limb reaches its end](body.md#TwoBones) | Requirement | **held** |
+| [Criteria of a limb that reaches its end, at its limits](body.md#TwoBonesAtItsLimits) | Acceptance criteria | **held** |
 | [Criteria of a limb that reaches its end](body.md#TwoBonesCriteria) | Acceptance criteria | **held** |
 | [Rising on a breath in](composing.md#BreathOfMove) | Requirement | **held** |
 | [Criteria of rising on a breath in](composing.md#BreathOfMoveCriteria) | Acceptance criteria | **held** |
@@ -206,6 +211,7 @@ Nothing to decide or watch.
 | [How landmarks are drawn](marks.md#MarkLook) | Decision |  |
 | [A landmark on the body](marks.md#MarkOnBody) | Requirement | **held** |
 | [Criteria of a landmark on the body](marks.md#MarkOnBodyCriteria) | Acceptance criteria | **held** |
+| [Criteria of a landmark on the body, for its lines](marks.md#MarkOnBodyLines) | Acceptance criteria | **held** |
 | [The landmarks of a pose](marks.md#MarksOn) | Function | **held** |
 | [When the landmarks are drawn](marks.md#MarksWhen) | Decision |  |
 | [Continuous integration](packages.md#ContinuousIntegration) | Package |  |
@@ -243,6 +249,7 @@ Nothing to decide or watch.
 | [Content checked by people who practise](product.md#CheckedContent) | Goal |  |
 | [The language of the app](product.md#ChosenLanguage) | Requirement | **held** |
 | [Criteria of the language of the app](product.md#ChosenLanguageCriteria) | Acceptance criteria | **held** |
+| [Criteria of the language of the app, when nothing is offered](product.md#ChosenLanguageWithoutLanguages) | Acceptance criteria | **held** |
 | [The breath of someone who has set nothing](product.md#DefaultBreath) | Decision |  |
 | [In the person's language](product.md#InTheirLanguage) | Goal |  |
 | [The phone stays on the mat](product.md#PhoneOnTheMat) | Assumption | **unknown** |
@@ -250,6 +257,7 @@ Nothing to decide or watch.
 | [At the edges](scenarios.md#AtTheEdges) | Scenario | **held** |
 | [The body stays on the floor](scenarios.md#BodyStaysOnTheFloor) | Scenario | **held** |
 | [What was composed stays](scenarios.md#ComposedStays) | Scenario | **held** |
+| [What the scenarios check of the landmarks, decided otherwise](scenarios.md#DecidedOtherwiseChecks) | Message catalog |  |
 | [Sequences drawn by lot](scenarios.md#DrawnSequencesMakeSense) | Scenario | **held** |
 | [Cases at the edges](scenarios.md#EdgeCases) | Decision |  |
 | [What the scenarios check at the edges](scenarios.md#EdgeChecks) | Message catalog |  |
@@ -258,6 +266,7 @@ Nothing to decide or watch.
 | [Holding the poses](scenarios.md#HoldThePoses) | Scenario | **held** |
 | [The language of the home page](scenarios.md#HomeLanguage) | Scenario | **held** |
 | [The app in memory](scenarios.md#InMemory) | Technical choice | **held** |
+| [Landmarks where nobody wants them](scenarios.md#LandmarksDecidedOtherwise) | Scenario | **held** |
 | [Learning a sequence](scenarios.md#LearnTheSequence) | Scenario | **held** |
 | [The person's breath and voice](scenarios.md#PersonSettings) | Scenario | **held** |
 | [A practice follows the breath](scenarios.md#PracticeFollowsTheBreath) | Scenario | **held** |
@@ -352,6 +361,7 @@ Nothing to decide or watch.
 | [The landmarks the person chose](settings.md#MarksChoice) | Function | **held** |
 | [A breath measured by tapping](settings.md#MeasuredBreath) | Requirement | **held** |
 | [Criteria of a breath measured by tapping](settings.md#MeasuredBreathCriteria) | Acceptance criteria | **held** |
+| [Criteria of a breath measured by tapping, with one breath out less](settings.md#MeasuredBreathUneven) | Acceptance criteria | **held** |
 | [The person's breath](settings.md#PersonBreath) | Function | **held** |
 | [Names of the settings](settings.md#SettingsNames) | Decision |  |
 | [The settings view](settings.md#SettingsViewOf) | Function | **held** |
@@ -393,15 +403,6 @@ Nothing to decide or watch.
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: g.planar(w) < mv.folded (src/body.ts:673, never the way at line 673) | [The body between two poses](body.md#BodyAt) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: len(sub(from, to)) < mv.still (src/body.ts:568, never the way at line 568), a > angles.wrapAbove (src/body.ts:572, never the way at line 572) | [A foot on its way](body.md#FootOnItsWay) | to be assigned |  |
-| warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: at (src/body.ts:394, never the way at line 394), right.rests (src/body.ts:399, never the way at line 399), left.rests (src/body.ts:399, never the way at line 399) | [A pose ready to move](body.md#KeyOf) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: g.len(pole) < g.tolerance (src/body.ts:530, never the way at line 530) | [A leg on its foot](body.md#PlantedLeg) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: g.len(normal) < g.tolerance (src/body.ts:613, never the way at line 613) | [A leg that steps](body.md#SteppingLeg) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: distance > g.tolerance (src/body.ts:323, never the way at line 323), len(side) < g.tolerance (src/body.ts:328, never the way at line 328) | [A limb reaches its end](body.md#TwoBones) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: shape.dashed (src/marks.ts:79, never the way at line 79) | [A landmark on the body](marks.md#MarkOnBody) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: at (src/body.ts:404, never the way at line 404) | [A pose ready to move](body.md#KeyOf) | to be assigned |  |
 | warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: order.at(k) (src/practice.ts:141, never the way at line 141) | [A hold of whole breaths](practice.md#HoldPhases) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: when.still (src/code/moment-of.ts:95, never the way at line 95), when.moving \|\| !playing (src/code/moment-of.ts:95, never the way at line 95) | [The moment of a practice](practice.md#MomentOf) | to be assigned |  |
 | warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: failed !== undefined (src/sdlc.ts:354, never the way at line 354), differs.length (src/sdlc.ts:356, never the way at line 357) | [Set the public environment](sdlc.md#SetThePublicEnvironment) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: phase === BreathPhase.inhale \|\| phase === BreathPhase.exhale (src/settings.ts:95, never the way at line 95) | [A phase set by the person](settings.md#AdjustedBreath) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: second === undefined (src/settings.ts:141, never the way at line 141) | [A breath measured by tapping](settings.md#MeasuredBreath) | to be assigned |  |
