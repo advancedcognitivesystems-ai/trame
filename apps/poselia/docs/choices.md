@@ -162,7 +162,7 @@ Consequences: The screen and what records it are chosen together: a scenario rea
 
 ### On the machine
 
-`OnTheMachine` · `src/sdlc.ts:105` · status: **unknown**
+`OnTheMachine` · `src/sdlc.ts:106` · status: **unknown**
 
 On a machine, the programs of the SDLC run in the engine's process (std's CommandsInTheEngine, beside the commands every project runs), read the project's files from the disk, open the page in Chromium driven by Playwright, and set the repository's environment with GitHub's command line, as the standard library realizes them.
 
@@ -187,7 +187,7 @@ Context: A check must open the page a person opens: the file delivered, in a rea
 
 ### The SDLC in memory
 
-`SdlcInMemory` · `src/sdlc.ts:118` · status: **held**
+`SdlcInMemory` · `src/sdlc.ts:119` · status: **held**
 
 In the scenarios, the files are kept in memory, the browser shows the page a scenario writes, and the repository's environments are kept in memory.
 
@@ -211,7 +211,7 @@ Context: A program of the SDLC is code like the app's: its scenarios play it bef
 
 ### What the machine must have
 
-`WhatTheMachineMustHave` · `src/sdlc.ts:157` · status: **unknown**
+`WhatTheMachineMustHave` · `src/sdlc.ts:158` · status: **unknown**
 
 trame doctor asks, besides what the engine asks, what Poselia needs of the machine it ships from: the browser the version of Playwright std uses drives, installed (std's add-on, with its adapter); a system Poselia runs on, Node recent enough and Git installed (libs/machine), as Poselia's decision about its machines says.
 
@@ -237,7 +237,7 @@ Context: The check of the page opens it in Chromium, which Playwright must find 
 
 ### Merged once it holds, unless people decided
 
-`OurWayOfMerging` · `src/sdlc.ts:714` · status: **held**
+`OurWayOfMerging` · `src/sdlc.ts:715` · status: **held**
 
 GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows are written (std 0.44.0, ci 0.13.0).
 
@@ -259,7 +259,7 @@ Context:
 
 ### What a run on GitHub recorded, brought back
 
-`BringingBackOnTheMachine` · `src/sdlc.ts:799` · status: **unknown**
+`BringingBackOnTheMachine` · `src/sdlc.ts:800` · status: **unknown**
 
 std's bring-back, on the machine: the evidence a run of Poselia's workflow kept, each file attested by GitHub, recorded by the engine in Poselia's evidence; a pull request brings it into main.
 

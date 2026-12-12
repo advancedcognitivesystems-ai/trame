@@ -3838,10 +3838,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "165",
+        "version": "166",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g165"
+        "at": "../../generations/g166"
       }
     },
     {
@@ -5516,8 +5516,7 @@
             "days": 30
           },
           "pullRequest": {
-            "review": true,
-            "merge": "onceItHoldsUnlessDecided"
+            "review": true
           },
           "runner": "github-actions"
         },

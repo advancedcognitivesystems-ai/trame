@@ -50,7 +50,8 @@ on a decision's word in a body.
   a build at an earlier day reads the code without it. A published `TODO` is decided by an amendment too, dated the day
   it is decided. An amendment of a body is composed with it wherever it runs, wired or assembled (g105); a body is
   amended in the code. A publication (g108) freezes what each kind says people decide (values chosen or cited, what is
-  stated: a goal, an ADR, a decision's or a requirement's text, a rule); code stays free. A statement changes by a new
+  stated: a goal, an ADR, a decision's or a requirement's text, a rule); code stays free. A part nothing reads any more
+  is taken out by a removal (g166: `removal(Target, "value.path", { owner, why })`). A statement changes by a new
   node that repeals it; `--migrate "why"` republishes a form, never a value. A project chooses the parts it publishes
   (g165): the obligation that applies `Published` names them by kind (`params: { parts: { [KindName.adr]: true,
   [KindName.decision]: [DeclarationPart.statement] } }`); a kind not named publishes nothing, none named means all.

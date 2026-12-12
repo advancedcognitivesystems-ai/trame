@@ -152,6 +152,23 @@ export const PublicationChosen = adr({
 })
 
 /**
+ * A part of a value is removed by a removal
+ * An amendment redefines a part of a published value, a repeal takes a whole node out; a removal takes one part out,
+ * which nothing decides any more (since g166).
+ */
+export const RemovedByARemoval = adr({
+  owner: "trame",
+  context: "A published value keeps a part nothing reads any more: the example's and Poselia's settings of their workflow still say a word of merging, which the way of merging, now a strategy of std, made useless. An amendment can only set a part to another value, a repeal only take the whole decision out; changing the declaration is an error of trame.lock.",
+  consequences: "A kind of its own, removal: removal(target, \"value.pullRequest.merge\", { owner, why, from, until }) claims the part at its path, and the engine takes it out of the value (the key gone, not set to a mark) while the removal is in force. Two removals of the same part are a duplicate; a removal and an amendment of overlapping parts are contested, for the target's owner to settle. A removal is a record, published whole; the target's owner approves it, as an amendment. A path that leads to nothing, or to the whole node, is an error of its owner.",
+  rejected: {
+    "Composing: a mark in an amendment's patch (removed, typed only on an optional key)": "one kind would then say two things, a new value and none, and its rules (the value's type, the same value twice, what its end leaves) would each need an exception",
+    "An amendment that rewrites the whole object around the part": "it would carry again every value it does not change, and contest every other amendment of that object",
+  },
+  serves: [SingleSource],
+  appliedBy: [Compiler],
+})
+
+/**
  * A change to a node is a claim
  * An amendment claims values of another node, a repeal claims its removal. When two claims overlap, the kind concerned
  * settles them; if it cannot, the value is contested.

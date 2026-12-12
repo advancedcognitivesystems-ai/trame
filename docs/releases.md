@@ -1559,6 +1559,27 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 164](#G164)
+- Assembled: [Generation 166](#G166)
+
+<a id="G166"></a>
+
+### Generation 166
+
+`G166` · `src/releases.ts:2474`
+
+A removal takes a part out of a published value (kind removal, ADR RemovedByARemoval): the engine takes the key out while it is in force
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 165](#G165).
+
+- Version: `g166`
+- Released on: 12 December 2026
+- Fingerprint: `2dafcd5bbe5ef565`
+- Language: the repository's, shared
+- Language archived: `72cbd8298b13c3d2`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 165](#G165)
 
 <a id="G17"></a>
 

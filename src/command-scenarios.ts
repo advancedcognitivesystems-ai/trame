@@ -3,7 +3,7 @@
 import { AnswerFormats, LongOptions, StandardOptions } from "#std/tooling"
 import { MediaTypes } from "#std/web"
 import type { Bundle, Evidence, Measure as MeasureGiven, Payload, Pipeline } from "../trame/kernel"
-import { ActorField, AmendmentField, DeclarationPart, BundleMode, EvidenceSource, HoleCode, KindName, PipelineStage, Severity, ShipmentEdge, Status, TriggerType, ViewName } from "../trame/kernel"
+import { ActorField, AmendmentField, DeclarationPart, DecisionField, BundleMode, EvidenceSource, HoleCode, KindName, PipelineStage, Severity, ShipmentEdge, Status, TriggerType, ViewName } from "../trame/kernel"
 import { scenario } from "../kinds/scenario"
 import { decision } from "../kinds/decision"
 import { Process, WriteLog, TerminalLog, ProcessLog, Test, Clock, FileReading, FileWriting, FileTrees, Paths, CommandLine, AmendmentPlace } from "./architecture"
@@ -421,9 +421,12 @@ export const ProjectSamples = decision<{
  * What a project publishes, in a scenario
  * The declarations of the sample that chooses its parts: a goal, a decision, the actor who decides.
  */
-export const ChosenSamples = decision<{ goal: string; decision: string; actor: string }>({
+export const ChosenSamples = decision<{ goal: string; decision: string; actor: string; removed: { decision: string; gone: string; kept: string } }>({
   owner: "trame",
-  value: { goal: "product.NotesKept", decision: "product.KeptFor", actor: "product.Tester" },
+  value: {
+    goal: "product.NotesKept", decision: "product.KeptFor", actor: "product.Tester",
+    removed: { decision: "product.Keeping", gone: "archive", kept: "days" },
+  },
 })
 
 /**
@@ -448,6 +451,28 @@ export const PartsChosenPublished = scenario({
     const statement = JSON.stringify([DeclarationPart.statement])
     check(messages.onlyChosenPartsPublished(), r.status === exitStatus.success && parts(samples.goal) === statement && parts(samples.decision) === statement &&
       lock.published[samples.actor] === undefined)
+  },
+})
+
+/**
+ * A part of a value removed
+ * The sample's decision of how notes are kept says whether they go to an archive; a removal takes that part out (since
+ * g166): compiled, the value holds its days and no word of an archive.
+ */
+export const PartRemoved = scenario({
+  owner: "trame",
+  verifies: [Compiler],
+  env: Test,
+  deps: {
+    compiler: Compiler, processLog: ProcessLog, currentProcess: Process, clock: Clock, projects: ScenarioProjects, samples: ChosenSamples,
+    messages: ScenarioMessages,
+  },
+  body: ({ compiler, processLog, currentProcess, clock, projects, samples, messages }) => async (check) => {
+    processLog.enter(projects.chosen)
+    const c = await compiler.compileAt(await compiler.load(currentProcess.cwd()), clock.today())
+    const keeping = c.nodes.map((n) => c.graph.view(n)).find((v) => v.ref === samples.removed.decision)
+    const value = keeping?.field(DecisionField.value) as Record<string, unknown> | undefined
+    check(messages.partRemovedFromTheValue(samples.removed.gone), value !== undefined && !(samples.removed.gone in value) && samples.removed.kept in value)
   },
 })
 

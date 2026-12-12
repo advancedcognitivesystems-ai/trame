@@ -139,6 +139,17 @@ export function setPath(data: Record<string, unknown>, path: string, value: unkn
   cur[keys[keys.length - 1]] = value
 }
 
+/** Takes a part out of a value (since g166): the key at the path is gone; nothing changes where the path leads nowhere. */
+export function unsetPath(data: Record<string, unknown>, path: string): void {
+  const keys = path.split(".")
+  let cur: unknown = data
+  for (const k of keys.slice(0, -1)) {
+    if (!isPlain(cur)) return
+    cur = cur[k]
+  }
+  if (isPlain(cur)) delete cur[keys[keys.length - 1]]
+}
+
 export function cloneData<T>(v: T): T {
   if (Array.isArray(v)) return v.map(cloneData) as T
   if (isPlain(v)) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, cloneData(x)])) as T

@@ -26,8 +26,8 @@ flowchart TB
     n10["The next version<br/><small>Shipment</small>"]:::unknown
     n11["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n12["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n13["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
-    n14["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n13["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n14["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n15["What it states, published<br/><small>Obligation</small>"]:::neutral
     n16["The people of the repository<br/><small>Artefact</small>"]:::unknown
     n17["How a version is made<br/><small>Policy</small>"]:::neutral

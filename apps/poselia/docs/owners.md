@@ -7,8 +7,8 @@
 | A teacher who practises | 0 | 0 | 4 | 0 |
 | People who try it on a phone | 0 | 0 | 1 | 0 |
 | Who publishes Poselia | 0 | 0 | 1 | 0 |
-| claude | 0 | 0 | 0 | 2 |
-| ghalaax | 0 | 0 | 26 | 277 |
+| claude | 0 | 0 | 0 | 3 |
+| ghalaax | 0 | 0 | 27 | 277 |
 | trame | 0 | 0 | 1 | 1 |
 
 <a id="A teacher who practises"></a>
@@ -67,6 +67,7 @@ Nothing to decide or watch.
 
 | Node | Kind | State |
 |---|---|---|
+| [Merging no longer said in the settings](sdlc.md#MergeNoLongerSaid) | Removal | in force |
 | [D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia](sdlc.md#PreviewOnGitHubAmendment) | Amendment | in force |
 | [D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name](sdlc.md#PullRequestsOnGitHubAmendment) | Amendment | in force |
 
@@ -82,6 +83,7 @@ Nothing to decide or watch.
 | warning | `shipment-awaits` | To ship: The public environment, read is unknown | [The public environment, set](sdlc.md#EnvironmentSet) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia is unknown | [Into the main branch](sdlc.md#IntoMain) | ghalaax |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The machine has what Poselia needs](sdlc.md#MachineAsked) | ghalaax |  |
+| warning | `amendment-awaits-approval` | Awaits the approval of ghalaax, who answers for “How a pull request is checked on GitHub” | [Merging no longer said in the settings](sdlc.md#MergeNoLongerSaid) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia's page is unknown | [On the repository's site](sdlc.md#OnTheSite) | ghalaax |  |
 | warning | `shipment-not-preceded` | To ship: Poselia's page, shipped first by A public version as it is now | [On the repository's site](sdlc.md#OnTheSite) | ghalaax |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [Poselia's page](sdlc.md#PageFile) | ghalaax |  |

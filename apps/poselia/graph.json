@@ -4585,10 +4585,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "165",
+        "version": "166",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g165"
+        "at": "../../generations/g166"
       },
       "diagnostics": []
     },
@@ -5991,7 +5991,7 @@
       "id": "sdlc.AdrsServeTheProduct",
       "kind": "rule",
       "title": "Each decision of architecture serves the product",
-      "source": "src/sdlc.ts:778",
+      "source": "src/sdlc.ts:779",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6012,7 +6012,7 @@
       "id": "sdlc.AfterThePreview",
       "kind": "obligation",
       "title": "After the preview",
-      "source": "src/sdlc.ts:550",
+      "source": "src/sdlc.ts:551",
       "fields": {
         "owner": "ghalaax",
         "params": {
@@ -6028,7 +6028,7 @@
       "id": "sdlc.AfterThePublicVersion",
       "kind": "obligation",
       "title": "After the public version",
-      "source": "src/sdlc.ts:589",
+      "source": "src/sdlc.ts:590",
       "fields": {
         "owner": "ghalaax",
         "params": {
@@ -6044,7 +6044,7 @@
       "id": "sdlc.AllChecks",
       "kind": "obligation",
       "title": "The page is checked, by hand too",
-      "source": "src/sdlc.ts:481",
+      "source": "src/sdlc.ts:482",
       "fields": {
         "owner": "ghalaax",
         "params": {
@@ -6057,7 +6057,7 @@
       "id": "sdlc.ApprovedForThePublic",
       "kind": "check",
       "title": "Approved for the public",
-      "source": "src/sdlc.ts:413",
+      "source": "src/sdlc.ts:414",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6074,7 +6074,7 @@
       "id": "sdlc.BringingBackOnTheMachine",
       "kind": "binding",
       "title": "What a run on GitHub recorded, brought back",
-      "source": "src/sdlc.ts:799",
+      "source": "src/sdlc.ts:800",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6086,7 +6086,7 @@
       "id": "sdlc.CodeServesTheProduct",
       "kind": "rule",
       "title": "Code serves the product",
-      "source": "src/sdlc.ts:764",
+      "source": "src/sdlc.ts:765",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6118,7 +6118,7 @@
       "id": "sdlc.CodeVerified",
       "kind": "obligation",
       "title": "The code shown is verified",
-      "source": "src/sdlc.ts:449",
+      "source": "src/sdlc.ts:450",
       "fields": {
         "owner": "ghalaax",
         "params": {
@@ -6135,7 +6135,7 @@
       "id": "sdlc.CodeVerifiedSaid",
       "kind": "obligation",
       "title": "The code shown is verified, a gap said",
-      "source": "src/sdlc.ts:440",
+      "source": "src/sdlc.ts:441",
       "fields": {
         "owner": "ghalaax",
         "params": {
@@ -6152,7 +6152,7 @@
       "id": "sdlc.ContentReviewed",
       "kind": "review",
       "title": "The content, reviewed",
-      "source": "src/sdlc.ts:433",
+      "source": "src/sdlc.ts:434",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax"
@@ -6168,7 +6168,7 @@
       "id": "sdlc.ContentSeen",
       "kind": "obligation",
       "title": "The content is reviewed by a teacher",
-      "source": "src/sdlc.ts:469",
+      "source": "src/sdlc.ts:470",
       "fields": {
         "owner": "ghalaax",
         "gaps": "error"
@@ -6179,7 +6179,7 @@
       "id": "sdlc.DecisionsApplied",
       "kind": "obligation",
       "title": "The decisions hold",
-      "source": "src/sdlc.ts:463",
+      "source": "src/sdlc.ts:464",
       "fields": {
         "owner": "ghalaax"
       },
@@ -6189,7 +6189,7 @@
       "id": "sdlc.EnvironmentChecks",
       "kind": "catalog",
       "title": "What the environment's scenario checks",
-      "source": "src/sdlc.ts:292",
+      "source": "src/sdlc.ts:293",
       "fields": {
         "owner": "ghalaax",
         "messages": "(function)"
@@ -6200,7 +6200,7 @@
       "id": "sdlc.EnvironmentDecided",
       "kind": "function",
       "title": "The environment, as decided",
-      "source": "src/sdlc.ts:306",
+      "source": "src/sdlc.ts:307",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6217,7 +6217,7 @@
       "id": "sdlc.EnvironmentEdgeChecks",
       "kind": "catalog",
       "title": "What the scenarios of the public environment check at the edges",
-      "source": "src/sdlc.ts:906",
+      "source": "src/sdlc.ts:907",
       "fields": {
         "owner": "ghalaax",
         "messages": "(function)"
@@ -6228,7 +6228,7 @@
       "id": "sdlc.EnvironmentEdges",
       "kind": "decision",
       "title": "What GitHub does at the edges, in the scenarios",
-      "source": "src/sdlc.ts:898",
+      "source": "src/sdlc.ts:899",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -6245,7 +6245,7 @@
       "id": "sdlc.EnvironmentSet",
       "kind": "shipment",
       "title": "The public environment, set",
-      "source": "src/sdlc.ts:520",
+      "source": "src/sdlc.ts:521",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6285,7 +6285,7 @@
       "id": "sdlc.EnvironmentWords",
       "kind": "catalog",
       "title": "What the environment's programs say",
-      "source": "src/sdlc.ts:279",
+      "source": "src/sdlc.ts:280",
       "fields": {
         "owner": "ghalaax",
         "messages": "(function)"
@@ -6296,7 +6296,7 @@
       "id": "sdlc.IntoMain",
       "kind": "shipment",
       "title": "Into the main branch",
-      "source": "src/sdlc.ts:688",
+      "source": "src/sdlc.ts:689",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6501,6 +6501,7 @@
           "sdlc.MachineAskedFirst",
           "sdlc.MergedByPeopleWhenTheyDecided",
           "sdlc.MergeMode",
+          "sdlc.MergeNoLongerSaid",
           "sdlc.OnAPhone",
           "sdlc.OnTheMachine",
           "sdlc.OnTheSite",
@@ -6597,7 +6598,7 @@
       "id": "sdlc.KeptMigrates",
       "kind": "obligation",
       "title": "What the device keeps, migrated",
-      "source": "src/sdlc.ts:500",
+      "source": "src/sdlc.ts:501",
       "fields": {
         "owner": "ghalaax",
         "gaps": "error"
@@ -6608,7 +6609,7 @@
       "id": "sdlc.Machine",
       "kind": "environment",
       "title": "A machine",
-      "source": "src/sdlc.ts:86",
+      "source": "src/sdlc.ts:87",
       "fields": {
         "owner": "ghalaax"
       },
@@ -6618,7 +6619,7 @@
       "id": "sdlc.MachineAsked",
       "kind": "check",
       "title": "The machine has what Poselia needs",
-      "source": "src/sdlc.ts:171",
+      "source": "src/sdlc.ts:172",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6635,7 +6636,7 @@
       "id": "sdlc.MachineAskedFirst",
       "kind": "adr",
       "title": "The machine is asked first",
-      "source": "src/sdlc.ts:848",
+      "source": "src/sdlc.ts:849",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6651,7 +6652,7 @@
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
-      "source": "src/sdlc.ts:720",
+      "source": "src/sdlc.ts:721",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6668,17 +6669,33 @@
       "id": "sdlc.MergeMode",
       "kind": "policy",
       "title": "How a change merges",
-      "source": "src/sdlc.ts:682",
+      "source": "src/sdlc.ts:683",
       "fields": {
         "owner": "ghalaax"
       },
       "diagnostics": []
     },
     {
+      "id": "sdlc.MergeNoLongerSaid",
+      "kind": "removal",
+      "title": "Merging no longer said in the settings",
+      "source": "src/sdlc.ts:1027",
+      "fields": {
+        "owner": "claude",
+        "why": "How a pull request merges is a strategy of std's port Merging since std 0.44.0; nothing reads this word any more",
+        "path": "value.pullRequest.merge",
+        "from": "2026-12-12"
+      },
+      "active": true,
+      "diagnostics": [
+        "warning: Awaits the approval of ghalaax, who answers for “How a pull request is checked on GitHub”"
+      ]
+    },
+    {
       "id": "sdlc.OnAPhone",
       "kind": "check",
       "title": "On a phone",
-      "source": "src/sdlc.ts:395",
+      "source": "src/sdlc.ts:396",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6697,7 +6714,7 @@
       "id": "sdlc.OnTheMachine",
       "kind": "binding",
       "title": "On the machine",
-      "source": "src/sdlc.ts:105",
+      "source": "src/sdlc.ts:106",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6709,7 +6726,7 @@
       "id": "sdlc.OnTheSite",
       "kind": "shipment",
       "title": "On the repository's site",
-      "source": "src/sdlc.ts:608",
+      "source": "src/sdlc.ts:609",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6855,7 +6872,7 @@
       "id": "sdlc.OpeningThePage",
       "kind": "scenario",
       "title": "The page is opened as a person would",
-      "source": "src/sdlc.ts:921",
+      "source": "src/sdlc.ts:922",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6899,7 +6916,7 @@
       "id": "sdlc.OpenThePage",
       "kind": "entry",
       "title": "Open the page",
-      "source": "src/sdlc.ts:245",
+      "source": "src/sdlc.ts:246",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6929,7 +6946,7 @@
       "id": "sdlc.OurBringingBack",
       "kind": "function",
       "title": "Where Poselia's runs are brought back from",
-      "source": "src/sdlc.ts:788",
+      "source": "src/sdlc.ts:789",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6944,7 +6961,7 @@
       "id": "sdlc.OurMachines",
       "kind": "decision",
       "title": "The machines Poselia is shipped from",
-      "source": "src/sdlc.ts:132",
+      "source": "src/sdlc.ts:133",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -6965,7 +6982,7 @@
       "id": "sdlc.OurMachineSettings",
       "kind": "function",
       "title": "What the machine runs, for Poselia",
-      "source": "src/sdlc.ts:145",
+      "source": "src/sdlc.ts:146",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6980,7 +6997,7 @@
       "id": "sdlc.OurWayOfMerging",
       "kind": "binding",
       "title": "Merged once it holds, unless people decided",
-      "source": "src/sdlc.ts:714",
+      "source": "src/sdlc.ts:715",
       "status": "held",
       "fields": {
         "owner": "ghalaax"
@@ -6991,7 +7008,7 @@
       "id": "sdlc.PackagesSafe",
       "kind": "obligation",
       "title": "The packages are safe",
-      "source": "src/sdlc.ts:493",
+      "source": "src/sdlc.ts:494",
       "fields": {
         "owner": "ghalaax"
       },
@@ -7001,7 +7018,7 @@
       "id": "sdlc.PageFile",
       "kind": "artifact",
       "title": "Poselia's page",
-      "source": "src/sdlc.ts:180",
+      "source": "src/sdlc.ts:181",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -7019,7 +7036,7 @@
       "id": "sdlc.PageOpening",
       "kind": "decision",
       "title": "How the page is opened",
-      "source": "src/sdlc.ts:197",
+      "source": "src/sdlc.ts:198",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -7033,7 +7050,7 @@
       "id": "sdlc.PageOpens",
       "kind": "check",
       "title": "The page opens",
-      "source": "src/sdlc.ts:384",
+      "source": "src/sdlc.ts:385",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax"
@@ -7049,7 +7066,7 @@
       "id": "sdlc.PageSelectors",
       "kind": "function",
       "title": "What the page is asked",
-      "source": "src/sdlc.ts:204",
+      "source": "src/sdlc.ts:205",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -7068,7 +7085,7 @@
       "id": "sdlc.PhoneTesters",
       "kind": "role",
       "title": "People who try it on a phone",
-      "source": "src/sdlc.ts:62",
+      "source": "src/sdlc.ts:63",
       "fields": {
         "owner": "ghalaax",
         "people": [
@@ -7081,7 +7098,7 @@
       "id": "sdlc.PlaceThePage",
       "kind": "entry",
       "title": "Place the page",
-      "source": "src/sdlc.ts:366",
+      "source": "src/sdlc.ts:367",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -7104,7 +7121,7 @@
       "id": "sdlc.PlacingThePage",
       "kind": "scenario",
       "title": "The page is placed where it is served",
-      "source": "src/sdlc.ts:989",
+      "source": "src/sdlc.ts:990",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -7136,7 +7153,7 @@
       "id": "sdlc.PoseliaRepository",
       "kind": "decision",
       "title": "Poselia's repository",
-      "source": "src/sdlc.ts:262",
+      "source": "src/sdlc.ts:263",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -7149,7 +7166,7 @@
       "id": "sdlc.PoseliaSdlc",
       "kind": "component",
       "title": "Poselia's SDLC",
-      "source": "src/sdlc.ts:92",
+      "source": "src/sdlc.ts:93",
       "fields": {
         "owner": "ghalaax",
         "language": "typescript",
@@ -7163,7 +7180,7 @@
       "id": "sdlc.Preview",
       "kind": "shipment",
       "title": "A preview",
-      "source": "src/sdlc.ts:535",
+      "source": "src/sdlc.ts:536",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -7390,7 +7407,7 @@
       "id": "sdlc.PreviewMode",
       "kind": "policy",
       "title": "The way of a preview",
-      "source": "src/sdlc.ts:507",
+      "source": "src/sdlc.ts:508",
       "fields": {
         "owner": "ghalaax"
       },
@@ -7400,7 +7417,7 @@
       "id": "sdlc.PreviewOnGitHub",
       "kind": "decision",
       "title": "When the preview runs on GitHub, and what it keeps there",
-      "source": "src/sdlc.ts:623",
+      "source": "src/sdlc.ts:624",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -7453,7 +7470,7 @@
       "id": "sdlc.PreviewOnGitHubAmendment",
       "kind": "amendment",
       "title": "D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia",
-      "source": "src/sdlc.ts:1006",
+      "source": "src/sdlc.ts:1007",
       "fields": {
         "owner": "claude",
         "why": "D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia",
@@ -7481,7 +7498,7 @@
       "id": "sdlc.PreviewScript",
       "kind": "artifact",
       "title": "The preview's script",
-      "source": "src/sdlc.ts:657",
+      "source": "src/sdlc.ts:658",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -7498,7 +7515,7 @@
       "id": "sdlc.PreviewWorkflow",
       "kind": "artifact",
       "title": "The preview's workflow",
-      "source": "src/sdlc.ts:641",
+      "source": "src/sdlc.ts:642",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -7515,7 +7532,7 @@
       "id": "sdlc.ProductServed",
       "kind": "obligation",
       "title": "The product holds",
-      "source": "src/sdlc.ts:457",
+      "source": "src/sdlc.ts:458",
       "fields": {
         "owner": "ghalaax"
       },
@@ -7525,7 +7542,7 @@
       "id": "sdlc.ProgramChecks",
       "kind": "obligation",
       "title": "The page is checked by programs",
-      "source": "src/sdlc.ts:475",
+      "source": "src/sdlc.ts:476",
       "fields": {
         "owner": "ghalaax",
         "params": {
@@ -7538,7 +7555,7 @@
       "id": "sdlc.PublicEnvironment",
       "kind": "decision",
       "title": "Where the public version is shipped from on GitHub",
-      "source": "src/sdlc.ts:269",
+      "source": "src/sdlc.ts:270",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -7555,7 +7572,7 @@
       "id": "sdlc.PublicEnvironmentRead",
       "kind": "check",
       "title": "The public environment, read",
-      "source": "src/sdlc.ts:427",
+      "source": "src/sdlc.ts:428",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax"
@@ -7571,7 +7588,7 @@
       "id": "sdlc.PublicMode",
       "kind": "policy",
       "title": "The way of a public version",
-      "source": "src/sdlc.ts:564",
+      "source": "src/sdlc.ts:565",
       "fields": {
         "owner": "ghalaax"
       },
@@ -7581,7 +7598,7 @@
       "id": "sdlc.PublicVersion",
       "kind": "shipment",
       "title": "A public version",
-      "source": "src/sdlc.ts:575",
+      "source": "src/sdlc.ts:576",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -8020,7 +8037,7 @@
       "id": "sdlc.PublishedBeforeMerging",
       "kind": "obligation",
       "title": "What people decided, published",
-      "source": "src/sdlc.ts:676",
+      "source": "src/sdlc.ts:677",
       "fields": {
         "owner": "ghalaax",
         "gaps": "error"
@@ -8031,7 +8048,7 @@
       "id": "sdlc.Publishers",
       "kind": "role",
       "title": "Who publishes Poselia",
-      "source": "src/sdlc.ts:69",
+      "source": "src/sdlc.ts:70",
       "fields": {
         "owner": "ghalaax",
         "people": [
@@ -8051,7 +8068,7 @@
       "id": "sdlc.PullRequestsOnGitHub",
       "kind": "decision",
       "title": "How a pull request is checked on GitHub",
-      "source": "src/sdlc.ts:696",
+      "source": "src/sdlc.ts:697",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -8067,8 +8084,7 @@
             "days": 30
           },
           "pullRequest": {
-            "review": true,
-            "merge": "onceItHoldsUnlessDecided"
+            "review": true
           },
           "runner": "github-actions"
         },
@@ -8078,6 +8094,12 @@
         }
       },
       "amendedBy": [
+        {
+          "by": "sdlc.MergeNoLongerSaid",
+          "paths": [
+            "value.pullRequest.merge"
+          ]
+        },
         {
           "by": "sdlc.PullRequestsOnGitHubAmendment",
           "paths": [
@@ -8091,7 +8113,7 @@
       "id": "sdlc.PullRequestsOnGitHubAmendment",
       "kind": "amendment",
       "title": "D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name",
-      "source": "src/sdlc.ts:1019",
+      "source": "src/sdlc.ts:1020",
       "fields": {
         "owner": "claude",
         "why": "D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name",
@@ -8111,7 +8133,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:738",
+      "source": "src/sdlc.ts:739",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -8128,7 +8150,7 @@
       "id": "sdlc.ReadThePublicEnvironment",
       "kind": "entry",
       "title": "Read the public environment",
-      "source": "src/sdlc.ts:321",
+      "source": "src/sdlc.ts:322",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -8152,7 +8174,7 @@
       "id": "sdlc.RulesHeld",
       "kind": "obligation",
       "title": "The rules of the app hold",
-      "source": "src/sdlc.ts:487",
+      "source": "src/sdlc.ts:488",
       "fields": {
         "owner": "ghalaax"
       },
@@ -8162,7 +8184,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:753",
+      "source": "src/sdlc.ts:754",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -8184,7 +8206,7 @@
       "id": "sdlc.RunsComeBack",
       "kind": "adr",
       "title": "The evidence of a run on GitHub comes back",
-      "source": "src/sdlc.ts:812",
+      "source": "src/sdlc.ts:813",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -8200,7 +8222,7 @@
       "id": "sdlc.SdlcChecks",
       "kind": "catalog",
       "title": "What the scenarios of the SDLC check",
-      "source": "src/sdlc.ts:869",
+      "source": "src/sdlc.ts:870",
       "fields": {
         "owner": "ghalaax",
         "messages": "(function)"
@@ -8211,7 +8233,7 @@
       "id": "sdlc.SdlcEdgeChecks",
       "kind": "catalog",
       "title": "What the scenarios of the SDLC check at the edges",
-      "source": "src/sdlc.ts:884",
+      "source": "src/sdlc.ts:885",
       "fields": {
         "owner": "ghalaax",
         "messages": "(function)"
@@ -8222,7 +8244,7 @@
       "id": "sdlc.SdlcInMemory",
       "kind": "binding",
       "title": "The SDLC in memory",
-      "source": "src/sdlc.ts:118",
+      "source": "src/sdlc.ts:119",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -8234,7 +8256,7 @@
       "id": "sdlc.SdlcInTheGraph",
       "kind": "adr",
       "title": "The SDLC is in the graph",
-      "source": "src/sdlc.ts:827",
+      "source": "src/sdlc.ts:828",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -8251,7 +8273,7 @@
       "id": "sdlc.SdlcScenarioData",
       "kind": "decision",
       "title": "What the scenarios of the SDLC write",
-      "source": "src/sdlc.ts:861",
+      "source": "src/sdlc.ts:862",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -8265,7 +8287,7 @@
       "id": "sdlc.SdlcWords",
       "kind": "catalog",
       "title": "What the programs of the SDLC say",
-      "source": "src/sdlc.ts:224",
+      "source": "src/sdlc.ts:225",
       "fields": {
         "owner": "ghalaax",
         "messages": "(function)"
@@ -8276,7 +8298,7 @@
       "id": "sdlc.ServedPage",
       "kind": "decision",
       "title": "Where the page is served",
-      "source": "src/sdlc.ts:186",
+      "source": "src/sdlc.ts:187",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -8292,7 +8314,7 @@
       "id": "sdlc.SetThePublicEnvironment",
       "kind": "entry",
       "title": "Set the public environment",
-      "source": "src/sdlc.ts:344",
+      "source": "src/sdlc.ts:345",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -8316,7 +8338,7 @@
       "id": "sdlc.SettingMode",
       "kind": "policy",
       "title": "The way of a setting",
-      "source": "src/sdlc.ts:513",
+      "source": "src/sdlc.ts:514",
       "fields": {
         "owner": "ghalaax"
       },
@@ -8326,7 +8348,7 @@
       "id": "sdlc.SettingThePublicEnvironment",
       "kind": "scenario",
       "title": "The public environment is set as decided",
-      "source": "src/sdlc.ts:958",
+      "source": "src/sdlc.ts:959",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -8375,7 +8397,7 @@
       "id": "sdlc.SiteMode",
       "kind": "policy",
       "title": "The way of the site",
-      "source": "src/sdlc.ts:601",
+      "source": "src/sdlc.ts:602",
       "fields": {
         "owner": "ghalaax"
       },
@@ -8385,7 +8407,7 @@
       "id": "sdlc.Teachers",
       "kind": "role",
       "title": "A teacher who practises",
-      "source": "src/sdlc.ts:80",
+      "source": "src/sdlc.ts:81",
       "fields": {
         "owner": "ghalaax",
         "people": [],
@@ -8399,7 +8421,7 @@
       "id": "sdlc.ThePoseliaApp",
       "kind": "artifact",
       "title": "Poselia",
-      "source": "src/sdlc.ts:669",
+      "source": "src/sdlc.ts:670",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -8408,7 +8430,7 @@
       },
       "result": {
         "path": "src",
-        "code": "6974c3f8"
+        "code": "d3ff965d"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -8418,7 +8440,7 @@
       "id": "sdlc.WhatTheMachineMustHave",
       "kind": "binding",
       "title": "What the machine must have",
-      "source": "src/sdlc.ts:157",
+      "source": "src/sdlc.ts:158",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -12413,6 +12435,11 @@
       "from": "sdlc.MergeMode",
       "to": "sdlc.PublishedBeforeMerging",
       "kind": "obligations"
+    },
+    {
+      "from": "sdlc.MergeNoLongerSaid",
+      "to": "sdlc.PullRequestsOnGitHub",
+      "kind": "removes"
     },
     {
       "from": "sdlc.OnAPhone",

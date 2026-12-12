@@ -95,7 +95,7 @@ The workflow that checks a pull request on GitHub, written from the pipeline of 
 - Path: `../.github/workflows/std-pull-request.yml`
 - Media type: `application/yaml`
 
-Built 11 December 2026 by claude, fingerprint `3d09d233f4465885d57867c9386637f158d2accf0b610d0ec0dafe86fdc4e958`.
+Built 12 December 2026 by claude, fingerprint `3d09d233f4465885d57867c9386637f158d2accf0b610d0ec0dafe86fdc4e958`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 19 November 2026, fingerprint `822da0f07b6f23d43a3f7567285ff69d3934c9fe04db4e84df4ed9e9d8459667`.
 
@@ -136,6 +136,8 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 9 December 2026, f
 Shipped by [The files that run it elsewhere](#RunnersWritten) 10 December 2026, fingerprint `3d09d233f4465885d57867c9386637f158d2accf0b610d0ec0dafe86fdc4e958`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 11 December 2026, fingerprint `3d09d233f4465885d57867c9386637f158d2accf0b610d0ec0dafe86fdc4e958`.
+
+Shipped by [The files that run it elsewhere](#RunnersWritten) 12 December 2026, fingerprint `3d09d233f4465885d57867c9386637f158d2accf0b610d0ec0dafe86fdc4e958`.
 
 - Owner: trame
 - Produced by: [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow)
@@ -327,7 +329,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 11 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-11-8d546772.json`.
+Shipped 12 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-12-9e3356e7.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

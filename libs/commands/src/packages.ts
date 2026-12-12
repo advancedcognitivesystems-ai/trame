@@ -10,7 +10,7 @@ import { WrittenOnce } from "./product"
  * The language the library is written in, at the generation the repository runs, by its path: the one whose engine
  * gives the API std's ports of the engine read (g124).
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "165", joins: "language", at: "../../generations/g165", serves: [WrittenOnce] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "166", joins: "language", at: "../../generations/g166", serves: [WrittenOnce] })
 
 /**
  * std

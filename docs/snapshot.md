@@ -393,7 +393,7 @@ export default () => limit, module: ./limits }, global: { code: export default (
 Decision · `ChosenSamples`
 
 - Decided by: trame
-- Value: { goal: product.NotesKept, decision: product.KeptFor, actor: product.Tester }
+- Value: { goal: product.NotesKept, decision: product.KeptFor, actor: product.Tester, removed: { decision: product.Keeping, gone: archive, kept: days } }
 
 ### Who a measure is recorded for
 
@@ -731,6 +731,16 @@ Scenario · `PageDelivered` · **held**
 - Verifies: Deliver, The names a bundle is led by
 - In: Test
 - Depends on: Deliver, Process log, Write log, The projects of the repository the scenarios enter, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios
+
+### A part of a value removed
+
+Scenario · `PartRemoved` · **held**
+
+- Owner: trame
+- Parameters: { compiler: engine.Compiler, processLog: architecture.ProcessLog, currentProcess: architecture.Process, clock: architecture.Clock, projects: command-scenarios.ScenarioProjects, samples: command-scenarios.ChosenSamples, messages: messages.ScenarioMessages }
+- Verifies: Compiler
+- In: Test
+- Depends on: Compiler, Process log, Process, Clock, The projects of the repository the scenarios enter, What a project publishes, in a scenario, Messages of the scenarios
 
 ### Only the parts a project chooses are published
 
@@ -3310,6 +3320,17 @@ Architecture decision · `PublicationChosen` · **held**
 - Serves: A single source of truth
 - Applied by: Compiler, Lock, Publish
 
+### A part of a value is removed by a removal
+
+Architecture decision · `RemovedByARemoval` · **held**
+
+- Decided by: trame
+- Context: A published value keeps a part nothing reads any more: the example's and Poselia's settings of their workflow still say a word of merging, which the way of merging, now a strategy of std, made useless. An amendment can only set a part to another value, a repeal only take the whole decision out; changing the declaration is an error of trame.lock.
+- Consequences: A kind of its own, removal: removal(target, "value.pullRequest.merge", { owner, why, from, until }) claims the part at its path, and the engine takes it out of the value (the key gone, not set to a mark) while the removal is in force. Two removals of the same part are a duplicate; a removal and an amendment of overlapping parts are contested, for the target's owner to settle. A removal is a record, published whole; the target's owner approves it, as an amendment. A path that leads to nothing, or to the whole node, is an error of its owner.
+- Rejected: Composing: a mark in an amendment's patch (removed, typed only on an optional key), one kind would then say two things, a new value and none, and its rules (the value's type, the same value twice, what its end leaves) would each need an exception; An amendment that rewrites the whole object around the part, it would carry again every value it does not change, and contest every other amendment of that object
+- Serves: A single source of truth
+- Applied by: Compiler
+
 ### A rule's cases are measured
 
 Architecture decision · `RulesCasesMeasured` · **held**
@@ -4568,6 +4589,20 @@ Release · `G165`
 - Language archived: 8bfb7013379fbe61
 - Releases: Trame on the command line
 - Assembled by: Generation 164
+
+### Generation 166
+
+Release · `G166`
+
+- Released by: trame
+- Version: g166
+- Released on: 2026-12-12
+- What changes: A removal takes a part out of a published value (kind removal, ADR RemovedByARemoval): the engine takes the key out while it is in force
+- Fingerprint: 2dafcd5bbe5ef565
+- Language: shared
+- Language archived: 72cbd8298b13c3d2
+- Releases: Trame on the command line
+- Assembled by: Generation 165
 
 ### Generation 17
 
@@ -6600,7 +6635,7 @@ Artefact · `GraphPage` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -6617,7 +6652,7 @@ Artefact · `SiteFiles` · **unknown**
 
 ### The site's workflow
 
-Artefact · `SiteWorkflow` · **held**
+Artefact · `SiteWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-site.yml
@@ -6736,7 +6771,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository

@@ -9,6 +9,7 @@ import { artifact } from "#trame/kinds/artifact"
 import { check } from "#trame/kinds/check"
 import { obligation } from "#trame/kinds/obligation"
 import { policy } from "#trame/kinds/policy"
+import { removal } from "#trame/kinds/removal"
 import { shipment } from "#trame/kinds/shipment"
 import { Verified, Served, Applied, Checked, Ruled, Safe, Identified, Published } from "#judgment/obligations"
 import { Migrated } from "#data/obligations"
@@ -515,3 +516,14 @@ export const PullRequestsOpened = binding({
  * D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name
  */
 export const PullRequestsOnGitHubAmendment = amend(PullRequestsOnGitHub, { value: { runner: "github-actions" } }, { owner: "claude", why: "D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name", from: "2026-12-05" })
+
+/**
+ * Merging no longer said in the settings
+ * Whether GitHub merges is the project's way of merging, std's strategy MergedUnlessDecided chosen by its binding (std
+ * 0.44.0): the word the settings still said of it is read by nothing, and leaves them (g166).
+ */
+export const MergeNoLongerSaid = removal(PullRequestsOnGitHub, "value.pullRequest.merge", {
+  owner: "claude",
+  why: "How a pull request merges is a strategy of std's port Merging since std 0.44.0; nothing reads this word any more",
+  from: "2026-12-12",
+})
