@@ -1,0 +1,46 @@
+{
+  "published": {
+    "github.GitHubActions": {
+      "statement": "e18c98b5",
+      "constants": "038c10f3",
+      "source": "c05d5228",
+      "url": "74c48da3"
+    },
+    "github.PagesActions": {
+      "statement": "111cbf68",
+      "rejected": "629e6019"
+    },
+    "github.PinnedActions": {
+      "statement": "cb14ad23",
+      "rejected": "b0cc6d99"
+    },
+    "npm.Npm": {
+      "statement": "055603dc",
+      "constants": "46941a52",
+      "source": "ea3af55b",
+      "url": "11e450ff"
+    },
+    "product.OneWriterPerPlace": {
+      "statement": "923ce2d8"
+    },
+    "product.RunsElsewhere": {
+      "statement": "39cb394a"
+    },
+    "sdlc.MergedByPeopleWhenTheyDecided": {
+      "statement": "a4ca42de",
+      "context": "abc042af",
+      "consequences": "7100bb90",
+      "rejected": "b7f95ecd"
+    },
+    "sdlc.PullRequestsOnGitHub": {
+      "statement": "0d3a5ff2",
+      "rejected": "20a27e26"
+    },
+    "taken.TakenFromTheLibraries": {
+      "statement": "6056c3db",
+      "context": "0eccf6bb",
+      "consequences": "5f9816a4",
+      "rejected": "6a09e667"
+    }
+  }
+}

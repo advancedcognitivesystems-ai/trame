@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 11 December 2026, ordered by distance to the goals.*
+*The graph in force on 12 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -105,15 +105,16 @@ flowchart TB
     n85["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n86["Its requirements held<br/><small>Obligation</small>"]:::neutral
     n87["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n88["The commands of every project<br/><small>Artefact</small>"]:::unknown
-    n89["How a version is made<br/><small>Policy</small>"]:::neutral
+    n88["What it states, published<br/><small>Obligation</small>"]:::neutral
+    n89["The commands of every project<br/><small>Artefact</small>"]:::unknown
+    n90["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Commands · What it takes"]
-    n90["Browser<br/><small>Environment</small>"]:::neutral
-    n91["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n92["Local<br/><small>Environment</small>"]:::neutral
-    n93["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n94["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n91["Browser<br/><small>Environment</small>"]:::neutral
+    n92["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n93["Local<br/><small>Environment</small>"]:::neutral
+    n94["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n95["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   end
   n0 -->|Serves| n27
   n0 -->|Part of| n2
@@ -330,33 +331,35 @@ flowchart TB
   n79 -->|Serves| n27
   n80 -->|Serves| n27
   n80 -->|Applied by| n82
-  n81 -->|Ships| n88
-  n81 -->|Follows the policy| n89
-  n82 -->|In| n92
+  n81 -->|Ships| n89
+  n81 -->|Follows the policy| n90
+  n82 -->|In| n93
   n83 -->|Serves| n27
   n85 -->|Runs elsewhere| n81
   n85 -->|Its writer's settings| n84
   n86 -->|Serves| n27
   n87 -->|Ships| n85
-  n89 -->|Its obligations| n78
-  n89 -->|Its obligations| n86
-  n89 -->|Its obligations| n79
-  n89 -->|Its obligations| n83
-  n89 -->|Its obligations| n77
-  n91 -->|Chooses| n12
-  n91 -->|Chooses| n0
-  n91 -->|Chooses| n15
-  n91 -->|Chooses| n16
-  n91 -->|Chooses| n10
-  n91 -->|Chooses| n8
-  n91 -->|Chooses| n5
-  n91 -->|Chooses| n4
-  n91 -->|Takes| n19
-  n91 -->|In| n92
-  n93 -->|In| n90
-  n94 -->|Serves| n27
-  n94 -->|Applied by| n91
-  n94 -->|Applied by| n93
+  n88 -->|Serves| n27
+  n90 -->|Its obligations| n78
+  n90 -->|Its obligations| n86
+  n90 -->|Its obligations| n79
+  n90 -->|Its obligations| n83
+  n90 -->|Its obligations| n77
+  n90 -->|Its obligations| n88
+  n92 -->|Chooses| n12
+  n92 -->|Chooses| n0
+  n92 -->|Chooses| n15
+  n92 -->|Chooses| n16
+  n92 -->|Chooses| n10
+  n92 -->|Chooses| n8
+  n92 -->|Chooses| n5
+  n92 -->|Chooses| n4
+  n92 -->|Takes| n19
+  n92 -->|In| n93
+  n94 -->|In| n91
+  n95 -->|Serves| n27
+  n95 -->|Applied by| n92
+  n95 -->|Applied by| n94
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

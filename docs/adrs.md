@@ -1,6 +1,6 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 11 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 12 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
 > **59 architecture decisions, 52 held by the nodes that apply them**
 
@@ -72,7 +72,7 @@
 
 ### Every branch is classed by what decides it
 
-`EveryBranchClassed` · `src/branches.ts:100` · status: **held**
+`EveryBranchClassed` · `src/branches.ts:100` · status: **held** · published
 
 The engine reads what decides each branch of the product's code, refuses a strategy hidden in a body, and catalogues the rest.
 
@@ -94,7 +94,7 @@ Consequences: Every body owes the check of branches: TypeScript's analysis reads
 
 ### The scenarios run each branch both ways
 
-`BranchesRunBothWays` · `src/branches.ts:145` · status: **held**
+`BranchesRunBothWays` · `src/branches.ts:145` · status: **held** · published
 
 What each scenario runs is measured while it plays, alone, and kept with its run; a branch of a class the project asks it of, in code a scenario verifies, that the scenarios run one way only warns its owner.
 
@@ -117,7 +117,7 @@ Consequences: Every branch records where the code reaches it and where each of i
 
 ### Trame's page, assembled
 
-`OurPageAssembled` · `src/browser.ts:30` · status: **held**
+`OurPageAssembled` · `src/browser.ts:30` · status: **held** · published
 
 Trame assembles the library's page for its environment Browser, as the command line for a machine.
 
@@ -140,7 +140,7 @@ Consequences: Trame's environment Browser chooses the library's realizations; th
 
 ### What the scenarios run is measured on demand, and kept as evidence
 
-`MeasureAsEvidence` · `src/commands.ts:324` · status: **held**
+`MeasureAsEvidence` · `src/commands.ts:324` · status: **held** · published
 
 A build counts nothing; a measure is made when asked, in a process of its own, and recorded as sealed evidence that every build reads while it speaks of the code as it is.
 
@@ -165,7 +165,7 @@ Consequences: A build counts nothing, as before g156. The engine's API measures 
 
 ### The punctuation is the language's
 
-`PunctuationOfTheLanguage` · `src/documents.ts:34` · status: **held**
+`PunctuationOfTheLanguage` · `src/documents.ts:34` · status: **held** · published
 
 The marks between the parts of a line are written in the decided language, with its tag; the renderers, the page, the kinds and the views receive those of the language decided.
 
@@ -189,7 +189,7 @@ Consequences: libs/documents' decision of the language the documents are written
 
 ### The language receives the graph's values
 
-`TheLanguageReceivesTheGraph` · `src/engine.ts:366` · status: **held**
+`TheLanguageReceivesTheGraph` · `src/engine.ts:366` · status: **held** · published
 
 The kinds and the views are files, not nodes: what they write is given to them by the engine, from the graph.
 
@@ -210,7 +210,7 @@ Consequences: The engine gives them the graph's values through the graph they re
 
 ### The laws are requirements
 
-`LawsAreRequirements` · `src/engine.ts:384` · status: **held**
+`LawsAreRequirements` · `src/engine.ts:384` · status: **held** · published
 
 Each law of the kinds and the views is a requirement of the module laws: a pure rule, with its acceptance criteria. The functions "Laws" and "Views" observe a kind on nodes drawn at random, or a view on the graph, and ask the rule whether what they saw keeps the law; they phrase what breaks it.
 
@@ -233,7 +233,7 @@ Consequences: A law reads in the graph as a requirement, refines the goal it ser
 
 ### What a writer writes is read back before it is written
 
-`ReadBackWhatIsWritten` · `src/languages.ts:47` · status: **held**
+`ReadBackWhatIsWritten` · `src/languages.ts:47` · status: **held** · published
 
 A program or a call of modules that Trame writes is read in its language: it must follow the grammar, and the values written in it must come back, in their order. The page is read back too, in HTML, and its style in CSS: they must follow the grammar.
 
@@ -255,7 +255,7 @@ Consequences: Each language has its module (how Trame reads it, what Trame write
 
 ### A catalog counts in its language
 
-`CountsInTheLanguage` · `src/messages.ts:963` · status: **held**
+`CountsInTheLanguage` · `src/messages.ts:963` · status: **held** · published
 
 A count and its noun follow the plural rules of the language the catalog is written in, with the forms the catalog writes for each category; nothing below the catalogs presumes a language.
 
@@ -278,7 +278,7 @@ Consequences: A catalog that counts receives the decided language and counts by 
 
 ### The page is the library's
 
-`ThePageIsTheLibrarys` · `src/page.ts:58` · status: **held**
+`ThePageIsTheLibrarys` · `src/page.ts:58` · status: **held** · published
 
 Trame's page moved into libs/documents (documents 0.5.0), with its program; the engine bundles the program and gives Page what it reads with.
 
@@ -301,7 +301,7 @@ Consequences: Page and the page's program are libs/documents'; the engine assemb
 
 ### The sources of the origins are chosen
 
-`OriginsChosen` · `src/platform.ts:703` · status: **held**
+`OriginsChosen` · `src/platform.ts:703` · status: **held** · published
 
 Where a package comes from is a strategy per origin, chosen with the others: never named by what dispatches to it.
 
@@ -322,7 +322,7 @@ Consequences: Each strategy answers for its origin (a word of std's PackageOrigi
 
 ### What the scenarios run is measured by V8
 
-`MeasuredByV8OnTheMachine` · `src/platform.ts:753` · status: **held**
+`MeasuredByV8OnTheMachine` · `src/platform.ts:753` · status: **held** · published
 
 Node.js's inspector counts each block of the code as it runs; a measure inside another leaves it whole.
 
@@ -345,7 +345,7 @@ Consequences: The engine measures with V8 (MeasuredByV8), on the machine and in 
 
 ### Every choice is a strategy of its domain
 
-`EveryChoiceAStrategy` · `src/principles.ts:60` · status: **held**
+`EveryChoiceAStrategy` · `src/principles.ts:60` · status: **held** · published
 
 In every domain (the business, the infrastructure, the communication, the authorization), the contract is a port at each level of the design; when one cannot choose once for all, or must choose, the options are its strategies and a choice (a binding) says which applies where. A value chosen among options is a decision; a way of doing is a strategy. A standard format with a local engine first; a remote engine is one more strategy of the same port, when needed.
 
@@ -366,7 +366,7 @@ Consequences: Whatever the domain, a choice is the same concept: the contract ab
 
 ### The graph is written in TypeScript
 
-`GraphInTypeScript` · `src/principles.ts:79` · status: **held**
+`GraphInTypeScript` · `src/principles.ts:79` · status: **held** · published
 
 A node is an exported constant: its name is its identifier; the first line of its documentation comment is its title, the rest its description. Its fields and edges are typed by its kind.
 
@@ -387,7 +387,7 @@ Consequences: The static reading takes titles, lines, references and type errors
 
 ### The prelude and the compiler know no kind of node
 
-`NoKindInTheCore` · `src/principles.ts:96` · status: **held**
+`NoKindInTheCore` · `src/principles.ts:96` · status: **held** · published
 
 They know what a kind is: its fields, its edges, a few functions. The vocabulary (goal, decision, port, scenario…) lives in kinds/, as files.
 
@@ -408,7 +408,7 @@ Consequences: A new kind needs no change to the engine; each kind is tried on no
 
 ### The traversal API is the only way to read the graph
 
-`OneWayToRead` · `src/principles.ts:113` · status: **held**
+`OneWayToRead` · `src/principles.ts:113` · status: **held** · published
 
 Kinds, views and rules read the graph through the queries and the views of nodes the compiler builds; nothing else reaches the raw data.
 
@@ -428,7 +428,7 @@ Consequences: Two moments of the graph: the frozen one, where reading a value be
 
 ### The source carries the history
 
-`HistoryInTheSource` · `src/principles.ts:127` · status: **held**
+`HistoryInTheSource` · `src/principles.ts:127` · status: **held** · published
 
 A published declaration is never erased: it is amended or repealed, and the graph in force at any date is rebuilt from the source alone.
 
@@ -448,7 +448,7 @@ Consequences: trame publish freezes in trame.lock, part by part, what the kind o
 
 ### A project chooses the parts it publishes
 
-`PublicationChosen` · `src/principles.ts:141` · status: **held**
+`PublicationChosen` · `src/principles.ts:141` · status: **held** · published
 
 What a publication freezes is what a kind says people decide, among the parts the project says it publishes: the parameters of its obligation that applies Published, by kind (since g165, judgment 0.6.0).
 
@@ -470,7 +470,7 @@ Consequences: The obligation of a project that applies Published says by kind th
 
 ### A change to a node is a claim
 
-`ChangesAreClaims` · `src/principles.ts:159` · status: **held**
+`ChangesAreClaims` · `src/principles.ts:159` · status: **held** · published
 
 An amendment claims values of another node, a repeal claims its removal. When two claims overlap, the kind concerned settles them; if it cannot, the value is contested.
 
@@ -490,7 +490,7 @@ Consequences: The compiler detects overlaps, always records them, and applies wh
 
 ### An undecided value blocks; it does not crash
 
-`UndecidedBlocks` · `src/principles.ts:173` · status: **held**
+`UndecidedBlocks` · `src/principles.ts:173` · status: **held** · published
 
 Reading a value that is not decided, or contested, raises a hole assigned to an owner. What depends on it is blocked and says so.
 
@@ -510,7 +510,7 @@ Consequences: A criterion that reads an undecided value is blocked, a service th
 
 ### Without evidence, a status is unknown
 
-`UnknownWithoutEvidence` · `src/principles.ts:187` · status: **held**
+`UnknownWithoutEvidence` · `src/principles.ts:187` · status: **held** · published
 
 A node is held or violated only on evidence: a criterion played, a scenario run, a measurement. Otherwise its status is unknown, never held by default.
 
@@ -526,7 +526,7 @@ Consequences: One of the laws of the kinds: the first version of the service lev
 
 ### One output for each reader
 
-`OneOutputPerReader` · `src/principles.ts:200` · status: **held**
+`OneOutputPerReader` · `src/principles.ts:200` · status: **held** · published
 
 Compiling gives documents and a page for people, a consolidated snapshot without history for agents, and assembled programs for machines.
 
@@ -542,7 +542,7 @@ Consequences: One source, several outputs, each from the same compilation: the d
 
 ### Code holds no hidden decision
 
-`NoHiddenDecision` · `src/principles.ts:213` · status: **held**
+`NoHiddenDecision` · `src/principles.ts:213` · status: **held** · published
 
 A body receives the world through its parameters only; only implementations touch the platform; a value written in a body is declared in the graph instead, with its meaning, and the text people read is in catalogs.
 
@@ -562,7 +562,7 @@ Consequences: The checks of a body refuse a hidden dependency, an access to the 
 
 ### A literal in a body is an error
 
-`EveryLiteralDeclared` · `src/principles.ts:230` · status: **held**
+`EveryLiteralDeclared` · `src/principles.ts:230` · status: **held** · published
 
 A value written in a body is declared in the graph instead, with its meaning, and the body receives it as a parameter. The reader sets aside what names something (a key, a module, a type); a catalog's text is what it declares.
 
@@ -583,7 +583,7 @@ Consequences: One error per node, with each place, in every language a driver re
 
 ### A literal in a kind or a view is an error
 
-`NoLiteralInTheLanguage` · `src/principles.ts:247` · status: **held**
+`NoLiteralInTheLanguage` · `src/principles.ts:247` · status: **held** · published
 
 The language follows the rule of the bodies: a kind or a view the project writes holds no value of its own. What it needs comes from the graph through the engine, and its words from its catalog.
 
@@ -604,7 +604,7 @@ Consequences: Since g53 a file of the language that writes a literal is an error
 
 ### A key is made of its parts
 
-`KeysOfParts` · `src/principles.ts:264` · status: **held**
+`KeysOfParts` · `src/principles.ts:264` · status: **held** · published
 
 What tells two things apart (an issue, an overlap, a body) is the JSON of its parts, never texts joined with a separator.
 
@@ -624,7 +624,7 @@ Consequences: A record that needs a part carries it (an overlap carries its targ
 
 ### Trame builds Trame
 
-`TrameBuildsTrame` · `src/principles.ts:278` · status: **held**
+`TrameBuildsTrame` · `src/principles.ts:278` · status: **held** · published
 
 The engine is a graph like any product's, and only a frozen generation compiled from that graph assembles the next one.
 
@@ -644,7 +644,7 @@ Consequences: A capability exists only once it is written in the graph, and serv
 
 ### A technology is chosen in one node
 
-`TechnologyInOneNode` · `src/principles.ts:293` · status: **unknown**
+`TechnologyInOneNode` · `src/principles.ts:293` · status: **unknown** · published
 
 What answers a port in an environment is said by a technical choice (a binding), never by the realization itself nor by the code that uses the port. A realization that touches nothing is a function; one that touches the platform is an implementation. The choice names the patterns it follows, and its shape is checked against them.
 
@@ -666,7 +666,7 @@ Consequences: A binding chooses the realizations of one or more ports in some en
 
 ### The prelude: the runtime of the language
 
-`PreludeLayer` · `src/principles.ts:313` · status: **held**
+`PreludeLayer` · `src/principles.ts:313` · status: **held** · published
 
 trame/ holds the registry of nodes and kinds, the API of kinds, the intermediate format, the vocabularies and formatting. It is written rarely, by hand, and the engine reaches it only through its public API.
 
@@ -686,7 +686,7 @@ Consequences: The graph describes the prelude as a port; a body imports only its
 
 ### Kinds and views: the vocabulary, as reviewed files
 
-`VocabularyLayer` · `src/principles.ts:327` · status: **held**
+`VocabularyLayer` · `src/principles.ts:327` · status: **held** · published
 
 kinds/ and views/ say what a node can be and which questions are asked of the graph. An LLM proposes them, a person reviews them; typing and the laws protect them.
 
@@ -702,7 +702,7 @@ Consequences: A project names the directories of its kinds and views (trame.json
 
 ### The graph: the description of a product
 
-`GraphLayer` · `src/principles.ts:340` · status: **held**
+`GraphLayer` · `src/principles.ts:340` · status: **held** · published
 
 src/ holds a product's graph, written by an LLM together with the people who decide. The build protects it: holes, overlaps, criteria, scenarios.
 
@@ -718,7 +718,7 @@ Consequences: Every build checks the whole graph and says what is undecided, con
 
 ### The engine: a graph like any product's
 
-`EngineLayer` · `src/principles.ts:353` · status: **held**
+`EngineLayer` · `src/principles.ts:353` · status: **held** · published
 
 In Trame's repository, src/ is the engine's graph and src/code/ holds one body per code node, whose dependencies are its parameters. The engine changes only there.
 
@@ -734,7 +734,7 @@ Consequences: The engine is a component (TrameCli) whose commands are entry poin
 
 ### Generations: frozen engines
 
-`GenerationLayer` · `src/principles.ts:366` · status: **held**
+`GenerationLayer` · `src/principles.ts:366` · status: **held** · published
 
 generations/ holds the engines that were accepted: each one assembled by the one before from the graph of its time, with a copy of that graph, never edited. Only g0 was written by hand.
 
@@ -750,7 +750,7 @@ Consequences: The language (prelude and kinds) stays shared through links until 
 
 ### A library is a Trame project, imported by path
 
-`LibrariesAreProjects` · `src/principles.ts:379` · status: **held**
+`LibrariesAreProjects` · `src/principles.ts:379` · status: **held** · published
 
 What is generic (structures, standards, design patterns, ports of the platform) lives in libraries: Trame projects with their own graph, documents and laws, which other projects import by name and path.
 
@@ -773,7 +773,7 @@ Consequences: A project names its libraries in its configuration (trame.json, un
 
 ### A library is imported by its name
 
-`LibrariesByName` · `src/principles.ts:398` · status: **held**
+`LibrariesByName` · `src/principles.ts:398` · status: **held** · published
 
 Code names a library by its name (#std/algebra), never by a path into it; the project's import map, which trame manifest writes from its configuration, says where the name leads: the library as it is, or a version it froze.
 
@@ -797,7 +797,7 @@ Consequences: trame.json names each library by a path, or by a path and a versio
 
 ### A package is used by its name
 
-`PackagesByName` · `src/principles.ts:418` · status: **held**
+`PackagesByName` · `src/principles.ts:418` · status: **held** · published
 
 Every package names what it uses, the language included: #trame/kernel and #trame/kinds/… as #std/…; where each name leads is the project's import map, and where the package comes from is a port with its strategies.
 
@@ -819,7 +819,7 @@ Consequences: A project names the language as it names a library: its import map
 
 ### A product is delivered by a node of the graph
 
-`DeliveredByTheGraph` · `src/principles.ts:437` · status: **held**
+`DeliveredByTheGraph` · `src/principles.ts:437` · status: **held** · published
 
 How a component reaches the people who use it is a delivery (kind delivery): the component, the environment it is assembled for, a target, where it is written. trame deliver writes it; a new target is a new word of DeliveryTarget and what trame deliver does for it.
 
@@ -840,7 +840,7 @@ Consequences: The first target is a page a browser opens as it is: the component
 
 ### The data a product carries is a dataset
 
-`DataAsDatasets` · `src/principles.ts:454` · status: **held**
+`DataAsDatasets` · `src/principles.ts:454` · status: **held** · published
 
 Rows a product carries (an app's poses, its sequences) are a node of the graph: typed rows, the key that names each, the rules each keeps, the languages its texts are written in; a review is evidence tied to what it saw.
 
@@ -862,7 +862,7 @@ Consequences: A dataset (kind dataset) holds its rows as a typed value, so the T
 
 ### A version ships through the graph
 
-`ShippedThroughTheGraph` · `src/principles.ts:475` · status: **held**
+`ShippedThroughTheGraph` · `src/principles.ts:475` · status: **held** · published
 
 What makes a version available is declared in the project's graph: the artefacts it produces and what produces them (kind artifact), the checks a scenario in memory cannot make, run by a program of the SDLC or made by hand and signed by a role (kind check), the reviews and the role that gives them (kinds review and role), and the shipment that requires them and the programs that deploy it (kind shipment). trame ship and trame evidence record what was found, attributed to a person and tied to the fingerprint of what was seen; the next build reads it.
 
@@ -884,7 +884,7 @@ Consequences: A shipment holds when each obligation holds; trame ship builds its
 
 ### Who acts is declared
 
-`ActorsDeclared` · `src/principles.ts:494` · status: **held**
+`ActorsDeclared` · `src/principles.ts:494` · status: **held** · published
 
 The people, the agents and the machines that act in a project are actors of its graph (kind actor, in the language): a person, a team of actors, an agent that acts for people, a machine. An owner, a role's people, the evidence given name one of them by its handle; a name nobody declares is an error.
 
@@ -906,7 +906,7 @@ Consequences: The language holds the kind actor (its handle, what it is, a team'
 
 ### The words are in catalogs
 
-`WordsInCatalogs` · `src/principles.ts:512` · status: **held**
+`WordsInCatalogs` · `src/principles.ts:512` · status: **held** · published
 
 What a part of the product says to people, in a terminal or a document, is written in a message catalog, in the decided language; code calls its messages by name.
 
@@ -926,7 +926,7 @@ Consequences: A catalog's text is what it declares: it is not a literal to decla
 
 ### What a command does is played in memory first
 
-`PlayedInMemoryFirst` · `src/principles.ts:536` · status: **held**
+`PlayedInMemoryFirst` · `src/principles.ts:536` · status: **held** · published
 
 Every program Trame runs (the engine's commands, the programs of its SDLC) is played by scenarios before it runs on a machine: in memory, over the disk as it is, with the doubles a scenario answers (the processes, the server, the repository, the settings of std's commands, the add-ons in an order of their own).
 
@@ -947,7 +947,7 @@ Consequences: Each port a command touches has a realization in memory, chosen in
 
 ### A run is kept while what it reads is as it was
 
-`RunsKept` · `src/principles.ts:554` · status: **held**
+`RunsKept` · `src/principles.ts:554` · status: **held** · published
 
 A scenario played, the reading of TypeScript, the examples of a syntax element are given back while the code they wire and the files their project reads are as they were: on disk on a machine, where commands run as separate processes, in the process in the scenarios, which leave nothing behind.
 
@@ -968,7 +968,7 @@ Consequences: A build after a change to one body plays again only the scenarios 
 
 ### Types checked by TypeScript 7
 
-`TypesCheckedByTypeScriptSeven` · `src/principles.ts:571` · status: **held**
+`TypesCheckedByTypeScriptSeven` · `src/principles.ts:571` · status: **held** · published
 
 The errors of a project's program are found by TypeScript 7, the compiler rewritten in Go, in a process of its own; the declarations are still read by TypeScript 6, in the engine's process (B3).
 
@@ -991,7 +991,7 @@ Consequences: The check is a port of its own (TypeChecking): TypeScript 6's stra
 
 ### Evidence is sealed as its project chooses
 
-`EvidenceSealed` · `src/principles.ts:591` · status: **unknown**
+`EvidenceSealed` · `src/principles.ts:591` · status: **unknown** · published
 
 Each record of evidence is sealed by the first of the project's ways that can for its signer, then the engine's: by the key git signs with when its signer declares it, by attribution otherwise; the engine checks every record by the way it names (C4, since g161; by attribution alone since g72).
 
@@ -1013,7 +1013,7 @@ Consequences: A record that no longer holds its seal, or holds a key its signer 
 
 ### An amendment sits beside the value it changes
 
-`AmendmentsBesideTheirValue` · `src/principles.ts:609` · status: **held**
+`AmendmentsBesideTheirValue` · `src/principles.ts:609` · status: **held** · published
 
 trame amend, and the page in trame dev, write an amendment into the module that declares the value, after it: whoever reads the module sees the value and what changed it.
 
@@ -1033,7 +1033,7 @@ Consequences: Where amendments go is the port Amendments: in the sources now; on
 
 ### Every question of the machine is an add-on
 
-`MachineQuestionsAsAddOns` · `src/principles.ts:623` · status: **unknown**
+`MachineQuestionsAsAddOns` · `src/principles.ts:623` · status: **unknown** · published
 
 What trame doctor asks is answered by add-ons (decided 25 November): the engine's own, chosen in its graph and asked always, then the project's, which a provider's adapter or libs/machine offers and the project chooses.
 
@@ -1053,7 +1053,7 @@ Consequences: A question lives with what needs it: the engine's with the engine,
 
 ### Trame's SDLC runs with std's tooling
 
-`SdlcWithStdTooling` · `src/principles.ts:638` · status: **unknown**
+`SdlcWithStdTooling` · `src/principles.ts:638` · status: **unknown** · published
 
 The programs of Trame's SDLC reach files, a browser and GitHub through std's ports, realized once in std: on the machine by its adapters (the engine's process, the disk, Playwright, GitHub's command line, its automatic merge), in memory in the scenarios. Trame adopts std's decisions on its tooling and on its repository.
 
@@ -1074,7 +1074,7 @@ Consequences: A session of Claude Code merges through its proxy (AutoMergeInASes
 
 ### Trame runs the commands libraries offer
 
-`CommandsFromLibraries` · `src/principles.ts:653` · status: **unknown**
+`CommandsFromLibraries` · `src/principles.ts:653` · status: **unknown** · published
 
 Opening a pull request, merging it, carrying a version across the repository (std's), what a build would change (libs/commands'): Trame chooses them, with its decisions as their settings, and adopts the libraries' decision.
 
@@ -1095,7 +1095,7 @@ Consequences: A command a library offers changes with a release of the library; 
 
 ### The engine is a provider, for Trame too
 
-`EngineProvidesForTrame` · `src/principles.ts:668` · status: **unknown**
+`EngineProvidesForTrame` · `src/principles.ts:668` · status: **unknown** · published
 
 A command, a language of a library, reach the engine through std's ports of its primitives, which the engine realizes through its API (E3): Trame adopts std's decision, for the commands it takes and the languages it reads.
 
@@ -1116,7 +1116,7 @@ Consequences: What Trame's commands and std's languages reach of the engine is w
 
 ### A rule's cases are measured
 
-`RulesCasesMeasured` · `src/principles.ts:683` · status: **held**
+`RulesCasesMeasured` · `src/principles.ts:683` · status: **held** · published
 
 Its acceptance criteria, and the examples of a rule that constrains another, are played inside the measure, as a scenario is: they are the cases of the rule (since g164).
 
@@ -1137,7 +1137,7 @@ Consequences: The cases of a rule are played inside a measure of the code they r
 
 ### A scenario decides for itself
 
-`ScenariosDecideForThemselves` · `src/principles.ts:700` · status: **held**
+`ScenariosDecideForThemselves` · `src/principles.ts:700` · status: **held** · published
 
 A scenario may give a decision a value of its own, wired in its run only: the way a decided flag is not set to is played (since g164).
 
@@ -1161,7 +1161,7 @@ Consequences: A scenario names the decisions it gives a value of its own, each w
 
 ### Kinds and views say what; renderers say how
 
-`MeaningThenLook` · `src/rendering.ts:137` · status: **held**
+`MeaningThenLook` · `src/rendering.ts:137` · status: **held** · published
 
 Kinds and views describe meaning only, in an intermediate format of blocks and inlines (values with their unit, references, statuses, cards, figures); renderers choose the look: Markdown with Mermaid figures, terminal text, HTML.
 
@@ -1181,7 +1181,7 @@ Consequences: Three points of extension: a kind says what a node is, a view whic
 
 ### Trame's documents, rendered by the library of documents
 
-`RenderedByTheLibrary` · `src/rendering.ts:165` · status: **held**
+`RenderedByTheLibrary` · `src/rendering.ts:165` · status: **held** · published
 
 The renderers are libs/documents': Trame chooses their syntaxes for its files, its terminal and its page.
 
@@ -1204,7 +1204,7 @@ Consequences: Trame's commands use the library's renderers as they use std's str
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:488` · status: **held**
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:499` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 
@@ -1225,7 +1225,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### One site, made from the graphs
 
-`OneSiteFromTheGraphs` · `src/sdlc.ts:794` · status: **unknown**
+`OneSiteFromTheGraphs` · `src/sdlc.ts:805` · status: **unknown** · published
 
 The repository's site on GitHub Pages is described by Trame's graph and made again at each push on main.
 
@@ -1246,7 +1246,7 @@ Consequences: Trame's graph says what the site holds; std's make-site exports ea
 
 ### Trame's page carries its day, and links to its history
 
-`OurPageLinksItsHistory` · `src/sdlc.ts:973` · status: **held**
+`OurPageLinksItsHistory` · `src/sdlc.ts:984` · status: **held** · published
 
 Trame's exported page (its artifact, the root of its site) carries the day it is exported; its days and versions before are the commits of its repository on GitHub, which the page links to.
 
@@ -1270,7 +1270,7 @@ Consequences: The page weighs what one day weighs. Each commit of main keeps Tra
 
 ### Every language is read alike, with tree-sitter
 
-`ReadLanguagesAlike` · `src/syntax.ts:343` · status: **held**
+`ReadLanguagesAlike` · `src/syntax.ts:343` · status: **held** · published
 
 A language is a node of the graph: its grammar, its queries, the escapes of its texts, examples of what must be found. One reader reads every body with it, and knows the captures of the queries, not the node types of any grammar.
 
@@ -1291,7 +1291,7 @@ Consequences: The checks of a body are the same for every language; the queries 
 
 ### tree-sitter says what it keeps aside
 
-`PredicatesAsTreeSitterReadsThem` · `src/syntax.ts:360` · status: **held**
+`PredicatesAsTreeSitterReadsThem` · `src/syntax.ts:360` · status: **held** · published
 
 The predicates of a query that tree-sitter does not evaluate are those tree-sitter itself keeps aside when it compiles the query: no pattern of Trame's looks for them.
 

@@ -3,7 +3,7 @@
 import { requirement } from "#trame/kinds/requirement"
 import { acceptance } from "#trame/kinds/acceptance"
 import { vocabulary, type WordOf } from "#trame/kinds/vocabulary"
-import { KindName, EdgeName, CheckEdge, CheckField, ReviewEdge, ShipmentEdge, EntryEdge, AudienceField, PublicationState, FieldType, ComponentDep, DeclarationPart } from "#trame/kernel"
+import { KindName, EdgeName, CheckEdge, CheckField, ReviewEdge, ShipmentEdge, EntryEdge, AudienceField, PublicationState, FieldType, ComponentDep, DeclarationPart, ReasonField } from "#trame/kernel"
 import type { GraphSketch, SketchNode, ObligationReach, ObligationFinding } from "#trame/kernel"
 import { Counts } from "#std/algebra"
 import { SharedRules } from "./product"
@@ -202,6 +202,22 @@ export const Identified = requirement({
 export type PublishedParts = Readonly<Record<string, true | readonly string[]>>
 
 /**
+ * What is stated and recorded, published
+ * The parts a project publishes when it freezes what people state and record, and leaves free what it changes with
+ * each version (its words, the data of its scenarios, the values of its decisions, the bodies of its rules): goals,
+ * ADRs and assumptions whole; the statements of requirements, SLOs and decisions, with the options a decision rejected;
+ * standards and quantities as they cite them; actors and roles; amendments, repeals and approvals, which are records.
+ * Trame, std and the libraries publish so (judgment 0.6.1).
+ */
+export const StatementsAndRecords: PublishedParts = {
+  [KindName.goal]: true, [KindName.adr]: true, [KindName.assumption]: true,
+  [KindName.requirement]: [DeclarationPart.statement], [KindName.slo]: [DeclarationPart.statement],
+  [KindName.decision]: [DeclarationPart.statement, ReasonField.rejected],
+  [KindName.standard]: true, [KindName.quantity]: true, [KindName.actor]: true, [KindName.role]: true,
+  [KindName.amendment]: true, [KindName.repeal]: true, [KindName.approval]: true,
+}
+
+/**
  * Whether a project publishes a part
  * A part of a declaration of a kind, by the parts the project publishes: all of them without a choice; those of a kind
  * it names, all or those listed; none of a kind it does not name.
@@ -355,6 +371,9 @@ export const PartPublishedCriteria = acceptance({
       PartPublished({ [KindName.decision]: [DeclarationPart.statement] }, KindName.decision, DeclarationPart.statement) &&
       !PartPublished({ [KindName.decision]: [DeclarationPart.statement] }, KindName.decision, "value"))
     criterion("A kind not named publishes nothing", () => !PartPublished({ [KindName.adr]: true }, KindName.catalog, "messages"))
+    criterion("What is stated and recorded is published, a decision's value and a catalog's words are not", () =>
+      PartPublished(StatementsAndRecords, KindName.adr, "context") && PartPublished(StatementsAndRecords, KindName.decision, ReasonField.rejected) &&
+      !PartPublished(StatementsAndRecords, KindName.decision, "value") && !PartPublished(StatementsAndRecords, KindName.catalog, "messages"))
   },
 })
 

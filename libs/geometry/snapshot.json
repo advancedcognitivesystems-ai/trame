@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11",
+  "at": "2026-12-12",
   "nodes": [
     {
       "id": "angles.Angle",
@@ -44,7 +44,7 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.6.0",
+        "version": "0.6.1",
         "joins": "library",
         "from": "registry"
       }

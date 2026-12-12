@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11",
+  "at": "2026-12-12",
   "nodes": [
     {
       "id": "appearance.ExplorerDrawing",
@@ -3543,10 +3543,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.6.0",
+        "version": "0.6.1",
         "joins": "library",
         "from": "path",
-        "at": "../judgment/releases/0.6.0"
+        "at": "../judgment/releases/0.6.1"
       }
     },
     {
@@ -7495,6 +7495,39 @@
       }
     },
     {
+      "id": "sdlc.StatementsPublished",
+      "kind": "obligation",
+      "title": "What it states, published",
+      "fields": {
+        "owner": "trame",
+        "params": {
+          "parts": {
+            "goal": true,
+            "adr": true,
+            "assumption": true,
+            "requirement": [
+              "statement"
+            ],
+            "slo": [
+              "statement"
+            ],
+            "decision": [
+              "statement",
+              "rejected"
+            ],
+            "standard": true,
+            "quantity": true,
+            "actor": true,
+            "role": true,
+            "amendment": true,
+            "repeal": true,
+            "approval": true
+          }
+        },
+        "gaps": "error"
+      }
+    },
+    {
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The renderers of documents",
@@ -11127,6 +11160,11 @@
       "kind": "ships"
     },
     {
+      "from": "sdlc.StatementsPublished",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
       "from": "sdlc.VersionMode",
       "to": "sdlc.CodeVerified",
       "kind": "obligations"
@@ -11144,6 +11182,11 @@
     {
       "from": "sdlc.VersionMode",
       "to": "sdlc.PackagesSafe",
+      "kind": "obligations"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.StatementsPublished",
       "kind": "obligations"
     },
     {

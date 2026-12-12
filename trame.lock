@@ -1,0 +1,955 @@
+{
+  "published": {
+    "branches.BranchesOfCode": {
+      "statement": "ac605d01",
+      "rejected": "60e74922"
+    },
+    "branches.BranchesRefused": {
+      "statement": "ee6be7a6",
+      "rejected": "30804546"
+    },
+    "branches.BranchesRunBothWays": {
+      "statement": "bc2a5354",
+      "context": "a813aadd",
+      "consequences": "a2ee10f1",
+      "rejected": "2c1920ec"
+    },
+    "branches.BranchesTested": {
+      "statement": "5bfab172",
+      "rejected": "8aca591e"
+    },
+    "branches.EveryBranchClassed": {
+      "statement": "616325a3",
+      "context": "65db367a",
+      "consequences": "53b7bc19",
+      "rejected": "77e58c3a"
+    },
+    "branches.TwoWaysLimit": {
+      "statement": "d339a00b",
+      "rejected": "6a09e667"
+    },
+    "branches.TwoWaysPlaces": {
+      "statement": "4bd9b219",
+      "rejected": "6a09e667"
+    },
+    "branches.WhatADependencyGives": {
+      "statement": "da229c2b",
+      "rejected": "4b8ac960"
+    },
+    "browser.OurPageAssembled": {
+      "statement": "60226f93",
+      "context": "42e43fad",
+      "consequences": "784d882d",
+      "rejected": "b22f5cef"
+    },
+    "command-scenarios.AdoptionSamples": {
+      "statement": "0e3d57da",
+      "rejected": "6a09e667"
+    },
+    "command-scenarios.AdvanceSamples": {
+      "statement": "e64c2ab4",
+      "rejected": "6a09e667"
+    },
+    "command-scenarios.AmendmentSamples": {
+      "statement": "fc3cea3b",
+      "rejected": "6a09e667"
+    },
+    "command-scenarios.AssemblySamples": {
+      "statement": "489633de",
+      "rejected": "6a09e667"
+    },
+    "command-scenarios.BodySamples": {
+      "statement": "e9a51755",
+      "rejected": "6a09e667"
+    },
+    "command-scenarios.ChosenSamples": {
+      "statement": "b6055573",
+      "rejected": "6a09e667"
+    },
+    "command-scenarios.MeasureSamples": {
+      "statement": "1c192e17",
+      "rejected": "6a09e667"
+    },
+    "command-scenarios.PersonSamples": {
+      "statement": "472d2877",
+      "rejected": "6a09e667"
+    },
+    "command-scenarios.ProjectSamples": {
+      "statement": "288559ac",
+      "rejected": "6a09e667"
+    },
+    "command-scenarios.RewritingSamples": {
+      "statement": "ca12a313",
+      "rejected": "6a09e667"
+    },
+    "command-scenarios.RunSamples": {
+      "statement": "84de9947",
+      "rejected": "6a09e667"
+    },
+    "command-scenarios.ScenarioProjects": {
+      "statement": "8402c7e7",
+      "rejected": "6a09e667"
+    },
+    "command-scenarios.TerraformSamples": {
+      "statement": "f49d0a9c",
+      "rejected": "6a09e667"
+    },
+    "command-scenarios.ViewSamples": {
+      "statement": "efb5b5fb",
+      "rejected": "6a09e667"
+    },
+    "commands.MeasureAsEvidence": {
+      "statement": "83da4d4d",
+      "context": "b8c4909e",
+      "consequences": "c1e063c1",
+      "rejected": "9d0cb6d6"
+    },
+    "conventions.AmendmentNaming": {
+      "statement": "53125dd3",
+      "rejected": "6a09e667"
+    },
+    "conventions.DefaultRank": {
+      "statement": "9aa1720d",
+      "rejected": "6a09e667"
+    },
+    "conventions.DocComment": {
+      "statement": "11af30bf",
+      "rejected": "6a09e667"
+    },
+    "conventions.FrozenApi": {
+      "statement": "9c12c012",
+      "constants": "406460f8",
+      "source": "c60c1aad",
+      "url": "6a09e667"
+    },
+    "conventions.KeptCommands": {
+      "statement": "d7380137",
+      "rejected": "9163f97d"
+    },
+    "conventions.LanguageNames": {
+      "statement": "955fd37c",
+      "rejected": "6a09e667"
+    },
+    "conventions.Layout": {
+      "statement": "b2df5e7d",
+      "rejected": "6a09e667"
+    },
+    "conventions.PreludeApi": {
+      "statement": "3ec7cfae",
+      "rejected": "6a09e667"
+    },
+    "conventions.ProjectStart": {
+      "statement": "2d12bb70",
+      "rejected": "2eb1b5ea"
+    },
+    "conventions.StepNames": {
+      "statement": "01d0481d",
+      "rejected": "6a09e667"
+    },
+    "conventions.TrameCommands": {
+      "statement": "4db4286f",
+      "constants": "46a62c86",
+      "source": "ccef94e1",
+      "url": "6a09e667"
+    },
+    "conventions.TrameEnvironment": {
+      "statement": "6cf6731a",
+      "constants": "329af1c5",
+      "source": "3874f891",
+      "url": "6a09e667"
+    },
+    "conventions.ViewGroupOrder": {
+      "statement": "9753df63",
+      "rejected": "6a09e667"
+    },
+    "conventions.WhatAProjectTakes": {
+      "statement": "2ee44999",
+      "rejected": "832f278c"
+    },
+    "delivery.BundlerLeading": {
+      "statement": "44df98a4",
+      "rejected": "d0f4b1ad"
+    },
+    "doctor.DoctorProbe": {
+      "statement": "c86d568b",
+      "rejected": "6a09e667"
+    },
+    "documents.LanguageSettings": {
+      "statement": "947ab29d",
+      "rejected": "6a09e667"
+    },
+    "documents.PunctuationOfTheLanguage": {
+      "statement": "dd5d103e",
+      "context": "0c9c9129",
+      "consequences": "9ef05bd2",
+      "rejected": "2997b1e7"
+    },
+    "engine.EditorLeftovers": {
+      "statement": "e2169271",
+      "rejected": "6a09e667"
+    },
+    "engine.Fingerprint": {
+      "statement": "7587d85b",
+      "rejected": "6a09e667"
+    },
+    "engine.KeptRunsScope": {
+      "statement": "0e2d767b",
+      "rejected": "95cb66c5"
+    },
+    "engine.LawsAreRequirements": {
+      "statement": "de8d1eb2",
+      "context": "acdbdc55",
+      "consequences": "a26b5fa1",
+      "rejected": "6324bf6e"
+    },
+    "engine.PageHistory": {
+      "statement": "3a60943a",
+      "rejected": "519cac5c"
+    },
+    "engine.TheLanguageReceivesTheGraph": {
+      "statement": "946ee776",
+      "context": "d2819edb",
+      "consequences": "171d8a6e",
+      "rejected": "2e9c1270"
+    },
+    "engine.TypeScriptOptions": {
+      "statement": "4599085c",
+      "rejected": "cf0bb1b0"
+    },
+    "generations.AcceptCandidate": {
+      "statement": "da45e200"
+    },
+    "generations.Advancement": {
+      "statement": "46b0a419",
+      "rejected": "6a09e667"
+    },
+    "generations.EnginePin": {
+      "statement": "d168eaf1",
+      "rejected": "ea8cb15c"
+    },
+    "generations.LanguageSharing": {
+      "statement": "b3801520",
+      "rejected": "26b2f8ed"
+    },
+    "generations.Releases": {
+      "statement": "e32dfe6e",
+      "rejected": "e3ff43f2"
+    },
+    "languages.ReadBackWhatIsWritten": {
+      "statement": "6c3be6fd",
+      "context": "d1c55c9e",
+      "consequences": "526dadd8",
+      "rejected": "35030b5e"
+    },
+    "laws.AnswersWithoutCrashing": {
+      "statement": "6b8ec330"
+    },
+    "laws.BlockingHoleHasOwner": {
+      "statement": "7d15c6eb"
+    },
+    "laws.ClosedResolution": {
+      "statement": "164bbc5f"
+    },
+    "laws.CompleteDeclaration": {
+      "statement": "14a0cdc5"
+    },
+    "laws.CompleteViewDeclaration": {
+      "statement": "4d854ff9"
+    },
+    "laws.HoleHasCode": {
+      "statement": "0c94ec3e"
+    },
+    "laws.IntermediateFormatOnly": {
+      "statement": "6f5335d7"
+    },
+    "laws.OrderFree": {
+      "statement": "d5d40a82"
+    },
+    "laws.SameInputSameAnswer": {
+      "statement": "d319c1ea"
+    },
+    "laws.TrustedExtensions": {
+      "statement": "b670439f"
+    },
+    "laws.UnknownWithoutEvidence": {
+      "statement": "11b19199"
+    },
+    "libraries.LibraryOfAModule": {
+      "statement": "fefa34f6"
+    },
+    "libraries.LibraryReleaseNames": {
+      "statement": "94da67a7",
+      "rejected": "6a09e667"
+    },
+    "libraries.ReleaseIsSettled": {
+      "statement": "056fcb52"
+    },
+    "messages.CountsInTheLanguage": {
+      "statement": "19aa8b21",
+      "context": "4a9da206",
+      "consequences": "6b20d75c",
+      "rejected": "818e621b"
+    },
+    "messages.Language": {
+      "statement": "ca55eb79",
+      "rejected": "b44e144f"
+    },
+    "packages.NpmLockfile": {
+      "statement": "59a7ddb4",
+      "constants": "b870ae11",
+      "source": "294a5e50",
+      "url": "ecd1820f"
+    },
+    "packages.PackageAudit": {
+      "statement": "2de34322",
+      "rejected": "eca83480"
+    },
+    "page.PageBundle": {
+      "statement": "5bddcc24",
+      "rejected": "6a09e667"
+    },
+    "page.PageProgram": {
+      "statement": "94dddc7e",
+      "rejected": "6a09e667"
+    },
+    "page.ThePageIsTheLibrarys": {
+      "statement": "c9f6bacf",
+      "context": "8e055133",
+      "consequences": "03264ba1",
+      "rejected": "7e533568"
+    },
+    "platform.EngineFiles": {
+      "statement": "4d890578",
+      "rejected": "6a09e667"
+    },
+    "platform.ExampleRoot": {
+      "statement": "e69b40aa",
+      "rejected": "6a09e667"
+    },
+    "platform.LinesOnExit": {
+      "statement": "bb19f7ec",
+      "rejected": "6a09e667"
+    },
+    "platform.LocalRegistryPlace": {
+      "statement": "cc1108af",
+      "rejected": "0dfaeaec"
+    },
+    "platform.MeasuredByV8OnTheMachine": {
+      "statement": "184c4d98",
+      "context": "5750169c",
+      "consequences": "5c5cf95e",
+      "rejected": "0210b318"
+    },
+    "platform.MemoryTemporary": {
+      "statement": "85b46f82",
+      "rejected": "6a09e667"
+    },
+    "platform.OriginsChosen": {
+      "statement": "537685e3",
+      "context": "d412ee6e",
+      "consequences": "21fbb022",
+      "rejected": "4a8a6684"
+    },
+    "platform.TestDay": {
+      "statement": "62b73d7b",
+      "rejected": "6a09e667"
+    },
+    "platform.TestTime": {
+      "statement": "62460cab",
+      "rejected": "6a09e667"
+    },
+    "platform.TypeScriptRunner": {
+      "statement": "50accbe6",
+      "rejected": "6a09e667"
+    },
+    "principles.ActorsDeclared": {
+      "statement": "ce010113",
+      "context": "6c653686",
+      "consequences": "5e9dee35",
+      "rejected": "57078e4a"
+    },
+    "principles.AmendmentsBesideTheirValue": {
+      "statement": "56858fad",
+      "context": "b3ccd6bb",
+      "consequences": "f297513a",
+      "rejected": "f1d69a47"
+    },
+    "principles.ChangesAreClaims": {
+      "statement": "990f43c8",
+      "context": "665322a8",
+      "consequences": "393c321a",
+      "rejected": "71d13bc2"
+    },
+    "principles.CommandsFromLibraries": {
+      "statement": "a796a246",
+      "context": "2466ffe6",
+      "consequences": "6f567cea",
+      "rejected": "81555e60"
+    },
+    "principles.DataAsDatasets": {
+      "statement": "e26c56e0",
+      "context": "8c518e0f",
+      "consequences": "dd460d19",
+      "rejected": "7bfa17c5"
+    },
+    "principles.DeliveredByTheGraph": {
+      "statement": "6c9a0044",
+      "context": "ce4d3d15",
+      "consequences": "b7a5af49",
+      "rejected": "5c94ce94"
+    },
+    "principles.EngineLayer": {
+      "statement": "25634aba",
+      "context": "9eaf24ea",
+      "consequences": "a23683d9",
+      "rejected": "6a09e667"
+    },
+    "principles.EngineProvidesForTrame": {
+      "statement": "225af695",
+      "context": "7bee44d7",
+      "consequences": "4a15007e",
+      "rejected": "d0b783c1"
+    },
+    "principles.EveryChoiceAStrategy": {
+      "statement": "66823f7c",
+      "context": "efb2f70c",
+      "consequences": "9c325318",
+      "rejected": "55ab90b6"
+    },
+    "principles.EveryLiteralDeclared": {
+      "statement": "eb84cfb7",
+      "context": "b44893f2",
+      "consequences": "62251612",
+      "rejected": "84047013"
+    },
+    "principles.EvidenceSealed": {
+      "statement": "a8321e1f",
+      "context": "36bbbc87",
+      "consequences": "d489dd82",
+      "rejected": "44929365"
+    },
+    "principles.GenerationLayer": {
+      "statement": "8a822ac7",
+      "context": "36329763",
+      "consequences": "c15fcef3",
+      "rejected": "6a09e667"
+    },
+    "principles.GraphInTypeScript": {
+      "statement": "0b7ab644",
+      "context": "4a3bc1a6",
+      "consequences": "4ca87bcb",
+      "rejected": "6613957c"
+    },
+    "principles.GraphLayer": {
+      "statement": "b8ce8bc0",
+      "context": "22010f15",
+      "consequences": "4450a07f",
+      "rejected": "6a09e667"
+    },
+    "principles.HistoryInTheSource": {
+      "statement": "231c6acf",
+      "context": "87ec165b",
+      "consequences": "a687da48",
+      "rejected": "e13b8d54"
+    },
+    "principles.KeysOfParts": {
+      "statement": "6405b10b",
+      "context": "704e2344",
+      "consequences": "62ab0791",
+      "rejected": "80f85b86"
+    },
+    "principles.LibrariesAreProjects": {
+      "statement": "8bd506e0",
+      "context": "11afdbb3",
+      "consequences": "9f07f7ff",
+      "rejected": "d52a3dcd"
+    },
+    "principles.LibrariesByName": {
+      "statement": "1e9e372b",
+      "context": "180ae29c",
+      "consequences": "8b704edb",
+      "rejected": "4561bdcf"
+    },
+    "principles.MachineQuestionsAsAddOns": {
+      "statement": "cafa125b",
+      "context": "1458504e",
+      "consequences": "72afcc09",
+      "rejected": "9cfda70b"
+    },
+    "principles.NoHiddenDecision": {
+      "statement": "c5a4b9a1",
+      "context": "38dc80d1",
+      "consequences": "b3f8078b",
+      "rejected": "aee722d0"
+    },
+    "principles.NoKindInTheCore": {
+      "statement": "4aca14db",
+      "context": "68dac512",
+      "consequences": "6410ba07",
+      "rejected": "7692e127"
+    },
+    "principles.NoLiteralInTheLanguage": {
+      "statement": "f1bbf813",
+      "context": "6ac86d12",
+      "consequences": "dd413371",
+      "rejected": "7d12ac31"
+    },
+    "principles.OneOutputPerReader": {
+      "statement": "bba456a0",
+      "context": "c3616690",
+      "consequences": "f5b1538d",
+      "rejected": "6a09e667"
+    },
+    "principles.OneWayToRead": {
+      "statement": "c6a12c9e",
+      "context": "87095b8c",
+      "consequences": "93df04bd",
+      "rejected": "e904c326"
+    },
+    "principles.PackagesByName": {
+      "statement": "3e806e06",
+      "context": "71d9e802",
+      "consequences": "7d412e5c",
+      "rejected": "c9c01083"
+    },
+    "principles.PlayedInMemoryFirst": {
+      "statement": "99a1915a",
+      "context": "a24738c3",
+      "consequences": "6fce2174",
+      "rejected": "cbae6cb2"
+    },
+    "principles.PreludeLayer": {
+      "statement": "ca8e361a",
+      "context": "bbf98f1e",
+      "consequences": "f9deff14",
+      "rejected": "6e3fcb41"
+    },
+    "principles.PublicationChosen": {
+      "statement": "4ca2c8be",
+      "context": "62f7e042",
+      "consequences": "bc8b63cc",
+      "rejected": "faf118ff"
+    },
+    "principles.RulesCasesMeasured": {
+      "statement": "301cd340",
+      "context": "933f3242",
+      "consequences": "6f1d30da",
+      "rejected": "c83d218c"
+    },
+    "principles.RunsKept": {
+      "statement": "8cfba890",
+      "context": "1bc6bbc5",
+      "consequences": "d35e5ff5",
+      "rejected": "040cf15c"
+    },
+    "principles.ScenariosDecideForThemselves": {
+      "statement": "b0ad00c6",
+      "context": "a3d404f6",
+      "consequences": "aa35eb28",
+      "rejected": "ba4ef260"
+    },
+    "principles.SdlcWithStdTooling": {
+      "statement": "338c3af6",
+      "context": "3bc9b56b",
+      "consequences": "6593560b",
+      "rejected": "c9ddbc21"
+    },
+    "principles.ShippedThroughTheGraph": {
+      "statement": "da7b60a5",
+      "context": "b0689c7c",
+      "consequences": "3ab3914e",
+      "rejected": "054aae42"
+    },
+    "principles.TechnologyInOneNode": {
+      "statement": "c77aa68f",
+      "context": "cb307714",
+      "consequences": "24f99aa8",
+      "rejected": "80ed8f8f"
+    },
+    "principles.TrameBuildsTrame": {
+      "statement": "a7337967",
+      "context": "cfcedbe6",
+      "consequences": "ca79445a",
+      "rejected": "ca8284c6"
+    },
+    "principles.TypesCheckedByTypeScriptSeven": {
+      "statement": "8c89207b",
+      "context": "a115f2a7",
+      "consequences": "b1d00900",
+      "rejected": "335eb163"
+    },
+    "principles.UndecidedBlocks": {
+      "statement": "e2692628",
+      "context": "8b6db60e",
+      "consequences": "2bdec2a3",
+      "rejected": "3b75f52a"
+    },
+    "principles.UnknownWithoutEvidence": {
+      "statement": "a13eb7b3",
+      "context": "e7386265",
+      "consequences": "68f62b0f",
+      "rejected": "6a09e667"
+    },
+    "principles.VocabularyLayer": {
+      "statement": "278e1900",
+      "context": "3eb10cf3",
+      "consequences": "90ec419a",
+      "rejected": "6a09e667"
+    },
+    "principles.WordsInCatalogs": {
+      "statement": "5e224530",
+      "context": "ecbd95b6",
+      "consequences": "73808c5a",
+      "rejected": "7ac82cfb"
+    },
+    "product.CandidateDates": {
+      "statement": "14831d80",
+      "rejected": "6a09e667"
+    },
+    "product.ClaimSets": {
+      "statement": "63632e31",
+      "rejected": "6a09e667"
+    },
+    "product.ExecutableSpecification": {
+      "statement": "5813892c"
+    },
+    "product.ReplaceableTechnology": {
+      "statement": "30c18ef7"
+    },
+    "product.SampleCount": {
+      "statement": "2c6b5da4",
+      "rejected": "6a09e667"
+    },
+    "product.SampledOwners": {
+      "statement": "dfc4b4fb",
+      "rejected": "6a09e667"
+    },
+    "product.SampledValues": {
+      "statement": "d95584d1",
+      "rejected": "6a09e667"
+    },
+    "product.SeverityOrder": {
+      "statement": "e3d29cbb"
+    },
+    "product.SingleSource": {
+      "statement": "14229f09"
+    },
+    "product.StrategiesOfTheirDomain": {
+      "statement": "c6e8baea"
+    },
+    "product.StructureDraws": {
+      "statement": "9b90d0fb",
+      "rejected": "6a09e667"
+    },
+    "product.WrittenOnce": {
+      "statement": "f0210d13"
+    },
+    "rendering.MeaningThenLook": {
+      "statement": "d7b61a72",
+      "context": "32d7dd02",
+      "consequences": "160e4807",
+      "rejected": "5d41a66a"
+    },
+    "rendering.RenderedByTheLibrary": {
+      "statement": "71f5fb9c",
+      "context": "c130b51c",
+      "consequences": "9b5b49ac",
+      "rejected": "267f985a"
+    },
+    "scenarios.AdmittedEntry": {
+      "statement": "455599b1",
+      "rejected": "6a09e667"
+    },
+    "scenarios.AmendedDay": {
+      "statement": "3b2fb208",
+      "rejected": "6a09e667"
+    },
+    "scenarios.BranchSamples": {
+      "statement": "94c9b272",
+      "rejected": "6a09e667"
+    },
+    "scenarios.DocumentWordsData": {
+      "statement": "dbb37b11",
+      "rejected": "6a09e667"
+    },
+    "scenarios.ExampleShape": {
+      "statement": "6fdce6a1",
+      "rejected": "6a09e667"
+    },
+    "scenarios.ExampleShapeAmendment": {
+      "statement": "3fd9ce1c",
+      "owner": "0d9f0cbd",
+      "why": "24cea036",
+      "from": "6a09e667",
+      "until": "6a09e667",
+      "patch": "393eb0d8",
+      "amends": "8513bfd3"
+    },
+    "scenarios.ExpectedDifferences": {
+      "statement": "ab5a0fb5",
+      "rejected": "6a09e667"
+    },
+    "scenarios.ExtensionSamples": {
+      "statement": "3c484467",
+      "rejected": "6a09e667"
+    },
+    "scenarios.GuardedEntry": {
+      "statement": "7171428d",
+      "rejected": "6a09e667"
+    },
+    "scenarios.GuardedEntryLimited": {
+      "statement": "82615c40",
+      "owner": "0d9f0cbd",
+      "why": "3d212ed1",
+      "from": "6a09e667",
+      "until": "6a09e667",
+      "patch": "9f6d87f7",
+      "amends": "ba6e8e94"
+    },
+    "scenarios.JudgingData": {
+      "statement": "60a2a0f0",
+      "rejected": "6a09e667"
+    },
+    "scenarios.ReckoningData": {
+      "statement": "56815ca9",
+      "rejected": "6a09e667"
+    },
+    "scenarios.TypedSamples": {
+      "statement": "4cb39f3d",
+      "rejected": "6a09e667"
+    },
+    "sdlc.AdvanceSample": {
+      "statement": "cac8cdf3",
+      "rejected": "6a09e667"
+    },
+    "sdlc.GraphPageOpening": {
+      "statement": "1f6d6164",
+      "rejected": "6a09e667"
+    },
+    "sdlc.GraphPageScenarioData": {
+      "statement": "ad594867",
+      "rejected": "6a09e667"
+    },
+    "sdlc.HowAGenerationAdvances": {
+      "statement": "fe7cea94",
+      "rejected": "2bd69ceb"
+    },
+    "sdlc.MainBranch": {
+      "statement": "704f0bb0",
+      "rejected": "480baba9"
+    },
+    "sdlc.MainBranchAmendment": {
+      "statement": "958bce31",
+      "owner": "0d9f0cbd",
+      "why": "015f4df0",
+      "from": "a451f177",
+      "until": "6a09e667",
+      "patch": "deeac70a",
+      "amends": "e7e25ece"
+    },
+    "sdlc.MainBranchAmendment2": {
+      "statement": "46f7ac41",
+      "owner": "0d9f0cbd",
+      "why": "69c2fe60",
+      "from": "9d633735",
+      "until": "6a09e667",
+      "patch": "b99f7409",
+      "amends": "e7e25ece"
+    },
+    "sdlc.MainBranchAmendment3": {
+      "statement": "da0804e1",
+      "owner": "0d9f0cbd",
+      "why": "22af1e40",
+      "from": "6dada7c3",
+      "until": "6a09e667",
+      "patch": "00a6a662",
+      "amends": "e7e25ece"
+    },
+    "sdlc.Maintainers": {
+      "people": "b01eaf6d",
+      "notAuthor": "6a09e667",
+      "delegations": "8951ebfd"
+    },
+    "sdlc.MergedByPeopleWhenTheyDecided": {
+      "statement": "a4ca42de",
+      "context": "abc042af",
+      "consequences": "7100bb90",
+      "rejected": "b7f95ecd"
+    },
+    "sdlc.OneSiteFromTheGraphs": {
+      "statement": "04e1421a",
+      "context": "5d62486d",
+      "consequences": "bbae9755",
+      "rejected": "19ad60be"
+    },
+    "sdlc.OurMachines": {
+      "statement": "7a5fb3bc",
+      "rejected": "2657ae9b"
+    },
+    "sdlc.OurPageLinksItsHistory": {
+      "statement": "56f4a790",
+      "context": "cb11da1f",
+      "consequences": "b756de82",
+      "rejected": "f219c13a"
+    },
+    "sdlc.PullRequestsOnGitHub": {
+      "statement": "c8e3229e",
+      "rejected": "e394907f"
+    },
+    "sdlc.RepositoryProjects": {
+      "statement": "ab7160e3",
+      "rejected": "ae9ecf95"
+    },
+    "sdlc.RepositoryProjectsAmendment": {
+      "statement": "d948898a",
+      "owner": "0d9f0cbd",
+      "why": "132ae42b",
+      "from": "9d633735",
+      "until": "6a09e667",
+      "patch": "c4f3399b",
+      "amends": "af207705"
+    },
+    "sdlc.RepositoryProjectsAmendment2": {
+      "statement": "8cffd72a",
+      "owner": "0d9f0cbd",
+      "why": "4ed7ab0b",
+      "from": "6dada7c3",
+      "until": "6a09e667",
+      "patch": "98ace90f",
+      "amends": "af207705"
+    },
+    "sdlc.RepositoryScenarioData": {
+      "statement": "b60d7022",
+      "rejected": "6a09e667"
+    },
+    "sdlc.SiteOnGitHub": {
+      "statement": "260680d5",
+      "rejected": "e31d8fbc"
+    },
+    "sdlc.SiteOnGitHubAmendment": {
+      "statement": "6f111558",
+      "owner": "0d9f0cbd",
+      "why": "a5b4c9b9",
+      "from": "9d633735",
+      "until": "6a09e667",
+      "patch": "06d1824e",
+      "amends": "901b5c5e"
+    },
+    "sdlc.SiteOnGitHubAmendment2": {
+      "statement": "37815478",
+      "owner": "0d9f0cbd",
+      "why": "665f9899",
+      "from": "6dada7c3",
+      "until": "6a09e667",
+      "patch": "d3a6673e",
+      "amends": "901b5c5e"
+    },
+    "sdlc.SiteParts": {
+      "statement": "3f001f0b",
+      "rejected": "39d4b46e"
+    },
+    "sdlc.TheRepository": {
+      "statement": "c8fe6d7e",
+      "rejected": "6a09e667"
+    },
+    "shipping.MeasureRecords": {
+      "statement": "4bab69af",
+      "rejected": "d919ef9c"
+    },
+    "shipping.ProgramBundle": {
+      "statement": "269f5d8f",
+      "rejected": "2fa972b4"
+    },
+    "shipping.ShipOnlyWhatHolds": {
+      "statement": "78aed5d6"
+    },
+    "shipping.ShippingRecords": {
+      "statement": "e4750e14",
+      "rejected": "648cdc1f"
+    },
+    "standards.InspectorProtocol": {
+      "statement": "db92e08d",
+      "constants": "47b28d1a",
+      "source": "395a3e2c",
+      "url": "89464de7"
+    },
+    "standards.SourceMaps": {
+      "statement": "2ab90900",
+      "constants": "abb40251",
+      "source": "636dd640",
+      "url": "66e96029"
+    },
+    "standards.TreeSitterApi": {
+      "statement": "a506d35d",
+      "constants": "a65ff859",
+      "source": "e3a41e47",
+      "url": "9e693b85"
+    },
+    "standards.TypeScriptApi": {
+      "statement": "2eeb0f7b",
+      "constants": "028be02a",
+      "source": "82a7e103",
+      "url": "b860968a"
+    },
+    "syntax.AnalysesOfTheEngine": {
+      "statement": "b5c3b23d",
+      "rejected": "6a09e667"
+    },
+    "syntax.AnsweredByQueries": {
+      "statement": "76c3a6a9",
+      "rejected": "6a09e667"
+    },
+    "syntax.Captures": {
+      "statement": "6c09f770",
+      "constants": "5051a1b3",
+      "source": "7a4836a3",
+      "url": "85036875"
+    },
+    "syntax.LiteralCategories": {
+      "statement": "de7d8b4c",
+      "rejected": "6a09e667"
+    },
+    "syntax.LiteralDisplay": {
+      "statement": "383351b1",
+      "rejected": "6a09e667"
+    },
+    "syntax.PredicatesAsTreeSitterReadsThem": {
+      "statement": "a03a2ba1",
+      "context": "10545eb7",
+      "consequences": "463e25ee",
+      "rejected": "935f0630"
+    },
+    "syntax.ReadLanguagesAlike": {
+      "statement": "f097553f",
+      "context": "1749303a",
+      "consequences": "8efbfb57",
+      "rejected": "a8c1b814"
+    },
+    "terraform.HclSyntax": {
+      "statement": "028f029a",
+      "constants": "6a3e2a06",
+      "source": "83cbdc0a",
+      "url": "6e8c5d2a"
+    },
+    "terraform.TerraformEffects": {
+      "statement": "50d918f9",
+      "rejected": "6a09e667"
+    },
+    "terraform.TerraformModules": {
+      "statement": "93e80017",
+      "constants": "f18e57be",
+      "source": "30ed2f9d",
+      "url": "3bdcf292"
+    },
+    "terraform.TerraformTypes": {
+      "statement": "51a3edf2",
+      "constants": "e8affe5b",
+      "source": "a18f8069",
+      "url": "c4bf42b2"
+    },
+    "typescript.ProgramNames": {
+      "statement": "e43182ec",
+      "rejected": "48c09498"
+    }
+  }
+}

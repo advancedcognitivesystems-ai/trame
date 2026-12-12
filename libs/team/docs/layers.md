@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 11 December 2026, ordered by distance to the goals.*
+*The graph in force on 12 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -26,19 +26,21 @@ flowchart TB
     n10["The next version<br/><small>Shipment</small>"]:::unknown
     n11["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n12["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n13["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n14["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n15["The people of the repository<br/><small>Artefact</small>"]:::unknown
+    n13["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n14["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n15["What it states, published<br/><small>Obligation</small>"]:::neutral
+    n16["The people of the repository<br/><small>Artefact</small>"]:::unknown
+    n17["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Team · What it takes"]
-    n16["Browser<br/><small>Environment</small>"]:::neutral
-    n17["commands<br/><small>Package</small>"]:::neutral
-    n18["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n19["documents<br/><small>Package</small>"]:::neutral
-    n20["Local<br/><small>Environment</small>"]:::neutral
-    n21["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n22["std<br/><small>Package</small>"]:::neutral
-    n23["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n18["Browser<br/><small>Environment</small>"]:::neutral
+    n19["commands<br/><small>Package</small>"]:::neutral
+    n20["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n21["documents<br/><small>Package</small>"]:::neutral
+    n22["Local<br/><small>Environment</small>"]:::neutral
+    n23["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n24["std<br/><small>Package</small>"]:::neutral
+    n25["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   end
   n0 -->|Serves| n7
   n1 -->|Serves| n7
@@ -52,19 +54,22 @@ flowchart TB
   n8 -->|Serves| n7
   n9 -->|Serves| n7
   n9 -->|Applied by| n11
-  n10 -->|Ships| n15
-  n11 -->|In| n20
+  n10 -->|Ships| n16
+  n10 -->|Follows the policy| n17
+  n11 -->|In| n22
   n13 -->|Runs elsewhere| n10
   n13 -->|Its writer's settings| n12
   n14 -->|Ships| n13
-  n17 -->|Serves| n7
-  n18 -->|In| n20
+  n15 -->|Serves| n7
+  n17 -->|Its obligations| n15
   n19 -->|Serves| n7
-  n21 -->|In| n16
-  n22 -->|Serves| n7
-  n23 -->|Serves| n7
-  n23 -->|Applied by| n18
-  n23 -->|Applied by| n21
+  n20 -->|In| n22
+  n21 -->|Serves| n7
+  n23 -->|In| n18
+  n24 -->|Serves| n7
+  n25 -->|Serves| n7
+  n25 -->|Applied by| n20
+  n25 -->|Applied by| n23
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

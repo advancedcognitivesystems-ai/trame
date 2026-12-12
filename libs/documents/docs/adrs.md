@@ -1,6 +1,6 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 11 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 12 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
 > **8 architecture decisions, 7 held by the nodes that apply them**
 
@@ -21,7 +21,7 @@
 
 ### The page is assembled
 
-`ThePageIsAssembled` · `src/browser.ts:235` · status: **held**
+`ThePageIsAssembled` · `src/browser.ts:235` · status: **held** · published
 
 The page's script was the only code of Trame outside the graph: written by hand, wired by hand, its values written in it. It is now a component assembled for the browser, its entry point and its explorer bodies of the graph.
 
@@ -44,7 +44,7 @@ Consequences: The page's program is written by the assembly, like the command li
 
 ### The documents' choices, taken whole
 
-`DocumentsTakenWhole` · `src/compositions.ts:98`
+`DocumentsTakenWhole` · `src/compositions.ts:98` · published
 
 What the library's renderers and its page need is chosen once, here, with its reasons: a project takes each composition whole in its environments, and adopts this decision for the choices that take them.
 
@@ -67,7 +67,7 @@ Consequences: A project takes a composition by a choice of its own, in its envir
 
 ### The documents speak the views' language
 
-`TheViewsLanguage` · `src/language.ts:182` · status: **held**
+`TheViewsLanguage` · `src/language.ts:182` · status: **held** · published
 
 The views speak one language, the one their words are written in: what renders their documents writes its dates, its lists, its marks and its numbers in it, through a port every project realizes with the library's decision.
 
@@ -90,7 +90,7 @@ Consequences: The engine's g.lib, the renderers and the page read the same nodes
 
 ### A style sheet writes no value
 
-`StyleThroughVariables` · `src/page.ts:992` · status: **held**
+`StyleThroughVariables` · `src/page.ts:992` · status: **held** · published
 
 The values of the page's appearance are decisions of the graph: the page writes them as variables before its style sheets, which hold only variables, names and keywords.
 
@@ -114,7 +114,7 @@ Consequences: Each family of measures is a decision of appearance, and the theme
 
 ### One renderer, its syntax a choice
 
-`OneRendererManySyntaxes` · `src/rendering.ts:449` · status: **held**
+`OneRendererManySyntaxes` · `src/rendering.ts:449` · status: **held** · published
 
 A document is rendered by one renderer, which says each piece in words and finds where references lead; the syntax it writes in is a port, chosen per audience, and the figures a second port, which the syntax reaches.
 
@@ -138,7 +138,7 @@ Consequences: The words of a document are said once, by the renderer; a new form
 
 ### The scenarios render as a project does
 
-`HowTheScenariosRender` · `src/scenarios.ts:520` · status: **held**
+`HowTheScenariosRender` · `src/scenarios.ts:520` · status: **held** · published
 
 The renderers are pure: they receive documents in the intermediate format, the contract of the views, and give text. The scenarios render documents written in it, with each syntax and each kind of figures the library offers, chosen as a project chooses them; what its syntax elements write in HTML is read back by the engine that builds the library.
 
@@ -161,7 +161,7 @@ Consequences: A change of the renderers shows in the expected documents, line by
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:98` · status: **held**
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:108` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 
@@ -184,7 +184,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:45` · status: **held**
+`TakenFromTheLibraries` · `src/taken.ts:45` · status: **held** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 

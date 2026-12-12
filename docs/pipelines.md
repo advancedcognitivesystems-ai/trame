@@ -1,6 +1,6 @@
 # Pipelines
 
-*What trame ship runs for each shipment on 11 December 2026, in order, as the engine computes it: its artefacts produced, the checks a program makes, the obligations to prove, the programs that deploy it, the dossier.*
+*What trame ship runs for each shipment on 12 December 2026, in order, as the engine computes it: its artefacts produced, the checks a program makes, the obligations to prove, the programs that deploy it, the dossier.*
 
 <a id="IntoMain"></a>
 
@@ -593,16 +593,16 @@ flowchart TB
 
 ## The files that run it elsewhere
 
-> **The files that run it elsewhere does not ship yet: 1 of 3 obligations holds.**
+> **The files that run it elsewhere ships: every obligation holds.**
 
 For the target repository.
 
 ```mermaid
 flowchart TB
-  n0["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+  n0["The pull requests' workflow<br/><small>Artefact</small>"]:::held
   n1["A workflow of GitHub Actions<br/><small>Syntax element</small>"]:::held
-  n2["The site's workflow<br/><small>Artefact</small>"]:::unknown
-  n3["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+  n2["The site's workflow<br/><small>Artefact</small>"]:::held
+  n3["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
   n0 -->|Produced by| n1
   n3 -->|Ships| n0
   n3 -->|Ships| n2
@@ -618,12 +618,12 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `.github/workflows/trame-pull-request.yml` | [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow) | — | **unknown** | 11 December 2026 by claude  |
-| 2 | produce | [The site's workflow](sdlc.md#SiteWorkflow) · `.github/workflows/trame-site.yml` | [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow) | — | **unknown** | 11 December 2026 by claude  |
+| 1 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `.github/workflows/trame-pull-request.yml` | [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow) | — | **held** | 12 December 2026 by claude  |
+| 2 | produce | [The site's workflow](sdlc.md#SiteWorkflow) · `.github/workflows/trame-site.yml` | [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow) | — | **held** | 12 December 2026 by claude  |
 | 3 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 4 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **unknown** | 11 December 2026 by claude  |
-| 5 | prove | [The site's workflow](sdlc.md#SiteWorkflow) | — | the shipment | **unknown** | 11 December 2026 by claude  |
-| 6 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **unknown** | 11 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-11-9a58ea25.json` |
+| 4 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 12 December 2026 by claude  |
+| 5 | prove | [The site's workflow](sdlc.md#SiteWorkflow) | — | the shipment | **held** | 12 December 2026 by claude  |
+| 6 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 12 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-12-47b46411.json` |
 
 `trame ship RunnersWritten --by <name>`
 

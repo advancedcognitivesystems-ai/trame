@@ -1244,8 +1244,9 @@ which in the lock; a migration never publishes a value again. A project says it 
 it publishes is its choice (g165, judgment 0.6.0): the obligation that applies `Published` names them by kind, every
 part of a kind or those named (a field, or the statement); a kind not named publishes nothing, and without parameters
 every part is. `trame publish` freezes those parts and `trame.lock` holds them still; any other part changes freely.
-The example publishes 46 declarations, Poselia 150, each everything; Trame and its libraries will publish their
-statements, leaving free the words of their engines, the data of their scenarios and the bodies of their rules.
+The example publishes 46 declarations, Poselia 150, each everything; Trame (196), std (93) and the libraries publish
+what they state and record (judgment 0.6.1's `StatementsAndRecords`), leaving free the words of their engines, the
+data of their scenarios, the values of their decisions and the bodies of their rules.
 
 **A change reaches main by a pull request** (D1, g109, ci 0.5.0). The merge into main is a shipment of each project,
 `IntoMain`: it ships the project's version (all its code) and follows a policy, which for the example and Poselia proves
@@ -1507,7 +1508,7 @@ declarations with), the types of Node below 23 (they follow the Node.js that run
   is a shipment of each project, checked on GitHub at each pull request by a workflow written from the graph, which
   writes the review of the branch and keeps GitHub from merging what people decided; the repository's settings are a
   decision of the graph, which a shipment of Trame applies and reads back (g110, std 0.20.0, ci 0.7.0). Left: Pages.
-  Trame's own graph is published once the plan is done.
+  Trame, std and the libraries publish what they state and record since g165 (a project chooses its parts).
 - **The SDLC**: a shipment of a library version (its release, then a warning in the projects that import an older one; proposed); a
   signature with a key, read from outside the graph (the seal is an attribution); a status that reads itself said as an
   error of the graph rather than unknown (since g69 no kind lets one be written); a deployment in a workflow that publishes somewhere real (GitHub

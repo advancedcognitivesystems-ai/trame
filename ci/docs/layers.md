@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 11 December 2026, ordered by distance to the goals.*
+*The graph in force on 12 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -42,30 +42,32 @@ flowchart TB
     n24["The next version<br/><small>Shipment</small>"]:::unknown
     n25["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n26["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n27["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n28["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n29["The library of writers<br/><small>Artefact</small>"]:::unknown
+    n27["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n28["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n29["What it states, published<br/><small>Obligation</small>"]:::neutral
+    n30["The library of writers<br/><small>Artefact</small>"]:::unknown
+    n31["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph shell["Continuous integration · Shell"]
-    n30["A script of Bash<br/><small>Syntax element</small>"]:::held
+    n32["A script of Bash<br/><small>Syntax element</small>"]:::held
   end
   subgraph taken["Continuous integration · What it takes"]
-    n31["Browser<br/><small>Environment</small>"]:::neutral
-    n32["commands<br/><small>Package</small>"]:::neutral
-    n33["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n34["documents<br/><small>Package</small>"]:::neutral
-    n35["Local<br/><small>Environment</small>"]:::neutral
-    n36["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n37["std<br/><small>Package</small>"]:::neutral
-    n38["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n33["Browser<br/><small>Environment</small>"]:::neutral
+    n34["commands<br/><small>Package</small>"]:::neutral
+    n35["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n36["documents<br/><small>Package</small>"]:::neutral
+    n37["Local<br/><small>Environment</small>"]:::neutral
+    n38["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n39["std<br/><small>Package</small>"]:::neutral
+    n40["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   end
   subgraph yaml["Continuous integration · YAML"]
-    n39["A YAML document<br/><small>Syntax element</small>"]:::held
+    n41["A YAML document<br/><small>Syntax element</small>"]:::held
   end
   n0 -->|Serves| n8
   n1 -->|Defined by| n0
   n1 -->|Depends on| n0
-  n1 -->|Depends on| n39
+  n1 -->|Depends on| n41
   n1 -->|Depends on| n4
   n1 -->|Depends on| n3
   n1 -->|Depends on| n2
@@ -101,24 +103,27 @@ flowchart TB
   n22 -->|Serves| n9
   n23 -->|Serves| n9
   n23 -->|Applied by| n25
-  n24 -->|Ships| n29
-  n24 -->|Requires| n39
-  n24 -->|Requires| n30
+  n24 -->|Ships| n30
+  n24 -->|Requires| n41
+  n24 -->|Requires| n32
   n24 -->|Requires| n1
-  n25 -->|In| n35
+  n24 -->|Follows the policy| n31
+  n25 -->|In| n37
   n27 -->|Produced by| n1
   n27 -->|Runs elsewhere| n24
   n27 -->|Its writer's settings| n26
   n28 -->|Ships| n27
-  n30 -->|Depends on| n4
-  n32 -->|Serves| n9
-  n33 -->|In| n35
+  n29 -->|Serves| n9
+  n31 -->|Its obligations| n29
+  n32 -->|Depends on| n4
   n34 -->|Serves| n9
-  n36 -->|In| n31
-  n37 -->|Serves| n9
-  n38 -->|Serves| n9
-  n38 -->|Applied by| n33
-  n38 -->|Applied by| n36
+  n35 -->|In| n37
+  n36 -->|Serves| n9
+  n38 -->|In| n33
+  n39 -->|Serves| n9
+  n40 -->|Serves| n9
+  n40 -->|Applied by| n35
+  n40 -->|Applied by| n38
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

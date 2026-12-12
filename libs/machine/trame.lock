@@ -1,0 +1,33 @@
+{
+  "published": {
+    "machine.MachineLanguage": {
+      "statement": "1cdd42bc",
+      "rejected": "6a09e667"
+    },
+    "machine.NodePlatforms": {
+      "statement": "e1e82672",
+      "constants": "9f7c9b98",
+      "source": "4f8993a4",
+      "url": "c445348c"
+    },
+    "product.AskedOnce": {
+      "statement": "5c6289ed"
+    },
+    "sdlc.MergedByPeopleWhenTheyDecided": {
+      "statement": "a4ca42de",
+      "context": "abc042af",
+      "consequences": "7100bb90",
+      "rejected": "b7f95ecd"
+    },
+    "sdlc.PullRequestsOnGitHub": {
+      "statement": "d267c8dd",
+      "rejected": "20a27e26"
+    },
+    "taken.TakenFromTheLibraries": {
+      "statement": "6056c3db",
+      "context": "0eccf6bb",
+      "consequences": "5f9816a4",
+      "rejected": "6a09e667"
+    }
+  }
+}

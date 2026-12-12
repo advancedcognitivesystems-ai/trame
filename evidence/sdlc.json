@@ -14528,5 +14528,62 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "3401c44aede1e786a25da8a26dd31e5b43d2cd187d576fceeb4afb2c774c8810"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-12",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "4ecc5d76de40f39ca47006327907c6bfc6c55b0068209c8349da28a944ff65cf",
+    "code": "eda35fc0",
+    "by": "claude",
+    "engine": "373b4883f873c104",
+    "signature": "attribution",
+    "seal": "5b3ec46389727a4b566ecc8225d55bcf926d8d7be003453a75eb0e1a5cf70852"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-12",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "4ecc5d76de40f39ca47006327907c6bfc6c55b0068209c8349da28a944ff65cf",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "2532a5245ee90f29f162694aa7c61361ee4957f2641ba330abaf373ae67fffc8"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-12",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "47b46411",
+    "url": "evidence/shipments/RunnersWritten-2026-12-12-47b46411.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "6ecb25fced61aa58542c3afa6fc8132e517c057b0b80b81a72ee9b23775546c3"
+  },
+  {
+    "node": "sdlc.SiteWorkflow",
+    "at": "2026-12-12",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "696a565c68abe4a156c549665fb4e53b9ce12e6dcb5d006f00e9eda45a742ca1",
+    "code": "38f7e772",
+    "by": "claude",
+    "engine": "373b4883f873c104",
+    "signature": "attribution",
+    "seal": "991218293d7af4ba0bce6661b8034c3fc0719ae8f51ba3a81bad3f0a8d4ef882"
+  },
+  {
+    "node": "sdlc.SiteWorkflow",
+    "at": "2026-12-12",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "696a565c68abe4a156c549665fb4e53b9ce12e6dcb5d006f00e9eda45a742ca1",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "6d384f622210365003067540fc722efac24fd88cbbedc619b092e0790ea8a716"
   }
 ]

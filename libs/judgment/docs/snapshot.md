@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 11 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 12 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Judgment · Effects
 
@@ -422,6 +422,18 @@ Release · `R0_6_0`
 - Language: shared
 - Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
 
+### Version 0.6.1
+
+Release · `R0_6_1`
+
+- Released by: trame
+- Version: 0.6.1
+- Released on: 2026-12-11
+- What changes: What is stated and recorded, published: StatementsAndRecords, the parts Trame, std and the libraries publish; the judgment publishes its own
+- Fingerprint: 80d0109515fa5ca5
+- Language: shared
+- Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
+
 ## Judgment · Rules
 
 ### As many links as asked
@@ -644,7 +656,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The judgment
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -652,7 +664,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -700,12 +712,21 @@ Obligation · `RequirementsServed`
 - Applies the family: The product a shipment serves holds
 - Serves: Versions that hold
 
+### What it states, published
+
+Obligation · `StatementsPublished`
+
+- Owner: trame
+- A gap weighs: error
+- Applies the family: What people decided is published
+- Serves: Versions that hold
+
 ### How a version is made
 
 Policy · `VersionMode`
 
 - Owner: trame
-- Its obligations: Its code verified, Its requirements held, Its decisions applied, Its packages safe
+- Its obligations: Its code verified, Its requirements held, Its decisions applied, Its packages safe, What it states, published
 
 ## Judgment · What it takes
 

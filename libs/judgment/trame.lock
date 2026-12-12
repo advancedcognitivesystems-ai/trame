@@ -1,0 +1,107 @@
+{
+  "published": {
+    "effects.PlatformEffects": {
+      "statement": "c33e2724",
+      "rejected": "6a09e667"
+    },
+    "hardening.HarderNeverSofter": {
+      "statement": "124d4aa3",
+      "context": "ee8510db",
+      "consequences": "345f1cd4",
+      "rejected": "a047cf23"
+    },
+    "obligations.Applied": {
+      "statement": "ff8774ca"
+    },
+    "obligations.Checked": {
+      "statement": "1dc6722d"
+    },
+    "obligations.Identified": {
+      "statement": "58b183a6"
+    },
+    "obligations.PartPublished": {
+      "statement": "a5e2de3a"
+    },
+    "obligations.Preceded": {
+      "statement": "d6e4eede"
+    },
+    "obligations.Published": {
+      "statement": "43d81f7a"
+    },
+    "obligations.Reviewed": {
+      "statement": "cb8850d2"
+    },
+    "obligations.Ruled": {
+      "statement": "6ff2c4bd"
+    },
+    "obligations.Safe": {
+      "statement": "f3b25b11"
+    },
+    "obligations.Served": {
+      "statement": "fb4c1862"
+    },
+    "obligations.Verified": {
+      "statement": "b18b6361"
+    },
+    "product.EffectsSaidOnce": {
+      "statement": "5bacc9f4"
+    },
+    "product.EvidenceHolds": {
+      "statement": "e2f5b4eb"
+    },
+    "product.JudgedAsAProjectWants": {
+      "statement": "438fe486"
+    },
+    "product.SharedRules": {
+      "statement": "775fc8c1"
+    },
+    "product.VersionsThatHold": {
+      "statement": "87bb3141"
+    },
+    "rules.Linked": {
+      "statement": "12bc824b"
+    },
+    "rules.NeverReaches": {
+      "statement": "0feacc28"
+    },
+    "rules.Reaches": {
+      "statement": "dd764d22"
+    },
+    "rules.WithoutEffects": {
+      "statement": "8cbecb73"
+    },
+    "rules.WordsOf": {
+      "statement": "52c1883a"
+    },
+    "scenarios.HowTheScenariosRun": {
+      "statement": "a63e988a",
+      "context": "32692f39",
+      "consequences": "fed7040c",
+      "rejected": "02d22444"
+    },
+    "scenarios.ScenarioData": {
+      "statement": "8c36b383",
+      "rejected": "6a09e667"
+    },
+    "scenarios.WordsLanguage": {
+      "statement": "d28c73eb",
+      "rejected": "8a8b5169"
+    },
+    "sdlc.MergedByPeopleWhenTheyDecided": {
+      "statement": "a4ca42de",
+      "context": "abc042af",
+      "consequences": "7100bb90",
+      "rejected": "b7f95ecd"
+    },
+    "sdlc.PullRequestsOnGitHub": {
+      "statement": "d9a4397d",
+      "rejected": "20a27e26"
+    },
+    "taken.TakenFromTheLibraries": {
+      "statement": "6056c3db",
+      "context": "0eccf6bb",
+      "consequences": "5f9816a4",
+      "rejected": "6a09e667"
+    }
+  }
+}

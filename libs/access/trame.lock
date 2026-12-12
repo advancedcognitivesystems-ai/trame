@@ -1,0 +1,135 @@
+{
+  "published": {
+    "accounts.RootMadeAtDeployment": {
+      "statement": "01306c5d",
+      "context": "a2bf5371",
+      "consequences": "9727b331",
+      "rejected": "476bd0c0"
+    },
+    "accounts.ScryptParameters": {
+      "statement": "e7c8968e",
+      "constants": "d8a8d890",
+      "source": "1fd44d4e",
+      "url": "5870a400"
+    },
+    "accounts.TokenSize": {
+      "statement": "0532ed4e",
+      "constants": "4067dc09",
+      "source": "7d233c2c",
+      "url": "a981b69b"
+    },
+    "admission.AttributesOfTheCaller": {
+      "statement": "9446596c",
+      "context": "f05f5542",
+      "consequences": "0be5f542",
+      "rejected": "588bbf89"
+    },
+    "admission.CheckedBeforeTheBody": {
+      "statement": "70b2554a",
+      "context": "82f92d61",
+      "consequences": "5e48e6a0",
+      "rejected": "f622ede9"
+    },
+    "attributes.Abac": {
+      "statement": "97efa00a",
+      "constants": "3b7d74d1",
+      "source": "d0449eb2",
+      "url": "d84a9adc"
+    },
+    "combining.CombiningChosenByTheProduct": {
+      "statement": "261fb315",
+      "context": "2eae10bc",
+      "consequences": "1758c6b8",
+      "rejected": "fcdfdccc"
+    },
+    "combining.Xacml": {
+      "statement": "aa7b02dc",
+      "constants": "b1f3b9b3",
+      "source": "a8b9492f",
+      "url": "93a90791"
+    },
+    "product.CallersKnown": {
+      "statement": "6ae51c59"
+    },
+    "provider.JsonWebTokens": {
+      "statement": "e7aa6609",
+      "constants": "c322b911",
+      "source": "bb7aee1b",
+      "url": "5b88ac6a"
+    },
+    "relations.OpenFgaModel": {
+      "statement": "d9d65b70",
+      "constants": "e1ede638",
+      "source": "4e8f2d73",
+      "url": "f6c5a86f"
+    },
+    "relations.RelationsAsZanzibar": {
+      "statement": "afbba98c",
+      "context": "3c4a85da",
+      "consequences": "0b0644aa",
+      "rejected": "1d2e5343"
+    },
+    "relations.Zanzibar": {
+      "statement": "1452f933",
+      "constants": "21fe12a0",
+      "source": "8e3df66d",
+      "url": "73dd0936"
+    },
+    "scenarios.AccessData": {
+      "statement": "4a63a5b2",
+      "rejected": "6a09e667"
+    },
+    "scenarios.BrokenModel": {
+      "statement": "0b9c0d79",
+      "rejected": "6a09e667"
+    },
+    "scenarios.CombiningSamples": {
+      "statement": "173f699f",
+      "rejected": "6a09e667"
+    },
+    "scenarios.EachAlgorithmPlayed": {
+      "statement": "d0619cea",
+      "context": "2edfbc2a",
+      "consequences": "f5435177",
+      "rejected": "7aad3aa4"
+    },
+    "scenarios.PlayedAsAProductRuns": {
+      "statement": "018e86fa",
+      "context": "36f1d34a",
+      "consequences": "e55a2055",
+      "rejected": "09c548e5"
+    },
+    "scenarios.ProviderSample": {
+      "statement": "d195098b",
+      "rejected": "6a09e667"
+    },
+    "scenarios.RelationSamples": {
+      "statement": "21295edc",
+      "rejected": "6a09e667"
+    },
+    "scenarios.SampleModel": {
+      "statement": "d888b342",
+      "rejected": "6a09e667"
+    },
+    "sdlc.MergedByPeopleWhenTheyDecided": {
+      "statement": "a4ca42de",
+      "context": "abc042af",
+      "consequences": "7100bb90",
+      "rejected": "b7f95ecd"
+    },
+    "sdlc.PullRequestsOnGitHub": {
+      "statement": "9df80c9c",
+      "rejected": "20a27e26"
+    },
+    "taken.TakenFromTheLibraries": {
+      "statement": "6056c3db",
+      "context": "0eccf6bb",
+      "consequences": "5f9816a4",
+      "rejected": "6a09e667"
+    },
+    "words.WordsLanguage": {
+      "statement": "2cc51cf5",
+      "rejected": "6a09e667"
+    }
+  }
+}

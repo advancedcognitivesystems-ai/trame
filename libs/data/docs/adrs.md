@@ -1,6 +1,6 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 11 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 12 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
 > **5 architecture decisions, 5 held by the nodes that apply them**
 
@@ -18,7 +18,7 @@
 
 ### An entity is described once
 
-`DescribedOnce` · `src/principles.ts:14` · status: **held**
+`DescribedOnce` · `src/principles.ts:14` · status: **held** · published
 
 The data a product keeps outside the graph is a kind of node, carried by this library: its description is the one source of its type, its names, its stored form, its reading and its migrations.
 
@@ -42,7 +42,7 @@ Consequences: A project that imports the library writes entities: their fields, 
 
 ### The store keeps each caller to their own records
 
-`KeptByTheStore` · `src/records.ts:380` · status: **held**
+`KeptByTheStore` · `src/records.ts:380` · status: **held** · published
 
 An entity owned by a person (or a tenant) is read, counted and changed, within a caller's scope, as that caller's records only (data 0.7.0): what std's TheCaller says of the request, which the admission set before the body.
 
@@ -65,7 +65,7 @@ Consequences: RecordsInSql reads the scope: within a person's, a record of someo
 
 ### The library's scenarios keep what they write as a product would
 
-`KeptAsAProductWould` · `src/scenarios.ts:371` · status: **held**
+`KeptAsAProductWould` · `src/scenarios.ts:371` · status: **held** · published
 
 Documents in a device's preferences kept in memory, records in an SQLite database in memory, its tables started with what the entity declares, PostgreSQL's statements read through its dialect's port: the library's code runs against real engines of storage, and leaves nothing behind.
 
@@ -88,7 +88,7 @@ Consequences: SQLite runs in the scenarios' process; PostgreSQL is only read, it
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:97` · status: **held**
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:107` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 
@@ -111,7 +111,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:51` · status: **held**
+`TakenFromTheLibraries` · `src/taken.ts:51` · status: **held** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 

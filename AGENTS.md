@@ -398,7 +398,9 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   kind, or those named, a field or the statement); a kind not named publishes nothing, and without parameters every
   part is published. `trame publish` freezes those parts, `trame.lock` holds them still, and any other part changes
   freely (judgment's rule `PartPublished` says which; the engine reads the choice from the project's own obligations).
-  The example and Poselia publish everything; Trame, std and the libraries will publish their statements.
+  The example and Poselia publish everything; Trame, std and the libraries (geometry aside, its owner's) publish what
+  they state and record, judgment 0.6.1's `StatementsAndRecords`: goals, ADRs and assumptions whole, the statements of
+  requirements, SLOs and decisions with what a decision rejected, standards, quantities, actors, roles and records.
 - **A value holds at every date** (C5, g106). Only an amendment has an end (`until`); the day after, its target is as
   its declaration and the amendments then in force make it. An amendment that ends over a value nobody decided is an
   error to that value's owner, now; the amendment's owner is warned as its end nears (`LanguageSettings.amendment`). A

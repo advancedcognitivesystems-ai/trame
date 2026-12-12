@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11",
+  "at": "2026-12-12",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -5406,10 +5406,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.6.0",
+        "version": "0.6.1",
         "joins": "library",
         "from": "path",
-        "at": "libs/judgment/releases/0.6.0"
+        "at": "libs/judgment/releases/0.6.1"
       }
     },
     {
@@ -11319,7 +11319,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -11496,7 +11496,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -11672,11 +11672,44 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
         "media": "application/yaml"
+      }
+    },
+    {
+      "id": "sdlc.StatementsPublished",
+      "kind": "obligation",
+      "title": "What it states, published",
+      "fields": {
+        "owner": "trame",
+        "params": {
+          "parts": {
+            "goal": true,
+            "adr": true,
+            "assumption": true,
+            "requirement": [
+              "statement"
+            ],
+            "slo": [
+              "statement"
+            ],
+            "decision": [
+              "statement",
+              "rejected"
+            ],
+            "standard": true,
+            "quantity": true,
+            "actor": true,
+            "role": true,
+            "amendment": true,
+            "repeal": true,
+            "approval": true
+          }
+        },
+        "gaps": "error"
       }
     },
     {
@@ -23874,6 +23907,11 @@
       "kind": "obligations"
     },
     {
+      "from": "sdlc.MergeMode",
+      "to": "sdlc.StatementsPublished",
+      "kind": "obligations"
+    },
+    {
       "from": "sdlc.NextGeneration",
       "to": "sdlc.EngineCandidate",
       "kind": "ships"
@@ -24522,6 +24560,11 @@
       "from": "sdlc.SiteWorkflow",
       "to": "sdlc.SiteFiles",
       "kind": "publishes"
+    },
+    {
+      "from": "sdlc.StatementsPublished",
+      "to": "product.SingleSource",
+      "kind": "serves"
     },
     {
       "from": "sdlc.TrameSdlc",

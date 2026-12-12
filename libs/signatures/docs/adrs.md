@@ -1,6 +1,6 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 11 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 12 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
 > **6 architecture decisions, 6 held by the nodes that apply them**
 
@@ -19,7 +19,7 @@
 
 ### Played on a graph, published in memory
 
-`KeysPlayedOnAGraph` · `src/keys.ts:104` · status: **held**
+`KeysPlayedOnAGraph` · `src/keys.ts:104` · status: **held** · published
 
 The keys command reads a graph the engine compiled; only what GitHub publishes is in memory.
 
@@ -41,7 +41,7 @@ Consequences: The scenarios compile a small project of the library's own, whose 
 
 ### Keys checked where their people publish them
 
-`KeysCheckedWherePublished` · `src/published.ts:156` · status: **held**
+`KeysCheckedWherePublished` · `src/published.ts:156` · status: **held** · published
 
 A check runs the keys command where a project's commands run: the keys its actors declare against those GitHub publishes, never at a build.
 
@@ -64,7 +64,7 @@ Consequences: Each place people publish keys at is an add-on of PublishedKeys (G
 
 ### Played on what a project runs
 
-`PlayedAsAProjectRuns` · `src/scenarios.ts:197` · status: **held**
+`PlayedAsAProjectRuns` · `src/scenarios.ts:197` · status: **held** · published
 
 The ways are played on Node.js's hashing and signatures; only the key at hand is in memory.
 
@@ -86,7 +86,7 @@ Consequences: The scenarios hash and verify for real; the signature they check i
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:102` · status: **held**
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:112` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 
@@ -109,7 +109,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### Evidence sealed as its project chooses
 
-`SealedByTheWaysChosen` · `src/seals.ts:257` · status: **held**
+`SealedByTheWaysChosen` · `src/seals.ts:257` · status: **held** · published
 
 Each record says the way that sealed it; a project chooses its ways in order, the engine knows them all.
 
@@ -133,7 +133,7 @@ Consequences: A project chooses its ways of sealing in order (Signatures, an ext
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:38` · status: **held**
+`TakenFromTheLibraries` · `src/taken.ts:38` · status: **held** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 

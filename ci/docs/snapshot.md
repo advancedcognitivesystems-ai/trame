@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 11 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 12 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Continuous integration · GitHub Actions
 
@@ -310,10 +310,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.6.0
+- Version: 0.6.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../libs/judgment/releases/0.6.0
+- Its path: ../libs/judgment/releases/0.6.1
 - Serves: A shipment runs elsewhere as it runs here
 
 ### Trame
@@ -542,7 +542,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../.github/workflows/ci-pull-request.yml
@@ -567,14 +567,30 @@ Shipment · `NextVersion` · **unknown**
 - Target: version
 - Ships: The library of writers
 - Requires: A YAML document, A script of Bash, A workflow of GitHub Actions
+- Follows the policy: How a version is made
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository
 - Ships: The pull requests' workflow
+
+### What it states, published
+
+Obligation · `StatementsPublished`
+
+- Owner: trame
+- A gap weighs: error
+- Serves: A shipment runs elsewhere as it runs here
+
+### How a version is made
+
+Policy · `VersionMode`
+
+- Owner: trame
+- Its obligations: What it states, published
 
 ## Continuous integration · Shell
 

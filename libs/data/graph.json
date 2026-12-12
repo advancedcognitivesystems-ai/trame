@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "nodes": [
     {
       "id": "documents.Conforms",
@@ -175,10 +175,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.6.0",
+        "version": "0.6.1",
         "joins": "library",
         "from": "path",
-        "at": "../judgment/releases/0.6.0"
+        "at": "../judgment/releases/0.6.1"
       },
       "diagnostics": []
     },
@@ -1317,7 +1317,7 @@
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
-      "source": "src/sdlc.ts:97",
+      "source": "src/sdlc.ts:107",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1334,7 +1334,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "source": "src/sdlc.ts:65",
+      "source": "src/sdlc.ts:75",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1468,6 +1468,7 @@
           "sdlc.PullRequestWorkflow",
           "sdlc.RequirementsServed",
           "sdlc.RunnersWritten",
+          "sdlc.StatementsPublished",
           "sdlc.VersionMode",
           "shelves.Book",
           "shelves.Catalogued",
@@ -1512,7 +1513,7 @@
       "id": "sdlc.OurWayOfMerging",
       "kind": "binding",
       "title": "Merged once it holds, unless people decided",
-      "source": "src/sdlc.ts:91",
+      "source": "src/sdlc.ts:101",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -1533,7 +1534,7 @@
       "id": "sdlc.PullRequestsOnGitHub",
       "kind": "decision",
       "title": "How a pull request is checked on GitHub",
-      "source": "src/sdlc.ts:73",
+      "source": "src/sdlc.ts:83",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1564,7 +1565,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:115",
+      "source": "src/sdlc.ts:125",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1591,7 +1592,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:129",
+      "source": "src/sdlc.ts:139",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1608,6 +1609,41 @@
       "diagnostics": []
     },
     {
+      "id": "sdlc.StatementsPublished",
+      "kind": "obligation",
+      "title": "What it states, published",
+      "source": "src/sdlc.ts:59",
+      "fields": {
+        "owner": "trame",
+        "params": {
+          "parts": {
+            "goal": true,
+            "adr": true,
+            "assumption": true,
+            "requirement": [
+              "statement"
+            ],
+            "slo": [
+              "statement"
+            ],
+            "decision": [
+              "statement",
+              "rejected"
+            ],
+            "standard": true,
+            "quantity": true,
+            "actor": true,
+            "role": true,
+            "amendment": true,
+            "repeal": true,
+            "approval": true
+          }
+        },
+        "gaps": "error"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The library of data",
@@ -1620,7 +1656,7 @@
       },
       "result": {
         "path": "src",
-        "code": "ccd1ed9e"
+        "code": "44ff2cb8"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1630,7 +1666,7 @@
       "id": "sdlc.VersionMode",
       "kind": "policy",
       "title": "How a version is made",
-      "source": "src/sdlc.ts:58",
+      "source": "src/sdlc.ts:68",
       "fields": {
         "owner": "trame"
       },
@@ -4101,6 +4137,16 @@
       "kind": "ships"
     },
     {
+      "from": "sdlc.StatementsPublished",
+      "to": "judgment/obligations.Published",
+      "kind": "applies"
+    },
+    {
+      "from": "sdlc.StatementsPublished",
+      "to": "product.DataDescribedOnce",
+      "kind": "serves"
+    },
+    {
       "from": "sdlc.VersionMode",
       "to": "sdlc.FunctionsVerified",
       "kind": "obligations"
@@ -4118,6 +4164,11 @@
     {
       "from": "sdlc.VersionMode",
       "to": "sdlc.PackagesSafe",
+      "kind": "obligations"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.StatementsPublished",
       "kind": "obligations"
     },
     {

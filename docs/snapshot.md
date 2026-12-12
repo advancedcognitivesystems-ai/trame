@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 11 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 12 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -2282,10 +2282,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.6.0
+- Version: 0.6.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/judgment/releases/0.6.0
+- Its path: libs/judgment/releases/0.6.1
 - Serves: A single source of truth
 
 ### The questions of the machine
@@ -6600,7 +6600,7 @@ Artefact · `GraphPage` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -6617,7 +6617,7 @@ Artefact · `SiteFiles` · **unknown**
 
 ### The site's workflow
 
-Artefact · `SiteWorkflow` · **unknown**
+Artefact · `SiteWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-site.yml
@@ -6736,7 +6736,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository
@@ -6803,6 +6803,14 @@ Obligation · `LanguageServed`
 - Owner: trame
 - Serves: A specification that runs
 
+### What it states, published
+
+Obligation · `StatementsPublished`
+
+- Owner: trame
+- A gap weighs: error
+- Serves: A single source of truth
+
 ### How a generation is made
 
 Policy · `GenerationMode`
@@ -6815,7 +6823,7 @@ Policy · `GenerationMode`
 Policy · `MergeMode`
 
 - Owner: trame
-- Its obligations: The engine is verified, The rules of the architecture hold
+- Its obligations: The engine is verified, The rules of the architecture hold, What it states, published
 
 ### How the repository is set
 

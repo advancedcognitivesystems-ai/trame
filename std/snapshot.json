@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11",
+  "at": "2026-12-12",
   "nodes": [
     {
       "id": "access.Anyone",
@@ -2750,10 +2750,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.6.0",
+        "version": "0.6.1",
         "joins": "library",
         "from": "path",
-        "at": "../libs/judgment/releases/0.6.0"
+        "at": "../libs/judgment/releases/0.6.1"
       }
     },
     {
@@ -6552,6 +6552,39 @@
       "fields": {
         "owner": "trame",
         "target": "repository"
+      }
+    },
+    {
+      "id": "sdlc.StatementsPublished",
+      "kind": "obligation",
+      "title": "What it states, published",
+      "fields": {
+        "owner": "trame",
+        "params": {
+          "parts": {
+            "goal": true,
+            "adr": true,
+            "assumption": true,
+            "requirement": [
+              "statement"
+            ],
+            "slo": [
+              "statement"
+            ],
+            "decision": [
+              "statement",
+              "rejected"
+            ],
+            "standard": true,
+            "quantity": true,
+            "actor": true,
+            "role": true,
+            "amendment": true,
+            "repeal": true,
+            "approval": true
+          }
+        },
+        "gaps": "error"
       }
     },
     {
@@ -14092,6 +14125,11 @@
       "kind": "ships"
     },
     {
+      "from": "sdlc.StatementsPublished",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "sdlc.VersionMode",
       "to": "sdlc.FunctionsVerified",
       "kind": "obligations"
@@ -14124,6 +14162,11 @@
     {
       "from": "sdlc.VersionMode",
       "to": "sdlc.DataReviewed",
+      "kind": "obligations"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.StatementsPublished",
       "kind": "obligations"
     },
     {

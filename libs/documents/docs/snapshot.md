@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 11 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 12 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Documents · Appearance
 
@@ -1168,10 +1168,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.6.0
+- Version: 0.6.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../judgment/releases/0.6.0
+- Its path: ../judgment/releases/0.6.1
 - Serves: Documents rendered once, for every project
 
 ### Trame
@@ -2317,12 +2317,20 @@ Obligation · `RequirementsServed`
 - Owner: trame
 - Serves: Documents rendered once, for every project
 
+### What it states, published
+
+Obligation · `StatementsPublished`
+
+- Owner: trame
+- A gap weighs: error
+- Serves: Documents rendered once, for every project
+
 ### How a version is made
 
 Policy · `VersionMode`
 
 - Owner: trame
-- Its obligations: Its code verified, Its requirements held, Its decisions applied, Its packages safe
+- Its obligations: Its code verified, Its requirements held, Its decisions applied, Its packages safe, What it states, published
 
 ## Documents · What it takes
 

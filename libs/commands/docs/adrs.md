@@ -1,6 +1,6 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 11 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 12 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
 > **6 architecture decisions, 5 held by the nodes that apply them**
 
@@ -19,7 +19,7 @@
 
 ### An exported page carries its day
 
-`ExportedForItsDay` · `src/commands.ts:355` · status: **held**
+`ExportedForItsDay` · `src/commands.ts:355` · status: **held** · published
 
 An exported page carries the project at the day its line says, and links to where its earlier days and versions are read (0.9.0); trame dev, on a machine, still offers every date the graph changes at.
 
@@ -43,7 +43,7 @@ Consequences: trame export renders the project of the command at its day, once (
 
 ### The commands, taken whole
 
-`CommandsTakenWhole` · `src/compositions.ts:44`
+`CommandsTakenWhole` · `src/compositions.ts:44` · published
 
 The commands every project runs, and what they need on a machine, are chosen once, here, with their reasons: a project takes the composition whole in the environment where its commands run, and adopts this decision for the choice that takes it.
 
@@ -66,7 +66,7 @@ Consequences: A project takes the composition by a choice of its own and adopts 
 
 ### A command is played on a real graph
 
-`PlayedOnARealGraph` · `src/scenarios.ts:213` · status: **held**
+`PlayedOnARealGraph` · `src/scenarios.ts:213` · status: **held** · published
 
 What a command computes from a graph is played on one the engine compiles: a small project the library carries in its sources, compiled by the engine that plays the scenarios, only the platform kept in memory. The library adopts std's decision that the engine is a provider, reached through std's ports.
 
@@ -87,7 +87,7 @@ Consequences: The small project travels with each version, named by the library'
 
 ### A command writes documents as a project does
 
-`WrittenAsAProjectDoes` · `src/scenarios.ts:552` · status: **held**
+`WrittenAsAProjectDoes` · `src/scenarios.ts:552` · status: **held** · published
 
 The library's commands write the documents the views give with the renderers of libs/documents: one renderer, its syntax a choice per audience. Its scenarios choose the syntaxes a project chooses, and where its history is read.
 
@@ -110,7 +110,7 @@ Consequences: What a build writes is what the engine's build wrote, character fo
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:105` · status: **held**
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:115` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 
@@ -133,7 +133,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:38` · status: **held**
+`TakenFromTheLibraries` · `src/taken.ts:38` · status: **held** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 
