@@ -10,7 +10,7 @@
 
 ### Kinds and views say what; renderers say how
 
-`MeaningThenLook` · `src/rendering.ts:137` · status: **held**
+`MeaningThenLook` · `src/rendering.ts:137` · status: **held** · published
 
 Kinds and views describe meaning only, in an intermediate format of blocks and inlines (values with their unit, references, statuses, cards, figures); renderers choose the look: Markdown with Mermaid figures, terminal text, HTML.
 
@@ -30,7 +30,7 @@ Consequences: Three points of extension: a kind says what a node is, a view whic
 
 ### Trame's documents, rendered by the library of documents
 
-`RenderedByTheLibrary` · `src/rendering.ts:165` · status: **held**
+`RenderedByTheLibrary` · `src/rendering.ts:165` · status: **held** · published
 
 The renderers are libs/documents': Trame chooses their syntaxes for its files, its terminal and its page.
 

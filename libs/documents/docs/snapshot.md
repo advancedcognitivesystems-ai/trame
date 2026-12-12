@@ -2317,12 +2317,20 @@ Obligation · `RequirementsServed`
 - Owner: trame
 - Serves: Documents rendered once, for every project
 
+### What it states, published
+
+Obligation · `StatementsPublished`
+
+- Owner: trame
+- A gap weighs: error
+- Serves: Documents rendered once, for every project
+
 ### How a version is made
 
 Policy · `VersionMode`
 
 - Owner: trame
-- Its obligations: Its code verified, Its requirements held, Its decisions applied, Its packages safe
+- Its obligations: Its code verified, Its requirements held, Its decisions applied, Its packages safe, What it states, published
 
 ## Documents · What it takes
 

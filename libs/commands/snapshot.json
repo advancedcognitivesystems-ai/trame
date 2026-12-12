@@ -1639,6 +1639,39 @@
       }
     },
     {
+      "id": "sdlc.StatementsPublished",
+      "kind": "obligation",
+      "title": "What it states, published",
+      "fields": {
+        "owner": "trame",
+        "params": {
+          "parts": {
+            "goal": true,
+            "adr": true,
+            "assumption": true,
+            "requirement": [
+              "statement"
+            ],
+            "slo": [
+              "statement"
+            ],
+            "decision": [
+              "statement",
+              "rejected"
+            ],
+            "standard": true,
+            "quantity": true,
+            "actor": true,
+            "role": true,
+            "amendment": true,
+            "repeal": true,
+            "approval": true
+          }
+        },
+        "gaps": "error"
+      }
+    },
+    {
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The commands of every project",
@@ -2822,6 +2855,11 @@
       "kind": "ships"
     },
     {
+      "from": "sdlc.StatementsPublished",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
       "from": "sdlc.VersionMode",
       "to": "sdlc.CodeVerified",
       "kind": "obligations"
@@ -2844,6 +2882,11 @@
     {
       "from": "sdlc.VersionMode",
       "to": "sdlc.CallersIdentified",
+      "kind": "obligations"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.StatementsPublished",
       "kind": "obligations"
     },
     {

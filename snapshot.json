@@ -11680,6 +11680,39 @@
       }
     },
     {
+      "id": "sdlc.StatementsPublished",
+      "kind": "obligation",
+      "title": "What it states, published",
+      "fields": {
+        "owner": "trame",
+        "params": {
+          "parts": {
+            "goal": true,
+            "adr": true,
+            "assumption": true,
+            "requirement": [
+              "statement"
+            ],
+            "slo": [
+              "statement"
+            ],
+            "decision": [
+              "statement",
+              "rejected"
+            ],
+            "standard": true,
+            "quantity": true,
+            "actor": true,
+            "role": true,
+            "amendment": true,
+            "repeal": true,
+            "approval": true
+          }
+        },
+        "gaps": "error"
+      }
+    },
+    {
       "id": "sdlc.TheEngine",
       "kind": "artifact",
       "title": "The engine",
@@ -23874,6 +23907,11 @@
       "kind": "obligations"
     },
     {
+      "from": "sdlc.MergeMode",
+      "to": "sdlc.StatementsPublished",
+      "kind": "obligations"
+    },
+    {
       "from": "sdlc.NextGeneration",
       "to": "sdlc.EngineCandidate",
       "kind": "ships"
@@ -24522,6 +24560,11 @@
       "from": "sdlc.SiteWorkflow",
       "to": "sdlc.SiteFiles",
       "kind": "publishes"
+    },
+    {
+      "from": "sdlc.StatementsPublished",
+      "to": "product.SingleSource",
+      "kind": "serves"
     },
     {
       "from": "sdlc.TrameSdlc",

@@ -16,7 +16,7 @@
 
 ### Node's platforms
 
-`NodePlatforms` · `src/machine.ts:25`
+`NodePlatforms` · `src/machine.ts:25` · published
 
 The names Node gives to the system it runs on, as os.platform() answers: what a project lists among the systems it runs on.
 
@@ -41,7 +41,7 @@ Source: Node.js documentation: os.platform() · `https://nodejs.org/api/os.html#
 
 ### The language the questions speak in.
 
-`MachineLanguage` · `src/machine.ts:55`
+`MachineLanguage` · `src/machine.ts:55` · published
 
 | Case | Value |
 |---|---|

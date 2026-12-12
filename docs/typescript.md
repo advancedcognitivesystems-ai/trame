@@ -16,7 +16,7 @@
 
 ### Names of a program
 
-`ProgramNames` · `src/typescript.ts:32`
+`ProgramNames` · `src/typescript.ts:32` · published
 
 How the TypeScript writer names what a program declares: the result of the start, the import of a body (the prefix, then the name of the step), the periods of a graph that changes at known dates and the builder of each (the prefix, then its position). A step whose name is taken takes its module as a prefix, as in the plan (StepNames).
 

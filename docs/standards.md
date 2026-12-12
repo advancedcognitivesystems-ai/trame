@@ -10,7 +10,7 @@
 
 ### The inspector protocol
 
-`InspectorProtocol` · `src/standards.ts:38`
+`InspectorProtocol` · `src/standards.ts:38` · published
 
 The methods Node.js's inspector answers, as the Chrome DevTools Protocol names them: the profiler's precise coverage (each block of code counted as it runs), the debugger's text of a script, and never a pause.
 
@@ -34,7 +34,7 @@ Source: Chrome DevTools Protocol, domains Profiler (enable, startPreciseCoverage
 
 ### Source maps
 
-`SourceMaps` · `src/standards.ts:59`
+`SourceMaps` · `src/standards.ts:59` · published
 
 How a source map says where the code that runs was written: Source Map Revision 3, its mappings in Base64 VLQ (a line of the code that runs after another, a segment after another, each value in digits of five bits).
 
@@ -57,7 +57,7 @@ Source: Source Map Revision 3 Proposal (2011), standardized as ECMA-426 (2024): 
 
 ### tree-sitter API
 
-`TreeSitterApi` · `src/standards.ts:22`
+`TreeSitterApi` · `src/standards.ts:22` · published
 
 Where tree-sitter says a node is: a point, made of a row and a column counted from zero, and an offset in the text.
 
@@ -75,7 +75,7 @@ Source: tree-sitter, Using Parsers: Point (row, column), counted from zero; web-
 
 ### TypeScript compiler API
 
-`TypeScriptApi` · `src/standards.ts:9`
+`TypeScriptApi` · `src/standards.ts:9` · published
 
 What the API returns when asked where a node is: a line and a character, counted from zero.
 

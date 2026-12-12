@@ -10,7 +10,7 @@
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:45` · status: **held**
+`TakenFromTheLibraries` · `src/taken.ts:45` · status: **held** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 

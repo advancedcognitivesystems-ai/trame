@@ -10,7 +10,7 @@
 
 ### Around the documents
 
-`AroundMarkup` · `src/markup.ts:184`
+`AroundMarkup` · `src/markup.ts:184` · published
 
 The page's style sheet knows what the page writes around a document by these names: the state of the compilation and its light, a module's badge of issues, the choice of a node, the banners, a document as wide as the page, the three renderings of a file.
 
@@ -29,7 +29,7 @@ The page's style sheet knows what the page writes around a document by these nam
 
 ### Documents in the page
 
-`DocumentMarkup` · `src/markup.ts:61`
+`DocumentMarkup` · `src/markup.ts:61` · published
 
 The page's style sheet and its script know a document's HTML by these names: a reference is a link that carries the node it leads to, a card an article that carries the node's identifier, a status a pill whose class is the key of the status. Headings go down one rank per section, a card's title one rank under the top sections; what is deeper than a card's title shares one rank, so that the outline of a long document stays readable.
 
@@ -52,7 +52,7 @@ Decides 1 branch of the code:
 
 ### The explorer of a graph
 
-`ExplorerMarkup` · `src/markup.ts:262`
+`ExplorerMarkup` · `src/markup.ts:262` · published
 
 The page's style sheet paints the explorer by these classes, and its script finds what the person acted on by these attributes. A box of the map is named by its layer and its module; a link by its two boxes.
 
@@ -90,7 +90,7 @@ Decides 17 branches of the code:
 
 ### Figures in the page
 
-`FigureMarkup` · `src/markup.ts:118`
+`FigureMarkup` · `src/markup.ts:118` · published
 
 The classes the page's style sheet paints a figure's shapes by: an edge, a node and its box, the prefix of a nature or a role, the samples of a legend, the lanes and marks of a timeline. The arrowheads are defined once in the page, each under its identifier, and every figure refers to them.
 

@@ -10,7 +10,7 @@
 
 ### What belongs to a library
 
-`LibraryOfAModule` · `src/libraries.ts:23` · status: **held**
+`LibraryOfAModule` · `src/libraries.ts:23` · status: **held** · published
 
 A module of a library joins the graph that imports it under the library's name, then the separator, then its own name ("std/algebra"). Its nodes take part in that graph, but their documents, their issues and their published declarations are the library's: the project's build counts them apart and links to the library's documents. The rule gives the library a module belongs to, or nothing for a module of the project.
 
@@ -51,7 +51,7 @@ The scenarios run 1 of the 1 branch they measure each way.
 
 ### A release is settled
 
-`ReleaseIsSettled` · `src/libraries.ts:49` · status: **held**
+`ReleaseIsSettled` · `src/libraries.ts:49` · status: **held** · published
 
 A version freezes what a library says: nothing in it may be left to decide, nor be in error. The rule receives the count of each, as the library's build found them.
 
@@ -91,7 +91,7 @@ The scenarios run 1 of the 1 branch they measure each way.
 
 ### Names of a library's releases
 
-`LibraryReleaseNames` · `src/libraries.ts:72`
+`LibraryReleaseNames` · `src/libraries.ts:72` · published
 
 Each version a library freezes is a release in its module of releases (decision "Releases of the engine": the same module and kind), named by the prefix and the version, its separators replaced by the joint: version 0.1.0 is R0_1_0.
 

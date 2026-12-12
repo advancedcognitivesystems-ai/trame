@@ -10,7 +10,7 @@
 
 ### Mermaid
 
-`Mermaid` · `src/mermaid.ts:11`
+`Mermaid` · `src/mermaid.ts:11` · published
 
 The syntax of the diagrams that Trame's documents contain: flowcharts and Gantt charts. The marks that several constructs share are here.
 

@@ -17,7 +17,7 @@
 
 ### How a pull request is checked on GitHub
 
-`PullRequestsOnGitHub` · `src/sdlc.ts:74`
+`PullRequestsOnGitHub` · `src/sdlc.ts:84` · published
 
 At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22: its job, named access, is a check the repository requires; it keeps GitHub from merging a pull request that changes what people decided (a trame.lock of the repository), which a person then merges (D1).
 
@@ -41,7 +41,7 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:98` · status: **held**
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:108` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 
@@ -64,7 +64,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### Merged once it holds, unless people decided
 
-`OurWayOfMerging` · `src/sdlc.ts:92` · status: **held**
+`OurWayOfMerging` · `src/sdlc.ts:102` · status: **held**
 
 GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows are written (std 0.44.0, ci 0.13.0).
 
@@ -88,7 +88,7 @@ Context:
 
 ### The pull requests' workflow
 
-`PullRequestWorkflow` · `src/sdlc.ts:116` · status: **held**
+`PullRequestWorkflow` · `src/sdlc.ts:126` · status: **held**
 
 The workflow that checks a pull request on GitHub, written from the pipeline of the shipment it runs: it prepares the machine as the plan says, keeps GitHub from merging what people decided, then runs trame ship.
 
@@ -143,7 +143,7 @@ Shipped by [The next version](#NextVersion) 10 December 2026, fingerprint `23757
 
 ### The next version
 
-`NextVersion` · `src/sdlc.ts:66` · status: **unknown**
+`NextVersion` · `src/sdlc.ts:76` · status: **unknown**
 
 A version of the library of access, for the projects that import it: shipped by trame release, which freezes and publishes it once it holds.
 
@@ -185,7 +185,7 @@ Shipped 10 December 2026 by claude; its dossier: `evidence/shipments/NextVersion
 
 ### The files that run it elsewhere
 
-`RunnersWritten` · `src/sdlc.ts:130` · status: **held**
+`RunnersWritten` · `src/sdlc.ts:140` · status: **held**
 
 The workflow that checks each pull request, written by trame ship from the graph and kept in the repository where GitHub finds it; shipped again when the pipeline it runs changes.
 
@@ -264,18 +264,41 @@ Every requirement of the goal the library serves holds.
 - Serves: [Callers known](product.md#CallersKnown)
 - In the policies: [How a version is made](#VersionMode)
 
+<a id="StatementsPublished"></a>
+
+### What it states, published
+
+`StatementsPublished` · `src/sdlc.ts:60`
+
+What the library states and records is published in trame.lock before a version: its goals and ADRs, the statements of its requirements and decisions, what it cites; its words, the data of its scenarios, the values of its decisions and the bodies of its rules change with each version, held by what verifies them (judgment 0.6.1).
+
+A gap it finds is an error of the graph.
+
+<details><summary>Its parameters</summary>
+
+```typescript
+{ parts: StatementsAndRecords }
+```
+
+</details>
+
+- Owner: trame
+- Applies the family: [What people decided is published](../.trame/judgment/docs/obligations.md#Published)
+- Serves: [Callers known](product.md#CallersKnown)
+- In the policies: [How a version is made](#VersionMode)
+
 ## Policy
 
 <a id="VersionMode"></a>
 
 ### How a version is made
 
-`VersionMode` · `src/sdlc.ts:59`
+`VersionMode` · `src/sdlc.ts:69`
 
 Its functions verified (a gap is an error), its requirements held, its decisions applied, its packages safe; and the foundations, as always.
 
 And, as every policy, the foundations: no literal in a body, and a sound graph (nothing undecided, no error of the graph).
 
 - Owner: trame
-- Its obligations: [Its functions verified](#FunctionsVerified), [Its requirements held](#RequirementsServed), [Its decisions applied](#DecisionsApplied), [Its packages safe](#PackagesSafe)
+- Its obligations: [Its functions verified](#FunctionsVerified), [Its requirements held](#RequirementsServed), [Its decisions applied](#DecisionsApplied), [Its packages safe](#PackagesSafe), [What it states, published](#StatementsPublished)
 - Followed by: [The next version](#NextVersion)

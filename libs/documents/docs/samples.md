@@ -10,7 +10,7 @@
 
 ### The documents the scenarios render
 
-`SampleDocuments` · `src/samples.ts:15`
+`SampleDocuments` · `src/samples.ts:15` · published
 
 The summary of a small project and the module of its product: what each block and each piece looks like, once.
 
@@ -26,7 +26,7 @@ The summary of a small project and the module of its product: what each block an
 
 ### What a view may leave out
 
-`VariantDocument` · `src/samples.ts:108`
+`VariantDocument` · `src/samples.ts:108` · published
 
 A document whose blocks hold each optional part in its other state: values undecided, contested, given as a range, a list or a map, rules original or redefined, units nobody declared; checks without a title or a detail; a validity without its dates; issues without a node or an owner; an empty table and no facts; resolutions contested and settled; a card repealed, out of force, published, saying nothing; graphs as a tree, as layers and as a path, with edges of every nature and role, inactive, to a node nobody draws; a timeline whose periods lack their dates, with marks of every role. No file: it is written nowhere, and links to what it cannot locate.
 

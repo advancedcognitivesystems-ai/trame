@@ -17,7 +17,7 @@
 
 ### What the doctor writes, runs and waits for
 
-`DoctorProbe` · `src/doctor.ts:30`
+`DoctorProbe` · `src/doctor.ts:30` · published
 
 A file and its text; a program that prints that text, run with the engine's loader; how long it waits, in milliseconds.
 

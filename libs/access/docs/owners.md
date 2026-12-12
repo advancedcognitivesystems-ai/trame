@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 132 |
+| trame | 0 | 0 | 3 | 133 |
 
 <a id="trame"></a>
 
@@ -141,6 +141,7 @@
 | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
 | [Its requirements held](sdlc.md#RequirementsServed) | Obligation |  |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
+| [What it states, published](sdlc.md#StatementsPublished) | Obligation |  |
 | [The library of access](sdlc.md#TheLibrary) | Artefact | **unknown** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Browser](taken.md#Browser) | Environment |  |

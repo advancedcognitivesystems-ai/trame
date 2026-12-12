@@ -10,7 +10,7 @@
 
 ### Seals of the scenarios
 
-`SealSamples` · `src/scenarios.ts:71`
+`SealSamples` · `src/scenarios.ts:71` · published
 
 A record of evidence, the same record changed afterwards, a signature ssh-keygen made once of the record for the namespace of evidence (its key thrown away), that key's public part, a key the signer never declared, and a signature of the same record made for git's namespace (another key thrown away).
 
@@ -32,7 +32,7 @@ A record of evidence, the same record changed afterwards, a signature ssh-keygen
 
 ### Played on what a project runs
 
-`PlayedAsAProjectRuns` · `src/scenarios.ts:197` · status: **held**
+`PlayedAsAProjectRuns` · `src/scenarios.ts:197` · status: **held** · published
 
 The ways are played on Node.js's hashing and signatures; only the key at hand is in memory.
 

@@ -16,7 +16,7 @@
 
 ### The page is assembled
 
-`ThePageIsAssembled` · `src/browser.ts:235` · status: **held**
+`ThePageIsAssembled` · `src/browser.ts:235` · status: **held** · published
 
 The page's script was the only code of Trame outside the graph: written by hand, wired by hand, its values written in it. It is now a component assembled for the browser, its entry point and its explorer bodies of the graph.
 

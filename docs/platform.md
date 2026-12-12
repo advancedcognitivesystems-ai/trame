@@ -26,7 +26,7 @@
 
 ### Where the engine's own files are
 
-`EngineFiles` · `src/platform.ts:41`
+`EngineFiles` · `src/platform.ts:41` · published
 
 From the code of the platform: the prelude's internal module (its extension aside, as a program imports it), and the root of the engine, where its generation records what it is.
 
@@ -50,7 +50,7 @@ Decides 4 branches of the code:
 
 ### Example project
 
-`ExampleRoot` · `src/platform.ts:34`
+`ExampleRoot` · `src/platform.ts:34` · published
 
 The project on which the scenarios run the engine, relative to Trame's root.
 
@@ -71,7 +71,7 @@ Decides 5 branches of the code:
 
 ### Lines shown on an exit in test
 
-`LinesOnExit` · `src/platform.ts:317`
+`LinesOnExit` · `src/platform.ts:317` · published
 
 When the engine exits during a scenario, the error says the last lines it printed: enough to see why.
 
@@ -84,7 +84,7 @@ When the engine exits during a scenario, the error says the last lines it printe
 
 ### Where the local registry is
 
-`LocalRegistryPlace` · `src/platform.ts:636`
+`LocalRegistryPlace` · `src/platform.ts:636` · published
 
 The directory, under the home of whoever runs Trame, where the versions published on this machine are kept side by side: name, then version.
 
@@ -106,7 +106,7 @@ Decides 3 branches of the code:
 
 ### Temporary directories in memory
 
-`MemoryTemporary` · `src/platform.ts:296`
+`MemoryTemporary` · `src/platform.ts:296` · published
 
 What a temporary directory in memory is named after, in the current directory, with its number.
 
@@ -121,7 +121,7 @@ What a temporary directory in memory is named after, in the current directory, w
 
 ### Day of the scenarios
 
-`TestDay` · `src/platform.ts:57`
+`TestDay` · `src/platform.ts:57` · published
 
 The date the engine sees in test: the one on which the expected documents of the example were built, and on which the projects the scenarios enter have the evidence they read (evidence counts from the day it was given, g75).
 
@@ -151,7 +151,7 @@ Decides 14 branches of the code:
 
 ### Time of the scenarios
 
-`TestTime` · `src/platform.ts:324`
+`TestTime` · `src/platform.ts:324` · published
 
 The time of day the stopped clock shows on the day of the scenarios, in UTC: in the morning, the same date in every time zone of Europe.
 
@@ -164,7 +164,7 @@ The time of day the stopped clock shows on the day of the scenarios, in UTC: in 
 
 ### Runner of TypeScript
 
-`TypeScriptRunner` · `src/platform.ts:50`
+`TypeScriptRunner` · `src/platform.ts:50` · published
 
 The module Node imports first to run a program written in TypeScript, as the engine itself runs (tsx).
 
@@ -183,7 +183,7 @@ Decides 1 branch of the code:
 
 ### What the scenarios run is measured by V8
 
-`MeasuredByV8OnTheMachine` · `src/platform.ts:753` · status: **held**
+`MeasuredByV8OnTheMachine` · `src/platform.ts:753` · status: **held** · published
 
 Node.js's inspector counts each block of the code as it runs; a measure inside another leaves it whole.
 
@@ -204,7 +204,7 @@ Consequences: The engine measures with V8 (MeasuredByV8), on the machine and in 
 
 ### The sources of the origins are chosen
 
-`OriginsChosen` · `src/platform.ts:703` · status: **held**
+`OriginsChosen` · `src/platform.ts:703` · status: **held** · published
 
 Where a package comes from is a strategy per origin, chosen with the others: never named by what dispatches to it.
 

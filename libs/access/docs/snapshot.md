@@ -1125,12 +1125,20 @@ Obligation · `RequirementsServed`
 - Owner: trame
 - Serves: Callers known
 
+### What it states, published
+
+Obligation · `StatementsPublished`
+
+- Owner: trame
+- A gap weighs: error
+- Serves: Callers known
+
 ### How a version is made
 
 Policy · `VersionMode`
 
 - Owner: trame
-- Its obligations: Its functions verified, Its requirements held, Its decisions applied, Its packages safe
+- Its obligations: Its functions verified, Its requirements held, Its decisions applied, Its packages safe, What it states, published
 
 ## Access · What it takes
 

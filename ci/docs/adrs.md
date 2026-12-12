@@ -15,7 +15,7 @@
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:66` · status: **held**
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:86` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 
@@ -38,7 +38,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:57` · status: **held**
+`TakenFromTheLibraries` · `src/taken.ts:57` · status: **held** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 

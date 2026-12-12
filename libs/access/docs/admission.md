@@ -16,7 +16,7 @@
 
 ### Who calls carries their attributes
 
-`AttributesOfTheCaller` · `src/admission.ts:107` · status: **held**
+`AttributesOfTheCaller` · `src/admission.ts:107` · status: **held** · published
 
 A rule that guards a call reads the caller's attributes, given before it is asked, with those of the resource and of the moment it reads itself (access 0.3.0), as NIST's ABAC says.
 
@@ -37,7 +37,7 @@ Consequences: A caller carries attributes: the claims a provider's settings name
 
 ### Who calls is checked before the body
 
-`CheckedBeforeTheBody` · `src/admission.ts:90` · status: **held**
+`CheckedBeforeTheBody` · `src/admission.ts:90` · status: **held** · published
 
 The program asks the admission before the body of each entry point whose audience carries an identity: nothing in a body can forget it, and the body receives who calls.
 

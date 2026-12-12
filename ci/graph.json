@@ -1512,7 +1512,7 @@
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
-      "source": "src/sdlc.ts:66",
+      "source": "src/sdlc.ts:86",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1529,7 +1529,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "source": "src/sdlc.ts:32",
+      "source": "src/sdlc.ts:52",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1557,6 +1557,8 @@
           "sdlc.PullRequestsOnGitHub",
           "sdlc.PullRequestWorkflow",
           "sdlc.RunnersWritten",
+          "sdlc.StatementsPublished",
+          "sdlc.VersionMode",
           "shell.ShellScript",
           "taken.Browser",
           "taken.commandsLibrary",
@@ -1577,7 +1579,7 @@
       "id": "sdlc.OurWayOfMerging",
       "kind": "binding",
       "title": "Merged once it holds, unless people decided",
-      "source": "src/sdlc.ts:60",
+      "source": "src/sdlc.ts:80",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -1588,7 +1590,7 @@
       "id": "sdlc.PullRequestsOnGitHub",
       "kind": "decision",
       "title": "How a pull request is checked on GitHub",
-      "source": "src/sdlc.ts:42",
+      "source": "src/sdlc.ts:62",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1619,8 +1621,8 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:84",
-      "status": "held",
+      "source": "src/sdlc.ts:104",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/ci-pull-request.yml",
@@ -1628,16 +1630,18 @@
       },
       "result": {
         "path": "../.github/workflows/ci-pull-request.yml",
-        "code": "d9db3b2e"
+        "code": "4a1d7832"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:98",
-      "status": "held",
+      "source": "src/sdlc.ts:118",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1651,13 +1655,50 @@
           "github.GitHubWorkflow"
         ]
       },
+      "diagnostics": [
+        "warning: To ship: The pull requests' workflow is unknown"
+      ]
+    },
+    {
+      "id": "sdlc.StatementsPublished",
+      "kind": "obligation",
+      "title": "What it states, published",
+      "source": "src/sdlc.ts:37",
+      "fields": {
+        "owner": "trame",
+        "params": {
+          "parts": {
+            "goal": true,
+            "adr": true,
+            "assumption": true,
+            "requirement": [
+              "statement"
+            ],
+            "slo": [
+              "statement"
+            ],
+            "decision": [
+              "statement",
+              "rejected"
+            ],
+            "standard": true,
+            "quantity": true,
+            "actor": true,
+            "role": true,
+            "amendment": true,
+            "repeal": true,
+            "approval": true
+          }
+        },
+        "gaps": "error"
+      },
       "diagnostics": []
     },
     {
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The library of writers",
-      "source": "src/sdlc.ts:25",
+      "source": "src/sdlc.ts:29",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1666,11 +1707,21 @@
       },
       "result": {
         "path": "src",
-        "code": "68cfc191"
+        "code": "2ff3fc09"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
       ]
+    },
+    {
+      "id": "sdlc.VersionMode",
+      "kind": "policy",
+      "title": "How a version is made",
+      "source": "src/sdlc.ts:45",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
     },
     {
       "id": "shell.ShellScript",
@@ -2498,6 +2549,11 @@
       "kind": "requires"
     },
     {
+      "from": "sdlc.NextVersion",
+      "to": "sdlc.VersionMode",
+      "kind": "policy"
+    },
+    {
       "from": "sdlc.OurWayOfMerging",
       "to": "std/repository.MergedUnlessDecided",
       "kind": "chooses"
@@ -2531,6 +2587,21 @@
       "from": "sdlc.RunnersWritten",
       "to": "sdlc.PullRequestWorkflow",
       "kind": "ships"
+    },
+    {
+      "from": "sdlc.StatementsPublished",
+      "to": "judgment/obligations.Published",
+      "kind": "applies"
+    },
+    {
+      "from": "sdlc.StatementsPublished",
+      "to": "product.RunsElsewhere",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.StatementsPublished",
+      "kind": "obligations"
     },
     {
       "from": "shell.ShellScript",

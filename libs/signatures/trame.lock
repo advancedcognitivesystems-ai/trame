@@ -1,0 +1,87 @@
+{
+  "published": {
+    "keys.KeyedProject": {
+      "statement": "033d879a",
+      "rejected": "6a09e667"
+    },
+    "keys.KeysPlayedOnAGraph": {
+      "statement": "0b6d8f9f",
+      "context": "01cfd989",
+      "consequences": "3f555685",
+      "rejected": "d8181fd6"
+    },
+    "product.KeysAsPublished": {
+      "statement": "02e6ed34"
+    },
+    "product.SealedAsChosen": {
+      "statement": "5c14c359"
+    },
+    "product.VersionsThatHold": {
+      "statement": "373ba9b8"
+    },
+    "published.GitHubSigningKeys": {
+      "statement": "9aa8dfff",
+      "constants": "79eb8b07",
+      "source": "7e3739fe",
+      "url": "2dba346a"
+    },
+    "published.KeysCheckedWherePublished": {
+      "statement": "c91d82d3",
+      "context": "4420edfb",
+      "consequences": "bed2a326",
+      "rejected": "57bd3c27"
+    },
+    "scenarios.PlayedAsAProjectRuns": {
+      "statement": "63238a12",
+      "context": "91674e87",
+      "consequences": "aab8ae1d",
+      "rejected": "15b781da"
+    },
+    "scenarios.SealSamples": {
+      "statement": "683dd866",
+      "rejected": "6a09e667"
+    },
+    "sdlc.MergedByPeopleWhenTheyDecided": {
+      "statement": "a4ca42de",
+      "context": "abc042af",
+      "consequences": "7100bb90",
+      "rejected": "b7f95ecd"
+    },
+    "sdlc.PullRequestsOnGitHub": {
+      "statement": "7793d804",
+      "rejected": "20a27e26"
+    },
+    "seals.EvidenceNamespace": {
+      "statement": "d582bdbf",
+      "rejected": "a0b5e71c"
+    },
+    "seals.GitSigning": {
+      "statement": "c85037e7",
+      "constants": "f6a51cc5",
+      "source": "37ed4206",
+      "url": "edf44328"
+    },
+    "seals.SealedByTheWaysChosen": {
+      "statement": "a5a04545",
+      "context": "af72b3c2",
+      "consequences": "240718cc",
+      "rejected": "0bc30989"
+    },
+    "seals.SshSignatureFormat": {
+      "statement": "57435833",
+      "constants": "8b01727e",
+      "source": "770c6c35",
+      "url": "439b74bf"
+    },
+    "taken.TakenFromTheLibraries": {
+      "statement": "6056c3db",
+      "context": "0eccf6bb",
+      "consequences": "5f9816a4",
+      "rejected": "6a09e667"
+    },
+    "words.WordsLanguage": {
+      "statement": "baadb1db",
+      "rejected": "6a09e667"
+    }
+  }
+}

@@ -17,7 +17,7 @@
 
 ### An entry point for callers to identify, in the example
 
-`AdmittedEntry` · `src/scenarios.ts:95`
+`AdmittedEntry` · `src/scenarios.ts:95` · published
 
 The example's component, the environment it is assembled for, and an entry point whose audience carries a person (a driver reading their reservation).
 
@@ -34,7 +34,7 @@ The example's component, the environment it is assembled for, and an entry point
 
 ### A day an amendment of a body is in force
 
-`AmendedDay` · `src/scenarios.ts:79`
+`AmendedDay` · `src/scenarios.ts:79` · published
 
 A day of the launch of the example's ultra chargers, when an amendment makes the rule of its refunds otherwise: the rule, its criteria and the amendment, by their references; a reservation on an ultra charger cancelled at the last moment (its price, the lead time in seconds); the component and the environment it is assembled for.
 
@@ -56,7 +56,7 @@ A day of the launch of the example's ultra chargers, when an amendment makes the
 
 ### Branches to class
 
-`BranchSamples` · `src/scenarios.ts:195`
+`BranchSamples` · `src/scenarios.ts:195` · published
 
 Two branches as TypeScript reads them, and what their parameters bring: the word of a setting compared with a constant (`settings.mode === Modes.fast`), a decided limit against what the body receives (`fee > limit.value`); and a node of the example whose branch reads what a port answers for the request it receives (its guard rule NotStartedYet).
 
@@ -75,7 +75,7 @@ Two branches as TypeScript reads them, and what their parameters bring: the word
 
 ### How the documents write what they show, checked
 
-`DocumentWordsData` · `src/scenarios.ts:456`
+`DocumentWordsData` · `src/scenarios.ts:456` · published
 
 A day and how it is written in full, short and as its month; three items and the list they make; durations in seconds, a ratio and an amount, with how each is written; a text with a character nobody sees and how it is shown, and a text shown as it is; two versions in order, and a version behind the latest by two major releases, before and after 1.0.
 
@@ -97,7 +97,7 @@ A day and how it is written in full, short and as its month; three items and the
 
 ### Shape of the example
 
-`ExampleShape` · `src/scenarios.ts:39`
+`ExampleShape` · `src/scenarios.ts:39` · published
 
 How many scenarios the example project holds: the described engine must find them all.
 
@@ -113,7 +113,7 @@ How many scenarios the example project holds: the described engine must find the
 
 ### Expected differences on the example
 
-`ExpectedDifferences` · `src/scenarios.ts:291`
+`ExpectedDifferences` · `src/scenarios.ts:291` · published
 
 The files of the example that a wanted change of the engine writes differently, with the reason. The scenario "The graph as before" lets them through, and only them; a difference that is not declared here makes it fail. Once the generation that writes them is in place, the list is emptied.
 
@@ -128,7 +128,7 @@ The files of the example that a wanted change of the engine writes differently, 
 
 ### The names the sample add-ons give, and the order a choice gives them in: the second first.
 
-`ExtensionSamples` · `src/scenarios.ts:519`
+`ExtensionSamples` · `src/scenarios.ts:519` · published
 
 | Case | Value |
 |---|---|
@@ -142,7 +142,7 @@ The files of the example that a wanted change of the engine writes differently, 
 
 ### An entry point guarded by rules, in the example
 
-`GuardedEntry` · `src/scenarios.ts:129`
+`GuardedEntry` · `src/scenarios.ts:129` · published
 
 The example's entry point whose guards permit by one rule and deny by another, in that order, with the rules by their references.
 
@@ -161,7 +161,7 @@ The example's entry point whose guards permit by one rule and deny by another, i
 
 ### What the scenario of the judgment answers
 
-`JudgingData` · `src/scenarios.ts:372`
+`JudgingData` · `src/scenarios.ts:372` · published
 
 What a way of judging that is no severity answers, and the words a way that fails throws.
 
@@ -177,7 +177,7 @@ What a way of judging that is no severity answers, and the words a way that fail
 
 ### What the engine's reckoning is checked with
 
-`ReckoningData` · `src/scenarios.ts:328`
+`ReckoningData` · `src/scenarios.ts:328` · published
 
 A relation with one cycle, reached again from outside it; two seeds and how many numbers to draw, between which bounds; a reference and a library's module; a value, the same written in another order, and a value changed; a place in a file.
 
@@ -201,7 +201,7 @@ A relation with one cycle, reached again from outside it; two seeds and how many
 
 ### A file with a type error
 
-`TypedSamples` · `src/scenarios.ts:586`
+`TypedSamples` · `src/scenarios.ts:586` · published
 
 The file of Trame's repository that holds one type error, which no project reads, and one that is not there: beside the example, where the scenarios run.
 
@@ -220,7 +220,7 @@ The file of Trame's repository that holds one type error, which no project reads
 
 ### C7: the example plays signing in and being admitted (SignedInDrivers), the rules that guard a reservation
 
-`ExampleShapeAmendment` · `src/scenarios.ts:572`
+`ExampleShapeAmendment` · `src/scenarios.ts:572` · published
 
 (GuardedByRules), and its administration through its API (AdministeredThroughTheApi)
 
@@ -246,7 +246,7 @@ The file of Trame's repository that holds one type error, which no project reads
 
 ### C7, the end: the example's support cancels only up to the agent's limit, a third rule that guards (AboveTheirLimit)
 
-`GuardedEntryLimited` · `src/scenarios.ts:577`
+`GuardedEntryLimited` · `src/scenarios.ts:577` · published
 
 **In force**
 

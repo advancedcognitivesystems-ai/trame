@@ -17,7 +17,7 @@
 
 ### npm's lockfile
 
-`NpmLockfile` · `src/packages.ts:180`
+`NpmLockfile` · `src/packages.ts:180` · published
 
 What npm writes after it installed a project's packages: each package installed, the project's own under the empty key, with the dependencies it names. The manifest compares them with what it wrote (since g100).
 
@@ -38,7 +38,7 @@ Source: npm documentation: package-lock.json (lockfileVersion 3: packages, the r
 
 ### Audit of the packages
 
-`PackageAudit` · `src/packages.ts:111`
+`PackageAudit` · `src/packages.ts:111` · published
 
 trame audit asks the registry, for each package of the graph, its known vulnerabilities and its latest version, and writes the answers as dated evidence, which the packages read: a package is violated by a vulnerability of the severities counted; it is behind by the releases that break what uses it (majors, or minors under 1.0.0), up to the version it is held below. The value names the file of the evidence and the severities counted; the fields of a package the commands read (PackageField) and the reports (PackageReport) are words of the prelude, which the kind declares.
 

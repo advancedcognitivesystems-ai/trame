@@ -10,7 +10,7 @@
 
 ### Trame's page, assembled
 
-`OurPageAssembled` · `src/browser.ts:30` · status: **held**
+`OurPageAssembled` · `src/browser.ts:30` · status: **held** · published
 
 Trame assembles the library's page for its environment Browser, as the command line for a machine.
 

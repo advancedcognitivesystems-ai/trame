@@ -257,7 +257,7 @@
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
-      "source": "src/sdlc.ts:76",
+      "source": "src/sdlc.ts:87",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -274,7 +274,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "source": "src/sdlc.ts:44",
+      "source": "src/sdlc.ts:55",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -306,6 +306,7 @@
           "sdlc.PullRequestsOnGitHub",
           "sdlc.PullRequestWorkflow",
           "sdlc.RunnersWritten",
+          "sdlc.StatementsPublished",
           "sdlc.VersionMode",
           "taken.Browser",
           "taken.commandsLibrary",
@@ -324,7 +325,7 @@
       "id": "sdlc.OurWayOfMerging",
       "kind": "binding",
       "title": "Merged once it holds, unless people decided",
-      "source": "src/sdlc.ts:70",
+      "source": "src/sdlc.ts:81",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -335,7 +336,7 @@
       "id": "sdlc.PackagesSafe",
       "kind": "obligation",
       "title": "Its packages safe",
-      "source": "src/sdlc.ts:31",
+      "source": "src/sdlc.ts:32",
       "fields": {
         "owner": "trame"
       },
@@ -345,7 +346,7 @@
       "id": "sdlc.PullRequestsOnGitHub",
       "kind": "decision",
       "title": "How a pull request is checked on GitHub",
-      "source": "src/sdlc.ts:52",
+      "source": "src/sdlc.ts:63",
       "fields": {
         "owner": "trame",
         "value": {
@@ -376,7 +377,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:93",
+      "source": "src/sdlc.ts:104",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -393,7 +394,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:107",
+      "source": "src/sdlc.ts:118",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -410,10 +411,45 @@
       "diagnostics": []
     },
     {
+      "id": "sdlc.StatementsPublished",
+      "kind": "obligation",
+      "title": "What it states, published",
+      "source": "src/sdlc.ts:40",
+      "fields": {
+        "owner": "trame",
+        "params": {
+          "parts": {
+            "goal": true,
+            "adr": true,
+            "assumption": true,
+            "requirement": [
+              "statement"
+            ],
+            "slo": [
+              "statement"
+            ],
+            "decision": [
+              "statement",
+              "rejected"
+            ],
+            "standard": true,
+            "quantity": true,
+            "actor": true,
+            "role": true,
+            "amendment": true,
+            "repeal": true,
+            "approval": true
+          }
+        },
+        "gaps": "error"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The questions of the machine",
-      "source": "src/sdlc.ts:25",
+      "source": "src/sdlc.ts:26",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -422,7 +458,7 @@
       },
       "result": {
         "path": "src",
-        "code": "3c6a9163"
+        "code": "bebdfe96"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -432,7 +468,7 @@
       "id": "sdlc.VersionMode",
       "kind": "policy",
       "title": "How a version is made",
-      "source": "src/sdlc.ts:37",
+      "source": "src/sdlc.ts:48",
       "fields": {
         "owner": "trame"
       },
@@ -704,8 +740,23 @@
       "kind": "ships"
     },
     {
+      "from": "sdlc.StatementsPublished",
+      "to": "judgment/obligations.Published",
+      "kind": "applies"
+    },
+    {
+      "from": "sdlc.StatementsPublished",
+      "to": "product.AskedOnce",
+      "kind": "serves"
+    },
+    {
       "from": "sdlc.VersionMode",
       "to": "sdlc.PackagesSafe",
+      "kind": "obligations"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.StatementsPublished",
       "kind": "obligations"
     },
     {

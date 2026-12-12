@@ -10,7 +10,7 @@
 
 ### The frozen API
 
-`FrozenApi` · `src/conventions.ts:116`
+`FrozenApi` · `src/conventions.ts:116` · published
 
 What an assembled program calls in the prelude (trame/internal.ts, frozen): the value of a node read from its declaration, the body of an inline node, a body as its amendments make it, the data a rule reads, the periods of a graph that changes at known dates and the entry points that answer by the day, the start of the component with its entry points; and what the start gives back.
 
@@ -44,7 +44,7 @@ Source: Trame, the prelude (trame/internal.ts: frozen)
 
 ### Trame's commands
 
-`TrameCommands` · `src/conventions.ts:161`
+`TrameCommands` · `src/conventions.ts:161` · published
 
 How a person calls Trame in a terminal: the program, its commands, its options, the formats a view is written in. A word that names no command goes to the fallback command (in Trame: the name of a view); with no command, or an option first, Trame builds.
 
@@ -114,7 +114,7 @@ Source: Trame, its command line (the entry points of commands, in the module com
 
 ### Trame's environment
 
-`TrameEnvironment` · `src/conventions.ts:244`
+`TrameEnvironment` · `src/conventions.ts:244` · published
 
 The variables of the environment Trame reads.
 
@@ -134,7 +134,7 @@ Source: Trame, the variables of the environment it reads
 
 ### How an amendment is named
 
-`AmendmentNaming` · `src/conventions.ts:145`
+`AmendmentNaming` · `src/conventions.ts:145` · published
 
 The name of the node it amends, then this word, then a number from the second one on: LateFeeAmendment, LateFeeAmendment2.
 
@@ -150,7 +150,7 @@ The name of the node it amends, then this word, then a number from the second on
 
 ### Default rank
 
-`DefaultRank` · `src/conventions.ts:264`
+`DefaultRank` · `src/conventions.ts:264` · published
 
 The place of a kind or a view that does not declare one, in documents and lists.
 
@@ -170,7 +170,7 @@ Decides 4 branches of the code:
 
 ### Documentation comment
 
-`DocComment` · `src/conventions.ts:271`
+`DocComment` · `src/conventions.ts:271` · published
 
 What the comment before a declaration says: its first lines are the node's title, the following ones its description. The lines of each are joined into one text, by a space.
 
@@ -191,7 +191,7 @@ Decides 1 branch of the code:
 
 ### The commands the engine keeps
 
-`KeptCommands` · `src/conventions.ts:230`
+`KeptCommands` · `src/conventions.ts:230` · published
 
 The commands that run before a graph exists or can be read, which the engine answers itself whatever the project says (E3, since g119): starting or repairing a project, asking the machine, saying what may be typed, writing the manifest that lets a graph load; and the measure, which begins counting before the project's code is read (since g158). Every other command is the project's to compose: one it has, chosen from a library or its own, replaces the engine's of the same name; a command named like one of these never runs.
 
@@ -215,7 +215,7 @@ Decides 1 branch of the code:
 
 ### The language's names
 
-`LanguageNames` · `src/conventions.ts:104`
+`LanguageNames` · `src/conventions.ts:104` · published
 
 How a project names the language it is written in, as a package (since g87): the prelude's public API and the kinds, each module by a name its import map leads to the generation it pins (#trame/kernel, #trame/kinds/decision). Only the language's own repository reaches them where they are: it is their home.
 
@@ -247,7 +247,7 @@ Decides 13 branches of the code:
 
 ### Project layout
 
-`Layout` · `src/conventions.ts:13`
+`Layout` · `src/conventions.ts:13` · published
 
 Where a Trame project keeps its sources, its documents, its outputs; what its files are called.
 
@@ -363,7 +363,7 @@ Decides 70 branches of the code:
 
 ### The prelude's public API
 
-`PreludeApi` · `src/conventions.ts:32`
+`PreludeApi` · `src/conventions.ts:32` · published
 
 How a body names the prelude's public API (trame/kernel), the only module it may import as a value: a module whose path ends this way, written from wherever the body is. Everything else a body needs, it receives as a parameter; and kinds and views, which may import the prelude, import nothing else in its directory.
 
@@ -385,7 +385,7 @@ Decides 2 branches of the code:
 
 ### How a project starts
 
-`ProjectStart` · `src/conventions.ts:44`
+`ProjectStart` · `src/conventions.ts:44` · published
 
 What trame init writes: the module that holds the goal the project serves (its name, the kind it declares, the field that names its owner) and the person who started it, an actor (C4: the node it is, the kind, the module of the language that holds what an actor is); the guides for agents it copies from the language's home (this guide, the skill), and the file that points an agent to the guide.
 
@@ -416,7 +416,7 @@ What trame init writes: the module that holds the goal the project serves (its n
 
 ### Names of steps
 
-`StepNames` · `src/conventions.ts:258`
+`StepNames` · `src/conventions.ts:258` · published
 
 When two steps of a wiring plan would take the same name, or a step a name that is taken, the second takes its module as a prefix, with this joint.
 
@@ -431,7 +431,7 @@ When two steps of a wiring plan would take the same name, or a step a name that 
 
 ### Order of the view groups
 
-`ViewGroupOrder` · `src/conventions.ts:278`
+`ViewGroupOrder` · `src/conventions.ts:278` · published
 
 Where the views of each group come in the list of documents: the documents of the modules first, then the other documents, the figures, the summary, and last the views of a node.
 
@@ -454,7 +454,7 @@ Decides 1 branch of the code:
 
 ### What a project takes
 
-`WhatAProjectTakes` · `src/conventions.ts:72`
+`WhatAProjectTakes` · `src/conventions.ts:72` · published
 
 The compositions every project takes from the libraries (since g139), which trame init writes in a module of its own when the project does not take them: in the environment where its commands run, the commands every project runs (libs/commands'); in its environment of a browser, its page (libs/documents'); with the decisions of the libraries it adopts. The environment is the project's own where it realizes the port named (its commands' exposure, a page's loading), or the one of that name, or a new one so named. The libraries what it takes is written with, which a project that lacks one gets as the language's home uses it. The module's name, the names of the nodes it declares, the kinds they are, each library's node by its reference in the graph that imports it.
 

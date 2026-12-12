@@ -10,7 +10,7 @@
 
 ### The documents' choices, taken whole
 
-`DocumentsTakenWhole` · `src/compositions.ts:98`
+`DocumentsTakenWhole` · `src/compositions.ts:98` · published
 
 What the library's renderers and its page need is chosen once, here, with its reasons: a project takes each composition whole in its environments, and adopts this decision for the choices that take them.
 

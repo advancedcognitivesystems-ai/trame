@@ -552,12 +552,20 @@ Obligation · `RequirementsServed`
 - Owner: trame
 - Serves: Versions that hold
 
+### What it states, published
+
+Obligation · `StatementsPublished`
+
+- Owner: trame
+- A gap weighs: error
+- Serves: Versions that hold
+
 ### How a version is made
 
 Policy · `VersionMode`
 
 - Owner: trame
-- Its obligations: Its code verified, Its requirements held, Its decisions applied, Its packages safe
+- Its obligations: Its code verified, Its requirements held, Its decisions applied, Its packages safe, What it states, published
 
 ## Signatures · Seals
 

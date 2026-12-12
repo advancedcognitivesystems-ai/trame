@@ -1,0 +1,248 @@
+{
+  "published": {
+    "appearance.ExplorerDrawing": {
+      "statement": "478aead2",
+      "rejected": "6a09e667"
+    },
+    "appearance.GraphDrawing": {
+      "statement": "6aef5ceb",
+      "rejected": "6a09e667"
+    },
+    "appearance.LegendDrawing": {
+      "statement": "f4e1676d",
+      "rejected": "6a09e667"
+    },
+    "appearance.Motion": {
+      "statement": "c6bdda8c",
+      "rejected": "6a09e667"
+    },
+    "appearance.NarrowScreen": {
+      "statement": "cd55c42e",
+      "rejected": "6a09e667"
+    },
+    "appearance.Opacities": {
+      "statement": "cf0546bf",
+      "rejected": "6a09e667"
+    },
+    "appearance.PageLayout": {
+      "statement": "5a414471",
+      "rejected": "6a09e667"
+    },
+    "appearance.Palette": {
+      "statement": "b58d9704",
+      "rejected": "6a09e667"
+    },
+    "appearance.Radii": {
+      "statement": "30f6e240",
+      "rejected": "6a09e667"
+    },
+    "appearance.Spacing": {
+      "statement": "f1cb8f87",
+      "rejected": "6a09e667"
+    },
+    "appearance.Strokes": {
+      "statement": "0205afec",
+      "rejected": "6a09e667"
+    },
+    "appearance.TimelineDrawing": {
+      "statement": "edbb327c",
+      "rejected": "6a09e667"
+    },
+    "appearance.TypeScale": {
+      "statement": "7542049d",
+      "rejected": "6a09e667"
+    },
+    "appearance.Typography": {
+      "statement": "80f630b9",
+      "rejected": "6a09e667"
+    },
+    "browser.ThePageIsAssembled": {
+      "statement": "a93f195b",
+      "context": "754ceb7a",
+      "consequences": "4147f7cf",
+      "rejected": "1f01eff9"
+    },
+    "compositions.DocumentsTakenWhole": {
+      "statement": "cfa63e74",
+      "context": "eee1813c",
+      "consequences": "bfb86621",
+      "rejected": "c2fee030"
+    },
+    "language.DocumentsWrittenIn": {
+      "statement": "45ec174d",
+      "rejected": "b0415876"
+    },
+    "language.NumberDisplay": {
+      "statement": "203c3695",
+      "rejected": "6a09e667"
+    },
+    "language.TheViewsLanguage": {
+      "statement": "626a860d",
+      "context": "4438457e",
+      "consequences": "84a04681",
+      "rejected": "fc713e6d"
+    },
+    "language.WordsLanguage": {
+      "statement": "231e8ac6",
+      "rejected": "36bdd9c0"
+    },
+    "markdown.CommonMark": {
+      "statement": "7436f42d",
+      "constants": "95144cda",
+      "source": "67dd317f",
+      "url": "8d4aed61"
+    },
+    "markdown.Gfm": {
+      "statement": "c5cc99c3",
+      "constants": "56736481",
+      "source": "4bdac39e",
+      "url": "0cdf5b6b"
+    },
+    "markup.AroundMarkup": {
+      "statement": "b7f99822",
+      "rejected": "6a09e667"
+    },
+    "markup.DocumentMarkup": {
+      "statement": "7eb93859",
+      "rejected": "d1aec9b8"
+    },
+    "markup.ExplorerMarkup": {
+      "statement": "631ca601",
+      "rejected": "6a09e667"
+    },
+    "markup.FigureMarkup": {
+      "statement": "8e1224dd",
+      "rejected": "6a09e667"
+    },
+    "mermaid.Mermaid": {
+      "statement": "ce9caebe",
+      "constants": "761dc0f1",
+      "source": "c9ab8e27",
+      "url": "04845a0c"
+    },
+    "page.DevService": {
+      "statement": "5b095e91",
+      "rejected": "6a09e667"
+    },
+    "page.MachineHighlighting": {
+      "statement": "2d479e4e",
+      "rejected": "6a09e667"
+    },
+    "page.PackedGraph": {
+      "statement": "30f0b817",
+      "rejected": "d4533d90"
+    },
+    "page.PageRegions": {
+      "statement": "a2515a88",
+      "rejected": "6a09e667"
+    },
+    "page.PageSheetFiles": {
+      "statement": "f1678ca6",
+      "rejected": "6a09e667"
+    },
+    "page.StandaloneStyle": {
+      "statement": "5e2a5410",
+      "rejected": "6a09e667"
+    },
+    "page.StyleThroughVariables": {
+      "statement": "84c42a78",
+      "context": "109dbdbe",
+      "consequences": "885f1e7f",
+      "rejected": "16abf44d"
+    },
+    "page.ThePage": {
+      "statement": "904e38c5",
+      "rejected": "907a7a43"
+    },
+    "product.RenderedOnce": {
+      "statement": "781ba88b"
+    },
+    "product.ShownInAPage": {
+      "statement": "f27cc7cb"
+    },
+    "rendering.DocumentIds": {
+      "statement": "d4b34ec2",
+      "constants": "29f32d42",
+      "source": "de557ebd",
+      "url": "6a09e667"
+    },
+    "rendering.MermaidFigures": {
+      "statement": "32e80a6a",
+      "rejected": "6a09e667"
+    },
+    "rendering.OneRendererManySyntaxes": {
+      "statement": "c57cba8f",
+      "context": "1174c224",
+      "consequences": "06bc75d9",
+      "rejected": "317c6f1b"
+    },
+    "rendering.SentenceSlots": {
+      "statement": "915b387a",
+      "rejected": "6a09e667"
+    },
+    "rendering.TextRendering": {
+      "statement": "278be13f",
+      "rejected": "6a09e667"
+    },
+    "samples.SampleDocuments": {
+      "statement": "b0fef657",
+      "rejected": "6a09e667"
+    },
+    "samples.VariantDocument": {
+      "statement": "c320e172",
+      "rejected": "6a09e667"
+    },
+    "scenarios.Expected": {
+      "statement": "90a5c9ff",
+      "rejected": "6a09e667"
+    },
+    "scenarios.ExpectedDocuments": {
+      "statement": "f67c63df",
+      "rejected": "6a09e667"
+    },
+    "scenarios.ExpectedPage": {
+      "statement": "24d29d8d",
+      "rejected": "6a09e667"
+    },
+    "scenarios.HowTheScenariosRender": {
+      "statement": "2f3c0ff7",
+      "context": "6ad7d3c9",
+      "consequences": "92ee6704",
+      "rejected": "41166a8f"
+    },
+    "scenarios.PageAsked": {
+      "statement": "e127f055",
+      "rejected": "6a09e667"
+    },
+    "sdlc.MergedByPeopleWhenTheyDecided": {
+      "statement": "a4ca42de",
+      "context": "abc042af",
+      "consequences": "7100bb90",
+      "rejected": "b7f95ecd"
+    },
+    "sdlc.PullRequestsOnGitHub": {
+      "statement": "9e590084",
+      "rejected": "20a27e26"
+    },
+    "taken.TakenFromTheLibraries": {
+      "statement": "6056c3db",
+      "context": "0eccf6bb",
+      "consequences": "5f9816a4",
+      "rejected": "6a09e667"
+    },
+    "text.BoxDrawing": {
+      "statement": "50f65402",
+      "constants": "d55e6d48",
+      "source": "79dd4874",
+      "url": "aaa05408"
+    },
+    "text.TerminalColumns": {
+      "statement": "2ee221c5",
+      "rejected": "6a09e667"
+    },
+    "text.TerminalText": {
+      "statement": "e8572350",
+      "rejected": "d57b0aaa"
+    }
+  }
+}

@@ -18,7 +18,7 @@
 
 ### Ship only what holds
 
-`ShipOnlyWhatHolds` · `src/shipping.ts:36` · status: **held**
+`ShipOnlyWhatHolds` · `src/shipping.ts:36` · status: **held** · published
 
 A shipment ships when it has obligations and every one of them holds: an obligation unknown (a check not run, a review awaited) keeps it as surely as one violated.
 
@@ -60,7 +60,7 @@ The scenarios run 1 of the 1 branch they measure each way.
 
 ### Where measures are kept
 
-`MeasureRecords` · `src/shipping.ts:72`
+`MeasureRecords` · `src/shipping.ts:72` · published
 
 The file of the evidence directory that holds the measures of what the scenarios run (since g158), apart from the SDLC's: a node's measure replaces the one before, and a node's kind never reads it (the engine does).
 
@@ -81,7 +81,7 @@ Decides 1 branch of the code:
 
 ### The fingerprint of a program
 
-`ProgramBundle` · `src/shipping.ts:100`
+`ProgramBundle` · `src/shipping.ts:100` · published
 
 How trame ship fingerprints a program it assembles: the program bundled with everything it imports (its bodies, the prelude, the libraries' code), the packages left out, as Node.js runs it; a change in any body changes it. The bundler is given the program's text, read as the files are, read as TypeScript: the program a scenario assembles in memory is fingerprinted as one on the disk.
 
@@ -104,7 +104,7 @@ Decides 1 branch of the code:
 
 ### Where the SDLC's evidence is kept
 
-`ShippingRecords` · `src/shipping.ts:61`
+`ShippingRecords` · `src/shipping.ts:61` · published
 
 The file of the evidence directory trame ship and trame evidence write (one file, so that the evidence of a day keeps the order it was given in), and the directory of it where each shipment's dossier is written, named by the shipment, the day and the dossier's fingerprint, so that two shipments of a day keep two dossiers.
 

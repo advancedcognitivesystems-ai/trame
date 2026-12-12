@@ -875,12 +875,20 @@ Obligation · `RequirementsServed`
 - Owner: trame
 - Serves: Commands every project runs, written once
 
+### What it states, published
+
+Obligation · `StatementsPublished`
+
+- Owner: trame
+- A gap weighs: error
+- Serves: Commands every project runs, written once
+
 ### How a version is made
 
 Policy · `VersionMode`
 
 - Owner: trame
-- Its obligations: Its code verified, Its requirements held, Its decisions applied, Its packages safe, Its callers identified
+- Its obligations: Its code verified, Its requirements held, Its decisions applied, Its packages safe, Its callers identified, What it states, published
 
 ## Commands · What it takes
 

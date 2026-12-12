@@ -10,7 +10,7 @@
 
 ### What an adoption is checked with
 
-`AdoptionSamples` · `src/command-scenarios.ts:894`
+`AdoptionSamples` · `src/command-scenarios.ts:894` · published
 
 The example's decision that adopts the libraries' (written by trame init), its owner, and someone else.
 
@@ -27,7 +27,7 @@ The example's decision that adopts the libraries' (written by trame init), its o
 
 ### What the engines an advance starts answer in a scenario
 
-`AdvanceSamples` · `src/command-scenarios.ts:1433`
+`AdvanceSamples` · `src/command-scenarios.ts:1433` · published
 
 What each prints (a build, an assembly, the laws), how many may be started at most, what the promotion says. An advance that stops or refuses its candidate: the libraries Trame imports as they are there (by their path), the runs of an engine an advance makes besides theirs before the laws (the generation in place builds the example and Trame and assembles the candidate; the candidate builds them, reassembles itself, builds Trame again and reassembles itself again), what the generation in place, the candidate and its second build print, and the law that breaks.
 
@@ -51,7 +51,7 @@ What each prints (a build, an assembly, the laws), how many may be started at mo
 
 ### What an amendment is checked with
 
-`AmendmentSamples` · `src/command-scenarios.ts:251`
+`AmendmentSamples` · `src/command-scenarios.ts:251` · published
 
 In the example: a late fee lowered, which a criterion of the refund refuses; a free period moved a minute on a fast charger, which its owner writes; a rule's body, which changes in the code only.
 
@@ -70,7 +70,7 @@ In the example: a late fee lowered, which a criterion of the refund refuses; a f
 
 ### What the example is assembled for
 
-`AssemblySamples` · `src/command-scenarios.ts:176`
+`AssemblySamples` · `src/command-scenarios.ts:176` · published
 
 Its component, an environment where it runs on a machine, and one that provisions its infrastructure.
 
@@ -92,7 +92,7 @@ Its component, an environment where it runs on a machine, and one that provision
 
 ### Bodies the reader is given
 
-`BodySamples` · `src/command-scenarios.ts:63`
+`BodySamples` · `src/command-scenarios.ts:63` · published
 
 A body with a literal, and what the reader finds in it; a body that imports a module of the project; one that reaches the network through a global; a file body that exports nothing; a text that is not TypeScript.
 
@@ -111,7 +111,7 @@ A body with a literal, and what the reader finds in it; a body that imports a mo
 
 ### What a project publishes, in a scenario
 
-`ChosenSamples` · `src/command-scenarios.ts:424`
+`ChosenSamples` · `src/command-scenarios.ts:424` · published
 
 The declarations of the sample that chooses its parts: a goal, a decision, the actor who decides.
 
@@ -128,7 +128,7 @@ The declarations of the sample that chooses its parts: a goal, a decision, the a
 
 ### Who a measure is recorded for
 
-`MeasureSamples` · `src/command-scenarios.ts:931`
+`MeasureSamples` · `src/command-scenarios.ts:931` · published
 
 In the example, an owner who asks a measure, and a name the example declares nowhere.
 
@@ -144,7 +144,7 @@ In the example, an owner who asks a measure, and a name the example declares now
 
 ### Who a program is given, in the scenarios
 
-`PersonSamples` · `src/command-scenarios.ts:863`
+`PersonSamples` · `src/command-scenarios.ts:863` · published
 
 A program and the options it declares (those of the engine that name who ships and whom for, by their names), the agent who ships, and the person they ship for.
 
@@ -162,7 +162,7 @@ A program and the options it declares (those of the engine that name who ships a
 
 ### What the scenarios ask of those projects
 
-`ProjectSamples` · `src/command-scenarios.ts:369`
+`ProjectSamples` · `src/command-scenarios.ts:369` · published
 
 A version to release and what it changes; a library the application imports, and the name it imports it by; the delivery of its page; its shipments (the files that run it elsewhere, a preview); a check by hand, someone of its role and someone who is not.
 
@@ -188,7 +188,7 @@ A version to release and what it changes; a library the application imports, and
 
 ### Declarations rewritten
 
-`RewritingSamples` · `src/command-scenarios.ts:1198`
+`RewritingSamples` · `src/command-scenarios.ts:1198` · published
 
 An element with two examples, a text and lines joined; their outputs written again.
 
@@ -208,7 +208,7 @@ An element with two examples, a text and lines joined; their outputs written aga
 
 ### What a program run in a scenario answers
 
-`RunSamples` · `src/command-scenarios.ts:689`
+`RunSamples` · `src/command-scenarios.ts:689` · published
 
 | Case | Value |
 |---|---|
@@ -222,7 +222,7 @@ An element with two examples, a text and lines joined; their outputs written aga
 
 ### The projects of the repository the scenarios enter
 
-`ScenarioProjects` · `src/command-scenarios.ts:358`
+`ScenarioProjects` · `src/command-scenarios.ts:358` · published
 
 A library, which ships and releases versions (the library of writers: the engine of the scenarios has the standard library's modules loaded already, so its graph would be read empty there); an application, which imports libraries outside its package and ships.
 
@@ -241,7 +241,7 @@ A library, which ships and releases versions (the library of writers: the engine
 
 ### Terraform modules to check
 
-`TerraformSamples` · `src/command-scenarios.ts:117`
+`TerraformSamples` · `src/command-scenarios.ts:117` · published
 
 A module whose variables declare their types, and which asks for a resource the table describes and one it does not; values that have those types, then a value that has not one of them; a type Trame does not read.
 
@@ -261,7 +261,7 @@ A module whose variables declare their types, and which asks for a resource the 
 
 ### Views asked of the example
 
-`ViewSamples` · `src/command-scenarios.ts:163`
+`ViewSamples` · `src/command-scenarios.ts:163` · published
 
 A view of the whole project and what it shows; a view of one module, with a figure, and a node the figure draws; a word that names neither a command nor a view.
 

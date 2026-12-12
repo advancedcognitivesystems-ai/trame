@@ -6803,6 +6803,14 @@ Obligation · `LanguageServed`
 - Owner: trame
 - Serves: A specification that runs
 
+### What it states, published
+
+Obligation · `StatementsPublished`
+
+- Owner: trame
+- A gap weighs: error
+- Serves: A single source of truth
+
 ### How a generation is made
 
 Policy · `GenerationMode`
@@ -6815,7 +6823,7 @@ Policy · `GenerationMode`
 Policy · `MergeMode`
 
 - Owner: trame
-- Its obligations: The engine is verified, The rules of the architecture hold
+- Its obligations: The engine is verified, The rules of the architecture hold, What it states, published
 
 ### How the repository is set
 

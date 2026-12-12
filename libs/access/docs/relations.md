@@ -10,7 +10,7 @@
 
 ### OpenFGA's model
 
-`OpenFgaModel` · `src/relations.ts:41`
+`OpenFgaModel` · `src/relations.ts:41` · published
 
 The members of an authorization model, as OpenFGA writes it in JSON: its version of the schema, its types, the relations of a type and how each is made; and how deep a check may go before it gives up, as OpenFGA's server does.
 
@@ -39,7 +39,7 @@ Source: OpenFGA, the authorization model (schema 1.1) and its JSON; the server's
 
 ### Zanzibar's notation
 
-`Zanzibar` · `src/relations.ts:24`
+`Zanzibar` · `src/relations.ts:24` · published
 
 How a relationship is written: an object as its type and its identifier, a relation after it, a user after the relation; a user may be a set of users, the users related to an object by a relation.
 
@@ -61,7 +61,7 @@ Source: Zanzibar: Google's Consistent, Global Authorization System (USENIX ATC 2
 
 ### Relations as Zanzibar keeps them
 
-`RelationsAsZanzibar` · `src/relations.ts:210` · status: **held**
+`RelationsAsZanzibar` · `src/relations.ts:210` · status: **held** · published
 
 The schema in the graph, in OpenFGA's model; the links as data; an engine here, another elsewhere only when needed.
 

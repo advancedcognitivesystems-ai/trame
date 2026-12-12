@@ -10,7 +10,7 @@
 
 ### The language of the library's words
 
-`WordsLanguage` · `src/words.ts:9`
+`WordsLanguage` · `src/words.ts:9` · published
 
 What the library says in its scenarios: in British English, as Trame's.
 

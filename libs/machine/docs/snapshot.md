@@ -223,12 +223,20 @@ Obligation · `PackagesSafe`
 - Owner: trame
 - Serves: The machine is asked once
 
+### What it states, published
+
+Obligation · `StatementsPublished`
+
+- Owner: trame
+- A gap weighs: error
+- Serves: The machine is asked once
+
 ### How a version is made
 
 Policy · `VersionMode`
 
 - Owner: trame
-- Its obligations: Its packages safe
+- Its obligations: Its packages safe, What it states, published
 
 ## Machine · What it takes
 

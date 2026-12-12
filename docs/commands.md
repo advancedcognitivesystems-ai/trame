@@ -47,7 +47,7 @@
 
 ### What the scenarios run is measured on demand, and kept as evidence
 
-`MeasureAsEvidence` · `src/commands.ts:324` · status: **held**
+`MeasureAsEvidence` · `src/commands.ts:324` · status: **held** · published
 
 A build counts nothing; a measure is made when asked, in a process of its own, and recorded as sealed evidence that every build reads while it speaks of the code as it is.
 

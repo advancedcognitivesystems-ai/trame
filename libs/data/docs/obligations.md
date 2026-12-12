@@ -10,7 +10,7 @@
 
 ### What a shipment stores migrates
 
-`Migrated` · `src/obligations.ts:25` · status: **held**
+`Migrated` · `src/obligations.ts:25` · status: **held** · published
 
 Each entity the shipment reaches (what its programs store or read, kept outside the graph) is to prove: every version of its description deployed so far migrates to the one shipped, each step decided. A family of obligations: a policy applies it, and the entity's own status says whether it holds.
 

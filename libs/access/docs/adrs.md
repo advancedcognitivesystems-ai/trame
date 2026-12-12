@@ -22,7 +22,7 @@
 
 ### The root account is made at a deployment
 
-`RootMadeAtDeployment` · `src/accounts.ts:330` · status: **held**
+`RootMadeAtDeployment` · `src/accounts.ts:330` · status: **held** · published
 
 A product's first administrator is the person it decides, made by its deployment with a password given as a secret.
 
@@ -46,7 +46,7 @@ Consequences: A deployment prepares the root account: the person the product dec
 
 ### Who calls is checked before the body
 
-`CheckedBeforeTheBody` · `src/admission.ts:90` · status: **held**
+`CheckedBeforeTheBody` · `src/admission.ts:90` · status: **held** · published
 
 The program asks the admission before the body of each entry point whose audience carries an identity: nothing in a body can forget it, and the body receives who calls.
 
@@ -67,7 +67,7 @@ Consequences: A component of a product whose audiences carry an identity depends
 
 ### Who calls carries their attributes
 
-`AttributesOfTheCaller` · `src/admission.ts:107` · status: **held**
+`AttributesOfTheCaller` · `src/admission.ts:107` · status: **held** · published
 
 A rule that guards a call reads the caller's attributes, given before it is asked, with those of the resource and of the moment it reads itself (access 0.3.0), as NIST's ABAC says.
 
@@ -90,7 +90,7 @@ Consequences: A caller carries attributes: the claims a provider's settings name
 
 ### How rules combine is the product's strategy
 
-`CombiningChosenByTheProduct` · `src/combining.ts:136` · status: **held**
+`CombiningChosenByTheProduct` · `src/combining.ts:136` · status: **held** · published
 
 XACML 3.0's rule-combining algorithms are strategies of one port; a product chooses the one its rules are written for.
 
@@ -113,7 +113,7 @@ Consequences: The port Combining has XACML 3.0's rule-combining algorithms as st
 
 ### Relations as Zanzibar keeps them
 
-`RelationsAsZanzibar` · `src/relations.ts:210` · status: **held**
+`RelationsAsZanzibar` · `src/relations.ts:210` · status: **held** · published
 
 The schema in the graph, in OpenFGA's model; the links as data; an engine here, another elsewhere only when needed.
 
@@ -136,7 +136,7 @@ Consequences: A product decides its model in OpenFGA's JSON (schema 1.1) and ans
 
 ### Played on what a product runs
 
-`PlayedAsAProductRuns` · `src/scenarios.ts:503` · status: **held**
+`PlayedAsAProductRuns` · `src/scenarios.ts:503` · status: **held** · published
 
 The library's scenarios play the accounts and the provider on Node.js's hashing, tokens and signatures: only the database, the clock, the caller and the provider's keys are in memory.
 
@@ -156,7 +156,7 @@ Consequences: The scenarios run the real hashing, tokens and signatures; a provi
 
 ### Every algorithm is played
 
-`EachAlgorithmPlayed` · `src/scenarios.ts:799` · status: **held**
+`EachAlgorithmPlayed` · `src/scenarios.ts:799` · status: **held** · published
 
 Each strategy of Combining runs where a binding of the library's own chooses it: a product that chooses one reads it through its port, as these scenarios do.
 
@@ -178,7 +178,7 @@ Consequences: An environment of the library's own for each algorithm but deny-ov
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:98` · status: **held**
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:108` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 
@@ -201,7 +201,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:51` · status: **held**
+`TakenFromTheLibraries` · `src/taken.ts:51` · status: **held** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 

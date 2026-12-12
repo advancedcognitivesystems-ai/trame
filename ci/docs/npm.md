@@ -10,7 +10,7 @@
 
 ### npm
 
-`Npm` · `src/npm.ts:11`
+`Npm` · `src/npm.ts:11` · published
 
 How a runner installs the packages of a directory: exactly as its lockfile says, in a clean node_modules (the lockfiles of Trame, of its libraries and of the project are the ones the plan names).
 

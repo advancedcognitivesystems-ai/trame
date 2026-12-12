@@ -34,7 +34,7 @@
 
 ### Files an editor leaves
 
-`EditorLeftovers` · `src/engine.ts:522`
+`EditorLeftovers` · `src/engine.ts:522` · published
 
 The endings of the files an editor leaves while it saves (a backup, a swap file, a temporary file): they change nothing a build reads, and nobody follows them.
 
@@ -53,7 +53,7 @@ Decides 1 branch of the code:
 
 ### Length of a fingerprint
 
-`Fingerprint` · `src/engine.ts:231`
+`Fingerprint` · `src/engine.ts:231` · published
 
 How many hexadecimal characters of the SHA-256 digest a lock keeps to fingerprint a declaration: 64 bits.
 
@@ -70,7 +70,7 @@ Decides 1 branch of the code:
 
 ### What tells a project's runs apart
 
-`KeptRunsScope` · `src/engine.ts:306`
+`KeptRunsScope` · `src/engine.ts:306` · published
 
 A run kept (a scenario played) is given back while what it ran and the files the project reads are as they were: every file under its root, its libraries, its kinds and its views, but those of the directories named here. The packages installed are told by the lockfile, which is read; the repository's history is not the project; Trame's own links and runs are what it writes itself; a frozen generation is written once, with the pin that names it. On disk, the newest runs are kept, so many and no more.
 
@@ -91,7 +91,7 @@ Decides 1 branch of the code:
 
 ### The days of history a page offers
 
-`PageHistory` · `src/engine.ts:456`
+`PageHistory` · `src/engine.ts:456` · published
 
 Besides the dates where the graph changes, an export offers the last days something was given (a version released, evidence recorded), each with what was proven by then, judged as it was given: the most recent, so many. Each date is a compilation; its documents and figures that differ from today's but for the date are carried once more, without the views of each node, the snapshot and the outputs for tools.
 
@@ -107,7 +107,7 @@ Besides the dates where the graph changes, an export offers the last days someth
 
 ### Options of the static reading
 
-`TypeScriptOptions` · `src/engine.ts:186`
+`TypeScriptOptions` · `src/engine.ts:186` · published
 
 What the TypeScript compiler reads and checks a project with, as a tsconfig.json writes them (B3, since g162: the engine's code held all but the types): ECMAScript 2022, its modules resolved as a bundler does, strict, nothing emitted, the libraries' declarations not checked; the ambient types: Node's (the package
 
@@ -135,7 +135,7 @@ Decides 1 branch of the code:
 
 ### The laws are requirements
 
-`LawsAreRequirements` · `src/engine.ts:384` · status: **held**
+`LawsAreRequirements` · `src/engine.ts:384` · status: **held** · published
 
 Each law of the kinds and the views is a requirement of the module laws: a pure rule, with its acceptance criteria. The functions "Laws" and "Views" observe a kind on nodes drawn at random, or a view on the graph, and ask the rule whether what they saw keeps the law; they phrase what breaks it.
 
@@ -156,7 +156,7 @@ Consequences: A law reads in the graph as a requirement, refines the goal it ser
 
 ### The language receives the graph's values
 
-`TheLanguageReceivesTheGraph` · `src/engine.ts:366` · status: **held**
+`TheLanguageReceivesTheGraph` · `src/engine.ts:366` · status: **held** · published
 
 The kinds and the views are files, not nodes: what they write is given to them by the engine, from the graph.
 

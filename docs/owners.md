@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | Trame's maintainers | 0 | 0 | 4 | 0 |
 | claude | 0 | 0 | 0 | 9 |
-| trame | 0 | 0 | 19 | 708 |
+| trame | 0 | 0 | 19 | 709 |
 
 <a id="Trame's maintainers"></a>
 
@@ -733,6 +733,7 @@ Nothing to decide or watch.
 | [The site on GitHub Pages](sdlc.md#SiteOnPages) | Shipment | **unknown** |
 | [What the repository's site holds](sdlc.md#SiteParts) | Decision |  |
 | [The site's workflow](sdlc.md#SiteWorkflow) | Artefact | **held** |
+| [What it states, published](sdlc.md#StatementsPublished) | Obligation |  |
 | [The engine](sdlc.md#TheEngine) | Artefact | **unknown** |
 | [Trame's repository](sdlc.md#TheRepository) | Decision |  |
 | [Trame's SDLC](sdlc.md#TrameSdlc) | Component |  |
@@ -858,7 +859,6 @@ Nothing to decide or watch.
 | warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !language (src/code/platform/web-tree-sitter.ts:19, never the way at line 19), child (src/code/platform/web-tree-sitter.ts:36, never the way not written), !tree (src/code/platform/web-tree-sitter.ts:50, never the way at line 51) | [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | to be assigned |  |
 | warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: code (src/code/sdlc/advance-a-generation.ts:28, never the way at line 28) | [Advance](sdlc.md#AdvanceAGeneration) | to be assigned |  |
 | warning | `branch-untested` | 5 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: refused !== undefined (src/code/sdlc/apply-the-repository-settings.ts:10, never the way at line 10), state === undefined (src/code/sdlc/apply-the-repository-settings.ts:12, never the way at line 12), counts.isEmpty(differences) (src/code/sdlc/apply-the-repository-settings.ts:14, never the way at line 16), JSON.stringify(d.decided) (src/code/sdlc/apply-the-repository-settings.ts:18, never run), JSON.stringify(d.found) (src/code/sdlc/apply-the-repository-settings.ts:18, never run) | [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: projects.find((p) => p.name === a.project)?.dir (src/sdlc.ts:726, never the way at line 726) | [How Trame's site is made](sdlc.md#OurSite) | to be assigned |  |
 | warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: state === undefined (src/code/sdlc/read-the-repository-settings.ts:10, never the way at line 10), JSON.stringify(d.decided) (src/code/sdlc/read-the-repository-settings.ts:16, never the way at line 16) | [Read the repository's settings](sdlc.md#ReadTheRepositorySettings) | to be assigned |  |
 | warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: measure.error !== undefined (src/code/commands/measure-records.ts:36, never the way at line 36), unwrittenLeft (src/code/commands/measure-records.ts:44, never the way at line 44), reading.existsSync(file) (src/code/commands/measure-records.ts:48, never the way at line 48) | [A measure recorded](shipping.md#MeasureRecording) | to be assigned |  |
 | warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: a.node === b.node && a.source === b.source && a.at === b.at && a.subject === b.subject && a.language === b.language && a.fingerprint === b.fingerprint (src/code/commands/sdlc-evidence.ts:35, never the way at line 36), !reading.existsSync(path) (src/code/commands/sdlc-evidence.ts:54, never the way at line 54), built.some((b) => b === undefined) (src/code/commands/sdlc-evidence.ts:67, never the way at line 67) | [Evidence of the SDLC](shipping.md#SdlcEvidence) | to be assigned |  |

@@ -542,7 +542,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../.github/workflows/ci-pull-request.yml
@@ -567,14 +567,30 @@ Shipment · `NextVersion` · **unknown**
 - Target: version
 - Ships: The library of writers
 - Requires: A YAML document, A script of Bash, A workflow of GitHub Actions
+- Follows the policy: How a version is made
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository
 - Ships: The pull requests' workflow
+
+### What it states, published
+
+Obligation · `StatementsPublished`
+
+- Owner: trame
+- A gap weighs: error
+- Serves: A shipment runs elsewhere as it runs here
+
+### How a version is made
+
+Policy · `VersionMode`
+
+- Owner: trame
+- Its obligations: What it states, published
 
 ## Continuous integration · Shell
 

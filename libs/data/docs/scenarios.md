@@ -10,7 +10,7 @@
 
 ### What the library's scenarios are given
 
-`DataGiven` · `src/scenarios.ts:143`
+`DataGiven` · `src/scenarios.ts:143` · published
 
 A book; the same as it was stored before versions were kept; as a version deployed stored it (its title called a heading, a mood kept), with the steps that migrate it; a book whose pages are written as a text; a version unknown.
 
@@ -38,7 +38,7 @@ A book; the same as it was stored before versions were kept; as a version deploy
 
 ### The library's scenarios keep what they write as a product would
 
-`KeptAsAProductWould` · `src/scenarios.ts:371` · status: **held**
+`KeptAsAProductWould` · `src/scenarios.ts:371` · status: **held** · published
 
 Documents in a device's preferences kept in memory, records in an SQLite database in memory, its tables started with what the entity declares, PostgreSQL's statements read through its dialect's port: the library's code runs against real engines of storage, and leaves nothing behind.
 

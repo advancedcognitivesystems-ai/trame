@@ -10,7 +10,7 @@
 
 ### The commands, taken whole
 
-`CommandsTakenWhole` · `src/compositions.ts:44`
+`CommandsTakenWhole` · `src/compositions.ts:44` · published
 
 The commands every project runs, and what they need on a machine, are chosen once, here, with their reasons: a project takes the composition whole in the environment where its commands run, and adopts this decision for the choice that takes it.
 

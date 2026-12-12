@@ -10,7 +10,7 @@
 
 ### Keys as their people publish them
 
-`KeysAsPublished` · `src/product.ts:23`
+`KeysAsPublished` · `src/product.ts:23` · published
 
 The keys an actor declares are those its person publishes where they are known (GitHub, for its users): a key copied wrong, or one its person no longer signs with, is found before a signature by it is trusted (since 0.2.0).
 
@@ -21,7 +21,7 @@ The keys an actor declares are those its person publishes where they are known (
 
 ### Evidence sealed as its project chooses
 
-`SealedAsChosen` · `src/product.ts:16`
+`SealedAsChosen` · `src/product.ts:16` · published
 
 A project chooses how the records it writes are sealed, in the order it prefers: by a person's key when they have one, by attribution otherwise. A record changed afterwards, or signed by a key its signer never declared, is not counted.
 
@@ -32,10 +32,10 @@ A project chooses how the records it writes are sealed, in the order it prefers:
 
 ### Versions that hold
 
-`VersionsThatHold` · `src/product.ts:29`
+`VersionsThatHold` · `src/product.ts:29` · published
 
 A version of the library is shipped through its graph, and holds what it promises.
 
 - Owner: trame
 - Served by: [commands](packages.md#commandsLibrary), [The library of continuous integration](packages.md#ContinuousIntegration), [documents](packages.md#documentsLibrary), [The judgment](packages.md#Judgment), [Trame](packages.md#Language), [The people of the repository](packages.md#People), [std](packages.md#StandardLibrary), [Version 0.1.0](releases.md#R0_1_0), [Version 0.1.1](releases.md#R0_1_1), [Version 0.2.0](releases.md#R0_2_0), [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided), [Taken from the libraries](taken.md#TakenFromTheLibraries)
-- Kept by the rule: [Its code verified](sdlc.md#CodeVerified), [Its decisions applied](sdlc.md#DecisionsApplied), [Its packages safe](sdlc.md#PackagesSafe), [Its requirements held](sdlc.md#RequirementsServed)
+- Kept by the rule: [Its code verified](sdlc.md#CodeVerified), [Its decisions applied](sdlc.md#DecisionsApplied), [Its packages safe](sdlc.md#PackagesSafe), [Its requirements held](sdlc.md#RequirementsServed), [What it states, published](sdlc.md#StatementsPublished)

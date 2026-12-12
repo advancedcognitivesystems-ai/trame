@@ -10,7 +10,7 @@
 
 ### An entity is described once
 
-`DescribedOnce` · `src/principles.ts:14` · status: **held**
+`DescribedOnce` · `src/principles.ts:14` · status: **held** · published
 
 The data a product keeps outside the graph is a kind of node, carried by this library: its description is the one source of its type, its names, its stored form, its reading and its migrations.
 

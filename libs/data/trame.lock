@@ -1,0 +1,86 @@
+{
+  "published": {
+    "documents.DocumentForm": {
+      "statement": "49949b83",
+      "rejected": "6a09e667"
+    },
+    "documents.Json": {
+      "statement": "ad20bef0",
+      "constants": "62eda872",
+      "source": "b301adb5",
+      "url": "119e8336"
+    },
+    "obligations.Migrated": {
+      "statement": "0a3446a2"
+    },
+    "principles.DescribedOnce": {
+      "statement": "2ec4bbb2",
+      "context": "eb2a4b7e",
+      "consequences": "536b6ac5",
+      "rejected": "82bb4a07"
+    },
+    "product.DataDescribedOnce": {
+      "statement": "5f8d6cf8"
+    },
+    "records.KeptByTheStore": {
+      "statement": "d84d1884",
+      "context": "5b995641",
+      "consequences": "531d7761",
+      "rejected": "f0a53310"
+    },
+    "records.VersionsTable": {
+      "statement": "57810370",
+      "rejected": "031a2e4a"
+    },
+    "scenarios.DataGiven": {
+      "statement": "ebd24a59",
+      "rejected": "6a09e667"
+    },
+    "scenarios.KeptAsAProductWould": {
+      "statement": "9d03696e",
+      "context": "f2580254",
+      "consequences": "dc28810f",
+      "rejected": "319e626e"
+    },
+    "sdlc.MergedByPeopleWhenTheyDecided": {
+      "statement": "a4ca42de",
+      "context": "abc042af",
+      "consequences": "7100bb90",
+      "rejected": "b7f95ecd"
+    },
+    "sdlc.PullRequestsOnGitHub": {
+      "statement": "bbbdee98",
+      "rejected": "20a27e26"
+    },
+    "sql.PostgresSql": {
+      "statement": "237f5015",
+      "constants": "6975fed2",
+      "source": "655a3ecd",
+      "url": "3f3f13de"
+    },
+    "sql.Sql": {
+      "statement": "c083f8bf",
+      "constants": "1345ae1f",
+      "source": "7471a9c3",
+      "url": "f529a4f4"
+    },
+    "sql.Sqlite": {
+      "statement": "17a02806",
+      "constants": "3ee9728c",
+      "source": "9f306693",
+      "url": "e26cd2f1"
+    },
+    "sql.SqliteSql": {
+      "statement": "df4840b5",
+      "constants": "9a05472b",
+      "source": "f793c44c",
+      "url": "aec3306c"
+    },
+    "taken.TakenFromTheLibraries": {
+      "statement": "6056c3db",
+      "context": "0eccf6bb",
+      "consequences": "5f9816a4",
+      "rejected": "6a09e667"
+    }
+  }
+}

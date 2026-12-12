@@ -16,7 +16,7 @@
 
 ### The table of versions
 
-`VersionsTable` · `src/records.ts:87`
+`VersionsTable` · `src/records.ts:87` · published
 
 Where a database keeps the version of the description each of its tables holds: its name, the column of the entity and the column of the version; and the name a count is read under.
 
@@ -45,7 +45,7 @@ Decides 5 branches of the code:
 
 ### The store keeps each caller to their own records
 
-`KeptByTheStore` · `src/records.ts:380` · status: **held**
+`KeptByTheStore` · `src/records.ts:380` · status: **held** · published
 
 An entity owned by a person (or a tenant) is read, counted and changed, within a caller's scope, as that caller's records only (data 0.7.0): what std's TheCaller says of the request, which the admission set before the body.
 

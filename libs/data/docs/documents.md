@@ -10,7 +10,7 @@
 
 ### JSON
 
-`Json` · `src/documents.ts:37`
+`Json` · `src/documents.ts:37` · published
 
 The text a document is stored as: an object, its members named.
 
@@ -30,7 +30,7 @@ Source: RFC 8259, The JavaScript Object Notation (JSON) Data Interchange Format 
 
 ### How a document is stored
 
-`DocumentForm` · `src/documents.ts:52`
+`DocumentForm` · `src/documents.ts:52` · published
 
 Its value and the version of the description it is of, as two members of a JSON object; what is stored without them (written before versions were kept) is the value itself, of the first version deployed.
 

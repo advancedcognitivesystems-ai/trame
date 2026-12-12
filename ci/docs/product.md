@@ -10,7 +10,7 @@
 
 ### Each place is a writer
 
-`OneWriterPerPlace` · `src/product.ts:24`
+`OneWriterPerPlace` · `src/product.ts:24` · published
 
 A place that runs a shipment (GitHub Actions, a shell, another service tomorrow) is one writer, a syntax element with its examples, written once in this library; projects choose one by naming it as what produces an artefact.
 
@@ -21,9 +21,10 @@ A place that runs a shipment (GitHub Actions, a shell, another service tomorrow)
 
 ### A shipment runs elsewhere as it runs here
 
-`RunsElsewhere` · `src/product.ts:17`
+`RunsElsewhere` · `src/product.ts:17` · published
 
 The file a service of continuous integration or another machine runs is written from the graph, by Trame: it prepares what the shipment's programs need, then runs trame ship, which checks, refuses or deploys as it does here. Nobody writes it by hand, so it never says something the graph does not.
 
 - Owner: trame
 - Served by: [The judgment](packages.md#Judgment), [Trame](packages.md#Language), [The people of the repository](packages.md#People), [Version 0.1.0](releases.md#R0_1_0), [Version 0.10.0](releases.md#R0_10_0), [Version 0.11.0](releases.md#R0_11_0), [Version 0.12.0](releases.md#R0_12_0), [Version 0.13.0](releases.md#R0_13_0), [Version 0.2.0](releases.md#R0_2_0), [Version 0.3.0](releases.md#R0_3_0), [Version 0.4.0](releases.md#R0_4_0), [Version 0.5.0](releases.md#R0_5_0), [Version 0.6.0](releases.md#R0_6_0), [Version 0.7.0](releases.md#R0_7_0), [Version 0.8.0](releases.md#R0_8_0), [Version 0.9.0](releases.md#R0_9_0), [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided), [commands](taken.md#commandsLibrary), [documents](taken.md#documentsLibrary), [std](taken.md#stdLibrary), [Taken from the libraries](taken.md#TakenFromTheLibraries)
+- Kept by the rule: [What it states, published](sdlc.md#StatementsPublished)

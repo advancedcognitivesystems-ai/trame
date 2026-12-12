@@ -16,7 +16,7 @@
 
 ### Builds and payloads written by hand
 
-`HandWritten` · `src/scenarios.ts:422`
+`HandWritten` · `src/scenarios.ts:422` · published
 
 Two builds as graph.json writes them, and two payloads' nodes and state, written so that what changes between them is each kind of change a plan and the page say (BuildComparison and PayloadDifferences are pure: what they read is the shape the engine gives, which the other scenarios play on a real graph).
 
@@ -38,7 +38,7 @@ Two builds as graph.json writes them, and two payloads' nodes and state, written
 
 ### The small project's page
 
-`PageSample` · `src/scenarios.ts:315`
+`PageSample` · `src/scenarios.ts:315` · published
 
 What the page's commands are given in the scenarios: the program's name, a sample program, the instant a bundle is made at, what the project's watch follows, why an amendment is refused and evidence given too, the port asked.
 
@@ -61,7 +61,7 @@ What the page's commands are given in the scenarios: the program's name, a sampl
 
 ### Views the scenarios ask for
 
-`ScenarioViews` · `src/scenarios.ts:618`
+`ScenarioViews` · `src/scenarios.ts:618` · published
 
 A name no view has.
 
@@ -76,7 +76,7 @@ A name no view has.
 
 ### Who owns the small project
 
-`SmallOwner` · `src/scenarios.ts:60`
+`SmallOwner` · `src/scenarios.ts:60` · published
 
 The actor its graph declares, who asks its measure in the scenarios.
 
@@ -89,7 +89,7 @@ The actor its graph declares, who asks its measure in the scenarios.
 
 ### The small project
 
-`SmallProject` · `src/scenarios.ts:54`
+`SmallProject` · `src/scenarios.ts:54` · published
 
 The project the scenarios compile, at the day they are played: a goal, the requirement that refines it, the decision it reads, the person who owns them. It lies in the library's sources, named by the library's package: a version carries it, and a project that imports the version plays the scenarios on it there.
 
@@ -107,7 +107,7 @@ The project the scenarios compile, at the day they are played: a goal, the requi
 
 ### A command is played on a real graph
 
-`PlayedOnARealGraph` · `src/scenarios.ts:213` · status: **held**
+`PlayedOnARealGraph` · `src/scenarios.ts:213` · status: **held** · published
 
 What a command computes from a graph is played on one the engine compiles: a small project the library carries in its sources, compiled by the engine that plays the scenarios, only the platform kept in memory. The library adopts std's decision that the engine is a provider, reached through std's ports.
 
@@ -128,7 +128,7 @@ Consequences: The small project travels with each version, named by the library'
 
 ### A command writes documents as a project does
 
-`WrittenAsAProjectDoes` · `src/scenarios.ts:552` · status: **held**
+`WrittenAsAProjectDoes` · `src/scenarios.ts:552` · status: **held** · published
 
 The library's commands write the documents the views give with the renderers of libs/documents: one renderer, its syntax a choice per audience. Its scenarios choose the syntaxes a project chooses, and where its history is read.
 

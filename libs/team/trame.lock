@@ -1,0 +1,55 @@
+{
+  "published": {
+    "people.Claude": {
+      "statement": "828e6b46",
+      "handle": "0d9f0cbd",
+      "sort": "ab50431e",
+      "identities": "6a09e667",
+      "keys": "6a09e667",
+      "members": "6a09e667"
+    },
+    "people.Ghalaax": {
+      "statement": "2c022643",
+      "handle": "8af7c0dd",
+      "sort": "3d33cb82",
+      "identities": "7c3fe1f4",
+      "keys": "6a09e667",
+      "members": "6a09e667"
+    },
+    "people.GitHubRunner": {
+      "statement": "bba5ae49",
+      "handle": "2803e7f2",
+      "sort": "80620c02",
+      "identities": "15e2d2a4",
+      "keys": "6a09e667",
+      "members": "6a09e667"
+    },
+    "people.Trame": {
+      "statement": "d7fbe36c",
+      "handle": "6ee01ae8",
+      "sort": "f2fcefca",
+      "identities": "6a09e667",
+      "keys": "6a09e667",
+      "members": "eab944dd"
+    },
+    "product.DeclaredOnce": {
+      "statement": "c4fb3863"
+    },
+    "sdlc.MergedByPeopleWhenTheyDecided": {
+      "statement": "a4ca42de",
+      "context": "abc042af",
+      "consequences": "7100bb90",
+      "rejected": "b7f95ecd"
+    },
+    "sdlc.PullRequestsOnGitHub": {
+      "statement": "fb0cc5a5",
+      "rejected": "20a27e26"
+    },
+    "taken.TakenFromTheLibraries": {
+      "statement": "6056c3db",
+      "context": "0eccf6bb",
+      "consequences": "5f9816a4",
+      "rejected": "6a09e667"
+    }
+  }
+}

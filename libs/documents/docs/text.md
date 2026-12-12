@@ -10,7 +10,7 @@
 
 ### Box drawing
 
-`BoxDrawing` · `src/text.ts:47`
+`BoxDrawing` · `src/text.ts:47` · published
 
 The characters of the Unicode Standard that draw lines across the cells of a monospace grid: Trame draws the branches of a tree and the steps of a path with them.
 
@@ -190,7 +190,7 @@ Section: Trees
 
 ### Columns in the terminal
 
-`TerminalColumns` · `src/text.ts:37`
+`TerminalColumns` · `src/text.ts:37` · published
 
 The terminal shows tables as columns of text: each column as wide as its widest cell, then a gap. Lines written one at a time (a report as it goes, the issues of a list, the layers of the graph) do not know their widest cell: their columns have a fixed width, the rank of a layer, the severity, the code and the source of an issue, the name of a kind or of a view. A text too wide for its column still keeps the smallest gap before the next one.
 
@@ -207,7 +207,7 @@ The terminal shows tables as columns of text: each column as wide as its widest 
 
 ### Terminal text
 
-`TerminalText` · `src/text.ts:20`
+`TerminalText` · `src/text.ts:20` · published
 
 What Trame shows in a terminal is plain text in lines, read in a monospace font: no markup, no colour, no control sequence. Position shows the structure: what belongs to something is indented under it, one step per level; columns are aligned with spaces; trees and paths are drawn with box-drawing characters. Several blank lines in a row make one, and the text ends with an end of line. Each construct declares its own marks in its syntax element; the marks they share are here: the space that aligns, the step of indentation, the blank lines allowed in a row.
 

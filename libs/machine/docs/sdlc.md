@@ -17,7 +17,7 @@
 
 ### How a pull request is checked on GitHub
 
-`PullRequestsOnGitHub` · `src/sdlc.ts:52`
+`PullRequestsOnGitHub` · `src/sdlc.ts:63` · published
 
 At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22: its job, named machine, is a check the repository requires; it keeps GitHub from merging a pull request that changes what people decided (a trame.lock of the repository), which a person then merges (D1).
 
@@ -41,7 +41,7 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:76` · status: **held**
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:87` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 
@@ -64,7 +64,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### Merged once it holds, unless people decided
 
-`OurWayOfMerging` · `src/sdlc.ts:70` · status: **held**
+`OurWayOfMerging` · `src/sdlc.ts:81` · status: **held**
 
 GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows are written (std 0.44.0, ci 0.13.0).
 
@@ -88,7 +88,7 @@ Context:
 
 ### The pull requests' workflow
 
-`PullRequestWorkflow` · `src/sdlc.ts:93` · status: **held**
+`PullRequestWorkflow` · `src/sdlc.ts:104` · status: **held**
 
 The workflow that checks a pull request on GitHub, written from the pipeline of the shipment it runs: it prepares the machine as the plan says, keeps GitHub from merging what people decided, then runs trame ship.
 
@@ -141,7 +141,7 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 12 December 2026, 
 
 ### The questions of the machine
 
-`TheLibrary` · `src/sdlc.ts:25` · status: **unknown**
+`TheLibrary` · `src/sdlc.ts:26` · status: **unknown**
 
 The library as its people write it: what a version freezes, and what projects import at that version.
 
@@ -163,7 +163,7 @@ Shipped by [The next version](#NextVersion) 1 December 2026, fingerprint `4ce54d
 
 ### The next version
 
-`NextVersion` · `src/sdlc.ts:44` · status: **unknown**
+`NextVersion` · `src/sdlc.ts:55` · status: **unknown**
 
 A version of the questions of the machine, for the projects that import it: shipped by trame release, which freezes and publishes it once it holds.
 
@@ -184,7 +184,7 @@ Shipped 1 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-
 
 ### The files that run it elsewhere
 
-`RunnersWritten` · `src/sdlc.ts:107` · status: **held**
+`RunnersWritten` · `src/sdlc.ts:118` · status: **held**
 
 The workflow that checks each pull request, written by trame ship from the graph and kept in the repository where GitHub finds it; shipped again when the pipeline it runs changes.
 
@@ -199,18 +199,41 @@ Shipped 12 December 2026 by claude; its dossier: `evidence/shipments/RunnersWrit
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)
 
-## Obligation
+## Obligations
 
 <a id="PackagesSafe"></a>
 
 ### Its packages safe
 
-`PackagesSafe` · `src/sdlc.ts:31`
+`PackagesSafe` · `src/sdlc.ts:32`
 
 Every package the library's code uses is installed at its version, without a known vulnerability.
 
 - Owner: trame
 - Applies the family: [The packages a shipment uses are safe](../.trame/judgment/docs/obligations.md#Safe)
+- Serves: [The machine is asked once](product.md#AskedOnce)
+- In the policies: [How a version is made](#VersionMode)
+
+<a id="StatementsPublished"></a>
+
+### What it states, published
+
+`StatementsPublished` · `src/sdlc.ts:40`
+
+What the library states and records is published in trame.lock before a version: its goals and ADRs, the statements of its requirements and decisions, what it cites; its words, the data of its scenarios, the values of its decisions and the bodies of its rules change with each version, held by what verifies them (judgment 0.6.1).
+
+A gap it finds is an error of the graph.
+
+<details><summary>Its parameters</summary>
+
+```typescript
+{ parts: StatementsAndRecords }
+```
+
+</details>
+
+- Owner: trame
+- Applies the family: [What people decided is published](../.trame/judgment/docs/obligations.md#Published)
 - Serves: [The machine is asked once](product.md#AskedOnce)
 - In the policies: [How a version is made](#VersionMode)
 
@@ -220,12 +243,12 @@ Every package the library's code uses is installed at its version, without a kno
 
 ### How a version is made
 
-`VersionMode` · `src/sdlc.ts:37`
+`VersionMode` · `src/sdlc.ts:48`
 
 The way the library releases a version: its packages safe; and the foundations, as always.
 
 And, as every policy, the foundations: no literal in a body, and a sound graph (nothing undecided, no error of the graph).
 
 - Owner: trame
-- Its obligations: [Its packages safe](#PackagesSafe)
+- Its obligations: [Its packages safe](#PackagesSafe), [What it states, published](#StatementsPublished)
 - Followed by: [The next version](#NextVersion)

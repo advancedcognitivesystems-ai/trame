@@ -10,7 +10,7 @@
 
 ### JSON Web Tokens, as OpenID Connect signs them
 
-`JsonWebTokens` · `src/provider.ts:25`
+`JsonWebTokens` · `src/provider.ts:25` · published
 
 A token's three parts and what separates them, the algorithm the library accepts (RS256: RSASSA-PKCS1-v1_5 with SHA-256), the names of the header's and the claims' members, a key's members, and where a provider says its keys are.
 

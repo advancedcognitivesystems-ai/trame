@@ -45,7 +45,7 @@ Section: Delivered page
 
 ### How a bundle is led
 
-`BundlerLeading` · `src/delivery.ts:50`
+`BundlerLeading` · `src/delivery.ts:50` · published
 
 The name of the plugin that leads esbuild, and the names it is asked about: those of an import map (#trame/kernel, #std/algebra).
 

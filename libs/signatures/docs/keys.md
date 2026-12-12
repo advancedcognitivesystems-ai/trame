@@ -10,7 +10,7 @@
 
 ### The project whose people sign
 
-`KeyedProject` · `src/keys.ts:31`
+`KeyedProject` · `src/keys.ts:31` · published
 
 The project the scenarios compile, at the day they are played: two people who declare their key and are known on GitHub, and an agent who declares none. It lies in the library's sources, named by the library's package.
 
@@ -28,7 +28,7 @@ The project the scenarios compile, at the day they are played: two people who de
 
 ### Played on a graph, published in memory
 
-`KeysPlayedOnAGraph` · `src/keys.ts:104` · status: **held**
+`KeysPlayedOnAGraph` · `src/keys.ts:104` · status: **held** · published
 
 The keys command reads a graph the engine compiled; only what GitHub publishes is in memory.
 

@@ -1,0 +1,79 @@
+{
+  "published": {
+    "commands.DevDebounce": {
+      "statement": "d406b043",
+      "rejected": "6a09e667"
+    },
+    "commands.DevPort": {
+      "statement": "8af47dea",
+      "rejected": "6a09e667"
+    },
+    "commands.ExportedForItsDay": {
+      "statement": "54f6cb33",
+      "context": "53fa6583",
+      "consequences": "5114d442",
+      "rejected": "a8f1f560"
+    },
+    "commands.WordsLanguage": {
+      "statement": "a133cf28",
+      "rejected": "36bdd9c0"
+    },
+    "compositions.CommandsTakenWhole": {
+      "statement": "d47381ed",
+      "context": "b7b55b6d",
+      "consequences": "366a1b19",
+      "rejected": "c2fee030"
+    },
+    "product.WrittenOnce": {
+      "statement": "67bb1414"
+    },
+    "scenarios.HandWritten": {
+      "statement": "cc68a590",
+      "rejected": "6a09e667"
+    },
+    "scenarios.PageSample": {
+      "statement": "91f76605",
+      "rejected": "6a09e667"
+    },
+    "scenarios.PlayedOnARealGraph": {
+      "statement": "03a28902",
+      "context": "2c586366",
+      "consequences": "81252eb5",
+      "rejected": "6f96f5c1"
+    },
+    "scenarios.ScenarioViews": {
+      "statement": "f3b2bb4b",
+      "rejected": "6a09e667"
+    },
+    "scenarios.SmallOwner": {
+      "statement": "bbe8312d",
+      "rejected": "6a09e667"
+    },
+    "scenarios.SmallProject": {
+      "statement": "63ee228e",
+      "rejected": "6a09e667"
+    },
+    "scenarios.WrittenAsAProjectDoes": {
+      "statement": "596946b0",
+      "context": "b2268285",
+      "consequences": "0fa40611",
+      "rejected": "490feaff"
+    },
+    "sdlc.MergedByPeopleWhenTheyDecided": {
+      "statement": "a4ca42de",
+      "context": "abc042af",
+      "consequences": "7100bb90",
+      "rejected": "b7f95ecd"
+    },
+    "sdlc.PullRequestsOnGitHub": {
+      "statement": "805400ec",
+      "rejected": "20a27e26"
+    },
+    "taken.TakenFromTheLibraries": {
+      "statement": "6056c3db",
+      "context": "0eccf6bb",
+      "consequences": "5f9816a4",
+      "rejected": "6a09e667"
+    }
+  }
+}

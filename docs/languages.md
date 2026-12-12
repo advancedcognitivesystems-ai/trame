@@ -16,7 +16,7 @@
 
 ### What a writer writes is read back before it is written
 
-`ReadBackWhatIsWritten` · `src/languages.ts:47` · status: **held**
+`ReadBackWhatIsWritten` · `src/languages.ts:47` · status: **held** · published
 
 A program or a call of modules that Trame writes is read in its language: it must follow the grammar, and the values written in it must come back, in their order. The page is read back too, in HTML, and its style in CSS: they must follow the grammar.
 

@@ -294,7 +294,7 @@ Context: What git says of the key it signs with differs from one machine to the 
 
 ### Merged once it holds, unless people decided
 
-`OurWayOfMerging` · `src/sdlc.ts:96` · status: **held**
+`OurWayOfMerging` · `src/sdlc.ts:106` · status: **held**
 
 GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows are written (std 0.44.0, ci 0.13.0).
 

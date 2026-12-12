@@ -133,7 +133,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../../.github/workflows/team-pull-request.yml
@@ -156,14 +156,30 @@ Shipment · `NextVersion` · **unknown**
 - Owner: trame
 - Target: version
 - Ships: The people of the repository
+- Follows the policy: How a version is made
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository
 - Ships: The pull requests' workflow
+
+### What it states, published
+
+Obligation · `StatementsPublished`
+
+- Owner: trame
+- A gap weighs: error
+- Serves: Who acts is declared once
+
+### How a version is made
+
+Policy · `VersionMode`
+
+- Owner: trame
+- Its obligations: What it states, published
 
 ## Team · What it takes
 

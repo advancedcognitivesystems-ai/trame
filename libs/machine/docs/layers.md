@@ -35,17 +35,18 @@ flowchart TB
     n19["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
     n20["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n21["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n22["The questions of the machine<br/><small>Artefact</small>"]:::unknown
-    n23["How a version is made<br/><small>Policy</small>"]:::neutral
+    n22["What it states, published<br/><small>Obligation</small>"]:::neutral
+    n23["The questions of the machine<br/><small>Artefact</small>"]:::unknown
+    n24["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Machine · What it takes"]
-    n24["Browser<br/><small>Environment</small>"]:::neutral
-    n25["commands<br/><small>Package</small>"]:::neutral
-    n26["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n27["documents<br/><small>Package</small>"]:::neutral
-    n28["Local<br/><small>Environment</small>"]:::neutral
-    n29["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n30["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n25["Browser<br/><small>Environment</small>"]:::neutral
+    n26["commands<br/><small>Package</small>"]:::neutral
+    n27["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n28["documents<br/><small>Package</small>"]:::neutral
+    n29["Local<br/><small>Environment</small>"]:::neutral
+    n30["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n31["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   end
   n0 -->|Depends on| n2
   n2 -->|Written in| n1
@@ -63,21 +64,23 @@ flowchart TB
   n14 -->|Serves| n12
   n15 -->|Serves| n12
   n15 -->|Applied by| n17
-  n16 -->|Ships| n22
-  n16 -->|Follows the policy| n23
-  n17 -->|In| n28
+  n16 -->|Ships| n23
+  n16 -->|Follows the policy| n24
+  n17 -->|In| n29
   n18 -->|Serves| n12
   n20 -->|Runs elsewhere| n16
   n20 -->|Its writer's settings| n19
   n21 -->|Ships| n20
-  n23 -->|Its obligations| n18
-  n25 -->|Serves| n12
-  n26 -->|In| n28
-  n27 -->|Serves| n12
-  n29 -->|In| n24
-  n30 -->|Serves| n12
-  n30 -->|Applied by| n26
-  n30 -->|Applied by| n29
+  n22 -->|Serves| n12
+  n24 -->|Its obligations| n18
+  n24 -->|Its obligations| n22
+  n26 -->|Serves| n12
+  n27 -->|In| n29
+  n28 -->|Serves| n12
+  n30 -->|In| n25
+  n31 -->|Serves| n12
+  n31 -->|Applied by| n27
+  n31 -->|Applied by| n30
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

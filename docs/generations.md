@@ -16,7 +16,7 @@
 
 ### Accept a candidate
 
-`AcceptCandidate` · `src/generations.ts:74` · status: **held**
+`AcceptCandidate` · `src/generations.ts:74` · status: **held** · published
 
 A candidate becomes the next generation only if its second assembly builds Trame's graph as it did and reassembles itself character for character (the fixed point), the laws hold and the older generations still run (or can receive their language); and if it builds Trame's libraries, the example and Trame's graph as the generation in place, whose scenarios hold, unless the differences are declared wanted.
 
@@ -63,7 +63,7 @@ The scenarios run 1 of the 1 branch they measure each way.
 
 ### What an advance assembles
 
-`Advancement` · `src/generations.ts:50`
+`Advancement` · `src/generations.ts:50` · published
 
 The candidate is the component of the engine assembled for the environment of a machine, compared at the fixed point and frozen; the page's program is each project's, assembled when its page is asked (since g142). Beside the documents of each build, an advance keeps what it printed, in a file of its own, and names what it keeps by whose build it is: the reference (the generation in place), the candidate, the second assembly. The terminal names the first files that differ; the file of differences has them all.
 
@@ -82,7 +82,7 @@ The candidate is the component of the engine assembled for the environment of a 
 
 ### The engine a project runs
 
-`EnginePin` · `src/generations.ts:125`
+`EnginePin` · `src/generations.ts:125` · published
 
 A project pins the generation it runs in its configuration (trame.json), under this key: the path of the generation, from the project. Deploying a new generation is moving the pin, which trame advance does when it promotes, for Trame and for the example; going back is moving it back. The launcher (trame.sh) runs the generation the pin names; trame advance takes it as the generation in place.
 
@@ -111,7 +111,7 @@ Decides 10 branches of the code:
 
 ### Generations that share the language
 
-`LanguageSharing` · `src/generations.ts:145`
+`LanguageSharing` · `src/generations.ts:145` · published
 
 A generation reaches the repository's language (the prelude, the kinds, the views) through links while it can run on it: it then compiles a project written in the language of today. Each advance replays the oldest and the newest of the other generations that share it on the example, through a view that writes nothing. One that no longer runs lacks what the language now asks, and so do the older ones that share it: each of them, up to the newest that fails, receives the copy of the language archived with the generation in place, the last language they all ran on, with a copy of the example, and runs on its own from then on, as g1 to g8 do; without such an archive, the candidate is refused. Each promotion archives its language, once per fingerprint.
 
@@ -134,7 +134,7 @@ Decides 2 branches of the code:
 
 ### Releases of the engine
 
-`Releases` · `src/generations.ts:109`
+`Releases` · `src/generations.ts:109` · published
 
 Each generation frozen is a release of the engine's component: a node of the module releases, named by the prefix and the generation's number. trame advance writes the module at each promotion, from the releases the graph already holds and the one it freezes, so it is never edited by hand; a generation's own release is written after its graph is copied, and is not in its own copy. The value names the module, the kind's constructor and its file, the prefix of a release's name and its owner; the edges a release is written with (ReleaseEdge) and how it reaches its language (LanguageUse) are words of the prelude, which the kind declares.
 

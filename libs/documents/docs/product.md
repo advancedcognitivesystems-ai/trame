@@ -10,19 +10,19 @@
 
 ### Documents rendered once, for every project
 
-`RenderedOnce` · `src/product.ts:15`
+`RenderedOnce` · `src/product.ts:15` · published
 
 What the views of a graph say is written for people by one set of renderers, in the language the views speak, with its dates, its lists, its punctuation and the units of its quantities: the same in every place a document is read.
 
 - Owner: trame
 - Served by: [Answers in every format](compositions.md#AnswersInEveryFormat), [In the language decided](compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](compositions.md#DocumentsInTheirSyntaxes), [The documents' choices, taken whole](compositions.md#DocumentsTakenWhole), [Dates](language.md#Dates), [In the language decided](language.md#InTheDecidedLanguage), [Lists](language.md#Lists), [Punctuation](language.md#Punctuation), [The documents speak the views' language](language.md#TheViewsLanguage), [Values with their units](language.md#Units), [The library of continuous integration](packages.md#ContinuousIntegration), [The judgment](packages.md#Judgment), [Trame](packages.md#Language), [The people of the repository](packages.md#People), [std](packages.md#StandardLibrary), [Version 0.1.0](releases.md#R0_1_0), [Version 0.1.1](releases.md#R0_1_1), [Version 0.2.0](releases.md#R0_2_0), [Version 0.3.0](releases.md#R0_3_0), [Version 0.4.0](releases.md#R0_4_0), [Version 0.5.0](releases.md#R0_5_0), [Version 0.5.1](releases.md#R0_5_1), [Version 0.5.2](releases.md#R0_5_2), [Version 0.6.0](releases.md#R0_6_0), [Version 0.6.1](releases.md#R0_6_1), [Version 0.6.2](releases.md#R0_6_2), [Version 0.7.0](releases.md#R0_7_0), [Version 0.8.0](releases.md#R0_8_0), [Documents at a terminal](rendering.md#AnswersAtATerminal), [Documents in Markdown](rendering.md#AnswersInMarkdown), [Common rendering](rendering.md#Common), [Rendering of the files](rendering.md#FileRendering), [Markdown writer](rendering.md#MarkdownSyntax), [Mermaid diagrams](rendering.md#MermaidDiagrams), [One renderer, its syntax a choice](rendering.md#OneRendererManySyntaxes), [Plain text writer](rendering.md#PlainTextSyntax), [The renderer](rendering.md#Rendering), [Rendering in the terminal](rendering.md#TerminalRendering), [Figures as text](rendering.md#TextFigures), [Figures in Mermaid](scenarios.md#FiguresInMermaid), [Files in Markdown](scenarios.md#FilesInMarkdown), [The formats of the answers](scenarios.md#FormatsOfTheAnswers), [The scenarios render as a project does](scenarios.md#HowTheScenariosRender), [The scenarios' language](scenarios.md#InTheScenariosLanguage), [Read by the engine](scenarios.md#LanguagesRead), [Figures at a terminal, as text](scenarios.md#TerminalFiguresAsText), [The terminal in text](scenarios.md#TerminalInText), [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided), [commands](taken.md#commandsLibrary), [Taken from the libraries](taken.md#TakenFromTheLibraries)
-- Kept by the rule: [Its code verified](sdlc.md#CodeVerified), [Its decisions applied](sdlc.md#DecisionsApplied), [Its packages safe](sdlc.md#PackagesSafe), [Its requirements held](sdlc.md#RequirementsServed)
+- Kept by the rule: [Its code verified](sdlc.md#CodeVerified), [Its decisions applied](sdlc.md#DecisionsApplied), [Its packages safe](sdlc.md#PackagesSafe), [Its requirements held](sdlc.md#RequirementsServed), [What it states, published](sdlc.md#StatementsPublished)
 
 <a id="ShownInAPage"></a>
 
 ### A graph shown in a page, for every project
 
-`ShownInAPage` · `src/product.ts:23`
+`ShownInAPage` · `src/product.ts:23` · published
 
 The documents of a graph at each date it changes at, in a page a browser opens as it is (an export) or that follows the project as it changes (trame dev): its HTML, its look and its program written once, which each project assembles with its own choices.
 

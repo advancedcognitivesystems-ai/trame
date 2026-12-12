@@ -10,7 +10,7 @@
 
 ### PostgreSQL's dialect
 
-`PostgresSql` · `src/sql.ts:72`
+`PostgresSql` · `src/sql.ts:72` · published
 
 How PostgreSQL names the parameters of a statement, types its columns, and knows a table exists.
 
@@ -34,7 +34,7 @@ Source: PostgreSQL: Value Expressions, Positional Parameters ($n); Numeric Types
 
 ### SQL
 
-`Sql` · `src/sql.ts:15`
+`Sql` · `src/sql.ts:15` · published
 
 The statements the tables of entities need, as SQL defines them and as SQLite and PostgreSQL both read them.
 
@@ -78,7 +78,7 @@ Source: ISO/IEC 9075 (SQL): SELECT, INSERT, UPDATE, DELETE, CREATE TABLE, ALTER 
 
 ### SQLite
 
-`Sqlite` · `src/sql.ts:91`
+`Sqlite` · `src/sql.ts:91` · published
 
 A database in a file, or in memory; its transactions; a connection that refuses to write.
 
@@ -101,7 +101,7 @@ Source: SQLite: In-Memory Databases; SQL As Understood By SQLite (BEGIN, COMMIT,
 
 ### SQLite's dialect
 
-`SqliteSql` · `src/sql.ts:54`
+`SqliteSql` · `src/sql.ts:54` · published
 
 How SQLite names the parameters of a statement, types its columns, and knows a table exists.
 

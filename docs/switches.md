@@ -303,9 +303,9 @@ A decided value alone: a flag, a threshold
 | [Runs kept on disk](platform.md#RunsOnDisk) | `src/code/platform/runs-on-disk.ts:45` | a presence | `engine === undefined` | [Where the engine's own files are](platform.md#EngineFiles) | not measured |
 | [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:20` | a presence | `after === undefined` | [The language's names](conventions.md#LanguageNames) | both ways |
 | [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:21` | a presence | `after === undefined` | [The language's names](conventions.md#LanguageNames) | both ways |
-| [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | `src/sdlc.ts:860` | a truth | `scenarios` | [The repository's projects](sdlc.md#RepositoryProjects) | both ways |
-| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:725` | an equality | `p.name === parts.root` | [What the repository's site holds](sdlc.md#SiteParts), [The repository's projects](sdlc.md#RepositoryProjects) | both ways |
-| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:726` | a presence | `projects.find((p) => p.name === a.project)?.dir` | [The repository's projects](sdlc.md#RepositoryProjects) | one way |
+| [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | `src/sdlc.ts:871` | a truth | `scenarios` | [The repository's projects](sdlc.md#RepositoryProjects) | not measured |
+| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:736` | an equality | `p.name === parts.root` | [What the repository's site holds](sdlc.md#SiteParts), [The repository's projects](sdlc.md#RepositoryProjects) | not measured |
+| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:737` | a presence | `projects.find((p) => p.name === a.project)?.dir` | [The repository's projects](sdlc.md#RepositoryProjects) | not measured |
 
 <a id="answer"></a>
 

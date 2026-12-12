@@ -148,21 +148,22 @@ flowchart TB
     n118["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n119["Its requirements held<br/><small>Obligation</small>"]:::neutral
     n120["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n121["The library of access<br/><small>Artefact</small>"]:::unknown
-    n122["How a version is made<br/><small>Policy</small>"]:::neutral
+    n121["What it states, published<br/><small>Obligation</small>"]:::neutral
+    n122["The library of access<br/><small>Artefact</small>"]:::unknown
+    n123["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Access · What it takes"]
-    n123["Browser<br/><small>Environment</small>"]:::neutral
-    n124["commands<br/><small>Package</small>"]:::neutral
-    n125["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n126["documents<br/><small>Package</small>"]:::neutral
-    n127["Local<br/><small>Environment</small>"]:::neutral
-    n128["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n129["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n124["Browser<br/><small>Environment</small>"]:::neutral
+    n125["commands<br/><small>Package</small>"]:::neutral
+    n126["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n127["documents<br/><small>Package</small>"]:::neutral
+    n128["Local<br/><small>Environment</small>"]:::neutral
+    n129["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n130["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   end
   subgraph words["Access · Words"]
-    n130["What the admission says<br/><small>Message catalog</small>"]:::neutral
-    n131["The language of the library's words<br/><small>Decision</small>"]:::neutral
+    n131["What the admission says<br/><small>Message catalog</small>"]:::neutral
+    n132["The language of the library's words<br/><small>Decision</small>"]:::neutral
   end
   n0 -->|Serves| n44
   n2 -->|Serves| n44
@@ -211,7 +212,7 @@ flowchart TB
   n21 -->|Depends on| n27
   n21 -->|Depends on| n28
   n21 -->|Depends on| n35
-  n21 -->|Depends on| n130
+  n21 -->|Depends on| n131
   n22 -->|Serves| n44
   n22 -->|Applied by| n27
   n22 -->|Applied by| n21
@@ -275,7 +276,7 @@ flowchart TB
   n57 -->|Serves| n44
   n58 -->|Serves| n44
   n59 -->|Serves| n44
-  n60 -->|Written in| n131
+  n60 -->|Written in| n132
   n62 -->|Verifies| n2
   n62 -->|Verifies| n3
   n62 -->|Verifies| n36
@@ -460,26 +461,28 @@ flowchart TB
   n112 -->|Serves| n44
   n113 -->|Serves| n44
   n113 -->|Applied by| n115
-  n114 -->|Ships| n121
-  n114 -->|Follows the policy| n122
-  n115 -->|In| n127
+  n114 -->|Ships| n122
+  n114 -->|Follows the policy| n123
+  n115 -->|In| n128
   n116 -->|Serves| n44
   n118 -->|Runs elsewhere| n114
   n118 -->|Its writer's settings| n117
   n119 -->|Serves| n44
   n120 -->|Ships| n118
-  n122 -->|Its obligations| n112
-  n122 -->|Its obligations| n119
-  n122 -->|Its obligations| n111
-  n122 -->|Its obligations| n116
-  n124 -->|Serves| n44
-  n125 -->|In| n127
-  n126 -->|Serves| n44
-  n128 -->|In| n123
-  n129 -->|Serves| n44
-  n129 -->|Applied by| n125
-  n129 -->|Applied by| n128
-  n130 -->|Written in| n131
+  n121 -->|Serves| n44
+  n123 -->|Its obligations| n112
+  n123 -->|Its obligations| n119
+  n123 -->|Its obligations| n111
+  n123 -->|Its obligations| n116
+  n123 -->|Its obligations| n121
+  n125 -->|Serves| n44
+  n126 -->|In| n128
+  n127 -->|Serves| n44
+  n129 -->|In| n124
+  n130 -->|Serves| n44
+  n130 -->|Applied by| n126
+  n130 -->|Applied by| n129
+  n131 -->|Written in| n132
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

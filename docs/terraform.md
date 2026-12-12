@@ -17,7 +17,7 @@
 
 ### HCL
 
-`HclSyntax` · `src/terraform.ts:33`
+`HclSyntax` · `src/terraform.ts:33` · published
 
 The native syntax of the HashiCorp Configuration Language, which Terraform files are written in: blocks, attributes, expressions, templates. The marks that several constructs share are here, with the layout of the files Trame writes, aligned as terraform fmt aligns them.
 
@@ -48,7 +48,7 @@ Source: HCL Native Syntax Specification (hashicorp/hcl v2, hclsyntax/spec.md); T
 
 ### Terraform modules
 
-`TerraformModules` · `src/terraform.ts:100`
+`TerraformModules` · `src/terraform.ts:100` · published
 
 How Terraform lays out a module, and calls one: the file that holds a module's main content, the meta-argument that says where the called module is.
 
@@ -69,7 +69,7 @@ Source: Terraform: Standard Module Structure; Module Blocks (the source meta-arg
 
 ### Terraform's types
 
-`TerraformTypes` · `src/terraform.ts:58`
+`TerraformTypes` · `src/terraform.ts:58` · published
 
 The type constraints a variable declares: the primitive types, the constructors of collections and structures, the modifier that makes an attribute of an object optional, and the type that accepts any value.
 
@@ -361,7 +361,7 @@ How its driver answers each check every body owes
 
 ### What Terraform's resources may do
 
-`TerraformEffects` · `src/terraform.ts:82`
+`TerraformEffects` · `src/terraform.ts:82` · published
 
 What each type of resource or data source a module asks for may do, in the words of the judgment's vocabulary of effects (as the judgment's table of the platform says it of Node's modules): a type nobody describes here cannot be promised anything, and what a module asks for is held to what its implementation's ports promise.
 
