@@ -17,13 +17,15 @@ import { Counts } from "#std/algebra"
 /**
  * The branches of code
  * The kinds whose bodies are the product's code, which scenarios verify: an entry point, a function, an
- * implementation, a rule. Their branches are classed; a scenario's, a catalog's or an amendment's are not.
+ * implementation, a rule, a syntax element (since g167: a writer is given the settings of what it writes). Their
+ * branches are classed; a scenario's, a catalog's or an amendment's are not.
  */
 export const BranchesOfCode = decision<{ kinds: string[] }>({
   owner: "trame",
-  value: { kinds: [KindName.entry, KindName.function, KindName.implementation, KindName.requirement] },
+  value: { kinds: [KindName.entry, KindName.function, KindName.implementation, KindName.requirement, KindName.syntax] },
   rejected: {
     "Every body": "a scenario's branches are what verifies the code, a catalog's choose words: neither is a way of doing of the product",
+    "Code without the syntax elements": "a writer is given the settings of the artefacts it writes, a decision: a word of it compared there was a way of doing nobody saw (until g167)",
   },
 })
 
@@ -32,7 +34,9 @@ export const BranchesOfCode = decision<{ kinds: string[] }>({
  * By the kind of the node the graph passes: what people decided (a decision, a dataset), what a port or an
  * implementation answers, what a function or a rule computes from what it is given; any other is a constant (a
  * standard, a vocabulary, a catalog, a structure, a syntax element, a quantity, an entity). A port that does nothing to
- * the world holds settings: a value read of it is decided, what one of its methods gives is an answer.
+ * the world holds settings: a value read of it is decided, what one of its methods gives is an answer. What the body
+ * receives when it runs is data; a writer's settings (the argument the engine gives a writer after the plan, an
+ * artefact's settings) are decided (since g167).
  */
 export const WhatADependencyGives = decision<{ kinds: Record<string, DependencyGives>; settings: DependencyGives; otherwise: DependencyGives }>({
   owner: "trame",

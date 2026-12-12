@@ -350,7 +350,7 @@ trame advance where Trame imports two libraries as they are and pins no generati
 |---|---|
 | Each of the 12 runs of an engine that fails stops the advance there, the last it starts | passed |
 | Without a pin, the last generation builds first, the libraries imported as they are first of all | passed |
-| A candidate that builds differently and breaks a law is refused, the differences written (  ✗ the generation in place, g166, archived no language that could be given to it \| Differences with g166: differences.diff \| Not accepted (requirement "Accept a candidate"): read the differences, then run again with --accept if they are wanted.) | passed |
+| A candidate that builds differently and breaks a law is refused, the differences written (  ✓ g165 runs \| Differences with g166: differences.diff \| Not accepted (requirement "Accept a candidate"): read the differences, then run again with --accept if they are wanted.) | passed |
 | Accepted with --accept and without --promote, it freezes nothing | passed |
 
 <details><summary>The code it runs: 63 nodes</summary>

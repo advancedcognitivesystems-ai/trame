@@ -111,7 +111,7 @@ const kind = defineKind({
         return examples.map((x) => ({ input: x.input, expected: x.output, error: (e as Error).message, held: false }))
       }
     }
-    return examples.map((x) => {
+    const play = (): Result[] => examples.map((x) => {
       try {
         const actual = write(...x.input)
         const text = textOf(x.output)
@@ -121,6 +121,10 @@ const kind = defineKind({
         return { input: x.input, expected: x.output, error: (e as Error).message, held: false }
       }
     })
+    // Its examples are its cases, played inside a measure of the code they run where the project is measured (since
+    // g167, as a rule's criteria since g164).
+    if (!g.measured) return play()
+    return g.measured([self.ref, g.code?.(wiredBy(g, [self], undefined))], play)
   },
 
   status(self, g) {
