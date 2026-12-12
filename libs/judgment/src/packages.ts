@@ -24,7 +24,7 @@ export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version
  * in Trame's repository: the workflow that checks each pull request is written from the graph.
  */
 export const ContinuousIntegration = pkg({
-  owner: "trame", packageName: "ci", version: "0.13.0", joins: "library", from: "path", at: "../../ci/releases/0.13.0",
+  owner: "trame", packageName: "ci", version: "0.14.0", joins: "library", from: "path", at: "../../ci/releases/0.14.0",
   serves: [VersionsThatHold],
 })
 

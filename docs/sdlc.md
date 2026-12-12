@@ -178,32 +178,32 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 
 Decides 26 branches of the code:
 
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:241`, Decided, `!!settings.pages`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:246`, Rule, `settings.runner !== undefined && p.for !== undefined`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:248`, Decided, `settings.on.manual`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:249`, Decided, `settings.on.branches || settings.on.tags`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:250`, Decided, `settings.on.branches`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:251`, Decided, `settings.on.tags`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:253`, Decided, `settings.on.schedule`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:254`, Decided, `settings.on.pullRequests`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:258`, Decided, `settings.on.pullRequests`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:265`, Decided, `pr`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:266`, Decided, `pr`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:268`, Decided, `pr.review`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:269`, Rule, `keep.length`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:291`, Decided, `settings.alsoInstalls`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:315`, Decided, `settings.attest`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:319`, Decided, `settings.artefacts.evidence?.days`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:338`, Decided, `settings.job`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:347`, Rule, `settings.stages?.[before.shipment]?.job`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:348`, Rule, `said?.job`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:350`, Rule, `said?.environment`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:352`, Rule, `said?.approval`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:364`, Decided, `settings.job`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:368`, Decided, `pr`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:372`, Decided, `settings.pages`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:373`, Decided, `settings.attest || settings.pages`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:374`, Decided, `settings.attest`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:241`, Decided, `!!settings.pages`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:246`, Rule, `settings.runner !== undefined && p.for !== undefined`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:248`, Decided, `settings.on.manual`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:249`, Decided, `settings.on.branches || settings.on.tags`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:250`, Decided, `settings.on.branches`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:251`, Decided, `settings.on.tags`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:253`, Decided, `settings.on.schedule`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:254`, Decided, `settings.on.pullRequests`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:258`, Decided, `settings.on.pullRequests`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:265`, Decided, `pr`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:266`, Decided, `pr`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:268`, Decided, `pr.review`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:269`, Rule, `keep.length`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:291`, Decided, `settings.alsoInstalls`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:315`, Decided, `settings.attest`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:319`, Decided, `settings.artefacts.evidence?.days`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:338`, Decided, `settings.job`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:347`, Rule, `settings.stages?.[before.shipment]?.job`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:348`, Rule, `said?.job`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:350`, Rule, `said?.environment`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:352`, Rule, `said?.approval`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:364`, Decided, `settings.job`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:368`, Decided, `pr`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:372`, Decided, `settings.pages`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:373`, Decided, `settings.attest || settings.pages`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:374`, Decided, `settings.attest`
 
 - Decided by: trame
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person; The review of the branch, Trame publishes nothing yet: its graph is published once the plan is done
@@ -282,32 +282,32 @@ At each push on main, and by hand, on GitHub's Ubuntu 24.04 machine with Node.js
 
 Decides 26 branches of the code:
 
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:241`, Decided, `!!settings.pages`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:246`, Rule, `settings.runner !== undefined && p.for !== undefined`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:248`, Decided, `settings.on.manual`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:249`, Decided, `settings.on.branches || settings.on.tags`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:250`, Decided, `settings.on.branches`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:251`, Decided, `settings.on.tags`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:253`, Decided, `settings.on.schedule`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:254`, Decided, `settings.on.pullRequests`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:258`, Decided, `settings.on.pullRequests`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:265`, Decided, `pr`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:266`, Decided, `pr`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:268`, Decided, `pr.review`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:269`, Rule, `keep.length`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:291`, Decided, `settings.alsoInstalls`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:315`, Decided, `settings.attest`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:319`, Decided, `settings.artefacts.evidence?.days`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:338`, Decided, `settings.job`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:347`, Rule, `settings.stages?.[before.shipment]?.job`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:348`, Rule, `said?.job`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:350`, Rule, `said?.environment`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:352`, Rule, `said?.approval`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:364`, Decided, `settings.job`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:368`, Decided, `pr`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:372`, Decided, `settings.pages`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:373`, Decided, `settings.attest || settings.pages`
-- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:374`, Decided, `settings.attest`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:241`, Decided, `!!settings.pages`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:246`, Rule, `settings.runner !== undefined && p.for !== undefined`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:248`, Decided, `settings.on.manual`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:249`, Decided, `settings.on.branches || settings.on.tags`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:250`, Decided, `settings.on.branches`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:251`, Decided, `settings.on.tags`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:253`, Decided, `settings.on.schedule`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:254`, Decided, `settings.on.pullRequests`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:258`, Decided, `settings.on.pullRequests`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:265`, Decided, `pr`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:266`, Decided, `pr`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:268`, Decided, `pr.review`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:269`, Rule, `keep.length`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:291`, Decided, `settings.alsoInstalls`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:315`, Decided, `settings.attest`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:319`, Decided, `settings.artefacts.evidence?.days`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:338`, Decided, `settings.job`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:347`, Rule, `settings.stages?.[before.shipment]?.job`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:348`, Rule, `said?.job`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:350`, Rule, `said?.environment`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:352`, Rule, `said?.approval`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:364`, Decided, `settings.job`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:368`, Decided, `pr`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:372`, Decided, `settings.pages`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:373`, Decided, `settings.attest || settings.pages`
+- [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow), `ci/releases/0.14.0/src/github.ts:374`, Decided, `settings.attest`
 
 > Overlap on `value.alsoInstalls` of [When the site is made on GitHub](#SiteOnGitHub), between [C7: libs/access is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment) and [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2): [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2) prevails ("C4: libs/signatures is a project of the repository, whose graph the site exports" replaces "C7: libs/access is a project of the repository, whose graph the site exports").
 
@@ -1828,7 +1828,7 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 11 December 2026, 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 12 December 2026, fingerprint `4ecc5d76de40f39ca47006327907c6bfc6c55b0068209c8349da28a944ff65cf`.
 
 - Owner: trame
-- Produced by: [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow)
+- Produced by: [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow)
 - Runs elsewhere: [Into the main branch](#IntoMain)
 - Its writer's settings: [How a pull request is checked on GitHub](#PullRequestsOnGitHub)
 - Shipped by: [The files that run it elsewhere](#RunnersWritten)
@@ -1877,7 +1877,7 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 11 December 2026, 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 12 December 2026, fingerprint `696a565c68abe4a156c549665fb4e53b9ce12e6dcb5d006f00e9eda45a742ca1`.
 
 - Owner: trame
-- Produced by: [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow)
+- Produced by: [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow)
 - Runs elsewhere: [The site on GitHub Pages](#SiteOnPages)
 - Its writer's settings: [When the site is made on GitHub](#SiteOnGitHub)
 - Makes available, once shipped: [The repository's site](#SiteFiles)

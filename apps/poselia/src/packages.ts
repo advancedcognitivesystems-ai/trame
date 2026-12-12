@@ -28,7 +28,7 @@ export const StandardLibrary = pkg({
  * The writers of the workflow and the script that ship Poselia's preview elsewhere.
  */
 export const ContinuousIntegration = pkg({
-  owner: "ghalaax", packageName: "ci", version: "0.13.0", joins: "library", from: "path", at: "../../ci/releases/0.13.0",
+  owner: "ghalaax", packageName: "ci", version: "0.14.0", joins: "library", from: "path", at: "../../ci/releases/0.14.0",
   serves: [PractiseGuided],
 })
 

@@ -1206,6 +1206,19 @@
       }
     },
     {
+      "id": "releases.R0_14_0",
+      "kind": "release",
+      "title": "Version 0.14.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.14.0",
+        "date": "2026-12-12",
+        "what": "Writers' examples that take each way: a site at each tag, packages restored, a pull request nobody reviews, three stages; the stage before each found by its place",
+        "fingerprint": "0aa9b25a2ce5cb45",
+        "language": "shared"
+      }
+    },
+    {
       "id": "releases.R0_2_0",
       "kind": "release",
       "title": "Version 0.2.0",
@@ -1328,7 +1341,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1430,7 +1443,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The library of writers",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1981,6 +1994,16 @@
     },
     {
       "from": "releases.R0_13_0",
+      "to": "product.RunsElsewhere",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_14_0",
+      "to": "product.OneWriterPerPlace",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_14_0",
       "to": "product.RunsElsewhere",
       "kind": "serves"
     },

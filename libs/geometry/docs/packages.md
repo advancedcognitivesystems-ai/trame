@@ -15,7 +15,7 @@
 What the standard library writes its own workflow with, which a library it imports must find: from the registry of this machine.
 
 - Name: `ci`
-- Version: `0.13.0`
+- Version: `0.14.0`
 - Installed: Not installed in the project: its lockfile lists no ci
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry

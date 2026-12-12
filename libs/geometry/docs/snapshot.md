@@ -29,7 +29,7 @@ Package · `ContinuousIntegration`
 
 - Owner: ghalaax
 - Name: ci
-- Version: 0.13.0
+- Version: 0.14.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once

@@ -567,6 +567,18 @@ Release · `R0_13_0`
 - Language: shared
 - Serves: Each place is a writer, A shipment runs elsewhere as it runs here
 
+### Version 0.14.0
+
+Release · `R0_14_0`
+
+- Released by: trame
+- Version: 0.14.0
+- Released on: 2026-12-12
+- What changes: Writers' examples that take each way: a site at each tag, packages restored, a pull request nobody reviews, three stages; the stage before each found by its place
+- Fingerprint: 0aa9b25a2ce5cb45
+- Language: shared
+- Serves: Each place is a writer, A shipment runs elsewhere as it runs here
+
 ### Version 0.2.0
 
 Release · `R0_2_0`
@@ -704,7 +716,7 @@ Artefact · `PullRequestWorkflow` · **unknown**
 
 ### The library of writers
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -712,7 +724,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

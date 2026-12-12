@@ -5,8 +5,8 @@
   ],
   "libraries": {
     "ci": {
-      "at": "ci/releases/0.13.0",
-      "version": "0.13.0"
+      "at": "ci/releases/0.14.0",
+      "version": "0.14.0"
     },
     "documents": {
       "at": "libs/documents/releases/0.8.0",

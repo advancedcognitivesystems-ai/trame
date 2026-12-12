@@ -103,14 +103,14 @@ The grammar the engine reads std's Bash with (since g144): the scripts ci's writ
 The writers of the files that run a shipment elsewhere (GitHub Actions) and of the settings of a repository, at the version Trame pins: the workflow that checks each pull request, and the settings of the repository, are written from Trame's graph (D1).
 
 - Name: `ci`
-- Version: `0.13.0`
+- Version: `0.14.0`
 - Installed: Not installed in the project: its lockfile lists no ci
 - Vulnerabilities: none known (2026-12-11)
 - Latest version: this one (2026-12-11)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `ci/releases/0.13.0`
+- Its path: `ci/releases/0.14.0`
 
 - Owner: trame
 - Serves: [A single source of truth](product.md#SingleSource)
