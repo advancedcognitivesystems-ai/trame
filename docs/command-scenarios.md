@@ -319,7 +319,7 @@ trame advance, in Trame's repository: the generation in place builds the librari
 |---|---|
 | trame advance stops at the first build that fails | passed |
 | The generation in place builds first | passed |
-| The candidate is accepted (  ✓ trame runs g167 \|   ✓ reservations runs g167 \| Advance succeeded.) | passed |
+| The candidate is accepted (  ✓ trame runs g168 \|   ✓ reservations runs g168 \| Advance succeeded.) | passed |
 | With --promote, it is frozen as the next generation, its origin written, the pin moved | passed |
 | The generation frozen records the fingerprint of its engine, by which evidence names it | passed |
 
@@ -350,7 +350,7 @@ trame advance where Trame imports two libraries as they are and pins no generati
 |---|---|
 | Each of the 12 runs of an engine that fails stops the advance there, the last it starts | passed |
 | Without a pin, the last generation builds first, the libraries imported as they are first of all | passed |
-| A candidate that builds differently and breaks a law is refused, the differences written (  ✗ the generation in place, g166, archived no language that could be given to it \| Differences with g166: differences.diff \| Not accepted (requirement "Accept a candidate"): read the differences, then run again with --accept if they are wanted.) | passed |
+| A candidate that builds differently and breaks a law is refused, the differences written (  ✗ the generation in place, g167, archived no language that could be given to it \| Differences with g167: differences.diff \| Not accepted (requirement "Accept a candidate"): read the differences, then run again with --accept if they are wanted.) | passed |
 | Accepted with --accept and without --promote, it freezes nothing | passed |
 
 <details><summary>The code it runs: 63 nodes</summary>

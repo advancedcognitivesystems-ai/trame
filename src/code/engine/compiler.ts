@@ -16,7 +16,7 @@ import type { Edge, GraphImpl, GraphState } from "./graph"
 import type { Api as WiringApi } from "./wiring"
 import type { Api as CyclesApi } from "./cycles"
 import type { Api as DriversApi, LiteralFound, LiteralSource } from "../languages/drivers"
-import { BranchClass, BranchRun, EvidenceSource, ParameterRead, AnyTarget, ArtifactField, ChangeWay, DeclarationPart, DeliveryField, EdgeMode, EdgeName, FieldType, KindHook, KindName, Moment, Origin, PackageField, PublicationState, QuantityEdge, QuantityField, ResolutionKind, ResolutionOutcome, Severity, Stage, HoleCode, JudgmentPort, PublishedFamily, ObligationField, EnvironmentField, BindingEdge, ActorField, BodyCheck, CheckAnswer, LanguageField, DecisionField } from "../../../trame/kernel"
+import { BranchClass, BranchRun, EvidenceSource, ParameterRead, AnyTarget, ArtifactField, ChangeWay, DeclarationPart, DeliveryField, EdgeMode, EdgeName, FieldType, KindHook, KindName, Moment, Origin, PackageField, PublicationState, QuantityEdge, QuantityField, ResolutionKind, ResolutionOutcome, Severity, Stage, HoleCode, JudgmentPort, PublishedFamily, ObligationField, WriterArgument, ArtifactEdge, EnvironmentField, BindingEdge, ActorField, BodyCheck, CheckAnswer, LanguageField, DecisionField } from "../../../trame/kernel"
 import type { AnyNode, AnyKind, BranchRan, Constant, Evidence, HoleSpec, LanguageDescription, MeasuredBranch, MeasuredNode, Noun, PartPublication, ProvidedBy, Reach, Resolution, StaticInfo, View } from "../../../trame/kernel"
 import type { Driver } from "../languages/drivers"
 import type { AnalysesOfTheEngine, AnsweredByQueries, Captures } from "../../syntax"
@@ -1230,6 +1230,15 @@ const body = (deps: Deps) => {
       const found = l.branches?.get(n)?.[field]
       if (found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)) return
       const passed = new Map(given)
+      // A writer (a syntax element an artefact is produced by) is given the settings of each artefact it writes, a
+      // decision: what it reads of them is decided (since g167), and those decisions decide its branches.
+      const settings = meta(n).def.name === KindName.syntax
+        ? nodes.filter((a) => meta(a).def.name === KindName.artifact && meta(a).data[ArtifactEdge.producedBy] === n).flatMap((a) => {
+          const s = meta(a).data[ArtifactEdge.settings]
+          return isNode(s) ? [s] : []
+        })
+        : []
+      const decidedArguments = new Set<number>(any(settings) ? [WriterArgument.settings] : [])
       const brings = (parameter: string, by: ParameterRead) => {
         const node = passed.get(parameter)
         if (node === undefined) return undefined
@@ -1237,8 +1246,11 @@ const body = (deps: Deps) => {
         return deps.classing.brought(kind, kind === KindName.port && isEmpty(own.get(node) ?? []), by)
       }
       const classed = found.map((b): Branch => {
-        const { class: cls, test, decidedBy } = deps.classing.classed(b, brings)
-        const branch: Branch = { file: b.file, line: b.line, form: b.form, test, class: cls, condition: b.condition, reads: decidedBy.flatMap((p) => passed.get(p) ?? []) }
+        const { class: cls, test, decidedBy, byArguments } = deps.classing.classed(b, brings, decidedArguments)
+        const branch: Branch = {
+          file: b.file, line: b.line, form: b.form, test, class: cls, condition: b.condition,
+          reads: [...decidedBy.flatMap((p) => passed.get(p) ?? []), ...(byArguments ? settings : [])],
+        }
         foundOf.set(branch, b)
         return branch
       })
@@ -1415,6 +1427,8 @@ const body = (deps: Deps) => {
       g.from(v).in(EdgeName.verifies).where((s) => s.kind === KindName.scenario).exists() || g.from(v).in(EdgeName.accepts).exists()
       || g.from(v).in(EdgeName.constrains).where((c) => c.kind === KindName.requirement).exists()
       || (v.kind === KindName.requirement && g.from(v).out(EdgeName.constrains).exists())
+      // A syntax element plays its examples, its cases (since g167).
+      || v.kind === KindName.syntax
     for (const [n, found] of classedBranches) {
       if (!ownCode(n) || !runToCheck(g.view(n))) continue
       // As this compilation counted it: each branch whose places are known, and the scenarios that counted one of them.

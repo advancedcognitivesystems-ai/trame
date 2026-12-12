@@ -528,7 +528,7 @@ flowchart TB
 | 136 | prove | [The resolution does not depend on the order](laws.md#OrderFree) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
 | 137 | prove | [Without evidence, the status is unknown](laws.md#UnknownWithoutEvidence) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
 | 138 | deploy | [Advance](commands.md#Advance) | itself | — | **held** | 12 December 2026 by claude  |
-| 139 | record | [The next generation](sdlc.md#NextGeneration) | — | — | **held** | 12 December 2026 by claude `evidence/shipments/NextGeneration-2026-12-12-5dd15995.json` |
+| 139 | record | [The next generation](sdlc.md#NextGeneration) | — | — | **held** | 12 December 2026 by claude `evidence/shipments/NextGeneration-2026-12-12-3fa3069c.json` |
 
 `trame ship NextGeneration --by <name>`
 

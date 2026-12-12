@@ -73,7 +73,7 @@
 
 ### Every branch is classed by what decides it
 
-`EveryBranchClassed` · `src/branches.ts:100` · status: **held** · published
+`EveryBranchClassed` · `src/branches.ts:104` · status: **held** · published
 
 The engine reads what decides each branch of the product's code, refuses a strategy hidden in a body, and catalogues the rest.
 
@@ -95,7 +95,7 @@ Consequences: Every body owes the check of branches: TypeScript's analysis reads
 
 ### The scenarios run each branch both ways
 
-`BranchesRunBothWays` · `src/branches.ts:145` · status: **held** · published
+`BranchesRunBothWays` · `src/branches.ts:149` · status: **held** · published
 
 What each scenario runs is measured while it plays, alone, and kept with its run; a branch of a class the project asks it of, in code a scenario verifies, that the scenarios run one way only warns its owner.
 

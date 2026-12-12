@@ -247,8 +247,8 @@ Environment · `Test`
 Decision · `BranchesOfCode`
 
 - Decided by: trame
-- Value: { kinds: entry, function, implementation, requirement }
-- Rejected: Every body, a scenario's branches are what verifies the code, a catalog's choose words: neither is a way of doing of the product
+- Value: { kinds: entry, function, implementation, requirement, syntax }
+- Rejected: Every body, a scenario's branches are what verifies the code, a catalog's choose words: neither is a way of doing of the product; Code without the syntax elements, a writer is given the settings of the artefacts it writes, a decision: a word of it compared there was a way of doing nobody saw (until g167)
 
 ### Which branches are refused
 
@@ -4603,6 +4603,21 @@ Release · `G166`
 - Language archived: 72cbd8298b13c3d2
 - Releases: Trame on the command line
 - Assembled by: Generation 165
+
+### Generation 167
+
+Release · `G167`
+
+- Released by: trame
+- Version: g167
+- Released on: 2026-12-12
+- What changes: A writer's branches are classed and its settings decided; a syntax element's examples are its cases in the measure
+- Fingerprint: 1f046437ed367077
+- Language: shared
+- Language archived: 82d7842610313078
+- Accepted differences: differences.diff
+- Releases: Trame on the command line
+- Assembled by: Generation 166
 
 ### Generation 17
 

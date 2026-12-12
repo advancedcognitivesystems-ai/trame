@@ -2,13 +2,13 @@
 
 *Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 12 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **211 branches in 39 bodies; 0 strategies hidden**
+> **214 branches in 41 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
 | Rule | A decided value against what the body receives or is answered: a rule of the product | 38 |
-| Data | What the body receives, or what a port answers with it: the product's data | 128 |
+| Data | What the body receives, or what a port answers with it: the product's data | 131 |
 | Decided | A decided value alone: a flag, a threshold | 0 |
 | Answer | What a port answers alone, or a failure caught | 15 |
 | Own workings | Nothing the graph passes: the body's constants and its own values | 30 |
@@ -94,6 +94,8 @@ What the body receives, or what a port answers with it: the product's data
 | [Node's command line](tooling.md#NodeProgramCommands) | 4 | 0 |
 | [Programs run by Node](tooling.md#NodeProgramRuns) | 2 | 0 |
 | [Programs run in memory](tooling.md#ProgramRunsInMemory) | 2 | 2 |
+| [Object](typescript.md#ObjectLiteral) | 1 | 0 |
+| [Property](typescript.md#Property) | 2 | 0 |
 
 <a id="answer"></a>
 

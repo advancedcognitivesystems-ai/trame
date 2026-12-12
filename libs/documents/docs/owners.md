@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 5 | 244 |
+| trame | 0 | 0 | 6 | 244 |
 
 <a id="trame"></a>
 
@@ -14,6 +14,7 @@
 |---|---|---|---|---|---|
 | warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code, branches | [Style sheet of a narrow screen](page.md#NarrowScreenStyle) | trame |  |
 | warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code, branches | [Style sheet of the page](page.md#PageStyle) | trame |  |
+| warning | `coverage-awaited` | 9 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `adoption-stale` | What it adopts has changed since it was adopted on 30 November 2026: to adopt again (trame evidence scenarios.HowTheScenariosRender adopted --by trame), or to decide otherwise | [The scenarios render as a project does](scenarios.md#HowTheScenariosRender) | trame |  |
 | warning | `shipment-awaits` | To ship: The renderers of documents is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The renderers of documents](sdlc.md#TheLibrary) | trame |  |

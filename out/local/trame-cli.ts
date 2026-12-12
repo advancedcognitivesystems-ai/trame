@@ -466,7 +466,7 @@ const branchesTested = {"classes":["rule","business","decided"],"severity":"warn
 // "How a branch is classed" · function
 const branchClassing = await body_branchClassing({ gives: whatADependencyGives, refused: branchesRefused, tested: branchesTested, counts })
 // "The branches of code" · decision
-const branchesOfCode = {"kinds":["entry","function","implementation","requirement"]}
+const branchesOfCode = {"kinds":["entry","function","implementation","requirement","syntax"]}
 // "The inspector protocol" · standard
 const inspectorProtocol = {"profilerEnable":"Profiler.enable","startPreciseCoverage":"Profiler.startPreciseCoverage","takePreciseCoverage":"Profiler.takePreciseCoverage","stopPreciseCoverage":"Profiler.stopPreciseCoverage","debuggerEnable":"Debugger.enable","debuggerDisable":"Debugger.disable","skipAllPauses":"Debugger.setSkipAllPauses","getScriptSource":"Debugger.getScriptSource"}
 // "Source maps" · standard

@@ -60,7 +60,10 @@ export interface Analysis {
  */
 export interface Operand {
   reads: { parameter: string; by: ParameterRead }[]
+  /** Whether it reads what the body receives when it runs otherwise than as an argument of the function it gives (an error it catches, what a callback is handed). */
   input: boolean
+  /** The arguments of the function the body gives that it reads, by their position (since g167): what the body receives when it runs. */
+  arguments?: number[]
   fixed: boolean
 }
 
@@ -537,14 +540,16 @@ const body = (deps: Deps) => {
   function branchesIn(checker: ts.TypeChecker, fn: ts.SignatureDeclaration, root: string): BranchFound[] {
     const sf = fn.getSourceFile()
     const S = ts.SyntaxKind
-    interface Origin { reads: Map<string, Set<ParameterRead>>; input: boolean }
-    const none = (): Origin => ({ reads: new Map(), input: false })
-    const received = (): Origin => ({ reads: new Map(), input: true })
-    const read = (parameter: string, by: ParameterRead): Origin => ({ reads: new Map([[parameter, new Set([by])]]), input: false })
+    interface Origin { reads: Map<string, Set<ParameterRead>>; input: boolean; args: Set<number> }
+    const none = (): Origin => ({ reads: new Map(), input: false, args: new Set() })
+    const received = (): Origin => ({ reads: new Map(), input: true, args: new Set() })
+    /** An argument of the function the body gives, by its position (since g167): a writer's settings are decided. */
+    const argument = (position: number): Origin => ({ reads: new Map(), input: false, args: new Set([position]) })
+    const read = (parameter: string, by: ParameterRead): Origin => ({ reads: new Map([[parameter, new Set([by])]]), input: false, args: new Set() })
     const merged = (...os: Origin[]): Origin => {
       const reads = new Map<string, Set<ParameterRead>>()
       for (const o of os) for (const [p, bys] of o.reads) reads.set(p, new Set([...(reads.get(p) ?? []), ...bys]))
-      return { reads, input: os.some((o) => o.input) }
+      return { reads, input: os.some((o) => o.input), args: new Set(os.flatMap((o) => [...o.args])) }
     }
     const origins = new Map<ts.Symbol, Origin>()
     /** The body's parameters the graph passes, by their key; or the parameter itself, when the body keeps it whole. */
@@ -564,7 +569,7 @@ const body = (deps: Deps) => {
       // A function of the body gives what its body reads of the graph: called, it answers from it.
       if (ts.isFunctionLike(e)) {
         const inner = (e as ts.SignatureDeclaration & { body?: ts.Node }).body
-        return inner ? { reads: originOf(inner).reads, input: false } : none()
+        return inner ? { reads: originOf(inner).reads, input: false, args: new Set() } : none()
       }
       if (ts.isIdentifier(e)) {
         const s = symbolOf(e)
@@ -572,7 +577,7 @@ const body = (deps: Deps) => {
         if (key !== undefined) return read(key, readBy(e))
         const o = (s && origins.get(s)) ?? none()
         // A method taken from a dependency (`const { join } = paths`), called: the dependency is asked.
-        return readBy(e) === ParameterRead.call ? { reads: new Map([...o.reads].map(([p]) => [p, new Set([ParameterRead.call])])), input: o.input } : o
+        return readBy(e) === ParameterRead.call ? { reads: new Map([...o.reads].map(([p]) => [p, new Set([ParameterRead.call])])), input: o.input, args: o.args } : o
       }
       if (ts.isPropertyAccessExpression(e) && ts.isIdentifier(e.expression) && whole !== undefined && symbolOf(e.expression) === whole) return read(e.name.text, readBy(e))
       if (ts.isPropertyAccessExpression(e)) return originOf(e.expression)
@@ -613,10 +618,12 @@ const body = (deps: Deps) => {
         for (const d of n.initializer.declarations) bind(d.name, originOf(n.expression))
       } else if (ts.isCatchClause(n) && n.variableDeclaration) bind(n.variableDeclaration.name, received())
       else if (ts.isFunctionLike(n) && n !== fn) {
-        // A function handed to a method of a value receives what that value holds; any other, what the body receives.
+        // The function the body gives receives its arguments, each by its position (since g167); a function handed to a
+        // method of a value receives what that value holds; any other, what the body receives.
         const up = n.parent
+        const given = (fn as ts.SignatureDeclaration & { body?: ts.Node }).body === n
         const holder = ts.isCallExpression(up) && (up.arguments as readonly ts.Node[]).includes(n) && ts.isPropertyAccessExpression(up.expression) ? up.expression.expression : undefined
-        for (const p of n.parameters) bind(p.name, holder ? originOf(holder) : received())
+        n.parameters.forEach((p, i) => bind(p.name, given ? argument(i) : holder ? originOf(holder) : received()))
       }
       ts.forEachChild(n, learn)
     }
@@ -638,7 +645,8 @@ const body = (deps: Deps) => {
     const operand = (e: ts.Expression): Operand => {
       const o = originOf(e)
       const reads = [...o.reads].flatMap(([parameter, bys]) => [...bys].sort().map((by) => ({ parameter, by })))
-      return { reads: reads.sort((a, b) => a.parameter.localeCompare(b.parameter)), input: o.input, fixed: fixed(e) }
+      const args = [...o.args].sort((a, b) => a - b)
+      return { reads: reads.sort((a, b) => a.parameter.localeCompare(b.parameter)), input: o.input, ...(deps.counts.any(args) ? { arguments: args } : {}), fixed: fixed(e) }
     }
     const equalities = new Set([S.EqualsEqualsEqualsToken, S.ExclamationEqualsEqualsToken, S.EqualsEqualsToken, S.ExclamationEqualsToken])
     const orders = new Set([S.LessThanToken, S.GreaterThanToken, S.LessThanEqualsToken, S.GreaterThanEqualsToken])

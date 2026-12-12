@@ -4,7 +4,7 @@
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "3cfbbff0",
+    "fingerprint": "3fdb6a47",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -42,150 +42,174 @@
     "value": 2,
     "ran": [
       {
-        "line": 43,
+        "line": 45,
         "column": 4,
         "run": "both",
         "left": []
       },
       {
-        "line": 43,
+        "line": 45,
         "column": 65,
         "run": "both",
         "left": []
       },
       {
-        "line": 46,
-        "column": 50,
+        "line": 52,
+        "column": 36,
         "run": "both",
         "left": []
       },
       {
-        "line": 48,
-        "column": 40,
+        "line": 52,
+        "column": 67,
         "run": "both",
         "left": []
       },
       {
-        "line": 48,
-        "column": 114,
+        "line": 53,
+        "column": 54,
         "run": "both",
         "left": []
       },
       {
-        "line": 50,
+        "line": 53,
+        "column": 139,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 55,
         "column": 37,
         "run": "both",
         "left": []
       },
       {
-        "line": 51,
-        "column": 47,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 53,
-        "column": 17,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 53,
-        "column": 42,
+        "line": 57,
+        "column": 40,
         "run": "both",
         "left": []
       },
       {
         "line": 57,
-        "column": 17,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 58,
-        "column": 16,
+        "column": 118,
         "run": "both",
         "left": []
       },
       {
         "line": 59,
-        "column": 8,
+        "column": 37,
         "run": "both",
         "left": []
       },
       {
         "line": 60,
-        "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 61,
-        "column": 8,
+        "column": 47,
         "run": "both",
         "left": []
       },
       {
         "line": 62,
+        "column": 17,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 62,
+        "column": 42,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 67,
+        "column": 17,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 68,
+        "column": 16,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 69,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 63,
+        "line": 70,
         "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 66,
-        "column": 79,
         "run": "both",
         "left": []
       },
       {
         "line": 71,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 72,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 73,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 76,
+        "column": 79,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 81,
         "column": 61,
         "run": "both",
         "left": []
       },
       {
-        "line": 79,
+        "line": 89,
         "column": 8,
         "run": "one-way",
         "left": [
-          80
+          90
         ]
       },
       {
-        "line": 84,
+        "line": 94,
         "column": 26,
         "run": "both",
         "left": []
       },
       {
-        "line": 85,
+        "line": 95,
         "column": 16,
         "run": "one-way",
         "left": [
-          86
+          96
         ]
       },
       {
-        "line": 85,
+        "line": 95,
         "column": 61,
         "run": "both",
         "left": []
       },
       {
-        "line": 90,
+        "line": 100,
         "column": 62,
         "run": "both",
         "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "eed3000acef1e549c8ca4ad5ca1690d159e5e6cbd47d1ed3533ab80e70926630"
+    "seal": "cb5ae11db72fee277f90e86757232165e3e030f01d4a37566a340d5b23095a96"
   },
   {
     "node": "branches.TwoWays",
@@ -213,7 +237,7 @@
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "139a56e4",
+    "fingerprint": "15a56f65",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.DoctorAsks",
@@ -324,14 +348,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "bb1148e4b2a60532116126f02feaaab879350277d09bf2aa270af40ee83aa579"
+    "seal": "18a3475654b460f80ce2eea191022a361200230c37710d6bdaa3bbf878f3fe5a"
   },
   {
     "node": "commands.Advance",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "0f4c21bc",
+    "fingerprint": "496efa1e",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.AdvanceStopsOrRefuses"
@@ -716,14 +740,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3a7284dadaf6700fb8bd8f87a56a1f59315e0bee42038dfb7ab08b5b8a5ea5ea"
+    "seal": "81777ff77b9694552b9bf404eb9403e50785dbdc3e4cbdf70cc7ed7b4d0d0b7e"
   },
   {
     "node": "commands.Amend",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "c7ea55de",
+    "fingerprint": "61188035",
     "scenarios": [
       "command-scenarios.ValueAmended"
     ],
@@ -781,14 +805,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "c1a5c1a3827a813bda8c3d9cd0f10f63b2691f92908f274aef5324e74d5e9801"
+    "seal": "44ecef519bce0e9458030249ef28ea318c796e6a40e4fe9905f4d0d768b9035c"
   },
   {
     "node": "commands.Amending",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "2810b9e2",
+    "fingerprint": "e675d069",
     "scenarios": [
       "command-scenarios.ValueAmended"
     ],
@@ -971,14 +995,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "dc601e6af7c43a3c95fa91fdcdf09ca4f6b604d7979a651e0fb46db094e52c6f"
+    "seal": "c61ea2d6c5b4ad92793d1d984e8bd48ba06b641f17fddd7d5b8d7e01dbaf25cf"
   },
   {
     "node": "commands.Assembler",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "ec81001c",
+    "fingerprint": "9db18355",
     "scenarios": [
       "command-scenarios.ComponentAssembled",
       "command-scenarios.ComponentRun",
@@ -1115,14 +1139,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3e9356d9c8992ac50eb0d7928ffaa561525c23c7d702cb08d04e2e669d4cd972"
+    "seal": "e4b94c9b41f9f9c53d0f90760fae271cddee2ea0e2e220ee1d77a696f7201b56"
   },
   {
     "node": "commands.Audit",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "75f4b475",
+    "fingerprint": "7941634b",
     "scenarios": [
       "command-scenarios.PackagesAudited"
     ],
@@ -1233,14 +1257,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f53002b1d7f33fed6b9845bf216208b18f24bc3af3de8b460b1152fd376ae585"
+    "seal": "29c7457ee370a225b58becbbd8eff6d0e2e3025dba96ec6de097ca63e32e5a66"
   },
   {
     "node": "commands.CommandOrView",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "532699d5",
+    "fingerprint": "7ad52ad7",
     "scenarios": [
       "command-scenarios.LibraryCommandRun",
       "command-scenarios.ProjectCommandRun"
@@ -1366,14 +1390,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "599667d966a50499b6e0affcb3a7c5842cc8471a87a332f4955da67d810f8fa5"
+    "seal": "20d07cabae4536491605de3ffb876d61081c7a52ae378a12aad83f6af530b573"
   },
   {
     "node": "commands.Deliver",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "f34a9b28",
+    "fingerprint": "f8f5924f",
     "scenarios": [
       "command-scenarios.PageDelivered",
       "command-scenarios.ShipmentsRun",
@@ -1477,14 +1501,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "91f93862de42152e4fca7d0e40cd07fa7eee6e29800b8b44288acab8b504d091"
+    "seal": "69fd18dd0008670d2cb765e2ba322bfeea98b5d41d2a83d56df8ae2eb9401f5c"
   },
   {
     "node": "commands.Doctor",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "035e8ac8",
+    "fingerprint": "5e0de6e8",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -1527,7 +1551,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3e58b0d72adb9b6897f280bef3402d158ad605a9ae4d0714320cdd3da022f7d7"
+    "seal": "cb570add57825b105c85e87cff5dcdef74d50de9e1fb306084a9ca816d144402"
   },
   {
     "node": "commands.EvidenceBringing",
@@ -1596,7 +1620,7 @@
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "299e1709",
+    "fingerprint": "331e29e7",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -1869,14 +1893,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "2c5a23e9dc9d87b8c4577d0c40a44bf372c0e5864ea0b08834bbb3d6704d7277"
+    "seal": "9b2ec672958c550e3d45463c464157150eb69e214fe158835e488a57c38d3fd1"
   },
   {
     "node": "commands.EvidenceSealing",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "5ae8755b",
+    "fingerprint": "847e27fe",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -1940,7 +1964,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4793ebfe4d96e91e4847aeb2c0a9516be4e68a21065745c19f0e5b58112a6c68"
+    "seal": "65ddf591de8e8c4dc333fbc84e6055e9fa2760e1aba79993a00d91a49fa67bf8"
   },
   {
     "node": "commands.ExampleRewriting",
@@ -2025,7 +2049,7 @@
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "24d86cc4",
+    "fingerprint": "f1c5c520",
     "scenarios": [
       "command-scenarios.ExamplesMet"
     ],
@@ -2103,14 +2127,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a2485bc70f80d5fab33ee728f1037c3a7e56ec83c359fbb51cc70c47ecc1a12f"
+    "seal": "870320affa5a9f1d812e1b6238f37fe65ec374b154d6ed95fbe557e384b5294b"
   },
   {
     "node": "commands.Help",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "a5eae773",
+    "fingerprint": "bc58e831",
     "scenarios": [
       "command-scenarios.LibraryCommandRun",
       "command-scenarios.ProjectCommandRun"
@@ -2179,14 +2203,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ddbe72080dc7c7b58bac3179323ef6c6563235e0d0c6601ce336d4f5f1625f84"
+    "seal": "b8112fef32340d37c3ed9a7a55fb787fe97e228f5211643d860f1d62f3d55f54"
   },
   {
     "node": "commands.Init",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "f2236d14",
+    "fingerprint": "50790615",
     "scenarios": [
       "command-scenarios.ProjectRepaired",
       "command-scenarios.ProjectStarted"
@@ -2355,14 +2379,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5dfe2666b53b334c1d452270a7a3fe965bf58748cce97b2119ed8cb48e6d0e8f"
+    "seal": "60a62a117dff62c1192e1e603b1d680e97f50c642cc6270b0194a0abb1d4d503"
   },
   {
     "node": "commands.Measure",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "aa2cc360",
+    "fingerprint": "075376c4",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand"
     ],
@@ -2378,14 +2402,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f251a349b91233a3b9f9f3df7edbdd626cc072c1269f3d9b3570768840b8bd73"
+    "seal": "605e6b01a907f40039de648996be809e6d61877e53054571351c138fc9a47d53"
   },
   {
     "node": "commands.Preparation",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "17f186ae",
+    "fingerprint": "cce43279",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -2822,14 +2846,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "aa1ed0ea512e6653ffb78e78c83c1633ba8f3081e750982097fb1cdac7bee35c"
+    "seal": "aa717b69d2abf403af7d554976719830e3a6bd4ef4ae65d8eda9754b0b77ea81"
   },
   {
     "node": "commands.ProjectActs",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "9f6b344a",
+    "fingerprint": "456088ee",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand"
     ],
@@ -2870,14 +2894,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a1a2cf4d2d72435cd5e967c3d641f95ee49e0e1c788226d830882564342f3390"
+    "seal": "af18a086ead725bb99fbb2abbbe08424c73ae667369e24744c8d292ea2b99152"
   },
   {
     "node": "commands.ProjectCommands",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "a92b17f1",
+    "fingerprint": "27988d8e",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -2988,14 +3012,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "dbdde0697d4c3423b2accf09881ab2cbf4b96a5de010d3415f133df2e90338ec"
+    "seal": "dc0ea90024e13f7256742a7f9ef7d7cd5aed0bb6c9978ab4907a5caee8cc02d1"
   },
   {
     "node": "commands.ProjectPage",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "73ea8bcb",
+    "fingerprint": "675e351a",
     "scenarios": [
       "command-scenarios.PageAsTheProjectAssemblesIt"
     ],
@@ -3071,14 +3095,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e8d681023945c68c061ca1bf9659ed751beae9e4ac1fe18443d2742720559f66"
+    "seal": "be4ac75082f741a12d4c4700d5dca69dbf561da6a478d1425852f5992e810875"
   },
   {
     "node": "commands.Publish",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "0f4ba0a4",
+    "fingerprint": "6cbcf0b9",
     "scenarios": [
       "command-scenarios.DeclarationsPublished",
       "command-scenarios.PartsChosenPublished",
@@ -3121,14 +3145,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5f45dbdb665f9cc618a2d420b0794c456e8d07304063abacd2724053700134c8"
+    "seal": "562fa8d3e1c56ea0da7858a1933adc189643839b5e1a7b7ad796116ee1648c57"
   },
   {
     "node": "commands.RecordEvidence",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "82983699",
+    "fingerprint": "2b095957",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -3198,14 +3222,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "2ef7eb15fab17c6bcbe6924d717e2f9aa0565f241d64111d415b5dca211f1f82"
+    "seal": "61f4e1cc815395e1c0c1c3f8893469e502784be076e808c356eacaebae886c64"
   },
   {
     "node": "commands.ReferencesModule",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "a2c18cde",
+    "fingerprint": "9936de2b",
     "scenarios": [
       "command-scenarios.ProjectStarted"
     ],
@@ -3245,14 +3269,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "51332b26c8263c9098c276831fecb2a7067e3c3c89b7325e24fdd65761c13a91"
+    "seal": "8216e415976b2d6b2e2a529e879f8371ce2dc626b1924d37a28cb05bb19f90cb"
   },
   {
     "node": "commands.Registry",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "161c0766",
+    "fingerprint": "81e96cc9",
     "scenarios": [
       "command-scenarios.RegistryFilled"
     ],
@@ -3296,14 +3320,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "977e30bae09c3ad88a6854736a7f12e40ac36a36d0bb4a4fd4575f7267866d84"
+    "seal": "91c944a788a42cc489d09f6353344ae77c28097cc429a50c8669e8ab3964ea2d"
   },
   {
     "node": "commands.Release",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "4a98f723",
+    "fingerprint": "fa158b1b",
     "scenarios": [
       "command-scenarios.LibraryReleased"
     ],
@@ -3419,14 +3443,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8506e6c86c12b13ea7fb5d5a1f1773bfef28c3033ccf07fe2ecb97440eb7a5ca"
+    "seal": "2c1d5c34c98461d95b1d9ccaf21db44a186e5cf2c19292567c18843952809e1c"
   },
   {
     "node": "commands.RenderView",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "3f04470e",
+    "fingerprint": "c290884f",
     "scenarios": [
       "command-scenarios.ProjectCommandRun"
     ],
@@ -3475,14 +3499,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e67a53016b9824ec22961115ea5504a90f1d94ff1c13385b0aca565dc8f041bb"
+    "seal": "3f3b7b68dbf7ecde689d107111897313578cd2cb485cd5416173513cad645e84"
   },
   {
     "node": "commands.Run",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "c40dfeb1",
+    "fingerprint": "0b18f709",
     "scenarios": [
       "command-scenarios.ComponentRun"
     ],
@@ -3498,14 +3522,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "26c0f2d3acddbcfd651284e7a27c6e7386a0fbb414671e3f7cd416d36e678dc4"
+    "seal": "2a324b0bdcc35e3244f3ddc1b3ec123690319728ee7333d90e9689c000bd668e"
   },
   {
     "node": "commands.Ship",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "504cd064",
+    "fingerprint": "73133ef6",
     "scenarios": [
       "command-scenarios.LibraryReleased",
       "command-scenarios.ShipmentsRun",
@@ -3996,14 +4020,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "7ca28fc95a5ae1654078753f2a18eb85a01b88f9f15f096c07a101cfefe17416"
+    "seal": "72f478b1d46d2121b2ab50d5fac12f55ca581b1751d73e336cf2e6273d2539c9"
   },
   {
     "node": "commands.Taking",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "9feb25c0",
+    "fingerprint": "26cffb21",
     "scenarios": [
       "command-scenarios.ProjectRepaired",
       "command-scenarios.ProjectStarted"
@@ -4238,14 +4262,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "494eb5f0dab236a53bd39cc21889f6ddf72d69e21a21f8792dee74d9f9d31abd"
+    "seal": "cc02f6c93371847b8d76b4f2b4c234d5660f3b9955422e97754b4b126a6cbc97"
   },
   {
     "node": "commands.TestKinds",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "bea8025e",
+    "fingerprint": "d55c0f6c",
     "scenarios": [
       "command-scenarios.LawsTested"
     ],
@@ -4277,14 +4301,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "eaa3ca839a0d5a7fa354eaee8b8d14856a2fd77efb15f1a0ed5b11eac0fdda15"
+    "seal": "69f624dc1ac41524506895e524879a0ef473808ffd747bad71d6cc08207a3498"
   },
   {
     "node": "commands.Upgrade",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "638f6d2c",
+    "fingerprint": "fc0efb34",
     "scenarios": [
       "command-scenarios.PackagesUpgraded"
     ],
@@ -4388,14 +4412,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "45e21c13dac8f793895a15c89a9ee138e93f8fc65ba9fbac47bba2fae9361a70"
+    "seal": "d9209ddea3b98c0012c6a77367e18339634848a0067f3393634c5b526165cad3"
   },
   {
     "node": "commands.WriteManifest",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "790db391",
+    "fingerprint": "ef4e9d08",
     "scenarios": [
       "command-scenarios.ManifestWritten"
     ],
@@ -4582,14 +4606,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b1070171b8e5fdaec7da6d82c1177f06a1beff576fb4e53845db932ec581c2b0"
+    "seal": "98314a0f1e38fa3bea091e03c747382b6f868662dd4dfc4de9e06f8e3d43a1e3"
   },
   {
     "node": "delivery.NamesLed",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "ca0159b1",
+    "fingerprint": "3487a7c7",
     "scenarios": [
       "command-scenarios.PageAsTheProjectAssemblesIt",
       "command-scenarios.PageDelivered",
@@ -4608,14 +4632,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "0dbae77f0b32bfcf3b1dddaf7126d00f1e7a20a92b78e9cb3d131478ad30efc7"
+    "seal": "f18674653f28958381aa01d73019772da490e5e5afc7028f5b26ee8b304cd671"
   },
   {
     "node": "doctor.Asking",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "ea072c42",
+    "fingerprint": "40132522",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4631,14 +4655,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "524953cab1defe6d859a32184a1893dd3b699b900157da0d2fbdfcb7acbe21a6"
+    "seal": "159b08f79025c2c7286d1ace58707b5e5d395fcb135d558e4f64bc5ff440c97b"
   },
   {
     "node": "doctor.InstallerAnswers",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "75761e46",
+    "fingerprint": "c6cd94a6",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4653,14 +4677,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e9ad40899f25efedc9b9ad6308f7af70e3eb81f891250c6f3a467945ec907ef9"
+    "seal": "fc21a6a754eedf26ed2658bf779b80bd7e56130be374db8d0439a7c5be9f6090"
   },
   {
     "node": "doctor.ProgramsAnswer",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "0bc4396e",
+    "fingerprint": "9bff90ce",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4674,14 +4698,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ef1ffb599ca92e37a55787b65c6d3bd86bf8149e986645bdcb4a85cc29c18f65"
+    "seal": "001fd15ab90cc8f5291f4d699b040e8d7266fa517ca41a9967846f3fe5c73abd"
   },
   {
     "node": "doctor.RunsAnswer",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "0c740634",
+    "fingerprint": "a93995f4",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4696,14 +4720,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "38cf8f621d34e8f5434c265eb61315e037f57d71d0d0fda18cab3377a75a435f"
+    "seal": "7345b8def14e27ca4bcd8f6556306f0ad627de45618ec40473bba54bb905115b"
   },
   {
     "node": "doctor.TreesAnswer",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "efb3c9d2",
+    "fingerprint": "292dea52",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4718,7 +4742,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b7eddd464ffbbd954d93f9f09f2be047248075ebf676f1287167f05002043fbc"
+    "seal": "51a5713df756ff5aae32400d86a54f7f440e7014724e7549a9f7a1f1c476a1bc"
   },
   {
     "node": "documents.VisibleText",
@@ -4752,7 +4776,7 @@
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "f2b9af77",
+    "fingerprint": "a94daf5b",
     "scenarios": [
       "command-scenarios.ComponentAssembled",
       "command-scenarios.ComponentRun",
@@ -5136,14 +5160,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5dd89756fa8e5ac91262a9792746a6355794c04d90c20c54c6e47e928616dcf0"
+    "seal": "104dd650165316e65f4c8200cb46d9b85fc10e1fbf2eae163001c07c2813dbec"
   },
   {
     "node": "engine.CompilationApi",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "906035c9",
+    "fingerprint": "13555396",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -5171,7 +5195,7 @@
       "command-scenarios.ValueAmended",
       "scenarios.GraphLikeBefore"
     ],
-    "value": 45,
+    "value": 43,
     "ran": [
       {
         "line": 60,
@@ -5236,10 +5260,8 @@
       {
         "line": 88,
         "column": 13,
-        "run": "one-way",
-        "left": [
-          89
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 90,
@@ -5366,10 +5388,8 @@
       {
         "line": 128,
         "column": 28,
-        "run": "one-way",
-        "left": [
-          129
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 128,
@@ -5943,14 +5963,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "440eec00075fd478cfcf93fc083d6c33887155db9b598cbab6cd503f61f7b9cd"
+    "seal": "9b57f42e14688fbdb82533307f37529baa797feeca57c76b2e891ba60cf73563"
   },
   {
     "node": "engine.Compiler",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "72fc31aa",
+    "fingerprint": "936b8281",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -6003,7 +6023,7 @@
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.KindLaws"
     ],
-    "value": 118,
+    "value": 116,
     "ran": [
       {
         "line": 284,
@@ -7613,586 +7633,586 @@
       },
       {
         "line": 1234,
+        "column": 23,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1235,
+        "column": 30,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1237,
+        "column": 17,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1240,
+        "column": 47,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1243,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1236,
+        "line": 1245,
         "column": 43,
         "run": "both",
         "left": []
       },
       {
-        "line": 1236,
+        "line": 1245,
         "column": 77,
-        "run": "one-way",
-        "left": [
-          1237
-        ]
-      },
-      {
-        "line": 1240,
-        "column": 149,
-        "run": "one-way",
-        "left": [
-          1241
-        ]
-      },
-      {
-        "line": 1244,
-        "column": 34,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 1249,
-        "column": 10,
         "run": "both",
         "left": []
       },
       {
         "line": 1251,
-        "column": 43,
+        "column": 46,
+        "run": "one-way",
+        "left": [
+          1252
+        ]
+      },
+      {
+        "line": 1251,
+        "column": 72,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1256,
+        "column": 34,
         "run": "both",
         "left": []
       },
       {
         "line": 1261,
-        "column": 12,
+        "column": 10,
         "run": "both",
         "left": []
       },
       {
         "line": 1263,
+        "column": 43,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1273,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1275,
         "column": 33,
         "run": "one-way",
         "left": [
-          1264
+          1276
         ]
       },
       {
-        "line": 1264,
+        "line": 1276,
         "column": 14,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1270,
+        "line": 1282,
         "column": 52,
         "run": "one-way",
         "left": [
-          1271
+          1283
         ]
       },
       {
-        "line": 1274,
+        "line": 1286,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1276,
+        "line": 1288,
         "column": 12,
         "run": "one-way",
         "left": [
-          1278
+          1290
         ]
       },
       {
-        "line": 1281,
+        "line": 1293,
         "column": 32,
         "run": "one-way",
         "left": [
-          1282
+          1294
         ]
       },
       {
-        "line": 1285,
+        "line": 1297,
         "column": 69,
         "run": "both",
         "left": []
       },
       {
-        "line": 1291,
+        "line": 1303,
         "column": 22,
         "run": "both",
         "left": []
       },
       {
-        "line": 1292,
+        "line": 1304,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1293,
+        "line": 1305,
         "column": 30,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1302,
+        "line": 1314,
         "column": 31,
         "run": "one-way",
         "left": [
-          1303
+          1315
         ]
       },
       {
-        "line": 1310,
+        "line": 1322,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1315,
+        "line": 1327,
         "column": 8,
         "run": "one-way",
         "left": [
-          1318
-        ]
-      },
-      {
-        "line": 1320,
-        "column": 12,
-        "run": "one-way",
-        "left": [
-          1321
-        ]
-      },
-      {
-        "line": 1328,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1331,
-        "column": 21,
-        "run": "one-way",
-        "left": [
-          1332
+          1330
         ]
       },
       {
         "line": 1332,
-        "column": 58,
+        "column": 12,
         "run": "one-way",
         "left": [
           1333
         ]
       },
       {
-        "line": 1337,
+        "line": 1340,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1343,
+        "column": 21,
+        "run": "one-way",
+        "left": [
+          1344
+        ]
+      },
+      {
+        "line": 1344,
+        "column": 58,
+        "run": "one-way",
+        "left": [
+          1345
+        ]
+      },
+      {
+        "line": 1349,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1337,
+        "line": 1349,
         "column": 8,
         "run": "one-way",
         "left": [
-          1339
+          1351
         ]
       },
       {
-        "line": 1348,
+        "line": 1360,
         "column": 24,
         "run": "both",
         "left": []
       },
       {
-        "line": 1349,
+        "line": 1361,
         "column": 10,
         "run": "one-way",
         "left": [
-          1350
+          1362
         ]
       },
       {
-        "line": 1355,
+        "line": 1367,
         "column": 55,
         "run": "both",
         "left": []
       },
       {
-        "line": 1358,
+        "line": 1370,
         "column": 12,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1363,
+        "line": 1375,
         "column": 20,
         "run": "one-way",
         "left": [
-          1364
-        ]
-      },
-      {
-        "line": 1365,
-        "column": 39,
-        "run": "one-way",
-        "left": [
-          1366
-        ]
-      },
-      {
-        "line": 1366,
-        "column": 10,
-        "run": "one-way",
-        "left": [
-          1368
+          1376
         ]
       },
       {
         "line": 1377,
+        "column": 39,
+        "run": "one-way",
+        "left": [
+          1378
+        ]
+      },
+      {
+        "line": 1378,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          1380
+        ]
+      },
+      {
+        "line": 1389,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1380,
+        "line": 1392,
         "column": 8,
         "run": "one-way",
         "left": [
-          1383
+          1395
         ]
       },
       {
-        "line": 1382,
+        "line": 1394,
         "column": 12,
         "run": "never",
         "left": [
-          1383
+          1395
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1400,
+        "line": 1412,
         "column": 15,
         "run": "one-way",
         "left": [
-          1401
+          1413
         ]
       },
       {
-        "line": 1407,
+        "line": 1419,
         "column": 40,
         "run": "one-way",
         "left": [
-          1408
+          1420
         ]
       },
       {
-        "line": 1407,
+        "line": 1419,
         "column": 72,
         "run": "both",
         "left": []
       },
       {
-        "line": 1408,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1409,
-        "column": 13,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1409,
-        "column": 66,
-        "run": "one-way",
-        "left": [
-          1410
-        ]
-      },
-      {
-        "line": 1409,
-        "column": 90,
-        "run": "one-way",
-        "left": [
-          1410
-        ]
-      },
-      {
-        "line": 1414,
-        "column": 6,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1418,
+        "line": 1420,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
         "line": 1421,
+        "column": 13,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1421,
+        "column": 66,
+        "run": "one-way",
+        "left": [
+          1422
+        ]
+      },
+      {
+        "line": 1421,
+        "column": 90,
+        "run": "one-way",
+        "left": [
+          1422
+        ]
+      },
+      {
+        "line": 1426,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1432,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1426,
+        "line": 1435,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1440,
         "column": 14,
         "run": "one-way",
         "left": [
-          1427
+          1441
         ]
       },
       {
-        "line": 1427,
+        "line": 1441,
         "column": 48,
         "run": "both",
         "left": []
       },
       {
-        "line": 1428,
+        "line": 1442,
         "column": 42,
         "run": "one-way",
         "left": [
-          1429
+          1443
         ]
       },
       {
-        "line": 1429,
+        "line": 1443,
         "column": 14,
         "run": "one-way",
         "left": [
-          1430
+          1444
         ]
       },
       {
-        "line": 1431,
+        "line": 1445,
         "column": 127,
         "run": "one-way",
         "left": [
-          1432
+          1446
         ]
-      },
-      {
-        "line": 1436,
-        "column": 61,
-        "run": "one-way",
-        "left": [
-          1437
-        ]
-      },
-      {
-        "line": 1440,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1441,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1441,
-        "column": 54,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1449,
-        "column": 18,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
       },
       {
         "line": 1450,
-        "column": 12,
+        "column": 61,
         "run": "one-way",
         "left": [
           1451
         ]
       },
       {
-        "line": 1453,
+        "line": 1454,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1455,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1455,
+        "column": 54,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1463,
+        "column": 18,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 1464,
+        "column": 12,
+        "run": "one-way",
+        "left": [
+          1465
+        ]
+      },
+      {
+        "line": 1467,
         "column": 12,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1457,
+        "line": 1471,
         "column": 16,
         "run": "never",
         "left": [
-          1458,
-          1458
-        ]
-      },
-      {
-        "line": 1460,
-        "column": 10,
-        "run": "one-way",
-        "left": [
-          1461
-        ]
-      },
-      {
-        "line": 1464,
-        "column": 46,
-        "run": "one-way",
-        "left": [
-          1465
-        ]
-      },
-      {
-        "line": 1464,
-        "column": 51,
-        "run": "one-way",
-        "left": [
-          1465
-        ]
-      },
-      {
-        "line": 1465,
-        "column": 10,
-        "run": "one-way",
-        "left": [
-          1466
-        ]
-      },
-      {
-        "line": 1466,
-        "column": 163,
-        "run": "one-way",
-        "left": [
-          1467
-        ]
-      },
-      {
-        "line": 1471,
-        "column": 37,
-        "run": "one-way",
-        "left": [
+          1472,
           1472
         ]
       },
       {
-        "line": 1473,
+        "line": 1474,
         "column": 10,
         "run": "one-way",
         "left": [
-          1474
+          1475
         ]
       },
       {
-        "line": 1474,
-        "column": 50,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1475,
-        "column": 13,
+        "line": 1478,
+        "column": 46,
         "run": "one-way",
         "left": [
-          1476
+          1479
+        ]
+      },
+      {
+        "line": 1478,
+        "column": 51,
+        "run": "one-way",
+        "left": [
+          1479
+        ]
+      },
+      {
+        "line": 1479,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          1480
         ]
       },
       {
         "line": 1480,
-        "column": 10,
+        "column": 163,
         "run": "one-way",
         "left": [
           1481
         ]
       },
       {
-        "line": 1481,
+        "line": 1485,
+        "column": 37,
+        "run": "one-way",
+        "left": [
+          1486
+        ]
+      },
+      {
+        "line": 1487,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          1488
+        ]
+      },
+      {
+        "line": 1488,
+        "column": 50,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1489,
+        "column": 13,
+        "run": "one-way",
+        "left": [
+          1490
+        ]
+      },
+      {
+        "line": 1494,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          1495
+        ]
+      },
+      {
+        "line": 1495,
         "column": 49,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1484,
+        "line": 1498,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1485,
+        "line": 1499,
         "column": 14,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1486,
+        "line": 1500,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 1490,
+        "line": 1504,
         "column": 59,
         "run": "both",
         "left": []
       },
       {
-        "line": 1493,
+        "line": 1507,
         "column": 24,
         "run": "one-way",
         "left": [
-          1494
+          1508
         ]
       },
       {
-        "line": 1494,
+        "line": 1508,
         "column": 21,
         "run": "one-way",
         "left": [
-          1497
+          1511
         ]
-      },
-      {
-        "line": 1496,
-        "column": 38,
-        "run": "never",
-        "left": [
-          1497
-        ],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 1502,
-        "column": 40,
-        "run": "never",
-        "left": [
-          1503,
-          1503
-        ]
-      },
-      {
-        "line": 1509,
-        "column": 15,
-        "run": "never",
-        "left": [
-          1510
-        ],
-        "unwrittenLeft": true
       },
       {
         "line": 1510,
-        "column": 16,
+        "column": 38,
         "run": "never",
         "left": [
           1511
@@ -8201,146 +8221,173 @@
       },
       {
         "line": 1516,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1519,
-        "column": 8,
-        "run": "one-way",
+        "column": 40,
+        "run": "never",
         "left": [
-          1522
+          1517,
+          1517
         ]
       },
       {
-        "line": 1521,
-        "column": 12,
+        "line": 1523,
+        "column": 15,
         "run": "never",
         "left": [
-          1522
+          1524
         ],
         "unwrittenLeft": true
       },
       {
         "line": 1524,
-        "column": 19,
-        "run": "one-way",
+        "column": 16,
+        "run": "never",
         "left": [
           1525
-        ]
+        ],
+        "unwrittenLeft": true
       },
       {
-        "line": 1525,
-        "column": 116,
-        "run": "one-way",
-        "left": [
-          1526
-        ]
+        "line": 1530,
+        "column": 10,
+        "run": "both",
+        "left": []
       },
       {
         "line": 1533,
+        "column": 8,
+        "run": "one-way",
+        "left": [
+          1536
+        ]
+      },
+      {
+        "line": 1535,
+        "column": 12,
+        "run": "never",
+        "left": [
+          1536
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 1538,
+        "column": 19,
+        "run": "one-way",
+        "left": [
+          1539
+        ]
+      },
+      {
+        "line": 1539,
+        "column": 116,
+        "run": "one-way",
+        "left": [
+          1540
+        ]
+      },
+      {
+        "line": 1547,
         "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 1534,
+        "line": 1548,
         "column": 13,
         "run": "both",
         "left": []
       },
       {
-        "line": 1541,
+        "line": 1555,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 1542,
+        "line": 1556,
         "column": 10,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1546,
+        "line": 1560,
         "column": 12,
         "run": "one-way",
         "left": [
-          1548
+          1562
         ]
       },
       {
-        "line": 1557,
+        "line": 1571,
         "column": 64,
         "run": "both",
         "left": []
       },
       {
-        "line": 1560,
+        "line": 1574,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 1561,
+        "line": 1575,
         "column": 20,
         "run": "both",
         "left": []
       },
       {
-        "line": 1568,
+        "line": 1582,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 1571,
+        "line": 1585,
         "column": 8,
         "run": "one-way",
         "left": [
-          1574
+          1588
         ]
       },
       {
-        "line": 1576,
+        "line": 1590,
         "column": 20,
         "run": "one-way",
         "left": [
-          1577
+          1591
         ]
       },
       {
-        "line": 1576,
+        "line": 1590,
         "column": 68,
         "run": "both",
         "left": []
       },
       {
-        "line": 1584,
+        "line": 1598,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1588,
+        "line": 1602,
         "column": 35,
         "run": "one-way",
         "left": [
-          1589
+          1603
         ]
       }
     ],
     "signature": "attribution",
-    "seal": "269b3a6eac44ef26d38642dab7f96fd84a4bfc65f5ac1b76d6421d8a9f53c2b1"
+    "seal": "4404539453380968058eda09971dc4b7a7131bbdd8b76aa2b7196205a9eb752e"
   },
   {
     "node": "engine.Cycles",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "876a1930",
+    "fingerprint": "333b6576",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -8398,7 +8445,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b019647d4245f62c95eab6f2e47854e7f24c42bb7f099bde1775af3106e4d4bc"
+    "seal": "7ee946f2b4dac760c203c2c6993f4e2b6caf20d37fff79d57ad37f767003fd3f"
   },
   {
     "node": "engine.DateBundle",
@@ -8463,7 +8510,7 @@
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "050a092c",
+    "fingerprint": "72c374ac",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -8565,14 +8612,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d7c9716d9c1592e82104698d9deae18646a02ae97f9a322358bbf9773748fd48"
+    "seal": "3cbb0b1fdd6268156d90207e91ffad7e776d2439d7ed3f18cbe912aa8f2ab9cc"
   },
   {
     "node": "engine.Fingerprints",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "c775bf80",
+    "fingerprint": "57863666",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -8630,14 +8677,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "239a8cef2a6fb874256ddef69dd8c57c3c65be2e13b0818702fcc80e4945da63"
+    "seal": "8eef2974ca6eabe3e00568b16e2b61640b36cb907bbb4f4d24c821d1b88a54b9"
   },
   {
     "node": "engine.FreshMeasure",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "1bbdc9fa",
+    "fingerprint": "88e1553e",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand"
     ],
@@ -8673,14 +8720,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "af68d8432703a4b5af52bb907f738d3e0e95ece65ad7ab808d3e9d8559fa4a28"
+    "seal": "03bdf9b84bd3d1767dcf9cd73aa55a852b726bffb40a83a23296f218acd7153c"
   },
   {
     "node": "engine.GraphApi",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "f244c8e9",
+    "fingerprint": "7b14c4df",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -9281,14 +9328,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e72fb93f8dbd58cddfdb8a1cdeca0b877f36cf05ef8f9f0ac06c12f6d341a951"
+    "seal": "e8dcf750ce76ccde64361880b50ee516be29e8b564399f09ce803e2418c0095b"
   },
   {
     "node": "engine.JudgedHarder",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "6faf0314",
+    "fingerprint": "edd90f6e",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -9359,14 +9406,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e4725b04dc7dee1b7661c3d81290ed0e383fc99b4ae0e46911ed44fc16d4b692"
+    "seal": "180f64d9d58611078d563f4a101aebce7da54d35970890af9b1fd4e84c61c09c"
   },
   {
     "node": "engine.Laws",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "8a11e63f",
+    "fingerprint": "866c7474",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -9929,14 +9976,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "336b6659966b4ddaf6f522747faa6dc5fa01fd16ef892516eb2cd8839e58550e"
+    "seal": "2efe83a5a9e1b26d79b8aa9aa28bada6bc9c76104cd539c9fa2e7a176c4688b7"
   },
   {
     "node": "engine.Lock",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "dcf009b5",
+    "fingerprint": "f48b50ca",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -10139,14 +10186,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e68d308b2eca395b402380b5ce8c4ea911160c1f39069378646e56f08d9a2732"
+    "seal": "92b3caab4c01a4243ca9fbfb2e3f0be1d65ca366cf73690060678dfd8b928c98"
   },
   {
     "node": "engine.MachineOutputs",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "6d35660e",
+    "fingerprint": "67fb4337",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EngineApiGiven",
@@ -10278,14 +10325,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "552e41005f1a61e9ed11d03a116d35132c49c16eea5a047c8fe890f5e948fa85"
+    "seal": "77f39dcd744e817a53638773f2e422c80d9429ac5d7202c797de3211c92def07"
   },
   {
     "node": "engine.PayloadBuilder",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "ea250f89",
+    "fingerprint": "d806939d",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EngineApiGiven",
@@ -10350,14 +10397,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "784b97030e5cfc04eb9d091bd12adf63b8b72961d7ba9f9ebbd900e593ef98a2"
+    "seal": "0e9ba2ca9e92d39ac4ec6141194de5a250b0738fd90d5e481dea2180a6685017"
   },
   {
     "node": "engine.Project",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "4cea052b",
+    "fingerprint": "67606a64",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -10488,14 +10535,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "808c7a52f6cf753c2b19b8cbe54427b163daed9f635f5dead3619b0f56c11b5a"
+    "seal": "2c064f71d8a5d7813acf5ba4fa848879bd293ed985dc415a858d0060fd9c714e"
   },
   {
     "node": "engine.ProjectRuns",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "200fcec0",
+    "fingerprint": "4f2c4276",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -10576,14 +10623,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "fbc40d59346f5afb7c1ea4bca6d824d602625da6b7dc8d02f527110c7056ba81"
+    "seal": "724eb3a6d481ac3f141ae733fdec463792f014cbc7d355fe19a7ea284e5feb04"
   },
   {
     "node": "engine.References",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "6d22f547",
+    "fingerprint": "293553f8",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -10678,14 +10725,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8f54c7bf2bea7daf652173fe557fc3f36e3fb6a600f45756fdce5eb6a4b936e9"
+    "seal": "563206f2b9e8c513a230a8683f6c234d0eeef66e479f58f39ab46321b4047843"
   },
   {
     "node": "engine.ShipmentPipeline",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "427ccd51",
+    "fingerprint": "225635f5",
     "scenarios": [
       "command-scenarios.EngineApiGiven",
       "command-scenarios.LawsTested",
@@ -10815,14 +10862,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3028863a496d7b27a9a536809f847a40f335f87309cfd398681d726b5ebd21df"
+    "seal": "1f08c266cbca63c393ea9a68ce1e1dcff0c430eabd126d706c6b453d81bf4cd1"
   },
   {
     "node": "engine.StaticAnalysis",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "89bf0a72",
+    "fingerprint": "d681f43d",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -10861,49 +10908,31 @@
     "value": 49,
     "ran": [
       {
-        "line": 167,
-        "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
         "line": 170,
-        "column": 18,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 171,
-        "column": 48,
+        "column": 8,
         "run": "both",
         "left": []
       },
       {
         "line": 173,
-        "column": 52,
+        "column": 18,
         "run": "both",
         "left": []
       },
       {
         "line": 174,
-        "column": 8,
+        "column": 48,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 176,
+        "column": 52,
         "run": "both",
         "left": []
       },
       {
         "line": 177,
-        "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 178,
-        "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 179,
         "column": 8,
         "run": "both",
         "left": []
@@ -10921,150 +10950,146 @@
         "left": []
       },
       {
+        "line": 182,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 183,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
         "line": 184,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 191,
+        "line": 187,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 195,
-        "column": 23,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 199,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 200,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 209,
-        "column": 23,
-        "run": "one-way",
-        "left": [
-          210
-        ]
-      },
-      {
-        "line": 210,
+        "line": 194,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          211
-        ]
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 198,
+        "column": 23,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 202,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 203,
+        "column": 12,
+        "run": "both",
+        "left": []
       },
       {
         "line": 212,
-        "column": 8,
+        "column": 23,
         "run": "one-way",
         "left": [
           213
         ]
       },
       {
+        "line": 213,
+        "column": 8,
+        "run": "one-way",
+        "left": [
+          214
+        ]
+      },
+      {
         "line": 215,
-        "column": 11,
+        "column": 8,
         "run": "one-way",
         "left": [
           216
         ]
       },
       {
-        "line": 233,
+        "line": 218,
+        "column": 11,
+        "run": "one-way",
+        "left": [
+          219
+        ]
+      },
+      {
+        "line": 236,
         "column": 11,
         "run": "both",
         "left": []
       },
       {
-        "line": 238,
+        "line": 241,
         "column": 18,
         "run": "both",
         "left": []
       },
       {
-        "line": 238,
+        "line": 241,
         "column": 73,
         "run": "one-way",
         "left": [
-          239
+          242
         ]
       },
       {
-        "line": 239,
+        "line": 242,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 259,
+        "line": 262,
         "column": 46,
         "run": "both",
         "left": []
       },
       {
-        "line": 269,
-        "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 274,
-        "column": 20,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 275,
+        "line": 272,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
         "line": 277,
-        "column": 23,
+        "column": 20,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
         "line": 278,
-        "column": 21,
-        "run": "one-way",
-        "left": [
-          279
-        ]
-      },
-      {
-        "line": 279,
-        "column": 48,
-        "run": "one-way",
-        "left": [
-          280
-        ]
-      },
-      {
-        "line": 280,
-        "column": 27,
+        "column": 8,
         "run": "both",
         "left": []
       },
       {
+        "line": 280,
+        "column": 23,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
         "line": 281,
-        "column": 33,
+        "column": 21,
         "run": "one-way",
         "left": [
           282
@@ -11072,264 +11097,280 @@
       },
       {
         "line": 282,
-        "column": 23,
-        "run": "both",
-        "left": []
+        "column": 48,
+        "run": "one-way",
+        "left": [
+          283
+        ]
       },
       {
         "line": 283,
-        "column": 20,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 284,
         "column": 27,
         "run": "both",
         "left": []
       },
       {
+        "line": 284,
+        "column": 33,
+        "run": "one-way",
+        "left": [
+          285
+        ]
+      },
+      {
         "line": 285,
-        "column": 21,
+        "column": 23,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 286,
+        "column": 20,
         "run": "both",
         "left": []
       },
       {
         "line": 287,
+        "column": 27,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 288,
+        "column": 21,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 290,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 311,
+        "line": 314,
         "column": 6,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 315,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 316,
-        "column": 10,
         "run": "both",
         "left": []
       },
       {
         "line": 318,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          319
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 319,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 321,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          322
+        ]
+      },
+      {
+        "line": 322,
         "column": 13,
         "run": "both",
         "left": []
       },
       {
-        "line": 322,
-        "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 323,
-        "column": 18,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 324,
+        "line": 325,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
         "line": 326,
-        "column": 23,
+        "column": 18,
         "run": "both",
         "left": []
       },
       {
         "line": 327,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 328,
-        "column": 10,
-        "run": "one-way",
-        "left": [
-          329
-        ]
-      },
-      {
-        "line": 340,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 348,
-        "column": 6,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 351,
-        "column": 13,
-        "run": "one-way",
-        "left": [
-          352
-        ]
-      },
-      {
-        "line": 351,
-        "column": 57,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 359,
-        "column": 20,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 360,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 367,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 367,
-        "column": 49,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 368,
+        "line": 329,
         "column": 23,
         "run": "both",
         "left": []
       },
       {
-        "line": 374,
+        "line": 330,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 375,
+        "line": 331,
         "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 380,
-        "column": 12,
         "run": "one-way",
         "left": [
-          382
+          332
         ]
       },
       {
-        "line": 384,
+        "line": 343,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 351,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 354,
+        "column": 13,
+        "run": "one-way",
+        "left": [
+          355
+        ]
+      },
+      {
+        "line": 354,
+        "column": 57,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 362,
+        "column": 20,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 363,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 370,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 370,
+        "column": 49,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 371,
+        "column": 23,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 377,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 378,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 383,
+        "column": 12,
+        "run": "one-way",
+        "left": [
+          385
+        ]
+      },
+      {
+        "line": 387,
         "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 385,
+        "line": 388,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 388,
+        "line": 391,
         "column": 14,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 390,
+        "line": 393,
         "column": 19,
         "run": "one-way",
         "left": [
-          393
+          396
         ]
       },
       {
-        "line": 397,
+        "line": 400,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 398,
+        "line": 401,
         "column": 13,
         "run": "one-way",
         "left": [
-          409
+          412
         ]
       },
       {
-        "line": 401,
+        "line": 404,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 405,
+        "line": 408,
         "column": 17,
         "run": "both",
         "left": []
       },
       {
-        "line": 409,
+        "line": 412,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 423,
+        "line": 426,
         "column": 18,
         "run": "both",
         "left": []
       },
       {
-        "line": 424,
+        "line": 427,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 428,
+        "line": 431,
         "column": 12,
         "run": "one-way",
         "left": [
-          429
+          432
         ]
-      },
-      {
-        "line": 430,
-        "column": 12,
-        "run": "both",
-        "left": []
       },
       {
         "line": 433,
@@ -11338,443 +11379,431 @@
         "left": []
       },
       {
-        "line": 435,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
         "line": 436,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 438,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 450,
-        "column": 47,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 451,
-        "column": 50,
+        "line": 439,
+        "column": 10,
         "run": "both",
         "left": []
       },
       {
         "line": 453,
-        "column": 6,
+        "column": 47,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 454,
+        "column": 50,
         "run": "both",
         "left": []
       },
       {
         "line": 456,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 459,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 457,
+        "line": 460,
         "column": 13,
         "run": "both",
         "left": []
       },
       {
-        "line": 461,
+        "line": 464,
         "column": 18,
         "run": "both",
         "left": []
       },
       {
-        "line": 462,
+        "line": 465,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 465,
+        "line": 468,
         "column": 12,
         "run": "one-way",
         "left": [
-          466
+          469
         ]
       },
       {
-        "line": 467,
+        "line": 470,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 472,
+        "line": 475,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 476,
+        "line": 479,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 477,
-        "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 482,
-        "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 483,
-        "column": 29,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 484,
+        "line": 480,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
         "line": 485,
-        "column": 27,
-        "run": "one-way",
-        "left": [
-          486
-        ]
+        "column": 14,
+        "run": "both",
+        "left": []
       },
       {
         "line": 486,
+        "column": 29,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 487,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 488,
+        "column": 27,
+        "run": "one-way",
+        "left": [
+          489
+        ]
+      },
+      {
+        "line": 489,
         "column": 32,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 486,
+        "line": 489,
         "column": 38,
         "run": "both",
         "left": []
       },
       {
-        "line": 486,
+        "line": 489,
         "column": 89,
         "run": "one-way",
         "left": [
-          487
+          490
         ]
       },
       {
-        "line": 486,
+        "line": 489,
         "column": 133,
         "run": "never",
         "left": [
-          487,
-          487
+          490,
+          490
         ]
       },
       {
-        "line": 487,
+        "line": 490,
         "column": 16,
         "run": "one-way",
         "left": [
-          488
+          491
         ]
       },
       {
-        "line": 488,
+        "line": 491,
         "column": 29,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 490,
+        "line": 493,
         "column": 16,
         "run": "both",
         "left": []
       },
       {
-        "line": 491,
+        "line": 494,
         "column": 25,
         "run": "both",
         "left": []
       },
       {
-        "line": 491,
+        "line": 494,
         "column": 57,
         "run": "both",
         "left": []
       },
       {
-        "line": 494,
+        "line": 497,
         "column": 27,
         "run": "both",
         "left": []
       },
       {
-        "line": 495,
+        "line": 498,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 498,
+        "line": 501,
         "column": 30,
         "run": "both",
         "left": []
       },
       {
-        "line": 499,
+        "line": 502,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 500,
+        "line": 503,
         "column": 65,
         "run": "both",
         "left": []
       },
       {
-        "line": 500,
+        "line": 503,
         "column": 103,
         "run": "both",
         "left": []
       },
       {
-        "line": 504,
+        "line": 507,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 515,
+        "line": 518,
         "column": 18,
         "run": "both",
         "left": []
       },
       {
-        "line": 516,
+        "line": 519,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 519,
+        "line": 522,
         "column": 12,
         "run": "one-way",
         "left": [
-          520
+          523
         ]
       },
       {
-        "line": 521,
+        "line": 524,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 523,
+        "line": 526,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 525,
+        "line": 528,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 545,
+        "line": 550,
         "column": 84,
         "run": "both",
         "left": []
       },
       {
-        "line": 553,
+        "line": 558,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 554,
+        "line": 559,
         "column": 38,
         "run": "one-way",
         "left": [
-          555
+          560
         ]
       },
       {
-        "line": 554,
+        "line": 559,
         "column": 72,
         "run": "both",
         "left": []
       },
       {
-        "line": 558,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 559,
-        "column": 13,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 562,
+        "line": 563,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
         "line": 564,
+        "column": 13,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 567,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 566,
+        "line": 569,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 571,
         "column": 15,
         "run": "both",
         "left": []
       },
       {
-        "line": 568,
+        "line": 573,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 570,
+        "line": 575,
         "column": 20,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 571,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 572,
-        "column": 18,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 574,
-        "column": 15,
-        "run": "both",
-        "left": []
-      },
-      {
         "line": 576,
-        "column": 10,
+        "column": 12,
         "run": "both",
         "left": []
       },
       {
         "line": 577,
-        "column": 10,
+        "column": 18,
         "run": "both",
         "left": []
       },
       {
         "line": 579,
+        "column": 15,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 581,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 583,
-        "column": 12,
+        "line": 582,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 584,
+        "column": 10,
         "run": "both",
         "left": []
       },
       {
         "line": 588,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 593,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 590,
+        "line": 595,
         "column": 12,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 590,
+        "line": 595,
         "column": 59,
         "run": "both",
         "left": []
       },
       {
-        "line": 593,
+        "line": 598,
         "column": 42,
         "run": "both",
         "left": []
       },
       {
-        "line": 597,
+        "line": 602,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 599,
+        "line": 604,
         "column": 12,
         "run": "one-way",
         "left": [
-          600
+          605
         ]
       },
       {
-        "line": 600,
+        "line": 605,
         "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 601,
+        "line": 606,
         "column": 18,
         "run": "both",
         "left": []
       },
       {
-        "line": 602,
+        "line": 607,
         "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 605,
-        "column": 15,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 608,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 609,
-        "column": 10,
         "run": "both",
         "left": []
       },
@@ -11785,505 +11814,511 @@
         "left": []
       },
       {
-        "line": 611,
-        "column": 15,
-        "run": "both",
-        "left": []
-      },
-      {
         "line": 613,
-        "column": 17,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 614,
-        "column": 15,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 617,
-        "column": 23,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 618,
-        "column": 51,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 625,
-        "column": 6,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 629,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 632,
-        "column": 16,
+        "line": 614,
+        "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 633,
-        "column": 13,
+        "line": 615,
+        "column": 15,
         "run": "both",
         "left": []
       },
       {
-        "line": 650,
-        "column": 12,
+        "line": 616,
+        "column": 15,
         "run": "both",
         "left": []
       },
       {
-        "line": 651,
-        "column": 12,
+        "line": 618,
+        "column": 17,
         "run": "both",
         "left": []
       },
       {
-        "line": 653,
+        "line": 619,
+        "column": 15,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 624,
         "column": 23,
         "run": "both",
         "left": []
       },
       {
-        "line": 653,
-        "column": 44,
+        "line": 625,
+        "column": 52,
         "run": "both",
         "left": []
       },
       {
-        "line": 654,
-        "column": 14,
+        "line": 625,
+        "column": 74,
         "run": "both",
         "left": []
       },
       {
-        "line": 654,
-        "column": 53,
+        "line": 632,
+        "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 655,
-        "column": 14,
+        "line": 636,
+        "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 670,
-        "column": 46,
+        "line": 639,
+        "column": 16,
         "run": "both",
         "left": []
       },
       {
-        "line": 670,
-        "column": 62,
+        "line": 640,
+        "column": 13,
         "run": "both",
         "left": []
       },
       {
-        "line": 681,
+        "line": 648,
+        "column": 104,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 658,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 685,
+        "line": 659,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 661,
+        "column": 23,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 661,
+        "column": 44,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 662,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 662,
+        "column": 53,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 663,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 678,
+        "column": 46,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 678,
+        "column": 62,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 689,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 693,
         "column": 13,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 689,
+        "line": 697,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 690,
+        "line": 698,
         "column": 51,
         "run": "both",
         "left": []
       },
       {
-        "line": 692,
-        "column": 17,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 694,
-        "column": 17,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 695,
-        "column": 58,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 696,
-        "column": 57,
-        "run": "one-way",
-        "left": [
-          697
-        ]
-      },
-      {
-        "line": 698,
-        "column": 17,
-        "run": "both",
-        "left": []
-      },
-      {
         "line": 700,
-        "column": 52,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 701,
         "column": 17,
         "run": "both",
         "left": []
       },
       {
         "line": 702,
-        "column": 24,
+        "column": 17,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 703,
+        "column": 58,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 704,
+        "column": 57,
         "run": "one-way",
         "left": [
-          703
+          705
         ]
       },
       {
-        "line": 723,
+        "line": 706,
+        "column": 17,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 708,
+        "column": 52,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 709,
+        "column": 17,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 710,
+        "column": 24,
+        "run": "one-way",
+        "left": [
+          711
+        ]
+      },
+      {
+        "line": 731,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 726,
+        "line": 734,
         "column": 20,
         "run": "both",
         "left": []
       },
       {
-        "line": 729,
+        "line": 737,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 729,
+        "line": 737,
         "column": 26,
         "run": "one-way",
         "left": [
-          730
+          738
         ]
       },
       {
-        "line": 730,
+        "line": 738,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 738,
+        "line": 746,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 740,
+        "line": 748,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 742,
+        "line": 750,
         "column": 14,
         "run": "one-way",
         "left": [
-          744
+          752
         ]
       },
       {
-        "line": 762,
+        "line": 770,
         "column": 23,
         "run": "one-way",
         "left": [
-          763
+          771
         ]
       },
       {
-        "line": 763,
+        "line": 771,
         "column": 13,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 766,
+        "line": 774,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 768,
+        "line": 776,
         "column": 23,
         "run": "both",
         "left": []
       },
       {
-        "line": 769,
+        "line": 777,
         "column": 22,
         "run": "both",
         "left": []
       },
       {
-        "line": 770,
+        "line": 778,
         "column": 12,
         "run": "one-way",
         "left": [
-          772
+          780
         ]
       },
       {
-        "line": 771,
+        "line": 779,
         "column": 21,
         "run": "never",
         "left": [
-          772,
-          772
+          780,
+          780
         ]
       },
       {
-        "line": 786,
+        "line": 794,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 788,
+        "line": 796,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 789,
+        "line": 797,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 805,
+        "line": 813,
         "column": 13,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 810,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 811,
-        "column": 24,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 811,
-        "column": 49,
         "run": "both",
         "left": []
       },
       {
         "line": 818,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 819,
+        "column": 24,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 819,
+        "column": 49,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 826,
         "column": 25,
         "run": "both",
         "left": []
       },
       {
-        "line": 820,
+        "line": 828,
         "column": 18,
         "run": "both",
         "left": []
       },
       {
-        "line": 821,
+        "line": 829,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 831,
+        "line": 839,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 832,
+        "line": 840,
         "column": 20,
         "run": "both",
         "left": []
       },
       {
-        "line": 834,
+        "line": 842,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 835,
+        "line": 843,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 856,
+        "line": 864,
         "column": 13,
         "run": "both",
         "left": []
       },
       {
-        "line": 858,
+        "line": 866,
         "column": 35,
         "run": "never",
         "left": [
-          859
+          867
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 861,
+        "line": 869,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 863,
+        "line": 871,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 867,
+        "line": 875,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 869,
+        "line": 877,
         "column": 16,
         "run": "one-way",
         "left": [
-          870
+          878
         ]
       },
       {
-        "line": 870,
+        "line": 878,
         "column": 28,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 871,
+        "line": 879,
         "column": 16,
         "run": "one-way",
         "left": [
-          872
+          880
         ]
       },
       {
-        "line": 872,
+        "line": 880,
         "column": 16,
         "run": "one-way",
         "left": [
-          873
+          881
         ]
       },
       {
-        "line": 895,
+        "line": 903,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 897,
+        "line": 905,
         "column": 10,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 902,
+        "line": 910,
         "column": 24,
         "run": "both",
         "left": []
       },
       {
-        "line": 906,
+        "line": 914,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 922,
+        "line": 930,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 934,
+        "line": 942,
         "column": 30,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 936,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 938,
-        "column": 29,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 942,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 943,
-        "column": 27,
-        "run": "both",
-        "left": []
-      },
-      {
         "line": 944,
-        "column": 29,
+        "column": 12,
         "run": "both",
         "left": []
       },
@@ -12294,118 +12329,142 @@
         "left": []
       },
       {
-        "line": 948,
+        "line": 950,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 951,
         "column": 27,
         "run": "both",
         "left": []
       },
       {
-        "line": 949,
-        "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
         "line": 952,
-        "column": 22,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 953,
-        "column": 26,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 954,
-        "column": 16,
-        "run": "one-way",
-        "left": [
-          956
-        ]
-      },
-      {
-        "line": 955,
-        "column": 21,
-        "run": "never",
-        "left": [
-          956
-        ],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 957,
-        "column": 16,
-        "run": "one-way",
-        "left": [
-          958
-        ]
-      },
-      {
-        "line": 959,
-        "column": 22,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 960,
-        "column": 16,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 965,
-        "column": 16,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 967,
-        "column": 18,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 968,
         "column": 29,
         "run": "both",
         "left": []
       },
       {
-        "line": 969,
-        "column": 32,
+        "line": 954,
+        "column": 29,
         "run": "both",
         "left": []
       },
       {
-        "line": 970,
-        "column": 18,
+        "line": 956,
+        "column": 27,
         "run": "both",
         "left": []
       },
       {
-        "line": 975,
+        "line": 957,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 960,
         "column": 22,
         "run": "both",
         "left": []
       },
       {
-        "line": 982,
+        "line": 961,
+        "column": 26,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 962,
+        "column": 16,
+        "run": "one-way",
+        "left": [
+          964
+        ]
+      },
+      {
+        "line": 963,
+        "column": 21,
+        "run": "never",
+        "left": [
+          964
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 965,
+        "column": 16,
+        "run": "one-way",
+        "left": [
+          966
+        ]
+      },
+      {
+        "line": 967,
+        "column": 22,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 968,
+        "column": 16,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 973,
+        "column": 16,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 975,
+        "column": 18,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 976,
+        "column": 29,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 977,
+        "column": 32,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 978,
+        "column": 18,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 983,
+        "column": 22,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 990,
         "column": 20,
         "run": "both",
         "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "cf9b5e2c7aac24cc645bdfde0657cd5723a1bd0dc62548f6ff061dd0caa266db"
+    "seal": "9daa5342a3d8586b0f9af16ddc4bc9d0fe072a3c88473d7acc3d295bab700d8f"
   },
   {
     "node": "engine.Views",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "14c99f09",
+    "fingerprint": "9d22f753",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -12672,14 +12731,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "af30c566190fe0ee6d60376072a547f60e2e275e4056f8d21553c167749a1f6c"
+    "seal": "41b3e385ad7fca2026abeb5274f0d03ac5f1fd9d7c460445f178fbe3463f1571"
   },
   {
     "node": "engine.Watching",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "86a5b8d5",
+    "fingerprint": "64821951",
     "scenarios": [
       "command-scenarios.EngineApiGiven"
     ],
@@ -12711,14 +12770,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "fcea83f546dd8842e902e86d8e6d60d1da78e3ac06da5b2f7f3277dfe5d0657c"
+    "seal": "84d2cf03fd86094e330ba1666a5d39712f64656ee694ad24b24b7d0175a0d23e"
   },
   {
     "node": "engine.Wiring",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "e31d214b",
+    "fingerprint": "39fd8404",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -13047,14 +13106,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8ea2d3338c2acef3ccf7403bc98abc873485cbe3559324cc4f5fe4c48e6ed711"
+    "seal": "a7aa1f014b13a3ebc3a421dbaebd0bceb4e598cd9930acb4b8e93122d0c14fb0"
   },
   {
     "node": "generations.AcceptCandidate",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "05612537",
+    "fingerprint": "baccadf5",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.AdvanceStopsOrRefuses",
@@ -13070,14 +13129,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "7a1745ead1423a6d09f22d27b9c660d7f0596742b128db26c525f9042d990ede"
+    "seal": "4ef55c882bf1aa42b7044b74df787d3acc3c0be1c66caca1757cee6a50fb4190"
   },
   {
     "node": "generations.ReleaseRecords",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "47cb8d99",
+    "fingerprint": "c5fce843",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.AdvanceStopsOrRefuses",
@@ -13149,14 +13208,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "c3ee77e1f01471f504d539cc6ce1fe0b2c5c4ec868bf4f1b7b61fb6a716cd6cb"
+    "seal": "676d9c7a90d103ebbb95c746d8077447fc2cdeff62b10f7c644356086598da10"
   },
   {
     "node": "languages.Drivers",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "2680d2e9",
+    "fingerprint": "af50cedf",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -13341,14 +13400,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4d1aa4b5cc95ae3048ee24ad872090259de74fb0abff36dfab1e8d5aedec830f"
+    "seal": "1ca60b6a87d7891931a3329d17b6dc9e78430f0680a0adcaaed1d748eeea8695"
   },
   {
     "node": "laws.AnswersWithoutCrashing",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "cd8d48ff",
+    "fingerprint": "17876dc5",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -13365,14 +13424,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "389ba59b86a8fadddafaa1e45ee445391282b1a7e32283a33243c89188a76c59"
+    "seal": "53e3f5d0b47b77caa2de1303be055e58d283646a8dde4d268ae57efd8b651ef8"
   },
   {
     "node": "laws.BlockingHoleHasOwner",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "e2992806",
+    "fingerprint": "aa2543bc",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -13396,14 +13455,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "2ffc938c6f18537d332c806fb7207d1f84d1e70f25e692a3ba9e0fc3291612bb"
+    "seal": "b636111f34fee74002c061a835221eb05ed2b141017b86963092b14e31624bfb"
   },
   {
     "node": "laws.CompleteDeclaration",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "84199254",
+    "fingerprint": "bc91e14e",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -13426,14 +13485,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "fe341baba386ce8fd54ca37a3cf1591bd59795d2ba152184092b480d46bd1622"
+    "seal": "a17f5ffe073d2e6fcd79fac12da254dd41ebb6002f6915972f2631d25da57481"
   },
   {
     "node": "laws.CompleteViewDeclaration",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "521084fa",
+    "fingerprint": "295ea5e0",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -13479,14 +13538,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4959eea88cd0471b3f77b427816044149cba71288b7785ae0f44fe55f9fe7531"
+    "seal": "a679092abd9add6c84fc251dc57908ed8520c064eb9d8fe45e05ba4083e95a0b"
   },
   {
     "node": "laws.HoleHasCode",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "9d400fbd",
+    "fingerprint": "69e04a07",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -13503,14 +13562,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "dc97e35e94004b689d5d52689c74e616a8e0570c391f9173a9a2f98b0bd3e192"
+    "seal": "8562ff9cfb9d359a1565fb4966771c2f054b456ed28e5388c0c3524d1f1c8ee1"
   },
   {
     "node": "laws.IntermediateFormatOnly",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "e5b1009b",
+    "fingerprint": "4a63d49d",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EngineApiGiven",
@@ -13532,14 +13591,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a29a68d4380cebb72b03b7ab79c9d0f2b6bed33d3601f1eb365c5780dcab243a"
+    "seal": "a1f5ec941d4207cb9fa6418bdbb3a2c6af20153c2270144e26322ec0f4ed3313"
   },
   {
     "node": "laws.UnknownWithoutEvidence",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "20e96301",
+    "fingerprint": "1be19c9b",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -13556,14 +13615,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "82b728a27f643a3ef8b446c42252d51183fec18c591ec46952d2be5fc03d3d58"
+    "seal": "b82f15fd88992efa5cc7bdfaff6ceab2e92c6c4969e670f2c7c2f849e9e4c5b7"
   },
   {
     "node": "libraries.LibraryOfAModule",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "5af72568",
+    "fingerprint": "e145f22e",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -13610,14 +13669,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d50c494304bbdb92de2e28c4ecac6bb839018546f77e4db467ca409593b06bf9"
+    "seal": "6ef946e417865c59e24d9abebd8c0d526c61a0fc3e5717cc8132917b118c3567"
   },
   {
     "node": "libraries.ReleaseIsSettled",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "b8210473",
+    "fingerprint": "0816d1ab",
     "scenarios": [
       "command-scenarios.LibraryReleased",
       "libraries.ReleaseIsSettledCriteria"
@@ -13632,14 +13691,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f3c93478539249263a8a105750e02f26e48d3b62028f1a2d59c31e05181da8bc"
+    "seal": "215f98450f0600b86ce03e9b0ee3abd8fdcc198986eecfee253efc07b17a225b"
   },
   {
     "node": "packages.VersionOrder",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "0fb1fc30",
+    "fingerprint": "d6b6e716",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -13715,14 +13774,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "53124853ae5ea0ffdf588edc07e1c95459727cfac59123a973164de8f5d6291b"
+    "seal": "3dcbc67db276ed28e80b595f1193c45c92a74916d1ce868428482d840448d6cb"
   },
   {
     "node": "platform.CheckedByTypeScriptSeven",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "a3f63faf",
+    "fingerprint": "c25610a2",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.KindsCarried",
@@ -13764,7 +13823,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4a9fdabb1c5b7f9dd4e21196d75fc9904dafdaeb723f854768e6b5cbc8461912"
+    "seal": "556c7cf772d2ecc0dfe613d0fcccffcc56cd29b82769b32152d0a8364fe51e21"
   },
   {
     "node": "platform.CheckedByTypeScriptSix",
@@ -13792,7 +13851,7 @@
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "92d04039",
+    "fingerprint": "059cf907",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.AdvanceStopsOrRefuses",
@@ -13833,14 +13892,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3bfc80aca29a2fefd9dd16ef11acd87c088cb0aec128935b0ae4d2c7f38ad491"
+    "seal": "92be6c2606c295384062f16a6a537b0aaa41fd05053d86360d4fc25e239ebc34"
   },
   {
     "node": "platform.InPlaceSources",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "f2cb2b6b",
+    "fingerprint": "fc1ea800",
     "scenarios": [
       "command-scenarios.ValueAmended"
     ],
@@ -13908,14 +13967,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "c40d584846515c6164ef4c01fcb617646dcd5fd1546d66a9c240f06852d3ca67"
+    "seal": "7eb24b21a5b09dcfa67f07bc29eea90e8580a0f9106e39f61fd134f91a7d8dac"
   },
   {
     "node": "platform.LocalPaths",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "e0841688",
+    "fingerprint": "9a647488",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -13997,14 +14056,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "2ea0f0935ae994449d930ca5e19632ec9439479b836471c0570da0ec91a5800c"
+    "seal": "38f00ebc1766349f658f9586ac02421af6584832e23c567db5c3d8ab7963f016"
   },
   {
     "node": "platform.LocalRegistry",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "c1d2bc81",
+    "fingerprint": "21e53ec8",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.LibraryReleased",
@@ -14046,14 +14105,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e9df46665230233cf4f1cd5b72c2231d4e895e0a09de1ba3d99ea21a641ae64e"
+    "seal": "f3d89078dd140ce23f77fdfe72389940b6ed5e95074984bcd7c89513f74a6cfd"
   },
   {
     "node": "platform.MemoryFiles",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "b54e37f2",
+    "fingerprint": "49761e8d",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14295,7 +14354,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8499f873dc098838aee91a13ec8b632ee0e672e60412c2bffac3475429030912"
+    "seal": "ee8cde5d46aeea86a98cbed15f33145bf712c9690e42677135c022c7e946e14c"
   },
   {
     "node": "platform.NodeCommandLine",
@@ -14380,7 +14439,7 @@
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "6ab087cb",
+    "fingerprint": "333c8ed4",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14443,14 +14502,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "36405f7c4e31ecb257690bd09846543d9c9076469fc26beec605c8cd2d5bdb6b"
+    "seal": "6ce9693f8cc99db8f1b1a47c141dd6d864f12520af3d88159da3254148ab9627"
   },
   {
     "node": "platform.TsxLoader",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "415c636d",
+    "fingerprint": "7a2410d2",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14645,14 +14704,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "6777d75d5d8c2cfd78bb92b9f22732e89b4dfdbb14458e31dd49004c874296d9"
+    "seal": "c93542dccb0e2686c663ab0d1cc5500e177cb5b37f3659cf57fa105d85c81bdd"
   },
   {
     "node": "platform.V8Coverage",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "4b98a95e",
+    "fingerprint": "0af4461a",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand",
       "scenarios.CountedEachWay"
@@ -14797,14 +14856,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "14dcf550ca5f1b3f45febd267beefd1d8161de454b0f06d02786ee70d0e5d73a"
+    "seal": "fdad02244984ac4cb8bc0f7ab8a56595fb80f31d6945e4e772ef234e85528ade"
   },
   {
     "node": "platform.WebTreeSitter",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "5041e0c0",
+    "fingerprint": "0ae505cf",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14903,7 +14962,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "0cee50796879d74149fdb25b8e19101dacbccc9c4f7826c40c919de50cb926fb"
+    "seal": "2ae85a042cac3927fdc8910a324ade0c10eef666e0366f62226a089b161f03e5"
   },
   {
     "node": "sdlc.AdvanceAGeneration",
@@ -15178,7 +15237,7 @@
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "c17010f4",
+    "fingerprint": "16b7e370",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand"
     ],
@@ -15222,14 +15281,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "11e8c0811930e7d93b3b7304625c84ef3d5e34bd3eb4f3b42f2572b5373f3de0"
+    "seal": "4838f9ef51ff64eac22043ea83a2457723c2ae6289f66cb5441b03a6d94d6b2c"
   },
   {
     "node": "shipping.ProgramPerson",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "f3aebc97",
+    "fingerprint": "b9c15c9d",
     "scenarios": [
       "command-scenarios.ProgramsGivenThePerson",
       "command-scenarios.ShipmentsRun",
@@ -15263,14 +15322,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d9a713249152837a38e896bab815271f8b30c5166bc0613fe55eb48f4f88033b"
+    "seal": "5c9e67175a333664d989e8a74acc82b59bc4fcd18906b47c89be683ec9176547"
   },
   {
     "node": "shipping.SdlcEvidence",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "9e430894",
+    "fingerprint": "00dcac22",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceBroughtBack",
@@ -15326,14 +15385,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "51158284ac8660842832b1e8123a2a8174b6a237e9bb2bd7ea15063ceeb33739"
+    "seal": "0352ba858b0d86e87209776db759ca0d5ca56b97170b580f93bb3dc35e019e1f"
   },
   {
     "node": "shipping.ShipmentRunPlan",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "1aa6f78c",
+    "fingerprint": "0d9b209e",
     "scenarios": [
       "command-scenarios.LibraryReleased",
       "command-scenarios.ShipmentsRun",
@@ -15457,14 +15516,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "c6fc9612c634ef56e937c4f17f38d6aae353c107aeb96d167980f72aaf347ac3"
+    "seal": "2d2fd57607ddf04f3689193f2c5d6269448768f537177f742ac544e0d7034ea9"
   },
   {
     "node": "shipping.ShipOnlyWhatHolds",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "572d7811",
+    "fingerprint": "dd25dca3",
     "scenarios": [
       "command-scenarios.LibraryReleased",
       "command-scenarios.ShipmentsRun",
@@ -15481,14 +15540,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "0c33cefc2c02eb0549e071cfcb154495a9bd81fee3a8f9cd9b539b021bd731d0"
+    "seal": "3066683e25ca1b46a106e6b613ebb7b037b219d6acb5bf69f74508e176b883a6"
   },
   {
     "node": "syntax.BodyChecks",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "dbe58d2e",
+    "fingerprint": "ec20e678",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.BodiesReadAndChecked",
@@ -15578,14 +15637,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "bdeab7ebf8f60a1c55e26df6e57e669ad21198941aa901cb0ee37ec8c4d7e9c5"
+    "seal": "9b8a431e32bda39fa839f7e10ff0170abd28a5f97022dfebd585a60f7a4ed50d"
   },
   {
     "node": "syntax.SyntaxReader",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "aa022a1d",
+    "fingerprint": "be04eb32",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -16050,14 +16109,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5639e2b99424eb8ef67516da538a92224408899a0157932b3ab94a2f6cbe6806"
+    "seal": "865ebe2a923a2ce7c3ca9abe95a7ef28200d4604a98eac0a561c75740ce33781"
   },
   {
     "node": "terraform.TerraformChecks",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "39f388ac",
+    "fingerprint": "2a53cf56",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -16306,14 +16365,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "73d32e1fc5c34da826a8bddab7cef6263235c7b4e577c284443907fe2f2ce2e6"
+    "seal": "9832969696a9daefbd76d943f8fffcd693026961a3cdec40030c5f134384eae6"
   },
   {
     "node": "terraform.TerraformWriter",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "2a84aa41",
+    "fingerprint": "4680ced4",
     "scenarios": [
       "command-scenarios.ComponentAssembled"
     ],
@@ -16345,14 +16404,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "abcda1d021257f9cca91256eb6207f59a3cb2679a84099026b80876d3eb7c652"
+    "seal": "d32fe15650f47be41d4954bf9f6a91e018939d36a709ccceaafbb76cd098c532"
   },
   {
     "node": "typescript.TypeScriptWriter",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "590c7974",
+    "fingerprint": "987673b8",
     "scenarios": [
       "command-scenarios.ComponentAssembled",
       "command-scenarios.ComponentRun",
@@ -16581,6 +16640,6 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ee187940f5324d9d0ff9250bf4770f6889033d72e4f70a23b590fac3f783c3c1"
+    "seal": "ef138f2799f83e60c5c99c4b753fdf5be8ade35c54871997a8831056c4eeb365"
   }
 ]

@@ -76,7 +76,7 @@ Decides 4 branches of the code:
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1205`, Rule, `deps.analyses[description.tag]?.includes(check as BodyCheck)`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1212`, Rule, `why === undefined`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1231`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1250`, Rule, `named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1262`, Rule, `named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)`
 
 - Decided by: trame
 - Used by: [Compiler](engine.md#Compiler)
@@ -109,7 +109,7 @@ Decides 5 branches of the code:
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1203`, Rule, `captured === undefined || isEmpty(needed) || needed.some((name) => captured.has(name))`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1212`, Rule, `why === undefined`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1231`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1250`, Rule, `named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1262`, Rule, `named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)`
 
 - Decided by: trame
 - Depends on: [Captures](#Captures)

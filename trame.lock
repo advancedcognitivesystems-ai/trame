@@ -1,8 +1,8 @@
 {
   "published": {
     "branches.BranchesOfCode": {
-      "statement": "ac605d01",
-      "rejected": "60e74922"
+      "statement": "038d0c4e",
+      "rejected": "f56fcc61"
     },
     "branches.BranchesRefused": {
       "statement": "ee6be7a6",
@@ -33,7 +33,7 @@
       "rejected": "6a09e667"
     },
     "branches.WhatADependencyGives": {
-      "statement": "da229c2b",
+      "statement": "1a3bd18d",
       "rejected": "4b8ac960"
     },
     "browser.OurPageAssembled": {
@@ -957,5 +957,16 @@
       "statement": "e43182ec",
       "rejected": "48c09498"
     }
-  }
+  },
+  "migrations": [
+    {
+      "at": "2026-12-12",
+      "why": "The statements of BranchesOfCode and WhatADependencyGives say what their values, free in Trame, hold since g167: syntax elements are code, a writer's settings are decided",
+      "nodes": [
+        "branches.BranchesOfCode",
+        "branches.BranchesOfCode",
+        "branches.WhatADependencyGives"
+      ]
+    }
+  ]
 }

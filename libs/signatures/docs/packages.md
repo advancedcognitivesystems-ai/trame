@@ -97,13 +97,13 @@ The families of obligations a version of the library proves.
 The language the library is written in, at the generation the repository runs, by its path.
 
 - Name: `trame`
-- Version: `166`
+- Version: `167`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
-- Its path: `../../generations/g166`
+- Its path: `../../generations/g167`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)

@@ -2,7 +2,7 @@
 
 *The releases of the components on 12 December 2026, newest first. A project runs the release its configuration pins.*
 
-> **166 releases of 1 component; 160 releases on a language of their own**
+> **167 releases of 1 component; 160 releases on a language of their own**
 
 ## Trame on the command line
 
@@ -10,6 +10,7 @@ Each release, newest first: what changed, the release that assembled it, and whe
 
 | Release | Released on | What changes | Assembled by | Language |
 |---|---|---|---|---|
+| [Generation 167](releases.md#G167) | 12 December 2026 | A writer's branches are classed and its settings decided; a syntax element's examples are its cases in the measure | [Generation 166](releases.md#G166) | shared |
 | [Generation 166](releases.md#G166) | 12 December 2026 | A removal takes a part out of a published value (kind removal, ADR RemovedByARemoval): the engine takes the key out while it is in force | [Generation 165](releases.md#G165) | shared |
 | [Generation 165](releases.md#G165) | 11 December 2026 | A project chooses the parts it publishes (the parameters of its obligation that applies Published, judgment 0.6.0), and V8's counting is the process's, shared by every copy of its body | [Generation 164](releases.md#G164) | shared |
 | [Generation 164](releases.md#G164) | 11 December 2026 | a rule's cases measured, a scenario that decides for itself | [Generation 163](releases.md#G163) | shared |

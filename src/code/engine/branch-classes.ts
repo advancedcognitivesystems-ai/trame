@@ -33,6 +33,8 @@ export interface Classed {
   class: BranchClass
   test: BranchTest
   decidedBy: string[]
+  /** Whether a decided argument decides it too (a writer's settings, since g167). */
+  byArguments: boolean
 }
 
 /** The tests a comparison may make, the first that a branch makes being its test when it compares no word. */
@@ -43,29 +45,37 @@ const body = ({ gives, refused, tested, counts }: Deps) => {
   const brought = (kind: string, effectless: boolean, by: ParameterRead): DependencyGives =>
     effectless && by === ParameterRead.member ? gives.settings : gives.kinds[kind] ?? gives.otherwise
 
-  const classed = (found: BranchFound, brings: Brings): Classed => {
-    const of = (o: Operand) => o.reads.map((r) => brings(r.parameter, r.by) ?? DependencyGives.constant)
+  /**
+   * A branch classed by what each parameter brings, and by the arguments of the function the body gives that are decided
+   * (since g167: a writer's settings); any other argument is what the body receives when it runs.
+   */
+  const classed = (found: BranchFound, brings: Brings, decidedArguments: ReadonlySet<number> = new Set()): Classed => {
+    const argued = (o: Operand) => (o.arguments ?? []).map((a) => (decidedArguments.has(a) ? DependencyGives.decided : undefined))
+    const of = (o: Operand) => [...o.reads.map((r) => brings(r.parameter, r.by) ?? DependencyGives.constant), ...argued(o).flatMap((g) => (g === undefined ? [] : [g]))]
+    /** What the body receives when it runs: an argument nothing decides, or another way in. */
+    const received = (o: Operand) => o.input || argued(o).includes(undefined)
     /** A side that reads only what is decided (and constants), and something decided. */
-    const decidedOnly = (o: Operand) => !o.input && of(o).includes(DependencyGives.decided) && of(o).every((g) => g === DependencyGives.decided || g === DependencyGives.constant)
+    const decidedOnly = (o: Operand) => !received(o) && of(o).includes(DependencyGives.decided) && of(o).every((g) => g === DependencyGives.decided || g === DependencyGives.constant)
     /** A side that is fixed, or reads only constants. */
-    const constant = (o: Operand) => !o.input && (o.fixed || (counts.any(o.reads) && of(o).every((g) => g === DependencyGives.constant)))
+    const constant = (o: Operand) => !received(o) && (o.fixed || (counts.any(o.reads) && of(o).every((g) => g === DependencyGives.constant)))
     const word = found.comparisons.some((c) => c.test === BranchTest.equality && c.sides.some(decidedOnly) && c.sides.some(constant))
     const made = new Set(found.comparisons.map((c) => c.test))
     const test = word ? BranchTest.word : tests.find((t) => made.has(t)) ?? BranchTest.truth
     const all = of(found.reads)
     const decided = all.includes(DependencyGives.decided)
     const answered = all.includes(DependencyGives.answer)
-    const data = found.reads.input || answered
+    const input = received(found.reads)
+    const data = input || answered
     const cls = found.form === BranchForm.catch ? BranchClass.answer
       : word ? BranchClass.word
       : decided && data ? BranchClass.rule
-      : found.reads.input ? BranchClass.business
+      : input ? BranchClass.business
       : answered ? BranchClass.answer
       : decided ? BranchClass.decided
       : BranchClass.internal
     const deciding = new Set([DependencyGives.decided, DependencyGives.answer] as DependencyGives[])
     const decidedBy = [...new Set(found.reads.reads.filter((r) => deciding.has(brings(r.parameter, r.by) ?? DependencyGives.constant)).map((r) => r.parameter))]
-    return { class: cls, test, decidedBy }
+    return { class: cls, test, decidedBy, byArguments: argued(found.reads).includes(DependencyGives.decided) }
   }
 
   /** The severity a branch of a class is refused with; none for a class only catalogued. */

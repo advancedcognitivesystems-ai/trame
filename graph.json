@@ -555,7 +555,7 @@
       "id": "branches.BranchClassing",
       "kind": "function",
       "title": "How a branch is classed",
-      "source": "src/branches.ts:88",
+      "source": "src/branches.ts:92",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -571,14 +571,14 @@
         }
       },
       "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: found.reached === undefined || found.ways === undefined (src/code/engine/branch-classes.ts:80, never the way at line 80), !(reached > counts.zero) (src/code/engine/branch-classes.ts:86, never the way at line 86)"
+        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: found.reached === undefined || found.ways === undefined (src/code/engine/branch-classes.ts:90, never the way at line 90), !(reached > counts.zero) (src/code/engine/branch-classes.ts:96, never the way at line 96)"
       ]
     },
     {
       "id": "branches.BranchesOfCode",
       "kind": "decision",
       "title": "The branches of code",
-      "source": "src/branches.ts:22",
+      "source": "src/branches.ts:23",
       "fields": {
         "owner": "trame",
         "value": {
@@ -586,11 +586,13 @@
             "entry",
             "function",
             "implementation",
-            "requirement"
+            "requirement",
+            "syntax"
           ]
         },
         "rejected": {
-          "Every body": "a scenario's branches are what verifies the code, a catalog's choose words: neither is a way of doing of the product"
+          "Every body": "a scenario's branches are what verifies the code, a catalog's choose words: neither is a way of doing of the product",
+          "Code without the syntax elements": "a writer is given the settings of the artefacts it writes, a decision: a word of it compared there was a way of doing nobody saw (until g167)"
         }
       },
       "diagnostics": []
@@ -599,7 +601,7 @@
       "id": "branches.BranchesRefused",
       "kind": "decision",
       "title": "Which branches are refused",
-      "source": "src/branches.ts:59",
+      "source": "src/branches.ts:63",
       "fields": {
         "owner": "trame",
         "value": {
@@ -619,7 +621,7 @@
       "id": "branches.BranchesRunBothWays",
       "kind": "adr",
       "title": "The scenarios run each branch both ways",
-      "source": "src/branches.ts:145",
+      "source": "src/branches.ts:149",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -636,7 +638,7 @@
       "id": "branches.BranchesTested",
       "kind": "decision",
       "title": "Which branches the scenarios run both ways",
-      "source": "src/branches.ts:73",
+      "source": "src/branches.ts:77",
       "fields": {
         "owner": "trame",
         "value": {
@@ -659,7 +661,7 @@
       "id": "branches.EveryBranchClassed",
       "kind": "adr",
       "title": "Every branch is classed by what decides it",
-      "source": "src/branches.ts:100",
+      "source": "src/branches.ts:104",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -677,7 +679,7 @@
       "id": "branches.TwoWays",
       "kind": "function",
       "title": "A sample of two ways",
-      "source": "src/branches.ts:123",
+      "source": "src/branches.ts:127",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -695,7 +697,7 @@
       "id": "branches.TwoWaysLimit",
       "kind": "decision",
       "title": "The limit of the sample of two ways",
-      "source": "src/branches.ts:117",
+      "source": "src/branches.ts:121",
       "fields": {
         "owner": "trame",
         "value": 10
@@ -706,7 +708,7 @@
       "id": "branches.TwoWaysPlaces",
       "kind": "decision",
       "title": "Where the sample's branch is",
-      "source": "src/branches.ts:135",
+      "source": "src/branches.ts:139",
       "fields": {
         "owner": "trame",
         "value": {
@@ -740,7 +742,7 @@
       "id": "branches.WhatADependencyGives",
       "kind": "decision",
       "title": "What a dependency brings a branch",
-      "source": "src/branches.ts:37",
+      "source": "src/branches.ts:41",
       "fields": {
         "owner": "trame",
         "value": {
@@ -885,7 +887,7 @@
           "status": "passed"
         },
         {
-          "name": "The candidate is accepted (  ✓ trame runs g167 |   ✓ reservations runs g167 | Advance succeeded.)",
+          "name": "The candidate is accepted (  ✓ trame runs g168 |   ✓ reservations runs g168 | Advance succeeded.)",
           "status": "passed"
         },
         {
@@ -967,7 +969,7 @@
           "status": "passed"
         },
         {
-          "name": "A candidate that builds differently and breaks a law is refused, the differences written (  ✗ the generation in place, g166, archived no language that could be given to it | Differences with g166: differences.diff | Not accepted (requirement \"Accept a candidate\"): read the differences, then run again with --accept if they are wanted.)",
+          "name": "A candidate that builds differently and breaks a law is refused, the differences written (  ✗ the generation in place, g167, archived no language that could be given to it | Differences with g167: differences.diff | Not accepted (requirement \"Accept a candidate\"): read the differences, then run again with --accept if they are wanted.)",
           "status": "passed"
         },
         {
@@ -4966,7 +4968,7 @@
         }
       },
       "diagnostics": [
-        "warning: 45 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: d.code === undefined (src/code/engine/compilation-api.ts:73, never the way at line 73), d.raisedFrom === undefined (src/code/engine/compilation-api.ts:73, never the way at line 73), v.decl (src/code/engine/compilation-api.ts:85, never the way at line 85), fileA.localeCompare(fileB) (src/code/engine/compilation-api.ts:89, never the way at line 89), o.views (src/code/engine/compilation-api.ts:91, never the way at line 91), a.order (src/code/engine/compilation-api.ts:92, never the way at line 92), b.order (src/code/engine/compilation-api.ts:92, never the way at line 92), a.order (src/code/engine/compilation-api.ts:93, never run), b.order (src/code/engine/compilation-api.ts:93, never run), !q (src/code/engine/compilation-api.ts:98, never the way at line 98), values.isFunction(raw) (src/code/engine/compilation-api.ts:115, never the way at line 115), x.path (src/code/engine/compilation-api.ts:127, never the way at line 127), !x.path (src/code/engine/compilation-api.ts:128, never the way at line 128), x.value === REMOVE (src/code/engine/compilation-api.ts:129, never the way at line 129), y.target === x.target && y.claimants.includes(x.by) (src/code/engine/compilation-api.ts:132, never the way not written), !r (src/code/engine/compilation-api.ts:133, never the way at line 133), r.outcome === ResolutionOutcome.contested (src/code/engine/compilation-api.ts:136, never the way at line 136), several(r.claimants) (src/code/engine/compilation-api.ts:137, never the way at line 137), replacedBy (src/code/engine/compilation-api.ts:138, never the way at line 138), e instanceof Hole (src/code/engine/compilation-api.ts:148, never run), c.moduleTitle.get(id) (src/code/engine/compilation-api.ts:160, never the way at line 160), c.moduleTitle.get(id) (src/code/engine/compilation-api.ts:166, never the way at line 166), o.lockIssues (src/code/engine/compilation-api.ts:182, never the way at line 182), byLocation(a.by, b.by) (src/code/engine/compilation-api.ts:190, never the way at line 190), several(r.claimants) (src/code/engine/compilation-api.ts:193, never the way not written), i.code === undefined (src/code/engine/compilation-api.ts:203, never the way at line 203), i.raisedFrom === undefined (src/code/engine/compilation-api.ts:203, never the way at line 203), c?.refines (src/code/engine/compilation-api.ts:221, never the way at line 222), rows.length (src/code/engine/compilation-api.ts:226, never the way not written), f.stage (src/code/engine/compilation-api.ts:248, never the way at line 248), f.label (src/code/engine/compilation-api.ts:251, never the way at line 251), JSON.stringify(raw) (src/code/engine/compilation-api.ts:271, never the way at line 271), f.label (src/code/engine/compilation-api.ts:274, never the way at line 274), v.library !== undefined (src/code/engine/compilation-api.ts:279, never the way at line 279), Array.isArray(people) (src/code/engine/compilation-api.ts:284, never the way at line 284), team === undefined (src/code/engine/compilation-api.ts:288, never the way at line 288), v.kind === KindName.review (src/code/engine/compilation-api.ts:297, never the way at line 298), !cur.targets.some((t) => t.ref === target.ref) (src/code/engine/compilation-api.ts:313, never the way not written), v.decl (src/code/engine/compilation-api.ts:322, never the way at line 322), repealed (src/code/engine/compilation-api.ts:325, never the way at line 325), s (src/code/engine/compilation-api.ts:368, never the way not written), v.repealedBy (src/code/engine/compilation-api.ts:377, never the way at line 377), f.label (src/code/engine/compilation-api.ts:381, never the way at line 381), f.role (src/code/engine/compilation-api.ts:381, never the way at line 381), !v (src/code/engine/compilation-api.ts:391, never run)"
+        "warning: 43 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: d.code === undefined (src/code/engine/compilation-api.ts:73, never the way at line 73), d.raisedFrom === undefined (src/code/engine/compilation-api.ts:73, never the way at line 73), v.decl (src/code/engine/compilation-api.ts:85, never the way at line 85), o.views (src/code/engine/compilation-api.ts:91, never the way at line 91), a.order (src/code/engine/compilation-api.ts:92, never the way at line 92), b.order (src/code/engine/compilation-api.ts:92, never the way at line 92), a.order (src/code/engine/compilation-api.ts:93, never run), b.order (src/code/engine/compilation-api.ts:93, never run), !q (src/code/engine/compilation-api.ts:98, never the way at line 98), values.isFunction(raw) (src/code/engine/compilation-api.ts:115, never the way at line 115), x.path (src/code/engine/compilation-api.ts:127, never the way at line 127), !x.path (src/code/engine/compilation-api.ts:128, never the way at line 128), y.target === x.target && y.claimants.includes(x.by) (src/code/engine/compilation-api.ts:132, never the way not written), !r (src/code/engine/compilation-api.ts:133, never the way at line 133), r.outcome === ResolutionOutcome.contested (src/code/engine/compilation-api.ts:136, never the way at line 136), several(r.claimants) (src/code/engine/compilation-api.ts:137, never the way at line 137), replacedBy (src/code/engine/compilation-api.ts:138, never the way at line 138), e instanceof Hole (src/code/engine/compilation-api.ts:148, never run), c.moduleTitle.get(id) (src/code/engine/compilation-api.ts:160, never the way at line 160), c.moduleTitle.get(id) (src/code/engine/compilation-api.ts:166, never the way at line 166), o.lockIssues (src/code/engine/compilation-api.ts:182, never the way at line 182), byLocation(a.by, b.by) (src/code/engine/compilation-api.ts:190, never the way at line 190), several(r.claimants) (src/code/engine/compilation-api.ts:193, never the way not written), i.code === undefined (src/code/engine/compilation-api.ts:203, never the way at line 203), i.raisedFrom === undefined (src/code/engine/compilation-api.ts:203, never the way at line 203), c?.refines (src/code/engine/compilation-api.ts:221, never the way at line 222), rows.length (src/code/engine/compilation-api.ts:226, never the way not written), f.stage (src/code/engine/compilation-api.ts:248, never the way at line 248), f.label (src/code/engine/compilation-api.ts:251, never the way at line 251), JSON.stringify(raw) (src/code/engine/compilation-api.ts:271, never the way at line 271), f.label (src/code/engine/compilation-api.ts:274, never the way at line 274), v.library !== undefined (src/code/engine/compilation-api.ts:279, never the way at line 279), Array.isArray(people) (src/code/engine/compilation-api.ts:284, never the way at line 284), team === undefined (src/code/engine/compilation-api.ts:288, never the way at line 288), v.kind === KindName.review (src/code/engine/compilation-api.ts:297, never the way at line 298), !cur.targets.some((t) => t.ref === target.ref) (src/code/engine/compilation-api.ts:313, never the way not written), v.decl (src/code/engine/compilation-api.ts:322, never the way at line 322), repealed (src/code/engine/compilation-api.ts:325, never the way at line 325), s (src/code/engine/compilation-api.ts:368, never the way not written), v.repealedBy (src/code/engine/compilation-api.ts:377, never the way at line 377), f.label (src/code/engine/compilation-api.ts:381, never the way at line 381), f.role (src/code/engine/compilation-api.ts:381, never the way at line 381), !v (src/code/engine/compilation-api.ts:391, never run)"
       ]
     },
     {
@@ -5020,7 +5022,7 @@
         }
       },
       "diagnostics": [
-        "warning: 118 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: existsSync(dir) (src/code/engine/compiler.ts:290, never the way at line 290), existsSync(dir) (src/code/engine/compiler.ts:293, never the way at line 298), lock.packages (src/code/engine/compiler.ts:319, never the way at line 319), Array.isArray(declared) (src/code/engine/compiler.ts:332, never the way at line 332), agent (src/code/engine/compiler.ts:348, never run), e instanceof Error (src/code/engine/compiler.ts:377, never run), byRef(a.by, b.by) (src/code/engine/compiler.ts:387, never the way at line 387), q !== p && overlaps(q, p) (src/code/engine/compiler.ts:393, never the way at line 393), dirs.name === undefined (src/code/engine/compiler.ts:415, never the way at line 415), i (src/code/engine/compiler.ts:443, never the way not written), found.get(file) (src/code/engine/compiler.ts:502, never the way at line 502), info (src/code/engine/compiler.ts:536, never the way at line 536), existsSync(file) (src/code/engine/compiler.ts:538, never the way at line 538), values.isText(entry) (src/code/engine/compiler.ts:594, never the way at line 594), was === undefined (src/code/engine/compiler.ts:596, never the way at line 596), !info (src/code/engine/compiler.ts:613, never the way at line 613), infos.get(n)?.title ?? meta(n).id (src/code/engine/compiler.ts:641, never the way at line 641), !driver?.literals (src/code/engine/compiler.ts:646, never the way at line 646), owners.get(key) (src/code/engine/compiler.ts:648, never the way at line 648), i.declaredBy (src/code/engine/compiler.ts:651, never the way at line 651), name === undefined (src/code/engine/compiler.ts:668, never the way at line 668), meta(n).data[PackageField.installedAs] (src/code/engine/compiler.ts:673, never the way not written), r.global === undefined (src/code/engine/compiler.ts:683, never the way at line 683), platform.globalObjects.includes(r.global) (src/code/engine/compiler.ts:685, never the way at line 685), r.member === undefined (src/code/engine/compiler.ts:685, never run), r.member === undefined (src/code/engine/compiler.ts:686, never the way at line 686), l.reaches (src/code/engine/compiler.ts:690, never the way at line 690), infos.get(n)?.title ?? meta(n).id (src/code/engine/compiler.ts:719, never the way at line 719), check && !spec.optional && isEmpty(targets) && spec.mode === EdgeMode.one (src/code/engine/compiler.ts:735, never the way at line 736), !isNode(t) (src/code/engine/compiler.ts:739, never the way at line 739), !spec.targets.includes(tk) && !spec.targets.includes(AnyTarget) (src/code/engine/compiler.ts:743, never the way at line 744), !meta(t).id (src/code/engine/compiler.ts:746, never the way at line 746), !isNode(t) (src/code/engine/compiler.ts:755, never the way at line 756), check (src/code/engine/compiler.ts:756, never run), f.stage (src/code/engine/compiler.ts:761, never the way at line 761), check && !meta(t).id (src/code/engine/compiler.ts:763, never the way at line 763), check && r.prop && def.fields[r.prop]?.type === FieldType.body (src/code/engine/compiler.ts:772, never the way at line 773), r.error instanceof Hole (src/code/engine/compiler.ts:798, never the way at line 798), r.error (src/code/engine/compiler.ts:799, never the way at line 799), r.error (src/code/engine/compiler.ts:810, never the way at line 811), !(r.error instanceof Hole) (src/code/engine/compiler.ts:811, never run), r.value (src/code/engine/compiler.ts:814, never the way at line 814), !c.target (src/code/engine/compiler.ts:815, never the way at line 815), !nodes.includes(target) (src/code/engine/compiler.ts:817, never the way at line 818), references.isWholeNode(c.path) (src/code/engine/compiler.ts:822, never the way at line 823), c.value !== REMOVE (src/code/engine/compiler.ts:823, never run), !(first in tdef.fields) && !(first in tdef.edges) (src/code/engine/compiler.ts:829, never the way at line 830), arbiter (src/code/engine/compiler.ts:865, never run), r.kind === ResolutionKind.apply (src/code/engine/compiler.ts:893, never the way at line 895), r.replaced (src/code/engine/compiler.ts:894, never the way at line 894), references.isWholeNode(c.path) (src/code/engine/compiler.ts:924, never the way at line 925), tm.base (src/code/engine/compiler.ts:928, never the way not written), type === FieldType.fn && values.isFunction(value) (src/code/engine/compiler.ts:932, never the way at line 933), isHole(previous) (src/code/engine/compiler.ts:933, never run), tm.amendedBy (src/code/engine/compiler.ts:943, never the way not written), l.branches (src/code/engine/compiler.ts:1047, never the way at line 1047), b.reached (src/code/engine/compiler.ts:1050, never the way at line 1050), b.ways (src/code/engine/compiler.ts:1050, never the way at line 1050), blocked.get(hole.key) (src/code/engine/compiler.ts:1074, never run), byKey.get(k) (src/code/engine/compiler.ts:1076, never run), !(e instanceof Hole) (src/code/engine/compiler.ts:1092, never run), x (src/code/engine/compiler.ts:1103, never the way at line 1103), own.get(n) (src/code/engine/compiler.ts:1111, never run), visiting.has(n) (src/code/engine/compiler.ts:1120, never the way at line 1120), own.get(n) (src/code/engine/compiler.ts:1136, never the way at line 1136), !members (src/code/engine/compiler.ts:1145, never the way at line 1145), !v || !values.isObject(v) || isHole(v) (src/code/engine/compiler.ts:1155, never the way at line 1156), f.label (src/code/engine/compiler.ts:1156, never run), c && values.isObject(c) (src/code/engine/compiler.ts:1161, never the way at line 1161), c && values.isObject(c) (src/code/engine/compiler.ts:1162, never the way at line 1162), (!values.isText(value) && !values.isNumber(value)) || !values.isText(meaning) || !meaning.trim() (src/code/engine/compiler.ts:1163, never the way at line 1164), params.has(name) (src/code/engine/compiler.ts:1166, never the way at line 1166), c && values.isObject(c) (src/code/engine/compiler.ts:1168, never the way at line 1168), refined && constantsOf(refined.node)[refined.name] !== value (src/code/engine/compiler.ts:1169, never the way at line 1170), meta(refined.node).id (src/code/engine/compiler.ts:1170, never run), values.isObject(c) && values.isText((c as Constant).value) (src/code/engine/compiler.ts:1189, never the way at line 1189), values.isObject(data[LanguageField.answers]) (src/code/engine/compiler.ts:1191, never the way at line 1191), driver.description.answers (src/code/engine/compiler.ts:1191, never the way at line 1191), deps.answeredByQueries[check as BodyCheck] (src/code/engine/compiler.ts:1202, never the way at line 1202), captured === undefined || isEmpty(needed) || needed.some((name) => captured.has(name)) (src/code/engine/compiler.ts:1203, never the way at line 1203), way === CheckAnswer.analysis (src/code/engine/compiler.ts:1205, never the way not written), deps.analyses[description.tag]?.includes(check as BodyCheck) (src/code/engine/compiler.ts:1205, never the way at line 1205), !everyCheck.includes(check) (src/code/engine/compiler.ts:1210, never the way at line 1210), why === undefined (src/code/engine/compiler.ts:1212, never the way at line 1213), node (src/code/engine/compiler.ts:1213, never run), own.get(node) (src/code/engine/compiler.ts:1237, never the way at line 1237), passed.get(p) (src/code/engine/compiler.ts:1241, never the way at line 1241), classedBranches.get(n) (src/code/engine/compiler.ts:1245, never the way not written), f.stage (src/code/engine/compiler.ts:1264, never the way at line 1264), info (src/code/engine/compiler.ts:1265, never the way not written), f.stage (src/code/engine/compiler.ts:1271, never the way at line 1271), !driver (src/code/engine/compiler.ts:1277, never the way at line 1278), f.stage (src/code/engine/compiler.ts:1282, never the way at line 1282), reaches.get(n) (src/code/engine/compiler.ts:1294, never the way not written), failure !== undefined (src/code/engine/compiler.ts:1321, never the way at line 1321), values.isObject(raw) (src/code/engine/compiler.ts:1332, never the way at line 1332), values.isNumber(factor) (src/code/engine/compiler.ts:1333, never the way at line 1333), any(literals) (src/code/engine/compiler.ts:1350, never the way at line 1350), l.broken (src/code/engine/compiler.ts:1364, never the way at line 1364), e.source (src/code/engine/compiler.ts:1366, never the way at line 1366), n (src/code/engine/compiler.ts:1367, never the way at line 1368), !(e instanceof Hole) (src/code/engine/compiler.ts:1383, never run), s === undefined (src/code/engine/compiler.ts:1401, never the way at line 1401), l.measures (src/code/engine/compiler.ts:1408, never the way at line 1408), last.scenarios (src/code/engine/compiler.ts:1410, never the way at line 1410), last.ran (src/code/engine/compiler.ts:1410, never the way at line 1410), references.isWholeNode(p) (src/code/engine/compiler.ts:1472, never the way at line 1472), repealed(n) (src/code/engine/compiler.ts:1481, never the way at line 1481), contested (src/code/engine/compiler.ts:1482, never the way not written), !isContested(path) (src/code/engine/compiler.ts:1486, never the way not written), first === def.main || first === def.callable (src/code/engine/compiler.ts:1495, never the way at line 1497), def.fields[first]?.label (src/code/engine/compiler.ts:1497, never run), !(e instanceof Hole) (src/code/engine/compiler.ts:1522, never run), x.on (src/code/engine/compiler.ts:1525, never the way at line 1525), x.owner ?? ownerOf(on) (src/code/engine/compiler.ts:1526, never the way at line 1526), deps.counts.any(ownNodes) (src/code/engine/compiler.ts:1543, never the way not written), deps.values.isText(owner) && !handles.has(owner) (src/code/engine/compiler.ts:1547, never the way at line 1548), judge (src/code/engine/compiler.ts:1577, never the way at line 1577)"
+        "warning: 116 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: existsSync(dir) (src/code/engine/compiler.ts:290, never the way at line 290), existsSync(dir) (src/code/engine/compiler.ts:293, never the way at line 298), lock.packages (src/code/engine/compiler.ts:319, never the way at line 319), Array.isArray(declared) (src/code/engine/compiler.ts:332, never the way at line 332), agent (src/code/engine/compiler.ts:348, never run), e instanceof Error (src/code/engine/compiler.ts:377, never run), byRef(a.by, b.by) (src/code/engine/compiler.ts:387, never the way at line 387), q !== p && overlaps(q, p) (src/code/engine/compiler.ts:393, never the way at line 393), dirs.name === undefined (src/code/engine/compiler.ts:415, never the way at line 415), i (src/code/engine/compiler.ts:443, never the way not written), found.get(file) (src/code/engine/compiler.ts:502, never the way at line 502), info (src/code/engine/compiler.ts:536, never the way at line 536), existsSync(file) (src/code/engine/compiler.ts:538, never the way at line 538), values.isText(entry) (src/code/engine/compiler.ts:594, never the way at line 594), was === undefined (src/code/engine/compiler.ts:596, never the way at line 596), !info (src/code/engine/compiler.ts:613, never the way at line 613), infos.get(n)?.title ?? meta(n).id (src/code/engine/compiler.ts:641, never the way at line 641), !driver?.literals (src/code/engine/compiler.ts:646, never the way at line 646), owners.get(key) (src/code/engine/compiler.ts:648, never the way at line 648), i.declaredBy (src/code/engine/compiler.ts:651, never the way at line 651), name === undefined (src/code/engine/compiler.ts:668, never the way at line 668), meta(n).data[PackageField.installedAs] (src/code/engine/compiler.ts:673, never the way not written), r.global === undefined (src/code/engine/compiler.ts:683, never the way at line 683), platform.globalObjects.includes(r.global) (src/code/engine/compiler.ts:685, never the way at line 685), r.member === undefined (src/code/engine/compiler.ts:685, never run), r.member === undefined (src/code/engine/compiler.ts:686, never the way at line 686), l.reaches (src/code/engine/compiler.ts:690, never the way at line 690), infos.get(n)?.title ?? meta(n).id (src/code/engine/compiler.ts:719, never the way at line 719), check && !spec.optional && isEmpty(targets) && spec.mode === EdgeMode.one (src/code/engine/compiler.ts:735, never the way at line 736), !isNode(t) (src/code/engine/compiler.ts:739, never the way at line 739), !spec.targets.includes(tk) && !spec.targets.includes(AnyTarget) (src/code/engine/compiler.ts:743, never the way at line 744), !meta(t).id (src/code/engine/compiler.ts:746, never the way at line 746), !isNode(t) (src/code/engine/compiler.ts:755, never the way at line 756), check (src/code/engine/compiler.ts:756, never run), f.stage (src/code/engine/compiler.ts:761, never the way at line 761), check && !meta(t).id (src/code/engine/compiler.ts:763, never the way at line 763), check && r.prop && def.fields[r.prop]?.type === FieldType.body (src/code/engine/compiler.ts:772, never the way at line 773), r.error instanceof Hole (src/code/engine/compiler.ts:798, never the way at line 798), r.error (src/code/engine/compiler.ts:799, never the way at line 799), r.error (src/code/engine/compiler.ts:810, never the way at line 811), !(r.error instanceof Hole) (src/code/engine/compiler.ts:811, never run), r.value (src/code/engine/compiler.ts:814, never the way at line 814), !c.target (src/code/engine/compiler.ts:815, never the way at line 815), !nodes.includes(target) (src/code/engine/compiler.ts:817, never the way at line 818), references.isWholeNode(c.path) (src/code/engine/compiler.ts:822, never the way at line 823), c.value !== REMOVE (src/code/engine/compiler.ts:823, never run), !(first in tdef.fields) && !(first in tdef.edges) (src/code/engine/compiler.ts:829, never the way at line 830), arbiter (src/code/engine/compiler.ts:865, never run), r.kind === ResolutionKind.apply (src/code/engine/compiler.ts:893, never the way at line 895), r.replaced (src/code/engine/compiler.ts:894, never the way at line 894), references.isWholeNode(c.path) (src/code/engine/compiler.ts:924, never the way at line 925), tm.base (src/code/engine/compiler.ts:928, never the way not written), type === FieldType.fn && values.isFunction(value) (src/code/engine/compiler.ts:932, never the way at line 933), isHole(previous) (src/code/engine/compiler.ts:933, never run), tm.amendedBy (src/code/engine/compiler.ts:943, never the way not written), l.branches (src/code/engine/compiler.ts:1047, never the way at line 1047), b.reached (src/code/engine/compiler.ts:1050, never the way at line 1050), b.ways (src/code/engine/compiler.ts:1050, never the way at line 1050), blocked.get(hole.key) (src/code/engine/compiler.ts:1074, never run), byKey.get(k) (src/code/engine/compiler.ts:1076, never run), !(e instanceof Hole) (src/code/engine/compiler.ts:1092, never run), x (src/code/engine/compiler.ts:1103, never the way at line 1103), own.get(n) (src/code/engine/compiler.ts:1111, never run), visiting.has(n) (src/code/engine/compiler.ts:1120, never the way at line 1120), own.get(n) (src/code/engine/compiler.ts:1136, never the way at line 1136), !members (src/code/engine/compiler.ts:1145, never the way at line 1145), !v || !values.isObject(v) || isHole(v) (src/code/engine/compiler.ts:1155, never the way at line 1156), f.label (src/code/engine/compiler.ts:1156, never run), c && values.isObject(c) (src/code/engine/compiler.ts:1161, never the way at line 1161), c && values.isObject(c) (src/code/engine/compiler.ts:1162, never the way at line 1162), (!values.isText(value) && !values.isNumber(value)) || !values.isText(meaning) || !meaning.trim() (src/code/engine/compiler.ts:1163, never the way at line 1164), params.has(name) (src/code/engine/compiler.ts:1166, never the way at line 1166), c && values.isObject(c) (src/code/engine/compiler.ts:1168, never the way at line 1168), refined && constantsOf(refined.node)[refined.name] !== value (src/code/engine/compiler.ts:1169, never the way at line 1170), meta(refined.node).id (src/code/engine/compiler.ts:1170, never run), values.isObject(c) && values.isText((c as Constant).value) (src/code/engine/compiler.ts:1189, never the way at line 1189), values.isObject(data[LanguageField.answers]) (src/code/engine/compiler.ts:1191, never the way at line 1191), driver.description.answers (src/code/engine/compiler.ts:1191, never the way at line 1191), deps.answeredByQueries[check as BodyCheck] (src/code/engine/compiler.ts:1202, never the way at line 1202), captured === undefined || isEmpty(needed) || needed.some((name) => captured.has(name)) (src/code/engine/compiler.ts:1203, never the way at line 1203), way === CheckAnswer.analysis (src/code/engine/compiler.ts:1205, never the way not written), deps.analyses[description.tag]?.includes(check as BodyCheck) (src/code/engine/compiler.ts:1205, never the way at line 1205), !everyCheck.includes(check) (src/code/engine/compiler.ts:1210, never the way at line 1210), why === undefined (src/code/engine/compiler.ts:1212, never the way at line 1213), node (src/code/engine/compiler.ts:1213, never run), passed.get(p) (src/code/engine/compiler.ts:1252, never the way at line 1252), f.stage (src/code/engine/compiler.ts:1276, never the way at line 1276), info (src/code/engine/compiler.ts:1277, never the way not written), f.stage (src/code/engine/compiler.ts:1283, never the way at line 1283), !driver (src/code/engine/compiler.ts:1289, never the way at line 1290), f.stage (src/code/engine/compiler.ts:1294, never the way at line 1294), reaches.get(n) (src/code/engine/compiler.ts:1306, never the way not written), failure !== undefined (src/code/engine/compiler.ts:1333, never the way at line 1333), values.isObject(raw) (src/code/engine/compiler.ts:1344, never the way at line 1344), values.isNumber(factor) (src/code/engine/compiler.ts:1345, never the way at line 1345), any(literals) (src/code/engine/compiler.ts:1362, never the way at line 1362), l.broken (src/code/engine/compiler.ts:1376, never the way at line 1376), e.source (src/code/engine/compiler.ts:1378, never the way at line 1378), n (src/code/engine/compiler.ts:1379, never the way at line 1380), !(e instanceof Hole) (src/code/engine/compiler.ts:1395, never run), s === undefined (src/code/engine/compiler.ts:1413, never the way at line 1413), l.measures (src/code/engine/compiler.ts:1420, never the way at line 1420), last.scenarios (src/code/engine/compiler.ts:1422, never the way at line 1422), last.ran (src/code/engine/compiler.ts:1422, never the way at line 1422), references.isWholeNode(p) (src/code/engine/compiler.ts:1486, never the way at line 1486), repealed(n) (src/code/engine/compiler.ts:1495, never the way at line 1495), contested (src/code/engine/compiler.ts:1496, never the way not written), !isContested(path) (src/code/engine/compiler.ts:1500, never the way not written), first === def.main || first === def.callable (src/code/engine/compiler.ts:1509, never the way at line 1511), def.fields[first]?.label (src/code/engine/compiler.ts:1511, never run), !(e instanceof Hole) (src/code/engine/compiler.ts:1536, never run), x.on (src/code/engine/compiler.ts:1539, never the way at line 1539), x.owner ?? ownerOf(on) (src/code/engine/compiler.ts:1540, never the way at line 1540), deps.counts.any(ownNodes) (src/code/engine/compiler.ts:1557, never the way not written), deps.values.isText(owner) && !handles.has(owner) (src/code/engine/compiler.ts:1561, never the way at line 1562), judge (src/code/engine/compiler.ts:1591, never the way at line 1591)"
       ]
     },
     {
@@ -5642,7 +5644,7 @@
         }
       },
       "diagnostics": [
-        "warning: 49 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: ts.getLeadingCommentRanges(text, zero) (src/code/engine/static-analysis.ts:210, never the way at line 210), !first || first.pos !== zero (src/code/engine/static-analysis.ts:211, never the way at line 211), !comment.startsWith(docComment) || !comment.endsWith(commentEnd) (src/code/engine/static-analysis.ts:213, never the way at line 213), title !== empty && !title.includes(endOfLine) && !title.includes(optional(head(commentEnd))) (src/code/engine/static-analysis.ts:216, never the way at line 216), w (src/code/engine/static-analysis.ts:239, never the way at line 239), keptReading (src/code/engine/static-analysis.ts:275, never the way not written), keptCheck?.typeErrors (src/code/engine/static-analysis.ts:278, never the way not written), !e.file (src/code/engine/static-analysis.ts:279, never the way at line 279), e.file && e.line !== undefined (src/code/engine/static-analysis.ts:280, never the way at line 280), keptCheck?.uses && keptCheck.referenced (src/code/engine/static-analysis.ts:282, never the way at line 282), d && ts.isFunctionDeclaration(d) (src/code/engine/static-analysis.ts:319, never the way at line 319), ts.isFunctionDeclaration(stmt) && stmt.modifiers?.some((m) => m.kind === ts.SyntaxKind.DefaultKeyword) (src/code/engine/static-analysis.ts:329, never the way at line 329), s (src/code/engine/static-analysis.ts:352, never the way at line 352), e.dotDotDotToken (src/code/engine/static-analysis.ts:381, never the way at line 382), refs.length (src/code/engine/static-analysis.ts:389, never the way not written), ts.isObjectBindingPattern(e.name) (src/code/engine/static-analysis.ts:391, never the way at line 393), ts.isIdentifier(param.name) (src/code/engine/static-analysis.ts:399, never the way at line 409), !ts.isPropertyAssignment(p) (src/code/engine/static-analysis.ts:429, never the way at line 429), !ts.isPropertyAssignment(p) (src/code/engine/static-analysis.ts:466, never the way at line 466), symbol.declarations (src/code/engine/static-analysis.ts:486, never the way at line 486), d (src/code/engine/static-analysis.ts:487, never the way not written), ts.isNamespaceImport(d) (src/code/engine/static-analysis.ts:487, never the way at line 487), ts.isImportClause(d) (src/code/engine/static-analysis.ts:487, never run), !declaration || !ts.isImportDeclaration(declaration) || !ts.isStringLiteralLike(declaration.moduleSpecifier) (src/code/engine/static-analysis.ts:488, never the way at line 488), declaration.importClause?.isTypeOnly (src/code/engine/static-analysis.ts:489, never the way not written), !ts.isPropertyAssignment(p) (src/code/engine/static-analysis.ts:520, never the way at line 520), s.declarations (src/code/engine/static-analysis.ts:555, never the way at line 555), s (src/code/engine/static-analysis.ts:571, never the way not written), s && !parameters.has(s) (src/code/engine/static-analysis.ts:591, never the way not written), el.dotDotDotToken (src/code/engine/static-analysis.ts:600, never the way at line 600), !!up (src/code/engine/static-analysis.ts:686, never the way not written), head(c.statements) (src/code/engine/static-analysis.ts:697, never the way at line 697), ts.isTryStatement(n.parent) (src/code/engine/static-analysis.ts:703, never the way at line 703), mark.declarations (src/code/engine/static-analysis.ts:730, never the way at line 730), declaredIn.some((file) => file !== sf) (src/code/engine/static-analysis.ts:743, never the way at line 744), checker.getSymbolAtLocation(n)?.declarations (src/code/engine/static-analysis.ts:763, never the way at line 763), declared.length (src/code/engine/static-analysis.ts:764, never the way not written), member || named (src/code/engine/static-analysis.ts:771, never the way at line 772), member (src/code/engine/static-analysis.ts:772, never run), infos.get(q)?.title (src/code/engine/static-analysis.ts:859, never run), together.has(op) && a !== b (src/code/engine/static-analysis.ts:870, never the way at line 870), !isRatio(a) (src/code/engine/static-analysis.ts:871, never the way not written), product.has(op) && neither (src/code/engine/static-analysis.ts:872, never the way at line 872), quotient.has(op) && neither && a !== b (src/code/engine/static-analysis.ts:873, never the way at line 873), title (src/code/engine/static-analysis.ts:898, never the way not written), jsDoc (src/code/engine/static-analysis.ts:935, never the way not written), ts.isPropertyAssignment(p) (src/code/engine/static-analysis.ts:955, never the way at line 956), ts.isShorthandPropertyAssignment(p) || ts.isMethodDeclaration(p) (src/code/engine/static-analysis.ts:956, never run), !ts.isPropertyAssignment(p) (src/code/engine/static-analysis.ts:958, never the way at line 958)"
+        "warning: 49 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: ts.getLeadingCommentRanges(text, zero) (src/code/engine/static-analysis.ts:213, never the way at line 213), !first || first.pos !== zero (src/code/engine/static-analysis.ts:214, never the way at line 214), !comment.startsWith(docComment) || !comment.endsWith(commentEnd) (src/code/engine/static-analysis.ts:216, never the way at line 216), title !== empty && !title.includes(endOfLine) && !title.includes(optional(head(commentEnd))) (src/code/engine/static-analysis.ts:219, never the way at line 219), w (src/code/engine/static-analysis.ts:242, never the way at line 242), keptReading (src/code/engine/static-analysis.ts:278, never the way not written), keptCheck?.typeErrors (src/code/engine/static-analysis.ts:281, never the way not written), !e.file (src/code/engine/static-analysis.ts:282, never the way at line 282), e.file && e.line !== undefined (src/code/engine/static-analysis.ts:283, never the way at line 283), keptCheck?.uses && keptCheck.referenced (src/code/engine/static-analysis.ts:285, never the way at line 285), d && ts.isFunctionDeclaration(d) (src/code/engine/static-analysis.ts:322, never the way at line 322), ts.isFunctionDeclaration(stmt) && stmt.modifiers?.some((m) => m.kind === ts.SyntaxKind.DefaultKeyword) (src/code/engine/static-analysis.ts:332, never the way at line 332), s (src/code/engine/static-analysis.ts:355, never the way at line 355), e.dotDotDotToken (src/code/engine/static-analysis.ts:384, never the way at line 385), refs.length (src/code/engine/static-analysis.ts:392, never the way not written), ts.isObjectBindingPattern(e.name) (src/code/engine/static-analysis.ts:394, never the way at line 396), ts.isIdentifier(param.name) (src/code/engine/static-analysis.ts:402, never the way at line 412), !ts.isPropertyAssignment(p) (src/code/engine/static-analysis.ts:432, never the way at line 432), !ts.isPropertyAssignment(p) (src/code/engine/static-analysis.ts:469, never the way at line 469), symbol.declarations (src/code/engine/static-analysis.ts:489, never the way at line 489), d (src/code/engine/static-analysis.ts:490, never the way not written), ts.isNamespaceImport(d) (src/code/engine/static-analysis.ts:490, never the way at line 490), ts.isImportClause(d) (src/code/engine/static-analysis.ts:490, never run), !declaration || !ts.isImportDeclaration(declaration) || !ts.isStringLiteralLike(declaration.moduleSpecifier) (src/code/engine/static-analysis.ts:491, never the way at line 491), declaration.importClause?.isTypeOnly (src/code/engine/static-analysis.ts:492, never the way not written), !ts.isPropertyAssignment(p) (src/code/engine/static-analysis.ts:523, never the way at line 523), s.declarations (src/code/engine/static-analysis.ts:560, never the way at line 560), s (src/code/engine/static-analysis.ts:576, never the way not written), s && !parameters.has(s) (src/code/engine/static-analysis.ts:596, never the way not written), el.dotDotDotToken (src/code/engine/static-analysis.ts:605, never the way at line 605), !!up (src/code/engine/static-analysis.ts:694, never the way not written), head(c.statements) (src/code/engine/static-analysis.ts:705, never the way at line 705), ts.isTryStatement(n.parent) (src/code/engine/static-analysis.ts:711, never the way at line 711), mark.declarations (src/code/engine/static-analysis.ts:738, never the way at line 738), declaredIn.some((file) => file !== sf) (src/code/engine/static-analysis.ts:751, never the way at line 752), checker.getSymbolAtLocation(n)?.declarations (src/code/engine/static-analysis.ts:771, never the way at line 771), declared.length (src/code/engine/static-analysis.ts:772, never the way not written), member || named (src/code/engine/static-analysis.ts:779, never the way at line 780), member (src/code/engine/static-analysis.ts:780, never run), infos.get(q)?.title (src/code/engine/static-analysis.ts:867, never run), together.has(op) && a !== b (src/code/engine/static-analysis.ts:878, never the way at line 878), !isRatio(a) (src/code/engine/static-analysis.ts:879, never the way not written), product.has(op) && neither (src/code/engine/static-analysis.ts:880, never the way at line 880), quotient.has(op) && neither && a !== b (src/code/engine/static-analysis.ts:881, never the way at line 881), title (src/code/engine/static-analysis.ts:906, never the way not written), jsDoc (src/code/engine/static-analysis.ts:943, never the way not written), ts.isPropertyAssignment(p) (src/code/engine/static-analysis.ts:963, never the way at line 964), ts.isShorthandPropertyAssignment(p) || ts.isMethodDeclaration(p) (src/code/engine/static-analysis.ts:964, never run), !ts.isPropertyAssignment(p) (src/code/engine/static-analysis.ts:966, never the way at line 966)"
       ]
     },
     {
@@ -10371,6 +10373,23 @@
       "diagnostics": []
     },
     {
+      "id": "releases.G167",
+      "kind": "release",
+      "title": "Generation 167",
+      "source": "src/releases.ts:2489",
+      "fields": {
+        "owner": "trame",
+        "version": "g167",
+        "date": "2026-12-12",
+        "what": "A writer's branches are classed and its settings decided; a syntax element's examples are its cases in the measure",
+        "fingerprint": "1f046437ed367077",
+        "language": "shared",
+        "archive": "82d7842610313078",
+        "differences": "differences.diff"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "releases.G17",
       "kind": "release",
       "title": "Generation 17",
@@ -13175,7 +13194,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "fd021118"
+        "code": "4197f14f"
       },
       "diagnostics": []
     },
@@ -13189,7 +13208,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "f8c68a81"
+        "code": "130dfe46"
       },
       "diagnostics": []
     },
@@ -13258,7 +13277,7 @@
       },
       "result": {
         "path": "out/local/trame-cli.ts",
-        "code": "d2f276b4"
+        "code": "7003f293"
       },
       "diagnostics": []
     },
@@ -16636,7 +16655,7 @@
       },
       "result": {
         "path": "src",
-        "code": "35f8e9a5"
+        "code": "6978a13b"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -30171,6 +30190,16 @@
       "kind": "assembledBy"
     },
     {
+      "from": "releases.G167",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G167",
+      "to": "releases.G166",
+      "kind": "assembledBy"
+    },
+    {
       "from": "releases.G17",
       "to": "architecture.TrameCli",
       "kind": "component"
@@ -35183,5 +35212,11 @@
       "reason": "\"C4: libs/signatures is a project of the repository, whose graph the site exports\" replaces \"C7: libs/access is a project of the repository, whose graph the site exports\""
     }
   ],
-  "diagnostics": []
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "where": "evidence",
+      "what": "3 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
+    }
+  ]
 }

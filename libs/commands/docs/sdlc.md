@@ -31,6 +31,35 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 | runner | github-actions |
 | pullRequest | { review: false } |
 
+Decides 26 branches of the code:
+
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:241`, Decided, `!!settings.pages`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:246`, Rule, `settings.runner !== undefined && p.for !== undefined`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:248`, Decided, `settings.on.manual`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:249`, Decided, `settings.on.branches || settings.on.tags`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:250`, Decided, `settings.on.branches`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:251`, Decided, `settings.on.tags`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:253`, Decided, `settings.on.schedule`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:254`, Decided, `settings.on.pullRequests`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:258`, Decided, `settings.on.pullRequests`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:265`, Decided, `pr`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:266`, Decided, `pr`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:268`, Decided, `pr.review`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:269`, Rule, `keep.length`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:291`, Decided, `settings.alsoInstalls`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:315`, Decided, `settings.attest`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:319`, Decided, `settings.artefacts.evidence?.days`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:338`, Decided, `settings.job`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:347`, Rule, `settings.stages?.[before.shipment]?.job`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:348`, Rule, `said?.job`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:350`, Rule, `said?.environment`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:352`, Rule, `said?.approval`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:364`, Decided, `settings.job`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:368`, Decided, `pr`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:372`, Decided, `settings.pages`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:373`, Decided, `settings.attest || settings.pages`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:374`, Decided, `settings.attest`
+
 - Decided by: trame
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person
 - Sets the writer of: [The pull requests' workflow](#PullRequestWorkflow)
@@ -228,7 +257,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 12 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-12-d9e486cc.json`.
+Shipped 12 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-12-fe4e269c.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

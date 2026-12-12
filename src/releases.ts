@@ -2482,3 +2482,19 @@ export const G166 = release({
   archive: "72cbd8298b13c3d2",
   assembledBy: G165,
 })
+
+/**
+ * Generation 167
+ */
+export const G167 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g167",
+  date: "2026-12-12",
+  what: "A writer's branches are classed and its settings decided; a syntax element's examples are its cases in the measure",
+  fingerprint: "1f046437ed367077",
+  language: "shared",
+  archive: "82d7842610313078",
+  differences: "differences.diff",
+  assembledBy: G166,
+})

@@ -510,11 +510,13 @@
             "entry",
             "function",
             "implementation",
-            "requirement"
+            "requirement",
+            "syntax"
           ]
         },
         "rejected": {
-          "Every body": "a scenario's branches are what verifies the code, a catalog's choose words: neither is a way of doing of the product"
+          "Every body": "a scenario's branches are what verifies the code, a catalog's choose words: neither is a way of doing of the product",
+          "Code without the syntax elements": "a writer is given the settings of the artefacts it writes, a decision: a word of it compared there was a way of doing nobody saw (until g167)"
         }
       }
     },
@@ -8498,6 +8500,21 @@
         "fingerprint": "2dafcd5bbe5ef565",
         "language": "shared",
         "archive": "72cbd8298b13c3d2"
+      }
+    },
+    {
+      "id": "releases.G167",
+      "kind": "release",
+      "title": "Generation 167",
+      "fields": {
+        "owner": "trame",
+        "version": "g167",
+        "date": "2026-12-12",
+        "what": "A writer's branches are classed and its settings decided; a syntax element's examples are its cases in the measure",
+        "fingerprint": "1f046437ed367077",
+        "language": "shared",
+        "archive": "82d7842610313078",
+        "differences": "differences.diff"
       }
     },
     {
@@ -21882,6 +21899,16 @@
     {
       "from": "releases.G166",
       "to": "releases.G165",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G167",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G167",
+      "to": "releases.G166",
       "kind": "assembledBy"
     },
     {

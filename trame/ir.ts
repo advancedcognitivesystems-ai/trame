@@ -343,6 +343,12 @@ export type ParameterRead = ValueOf<typeof ParameterRead>
  * constant (a standard, a word, an operation), what a port answers, what a function computes from what it is given.
  */
 export const DependencyGives = { decided: "decided", constant: "constant", answer: "answer", computed: "computed" } as const
+
+/**
+ * The arguments the engine gives a writer (a syntax element an artefact is produced by), by their position (since g167):
+ * the plan of the run, then the settings of the artefact, a decision.
+ */
+export const WriterArgument = { plan: 0, settings: 1 } as const
 export type DependencyGives = ValueOf<typeof DependencyGives>
 
 /**

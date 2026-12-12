@@ -150,6 +150,8 @@ on a decision's word in a body.
   (`coverage-awaited`). Since g164 a rule's acceptance criteria count as its cases, and a scenario plays a decided
   flag's other way by deciding it for itself (`given: [decides(Decision, value)]`, in its run only). Since g165 V8's
   counting is shared by every copy of its realization in a process: measure again after a generation older than g165.
+  Since g167 a syntax element's branches are classed too, its examples are its cases, and a writer's settings (the
+  artefact's decision it is given) are decided: a word of them compared in a writer is `strategy-hidden`.
 - A new kind is the last resort: compose the existing kinds first and say what they cannot do; a kind lives in a
   library, never in a product, and comes with an ADR (composing as its rejected option), its laws, its words, an example
   and its documentation. A library carries its kinds and views in `src/kinds` and `src/views` (g104), its words in a

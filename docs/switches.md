@@ -2,16 +2,16 @@
 
 *Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 12 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **2006 branches in 113 bodies; 0 strategies hidden**
+> **2033 branches in 116 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
 | Rule | A decided value against what the body receives or is answered: a rule of the product | 159 |
-| Data | What the body receives, or what a port answers with it: the product's data | 1621 |
+| Data | What the body receives, or what a port answers with it: the product's data | 1642 |
 | Decided | A decided value alone: a flag, a threshold | 10 |
 | Answer | What a port answers alone, or a failure caught | 83 |
-| Own workings | Nothing the graph passes: the body's constants and its own values | 133 |
+| Own workings | Nothing the graph passes: the body's constants and its own values | 139 |
 
 <a id="rule"></a>
 
@@ -21,9 +21,9 @@ A decided value against what the body receives or is answered: a rule of the pro
 
 | Node | Place | Test | Condition | Decided by | Run by the scenarios |
 |---|---|---|---|---|---|
-| [How a branch is classed](branches.md#BranchClassing) | `src/code/engine/branch-classes.ts:44` | a presence | `gives.kinds[kind]` | [What a dependency brings a branch](branches.md#WhatADependencyGives) | both ways |
-| [How a branch is classed](branches.md#BranchClassing) | `src/code/engine/branch-classes.ts:72` | a truth | `refused.classes.includes(c)` | [Which branches are refused](branches.md#BranchesRefused) | both ways |
-| [How a branch is classed](branches.md#BranchClassing) | `src/code/engine/branch-classes.ts:91` | a truth | `tested.classes.includes(c)` | [Which branches the scenarios run both ways](branches.md#BranchesTested) | both ways |
+| [How a branch is classed](branches.md#BranchClassing) | `src/code/engine/branch-classes.ts:46` | a presence | `gives.kinds[kind]` | [What a dependency brings a branch](branches.md#WhatADependencyGives) | both ways |
+| [How a branch is classed](branches.md#BranchClassing) | `src/code/engine/branch-classes.ts:82` | a truth | `refused.classes.includes(c)` | [Which branches are refused](branches.md#BranchesRefused) | both ways |
+| [How a branch is classed](branches.md#BranchClassing) | `src/code/engine/branch-classes.ts:101` | a truth | `tested.classes.includes(c)` | [Which branches the scenarios run both ways](branches.md#BranchesTested) | both ways |
 | [A sample of two ways](branches.md#TwoWays) | `src/code/samples/two-ways.ts:8` | a threshold | `x > limit` | [The limit of the sample of two ways](branches.md#TwoWaysLimit) | both ways |
 | [Advance](commands.md#Advance) | `src/code/commands/advance.ts:121` | a truth | `deps.values.isText(pinned)` | [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | both ways |
 | [Advance](commands.md#Advance) | `src/code/commands/advance.ts:141` | an equality | `r.status !== deps.exitStatus.success` | [Day of the scenarios](platform.md#TestDay) | both ways |
@@ -86,23 +86,23 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1205` | a truth | `deps.analyses[description.tag]?.includes(check as BodyCheck)` | [What the engine's analyses answer](syntax.md#AnalysesOfTheEngine), [Prelude](architecture.md#Prelude) | one way |
 | [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1212` | a presence | `why === undefined` | [What the engine's analyses answer](syntax.md#AnalysesOfTheEngine), [What a check answered by a query reads](syntax.md#AnsweredByQueries), [Prelude](architecture.md#Prelude) | one way |
 | [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1231` | a presence | `found === undefined \|\| !deps.code.kinds.includes(meta(n).def.name) \|\| !contractOf(driver).answered.has(BodyCheck.branches)` | [What the engine's analyses answer](syntax.md#AnalysesOfTheEngine), [What a check answered by a query reads](syntax.md#AnsweredByQueries), [The branches of code](branches.md#BranchesOfCode), [Prelude](architecture.md#Prelude) | both ways |
-| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1250` | a presence | `named === undefined \|\| !contractOf(driver).answered.has(BodyCheck.parameters)` | [What the engine's analyses answer](syntax.md#AnalysesOfTheEngine), [What a check answered by a query reads](syntax.md#AnsweredByQueries), [Prelude](architecture.md#Prelude) | both ways |
-| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1292` | a presence | `driver.asked?.({ key: file, file })` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | both ways |
-| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1293` | a truth | `any(asked)` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | both ways |
-| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1332` | a truth | `values.isObject(raw)` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | one way |
-| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1333` | a truth | `values.isNumber(factor)` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | one way |
-| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1338` | a truth | `catalog` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | both ways |
-| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1415` | a truth | `g.from(v).in(EdgeName.verifies).where((s) => s.kind === KindName.scenario).exists() \|\| g.from(v).in(EdgeName.accepts).exists() \|\| g.from(v).in(EdgeName.constrains).where((c) => c.kind === KindName.requirement).exists()` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | both ways |
-| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1419` | a truth | `!ownCode(n) \|\| !runToCheck(g.view(n))` | [The branches of code](branches.md#BranchesOfCode), [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | both ways |
-| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1525` | a truth | `x.on` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | one way |
-| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1526` | a presence | `x.owner ?? ownerOf(on)` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | one way |
-| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1542` | a truth | `deps.counts.isEmpty(handles)` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | both ways |
-| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1547` | a truth | `deps.values.isText(owner) && !handles.has(owner)` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | one way |
-| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1558` | a presence | `e.library === undefined` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | both ways |
-| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1561` | a truth | `evaluating` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | both ways |
-| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1562` | a presence | `b.library === undefined` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | both ways |
-| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1569` | a truth | `evaluating && strategy` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | both ways |
-| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1577` | a truth | `judge` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | one way |
+| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1262` | a presence | `named === undefined \|\| !contractOf(driver).answered.has(BodyCheck.parameters)` | [What the engine's analyses answer](syntax.md#AnalysesOfTheEngine), [What a check answered by a query reads](syntax.md#AnsweredByQueries), [Prelude](architecture.md#Prelude) | both ways |
+| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1304` | a presence | `driver.asked?.({ key: file, file })` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | both ways |
+| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1305` | a truth | `any(asked)` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | both ways |
+| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1344` | a truth | `values.isObject(raw)` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | one way |
+| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1345` | a truth | `values.isNumber(factor)` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | one way |
+| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1350` | a truth | `catalog` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | both ways |
+| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1427` | an equality | `g.from(v).in(EdgeName.verifies).where((s) => s.kind === KindName.scenario).exists() \|\| g.from(v).in(EdgeName.accepts).exists() \|\| g.from(v).in(EdgeName.constrains).where((c) => c.kind === KindName.requirement).exists() \|\| (v.kind === KindName.requirement && g.from(v).out(EdgeName.constrains).exists())` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | both ways |
+| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1433` | a truth | `!ownCode(n) \|\| !runToCheck(g.view(n))` | [The branches of code](branches.md#BranchesOfCode), [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | both ways |
+| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1539` | a truth | `x.on` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | one way |
+| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1540` | a presence | `x.owner ?? ownerOf(on)` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | one way |
+| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1556` | a truth | `deps.counts.isEmpty(handles)` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | both ways |
+| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1561` | a truth | `deps.values.isText(owner) && !handles.has(owner)` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | one way |
+| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1572` | a presence | `e.library === undefined` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | both ways |
+| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1575` | a truth | `evaluating` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | both ways |
+| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1576` | a presence | `b.library === undefined` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | both ways |
+| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1583` | a truth | `evaluating && strategy` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | both ways |
+| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:1591` | a truth | `judge` | [What the code ran](architecture.md#CodeCoverage), [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude), [Runs kept](architecture.md#KeptRuns) | one way |
 | [Laws](engine.md#Laws) | `src/code/engine/laws.ts:218` | an equality | `known && known.kinds.length === kinds.length && known.kinds.every((k, i) => k === kinds[i])` | [Results kept](architecture.md#KeptResults), [Prelude](architecture.md#Prelude), [Nodes drawn per kind](product.md#SampleCount) | both ways |
 | [Laws](engine.md#Laws) | `src/code/engine/laws.ts:255` | a membership | `r instanceof Promise` | [Owners drawn at random](product.md#SampledOwners), [Prelude](architecture.md#Prelude) | both ways |
 | [Laws](engine.md#Laws) | `src/code/engine/laws.ts:268` | a truth | `!same([JSON.stringify(a), JSON.stringify(b)])` | [Owners drawn at random](product.md#SampledOwners), [Prelude](architecture.md#Prelude) | one way |
@@ -134,8 +134,8 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Project](engine.md#Project) | `src/code/engine/project.ts:115` | a presence | `name === undefined` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | both ways |
 | [Project](engine.md#Project) | `src/code/engine/project.ts:116` | a truth | `deps.values.isText(pinned)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | both ways |
 | [The runs of a project](engine.md#ProjectRuns) | `src/code/engine/kept-runs.ts:47` | a truth | `skipped.has(entry.name) \|\| left.has(path)` | [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading), [What tells a project's runs apart](engine.md#KeptRunsScope) | both ways |
-| [Static reading](engine.md#StaticAnalysis) | `src/code/engine/static-analysis.ts:491` | a truth | `typeOnly \|\| own(module)` | [The prelude's public API](conventions.md#PreludeApi), [TypeScript compiler](architecture.md#TypeScriptCompiler) | both ways |
-| [Static reading](engine.md#StaticAnalysis) | `src/code/engine/static-analysis.ts:939` | a truth | `lines.slice(titleLines).join(joint)` | [Documentation comment](conventions.md#DocComment), [TypeScript compiler](architecture.md#TypeScriptCompiler) | both ways |
+| [Static reading](engine.md#StaticAnalysis) | `src/code/engine/static-analysis.ts:494` | a truth | `typeOnly \|\| own(module)` | [The prelude's public API](conventions.md#PreludeApi), [TypeScript compiler](architecture.md#TypeScriptCompiler) | both ways |
+| [Static reading](engine.md#StaticAnalysis) | `src/code/engine/static-analysis.ts:947` | a truth | `lines.slice(titleLines).join(joint)` | [Documentation comment](conventions.md#DocComment), [TypeScript compiler](architecture.md#TypeScriptCompiler) | both ways |
 | [Views](engine.md#Views) | `src/code/engine/views.ts:163` | an equality | `opts.perNode === false && inst.arg.node` | [Project layout](conventions.md#Layout) | both ways |
 | [Views](engine.md#Views) | `src/code/engine/views.ts:177` | a presence | `inst.arg.node?.ref` | [Project layout](conventions.md#Layout) | both ways |
 | [Views](engine.md#Views) | `src/code/engine/views.ts:185` | a truth | `written.notSerial` | [Project layout](conventions.md#Layout) | one way |
@@ -189,7 +189,7 @@ What the body receives, or what a port answers with it: the product's data
 
 | Node | Branches | Run both ways |
 |---|---|---|
-| [How a branch is classed](branches.md#BranchClassing) | 19 | 17 |
+| [How a branch is classed](branches.md#BranchClassing) | 23 | 21 |
 | [The add-ons of a command the engine keeps](commands.md#AddOns) | 11 | 2 |
 | [Advance](commands.md#Advance) | 31 | 11 |
 | [Amend](commands.md#Amend) | 7 | 3 |
@@ -222,11 +222,12 @@ What the body receives, or what a port answers with it: the product's data
 | [Test the laws](commands.md#TestKinds) | 3 | 0 |
 | [Upgrade](commands.md#Upgrade) | 11 | 1 |
 | [Write the manifest](commands.md#WriteManifest) | 18 | 4 |
+| [Style of a delivered page](delivery.md#DeliveredStyle) | 1 | 0 |
 | [The names a bundle is led by](delivery.md#NamesLed) | 1 | 0 |
 | [Visible text](documents.md#VisibleText) | 2 | 2 |
 | [Assembly](engine.md#Assembly) | 47 | 26 |
-| [Compilation API](engine.md#CompilationApi) | 96 | 52 |
-| [Compiler](engine.md#Compiler) | 223 | 117 |
+| [Compilation API](engine.md#CompilationApi) | 96 | 54 |
+| [Compiler](engine.md#Compiler) | 228 | 124 |
 | [Cycles](engine.md#Cycles) | 3 | 3 |
 | [Date bundle](engine.md#DateBundle) | 4 | 0 |
 | [The fingerprint of an engine](engine.md#EngineFingerprint) | 8 | 2 |
@@ -242,7 +243,7 @@ What the body receives, or what a port answers with it: the product's data
 | [The runs of a project](engine.md#ProjectRuns) | 5 | 2 |
 | [References](engine.md#References) | 8 | 3 |
 | [A shipment's pipeline](engine.md#ShipmentPipeline) | 17 | 9 |
-| [Static reading](engine.md#StaticAnalysis) | 233 | 184 |
+| [Static reading](engine.md#StaticAnalysis) | 235 | 186 |
 | [Views](engine.md#Views) | 9 | 3 |
 | [Watching a project](engine.md#Watching) | 2 | 0 |
 | [Wiring](engine.md#Wiring) | 39 | 22 |
@@ -284,6 +285,8 @@ What the body receives, or what a port answers with it: the product's data
 | [Ship only what holds](shipping.md#ShipOnlyWhatHolds) | 1 | 1 |
 | [Checks of a body](syntax.md#BodyChecks) | 7 | 6 |
 | [Syntax reader](syntax.md#SyntaxReader) | 50 | 36 |
+| [Text](terraform.md#HclString) | 3 | 0 |
+| [Value](terraform.md#HclValue) | 6 | 0 |
 | [Checks of a Terraform module](terraform.md#TerraformChecks) | 23 | 11 |
 | [Terraform writer](terraform.md#TerraformWriter) | 3 | 0 |
 | [TypeScript writer](typescript.md#TypeScriptWriter) | 32 | 23 |
@@ -378,4 +381,5 @@ Nothing the graph passes: the body's constants and its own values
 | [Open the graph page](sdlc.md#OpenTheGraphPage) | 1 | 1 |
 | [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | 1 | 0 |
 | [Syntax reader](syntax.md#SyntaxReader) | 11 | 7 |
+| [Text](terraform.md#HclString) | 6 | 0 |
 | [Checks of a Terraform module](terraform.md#TerraformChecks) | 7 | 5 |

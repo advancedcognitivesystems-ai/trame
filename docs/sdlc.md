@@ -176,6 +176,35 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 | runner | github-actions |
 | pullRequest | { review: false } |
 
+Decides 26 branches of the code:
+
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:241`, Decided, `!!settings.pages`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:246`, Rule, `settings.runner !== undefined && p.for !== undefined`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:248`, Decided, `settings.on.manual`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:249`, Decided, `settings.on.branches || settings.on.tags`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:250`, Decided, `settings.on.branches`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:251`, Decided, `settings.on.tags`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:253`, Decided, `settings.on.schedule`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:254`, Decided, `settings.on.pullRequests`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:258`, Decided, `settings.on.pullRequests`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:265`, Decided, `pr`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:266`, Decided, `pr`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:268`, Decided, `pr.review`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:269`, Rule, `keep.length`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:291`, Decided, `settings.alsoInstalls`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:315`, Decided, `settings.attest`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:319`, Decided, `settings.artefacts.evidence?.days`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:338`, Decided, `settings.job`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:347`, Rule, `settings.stages?.[before.shipment]?.job`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:348`, Rule, `said?.job`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:350`, Rule, `said?.environment`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:352`, Rule, `said?.approval`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:364`, Decided, `settings.job`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:368`, Decided, `pr`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:372`, Decided, `settings.pages`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:373`, Decided, `settings.attest || settings.pages`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:374`, Decided, `settings.attest`
+
 - Decided by: trame
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person; The review of the branch, Trame publishes nothing yet: its graph is published once the plan is done
 - Sets the writer of: [The pull requests' workflow](#PullRequestWorkflow)
@@ -250,6 +279,35 @@ At each push on main, and by hand, on GitHub's Ubuntu 24.04 machine with Node.js
 | runner | github-actions |
 | pages | true |
 | alsoInstalls | std, ci, libs/team, libs/data, libs/machine, libs/judgment, libs/commands, libs/documents, libs/access, libs/signatures, examples/reservations, apps/poselia · amended by [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2) |
+
+Decides 26 branches of the code:
+
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:241`, Decided, `!!settings.pages`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:246`, Rule, `settings.runner !== undefined && p.for !== undefined`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:248`, Decided, `settings.on.manual`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:249`, Decided, `settings.on.branches || settings.on.tags`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:250`, Decided, `settings.on.branches`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:251`, Decided, `settings.on.tags`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:253`, Decided, `settings.on.schedule`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:254`, Decided, `settings.on.pullRequests`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:258`, Decided, `settings.on.pullRequests`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:265`, Decided, `pr`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:266`, Decided, `pr`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:268`, Decided, `pr.review`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:269`, Rule, `keep.length`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:291`, Decided, `settings.alsoInstalls`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:315`, Decided, `settings.attest`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:319`, Decided, `settings.artefacts.evidence?.days`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:338`, Decided, `settings.job`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:347`, Rule, `settings.stages?.[before.shipment]?.job`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:348`, Rule, `said?.job`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:350`, Rule, `said?.environment`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:352`, Rule, `said?.approval`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:364`, Decided, `settings.job`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:368`, Decided, `pr`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:372`, Decided, `settings.pages`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:373`, Decided, `settings.attest || settings.pages`
+- [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow), `ci/releases/0.13.0/src/github.ts:374`, Decided, `settings.attest`
 
 > Overlap on `value.alsoInstalls` of [When the site is made on GitHub](#SiteOnGitHub), between [C7: libs/access is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment) and [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2): [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2) prevails ("C4: libs/signatures is a project of the repository, whose graph the site exports" replaces "C7: libs/access is a project of the repository, whose graph the site exports").
 
@@ -1378,7 +1436,7 @@ The program of Trame's command line, assembled from the graph for a machine: wha
 
 - Path: `out/local/trame-cli.ts`
 
-Built 12 December 2026 by claude, fingerprint `352e8419c8870bc390aa66954d4a247b71ce98f6a823f99717b96b2f14f2d336`.
+Built 12 December 2026 by claude, fingerprint `cc1730ed0b8aac694529e92ce81e8b7efa485315185f3a1afad9de636a73840f`.
 
 Shipped by [The next generation](#NextGeneration) 8 November 2026, fingerprint `7b37d575242fcf8f0998170f818ac1b266c2f3408a5dc31f62eedaf3cbf0f2f4`.
 
@@ -1510,6 +1568,8 @@ Shipped by [The next generation](#NextGeneration) 11 December 2026, fingerprint 
 
 Shipped by [The next generation](#NextGeneration) 12 December 2026, fingerprint `352e8419c8870bc390aa66954d4a247b71ce98f6a823f99717b96b2f14f2d336`.
 
+Shipped by [The next generation](#NextGeneration) 12 December 2026, fingerprint `cc1730ed0b8aac694529e92ce81e8b7efa485315185f3a1afad9de636a73840f`.
+
 - Owner: trame
 - Produced by: [Trame on the command line](architecture.md#TrameCli)
 - Used by: [Advance](#AdvanceAGeneration)
@@ -1527,7 +1587,7 @@ The page trame export writes of Trame's graph, which a browser opens as it is: i
 - Path: `trame-page.html`
 - Media type: `text/html; charset=utf-8`
 
-Built 12 December 2026 by claude, fingerprint `a63c80935ab17b32bfb7efc2759ef123664aaed8a36e076798a06bba8eb26218`.
+Built 12 December 2026 by claude, fingerprint `ff9de20ad3679733fbbd429059d0043e473de2af838fcb708753aa5ff78831d5`.
 
 Shipped by [The next generation](#NextGeneration) 8 November 2026, fingerprint `99d138159c0e7fce465ffd74ec828b3cfa1bb501acf7d08ed97f495b21eca67a`.
 
@@ -1710,6 +1770,8 @@ Shipped by [The next generation](#NextGeneration) 11 December 2026, fingerprint 
 Shipped by [The next generation](#NextGeneration) 11 December 2026, fingerprint `126cd3834fda5085024d1c93860079d35e4532b2cc4ee97f723ea2a9553784ae`.
 
 Shipped by [The next generation](#NextGeneration) 12 December 2026, fingerprint `a63c80935ab17b32bfb7efc2759ef123664aaed8a36e076798a06bba8eb26218`.
+
+Shipped by [The next generation](#NextGeneration) 12 December 2026, fingerprint `ff9de20ad3679733fbbd429059d0043e473de2af838fcb708753aa5ff78831d5`.
 
 - Owner: trame
 - Produced by: [Export](../libs/commands/releases/0.9.0/docs/commands.md#Export)
@@ -2199,7 +2261,7 @@ The engine as the graph describes it now, frozen into the next generation and pi
 | [The resolution does not depend on the order](laws.md#OrderFree) | **held** | [The language serves what it says](#LanguageServed), for [Complete declaration](laws.md#CompleteDeclaration) |
 | [Without evidence, the status is unknown](laws.md#UnknownWithoutEvidence) | **held** | [The language serves what it says](#LanguageServed), for [Complete declaration](laws.md#CompleteDeclaration) |
 
-Shipped 12 December 2026 by claude; its dossier: `evidence/shipments/NextGeneration-2026-12-12-5dd15995.json`.
+Shipped 12 December 2026 by claude; its dossier: `evidence/shipments/NextGeneration-2026-12-12-3fa3069c.json`.
 
 - Owner: trame
 - Ships: [The candidate engine](#EngineCandidate), [The graph page](#GraphPage)
