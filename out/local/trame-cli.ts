@@ -410,7 +410,7 @@ const terraformChecks = await body_terraformChecks({ types: terraformTypes, hcl:
 // "Drivers" · function
 const drivers = await body_drivers({ reader: syntaxReader, checks: bodyChecks, graph: typeScript, sheets: cssStyleSheets, typeScriptWriter, terraform, modules: terraformModules, terraformWriter, terraformChecks, loader: frozen.limited(tsxLoader, ["import"]), reading: frozen.limited(diskReading, ["existsSync","statSync"]), paths: frozen.limited(nodePaths, ["dirname","join","relative"]), values: valueTypes, gnu: gnuPositions, messages: driverMessages })
 // "Wiring" · function
-const wiring = await body_wiring({ steps: stepNames, references: referenceSyntax, values: valueTypes, layout, paths: frozen.limited(nodePaths, ["dirname","resolve"]), prelude: frozen.limited(tramePrelude, ["internal"]), drivers, sequences, texts, messages: compilerMessages })
+const wiring = await body_wiring({ steps: stepNames, references: referenceSyntax, values: valueTypes, layout, paths: frozen.limited(nodePaths, ["dirname","resolve"]), prelude: frozen.limited(tramePrelude, ["internal"]), drivers, sequences, texts, messages: compilerMessages, fingerprints })
 // "What a seal covers" · function
 const canonicalRecord = await frozen.body(CanonicalRecord)({ values: valueTypes })
 // "The ways of sealing" · vocabulary

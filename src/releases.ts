@@ -2513,3 +2513,18 @@ export const G168 = release({
   archive: "82d7842610313078",
   assembledBy: G167,
 })
+
+/**
+ * Generation 169
+ */
+export const G169 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g169",
+  date: "2026-12-12",
+  what: "A body may receive its own code (OwnCode): the fingerprint of the code that runs when it is wired, which what it keeps beyond its process is kept under; the digests of the files a project reads are kept for the whole process, and the memory files of the scenarios say the size and time of the disk's",
+  fingerprint: "2ccec50374f719e4",
+  language: "shared",
+  archive: "443311eb9298582d",
+  assembledBy: G168,
+})
