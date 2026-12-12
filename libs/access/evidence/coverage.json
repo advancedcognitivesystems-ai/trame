@@ -2,9 +2,9 @@
   {
     "node": "accounts.AccountsAsRecords",
     "source": "measured",
-    "at": "2026-12-11",
+    "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "7b96af15",
+    "fingerprint": "10a7f29f",
     "scenarios": [
       "scenarios.AccountsIdentifyTheirPeople",
       "scenarios.GuardsDecideTheCall",
@@ -62,14 +62,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "df6465108a992885efa8dd134799a63589ab56c6c5ee0ba1ffa8e5d37aabb9a2"
+    "seal": "7690fc9e54088b1dac48c24f47fe694f2171775c486284ca0065b7dd099276d0"
   },
   {
     "node": "accounts.BySession",
     "source": "measured",
-    "at": "2026-12-11",
+    "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "3ca9d99a",
+    "fingerprint": "b9fd14c6",
     "scenarios": [
       "scenarios.AccountsIdentifyTheirPeople",
       "scenarios.GuardsDecideTheCall"
@@ -77,33 +77,33 @@
     "value": 0,
     "ran": [
       {
-        "line": 219,
+        "line": 234,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 221,
+        "line": 236,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 222,
+        "line": 237,
         "column": 46,
         "run": "both",
         "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "07dae927078cafecdc825e8ee3546c53976e09e775fa395fddb539f17ca23dc0"
+    "seal": "5f86f0773e80c71a44bdfbcf1bc3503288669a7d4d67e3829fb90b197847907b"
   },
   {
     "node": "accounts.RootAccount",
     "source": "measured",
-    "at": "2026-12-11",
+    "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "d479316b",
+    "fingerprint": "ba53823d",
     "scenarios": [
       "scenarios.RootAccountPrepared"
     ],
@@ -129,14 +129,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "741aec88a030b2546ad6b98221902dfc970b3998375aa78bdc034666d9cf0e16"
+    "seal": "70ace84366cba4002672446963743595f868cfba3ba4184e155c0b6e8c281236"
   },
   {
     "node": "accounts.ScryptPasswords",
     "source": "measured",
-    "at": "2026-12-11",
+    "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "f1307d74",
+    "fingerprint": "6b9d8f39",
     "scenarios": [
       "scenarios.AccountsIdentifyTheirPeople",
       "scenarios.GuardsDecideTheCall",
@@ -160,14 +160,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "00189f86b6258f39a68c7e692d7279a525511fb5c0eb2e0b112575847a0cdf7b"
+    "seal": "473ba77a2edcd20e2075469856eef606cd71f158c4a810c513fcc43a44bc98d9"
   },
   {
     "node": "admission.AdmittedByRoles",
     "source": "measured",
-    "at": "2026-12-11",
+    "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "4221e51c",
+    "fingerprint": "fbd9eb00",
     "scenarios": [
       "scenarios.AccountsIdentifyTheirPeople",
       "scenarios.GuardsDecideTheCall",
@@ -232,14 +232,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e97e92e409879735e54d730df515d47ae3ea51742043a1a09ba4e8767b4be71b"
+    "seal": "e08faf27ca5e19d5491be4b774e349d97368ddee62d885744f64a1e0e534f348"
   },
   {
     "node": "combining.DenyOverrides",
     "source": "measured",
-    "at": "2026-12-11",
+    "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "a22db124",
+    "fingerprint": "40cbe3d2",
     "scenarios": [
       "scenarios.CombinedDenyOverrides",
       "scenarios.GuardsDecideTheCall"
@@ -278,12 +278,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "be84155678554efe5f06abc1f22a9ea11d717ccd337cc49bcf371ae08eb4ad70"
+    "seal": "d14f4753901bf21251940d9db53fe448ea75bab0d5823dfadf5d4f166c093674"
   },
   {
     "node": "combining.DenyUnlessPermit",
     "source": "measured",
-    "at": "2026-12-11",
+    "at": "2026-12-12",
     "by": "claude",
     "fingerprint": "aa2cb0af",
     "scenarios": [
@@ -299,12 +299,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "0e8ae5238bc7b3ca5594e6a69167200220d6bcc1942d496434d75292250c1563"
+    "seal": "b63de9bd37321fd3bdd9bb872a7e632724bbd46ce3a41043e160950a6c932658"
   },
   {
     "node": "combining.FirstApplicable",
     "source": "measured",
-    "at": "2026-12-11",
+    "at": "2026-12-12",
     "by": "claude",
     "fingerprint": "10e327a4",
     "scenarios": [
@@ -320,12 +320,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "38e07401096edb59786b6ec368ca0af90fa78305972a7149d0c5c5e181a8684f"
+    "seal": "5959263f63e00b6998bd8d2cb48c4d25c6df1eefb5305ca730d9fba44a61f969"
   },
   {
     "node": "combining.PermitOverrides",
     "source": "measured",
-    "at": "2026-12-11",
+    "at": "2026-12-12",
     "by": "claude",
     "fingerprint": "d49d25d0",
     "scenarios": [
@@ -365,12 +365,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "740c39e9604836f422d07a8e79f06c73da9cd168cece6a1d83e7539b0e02c78a"
+    "seal": "5d175181883745f184aa6d282f4a377281b0d2a5829139da6d9f4163bbda9f02"
   },
   {
     "node": "combining.PermitUnlessDeny",
     "source": "measured",
-    "at": "2026-12-11",
+    "at": "2026-12-12",
     "by": "claude",
     "fingerprint": "b85e71be",
     "scenarios": [
@@ -386,14 +386,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5d3186bd0ffa8e33164fb97c450da4ff320b1fefcc5ed152337f342a5fbef60e"
+    "seal": "96ee2320449fb3874a4804b08ab74992d233c4b3b27658347a7fe4b1611bd878"
   },
   {
     "node": "identification.BearerToken",
     "source": "measured",
-    "at": "2026-12-11",
+    "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "17c4e505",
+    "fingerprint": "d9a517d9",
     "scenarios": [
       "scenarios.AccountsIdentifyTheirPeople",
       "scenarios.GuardsDecideTheCall",
@@ -410,12 +410,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "69110a6050ccb59587a9cc991bb5b3a131cba6078d449e59ec27f522c14c8909"
+    "seal": "3a29e21b34d384b71bb82e86ddda6567a03e41a21d15e94321166347a961190c"
   },
   {
     "node": "provider.ByProvider",
     "source": "measured",
-    "at": "2026-12-11",
+    "at": "2026-12-12",
     "by": "claude",
     "fingerprint": "b67d8146",
     "scenarios": [
@@ -532,12 +532,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "da21f68cb91c8447842a4a4fe672c50ae8a4d2a3cdb4246e5227f96c3008a1c8"
+    "seal": "bbbec3876134731f6ad16ac4e6d0242a7aba799cd077764c995206770d1ddd19"
   },
   {
     "node": "relations.RelationsHere",
     "source": "measured",
-    "at": "2026-12-11",
+    "at": "2026-12-12",
     "by": "claude",
     "fingerprint": "650075de",
     "scenarios": [
@@ -668,14 +668,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "30e52ba055c37737201a3661b27163f011b85f4fb888bb1042f584f30c8e85d0"
+    "seal": "42c9994581f941c5141cf5afb4f43d7ffd8abd759d85a8a64c6cca32a19a89ee"
   },
   {
     "node": "scenarios.ScenarioAttributes",
     "source": "measured",
-    "at": "2026-12-11",
+    "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "ffa7ec64",
+    "fingerprint": "0acc82f8",
     "scenarios": [
       "scenarios.AccountsIdentifyTheirPeople",
       "scenarios.GuardsDecideTheCall"
@@ -690,6 +690,6 @@
       }
     ],
     "signature": "attribution",
-    "seal": "99f4d755beb5089ba1f01a727bd72eb7fe03bbb4a16fb351323d7c8d3addb089"
+    "seal": "e741ded63be912889bffd8c20a0ff843ad2354a2b6cb1e8dbea7b4551eb8d8e3"
   }
 ]

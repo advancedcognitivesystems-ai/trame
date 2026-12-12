@@ -2429,7 +2429,7 @@
       "id": "scenarios.AdministeredThroughTheApi",
       "kind": "scenario",
       "title": "Administered through the API",
-      "source": "src/scenarios.ts:307",
+      "source": "src/scenarios.ts:309",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -2451,7 +2451,10 @@
           "says": "messages.AdministrationChecks",
           "refused": "messages.RefusalChecks"
         },
-        "body": "(function)"
+        "body": "(function)",
+        "values": [
+          1024
+        ]
       },
       "result": [
         {
@@ -2535,7 +2538,7 @@
       "id": "scenarios.GuardedByRules",
       "kind": "scenario",
       "title": "What guards a reservation",
-      "source": "src/scenarios.ts:236",
+      "source": "src/scenarios.ts:237",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -2567,7 +2570,10 @@
           "says": "messages.RuleChecks",
           "refused": "messages.RefusalChecks"
         },
-        "body": "(function)"
+        "body": "(function)",
+        "values": [
+          1024
+        ]
       },
       "result": [
         {
@@ -2742,7 +2748,7 @@
       "id": "scenarios.ScenarioLimit",
       "kind": "decision",
       "title": "An agent's limit, in the scenarios",
-      "source": "src/scenarios.ts:227",
+      "source": "src/scenarios.ts:228",
       "fields": {
         "owner": "karim",
         "value": {
@@ -2755,7 +2761,7 @@
       "id": "scenarios.ScenarioRelations",
       "kind": "decision",
       "title": "The scenarios' relations",
-      "source": "src/scenarios.ts:210",
+      "source": "src/scenarios.ts:211",
       "fields": {
         "owner": "karim",
         "value": {
@@ -2786,7 +2792,7 @@
       "id": "scenarios.ScenarioRoot",
       "kind": "decision",
       "title": "The root account of the scenarios",
-      "source": "src/scenarios.ts:296",
+      "source": "src/scenarios.ts:298",
       "fields": {
         "owner": "karim",
         "value": {
@@ -2820,7 +2826,10 @@
           "says": "messages.AccessChecks",
           "refusals": "messages.RefusalChecks"
         },
-        "body": "(function)"
+        "body": "(function)",
+        "values": [
+          1024
+        ]
       },
       "result": [
         {
@@ -3285,7 +3294,7 @@
       },
       "result": {
         "path": "out/local/reservations-api.ts",
-        "code": "d31830f9"
+        "code": "de0cf891"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -3663,6 +3672,7 @@
           "api.CancelReservation",
           "access/accounts.Account",
           "access/accounts.ScryptParameters",
+          "access/accounts.ScryptCost",
           "access/accounts.ScryptPasswords",
           "infra.SessionLength",
           "infra.OurSessions",
@@ -3929,7 +3939,7 @@
       },
       "result": {
         "path": "out/production/reservations-api.ts",
-        "code": "b35ca281"
+        "code": "805e3569"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -4368,6 +4378,7 @@
           "api.CancelReservation",
           "access/accounts.Account",
           "access/accounts.ScryptParameters",
+          "access/accounts.ScryptCost",
           "access/accounts.ScryptPasswords",
           "infra.SessionLength",
           "infra.OurSessions",
@@ -4539,7 +4550,7 @@
       },
       "result": {
         "path": "src",
-        "code": "176cff60"
+        "code": "aef22068"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -6395,6 +6406,11 @@
     },
     {
       "from": "scenarios.AdministeredThroughTheApi",
+      "to": "access/accounts.ScryptCost",
+      "kind": "gives"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
       "to": "sdlc.PrepareRoot",
       "kind": "deps"
     },
@@ -6582,6 +6598,11 @@
       "from": "scenarios.GuardedByRules",
       "to": "infra.Test",
       "kind": "env"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "access/accounts.ScryptCost",
+      "kind": "gives"
     },
     {
       "from": "scenarios.GuardedByRules",
@@ -6992,6 +7013,11 @@
       "from": "scenarios.SignedInDrivers",
       "to": "infra.Test",
       "kind": "env"
+    },
+    {
+      "from": "scenarios.SignedInDrivers",
+      "to": "access/accounts.ScryptCost",
+      "kind": "gives"
     },
     {
       "from": "scenarios.SignedInDrivers",
@@ -8119,16 +8145,5 @@
       ]
     }
   ],
-  "diagnostics": [
-    {
-      "severity": "warning",
-      "where": "evidence",
-      "what": "17 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
-    },
-    {
-      "severity": "warning",
-      "where": "evidence",
-      "what": "1 node of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
-    }
-  ]
+  "diagnostics": []
 }

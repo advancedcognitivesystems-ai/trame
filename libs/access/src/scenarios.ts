@@ -7,7 +7,7 @@ import { environment } from "#trame/kinds/environment"
 import { binding } from "#trame/kinds/binding"
 import { decision } from "#trame/kinds/decision"
 import { catalog } from "#trame/kinds/catalog"
-import { scenario } from "#trame/kinds/scenario"
+import { scenario, decides } from "#trame/kinds/scenario"
 import { fn } from "#trame/kinds/function"
 import { adr } from "#trame/kinds/adr"
 import { RecordsInSql, SqliteTables, StartEmpty, SqliteInMemory } from "#data/records"
@@ -24,7 +24,7 @@ import { ByProvider, ProviderKeys, ProviderSettings, type ProviderWay } from "./
 import { CallerAdmission, AdmittedByRoles } from "./admission"
 import { Combining, Xacml, DenyOverrides, PermitOverrides, FirstApplicable, DenyUnlessPermit, PermitUnlessDeny } from "./combining"
 import { Relations, RelationsHere, RelationsModel, type AuthorizationModel } from "./relations"
-import { Passwords } from "./accounts"
+import { Passwords, ScryptCost } from "./accounts"
 import { Counts } from "#std/algebra"
 import { BearerToken } from "./identification"
 import { WordsLanguage, AccessWords } from "./words"
@@ -387,6 +387,7 @@ export const AccountsIdentifyTheirPeople = scenario({
   owner: "trame",
   verifies: [AccountsAsRecords, BySession, BearerToken, ScryptPasswords, RandomTokens, AdmittedByRoles, ScenarioSessions, ScenarioAttributes],
   env: Test,
+  given: [decides(ScryptCost, 1024)],
   deps: { accounts: Accounts, admission: CallerAdmission, scope: TheCaller, passwords: Passwords, data: AccessData, http: Http, checks: AccessChecks },
   body: ({ accounts, admission, scope, passwords, data, http, checks }) => async (check) => {
     const { person, password, wrong, role, other, stranger } = data
@@ -521,6 +522,7 @@ export const RootAccountPrepared = scenario({
   owner: "trame",
   verifies: [RootAccount, ScenarioRoot, SecretsInMemory, AccountsAsRecords],
   env: Test,
+  given: [decides(ScryptCost, 1024)],
   deps: { root: RootAccount, accounts: Accounts, secrets: SecretsKept, states: RootStates, data: AccessData, checks: AccessChecks },
   body: ({ root, accounts, secrets, states, data, checks }) => async (check) => {
     const [made, ready, missing, taken] = states
@@ -549,6 +551,7 @@ export const GuardsDecideTheCall = scenario({
   owner: "trame",
   verifies: [AdmittedByRoles, DenyOverrides],
   env: Test,
+  given: [decides(ScryptCost, 1024)],
   deps: { accounts: Accounts, admission: CallerAdmission, data: AccessData, http: Http, checks: AccessChecks },
   body: ({ accounts, admission, data, http, checks }) => async (check) => {
     const { person, password } = data

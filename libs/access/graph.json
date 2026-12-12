@@ -44,7 +44,7 @@
       "id": "accounts.Accounts",
       "kind": "port",
       "title": "The accounts a product keeps",
-      "source": "src/accounts.ts:187",
+      "source": "src/accounts.ts:202",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -89,7 +89,7 @@
       "id": "accounts.AccountsAsRecords",
       "kind": "function",
       "title": "Accounts as records",
-      "source": "src/accounts.ts:200",
+      "source": "src/accounts.ts:215",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -115,7 +115,7 @@
       "id": "accounts.BySession",
       "kind": "function",
       "title": "Identified by a session",
-      "source": "src/accounts.ts:214",
+      "source": "src/accounts.ts:229",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -135,7 +135,7 @@
       "id": "accounts.DeploymentSecrets",
       "kind": "port",
       "title": "The secrets of a deployment",
-      "source": "src/accounts.ts:258",
+      "source": "src/accounts.ts:273",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -195,7 +195,7 @@
       "id": "accounts.Passwords",
       "kind": "port",
       "title": "Passwords",
-      "source": "src/accounts.ts:99",
+      "source": "src/accounts.ts:113",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -214,7 +214,7 @@
       "id": "accounts.RandomTokens",
       "kind": "implementation",
       "title": "Tokens drawn by Node.js",
-      "source": "src/accounts.ts:143",
+      "source": "src/accounts.ts:158",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -234,7 +234,7 @@
       "id": "accounts.RootAccount",
       "kind": "function",
       "title": "The root account",
-      "source": "src/accounts.ts:320",
+      "source": "src/accounts.ts:335",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -255,7 +255,7 @@
       "id": "accounts.RootMadeAtDeployment",
       "kind": "adr",
       "title": "The root account is made at a deployment",
-      "source": "src/accounts.ts:330",
+      "source": "src/accounts.ts:345",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -273,7 +273,7 @@
       "id": "accounts.RootSettings",
       "kind": "port",
       "title": "The first administrator",
-      "source": "src/accounts.ts:246",
+      "source": "src/accounts.ts:261",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -284,7 +284,7 @@
       "id": "accounts.RootStates",
       "kind": "vocabulary",
       "title": "What preparing the root account did",
-      "source": "src/accounts.ts:274",
+      "source": "src/accounts.ts:289",
       "fields": {
         "owner": "trame",
         "words": {
@@ -292,6 +292,21 @@
           "ready": "Its person holds the role already",
           "missing": "Its secret was not given: nothing made",
           "taken": "An account of that name holds no such role: left to the operators"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "accounts.ScryptCost",
+      "kind": "decision",
+      "title": "The cost scrypt hashes with",
+      "source": "src/accounts.ts:93",
+      "fields": {
+        "owner": "trame",
+        "value": 131072,
+        "rejected": {
+          "Below OWASP's minimum": "a password kept would be cheaper to guess than OWASP's Password Storage Cheat Sheet allows",
+          "The cost fixed with the standard": "a product could not raise it, and every scenario that makes an account hashed for a third of a second: 165 times in a build of Trame, 46 seconds"
         }
       },
       "diagnostics": []
@@ -346,12 +361,13 @@
       "id": "accounts.ScryptPasswords",
       "kind": "implementation",
       "title": "Scrypt in Node.js",
-      "source": "src/accounts.ts:105",
+      "source": "src/accounts.ts:120",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
           "scrypt": "accounts.ScryptParameters",
+          "cost": "accounts.ScryptCost",
           "encodings": "std/system.NodeEncodings"
         },
         "body": {
@@ -359,15 +375,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: error (src/code/scrypt-passwords.ts:12, never the way at line 12)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "accounts.SecretsInMemory",
       "kind": "function",
       "title": "Secrets in memory",
-      "source": "src/accounts.ts:306",
+      "source": "src/accounts.ts:321",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -379,7 +393,7 @@
       "id": "accounts.SecretsInTheEnvironment",
       "kind": "implementation",
       "title": "Secrets in the environment",
-      "source": "src/accounts.ts:264",
+      "source": "src/accounts.ts:279",
       "fields": {
         "owner": "trame",
         "body": {
@@ -393,7 +407,7 @@
       "id": "accounts.SecretsKept",
       "kind": "port",
       "title": "The secrets a scenario gives",
-      "source": "src/accounts.ts:300",
+      "source": "src/accounts.ts:315",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -449,7 +463,7 @@
       "id": "accounts.SessionSettings",
       "kind": "port",
       "title": "How a product's sessions are",
-      "source": "src/accounts.ts:159",
+      "source": "src/accounts.ts:174",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -460,7 +474,7 @@
       "id": "accounts.SessionTokens",
       "kind": "port",
       "title": "The tokens of sessions",
-      "source": "src/accounts.ts:121",
+      "source": "src/accounts.ts:136",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -476,7 +490,7 @@
       "id": "accounts.TokenSize",
       "kind": "standard",
       "title": "A session's token",
-      "source": "src/accounts.ts:128",
+      "source": "src/accounts.ts:143",
       "fields": {
         "owner": "trame",
         "source": "OWASP Session Management Cheat Sheet (session ID entropy); RFC 4648, § 5 (base64url)",
@@ -1355,7 +1369,10 @@
           "http": "std/web.Http",
           "checks": "scenarios.AccessChecks"
         },
-        "body": "(function)"
+        "body": "(function)",
+        "values": [
+          1024
+        ]
       },
       "result": [
         {
@@ -1469,7 +1486,7 @@
       "id": "scenarios.CombinedDenyOverrides",
       "kind": "scenario",
       "title": "Deny overrides, played",
-      "source": "src/scenarios.ts:701",
+      "source": "src/scenarios.ts:704",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1492,7 +1509,7 @@
       "id": "scenarios.CombinedDenyUnlessPermit",
       "kind": "scenario",
       "title": "Deny unless permit, played",
-      "source": "src/scenarios.ts:773",
+      "source": "src/scenarios.ts:776",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1515,7 +1532,7 @@
       "id": "scenarios.CombinedFirstApplicable",
       "kind": "scenario",
       "title": "First applicable, played",
-      "source": "src/scenarios.ts:761",
+      "source": "src/scenarios.ts:764",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1538,7 +1555,7 @@
       "id": "scenarios.CombinedPermitOverrides",
       "kind": "scenario",
       "title": "Permit overrides, played",
-      "source": "src/scenarios.ts:749",
+      "source": "src/scenarios.ts:752",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1561,7 +1578,7 @@
       "id": "scenarios.CombinedPermitUnlessDeny",
       "kind": "scenario",
       "title": "Permit unless deny, played",
-      "source": "src/scenarios.ts:785",
+      "source": "src/scenarios.ts:788",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1584,7 +1601,7 @@
       "id": "scenarios.CombiningSamples",
       "kind": "decision",
       "title": "Decisions to combine",
-      "source": "src/scenarios.ts:681",
+      "source": "src/scenarios.ts:684",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1685,7 +1702,7 @@
       "id": "scenarios.DeniedUnlessPermitted",
       "kind": "environment",
       "title": "Deny unless permit",
-      "source": "src/scenarios.ts:726",
+      "source": "src/scenarios.ts:729",
       "fields": {
         "owner": "trame"
       },
@@ -1695,7 +1712,7 @@
       "id": "scenarios.DenyUnlessPermitPlayed",
       "kind": "binding",
       "title": "Deny unless permit, where it is played",
-      "source": "src/scenarios.ts:742",
+      "source": "src/scenarios.ts:745",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -1706,7 +1723,7 @@
       "id": "scenarios.EachAlgorithmPlayed",
       "kind": "adr",
       "title": "Every algorithm is played",
-      "source": "src/scenarios.ts:799",
+      "source": "src/scenarios.ts:802",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1722,7 +1739,7 @@
       "id": "scenarios.FirstApplicablePlayed",
       "kind": "binding",
       "title": "First applicable, where it is played",
-      "source": "src/scenarios.ts:740",
+      "source": "src/scenarios.ts:743",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -1733,7 +1750,7 @@
       "id": "scenarios.FirstOne",
       "kind": "environment",
       "title": "First applicable",
-      "source": "src/scenarios.ts:720",
+      "source": "src/scenarios.ts:723",
       "fields": {
         "owner": "trame"
       },
@@ -1743,7 +1760,7 @@
       "id": "scenarios.GuardsDecideTheCall",
       "kind": "scenario",
       "title": "Rules that guard a call",
-      "source": "src/scenarios.ts:548",
+      "source": "src/scenarios.ts:550",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1754,7 +1771,10 @@
           "http": "std/web.Http",
           "checks": "scenarios.AccessChecks"
         },
-        "body": "(function)"
+        "body": "(function)",
+        "values": [
+          1024
+        ]
       },
       "result": [
         {
@@ -1851,7 +1871,7 @@
       "id": "scenarios.ModelWithoutItsParts",
       "kind": "scenario",
       "title": "Relations of a model read from its JSON",
-      "source": "src/scenarios.ts:666",
+      "source": "src/scenarios.ts:669",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1874,7 +1894,7 @@
       "id": "scenarios.PermitFirst",
       "kind": "environment",
       "title": "Permit overrides",
-      "source": "src/scenarios.ts:714",
+      "source": "src/scenarios.ts:717",
       "fields": {
         "owner": "trame"
       },
@@ -1884,7 +1904,7 @@
       "id": "scenarios.PermitOverridesPlayed",
       "kind": "binding",
       "title": "Each algorithm where it is played",
-      "source": "src/scenarios.ts:738",
+      "source": "src/scenarios.ts:741",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -1895,7 +1915,7 @@
       "id": "scenarios.PermittedUnlessDenied",
       "kind": "environment",
       "title": "Permit unless deny",
-      "source": "src/scenarios.ts:732",
+      "source": "src/scenarios.ts:735",
       "fields": {
         "owner": "trame"
       },
@@ -1905,7 +1925,7 @@
       "id": "scenarios.PermitUnlessDenyPlayed",
       "kind": "binding",
       "title": "Permit unless deny, where it is played",
-      "source": "src/scenarios.ts:744",
+      "source": "src/scenarios.ts:747",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -1916,7 +1936,7 @@
       "id": "scenarios.PlayedAsAProductRuns",
       "kind": "adr",
       "title": "Played on what a product runs",
-      "source": "src/scenarios.ts:503",
+      "source": "src/scenarios.ts:504",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1954,7 +1974,7 @@
       "id": "scenarios.ProviderGivesThePersonAlone",
       "kind": "scenario",
       "title": "A provider identifies its people alone",
-      "source": "src/scenarios.ts:483",
+      "source": "src/scenarios.ts:484",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1979,7 +1999,7 @@
       "id": "scenarios.ProviderIdentifiesItsPeople",
       "kind": "scenario",
       "title": "A provider identifies its people",
-      "source": "src/scenarios.ts:448",
+      "source": "src/scenarios.ts:449",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2109,7 +2129,7 @@
       "id": "scenarios.RelationSamples",
       "kind": "decision",
       "title": "Relations of the scenarios",
-      "source": "src/scenarios.ts:584",
+      "source": "src/scenarios.ts:587",
       "fields": {
         "owner": "trame",
         "value": {
@@ -2242,7 +2262,7 @@
       "id": "scenarios.RelationsFollowTheModel",
       "kind": "scenario",
       "title": "Relations follow the model",
-      "source": "src/scenarios.ts:631",
+      "source": "src/scenarios.ts:634",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2285,7 +2305,7 @@
       "id": "scenarios.RootAccountPrepared",
       "kind": "scenario",
       "title": "The root account made at a deployment",
-      "source": "src/scenarios.ts:520",
+      "source": "src/scenarios.ts:521",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2297,7 +2317,10 @@
           "data": "scenarios.AccessData",
           "checks": "scenarios.AccessChecks"
         },
-        "body": "(function)"
+        "body": "(function)",
+        "values": [
+          1024
+        ]
       },
       "result": [
         {
@@ -2719,6 +2742,7 @@
           "accounts.RootMadeAtDeployment",
           "accounts.RootSettings",
           "accounts.RootStates",
+          "accounts.ScryptCost",
           "accounts.ScryptParameters",
           "accounts.ScryptPasswords",
           "accounts.SecretsInMemory",
@@ -2989,7 +3013,7 @@
       },
       "result": {
         "path": "src",
-        "code": "69b1c6f8"
+        "code": "2b716ed3"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -3327,6 +3351,11 @@
     {
       "from": "accounts.ScryptPasswords",
       "to": "accounts.ScryptParameters",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.ScryptPasswords",
+      "to": "accounts.ScryptCost",
       "kind": "deps"
     },
     {
@@ -3821,6 +3850,11 @@
     },
     {
       "from": "scenarios.AccountsIdentifyTheirPeople",
+      "to": "accounts.ScryptCost",
+      "kind": "gives"
+    },
+    {
+      "from": "scenarios.AccountsIdentifyTheirPeople",
       "to": "accounts.Accounts",
       "kind": "deps"
     },
@@ -4163,6 +4197,11 @@
       "from": "scenarios.GuardsDecideTheCall",
       "to": "scenarios.Test",
       "kind": "env"
+    },
+    {
+      "from": "scenarios.GuardsDecideTheCall",
+      "to": "accounts.ScryptCost",
+      "kind": "gives"
     },
     {
       "from": "scenarios.GuardsDecideTheCall",
@@ -4658,6 +4697,11 @@
       "from": "scenarios.RootAccountPrepared",
       "to": "scenarios.Test",
       "kind": "env"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "accounts.ScryptCost",
+      "kind": "gives"
     },
     {
       "from": "scenarios.RootAccountPrepared",
@@ -5202,5 +5246,11 @@
     }
   ],
   "resolutions": [],
-  "diagnostics": []
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "where": "evidence",
+      "what": "8 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
+    }
+  ]
 }

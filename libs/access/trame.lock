@@ -6,6 +6,10 @@
       "consequences": "9727b331",
       "rejected": "476bd0c0"
     },
+    "accounts.ScryptCost": {
+      "statement": "f637b6bd",
+      "rejected": "426f7fcf"
+    },
     "accounts.ScryptParameters": {
       "statement": "e7c8968e",
       "constants": "d8a8d890",

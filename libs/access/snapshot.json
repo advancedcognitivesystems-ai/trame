@@ -234,6 +234,19 @@
       }
     },
     {
+      "id": "accounts.ScryptCost",
+      "kind": "decision",
+      "title": "The cost scrypt hashes with",
+      "fields": {
+        "owner": "trame",
+        "value": 131072,
+        "rejected": {
+          "Below OWASP's minimum": "a password kept would be cheaper to guess than OWASP's Password Storage Cheat Sheet allows",
+          "The cost fixed with the standard": "a product could not raise it, and every scenario that makes an account hashed for a third of a second: 165 times in a build of Trame, 46 seconds"
+        }
+      }
+    },
+    {
       "id": "accounts.ScryptParameters",
       "kind": "standard",
       "title": "Scrypt, as OWASP says",
@@ -286,6 +299,7 @@
         "owner": "trame",
         "deps": {
           "scrypt": "accounts.ScryptParameters",
+          "cost": "accounts.ScryptCost",
           "encodings": "std/system.NodeEncodings"
         },
         "body": {
@@ -1142,7 +1156,10 @@
           "http": "std/web.Http",
           "checks": "scenarios.AccessChecks"
         },
-        "body": "(function)"
+        "body": "(function)",
+        "values": [
+          1024
+        ]
       }
     },
     {
@@ -1433,7 +1450,10 @@
           "http": "std/web.Http",
           "checks": "scenarios.AccessChecks"
         },
-        "body": "(function)"
+        "body": "(function)",
+        "values": [
+          1024
+        ]
       }
     },
     {
@@ -1860,7 +1880,10 @@
           "data": "scenarios.AccessData",
           "checks": "scenarios.AccessChecks"
         },
-        "body": "(function)"
+        "body": "(function)",
+        "values": [
+          1024
+        ]
       }
     },
     {
@@ -2507,6 +2530,11 @@
       "kind": "deps"
     },
     {
+      "from": "accounts.ScryptPasswords",
+      "to": "accounts.ScryptCost",
+      "kind": "deps"
+    },
+    {
       "from": "accounts.SecretsInMemory",
       "to": "product.CallersKnown",
       "kind": "serves"
@@ -2938,6 +2966,11 @@
     },
     {
       "from": "scenarios.AccountsIdentifyTheirPeople",
+      "to": "accounts.ScryptCost",
+      "kind": "gives"
+    },
+    {
+      "from": "scenarios.AccountsIdentifyTheirPeople",
       "to": "accounts.Accounts",
       "kind": "deps"
     },
@@ -3225,6 +3258,11 @@
       "from": "scenarios.GuardsDecideTheCall",
       "to": "scenarios.Test",
       "kind": "env"
+    },
+    {
+      "from": "scenarios.GuardsDecideTheCall",
+      "to": "accounts.ScryptCost",
+      "kind": "gives"
     },
     {
       "from": "scenarios.GuardsDecideTheCall",
@@ -3635,6 +3673,11 @@
       "from": "scenarios.RootAccountPrepared",
       "to": "scenarios.Test",
       "kind": "env"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "accounts.ScryptCost",
+      "kind": "gives"
     },
     {
       "from": "scenarios.RootAccountPrepared",

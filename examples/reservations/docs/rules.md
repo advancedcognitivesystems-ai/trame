@@ -74,6 +74,8 @@ The reservation named by the request costs more than the limit of who calls, or 
 
 - Rule: 1
 
+The scenarios run 1 of the 1 branch they measure each way.
+
 - Owner: karim
 - Parameters: `reservations` ← [Reservation reading](architecture.md#ReservationReading) · `words` ← [The words of who calls](#CallerWords) · `values` ← [Types of values](../../../std/docs/algebra.md#ValueTypes)
 - Body: inline, in the declaration
@@ -96,6 +98,8 @@ Who calls carries the limit the operators set them, when they have one.
 
 - Data: 2
 
+The scenarios run 2 of the 2 branches they measure each way.
+
 - Owner: karim
 - Parameters: `records` ← [Records](../../../libs/data/docs/records.md#Records) · `limits` ← [A support agent's limit](data.md#AgentLimit) · `words` ← [The words of who calls](#CallerWords)
 - Body: inline, in the declaration
@@ -116,6 +120,8 @@ The caller manages the station the reservation named by the request is at.
 1 branch:
 
 - Data: 1
+
+The scenarios run 1 of the 1 branch they measure each way.
 
 - Owner: karim
 - Parameters: `relations` ← [Relations](../../../libs/access/docs/relations.md#Relations) · `words` ← [The words of the relations](#ModelWords) · `notation` ← [Zanzibar's notation](../../../libs/access/docs/relations.md#Zanzibar)
@@ -138,6 +144,8 @@ The reservation named by the request starts after the moment it is.
 1 branch:
 
 - Data: 1
+
+The scenarios run 1 of the 1 branch they measure each way.
 
 - Owner: karim
 - Parameters: `reservations` ← [Reservation reading](architecture.md#ReservationReading) · `clock` ← [Clock](architecture.md#Clock)

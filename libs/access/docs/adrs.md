@@ -22,7 +22,7 @@
 
 ### The root account is made at a deployment
 
-`RootMadeAtDeployment` · `src/accounts.ts:330` · status: **held** · published
+`RootMadeAtDeployment` · `src/accounts.ts:345` · status: **held** · published
 
 A product's first administrator is the person it decides, made by its deployment with a password given as a secret.
 
@@ -136,7 +136,7 @@ Consequences: A product decides its model in OpenFGA's JSON (schema 1.1) and ans
 
 ### Played on what a product runs
 
-`PlayedAsAProductRuns` · `src/scenarios.ts:503` · status: **held** · published
+`PlayedAsAProductRuns` · `src/scenarios.ts:504` · status: **held** · published
 
 The library's scenarios play the accounts and the provider on Node.js's hashing, tokens and signatures: only the database, the clock, the caller and the provider's keys are in memory.
 
@@ -156,7 +156,7 @@ Consequences: The scenarios run the real hashing, tokens and signatures; a provi
 
 ### Every algorithm is played
 
-`EachAlgorithmPlayed` · `src/scenarios.ts:799` · status: **held** · published
+`EachAlgorithmPlayed` · `src/scenarios.ts:802` · status: **held** · published
 
 Each strategy of Combining runs where a binding of the library's own chooses it: a product that chooses one reads it through its port, as these scenarios do.
 

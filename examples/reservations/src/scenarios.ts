@@ -2,7 +2,7 @@
 
 import { Time } from "#std/measures"
 import { decision } from "#trame/kinds/decision"
-import { scenario } from "#trame/kinds/scenario"
+import { scenario, decides } from "#trame/kinds/scenario"
 import { FreeCancellationPeriod, Refund } from "./cancellation"
 import { PaymentLog, Payment } from "./architecture"
 import { Test, TestInstant, ReservationRecords, CancellationRecords, SimulatedPayment, StoppedClock, CancelledStatus } from "./infra"
@@ -25,7 +25,7 @@ import { GrantRole, Relate, SetLimit, PrepareRoot, FirstAdministrator, OurRoot }
 import { Drivers, SupportAgents, StationManagers, Administrators, PeopleSignedIn } from "./access"
 import { CallerAdmission, AdmittedByRoles } from "#access/admission"
 import { SubjectAttributes } from "#access/attributes"
-import { AccountsAsRecords, BySession, ScryptPasswords, RandomTokens, RootAccount, SecretsKept, SecretsInMemory } from "#access/accounts"
+import { AccountsAsRecords, BySession, ScryptPasswords, ScryptCost, RandomTokens, RootAccount, SecretsKept, SecretsInMemory } from "#access/accounts"
 import { BearerToken } from "#access/identification"
 import { CallerInMemory } from "#std/access"
 import { OurSessions } from "./infra"
@@ -172,6 +172,7 @@ export const SignedInDrivers = scenario({
     OurSessions,
   ],
   env: Test,
+  given: [decides(ScryptCost, 1024)],
   deps: {
     signUp: SignUp, signIn: SignIn, read: ReadReservation, readAny: ReadAnyReservation, grant: GrantRole, admission: CallerAdmission, drivers: Drivers,
     support: SupportAgents, kept: KeptReservation, given: ScenarioAccounts, http: Http, says: AccessChecks, refusals: RefusalChecks,
@@ -240,6 +241,7 @@ export const GuardedByRules = scenario({
     RelationsHere, DenyOverrides, OurModel,
   ],
   env: Test,
+  given: [decides(ScryptCost, 1024)],
   deps: {
     signUp: SignUp, signIn: SignIn, grant: GrantRole, relate: Relate, admission: CallerAdmission, managers: StationManagers, support: SupportAgents,
     readAtStation: ReadStationReservation, cancelFor: CancelForADriver, managerOf: ManagerOfItsStation, notStarted: NotStartedYet, ultra: OnAnUltraCharger,
@@ -308,6 +310,7 @@ export const AdministeredThroughTheApi = scenario({
   owner: "karim",
   verifies: [PrepareRoot, OurRoot, RootAccount, SecretsInMemory, GrantByAnAdministrator, ChangePassword],
   env: Test,
+  given: [decides(ScryptCost, 1024)],
   deps: {
     prepare: PrepareRoot, secrets: SecretsKept, first: FirstAdministrator, sample: ScenarioRoot, accounts: ScenarioAccounts, signUp: SignUp, signIn: SignIn,
     grant: GrantByAnAdministrator, change: ChangePassword, admission: CallerAdmission, administrators: Administrators, signedIn: PeopleSignedIn,

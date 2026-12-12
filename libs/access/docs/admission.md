@@ -175,8 +175,6 @@ The caller identified and given their attributes (since access 0.3.0), then the 
 - Data: 7
 - Answer: 2
 
-The scenarios run 9 of the 9 branches they measure each way.
-
 - Owner: trame
 - Parameters: `identification` ← [Who calls](identification.md#Identification) · `attributes` ← [The attributes of who calls](attributes.md#SubjectAttributes) · `scope` ← [Who calls](../.trame/std/docs/access.md#TheCaller) · `combining` ← [How rules combine](combining.md#Combining) · `xacml` ← [XACML 3.0](combining.md#Xacml) · `http` ← [HTTP](../.trame/std/docs/web.md#Http) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `say` ← [What the admission says](words.md#AccessWords)
 - Body: inline, in the declaration
