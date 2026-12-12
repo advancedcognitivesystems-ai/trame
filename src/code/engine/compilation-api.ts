@@ -3,7 +3,7 @@
 // and the standard composition of a node's card from what its kind renders.
 
 import { BlockType, ChangeWay, ClaimOutcome, ClaimSide, DateRole, Direction, FieldType, JsonMark, Nature, OPEN_KEY, Origin, ResolutionOutcome, RuleState, Severity, Stage, Validity, ValueType, ViewName, ViewScope, doc,
-  KindName, AdrEdge, CheckEdge, CheckField, ReviewEdge, RoleField, ActorField, ActorEdge,
+  KindName, AdrEdge, CheckEdge, CheckField, ReviewEdge, RoleField, ActorField, ActorEdge, isOwnCode,
 } from "../../../trame/kernel"
 import type {
   ProvidedBy, AnyKind, AnyNode, Json, Block, Card, ClaimInfo, Compilation, DateInfo, Fact, FigureEdge, FigureNode, Inline, Issue,
@@ -246,10 +246,16 @@ const body = (deps: Deps) => {
           if (f.type === FieldType.constants) continue // said in the body of the card, as a table
           if (f.type === FieldType.deps) {
             const mine = v.dependencies.filter((d) => d.stage === (f.stage ?? Stage.execution))
-            if (mine.length) {
+            // A parameter that receives its own code (since g169): no node gives it.
+            const own = raw && values.isObject(raw) ? Object.entries(raw as Record<string, unknown>).filter(([, x]) => isOwnCode(x)).map(([name]) => name) : []
+            const given = [
+              ...mine.map((d): Inline[] => [doc.ident(d.name), givenBy, doc.ref(d.node)]),
+              ...own.map((name): Inline[] => [doc.ident(name), givenBy, messages.ownCode()]),
+            ]
+            if (given.length) {
               facts.push({
                 label: f.label ?? messages.parametersLabel(),
-                value: mine.flatMap((d, i): Inline[] => [...(i ? [parts] : []), doc.ident(d.name), givenBy, doc.ref(d.node)]),
+                value: given.flatMap((x, i): Inline[] => [...(i ? [parts] : []), ...x]),
               })
             }
             continue

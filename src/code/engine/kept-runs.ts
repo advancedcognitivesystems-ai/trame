@@ -4,6 +4,7 @@
 // ran already tells apart, and what the project writes itself). Where they are kept is another port: in the process, or
 // on disk beyond it.
 
+import { processWide } from "../../../trame/kernel"
 import type { ProvidedBy } from "../../../trame/kernel"
 import type { FileReading, Hashing, KeptRuns, Paths, RunStore } from "../../architecture"
 import type { Sha256 } from "#std/algorithms"
@@ -28,9 +29,10 @@ const body = (deps: Deps): KeptRuns => {
 
   /**
    * The digest of each file read, with its size and the time it was changed when the file system says them: read and
-   * hashed again only once one of them changed (a file system that does not say them, in memory, is read each time).
+   * hashed again only once one of them changed (a file written in memory, which says neither, is read each time). Known
+   * to the whole process (since g169): every compilation a scenario makes reads the same files of the disk.
    */
-  const digests = new Map<string, { size: number; changed: number; digest: string }>()
+  const digests = processWide(deps.sha256.algorithm, () => new Map<string, { size: number; changed: number; digest: string }>())
   const digestOf = (file: string): string => {
     const { size, mtimeMs: changed } = statSync(file) as { size?: number; mtimeMs?: number }
     const known = digests.get(file)

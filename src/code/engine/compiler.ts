@@ -16,7 +16,7 @@ import type { Edge, GraphImpl, GraphState } from "./graph"
 import type { Api as WiringApi } from "./wiring"
 import type { Api as CyclesApi } from "./cycles"
 import type { Api as DriversApi, LiteralFound, LiteralSource } from "../languages/drivers"
-import { BranchClass, BranchRun, EvidenceSource, ParameterRead, AnyTarget, ArtifactField, ChangeWay, DeclarationPart, DeliveryField, EdgeMode, EdgeName, FieldType, KindHook, KindName, Moment, Origin, PackageField, PublicationState, QuantityEdge, QuantityField, ResolutionKind, ResolutionOutcome, Severity, Stage, HoleCode, JudgmentPort, PublishedFamily, ObligationField, WriterArgument, ArtifactEdge, EnvironmentField, BindingEdge, ActorField, BodyCheck, CheckAnswer, LanguageField, DecisionField } from "../../../trame/kernel"
+import { BranchClass, BranchRun, EvidenceSource, ParameterRead, AnyTarget, ArtifactField, ChangeWay, DeclarationPart, DeliveryField, EdgeMode, EdgeName, FieldType, KindHook, KindName, Moment, Origin, PackageField, PublicationState, QuantityEdge, QuantityField, ResolutionKind, ResolutionOutcome, Severity, Stage, HoleCode, JudgmentPort, PublishedFamily, ObligationField, WriterArgument, ArtifactEdge, EnvironmentField, BindingEdge, ActorField, BodyCheck, CheckAnswer, LanguageField, DecisionField, isOwnCode } from "../../../trame/kernel"
 import type { AnyNode, AnyKind, BranchRan, Constant, Evidence, HoleSpec, LanguageDescription, MeasuredBranch, MeasuredNode, Noun, PartPublication, ProvidedBy, Reach, Resolution, StaticInfo, View } from "../../../trame/kernel"
 import type { Driver } from "../languages/drivers"
 import type { AnalysesOfTheEngine, AnsweredByQueries, Captures } from "../../syntax"
@@ -208,6 +208,8 @@ export interface Loaded {
   parts: Map<AnyNode, readonly FrozenPart[]>
   /** The fingerprint of the kinds and views the project writes itself, inside its root (since g105). */
   languageCode: string
+  /** The fingerprint of the prelude its kinds run on (since g169): part of a body's own code. */
+  preludeCode: string
 }
 
 export interface Deps {
@@ -479,6 +481,7 @@ const body = (deps: Deps) => {
       literals: readLiterals(root, bodies, infos),
       language: readLanguage(root, new Set([...bodies.values()].flatMap((b) => b.sources.map((x) => x.file)))),
       languageCode: deps.fingerprints.of(ownLanguage(root).map((file) => [relative(root, file), String(readFileSync(file, encodings.utf8))])),
+      preludeCode: deps.fingerprints.of(dirs.kinds.flatMap((k) => tsFiles(join(dirname(k), deps.layout.prelude))).map((file) => String(readFileSync(file, encodings.utf8)))),
     }
   }
 
@@ -752,6 +755,8 @@ const body = (deps: Deps) => {
           const v = data[k]
           if (!v || !values.isObject(v)) continue
           for (const [param, t] of Object.entries(v as Record<string, unknown>)) {
+            // Its own code (since g169): the wiring gives it, no node does.
+            if (isOwnCode(t)) continue
             if (!isNode(t)) {
               if (check) error(n, HoleCode.dependencyNotANode, messages.parameterNotANode(param))
               continue
@@ -1066,6 +1071,7 @@ const body = (deps: Deps) => {
       evidence: given, installed: l.installed, versions: l.versions, libraries: new Map(l.libraries.map((lib) => [lib.name, lib.version])), code: l.code,
       publication,
       languageCode: l.languageCode,
+      preludeCode: l.preludeCode,
       engine: l.engine,
       branches: classedBranches,
       coverage,

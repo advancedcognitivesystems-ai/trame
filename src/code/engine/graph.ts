@@ -64,6 +64,8 @@ export interface GraphState {
   code?: Map<AnyNode, string>
   /** The fingerprint of the kinds and views the project writes itself (since g105). */
   languageCode?: string
+  /** The fingerprint of the prelude the kinds run on (since g169): part of a body's own code. */
+  preludeCode?: string
   /** Where the frozen parts of each node of the project stand against trame.lock (since g108). */
   publication?: Map<AnyNode, readonly PartPublication[]>
   /** The fingerprint of the engine the project pins, when its generation records it. */

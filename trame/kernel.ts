@@ -219,6 +219,20 @@ export type Realizes<T> = { readonly [REALIZES]?: T }
 export type RealizedBy<N> = N extends { readonly [REALIZES]?: infer T } ? (unknown extends T ? ProvidedBy<N> : T) : ProvidedBy<N>
 /** The parameters of a body: each dependency replaced by what it gives. */
 export type Provided<D> = { [K in keyof D]: ProvidedBy<D[K]> }
+
+declare const OWN_CODE: unique symbol
+/** What {@link OwnCode} is among the dependencies: a body receives a text in its place. */
+export type OwnCodeMark = AnyNode & Provides<string> & { readonly [OWN_CODE]?: true }
+/**
+ * Its own code (since g169): named among a body's dependencies (`deps: { code: OwnCode }`), the engine gives the body
+ * the fingerprint of the code that runs when the node is wired: its own and that of all it wires, as written and as the
+ * amendments in force make it, the values a run decides for itself, the language and the prelude. What a body keeps
+ * beyond its process it keeps under it: once that code changes, nothing kept before is given back; while it does not,
+ * another process, another build or the next generation finds it.
+ */
+export const OwnCode = Object.freeze({}) as unknown as OwnCodeMark
+/** Is this the dependency on its own code? */
+export const isOwnCode = (v: unknown): v is OwnCodeMark => v === OwnCode
 /** The type of a body written in a file, deduced from the node that declares it. */
 export type BodyOf<N> = N extends HasDeps<infer D> & Provides<infer T> ? (deps: Provided<D>) => T | Promise<T> : never
 /** A signature declared without an inline body (for a body in a file). */

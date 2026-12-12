@@ -4,7 +4,7 @@
 
 import type { Layout, Paths, Prelude } from "../../architecture"
 import type { FileBody } from "#trame/internal"
-import { FieldType, Stage, WireMode, isConstant } from "../../../trame/kernel"
+import { EdgeName, FieldType, Stage, WireMode, isConstant, isOwnCode } from "../../../trame/kernel"
 import type { AnyNode, ProvidedBy, View, WireContext } from "../../../trame/kernel"
 import type { CompilerMessages } from "../../messages"
 import type { Sequences, Texts, ValueTypes } from "#std/algebra"
@@ -12,6 +12,7 @@ import type { GraphImpl } from "./graph"
 import type { Api as DriversApi } from "../languages/drivers"
 import type { StepNames } from "../../conventions"
 import type { ReferenceSyntax } from "#std/engine"
+import type { Fingerprints } from "../../engine"
 
 export interface WireHost {
   graph: GraphImpl
@@ -39,6 +40,8 @@ export interface Plan {
   steps: Step[]
   names: Map<AnyNode, string>
   errors: string[]
+  /** The values a session decides for itself (a scenario's, since g164): part of the own code of what reads them. */
+  given?: ReadonlyMap<AnyNode, unknown>
 }
 
 export interface Deps {
@@ -53,6 +56,7 @@ export interface Deps {
   sequences: ProvidedBy<typeof Sequences>
   texts: ProvidedBy<typeof Texts>
   messages: ProvidedBy<typeof CompilerMessages>
+  fingerprints: ProvidedBy<typeof Fingerprints>
 }
 
 const body = (deps: Deps) => {
@@ -75,6 +79,13 @@ const body = (deps: Deps) => {
     const k = fieldOf(n, FieldType.deps, stage)
     const v = k ? meta(n).data[k] : undefined
     return v && values.isObject(v) ? Object.entries(v as Record<string, unknown>).flatMap(([name, x]): [string, AnyNode][] => (isNode(x) ? [[name, x]] : [])) : []
+  }
+
+  /** The parameters by which a node asks for its own code (since g169). */
+  function ownCodeOf(n: AnyNode, stage: Stage = Stage.execution): string[] {
+    const k = fieldOf(n, FieldType.deps, stage)
+    const v = k ? meta(n).data[k] : undefined
+    return v && values.isObject(v) ? Object.entries(v as Record<string, unknown>).filter(([, x]) => isOwnCode(x)).map(([name]) => name) : []
   }
 
   /** The values of the constants a node declares, by name. */
@@ -196,7 +207,11 @@ const body = (deps: Deps) => {
             if (name) deps.push({ param, name, members })
           }
           const name = varName(n, taken)
-          p.steps.push({ name, node: n, how: WireMode.body, deps, constants: constantsOf(n), via })
+          // Its own code (since g169), a text each parameter that asks for it receives.
+          const own = ownCodeOf(n)
+          const code = own.length ? ownCode(host, p, n, deps) : undefined
+          const constants = { ...constantsOf(n), ...(code === undefined ? {} : Object.fromEntries(own.map((param) => [param, code]))) }
+          p.steps.push({ name, node: n, how: WireMode.body, deps, constants, via })
           p.names.set(n, name)
           return name
         }
@@ -214,6 +229,35 @@ const body = (deps: Deps) => {
     }
     for (const e of entries) visit(e, [])
     return p
+  }
+
+  /**
+   * A node's own code (since g169): the code of what runs when it is wired (itself, each step its dependencies wire and
+   * what their code uses, as far as it goes), as written and as the amendments in force make it, with the values the
+   * session decides for itself, the language and the prelude.
+   */
+  function ownCode(host: WireHost, p: Plan, n: AnyNode, direct: Step["deps"]): string {
+    const g = host.graph
+    const byName = new Map(p.steps.map((s) => [s.name, s]))
+    const runs = new Set<AnyNode>([n])
+    const pending = direct.flatMap((d) => byName.get(d.name) ?? [])
+    for (let s = pending.pop(); s !== undefined; s = pending.pop()) {
+      if (runs.has(s.node)) continue
+      runs.add(s.node)
+      pending.push(...s.deps.flatMap((d) => byName.get(d.name) ?? []))
+    }
+    const used = [...runs]
+    for (let v = used.pop(); v !== undefined; v = used.pop()) {
+      for (const u of g.from(g.view(v)).out(EdgeName.uses).nodes()) {
+        if (runs.has(u.node)) continue
+        runs.add(u.node)
+        used.push(u.node)
+      }
+    }
+    const views = [...runs].map((x) => g.view(x))
+    const amended = views.flatMap((v) => v.amendedBy.map((a) => a.by))
+    const given = [...runs].filter((x) => p.given?.has(x)).map((x) => [refOf(x), p.given?.get(x)])
+    return deps.fingerprints.of([g.code?.([...views, ...amended], true), g.state.preludeCode, given])
   }
 
   /** Loads a body: an inline function, or a file through the driver of its language. */
@@ -297,6 +341,7 @@ const body = (deps: Deps) => {
   ): Promise<Record<string, unknown>> {
     const session = new Session(host, env)
     for (const x of given) session.values.set(x.node, x.value)
+    session.plan.given = new Map(given.map((x) => [x.node, x.value]))
     const out: Record<string, unknown> = {}
     for (const d of deps) out[d.name] = await session.wire(d.node)
     return out
@@ -304,7 +349,7 @@ const body = (deps: Deps) => {
 
   const refName = (n: AnyNode) => refOf(n)
 
-  return { depsOf, constantsOf, bodyOf, bodyPath, bodyAmendments, plan, loadBody, Session, wireDeps, refName }
+  return { depsOf, ownCodeOf, constantsOf, bodyOf, bodyPath, bodyAmendments, plan, loadBody, Session, wireDeps, refName }
 }
 
 export type Api = ReturnType<typeof body>

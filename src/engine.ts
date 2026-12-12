@@ -220,7 +220,7 @@ export const StaticAnalysis = fn({
 export const Wiring = fn({
   owner: "trame",
   serves: [ExecutableSpecification],
-  deps: { steps: StepNames, references: ReferenceSyntax, values: ValueTypes, layout: Layout, paths: Paths, prelude: Prelude, drivers: Drivers, sequences: Sequences, texts: Texts, messages: CompilerMessages },
+  deps: { steps: StepNames, references: ReferenceSyntax, values: ValueTypes, layout: Layout, paths: Paths, prelude: Prelude, drivers: Drivers, sequences: Sequences, texts: Texts, messages: CompilerMessages, fingerprints: Fingerprints },
   body: code.file<typeof import("./code/engine/wiring").default>("./code/engine/wiring.ts"),
 })
 
