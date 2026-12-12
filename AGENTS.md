@@ -384,7 +384,10 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   only with its new source; code in the code. Never edit a decided value in place: amend it. A value nobody decided
   (`TODO`) that was published is decided by an amendment too, dated the day it is decided. An amendment of a body
   (`body: (previous) => (deps) => …`) is composed with it wherever it runs: wired, and in a program assembled while it
-  is in force (g105); a body is amended in the code, never from the page or the line.
+  is in force (g105); a body is amended in the code, never from the page or the line. A part nothing reads any more is
+  taken out by a removal (g166, kind `removal`, ADR `RemovedByARemoval`): `removal(Target, "value.pullRequest.merge", {
+  owner, why, from, until })` claims the part at its path, and the engine takes it out of the value (the key gone) while
+  it is in force; the target's owner approves it, as an amendment. A whole node leaves by a repeal, never a removal.
 - **A publication freezes what people decide** (D1, g108). `trame publish` freezes in `trame.lock`, part by part, what
   each declaration's kind says people decide: its fields chosen or cited, and what is *stated* (the title and
   description of a goal, an ADR, an assumption, a decision, a requirement; an ADR's reasons; an amendment, a repeal, an

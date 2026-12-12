@@ -1236,7 +1236,9 @@ declaration says people decide: its values chosen or cited, and what is stated (
 ADR, an assumption, a decision or a requirement, an ADR's reasons; an amendment, a repeal or an approval whole). A
 requirement freezes its rule, its constants and its examples; a catalog its words; a dataset its rows. Code stays free,
 held by what verifies it. A frozen part changed is an error that says how it changes: an amendment for a value (in the
-code for a body, composed with the one in force), a new node that repeals it for a statement. A declaration published
+code for a body, composed with the one in force), a new node that repeals it for a statement, a removal for a part
+nothing reads any more (g166: `removal(Target, "value.path", { owner, why })` takes the key out of the value while it is
+in force, approved by the target's owner). A declaration published
 whose form changes, not its meaning (a statement reworded, a fee typed `Percent` that becomes a `Share`, a declaration
 published before its parts were), is published again by `trame publish --migrate "why"`, which records when, why and
 which in the lock; a migration never publishes a value again. A project says it publishes by applying std's family
