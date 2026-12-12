@@ -1,5 +1,63 @@
 # Overlaps
 
-*The values claimed by several nodes on 30 October 2026, and how each overlap was settled.*
+*The values claimed by several nodes on 12 December 2026, and how each overlap was settled.*
 
-There is no overlap on 30 October 2026: no value is claimed by two nodes at once.
+## How the repository merges into main · value.checks
+
+```mermaid
+flowchart TB
+  n0["How the repository merges into main<br/><small>Decision</small>"]:::neutral
+  n1["C7: libs/access is a project of the repository; its check is required on each pull request<br/><small>Amendment</small>"]:::neutral
+  n2["C4: libs/signatures is a project of the repository; its check is required on each pull request<br/><small>Amendment</small>"]:::neutral
+  n1 -->|Claims| n0
+  n2 ==>|Claims| n0
+  n1 -.-|Overlaps| n2
+  classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
+  classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
+  classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
+  classDef unknown fill:#e9edf0,stroke:#65707c,color:#17202a
+  classDef neutral fill:#ffffff,stroke:#5a6672,color:#17202a
+  style n1,n2 stroke-dasharray:4 3
+```
+
+> Overlap on `value.checks` of [How the repository merges into main](sdlc.md#MainBranch), between [C7: libs/access is a project of the repository; its check is required on each pull request](sdlc.md#MainBranchAmendment2) and [C4: libs/signatures is a project of the repository; its check is required on each pull request](sdlc.md#MainBranchAmendment3): [C4: libs/signatures is a project of the repository; its check is required on each pull request](sdlc.md#MainBranchAmendment3) prevails ("C4: libs/signatures is a project of the repository; its check is required on each pull request" replaces "C7: libs/access is a project of the repository; its check is required on each pull request").
+
+## The repository's projects · value
+
+```mermaid
+flowchart TB
+  n0["The repository's projects<br/><small>Decision</small>"]:::neutral
+  n1["C7: libs/access is a project of the repository, carried after the libraries it imports<br/><small>Amendment</small>"]:::neutral
+  n2["C4: libs/signatures is a project of the repository, carried after the libraries it imports<br/><small>Amendment</small>"]:::neutral
+  n1 -->|Claims| n0
+  n2 ==>|Claims| n0
+  n1 -.-|Overlaps| n2
+  classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
+  classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
+  classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
+  classDef unknown fill:#e9edf0,stroke:#65707c,color:#17202a
+  classDef neutral fill:#ffffff,stroke:#5a6672,color:#17202a
+  style n1,n2 stroke-dasharray:4 3
+```
+
+> Overlap on `value` of [The repository's projects](sdlc.md#RepositoryProjects), between [C7: libs/access is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment) and [C4: libs/signatures is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment2): [C4: libs/signatures is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment2) prevails ("C4: libs/signatures is a project of the repository, carried after the libraries it imports" replaces "C7: libs/access is a project of the repository, carried after the libraries it imports").
+
+## When the site is made on GitHub · value.alsoInstalls
+
+```mermaid
+flowchart TB
+  n0["When the site is made on GitHub<br/><small>Decision</small>"]:::neutral
+  n1["C7: libs/access is a project of the repository, whose graph the site exports<br/><small>Amendment</small>"]:::neutral
+  n2["C4: libs/signatures is a project of the repository, whose graph the site exports<br/><small>Amendment</small>"]:::neutral
+  n1 -->|Claims| n0
+  n2 ==>|Claims| n0
+  n1 -.-|Overlaps| n2
+  classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
+  classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
+  classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
+  classDef unknown fill:#e9edf0,stroke:#65707c,color:#17202a
+  classDef neutral fill:#ffffff,stroke:#5a6672,color:#17202a
+  style n1,n2 stroke-dasharray:4 3
+```
+
+> Overlap on `value.alsoInstalls` of [When the site is made on GitHub](sdlc.md#SiteOnGitHub), between [C7: libs/access is a project of the repository, whose graph the site exports](sdlc.md#SiteOnGitHubAmendment) and [C4: libs/signatures is a project of the repository, whose graph the site exports](sdlc.md#SiteOnGitHubAmendment2): [C4: libs/signatures is a project of the repository, whose graph the site exports](sdlc.md#SiteOnGitHubAmendment2) prevails ("C4: libs/signatures is a project of the repository, whose graph the site exports" replaces "C7: libs/access is a project of the repository, whose graph the site exports").
