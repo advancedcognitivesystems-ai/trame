@@ -2498,3 +2498,18 @@ export const G167 = release({
   differences: "differences.diff",
   assembledBy: G166,
 })
+
+/**
+ * Generation 168
+ */
+export const G168 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g168",
+  date: "2026-12-12",
+  what: "The graph's queries share their methods and sort each list once; the nodes indexed by kind and by name",
+  fingerprint: "32529169ceacae98",
+  language: "shared",
+  archive: "82d7842610313078",
+  assembledBy: G167,
+})

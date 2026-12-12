@@ -1602,6 +1602,27 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 166](#G166)
+- Assembled: [Generation 168](#G168)
+
+<a id="G168"></a>
+
+### Generation 168
+
+`G168` · `src/releases.ts:2505`
+
+The graph's queries share their methods and sort each list once; the nodes indexed by kind and by name
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 167](#G167).
+
+- Version: `g168`
+- Released on: 12 December 2026
+- Fingerprint: `32529169ceacae98`
+- Language: the repository's, shared
+- Language archived: `82d7842610313078`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 167](#G167)
 
 <a id="G17"></a>
 
