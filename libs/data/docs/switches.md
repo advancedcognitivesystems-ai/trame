@@ -2,13 +2,13 @@
 
 *Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 12 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **82 branches in 9 bodies; 0 strategies hidden**
+> **85 branches in 10 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
 | Rule | A decided value against what the body receives or is answered: a rule of the product | 10 |
-| Data | What the body receives, or what a port answers with it: the product's data | 67 |
+| Data | What the body receives, or what a port answers with it: the product's data | 70 |
 | Decided | A decided value alone: a flag, a threshold | 0 |
 | Answer | What a port answers alone, or a failure caught | 3 |
 | Own workings | Nothing the graph passes: the body's constants and its own values | 2 |
@@ -48,6 +48,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Records in SQL](records.md#RecordsInSql) | 32 | 32 |
 | [The records its entity starts with](records.md#SeedOfTheEntity) | 1 | 1 |
 | [SQLite's tables](records.md#SqliteTables) | 6 | 6 |
+| [Column definition](sql.md#ColumnDefinition) | 3 | 0 |
 
 <a id="answer"></a>
 

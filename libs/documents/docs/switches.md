@@ -2,13 +2,13 @@
 
 *Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 12 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **419 branches in 14 bodies; 0 strategies hidden**
+> **433 branches in 23 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
 | Rule | A decided value against what the body receives or is answered: a rule of the product | 17 |
-| Data | What the body receives, or what a port answers with it: the product's data | 300 |
+| Data | What the body receives, or what a port answers with it: the product's data | 314 |
 | Decided | A decided value alone: a flag, a threshold | 7 |
 | Answer | What a port answers alone, or a failure caught | 3 |
 | Own workings | Nothing the graph passes: the body's constants and its own values | 92 |
@@ -49,8 +49,15 @@ What the body receives, or what a port answers with it: the product's data
 |---|---|---|
 | [Explorer of a graph](browser.md#ExplorerFigures) | 40 | 30 |
 | [Show the graph](browser.md#ShowGraph) | 68 | 0 |
+| [Attributes](html.md#HtmlAttributes) | 1 | 0 |
+| [Path data](html.md#PathData) | 2 | 0 |
 | [Values with their units](language.md#Units) | 3 | 3 |
+| [Backtick string](markdown.md#BacktickString) | 1 | 0 |
+| [Blank line](markdown.md#BlankLine) | 1 | 0 |
+| [Code span](markdown.md#CodeSpan) | 1 | 0 |
+| [Relative reference](markdown.md#RelativeReference) | 2 | 0 |
 | [Page](page.md#Page) | 3 | 2 |
+| [Document of the page](page.md#PageDocument) | 1 | 0 |
 | [Common rendering](rendering.md#Common) | 37 | 28 |
 | [HTML writer](rendering.md#HtmlSyntax) | 30 | 30 |
 | [Markdown writer](rendering.md#MarkdownSyntax) | 22 | 21 |
@@ -59,6 +66,8 @@ What the body receives, or what a port answers with it: the product's data
 | [The renderer](rendering.md#Rendering) | 15 | 12 |
 | [Figures in SVG](rendering.md#SvgFigures) | 45 | 41 |
 | [Figures as text](rendering.md#TextFigures) | 15 | 13 |
+| [Columns](text.md#Columns) | 3 | 0 |
+| [Tree branch](text.md#TreeBranch) | 2 | 0 |
 
 <a id="decided"></a>
 

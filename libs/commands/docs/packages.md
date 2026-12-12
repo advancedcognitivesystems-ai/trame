@@ -78,13 +78,13 @@ The families of obligations the project's versions are judged by, its rules and 
 The language the library is written in, at the generation the repository runs, by its path: the one whose engine gives the API std's ports of the engine read (g124).
 
 - Name: `trame`
-- Version: `166`
+- Version: `167`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
-- Its path: `../../generations/g166`
+- Its path: `../../generations/g167`
 
 - Owner: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
