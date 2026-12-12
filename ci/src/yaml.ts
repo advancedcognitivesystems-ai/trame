@@ -80,6 +80,11 @@ export const YamlDocument = syntax({
       ] }]] }],
       output: "steps:\n  - uses: actions/setup-node@v4\n    with:\n      node-version: 22\n  - run: \"trame.sh ship Preview --by \\\"${{ github.actor }}\\\"\"\n    working-directory: apps/poselia\n  - with:\n      path: |\n        apps/poselia/evidence\n        apps/poselia/dist/poselia.html\n",
     },
+    // An entry of a sequence that holds nothing: its dash alone (ci 0.14.0).
+    {
+      input: [[], { map: [["steps", { list: [{}, { map: [] }] }]] }],
+      output: "steps:\n  -\n  -\n",
+    },
     {
       input: [[], { map: [["branches", { list: [{ text: "main" }, { text: "release/*" }] }], ["if", { text: "always()" }]] }],
       output: "branches:\n  - main\n  - \"release/*\"\nif: \"always()\"\n",

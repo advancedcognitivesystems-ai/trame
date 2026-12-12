@@ -59,6 +59,19 @@ export const ShellScript = syntax({
     ].join(sh.endOfLine) + sh.endOfLine
   },
   examples: [
+    // The packages restored, the file's origin without its settings nor where they are declared (ci 0.14.0).
+    {
+      input: [
+        {
+          shipment: "Check", title: "A check", project: ".", command: ["./trame.sh", "ship", "Check", "--by"],
+          file: "scripts/check.sh", toRoot: "..", installs: ["."], restore: ["npm", "run", "restore"], prepares: [], delivers: [], evidence: "evidence",
+          deployed: { command: ["./trame.sh", "evidence"], verdict: "passed", by: "--by", url: "--url" },
+          review: { command: ["./trame.sh", "view", "review", "--format", "md"], lock: "trame.lock" },
+          from: { artefact: "sdlc.TheScript" },
+        },
+      ],
+      output: "#!/usr/bin/env bash\n# Written by trame ship from the graph, for the shipment \"A check\" of .\n# From the artefact sdlc.TheScript\n# Do not edit: change those nodes, then ship.\nset -euo pipefail\nby=\"${1:?give the name of the person who ships}\"\ncd \"$(dirname \"$0\")/..\"\n(cd \".\" && npm ci)\n(cd \".\" && npm run restore)\ncd \".\"\n./trame.sh ship Check --by \"$by\"\n",
+    },
     {
       input: [
         {

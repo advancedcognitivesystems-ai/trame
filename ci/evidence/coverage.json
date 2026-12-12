@@ -4,11 +4,11 @@
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "54e7b477",
+    "fingerprint": "c8f72502",
     "scenarios": [
       "github.GitHubWorkflow"
     ],
-    "value": 17,
+    "value": 1,
     "ran": [
       {
         "line": 240,
@@ -37,18 +37,14 @@
       {
         "line": 249,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          250
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 250,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          251
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 252,
@@ -83,10 +79,8 @@
       {
         "line": 267,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          268
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 268,
@@ -105,18 +99,14 @@
       {
         "line": 282,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          283
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 285,
         "column": 13,
-        "run": "one-way",
-        "left": [
-          286
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 290,
@@ -127,18 +117,14 @@
       {
         "line": 291,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          292
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 302,
         "column": 25,
-        "run": "one-way",
-        "left": [
-          303
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 307,
@@ -167,10 +153,8 @@
       {
         "line": 327,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          330
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 337,
@@ -185,78 +169,52 @@
         "left": []
       },
       {
-        "line": 344,
-        "column": 23,
-        "run": "one-way",
-        "left": [
-          345
-        ]
-      },
-      {
         "line": 346,
         "column": 22,
-        "run": "one-way",
-        "left": [
-          347
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 346,
         "column": 47,
-        "run": "never",
-        "left": [
-          347
-        ],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 347,
         "column": 16,
-        "run": "one-way",
-        "left": [
-          348
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 349,
         "column": 14,
-        "run": "one-way",
-        "left": [
-          350
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 349,
         "column": 36,
-        "run": "never",
-        "left": [
-          350,
-          350
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 351,
         "column": 71,
-        "run": "one-way",
-        "left": [
-          352
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 357,
         "column": 44,
-        "run": "one-way",
-        "left": [
-          358
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 358,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          359
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 363,
@@ -296,58 +254,52 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b7655da4269223ad5e911f9c5cb33b81bf4547318517c044dc8963207fd68bfe"
+    "seal": "6a697a00fb5345d5a66c6105ffe27df55ef199a54b34bf2a144bdd47fb7a8848"
   },
   {
     "node": "shell.ShellScript",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "f136d776",
+    "fingerprint": "6159650a",
     "scenarios": [
       "shell.ShellScript"
     ],
-    "value": 3,
+    "value": 0,
     "ran": [
       {
         "line": 46,
         "column": 58,
-        "run": "one-way",
-        "left": [
-          47
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 47,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          48
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 54,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          55
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "7245246d7866728d7b5eaedd6b44c2d0ae1c15475fa45c2c066c39a4178de37c"
+    "seal": "b3b62f1d3858aec3199a0afdca6bd700c7111ba07751fa154e38d1604dcb6446"
   },
   {
     "node": "yaml.YamlDocument",
     "source": "measured",
     "at": "2026-12-12",
     "by": "claude",
-    "fingerprint": "8c504f8f",
+    "fingerprint": "861bbfc3",
     "scenarios": [
       "github.GitHubWorkflow",
       "yaml.YamlDocument"
     ],
-    "value": 2,
+    "value": 0,
     "ran": [
       {
         "line": 46,
@@ -394,10 +346,8 @@
       {
         "line": 58,
         "column": 14,
-        "run": "one-way",
-        "left": [
-          59
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 60,
@@ -408,13 +358,11 @@
       {
         "line": 63,
         "column": 15,
-        "run": "one-way",
-        "left": [
-          64
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "151ba8f796bad48053b6a12854113dab2dbaf9c8d4f5008bb62b16b9d9ba9e96"
+    "seal": "745428420266b873d44c93c9998efe81cf45aef053c09e4110c64f78ecbe9754"
   }
 ]

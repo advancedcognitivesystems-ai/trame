@@ -23,7 +23,158 @@ Syntax element · `GitHubWorkflow` · **held**
 - Address: https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions
 - Marks: { fetchBase: { value: git fetch --depth=1 origin "$GITHUB_BASE_REF", meaning: Fetches the branch the pull request merges into (git-fetch; GITHUB_BASE_REF, set by Actions on a pull request) }, baseLock: { value: git show "FETCH_HEAD:./$LOCK" > "$LOCK" || rm -f "$LOCK", meaning: Puts the lock of that branch in the project's, or none when it has none (git-show) }, toReview: { value: > "$RUNNER_TEMP/review.md", meaning: After the words that write the review: where it is written }, branchLock: { value: git checkout -- "$LOCK" || rm -f "$LOCK", meaning: Puts the branch's lock back, or none when it has none }, marked: { value: printf '%s\n\n' "$MARKER" | cat - "$RUNNER_TEMP/review.md" > "$RUNNER_TEMP/comment.md", meaning: The comment: the mark of the project's review, then the review }, findComment: { value: id="$(gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" --paginate --jq '[.[] | select(.body | startswith(env.MARKER))][0].id // empty')", meaning: The comment of the project's review already written, by its mark (gh api; the REST API's issue comments) }, writeComment: { value: if [ -n "$id" ]; then gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F "body=@$RUNNER_TEMP/comment.md" > /dev/null; else gh pr comment "$NUMBER" --body-file "$RUNNER_TEMP/comment.md"; fi, meaning: Writes it again, or writes it the first time }, keepByHand: { value: gh pr merge "$NUMBER" --disable-auto || true, meaning: Keeps GitHub from merging it: a person merges it (gh pr merge --disable-auto) }, keepWhenDecided: { value: git diff --quiet FETCH_HEAD -- "$LOCK" || gh pr merge "$NUMBER" --disable-auto || true, meaning: Keeps GitHub from merging it when the project's lock changed: what its people decided (git-diff --quiet; a path from the project's directory, where the step runs: each project watches its own, and a copy of a lock kept elsewhere is none) }, tokenVariable: { value: GH_TOKEN, meaning: The variable gh reads its token from }, numberVariable: { value: NUMBER, meaning: The variable that holds the pull request's number }, lockVariable: { value: LOCK, meaning: The variable that holds the project's lock }, markerVariable: { value: MARKER, meaning: The variable that holds the mark of the project's review }, markOpen: { value: <!-- The review of, meaning: Opens the mark of a project's review, a comment Markdown does not show }, markClose: { value: -->, meaning: Closes it }, job: { value: ship, meaning: The name of the one job }, delivered: { value: delivered, meaning: The name of the step that uploads what the shipment ships, whose address is recorded after it }, space: { value:  , meaning: Separates the words of a command }, quote: { value: ", meaning: Around the person's name, given to the shell as one word }, written: { value: Written by trame ship from the graph, for the shipment, meaning: What the workflow's first comment says }, of: { value: of, meaning: Between the shipment and its project, in that comment }, fromArtefact: { value: From the artefact, meaning: Opens the comment that names the nodes the file comes from (ci 0.7.0) }, andSettings: { value: and its settings, meaning: Before the decision of its settings, in that comment }, declaredIn: { value: declared in, meaning: Before the file that declares them, in that comment }, edit: { value: Do not edit: change those nodes, then ship., meaning: The comment that says where to change it }, named: { value: ·, meaning: Between the job and the shipment, in the workflow's name }, separator: { value: /, meaning: Separates the directories of a path, in a workflow }, allFiles: { value: **, meaning: After a directory: every file under it, as the patterns of actions/attest read it }, passing: { value: 1, meaning: How many days GitHub keeps the evidence a stage passes to the next, when the settings keep none }, approver: { value: who="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" --jq '[.[] | select(.state == "approved")][0].user.login // empty')", meaning: Who approved the job's environment, by their login on GitHub (gh api; the REST API's approvals of a workflow run) }, approved: { value: test -n "$who", meaning: Fails when nobody approved it: an environment GitHub made without reviewers lets a job run unapproved }, approverVariable: { value: $who, meaning: The variable that holds who approved it }, deployment: { value: deployment, meaning: The name of the step that deploys the site, whose address is recorded after it } }
 - Parameters: { standard: github.GitHubActions, yaml: yaml.YamlDocument, npm: npm.Npm, actions: github.PinnedActions, merging: std/repository.Merging, kept: std/repository.EvidenceArtefacts, site: github.PagesActions }
-- Examples: { input: { shipment: Preview, title: A preview, project: apps/poselia, command: ../../trame.sh, ship, Preview, --by, for: --for, file: .github/workflows/poselia-preview.yml, toRoot: ../.., installs: ., apps/poselia, prepares: { dir: apps/poselia, run: npx playwright install --with-deps chromium }, delivers: { artifact: PageFile, path: apps/poselia/dist/poselia.html }, evidence: apps/poselia/evidence, deployed: { command: ../../trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ../../trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheFile, settings: sdlc.TheSettings, declared: apps/poselia/src/sdlc.ts }, then: { shipment: PublicVersion, title: A public version, project: apps/poselia, command: ../../trame.sh, ship, PublicVersion, --by, for: --for, file: .github/workflows/poselia-preview.yml, toRoot: ../.., installs: ., apps/poselia, prepares: , delivers: { artifact: PageFile, path: apps/poselia/dist/poselia.html }, evidence: apps/poselia/evidence, deployed: { command: ../../trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ../../trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheFile, settings: sdlc.TheSettings, declared: apps/poselia/src/sdlc.ts } } }, { on: { manual: true, branches: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, attest: true, stages: { PublicVersion: { job: public, environment: poselia-public, approval: ApprovedForThePublic } } }, output: # Written by trame ship from the graph, for the shipment "A preview" of apps/poselia
+- Examples: { input: { shipment: Site, title: The site, project: ., command: ./trame.sh, ship, Site, --by, file: .github/workflows/site.yml, toRoot: ., installs: ., restore: npm, run, restore, prepares: , delivers: { artifact: Pages, path: site/index.html }, { artifact: Graphs, path: graphs/index.html }, evidence: evidence, deployed: { command: ./trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ./trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheSite } }, { on: { tags: v* }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 1 }, pages: true }, output: # Written by trame ship from the graph, for the shipment "The site" of .
+# From the artefact sdlc.TheSite
+# Do not edit: change those nodes, then ship.
+name: The site
+on:
+  push:
+    tags:
+      - "v*"
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  ship:
+    environment: github-pages
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: "."
+      - run: npm run restore
+        working-directory: "."
+      - run: "./trame.sh ship Site --by \"${{ github.actor }}\""
+        working-directory: "."
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+          retention-days: 1
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - run: "./trame.sh evidence Pages passed --by \"${{ github.actor }}\" --url \"${{ steps.deployment.outputs.page_url }}\""
+        working-directory: "."
+      - run: "./trame.sh evidence Graphs passed --by \"${{ github.actor }}\" --url \"${{ steps.deployment.outputs.page_url }}\""
+        working-directory: "."
+ }, { input: { shipment: Check, title: A check, project: libs/x, command: ../../trame.sh, ship, Check, --by, file: .github/workflows/x-check.yml, toRoot: ../.., installs: ., prepares: , delivers: , evidence: libs/x/evidence, deployed: { command: ../../trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ../../trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheWorkflow, settings: sdlc.TheSettings }, then: { shipment: StageOne, title: A first stage, project: libs/x, command: ../../trame.sh, ship, StageOne, --by, file: .github/workflows/x-check.yml, toRoot: ../.., installs: ., prepares: , delivers: , evidence: libs/x/evidence, deployed: { command: ../../trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ../../trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheWorkflow, settings: sdlc.TheSettings } }, { shipment: StageTwo, title: A second stage, project: libs/x, command: ../../trame.sh, ship, StageTwo, --by, file: .github/workflows/x-check.yml, toRoot: ../.., installs: ., prepares: , delivers: { artifact: Out, path: libs/x/out/a.txt }, evidence: libs/x/evidence, deployed: { command: ../../trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ../../trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheWorkflow, settings: sdlc.TheSettings } }, { shipment: StageThree, title: A third stage, project: libs/x, command: ../../trame.sh, ship, StageThree, --by, file: .github/workflows/x-check.yml, toRoot: ../.., installs: ., prepares: , delivers: , evidence: libs/x/evidence, deployed: { command: ../../trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ../../trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheWorkflow, settings: sdlc.TheSettings } } }, { on: { pullRequests: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 5 }, pullRequest: { review: false }, pages: true, stages: { StageTwo: { job: two } } }, output: # Written by trame ship from the graph, for the shipment "A check" of libs/x
+# From the artefact sdlc.TheWorkflow and its settings sdlc.TheSettings
+# Do not edit: change those nodes, then ship.
+name: A check
+on:
+  pull_request:
+    branches:
+      - main
+permissions:
+  contents: read
+  pull-requests: write
+  pages: write
+  id-token: write
+jobs:
+  ship:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: "."
+      - run: "git fetch --depth=1 origin \"$GITHUB_BASE_REF\""
+        working-directory: libs/x
+      - run: |
+          git diff --quiet FETCH_HEAD -- "$LOCK" || gh pr merge "$NUMBER" --disable-auto || true
+        working-directory: libs/x
+        env:
+          GH_TOKEN: "${{ github.token }}"
+          NUMBER: "${{ github.event.pull_request.number }}"
+          LOCK: trame.lock
+          MARKER: "<!-- The review of libs/x -->"
+      - run: "../../trame.sh ship Check --by \"${{ github.actor }}\""
+        working-directory: libs/x
+      - uses: actions/upload-artifact@v4
+        if: "always()"
+        with:
+          name: Check-evidence
+          path: libs/x/evidence
+          retention-days: 1
+  StageOne:
+    needs: ship
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: "."
+      - uses: actions/download-artifact@v4
+        with:
+          name: Check-evidence
+          path: libs/x/evidence
+      - run: "../../trame.sh ship StageOne --by \"${{ github.actor }}\""
+        working-directory: libs/x
+      - uses: actions/upload-artifact@v4
+        if: "always()"
+        with:
+          name: StageOne-evidence
+          path: libs/x/evidence
+          retention-days: 1
+  two:
+    needs: StageOne
+    environment: github-pages
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: "."
+      - uses: actions/download-artifact@v4
+        with:
+          name: StageOne-evidence
+          path: libs/x/evidence
+      - run: "../../trame.sh ship StageTwo --by \"${{ github.actor }}\""
+        working-directory: libs/x
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: libs/x/out/a.txt
+          retention-days: 5
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - run: "../../trame.sh evidence Out passed --by \"${{ github.actor }}\" --url \"${{ steps.deployment.outputs.page_url }}\""
+        working-directory: libs/x
+      - uses: actions/upload-artifact@v4
+        if: "always()"
+        with:
+          name: StageTwo-evidence
+          path: libs/x/evidence
+          retention-days: 1
+  StageThree:
+    needs: two
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: "."
+      - uses: actions/download-artifact@v4
+        with:
+          name: StageTwo-evidence
+          path: libs/x/evidence
+      - uses: actions/download-artifact@v4
+        with:
+          name: StageTwo
+          path: libs/x/out
+      - run: "../../trame.sh ship StageThree --by \"${{ github.actor }}\""
+        working-directory: libs/x
+ }, { input: { shipment: Preview, title: A preview, project: apps/poselia, command: ../../trame.sh, ship, Preview, --by, for: --for, file: .github/workflows/poselia-preview.yml, toRoot: ../.., installs: ., apps/poselia, prepares: { dir: apps/poselia, run: npx playwright install --with-deps chromium }, delivers: { artifact: PageFile, path: apps/poselia/dist/poselia.html }, evidence: apps/poselia/evidence, deployed: { command: ../../trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ../../trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheFile, settings: sdlc.TheSettings, declared: apps/poselia/src/sdlc.ts }, then: { shipment: PublicVersion, title: A public version, project: apps/poselia, command: ../../trame.sh, ship, PublicVersion, --by, for: --for, file: .github/workflows/poselia-preview.yml, toRoot: ../.., installs: ., apps/poselia, prepares: , delivers: { artifact: PageFile, path: apps/poselia/dist/poselia.html }, evidence: apps/poselia/evidence, deployed: { command: ../../trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ../../trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheFile, settings: sdlc.TheSettings, declared: apps/poselia/src/sdlc.ts } } }, { on: { manual: true, branches: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, attest: true, stages: { PublicVersion: { job: public, environment: poselia-public, approval: ApprovedForThePublic } } }, output: # Written by trame ship from the graph, for the shipment "A preview" of apps/poselia
 # From the artefact sdlc.TheFile and its settings sdlc.TheSettings declared in apps/poselia/src/sdlc.ts
 # Do not edit: change those nodes, then ship.
 name: A preview
@@ -542,7 +693,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../.github/workflows/ci-pull-request.yml
@@ -571,7 +722,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository
@@ -603,7 +754,18 @@ Syntax element · `ShellScript` · **held**
 - Address: https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion
 - Marks: { person: { value: by, meaning: The variable that holds the name of the person who ships }, usage: { value: give the name of the person who ships, meaning: What the script says when it is run without a name }, written: { value: Written by trame ship from the graph, for the shipment, meaning: What the script's first comment says }, of: { value: of, meaning: Between the shipment and its project, in that comment }, fromArtefact: { value: From the artefact, meaning: Opens the comment that names the nodes the file comes from (ci 0.7.0) }, andSettings: { value: and its settings, meaning: Before the decision of its settings, in that comment }, declaredIn: { value: declared in, meaning: Before the file that declares them, in that comment }, edit: { value: Do not edit: change those nodes, then ship., meaning: The comment that says where to change it } }
 - Parameters: { standard: std/languages.BashScripts, npm: npm.Npm }
-- Examples: { input: { shipment: Preview, title: A preview, project: apps/poselia, command: ../../trame.sh, ship, Preview, --by, file: apps/poselia/scripts/ship-preview.sh, toRoot: ../../.., installs: ., std, apps/poselia, prepares: { dir: std, run: npx playwright install --with-deps chromium }, delivers: { artifact: PageFile, path: apps/poselia/dist/poselia.html }, evidence: apps/poselia/evidence, deployed: { command: ../../trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ../../trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheFile, settings: sdlc.TheSettings, declared: apps/poselia/src/sdlc.ts } }, output: #!/usr/bin/env bash
+- Examples: { input: { shipment: Check, title: A check, project: ., command: ./trame.sh, ship, Check, --by, file: scripts/check.sh, toRoot: .., installs: ., restore: npm, run, restore, prepares: , delivers: , evidence: evidence, deployed: { command: ./trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ./trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheScript } }, output: #!/usr/bin/env bash
+# Written by trame ship from the graph, for the shipment "A check" of .
+# From the artefact sdlc.TheScript
+# Do not edit: change those nodes, then ship.
+set -euo pipefail
+by="${1:?give the name of the person who ships}"
+cd "$(dirname "$0")/.."
+(cd "." && npm ci)
+(cd "." && npm run restore)
+cd "."
+./trame.sh ship Check --by "$by"
+ }, { input: { shipment: Preview, title: A preview, project: apps/poselia, command: ../../trame.sh, ship, Preview, --by, file: apps/poselia/scripts/ship-preview.sh, toRoot: ../../.., installs: ., std, apps/poselia, prepares: { dir: std, run: npx playwright install --with-deps chromium }, delivers: { artifact: PageFile, path: apps/poselia/dist/poselia.html }, evidence: apps/poselia/evidence, deployed: { command: ../../trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ../../trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheFile, settings: sdlc.TheSettings, declared: apps/poselia/src/sdlc.ts } }, output: #!/usr/bin/env bash
 # Written by trame ship from the graph, for the shipment "A preview" of apps/poselia
 # From the artefact sdlc.TheFile and its settings sdlc.TheSettings declared in apps/poselia/src/sdlc.ts
 # Do not edit: change those nodes, then ship.
@@ -717,6 +879,9 @@ on:
       path: |
         apps/poselia/evidence
         apps/poselia/dist/poselia.html
+ }, { input: , { map: steps, { list: {  }, { map:  } } }, output: steps:
+  -
+  -
  }, { input: , { map: branches, { list: { text: main }, { text: release/* } }, if, { text: always() } }, output: branches:
   - main
   - "release/*"
