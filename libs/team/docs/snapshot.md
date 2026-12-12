@@ -10,10 +10,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.13.0
+- Version: 0.14.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.13.0
+- Its path: ../../ci/releases/0.14.0
 - Serves: Who acts is declared once
 
 ### The judgment

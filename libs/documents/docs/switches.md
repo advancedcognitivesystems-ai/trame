@@ -49,15 +49,15 @@ What the body receives, or what a port answers with it: the product's data
 |---|---|---|
 | [Explorer of a graph](browser.md#ExplorerFigures) | 40 | 30 |
 | [Show the graph](browser.md#ShowGraph) | 68 | 0 |
-| [Attributes](html.md#HtmlAttributes) | 1 | 0 |
-| [Path data](html.md#PathData) | 2 | 0 |
+| [Attributes](html.md#HtmlAttributes) | 1 | 1 |
+| [Path data](html.md#PathData) | 2 | 2 |
 | [Values with their units](language.md#Units) | 3 | 3 |
-| [Backtick string](markdown.md#BacktickString) | 1 | 0 |
-| [Blank line](markdown.md#BlankLine) | 1 | 0 |
-| [Code span](markdown.md#CodeSpan) | 1 | 0 |
-| [Relative reference](markdown.md#RelativeReference) | 2 | 0 |
+| [Backtick string](markdown.md#BacktickString) | 1 | 1 |
+| [Blank line](markdown.md#BlankLine) | 1 | 1 |
+| [Code span](markdown.md#CodeSpan) | 1 | 1 |
+| [Relative reference](markdown.md#RelativeReference) | 2 | 2 |
 | [Page](page.md#Page) | 3 | 2 |
-| [Document of the page](page.md#PageDocument) | 1 | 0 |
+| [Document of the page](page.md#PageDocument) | 1 | 1 |
 | [Common rendering](rendering.md#Common) | 37 | 28 |
 | [HTML writer](rendering.md#HtmlSyntax) | 30 | 30 |
 | [Markdown writer](rendering.md#MarkdownSyntax) | 22 | 21 |
@@ -66,8 +66,8 @@ What the body receives, or what a port answers with it: the product's data
 | [The renderer](rendering.md#Rendering) | 15 | 12 |
 | [Figures in SVG](rendering.md#SvgFigures) | 45 | 41 |
 | [Figures as text](rendering.md#TextFigures) | 15 | 13 |
-| [Columns](text.md#Columns) | 3 | 0 |
-| [Tree branch](text.md#TreeBranch) | 2 | 0 |
+| [Columns](text.md#Columns) | 3 | 3 |
+| [Tree branch](text.md#TreeBranch) | 2 | 2 |
 
 <a id="decided"></a>
 

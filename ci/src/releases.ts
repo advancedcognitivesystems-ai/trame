@@ -174,3 +174,16 @@ export const R0_13_0 = release({
   language: "shared",
   serves: [OneWriterPerPlace, RunsElsewhere],
 })
+
+/**
+ * Version 0.14.0
+ */
+export const R0_14_0 = release({
+  owner: "trame",
+  version: "0.14.0",
+  date: "2026-12-12",
+  what: "Writers' examples that take each way: a site at each tag, packages restored, a pull request nobody reviews, three stages; the stage before each found by its place",
+  fingerprint: "0aa9b25a2ce5cb45",
+  language: "shared",
+  serves: [OneWriterPerPlace, RunsElsewhere],
+})

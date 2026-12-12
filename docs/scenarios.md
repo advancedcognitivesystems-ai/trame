@@ -290,8 +290,8 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Local](architecture.md#Local) | none | — |
 | [A session of Claude Code](architecture.md#Session) | none | — |
 | [Test](architecture.md#Test) | [The second sample add-on](#SecondSampleAddOn), [The first sample add-on](#FirstSampleAddOn) | [The sample add-ons, second first](#SampleAddOnsInOrder), [The sample add-ons, second first](#SampleAddOnsInOrder) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |

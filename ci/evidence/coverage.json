@@ -1,1 +1,368 @@
-[]
+[
+  {
+    "node": "github.GitHubWorkflow",
+    "source": "measured",
+    "at": "2026-12-12",
+    "by": "claude",
+    "fingerprint": "c8f72502",
+    "scenarios": [
+      "github.GitHubWorkflow"
+    ],
+    "value": 1,
+    "ran": [
+      {
+        "line": 240,
+        "column": 42,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 245,
+        "column": 64,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 247,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 248,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 249,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 250,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 252,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 253,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 257,
+        "column": 15,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 264,
+        "column": 17,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 265,
+        "column": 33,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 267,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 268,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          269
+        ]
+      },
+      {
+        "line": 270,
+        "column": 19,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 282,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 285,
+        "column": 13,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 290,
+        "column": 41,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 291,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 302,
+        "column": 25,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 307,
+        "column": 37,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 314,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 318,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 318,
+        "column": 48,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 327,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 337,
+        "column": 17,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 340,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 346,
+        "column": 22,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 346,
+        "column": 47,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 347,
+        "column": 16,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 349,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 349,
+        "column": 36,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 351,
+        "column": 71,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 357,
+        "column": 44,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 358,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 363,
+        "column": 21,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 367,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 369,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 371,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 372,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 373,
+        "column": 12,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "6a697a00fb5345d5a66c6105ffe27df55ef199a54b34bf2a144bdd47fb7a8848"
+  },
+  {
+    "node": "shell.ShellScript",
+    "source": "measured",
+    "at": "2026-12-12",
+    "by": "claude",
+    "fingerprint": "6159650a",
+    "scenarios": [
+      "shell.ShellScript"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 46,
+        "column": 58,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 47,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 54,
+        "column": 10,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "b3b62f1d3858aec3199a0afdca6bd700c7111ba07751fa154e38d1604dcb6446"
+  },
+  {
+    "node": "yaml.YamlDocument",
+    "source": "measured",
+    "at": "2026-12-12",
+    "by": "claude",
+    "fingerprint": "861bbfc3",
+    "scenarios": [
+      "github.GitHubWorkflow",
+      "yaml.YamlDocument"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 46,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 46,
+        "column": 30,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 46,
+        "column": 85,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 50,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 51,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 52,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 57,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 58,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 60,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 63,
+        "column": 15,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "745428420266b873d44c93c9998efe81cf45aef053c09e4110c64f78ecbe9754"
+  }
+]

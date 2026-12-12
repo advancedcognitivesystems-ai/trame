@@ -4765,10 +4765,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.13.0",
+        "version": "0.14.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.13.0"
+        "at": "../../ci/releases/0.14.0"
       },
       "diagnostics": []
     },
@@ -10000,7 +10000,7 @@
       },
       "result": {
         "path": "../../.github/workflows/documents-pull-request.yml",
-        "code": "a32a68d4"
+        "code": "e858ca0e"
       },
       "diagnostics": []
     },
@@ -10082,7 +10082,7 @@
       },
       "result": {
         "path": "src",
-        "code": "32c21d36"
+        "code": "916f07fa"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -15539,11 +15539,5 @@
     }
   ],
   "resolutions": [],
-  "diagnostics": [
-    {
-      "severity": "warning",
-      "where": "evidence",
-      "what": "9 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
-    }
-  ]
+  "diagnostics": []
 }

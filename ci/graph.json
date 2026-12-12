@@ -353,6 +353,280 @@
           {
             "input": [
               {
+                "shipment": "Site",
+                "title": "The site",
+                "project": ".",
+                "command": [
+                  "./trame.sh",
+                  "ship",
+                  "Site",
+                  "--by"
+                ],
+                "file": ".github/workflows/site.yml",
+                "toRoot": ".",
+                "installs": [
+                  "."
+                ],
+                "restore": [
+                  "npm",
+                  "run",
+                  "restore"
+                ],
+                "prepares": [],
+                "delivers": [
+                  {
+                    "artifact": "Pages",
+                    "path": "site/index.html"
+                  },
+                  {
+                    "artifact": "Graphs",
+                    "path": "graphs/index.html"
+                  }
+                ],
+                "evidence": "evidence",
+                "deployed": {
+                  "command": [
+                    "./trame.sh",
+                    "evidence"
+                  ],
+                  "verdict": "passed",
+                  "by": "--by",
+                  "url": "--url"
+                },
+                "review": {
+                  "command": [
+                    "./trame.sh",
+                    "view",
+                    "review",
+                    "--format",
+                    "md"
+                  ],
+                  "lock": "trame.lock"
+                },
+                "from": {
+                  "artefact": "sdlc.TheSite"
+                }
+              },
+              {
+                "on": {
+                  "tags": [
+                    "v*"
+                  ]
+                },
+                "runsOn": "ubuntu-24.04",
+                "node": 22,
+                "artefacts": {
+                  "days": 1
+                },
+                "pages": true
+              }
+            ],
+            "output": "# Written by trame ship from the graph, for the shipment \"The site\" of .\n# From the artefact sdlc.TheSite\n# Do not edit: change those nodes, then ship.\nname: The site\non:\n  push:\n    tags:\n      - \"v*\"\npermissions:\n  contents: read\n  pages: write\n  id-token: write\njobs:\n  ship:\n    environment: github-pages\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: npm run restore\n        working-directory: \".\"\n      - run: \"./trame.sh ship Site --by \\\"${{ github.actor }}\\\"\"\n        working-directory: \".\"\n      - uses: actions/upload-pages-artifact@v3\n        with:\n          path: \".\"\n          retention-days: 1\n      - id: deployment\n        uses: actions/deploy-pages@v4\n      - run: \"./trame.sh evidence Pages passed --by \\\"${{ github.actor }}\\\" --url \\\"${{ steps.deployment.outputs.page_url }}\\\"\"\n        working-directory: \".\"\n      - run: \"./trame.sh evidence Graphs passed --by \\\"${{ github.actor }}\\\" --url \\\"${{ steps.deployment.outputs.page_url }}\\\"\"\n        working-directory: \".\"\n"
+          },
+          {
+            "input": [
+              {
+                "shipment": "Check",
+                "title": "A check",
+                "project": "libs/x",
+                "command": [
+                  "../../trame.sh",
+                  "ship",
+                  "Check",
+                  "--by"
+                ],
+                "file": ".github/workflows/x-check.yml",
+                "toRoot": "../..",
+                "installs": [
+                  "."
+                ],
+                "prepares": [],
+                "delivers": [],
+                "evidence": "libs/x/evidence",
+                "deployed": {
+                  "command": [
+                    "../../trame.sh",
+                    "evidence"
+                  ],
+                  "verdict": "passed",
+                  "by": "--by",
+                  "url": "--url"
+                },
+                "review": {
+                  "command": [
+                    "../../trame.sh",
+                    "view",
+                    "review",
+                    "--format",
+                    "md"
+                  ],
+                  "lock": "trame.lock"
+                },
+                "from": {
+                  "artefact": "sdlc.TheWorkflow",
+                  "settings": "sdlc.TheSettings"
+                },
+                "then": [
+                  {
+                    "shipment": "StageOne",
+                    "title": "A first stage",
+                    "project": "libs/x",
+                    "command": [
+                      "../../trame.sh",
+                      "ship",
+                      "StageOne",
+                      "--by"
+                    ],
+                    "file": ".github/workflows/x-check.yml",
+                    "toRoot": "../..",
+                    "installs": [
+                      "."
+                    ],
+                    "prepares": [],
+                    "delivers": [],
+                    "evidence": "libs/x/evidence",
+                    "deployed": {
+                      "command": [
+                        "../../trame.sh",
+                        "evidence"
+                      ],
+                      "verdict": "passed",
+                      "by": "--by",
+                      "url": "--url"
+                    },
+                    "review": {
+                      "command": [
+                        "../../trame.sh",
+                        "view",
+                        "review",
+                        "--format",
+                        "md"
+                      ],
+                      "lock": "trame.lock"
+                    },
+                    "from": {
+                      "artefact": "sdlc.TheWorkflow",
+                      "settings": "sdlc.TheSettings"
+                    }
+                  },
+                  {
+                    "shipment": "StageTwo",
+                    "title": "A second stage",
+                    "project": "libs/x",
+                    "command": [
+                      "../../trame.sh",
+                      "ship",
+                      "StageTwo",
+                      "--by"
+                    ],
+                    "file": ".github/workflows/x-check.yml",
+                    "toRoot": "../..",
+                    "installs": [
+                      "."
+                    ],
+                    "prepares": [],
+                    "delivers": [
+                      {
+                        "artifact": "Out",
+                        "path": "libs/x/out/a.txt"
+                      }
+                    ],
+                    "evidence": "libs/x/evidence",
+                    "deployed": {
+                      "command": [
+                        "../../trame.sh",
+                        "evidence"
+                      ],
+                      "verdict": "passed",
+                      "by": "--by",
+                      "url": "--url"
+                    },
+                    "review": {
+                      "command": [
+                        "../../trame.sh",
+                        "view",
+                        "review",
+                        "--format",
+                        "md"
+                      ],
+                      "lock": "trame.lock"
+                    },
+                    "from": {
+                      "artefact": "sdlc.TheWorkflow",
+                      "settings": "sdlc.TheSettings"
+                    }
+                  },
+                  {
+                    "shipment": "StageThree",
+                    "title": "A third stage",
+                    "project": "libs/x",
+                    "command": [
+                      "../../trame.sh",
+                      "ship",
+                      "StageThree",
+                      "--by"
+                    ],
+                    "file": ".github/workflows/x-check.yml",
+                    "toRoot": "../..",
+                    "installs": [
+                      "."
+                    ],
+                    "prepares": [],
+                    "delivers": [],
+                    "evidence": "libs/x/evidence",
+                    "deployed": {
+                      "command": [
+                        "../../trame.sh",
+                        "evidence"
+                      ],
+                      "verdict": "passed",
+                      "by": "--by",
+                      "url": "--url"
+                    },
+                    "review": {
+                      "command": [
+                        "../../trame.sh",
+                        "view",
+                        "review",
+                        "--format",
+                        "md"
+                      ],
+                      "lock": "trame.lock"
+                    },
+                    "from": {
+                      "artefact": "sdlc.TheWorkflow",
+                      "settings": "sdlc.TheSettings"
+                    }
+                  }
+                ]
+              },
+              {
+                "on": {
+                  "pullRequests": [
+                    "main"
+                  ]
+                },
+                "runsOn": "ubuntu-24.04",
+                "node": 22,
+                "artefacts": {
+                  "days": 5
+                },
+                "pullRequest": {
+                  "review": false
+                },
+                "pages": true,
+                "stages": {
+                  "StageTwo": {
+                    "job": "two"
+                  }
+                }
+              }
+            ],
+            "output": "# Written by trame ship from the graph, for the shipment \"A check\" of libs/x\n# From the artefact sdlc.TheWorkflow and its settings sdlc.TheSettings\n# Do not edit: change those nodes, then ship.\nname: A check\non:\n  pull_request:\n    branches:\n      - main\npermissions:\n  contents: read\n  pull-requests: write\n  pages: write\n  id-token: write\njobs:\n  ship:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: \"git fetch --depth=1 origin \\\"$GITHUB_BASE_REF\\\"\"\n        working-directory: libs/x\n      - run: |\n          git diff --quiet FETCH_HEAD -- \"$LOCK\" || gh pr merge \"$NUMBER\" --disable-auto || true\n        working-directory: libs/x\n        env:\n          GH_TOKEN: \"${{ github.token }}\"\n          NUMBER: \"${{ github.event.pull_request.number }}\"\n          LOCK: trame.lock\n          MARKER: \"<!-- The review of libs/x -->\"\n      - run: \"../../trame.sh ship Check --by \\\"${{ github.actor }}\\\"\"\n        working-directory: libs/x\n      - uses: actions/upload-artifact@v4\n        if: \"always()\"\n        with:\n          name: Check-evidence\n          path: libs/x/evidence\n          retention-days: 1\n  StageOne:\n    needs: ship\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - uses: actions/download-artifact@v4\n        with:\n          name: Check-evidence\n          path: libs/x/evidence\n      - run: \"../../trame.sh ship StageOne --by \\\"${{ github.actor }}\\\"\"\n        working-directory: libs/x\n      - uses: actions/upload-artifact@v4\n        if: \"always()\"\n        with:\n          name: StageOne-evidence\n          path: libs/x/evidence\n          retention-days: 1\n  two:\n    needs: StageOne\n    environment: github-pages\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - uses: actions/download-artifact@v4\n        with:\n          name: StageOne-evidence\n          path: libs/x/evidence\n      - run: \"../../trame.sh ship StageTwo --by \\\"${{ github.actor }}\\\"\"\n        working-directory: libs/x\n      - uses: actions/upload-pages-artifact@v3\n        with:\n          path: libs/x/out/a.txt\n          retention-days: 5\n      - id: deployment\n        uses: actions/deploy-pages@v4\n      - run: \"../../trame.sh evidence Out passed --by \\\"${{ github.actor }}\\\" --url \\\"${{ steps.deployment.outputs.page_url }}\\\"\"\n        working-directory: libs/x\n      - uses: actions/upload-artifact@v4\n        if: \"always()\"\n        with:\n          name: StageTwo-evidence\n          path: libs/x/evidence\n          retention-days: 1\n  StageThree:\n    needs: two\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - uses: actions/download-artifact@v4\n        with:\n          name: StageTwo-evidence\n          path: libs/x/evidence\n      - uses: actions/download-artifact@v4\n        with:\n          name: StageTwo\n          path: libs/x/out\n      - run: \"../../trame.sh ship StageThree --by \\\"${{ github.actor }}\\\"\"\n        working-directory: libs/x\n"
+          },
+          {
+            "input": [
+              {
                 "shipment": "Preview",
                 "title": "A preview",
                 "project": "apps/poselia",
@@ -763,6 +1037,286 @@
         ]
       },
       "result": [
+        {
+          "input": [
+            {
+              "shipment": "Site",
+              "title": "The site",
+              "project": ".",
+              "command": [
+                "./trame.sh",
+                "ship",
+                "Site",
+                "--by"
+              ],
+              "file": ".github/workflows/site.yml",
+              "toRoot": ".",
+              "installs": [
+                "."
+              ],
+              "restore": [
+                "npm",
+                "run",
+                "restore"
+              ],
+              "prepares": [],
+              "delivers": [
+                {
+                  "artifact": "Pages",
+                  "path": "site/index.html"
+                },
+                {
+                  "artifact": "Graphs",
+                  "path": "graphs/index.html"
+                }
+              ],
+              "evidence": "evidence",
+              "deployed": {
+                "command": [
+                  "./trame.sh",
+                  "evidence"
+                ],
+                "verdict": "passed",
+                "by": "--by",
+                "url": "--url"
+              },
+              "review": {
+                "command": [
+                  "./trame.sh",
+                  "view",
+                  "review",
+                  "--format",
+                  "md"
+                ],
+                "lock": "trame.lock"
+              },
+              "from": {
+                "artefact": "sdlc.TheSite"
+              }
+            },
+            {
+              "on": {
+                "tags": [
+                  "v*"
+                ]
+              },
+              "runsOn": "ubuntu-24.04",
+              "node": 22,
+              "artefacts": {
+                "days": 1
+              },
+              "pages": true
+            }
+          ],
+          "expected": "# Written by trame ship from the graph, for the shipment \"The site\" of .\n# From the artefact sdlc.TheSite\n# Do not edit: change those nodes, then ship.\nname: The site\non:\n  push:\n    tags:\n      - \"v*\"\npermissions:\n  contents: read\n  pages: write\n  id-token: write\njobs:\n  ship:\n    environment: github-pages\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: npm run restore\n        working-directory: \".\"\n      - run: \"./trame.sh ship Site --by \\\"${{ github.actor }}\\\"\"\n        working-directory: \".\"\n      - uses: actions/upload-pages-artifact@v3\n        with:\n          path: \".\"\n          retention-days: 1\n      - id: deployment\n        uses: actions/deploy-pages@v4\n      - run: \"./trame.sh evidence Pages passed --by \\\"${{ github.actor }}\\\" --url \\\"${{ steps.deployment.outputs.page_url }}\\\"\"\n        working-directory: \".\"\n      - run: \"./trame.sh evidence Graphs passed --by \\\"${{ github.actor }}\\\" --url \\\"${{ steps.deployment.outputs.page_url }}\\\"\"\n        working-directory: \".\"\n",
+          "actual": "# Written by trame ship from the graph, for the shipment \"The site\" of .\n# From the artefact sdlc.TheSite\n# Do not edit: change those nodes, then ship.\nname: The site\non:\n  push:\n    tags:\n      - \"v*\"\npermissions:\n  contents: read\n  pages: write\n  id-token: write\njobs:\n  ship:\n    environment: github-pages\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: npm run restore\n        working-directory: \".\"\n      - run: \"./trame.sh ship Site --by \\\"${{ github.actor }}\\\"\"\n        working-directory: \".\"\n      - uses: actions/upload-pages-artifact@v3\n        with:\n          path: \".\"\n          retention-days: 1\n      - id: deployment\n        uses: actions/deploy-pages@v4\n      - run: \"./trame.sh evidence Pages passed --by \\\"${{ github.actor }}\\\" --url \\\"${{ steps.deployment.outputs.page_url }}\\\"\"\n        working-directory: \".\"\n      - run: \"./trame.sh evidence Graphs passed --by \\\"${{ github.actor }}\\\" --url \\\"${{ steps.deployment.outputs.page_url }}\\\"\"\n        working-directory: \".\"\n",
+          "parses": true,
+          "held": true
+        },
+        {
+          "input": [
+            {
+              "shipment": "Check",
+              "title": "A check",
+              "project": "libs/x",
+              "command": [
+                "../../trame.sh",
+                "ship",
+                "Check",
+                "--by"
+              ],
+              "file": ".github/workflows/x-check.yml",
+              "toRoot": "../..",
+              "installs": [
+                "."
+              ],
+              "prepares": [],
+              "delivers": [],
+              "evidence": "libs/x/evidence",
+              "deployed": {
+                "command": [
+                  "../../trame.sh",
+                  "evidence"
+                ],
+                "verdict": "passed",
+                "by": "--by",
+                "url": "--url"
+              },
+              "review": {
+                "command": [
+                  "../../trame.sh",
+                  "view",
+                  "review",
+                  "--format",
+                  "md"
+                ],
+                "lock": "trame.lock"
+              },
+              "from": {
+                "artefact": "sdlc.TheWorkflow",
+                "settings": "sdlc.TheSettings"
+              },
+              "then": [
+                {
+                  "shipment": "StageOne",
+                  "title": "A first stage",
+                  "project": "libs/x",
+                  "command": [
+                    "../../trame.sh",
+                    "ship",
+                    "StageOne",
+                    "--by"
+                  ],
+                  "file": ".github/workflows/x-check.yml",
+                  "toRoot": "../..",
+                  "installs": [
+                    "."
+                  ],
+                  "prepares": [],
+                  "delivers": [],
+                  "evidence": "libs/x/evidence",
+                  "deployed": {
+                    "command": [
+                      "../../trame.sh",
+                      "evidence"
+                    ],
+                    "verdict": "passed",
+                    "by": "--by",
+                    "url": "--url"
+                  },
+                  "review": {
+                    "command": [
+                      "../../trame.sh",
+                      "view",
+                      "review",
+                      "--format",
+                      "md"
+                    ],
+                    "lock": "trame.lock"
+                  },
+                  "from": {
+                    "artefact": "sdlc.TheWorkflow",
+                    "settings": "sdlc.TheSettings"
+                  }
+                },
+                {
+                  "shipment": "StageTwo",
+                  "title": "A second stage",
+                  "project": "libs/x",
+                  "command": [
+                    "../../trame.sh",
+                    "ship",
+                    "StageTwo",
+                    "--by"
+                  ],
+                  "file": ".github/workflows/x-check.yml",
+                  "toRoot": "../..",
+                  "installs": [
+                    "."
+                  ],
+                  "prepares": [],
+                  "delivers": [
+                    {
+                      "artifact": "Out",
+                      "path": "libs/x/out/a.txt"
+                    }
+                  ],
+                  "evidence": "libs/x/evidence",
+                  "deployed": {
+                    "command": [
+                      "../../trame.sh",
+                      "evidence"
+                    ],
+                    "verdict": "passed",
+                    "by": "--by",
+                    "url": "--url"
+                  },
+                  "review": {
+                    "command": [
+                      "../../trame.sh",
+                      "view",
+                      "review",
+                      "--format",
+                      "md"
+                    ],
+                    "lock": "trame.lock"
+                  },
+                  "from": {
+                    "artefact": "sdlc.TheWorkflow",
+                    "settings": "sdlc.TheSettings"
+                  }
+                },
+                {
+                  "shipment": "StageThree",
+                  "title": "A third stage",
+                  "project": "libs/x",
+                  "command": [
+                    "../../trame.sh",
+                    "ship",
+                    "StageThree",
+                    "--by"
+                  ],
+                  "file": ".github/workflows/x-check.yml",
+                  "toRoot": "../..",
+                  "installs": [
+                    "."
+                  ],
+                  "prepares": [],
+                  "delivers": [],
+                  "evidence": "libs/x/evidence",
+                  "deployed": {
+                    "command": [
+                      "../../trame.sh",
+                      "evidence"
+                    ],
+                    "verdict": "passed",
+                    "by": "--by",
+                    "url": "--url"
+                  },
+                  "review": {
+                    "command": [
+                      "../../trame.sh",
+                      "view",
+                      "review",
+                      "--format",
+                      "md"
+                    ],
+                    "lock": "trame.lock"
+                  },
+                  "from": {
+                    "artefact": "sdlc.TheWorkflow",
+                    "settings": "sdlc.TheSettings"
+                  }
+                }
+              ]
+            },
+            {
+              "on": {
+                "pullRequests": [
+                  "main"
+                ]
+              },
+              "runsOn": "ubuntu-24.04",
+              "node": 22,
+              "artefacts": {
+                "days": 5
+              },
+              "pullRequest": {
+                "review": false
+              },
+              "pages": true,
+              "stages": {
+                "StageTwo": {
+                  "job": "two"
+                }
+              }
+            }
+          ],
+          "expected": "# Written by trame ship from the graph, for the shipment \"A check\" of libs/x\n# From the artefact sdlc.TheWorkflow and its settings sdlc.TheSettings\n# Do not edit: change those nodes, then ship.\nname: A check\non:\n  pull_request:\n    branches:\n      - main\npermissions:\n  contents: read\n  pull-requests: write\n  pages: write\n  id-token: write\njobs:\n  ship:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: \"git fetch --depth=1 origin \\\"$GITHUB_BASE_REF\\\"\"\n        working-directory: libs/x\n      - run: |\n          git diff --quiet FETCH_HEAD -- \"$LOCK\" || gh pr merge \"$NUMBER\" --disable-auto || true\n        working-directory: libs/x\n        env:\n          GH_TOKEN: \"${{ github.token }}\"\n          NUMBER: \"${{ github.event.pull_request.number }}\"\n          LOCK: trame.lock\n          MARKER: \"<!-- The review of libs/x -->\"\n      - run: \"../../trame.sh ship Check --by \\\"${{ github.actor }}\\\"\"\n        working-directory: libs/x\n      - uses: actions/upload-artifact@v4\n        if: \"always()\"\n        with:\n          name: Check-evidence\n          path: libs/x/evidence\n          retention-days: 1\n  StageOne:\n    needs: ship\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - uses: actions/download-artifact@v4\n        with:\n          name: Check-evidence\n          path: libs/x/evidence\n      - run: \"../../trame.sh ship StageOne --by \\\"${{ github.actor }}\\\"\"\n        working-directory: libs/x\n      - uses: actions/upload-artifact@v4\n        if: \"always()\"\n        with:\n          name: StageOne-evidence\n          path: libs/x/evidence\n          retention-days: 1\n  two:\n    needs: StageOne\n    environment: github-pages\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - uses: actions/download-artifact@v4\n        with:\n          name: StageOne-evidence\n          path: libs/x/evidence\n      - run: \"../../trame.sh ship StageTwo --by \\\"${{ github.actor }}\\\"\"\n        working-directory: libs/x\n      - uses: actions/upload-pages-artifact@v3\n        with:\n          path: libs/x/out/a.txt\n          retention-days: 5\n      - id: deployment\n        uses: actions/deploy-pages@v4\n      - run: \"../../trame.sh evidence Out passed --by \\\"${{ github.actor }}\\\" --url \\\"${{ steps.deployment.outputs.page_url }}\\\"\"\n        working-directory: libs/x\n      - uses: actions/upload-artifact@v4\n        if: \"always()\"\n        with:\n          name: StageTwo-evidence\n          path: libs/x/evidence\n          retention-days: 1\n  StageThree:\n    needs: two\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - uses: actions/download-artifact@v4\n        with:\n          name: StageTwo-evidence\n          path: libs/x/evidence\n      - uses: actions/download-artifact@v4\n        with:\n          name: StageTwo\n          path: libs/x/out\n      - run: \"../../trame.sh ship StageThree --by \\\"${{ github.actor }}\\\"\"\n        working-directory: libs/x\n",
+          "actual": "# Written by trame ship from the graph, for the shipment \"A check\" of libs/x\n# From the artefact sdlc.TheWorkflow and its settings sdlc.TheSettings\n# Do not edit: change those nodes, then ship.\nname: A check\non:\n  pull_request:\n    branches:\n      - main\npermissions:\n  contents: read\n  pull-requests: write\n  pages: write\n  id-token: write\njobs:\n  ship:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: \"git fetch --depth=1 origin \\\"$GITHUB_BASE_REF\\\"\"\n        working-directory: libs/x\n      - run: |\n          git diff --quiet FETCH_HEAD -- \"$LOCK\" || gh pr merge \"$NUMBER\" --disable-auto || true\n        working-directory: libs/x\n        env:\n          GH_TOKEN: \"${{ github.token }}\"\n          NUMBER: \"${{ github.event.pull_request.number }}\"\n          LOCK: trame.lock\n          MARKER: \"<!-- The review of libs/x -->\"\n      - run: \"../../trame.sh ship Check --by \\\"${{ github.actor }}\\\"\"\n        working-directory: libs/x\n      - uses: actions/upload-artifact@v4\n        if: \"always()\"\n        with:\n          name: Check-evidence\n          path: libs/x/evidence\n          retention-days: 1\n  StageOne:\n    needs: ship\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - uses: actions/download-artifact@v4\n        with:\n          name: Check-evidence\n          path: libs/x/evidence\n      - run: \"../../trame.sh ship StageOne --by \\\"${{ github.actor }}\\\"\"\n        working-directory: libs/x\n      - uses: actions/upload-artifact@v4\n        if: \"always()\"\n        with:\n          name: StageOne-evidence\n          path: libs/x/evidence\n          retention-days: 1\n  two:\n    needs: StageOne\n    environment: github-pages\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - uses: actions/download-artifact@v4\n        with:\n          name: StageOne-evidence\n          path: libs/x/evidence\n      - run: \"../../trame.sh ship StageTwo --by \\\"${{ github.actor }}\\\"\"\n        working-directory: libs/x\n      - uses: actions/upload-pages-artifact@v3\n        with:\n          path: libs/x/out/a.txt\n          retention-days: 5\n      - id: deployment\n        uses: actions/deploy-pages@v4\n      - run: \"../../trame.sh evidence Out passed --by \\\"${{ github.actor }}\\\" --url \\\"${{ steps.deployment.outputs.page_url }}\\\"\"\n        working-directory: libs/x\n      - uses: actions/upload-artifact@v4\n        if: \"always()\"\n        with:\n          name: StageTwo-evidence\n          path: libs/x/evidence\n          retention-days: 1\n  StageThree:\n    needs: two\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - uses: actions/download-artifact@v4\n        with:\n          name: StageTwo-evidence\n          path: libs/x/evidence\n      - uses: actions/download-artifact@v4\n        with:\n          name: StageTwo\n          path: libs/x/out\n      - run: \"../../trame.sh ship StageThree --by \\\"${{ github.actor }}\\\"\"\n        working-directory: libs/x\n",
+          "parses": true,
+          "held": true
+        },
         {
           "input": [
             {
@@ -1189,7 +1743,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: keep.length (src/github.ts:269, never the way at line 269)"
+      ]
     },
     {
       "id": "github.PagesActions",
@@ -1389,6 +1945,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_14_0",
+      "kind": "release",
+      "title": "Version 0.14.0",
+      "source": "src/releases.ts:181",
+      "fields": {
+        "owner": "trame",
+        "version": "0.14.0",
+        "date": "2026-12-12",
+        "what": "Writers' examples that take each way: a site at each tag, packages restored, a pull request nobody reviews, three stages; the stage before each found by its place",
+        "fingerprint": "0aa9b25a2ce5cb45",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "releases.R0_2_0",
       "kind": "release",
       "title": "Version 0.2.0",
@@ -1530,7 +2101,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:52",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1571,9 +2142,7 @@
           "yaml.YamlDocument"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The library of writers is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -1622,7 +2191,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:104",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/ci-pull-request.yml",
@@ -1630,16 +2199,18 @@
       },
       "result": {
         "path": "../.github/workflows/ci-pull-request.yml",
-        "code": "4a1d7832"
+        "code": "1d2005b1"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:118",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1653,7 +2224,9 @@
           "github.GitHubWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The pull requests' workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.StatementsPublished",
@@ -1695,7 +2268,7 @@
       "kind": "artifact",
       "title": "The library of writers",
       "source": "src/sdlc.ts:29",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1703,11 +2276,9 @@
       },
       "result": {
         "path": "src",
-        "code": "ae6c94ef"
+        "code": "018f68f4"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -1772,6 +2343,57 @@
           {
             "input": [
               {
+                "shipment": "Check",
+                "title": "A check",
+                "project": ".",
+                "command": [
+                  "./trame.sh",
+                  "ship",
+                  "Check",
+                  "--by"
+                ],
+                "file": "scripts/check.sh",
+                "toRoot": "..",
+                "installs": [
+                  "."
+                ],
+                "restore": [
+                  "npm",
+                  "run",
+                  "restore"
+                ],
+                "prepares": [],
+                "delivers": [],
+                "evidence": "evidence",
+                "deployed": {
+                  "command": [
+                    "./trame.sh",
+                    "evidence"
+                  ],
+                  "verdict": "passed",
+                  "by": "--by",
+                  "url": "--url"
+                },
+                "review": {
+                  "command": [
+                    "./trame.sh",
+                    "view",
+                    "review",
+                    "--format",
+                    "md"
+                  ],
+                  "lock": "trame.lock"
+                },
+                "from": {
+                  "artefact": "sdlc.TheScript"
+                }
+              }
+            ],
+            "output": "#!/usr/bin/env bash\n# Written by trame ship from the graph, for the shipment \"A check\" of .\n# From the artefact sdlc.TheScript\n# Do not edit: change those nodes, then ship.\nset -euo pipefail\nby=\"${1:?give the name of the person who ships}\"\ncd \"$(dirname \"$0\")/..\"\n(cd \".\" && npm ci)\n(cd \".\" && npm run restore)\ncd \".\"\n./trame.sh ship Check --by \"$by\"\n"
+          },
+          {
+            "input": [
+              {
                 "shipment": "Preview",
                 "title": "A preview",
                 "project": "apps/poselia",
@@ -1832,6 +2454,60 @@
         ]
       },
       "result": [
+        {
+          "input": [
+            {
+              "shipment": "Check",
+              "title": "A check",
+              "project": ".",
+              "command": [
+                "./trame.sh",
+                "ship",
+                "Check",
+                "--by"
+              ],
+              "file": "scripts/check.sh",
+              "toRoot": "..",
+              "installs": [
+                "."
+              ],
+              "restore": [
+                "npm",
+                "run",
+                "restore"
+              ],
+              "prepares": [],
+              "delivers": [],
+              "evidence": "evidence",
+              "deployed": {
+                "command": [
+                  "./trame.sh",
+                  "evidence"
+                ],
+                "verdict": "passed",
+                "by": "--by",
+                "url": "--url"
+              },
+              "review": {
+                "command": [
+                  "./trame.sh",
+                  "view",
+                  "review",
+                  "--format",
+                  "md"
+                ],
+                "lock": "trame.lock"
+              },
+              "from": {
+                "artefact": "sdlc.TheScript"
+              }
+            }
+          ],
+          "expected": "#!/usr/bin/env bash\n# Written by trame ship from the graph, for the shipment \"A check\" of .\n# From the artefact sdlc.TheScript\n# Do not edit: change those nodes, then ship.\nset -euo pipefail\nby=\"${1:?give the name of the person who ships}\"\ncd \"$(dirname \"$0\")/..\"\n(cd \".\" && npm ci)\n(cd \".\" && npm run restore)\ncd \".\"\n./trame.sh ship Check --by \"$by\"\n",
+          "actual": "#!/usr/bin/env bash\n# Written by trame ship from the graph, for the shipment \"A check\" of .\n# From the artefact sdlc.TheScript\n# Do not edit: change those nodes, then ship.\nset -euo pipefail\nby=\"${1:?give the name of the person who ships}\"\ncd \"$(dirname \"$0\")/..\"\n(cd \".\" && npm ci)\n(cd \".\" && npm run restore)\ncd \".\"\n./trame.sh ship Check --by \"$by\"\n",
+          "parses": true,
+          "held": true
+        },
         {
           "input": [
             {
@@ -2140,6 +2816,27 @@
               {
                 "map": [
                   [
+                    "steps",
+                    {
+                      "list": [
+                        {},
+                        {
+                          "map": []
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            "output": "steps:\n  -\n  -\n"
+          },
+          {
+            "input": [
+              [],
+              {
+                "map": [
+                  [
                     "branches",
                     {
                       "list": [
@@ -2274,6 +2971,30 @@
           ],
           "expected": "steps:\n  - uses: actions/setup-node@v4\n    with:\n      node-version: 22\n  - run: \"trame.sh ship Preview --by \\\"${{ github.actor }}\\\"\"\n    working-directory: apps/poselia\n  - with:\n      path: |\n        apps/poselia/evidence\n        apps/poselia/dist/poselia.html\n",
           "actual": "steps:\n  - uses: actions/setup-node@v4\n    with:\n      node-version: 22\n  - run: \"trame.sh ship Preview --by \\\"${{ github.actor }}\\\"\"\n    working-directory: apps/poselia\n  - with:\n      path: |\n        apps/poselia/evidence\n        apps/poselia/dist/poselia.html\n",
+          "parses": true,
+          "held": true
+        },
+        {
+          "input": [
+            [],
+            {
+              "map": [
+                [
+                  "steps",
+                  {
+                    "list": [
+                      {},
+                      {
+                        "map": []
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          "expected": "steps:\n  -\n  -\n",
+          "actual": "steps:\n  -\n  -\n",
           "parses": true,
           "held": true
         },
@@ -2431,6 +3152,16 @@
     },
     {
       "from": "releases.R0_13_0",
+      "to": "product.RunsElsewhere",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_14_0",
+      "to": "product.OneWriterPerPlace",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_14_0",
       "to": "product.RunsElsewhere",
       "kind": "serves"
     },
@@ -2876,11 +3607,5 @@
     }
   ],
   "resolutions": [],
-  "diagnostics": [
-    {
-      "severity": "warning",
-      "where": "evidence",
-      "what": "3 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
-    }
-  ]
+  "diagnostics": []
 }

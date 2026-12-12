@@ -86,6 +86,22 @@ The writer asks the project's way of merging (std's Merging) what keeps GitHub f
 - Released by: trame
 - Serves: [Each place is a writer](product.md#OneWriterPerPlace), [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)
 
+<a id="R0_14_0"></a>
+
+### Version 0.14.0
+
+`R0_14_0` · `src/releases.ts:181`
+
+Writers' examples that take each way: a site at each tag, packages restored, a pull request nobody reviews, three stages; the stage before each found by its place
+
+- Version: `0.14.0`
+- Released on: 12 December 2026
+- Fingerprint: `0aa9b25a2ce5cb45`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Each place is a writer](product.md#OneWriterPerPlace), [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)
+
 <a id="R0_2_0"></a>
 
 ### Version 0.2.0

@@ -240,7 +240,7 @@ The scenarios run 2 of the 2 branches they measure each way.
 - Owner: trame
 - Parameters: `publishes` ← [Whether a project publishes a part](#PartPublished)
 - Refines: [Rules applied, not written again](product.md#SharedRules)
-- Applied by the obligation: [What it states, published](sdlc.md#StatementsPublished)
+- Applied by the obligation: [What it states, published](../.trame/ci/docs/sdlc.md#StatementsPublished), [What it states, published](sdlc.md#StatementsPublished)
 
 <a id="PublishedCriteria"></a>
 

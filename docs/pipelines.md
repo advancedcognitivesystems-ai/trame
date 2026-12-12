@@ -624,8 +624,8 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `.github/workflows/trame-pull-request.yml` | [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow) | — | **unknown** | 12 December 2026 by claude  |
-| 2 | produce | [The site's workflow](sdlc.md#SiteWorkflow) · `.github/workflows/trame-site.yml` | [A workflow of GitHub Actions](../ci/releases/0.13.0/docs/github.md#GitHubWorkflow) | — | **unknown** | 12 December 2026 by claude  |
+| 1 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `.github/workflows/trame-pull-request.yml` | [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow) | — | **unknown** | 12 December 2026 by claude  |
+| 2 | produce | [The site's workflow](sdlc.md#SiteWorkflow) · `.github/workflows/trame-site.yml` | [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow) | — | **unknown** | 12 December 2026 by claude  |
 | 3 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 4 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **unknown** | 12 December 2026 by claude  |
 | 5 | prove | [The site's workflow](sdlc.md#SiteWorkflow) | — | the shipment | **unknown** | 12 December 2026 by claude  |

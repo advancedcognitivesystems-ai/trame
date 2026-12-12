@@ -30,7 +30,7 @@ export const StandardLibrary = pkg({
  * this machine.
  */
 export const ContinuousIntegration = pkg({
-  owner: "ghalaax", packageName: "ci", version: "0.13.0", joins: "library", from: "registry",
+  owner: "ghalaax", packageName: "ci", version: "0.14.0", joins: "library", from: "registry",
   serves: [GeometryWrittenOnce],
 })
 

@@ -46,8 +46,8 @@ An amendment written by trame amend or from the page is recorded where the proje
 | [Local](#Local) | [Amendments in place](platform.md#InPlaceSources) | [Amendments go in the sources](platform.md#AmendmentsInPlace) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Amendments in place](platform.md#InPlaceSources) | [Amendments go in the sources](platform.md#AmendmentsInPlace) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -91,8 +91,8 @@ Gathers the page's program and what it imports into a single module for the brow
 | [Local](#Local) | [esbuild](platform.md#Esbuild) | [esbuild bundles the page's program](platform.md#EsbuildBundles) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [esbuild](platform.md#Esbuild) | [esbuild bundles the page's program](platform.md#EsbuildBundles) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -138,8 +138,8 @@ Decides 1 branch of the code:
 | [Local](#Local) | [System clock](platform.md#SystemClock) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Stopped clock](platform.md#StoppedClock) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -188,8 +188,8 @@ A piece of work (a scenario played) run alone and measured: how many times the c
 | [Local](#Local) | [V8's coverage](platform.md#V8Coverage) | [What the scenarios run is measured by V8](platform.md#MeasuredByV8) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [V8's coverage](platform.md#V8Coverage) | [What the scenarios run is measured by V8](platform.md#MeasuredByV8) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -253,8 +253,8 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 | [Local](#Local) | [Command line](platform.md#NodeCommandLine) | [NodePlatform](platform.md#NodePlatform) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Command line](platform.md#NodeCommandLine) | [NodePlatform](platform.md#NodePlatform) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -296,8 +296,8 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 | [Local](#Local) | [System files, for reading](platform.md#DiskReading) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Files in memory, over the disk](platform.md#MemoryFiles) | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -408,8 +408,8 @@ Copies, links, removes and compares files and directories: what an advance does 
 | [Local](#Local) | [Trees on disk](platform.md#DiskTrees) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Files in memory, over the disk](platform.md#MemoryFiles) | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -457,8 +457,8 @@ Decides 3 branches of the code:
 | [Local](#Local) | [System files, for writing](platform.md#DiskWriting) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Files in memory, over the disk](platform.md#MemoryFiles) | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -500,8 +500,8 @@ Decides 3 branches of the code:
 | [Local](#Local) | [SHA-256 hashes](platform.md#NodeHashing) | [NodePlatform](platform.md#NodePlatform) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [SHA-256 hashes](platform.md#NodeHashing) | [NodePlatform](platform.md#NodePlatform) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -549,8 +549,8 @@ What a computation found, kept under its key while the process runs. Asked again
 | [Local](#Local) | [Results kept in the process](platform.md#ResultsInTheProcess) | [NodePlatform](platform.md#NodePlatform) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Results kept in the process](platform.md#ResultsInTheProcess) | [NodePlatform](platform.md#NodePlatform) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -597,8 +597,8 @@ What a run found (a scenario played), kept under the fingerprint of what it ran:
 | [Local](#Local) | [The runs of a project](engine.md#ProjectRuns) | [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [The runs of a project](engine.md#ProjectRuns) | [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -668,8 +668,8 @@ Runs a module of the graph, of a kind or of a view, and reads what it exports.
 | [Local](#Local) | [tsx loader](platform.md#TsxLoader) | [tsx runs TypeScript](platform.md#TsxRuns) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [tsx loader](platform.md#TsxLoader) | [tsx runs TypeScript](platform.md#TsxRuns) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -713,8 +713,8 @@ Installs the packages a project's manifest names and keeps its lockfile with the
 | [Local](#Local) | [npm installs](platform.md#NpmInstall) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [No installer in test](platform.md#NoInstallsInTest) | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -758,8 +758,8 @@ What the registry says of the packages a project installs: their known vulnerabi
 | [Local](#Local) | [npm's reports](platform.md#NpmReports) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [No registry in test](platform.md#NoReportsInTest) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -803,8 +803,8 @@ Computations on file paths, without touching the files.
 | [Local](#Local) | [Node paths](platform.md#NodePaths) | [NodePlatform](platform.md#NodePlatform) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Node paths](platform.md#NodePaths) | [NodePlatform](platform.md#NodePlatform) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -924,8 +924,8 @@ The registry of nodes and kinds, and the tooling of frozen programs: what the la
 | [Local](#Local) | [Trame's prelude](platform.md#TramePrelude) | [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Trame's prelude](platform.md#TramePrelude) | [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -1038,8 +1038,8 @@ The current directory, the environment, and starting other processes.
 | [Local](#Local) | [Node process](platform.md#NodeProcess) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Example process](platform.md#ExampleProcess) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -1088,8 +1088,8 @@ In a scenario: where the next commands run, what the programs started answer, an
 | [Local](#Local) | none | — |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Example process](platform.md#ExampleProcess) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -1132,8 +1132,8 @@ Runs another engine (a frozen generation, a candidate) and reads what it prints.
 | [Local](#Local) | [Node programs](platform.md#NodePrograms) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Example process](platform.md#ExampleProcess) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -1181,8 +1181,8 @@ The runs of a project under their keys: in the process (the scenarios of the sce
 | [Local](#Local) | [Runs kept on disk](platform.md#RunsOnDisk) | [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Runs kept in the process](platform.md#RunsInTheProcess) | [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -1230,8 +1230,8 @@ Parses a text with a tree-sitter grammar, and gives back what queries catch in i
 | [Local](#Local) | [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | [tree-sitter reads the bodies](platform.md#TreeSitterReads) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | [tree-sitter reads the bodies](platform.md#TreeSitterReads) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -1284,8 +1284,8 @@ The arguments, the outputs, the exit code.
 | [Local](#Local) | [Node terminal](platform.md#NodeTerminal) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Terminal in memory](platform.md#MemoryTerminal) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -1333,8 +1333,8 @@ What the engine printed, when the terminal is simulated.
 | [Local](#Local) | none | — |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Terminal in memory](platform.md#MemoryTerminal) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -1377,8 +1377,8 @@ The errors of a project's program, as a compiler of TypeScript finds them (B3, s
 | [Local](#Local) | [Checked by TypeScript 7](platform.md#CheckedByTypeScriptSeven) | [Types checked by TypeScript 7](platform.md#TypesCheckedOutsideTheEngine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Checked by TypeScript 7](platform.md#CheckedByTypeScriptSeven) | [Types checked by TypeScript 7](platform.md#TypesCheckedOutsideTheEngine) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -1423,8 +1423,8 @@ Reads the code of the graph and checks it.
 | [Local](#Local) | [TypeScript compiler](platform.md#RealTypeScript) | [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [TypeScript compiler](platform.md#RealTypeScript) | [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
@@ -1474,8 +1474,8 @@ What the engine wrote, when writing is simulated.
 | [Local](#Local) | none | — |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Files in memory, over the disk](platform.md#MemoryFiles) | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) |
-| [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |

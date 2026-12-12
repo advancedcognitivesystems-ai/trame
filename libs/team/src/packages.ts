@@ -16,7 +16,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "16
  * in Trame's repository: the workflow that checks each pull request is written from the graph.
  */
 export const ContinuousIntegration = pkg({
-  owner: "trame", packageName: "ci", version: "0.13.0", joins: "library", from: "path", at: "../../ci/releases/0.13.0",
+  owner: "trame", packageName: "ci", version: "0.14.0", joins: "library", from: "path", at: "../../ci/releases/0.14.0",
   serves: [DeclaredOnce],
 })
 

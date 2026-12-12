@@ -26,6 +26,7 @@ Section: § 8.2 Block collection styles; § 7.3.1 Double-quoted style · `https:
 |---|---|---|
 | `["Written from the graph"], {"map":[["name",{"text":"A preview"}],["on",{"map":[["workflow_dispatch",{}]]}]]}` | `"# Written from the graph\nname: A preview\non:\n  workflow_dispatch:\n"` | held, read as YAML documents |
 | `[], {"map":[["steps",{"list":[{"map":[["uses",{"text":"actions/setup-node@v4"}],["with",{"map":[["node-version",{"number":22}]]}]]},{"map":[["run",{"text":"trame.sh ship Preview --by \"${{ github.actor }}\""}],["working-directory",{"text":"apps/poselia"}]]},{"map":[["with",{"map":[["path",{"lines":["apps/poselia/evidence","apps/poselia/dist/poselia.html"]}]]}]]}]}]]}` | `"steps:\n  - uses: actions/setup-node@v4\n    with:\n      node-version: 22\n  - run: \"trame.sh ship Preview --by \\\"${{ github.actor }}\\\"\"\n    working-directory: apps/poselia\n  - with:\n      path: \|\n        apps/poselia/evidence\n        apps/poselia/dist/poselia.html\n"` | held, read as YAML documents |
+| `[], {"map":[["steps",{"list":[{},{"map":[]}]}]]}` | `"steps:\n  -\n  -\n"` | held, read as YAML documents |
 | `[], {"map":[["branches",{"list":[{"text":"main"},{"text":"release/*"}]}],["if",{"text":"always()"}]]}` | `"branches:\n  - main\n  - \"release/*\"\nif: \"always()\"\n"` | held, read as YAML documents |
 
 - Owner: trame

@@ -969,7 +969,7 @@
           "status": "passed"
         },
         {
-          "name": "A candidate that builds differently and breaks a law is refused, the differences written (  ✗ the generation in place, g167, archived no language that could be given to it | Differences with g167: differences.diff | Not accepted (requirement \"Accept a candidate\"): read the differences, then run again with --accept if they are wanted.)",
+          "name": "A candidate that builds differently and breaks a law is refused, the differences written (  ✓ g166 runs | Differences with g167: differences.diff | Not accepted (requirement \"Accept a candidate\"): read the differences, then run again with --accept if they are wanted.)",
           "status": "passed"
         },
         {
@@ -6728,10 +6728,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.13.0",
+        "version": "0.14.0",
         "joins": "library",
         "from": "path",
-        "at": "ci/releases/0.13.0"
+        "at": "ci/releases/0.14.0"
       },
       "diagnostics": []
     },
@@ -15802,7 +15802,7 @@
       },
       "result": {
         "path": ".github/workflows/trame-pull-request.yml",
-        "code": "eda35fc0"
+        "code": "69fa8e3a"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -16601,7 +16601,7 @@
       },
       "result": {
         "path": ".github/workflows/trame-site.yml",
-        "code": "38f7e772"
+        "code": "1e9c2628"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -16655,7 +16655,7 @@
       },
       "result": {
         "path": "src",
-        "code": "6978a13b"
+        "code": "7b9b140d"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
