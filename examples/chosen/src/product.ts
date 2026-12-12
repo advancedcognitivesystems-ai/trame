@@ -5,6 +5,7 @@ import { decision } from "#trame/kinds/decision"
 import { actor } from "#trame/kinds/actor"
 import { obligation } from "#trame/kinds/obligation"
 import { policy } from "#trame/kinds/policy"
+import { removal } from "#trame/kinds/removal"
 import { ActorSort, DeclarationPart, KindName, Severity } from "#trame/kernel"
 import { Published } from "#judgment/obligations"
 
@@ -26,6 +27,18 @@ export const KeptFor = decision<number>({
   value: 30,
   rejected: { "For ever": "a device fills up" },
 })
+
+/**
+ * How notes are kept
+ * How many days, and whether they go to an archive after.
+ */
+export const Keeping = decision<{ days: number; archive?: boolean }>({ owner: "tester", value: { days: 30, archive: true } })
+
+/**
+ * Notes no longer go to an archive
+ * Nothing reads the archive any more: the part is taken out of the value.
+ */
+export const NoArchive = removal(Keeping, "value.archive", { owner: "tester", why: "Nothing reads the archive any more" })
 
 /**
  * What is published here

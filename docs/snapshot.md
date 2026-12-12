@@ -393,7 +393,7 @@ export default () => limit, module: ./limits }, global: { code: export default (
 Decision · `ChosenSamples`
 
 - Decided by: trame
-- Value: { goal: product.NotesKept, decision: product.KeptFor, actor: product.Tester }
+- Value: { goal: product.NotesKept, decision: product.KeptFor, actor: product.Tester, removed: { decision: product.Keeping, gone: archive, kept: days } }
 
 ### Who a measure is recorded for
 
@@ -731,6 +731,16 @@ Scenario · `PageDelivered` · **held**
 - Verifies: Deliver, The names a bundle is led by
 - In: Test
 - Depends on: Deliver, Process log, Write log, The projects of the repository the scenarios enter, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios
+
+### A part of a value removed
+
+Scenario · `PartRemoved` · **held**
+
+- Owner: trame
+- Parameters: { compiler: engine.Compiler, processLog: architecture.ProcessLog, currentProcess: architecture.Process, clock: architecture.Clock, projects: command-scenarios.ScenarioProjects, samples: command-scenarios.ChosenSamples, messages: messages.ScenarioMessages }
+- Verifies: Compiler
+- In: Test
+- Depends on: Compiler, Process log, Process, Clock, The projects of the repository the scenarios enter, What a project publishes, in a scenario, Messages of the scenarios
 
 ### Only the parts a project chooses are published
 
@@ -2591,14 +2601,14 @@ Implementation · `CheckedByTypeScriptSix`
 
 ### System files, for reading
 
-Implementation · `DiskReading` · **held**
+Implementation · `DiskReading` · **unknown**
 
 - Owner: trame
 - Implements: File reading
 
 ### Trees on disk
 
-Implementation · `DiskTrees` · **held**
+Implementation · `DiskTrees` · **unknown**
 
 - Owner: trame
 - Parameters: { diff: std/text.UnifiedDiff, node: std/system.NodeCli, events: std/system.NodeEvents }
@@ -2606,7 +2616,7 @@ Implementation · `DiskTrees` · **held**
 
 ### System files, for writing
 
-Implementation · `DiskWriting` · **held**
+Implementation · `DiskWriting` · **unknown**
 
 - Owner: trame
 - Implements: File writing
@@ -2680,7 +2690,7 @@ Implementation · `NodePaths` · **held**
 
 ### Node process
 
-Implementation · `NodeProcess` · **held**
+Implementation · `NodeProcess` · **unknown**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, node: std/system.NodeCli, runner: platform.TypeScriptRunner, variables: conventions.TrameEnvironment, exit: std/system.ExitStatus, values: std/algebra.ValueTypes }
@@ -2689,7 +2699,7 @@ Implementation · `NodeProcess` · **held**
 
 ### Node programs
 
-Implementation · `NodePrograms` · **held**
+Implementation · `NodePrograms` · **unknown**
 
 - Owner: trame
 - Parameters: { node: std/system.NodeCli, runner: platform.TypeScriptRunner, events: std/system.NodeEvents }
@@ -2698,7 +2708,7 @@ Implementation · `NodePrograms` · **held**
 
 ### Node terminal
 
-Implementation · `NodeTerminal` · **held**
+Implementation · `NodeTerminal` · **unknown**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, exitStatus: std/system.ExitStatus, events: std/system.NodeEvents, posix: std/system.Posix, messages: messages.PlatformMessages }
@@ -2716,7 +2726,7 @@ Implementation · `NoInstallsInTest` · **held**
 
 ### npm installs
 
-Implementation · `NpmInstall` · **held**
+Implementation · `NpmInstall` · **unknown**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, node: std/system.NodeCli, events: std/system.NodeEvents, exitStatus: std/system.ExitStatus }
@@ -2724,7 +2734,7 @@ Implementation · `NpmInstall` · **held**
 
 ### npm's reports
 
-Implementation · `NpmReports` · **held**
+Implementation · `NpmReports` · **unknown**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, values: std/algebra.ValueTypes, counts: std/algebra.Counts, punctuation: documents/language.Punctuation }
@@ -2762,7 +2772,7 @@ Implementation · `RunsInTheProcess` · **held**
 
 ### Runs kept on disk
 
-Implementation · `RunsOnDisk` · **held**
+Implementation · `RunsOnDisk` · **unknown**
 
 - Owner: trame
 - Parameters: { layout: conventions.Layout, files: platform.EngineFiles, engines: engine.EngineFingerprint, scope: engine.KeptRunsScope, encodings: std/system.NodeEncodings }
@@ -2771,7 +2781,7 @@ Implementation · `RunsOnDisk` · **held**
 
 ### System clock
 
-Implementation · `SystemClock` · **held**
+Implementation · `SystemClock` · **unknown**
 
 - Owner: trame
 - Parameters: { iso: std/measures.Iso8601, environment: conventions.TrameEnvironment, sequences: std/algebra.Sequences }
@@ -2903,7 +2913,7 @@ Technical choice · `MeasuredByV8` · **held**
 
 ### On a machine, Node.js reads, writes and runs
 
-Technical choice · `NodeMachine` · **held**
+Technical choice · `NodeMachine` · **unknown**
 
 - Decided by: trame
 - Context: What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.
@@ -2963,7 +2973,7 @@ Technical choice · `RunsKeptInTheProcess` · **held**
 
 ### On a machine, runs are kept on disk
 
-Technical choice · `RunsKeptOnDisk` · **held**
+Technical choice · `RunsKeptOnDisk` · **unknown**
 
 - Decided by: trame
 - Context: The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.
@@ -3310,6 +3320,17 @@ Architecture decision · `PublicationChosen` · **held**
 - Serves: A single source of truth
 - Applied by: Compiler, Lock, Publish
 
+### A part of a value is removed by a removal
+
+Architecture decision · `RemovedByARemoval` · **held**
+
+- Decided by: trame
+- Context: A published value keeps a part nothing reads any more: the example's and Poselia's settings of their workflow still say a word of merging, which the way of merging, now a strategy of std, made useless. An amendment can only set a part to another value, a repeal only take the whole decision out; changing the declaration is an error of trame.lock.
+- Consequences: A kind of its own, removal: removal(target, "value.pullRequest.merge", { owner, why, from, until }) claims the part at its path, and the engine takes it out of the value (the key gone, not set to a mark) while the removal is in force. Two removals of the same part are a duplicate; a removal and an amendment of overlapping parts are contested, for the target's owner to settle. A removal is a record, published whole; the target's owner approves it, as an amendment. A path that leads to nothing, or to the whole node, is an error of its owner.
+- Rejected: Composing: a mark in an amendment's patch (removed, typed only on an optional key), one kind would then say two things, a new value and none, and its rules (the value's type, the same value twice, what its end leaves) would each need an exception; An amendment that rewrites the whole object around the part, it would carry again every value it does not change, and contest every other amendment of that object
+- Serves: A single source of truth
+- Applied by: Compiler
+
 ### A rule's cases are measured
 
 Architecture decision · `RulesCasesMeasured` · **held**
@@ -3323,7 +3344,7 @@ Architecture decision · `RulesCasesMeasured` · **held**
 
 ### A run is kept while what it reads is as it was
 
-Architecture decision · `RunsKept` · **held**
+Architecture decision · `RunsKept` · **unknown**
 
 - Decided by: trame
 - Context: A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).
@@ -3356,7 +3377,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **held**
+Architecture decision · `ShippedThroughTheGraph` · **unknown**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -6584,7 +6605,7 @@ Role · `Maintainers`
 
 ### The candidate engine
 
-Artefact · `EngineCandidate` · **held**
+Artefact · `EngineCandidate` · **unknown**
 
 - Owner: trame
 - Path: out/local/trame-cli.ts
@@ -6636,7 +6657,7 @@ Artefact · `TheEngine` · **unknown**
 
 ### The candidate plays the laws
 
-Check · `CandidateKeepsTheLaws` · **held**
+Check · `CandidateKeepsTheLaws` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -6645,7 +6666,7 @@ Check · `CandidateKeepsTheLaws` · **held**
 
 ### The candidate runs on the machine
 
-Check · `CandidateRunsOnTheMachine` · **held**
+Check · `CandidateRunsOnTheMachine` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -6713,7 +6734,7 @@ Shipment · `IntoMain` · **unknown**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **held**
+Shipment · `NextGeneration` · **unknown**
 
 - Owner: trame
 - Target: generation

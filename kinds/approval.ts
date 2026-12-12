@@ -4,7 +4,7 @@ import words from "./words"
 const say = words()
 
 const edges = {
-  approves: edge.one([KindName.amendment], { label: say.approvalApproves(), inverse: say.approvalApprovedBy() }),
+  approves: edge.one([KindName.amendment, KindName.removal], { label: say.approvalApproves(), inverse: say.approvalApprovedBy() }),
 }
 const E = keysOf(edges)
 
@@ -14,7 +14,7 @@ const fields = {
 }
 const F = keysOf(fields)
 
-/** An approval: someone approves an amendment. Shown inside the amendment. */
+/** An approval: someone approves an amendment or a removal (since g166). Shown inside what it approves. */
 export const approval = defineKind({
   name: KindName.approval,
   label: { one: say.approvalApproval(), many: say.approvalApprovals() },

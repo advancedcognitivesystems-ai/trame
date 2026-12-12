@@ -764,6 +764,7 @@ export const ScenarioMessages = catalog({
     graphPageFails: () => "A graph page whose figure is not drawn, raising an error, fails and says why",
     emptyGraphPageSaysAll: () => "A graph page that shows nothing fails, saying each part missing",
     registryKeepsWhatItHolds: () => "Published again, a version the registry holds stays as it is",
+    partRemovedFromTheValue: (part: string) => `A removal takes ${part} out of the value it is in force on, the rest kept`,
     onlyChosenPartsPublished: () => "trame publish freezes the parts the project chooses, and no other: a decision's value and an actor stay free",
     repositoryReadAsLeft: () => "A repository left by hand is read: it does not hold the settings, and the parts that differ are said",
     repositorySet: () => "Setting the repository applies the settings once, and it holds them, read back",

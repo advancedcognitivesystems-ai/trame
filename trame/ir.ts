@@ -103,6 +103,8 @@ export const HoleCode = {
   amendmentAwaitsApproval: "amendment-awaits-approval",
   amendmentEndsOnNothing: "amendment-ends-on-nothing",
   amendmentEndsSoon: "amendment-ends-soon",
+  removalOfNothing: "removal-of-nothing",
+  removalOfTheWholeNode: "removal-of-the-whole-node",
   // Architecture: ADRs, ports, bindings, components, audiences.
   adrNotApplied: "adr-not-applied",
   adrUnprovable: "adr-unprovable",

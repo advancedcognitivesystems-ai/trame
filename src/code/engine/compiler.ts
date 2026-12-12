@@ -280,7 +280,7 @@ const body = (deps: Deps) => {
   const { makeGraph } = deps.graph
   const { wireDeps, bodyPath, bodyOf, depsOf, plan, constantsOf } = deps.wiring
   const { driverFor, graphDriver } = deps.drivers
-  const { kinds, allNodes, meta, isNode, isHole, refOf, ownerOf, Hole, Contested, HOLE, REMOVE, getPath, setPath, cloneData, overlaps, isFileBody } = deps.prelude.internal
+  const { kinds, allNodes, meta, isNode, isHole, refOf, ownerOf, Hole, Contested, HOLE, REMOVE, getPath, setPath, unsetPath, cloneData, overlaps, isFileBody } = deps.prelude.internal
 
   const moduleOf = (d: Diag): string | undefined => (d.node ? meta(d.node).module : d.module)
 
@@ -935,7 +935,11 @@ const body = (deps: Deps) => {
       }
       // A body stays as declared (inline, or in its file): wiring, and the program assembled, compose it with the
       // amendments of it, in the order they are applied here (since g105).
-      if (type !== FieldType.body) setPath(tm.data, c.path, value)
+      // A part removed is gone from the value, not set to a mark (since g166: a removal).
+      if (type !== FieldType.body) {
+        if (value === REMOVE) unsetPath(tm.data, c.path)
+        else setPath(tm.data, c.path, value)
+      }
       const entry = (tm.amendedBy ??= []).find((a) => a.by === c.by)
       if (entry) entry.paths.push(c.path)
       else tm.amendedBy.push({ by: c.by, paths: [c.path] })

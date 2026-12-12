@@ -265,7 +265,7 @@ export const LanguageEffect = { asynchronous: "asynchronous" } as const
 export const KindName = {
   goal: "goal", requirement: "requirement", slo: "slo", standard: "standard", vocabulary: "vocabulary", structure: "structure",
   syntax: "syntax", language: "language", pattern: "pattern", decision: "decision", adr: "adr", assumption: "assumption",
-  acceptance: "acceptance", amendment: "amendment", repeal: "repeal", approval: "approval", component: "component", port: "port",
+  acceptance: "acceptance", amendment: "amendment", removal: "removal", repeal: "repeal", approval: "approval", component: "component", port: "port",
   release: "release", rule: "rule", function: "function", stylesheet: "stylesheet", entry: "entry", catalog: "catalog",
   implementation: "implementation", package: "package", binding: "binding", environment: "environment", scenario: "scenario",
   delivery: "delivery", dataset: "dataset", role: "role", artifact: "artifact", check: "check", review: "review", shipment: "shipment",
