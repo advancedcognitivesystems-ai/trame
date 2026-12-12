@@ -375,7 +375,9 @@
           "language": "typescript"
         }
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: error (src/code/scrypt-passwords.ts:12, never the way at line 12)"
+      ]
     },
     {
       "id": "accounts.SecretsInMemory",
@@ -857,9 +859,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "168",
+        "version": "170",
         "joins": "language",
-        "at": "../../generations/g168"
+        "at": "../../generations/g170"
       },
       "diagnostics": []
     },
@@ -1305,6 +1307,21 @@
         "date": "2026-12-10",
         "what": "What a caller is besides who (ABAC: SubjectAttributes, a provider's claims) and the root account made at a deployment from a secret",
         "fingerprint": "a622cb204fe953cc",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_4_0",
+      "kind": "release",
+      "title": "Version 0.4.0",
+      "source": "src/releases.ts:51",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.0",
+        "date": "2026-12-12",
+        "what": "The cost scrypt hashes with is decided (ScryptCost, OWASP's minimum), and a scenario may decide a lighter one for itself",
+        "fingerprint": "64bb5188f2c4705a",
         "language": "shared"
       },
       "diagnostics": []
@@ -3013,7 +3030,7 @@
       },
       "result": {
         "path": "src",
-        "code": "2b716ed3"
+        "code": "c0b188c4"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -3795,6 +3812,11 @@
     },
     {
       "from": "releases.R0_3_0",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
       "to": "product.CallersKnown",
       "kind": "serves"
     },
@@ -5246,11 +5268,5 @@
     }
   ],
   "resolutions": [],
-  "diagnostics": [
-    {
-      "severity": "warning",
-      "where": "evidence",
-      "what": "8 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
-    }
-  ]
+  "diagnostics": []
 }

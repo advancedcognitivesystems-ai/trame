@@ -84,87 +84,88 @@ flowchart TB
     n58["Version 0.1.0<br/><small>Release</small>"]:::neutral
     n59["Version 0.2.0<br/><small>Release</small>"]:::neutral
     n60["Version 0.3.0<br/><small>Release</small>"]:::neutral
+    n61["Version 0.4.0<br/><small>Release</small>"]:::neutral
   end
   subgraph scenarios["Access · Scenarios"]
-    n61["What the library's scenarios check<br/><small>Message catalog</small>"]:::neutral
-    n62["What the scenarios give<br/><small>Decision</small>"]:::neutral
-    n63["Accounts identify their people<br/><small>Scenario</small>"]:::held
-    n64["Accounts on a database in memory<br/><small>Technical choice</small>"]:::held
-    n65["The attributes the scenarios keep<br/><small>Technical choice</small>"]:::held
-    n66["The provider of the scenarios, for its people alone<br/><small>Function</small>"]:::held
-    n67["A model as a product might read it<br/><small>Decision</small>"]:::neutral
-    n68["Deny overrides, played<br/><small>Scenario</small>"]:::held
-    n69["Deny unless permit, played<br/><small>Scenario</small>"]:::held
-    n70["First applicable, played<br/><small>Scenario</small>"]:::held
-    n71["Permit overrides, played<br/><small>Scenario</small>"]:::held
-    n72["Permit unless deny, played<br/><small>Scenario</small>"]:::held
-    n73["Decisions to combine<br/><small>Decision</small>"]:::neutral
-    n74["Deny unless permit<br/><small>Environment</small>"]:::neutral
-    n75["Deny unless permit, where it is played<br/><small>Technical choice</small>"]:::held
-    n76["Every algorithm is played<br/><small>Architecture decision</small>"]:::held
-    n77["First applicable, where it is played<br/><small>Technical choice</small>"]:::held
-    n78["First applicable<br/><small>Environment</small>"]:::neutral
-    n79["Rules that guard a call<br/><small>Scenario</small>"]:::held
-    n80["Hashed and drawn for real<br/><small>Technical choice</small>"]:::held
-    n81["The provider's keys, in memory<br/><small>Function</small>"]:::held
-    n82["Judged as the language says<br/><small>Technical choice</small>"]:::held
-    n83["A model read from its JSON<br/><small>Environment</small>"]:::neutral
-    n84["The model read from its JSON<br/><small>Function</small>"]:::held
-    n85["The model read from its JSON, where it is played<br/><small>Technical choice</small>"]:::held
-    n86["Relations of a model read from its JSON<br/><small>Scenario</small>"]:::held
-    n87["Permit overrides<br/><small>Environment</small>"]:::neutral
-    n88["Each algorithm where it is played<br/><small>Technical choice</small>"]:::held
-    n89["Permit unless deny<br/><small>Environment</small>"]:::neutral
-    n90["Permit unless deny, where it is played<br/><small>Technical choice</small>"]:::held
-    n91["Played on what a product runs<br/><small>Architecture decision</small>"]:::held
-    n92["Each way of trusting the provider where it is played<br/><small>Technical choice</small>"]:::held
-    n93["The provider for its people alone, where it is played<br/><small>Technical choice</small>"]:::held
-    n94["A provider identifies its people alone<br/><small>Scenario</small>"]:::held
-    n95["A provider identifies its people<br/><small>Scenario</small>"]:::held
-    n96["A provider in memory<br/><small>Technical choice</small>"]:::held
-    n97["A provider's sample<br/><small>Decision</small>"]:::neutral
-    n98["A provider<br/><small>Environment</small>"]:::neutral
-    n99["A provider trusted for its people alone<br/><small>Environment</small>"]:::neutral
-    n100["Relations of the scenarios<br/><small>Decision</small>"]:::neutral
-    n101["Relations follow the model<br/><small>Scenario</small>"]:::held
-    n102["The root account made at a deployment<br/><small>Scenario</small>"]:::held
-    n103["The model of the scenarios<br/><small>Decision</small>"]:::neutral
-    n104["What the scenarios keep of their people<br/><small>Function</small>"]:::held
-    n105["The model the scenarios follow<br/><small>Function</small>"]:::held
-    n106["The provider of the scenarios<br/><small>Function</small>"]:::held
-    n107["The scenarios' first administrator<br/><small>Function</small>"]:::held
-    n108["Sessions of the scenarios<br/><small>Function</small>"]:::held
-    n109["The scenarios' settings<br/><small>Technical choice</small>"]:::held
-    n110["Signatures checked for real<br/><small>Technical choice</small>"]:::held
-    n111["Test<br/><small>Environment</small>"]:::neutral
+    n62["What the library's scenarios check<br/><small>Message catalog</small>"]:::neutral
+    n63["What the scenarios give<br/><small>Decision</small>"]:::neutral
+    n64["Accounts identify their people<br/><small>Scenario</small>"]:::held
+    n65["Accounts on a database in memory<br/><small>Technical choice</small>"]:::held
+    n66["The attributes the scenarios keep<br/><small>Technical choice</small>"]:::held
+    n67["The provider of the scenarios, for its people alone<br/><small>Function</small>"]:::held
+    n68["A model as a product might read it<br/><small>Decision</small>"]:::neutral
+    n69["Deny overrides, played<br/><small>Scenario</small>"]:::held
+    n70["Deny unless permit, played<br/><small>Scenario</small>"]:::held
+    n71["First applicable, played<br/><small>Scenario</small>"]:::held
+    n72["Permit overrides, played<br/><small>Scenario</small>"]:::held
+    n73["Permit unless deny, played<br/><small>Scenario</small>"]:::held
+    n74["Decisions to combine<br/><small>Decision</small>"]:::neutral
+    n75["Deny unless permit<br/><small>Environment</small>"]:::neutral
+    n76["Deny unless permit, where it is played<br/><small>Technical choice</small>"]:::held
+    n77["Every algorithm is played<br/><small>Architecture decision</small>"]:::held
+    n78["First applicable, where it is played<br/><small>Technical choice</small>"]:::held
+    n79["First applicable<br/><small>Environment</small>"]:::neutral
+    n80["Rules that guard a call<br/><small>Scenario</small>"]:::held
+    n81["Hashed and drawn for real<br/><small>Technical choice</small>"]:::held
+    n82["The provider's keys, in memory<br/><small>Function</small>"]:::held
+    n83["Judged as the language says<br/><small>Technical choice</small>"]:::held
+    n84["A model read from its JSON<br/><small>Environment</small>"]:::neutral
+    n85["The model read from its JSON<br/><small>Function</small>"]:::held
+    n86["The model read from its JSON, where it is played<br/><small>Technical choice</small>"]:::held
+    n87["Relations of a model read from its JSON<br/><small>Scenario</small>"]:::held
+    n88["Permit overrides<br/><small>Environment</small>"]:::neutral
+    n89["Each algorithm where it is played<br/><small>Technical choice</small>"]:::held
+    n90["Permit unless deny<br/><small>Environment</small>"]:::neutral
+    n91["Permit unless deny, where it is played<br/><small>Technical choice</small>"]:::held
+    n92["Played on what a product runs<br/><small>Architecture decision</small>"]:::held
+    n93["Each way of trusting the provider where it is played<br/><small>Technical choice</small>"]:::held
+    n94["The provider for its people alone, where it is played<br/><small>Technical choice</small>"]:::held
+    n95["A provider identifies its people alone<br/><small>Scenario</small>"]:::held
+    n96["A provider identifies its people<br/><small>Scenario</small>"]:::held
+    n97["A provider in memory<br/><small>Technical choice</small>"]:::held
+    n98["A provider's sample<br/><small>Decision</small>"]:::neutral
+    n99["A provider<br/><small>Environment</small>"]:::neutral
+    n100["A provider trusted for its people alone<br/><small>Environment</small>"]:::neutral
+    n101["Relations of the scenarios<br/><small>Decision</small>"]:::neutral
+    n102["Relations follow the model<br/><small>Scenario</small>"]:::held
+    n103["The root account made at a deployment<br/><small>Scenario</small>"]:::held
+    n104["The model of the scenarios<br/><small>Decision</small>"]:::neutral
+    n105["What the scenarios keep of their people<br/><small>Function</small>"]:::held
+    n106["The model the scenarios follow<br/><small>Function</small>"]:::held
+    n107["The provider of the scenarios<br/><small>Function</small>"]:::held
+    n108["The scenarios' first administrator<br/><small>Function</small>"]:::held
+    n109["Sessions of the scenarios<br/><small>Function</small>"]:::held
+    n110["The scenarios' settings<br/><small>Technical choice</small>"]:::held
+    n111["Signatures checked for real<br/><small>Technical choice</small>"]:::held
+    n112["Test<br/><small>Environment</small>"]:::neutral
   end
   subgraph sdlc["Access · SDLC"]
-    n112["Its decisions applied<br/><small>Obligation</small>"]:::neutral
-    n113["Its functions verified<br/><small>Obligation</small>"]:::neutral
-    n114["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n115["The next version<br/><small>Shipment</small>"]:::unknown
-    n116["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
-    n117["Its packages safe<br/><small>Obligation</small>"]:::neutral
-    n118["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n119["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n120["Its requirements held<br/><small>Obligation</small>"]:::neutral
-    n121["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n122["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n123["The library of access<br/><small>Artefact</small>"]:::unknown
-    n124["How a version is made<br/><small>Policy</small>"]:::neutral
+    n113["Its decisions applied<br/><small>Obligation</small>"]:::neutral
+    n114["Its functions verified<br/><small>Obligation</small>"]:::neutral
+    n115["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
+    n116["The next version<br/><small>Shipment</small>"]:::unknown
+    n117["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
+    n118["Its packages safe<br/><small>Obligation</small>"]:::neutral
+    n119["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n120["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n121["Its requirements held<br/><small>Obligation</small>"]:::neutral
+    n122["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n123["What it states, published<br/><small>Obligation</small>"]:::neutral
+    n124["The library of access<br/><small>Artefact</small>"]:::unknown
+    n125["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Access · What it takes"]
-    n125["Browser<br/><small>Environment</small>"]:::neutral
-    n126["commands<br/><small>Package</small>"]:::neutral
-    n127["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n128["documents<br/><small>Package</small>"]:::neutral
-    n129["Local<br/><small>Environment</small>"]:::neutral
-    n130["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n131["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n126["Browser<br/><small>Environment</small>"]:::neutral
+    n127["commands<br/><small>Package</small>"]:::neutral
+    n128["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n129["documents<br/><small>Package</small>"]:::neutral
+    n130["Local<br/><small>Environment</small>"]:::neutral
+    n131["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n132["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   end
   subgraph words["Access · Words"]
-    n132["What the admission says<br/><small>Message catalog</small>"]:::neutral
-    n133["The language of the library's words<br/><small>Decision</small>"]:::neutral
+    n133["What the admission says<br/><small>Message catalog</small>"]:::neutral
+    n134["The language of the library's words<br/><small>Decision</small>"]:::neutral
   end
   n0 -->|Serves| n45
   n2 -->|Serves| n45
@@ -214,7 +215,7 @@ flowchart TB
   n22 -->|Depends on| n28
   n22 -->|Depends on| n29
   n22 -->|Depends on| n36
-  n22 -->|Depends on| n132
+  n22 -->|Depends on| n133
   n23 -->|Serves| n45
   n23 -->|Applied by| n28
   n23 -->|Applied by| n22
@@ -278,216 +279,217 @@ flowchart TB
   n58 -->|Serves| n45
   n59 -->|Serves| n45
   n60 -->|Serves| n45
-  n61 -->|Written in| n133
-  n63 -->|Verifies| n2
-  n63 -->|Verifies| n3
-  n63 -->|Verifies| n37
-  n63 -->|Verifies| n14
-  n63 -->|Verifies| n7
-  n63 -->|Verifies| n22
-  n63 -->|Verifies| n108
-  n63 -->|Verifies| n104
-  n63 -->|In| n111
-  n63 -->|Decides for itself| n12
-  n63 -->|Depends on| n1
-  n63 -->|Depends on| n24
-  n63 -->|Depends on| n6
-  n63 -->|Depends on| n62
-  n63 -->|Depends on| n61
-  n64 -->|Chooses| n2
-  n64 -->|Chooses| n3
-  n64 -->|Chooses| n22
-  n64 -->|Chooses| n31
-  n64 -->|Chooses| n54
-  n64 -->|In| n111
-  n64 -->|In| n83
-  n64 -->|Serves| n45
-  n65 -->|Chooses| n104
-  n65 -->|In| n111
+  n61 -->|Serves| n45
+  n62 -->|Written in| n134
+  n64 -->|Verifies| n2
+  n64 -->|Verifies| n3
+  n64 -->|Verifies| n37
+  n64 -->|Verifies| n14
+  n64 -->|Verifies| n7
+  n64 -->|Verifies| n22
+  n64 -->|Verifies| n109
+  n64 -->|Verifies| n105
+  n64 -->|In| n112
+  n64 -->|Decides for itself| n12
+  n64 -->|Depends on| n1
+  n64 -->|Depends on| n24
+  n64 -->|Depends on| n6
+  n64 -->|Depends on| n63
+  n64 -->|Depends on| n62
+  n65 -->|Chooses| n2
+  n65 -->|Chooses| n3
+  n65 -->|Chooses| n22
+  n65 -->|Chooses| n31
+  n65 -->|Chooses| n54
+  n65 -->|In| n112
+  n65 -->|In| n84
   n65 -->|Serves| n45
+  n66 -->|Chooses| n105
+  n66 -->|In| n112
   n66 -->|Serves| n45
-  n66 -->|Implements| n50
-  n66 -->|Depends on| n97
-  n68 -->|Verifies| n31
-  n68 -->|In| n111
-  n68 -->|Depends on| n29
-  n68 -->|Depends on| n73
-  n68 -->|Depends on| n61
-  n69 -->|Verifies| n32
-  n69 -->|In| n74
+  n67 -->|Serves| n45
+  n67 -->|Implements| n50
+  n67 -->|Depends on| n98
+  n69 -->|Verifies| n31
+  n69 -->|In| n112
   n69 -->|Depends on| n29
-  n69 -->|Depends on| n73
-  n69 -->|Depends on| n61
-  n70 -->|Verifies| n33
-  n70 -->|In| n78
+  n69 -->|Depends on| n74
+  n69 -->|Depends on| n62
+  n70 -->|Verifies| n32
+  n70 -->|In| n75
   n70 -->|Depends on| n29
-  n70 -->|Depends on| n73
-  n70 -->|Depends on| n61
-  n71 -->|Verifies| n34
-  n71 -->|In| n87
+  n70 -->|Depends on| n74
+  n70 -->|Depends on| n62
+  n71 -->|Verifies| n33
+  n71 -->|In| n79
   n71 -->|Depends on| n29
-  n71 -->|Depends on| n73
-  n71 -->|Depends on| n61
-  n72 -->|Verifies| n35
-  n72 -->|In| n89
+  n71 -->|Depends on| n74
+  n71 -->|Depends on| n62
+  n72 -->|Verifies| n34
+  n72 -->|In| n88
   n72 -->|Depends on| n29
-  n72 -->|Depends on| n73
-  n72 -->|Depends on| n61
-  n75 -->|Chooses| n32
-  n75 -->|In| n74
-  n75 -->|Serves| n45
+  n72 -->|Depends on| n74
+  n72 -->|Depends on| n62
+  n73 -->|Verifies| n35
+  n73 -->|In| n90
+  n73 -->|Depends on| n29
+  n73 -->|Depends on| n74
+  n73 -->|Depends on| n62
+  n76 -->|Chooses| n32
+  n76 -->|In| n75
   n76 -->|Serves| n45
-  n76 -->|Applied by| n88
-  n76 -->|Applied by| n77
-  n76 -->|Applied by| n75
-  n76 -->|Applied by| n90
-  n77 -->|Chooses| n33
-  n77 -->|In| n78
   n77 -->|Serves| n45
-  n79 -->|Verifies| n22
-  n79 -->|Verifies| n31
-  n79 -->|In| n111
-  n79 -->|Decides for itself| n12
-  n79 -->|Depends on| n1
-  n79 -->|Depends on| n24
-  n79 -->|Depends on| n62
-  n79 -->|Depends on| n61
-  n80 -->|Chooses| n14
-  n80 -->|Chooses| n7
-  n80 -->|In| n111
-  n80 -->|In| n83
-  n80 -->|Serves| n45
+  n77 -->|Applied by| n89
+  n77 -->|Applied by| n78
+  n77 -->|Applied by| n76
+  n77 -->|Applied by| n91
+  n78 -->|Chooses| n33
+  n78 -->|In| n79
+  n78 -->|Serves| n45
+  n80 -->|Verifies| n22
+  n80 -->|Verifies| n31
+  n80 -->|In| n112
+  n80 -->|Decides for itself| n12
+  n80 -->|Depends on| n1
+  n80 -->|Depends on| n24
+  n80 -->|Depends on| n63
+  n80 -->|Depends on| n62
+  n81 -->|Chooses| n14
+  n81 -->|Chooses| n7
+  n81 -->|In| n112
+  n81 -->|In| n84
   n81 -->|Serves| n45
-  n81 -->|Implements| n49
-  n81 -->|Depends on| n97
-  n82 -->|In| n111
   n82 -->|Serves| n45
-  n84 -->|Serves| n45
-  n84 -->|Implements| n56
-  n84 -->|Depends on| n67
-  n85 -->|Chooses| n84
-  n85 -->|In| n83
+  n82 -->|Implements| n49
+  n82 -->|Depends on| n98
+  n83 -->|In| n112
+  n83 -->|Serves| n45
   n85 -->|Serves| n45
-  n86 -->|Verifies| n54
-  n86 -->|Verifies| n84
-  n86 -->|In| n83
-  n86 -->|Depends on| n52
-  n86 -->|Depends on| n67
-  n86 -->|Depends on| n61
-  n88 -->|Chooses| n34
-  n88 -->|In| n87
-  n88 -->|Serves| n45
-  n90 -->|Chooses| n35
-  n90 -->|In| n89
-  n90 -->|Serves| n45
+  n85 -->|Implements| n56
+  n85 -->|Depends on| n68
+  n86 -->|Chooses| n85
+  n86 -->|In| n84
+  n86 -->|Serves| n45
+  n87 -->|Verifies| n54
+  n87 -->|Verifies| n85
+  n87 -->|In| n84
+  n87 -->|Depends on| n52
+  n87 -->|Depends on| n68
+  n87 -->|Depends on| n62
+  n89 -->|Chooses| n34
+  n89 -->|In| n88
+  n89 -->|Serves| n45
+  n91 -->|Chooses| n35
+  n91 -->|In| n90
   n91 -->|Serves| n45
-  n91 -->|Applied by| n64
-  n91 -->|Applied by| n80
-  n91 -->|Applied by| n96
-  n91 -->|Applied by| n110
-  n91 -->|Applied by| n109
-  n91 -->|Applied by| n82
-  n91 -->|Applied by| n65
-  n91 -->|Applied by| n92
-  n91 -->|Applied by| n93
-  n91 -->|Applied by| n85
-  n92 -->|Chooses| n106
-  n92 -->|In| n98
   n92 -->|Serves| n45
-  n93 -->|Chooses| n66
+  n92 -->|Applied by| n65
+  n92 -->|Applied by| n81
+  n92 -->|Applied by| n97
+  n92 -->|Applied by| n111
+  n92 -->|Applied by| n110
+  n92 -->|Applied by| n83
+  n92 -->|Applied by| n66
+  n92 -->|Applied by| n93
+  n92 -->|Applied by| n94
+  n92 -->|Applied by| n86
+  n93 -->|Chooses| n107
   n93 -->|In| n99
   n93 -->|Serves| n45
-  n94 -->|Verifies| n46
-  n94 -->|Verifies| n66
-  n94 -->|Verifies| n22
-  n94 -->|In| n99
-  n94 -->|Depends on| n24
-  n94 -->|Depends on| n97
-  n94 -->|Depends on| n61
+  n94 -->|Chooses| n67
+  n94 -->|In| n100
+  n94 -->|Serves| n45
   n95 -->|Verifies| n46
-  n95 -->|Verifies| n37
-  n95 -->|Verifies| n81
-  n95 -->|Verifies| n106
+  n95 -->|Verifies| n67
   n95 -->|Verifies| n22
-  n95 -->|In| n98
+  n95 -->|In| n100
   n95 -->|Depends on| n24
-  n95 -->|Depends on| n97
-  n95 -->|Depends on| n61
-  n96 -->|Chooses| n81
-  n96 -->|Chooses| n22
-  n96 -->|Chooses| n31
-  n96 -->|In| n98
+  n95 -->|Depends on| n98
+  n95 -->|Depends on| n62
+  n96 -->|Verifies| n46
+  n96 -->|Verifies| n37
+  n96 -->|Verifies| n82
+  n96 -->|Verifies| n107
+  n96 -->|Verifies| n22
   n96 -->|In| n99
-  n96 -->|Serves| n45
-  n101 -->|Verifies| n54
-  n101 -->|Verifies| n105
-  n101 -->|In| n111
-  n101 -->|Depends on| n52
-  n101 -->|Depends on| n100
-  n101 -->|Depends on| n61
-  n102 -->|Verifies| n8
-  n102 -->|Verifies| n107
-  n102 -->|Verifies| n15
-  n102 -->|Verifies| n2
-  n102 -->|In| n111
-  n102 -->|Decides for itself| n12
-  n102 -->|Depends on| n8
-  n102 -->|Depends on| n1
-  n102 -->|Depends on| n17
-  n102 -->|Depends on| n11
+  n96 -->|Depends on| n24
+  n96 -->|Depends on| n98
+  n96 -->|Depends on| n62
+  n97 -->|Chooses| n82
+  n97 -->|Chooses| n22
+  n97 -->|Chooses| n31
+  n97 -->|In| n99
+  n97 -->|In| n100
+  n97 -->|Serves| n45
+  n102 -->|Verifies| n54
+  n102 -->|Verifies| n106
+  n102 -->|In| n112
+  n102 -->|Depends on| n52
+  n102 -->|Depends on| n101
   n102 -->|Depends on| n62
-  n102 -->|Depends on| n61
-  n104 -->|Serves| n45
-  n104 -->|Implements| n28
-  n104 -->|Depends on| n62
+  n103 -->|Verifies| n8
+  n103 -->|Verifies| n108
+  n103 -->|Verifies| n15
+  n103 -->|Verifies| n2
+  n103 -->|In| n112
+  n103 -->|Decides for itself| n12
+  n103 -->|Depends on| n8
+  n103 -->|Depends on| n1
+  n103 -->|Depends on| n17
+  n103 -->|Depends on| n11
+  n103 -->|Depends on| n63
+  n103 -->|Depends on| n62
   n105 -->|Serves| n45
-  n105 -->|Implements| n56
-  n105 -->|Depends on| n103
+  n105 -->|Implements| n28
+  n105 -->|Depends on| n63
   n106 -->|Serves| n45
-  n106 -->|Implements| n50
-  n106 -->|Depends on| n97
+  n106 -->|Implements| n56
+  n106 -->|Depends on| n104
   n107 -->|Serves| n45
-  n107 -->|Implements| n10
-  n107 -->|Depends on| n62
+  n107 -->|Implements| n50
+  n107 -->|Depends on| n98
   n108 -->|Serves| n45
-  n108 -->|Implements| n19
-  n108 -->|Depends on| n62
-  n109 -->|Chooses| n108
-  n109 -->|Chooses| n105
-  n109 -->|Chooses| n107
-  n109 -->|Chooses| n15
-  n109 -->|In| n111
+  n108 -->|Implements| n10
+  n108 -->|Depends on| n63
   n109 -->|Serves| n45
-  n110 -->|Chooses| n46
-  n110 -->|In| n98
-  n110 -->|In| n99
+  n109 -->|Implements| n19
+  n109 -->|Depends on| n63
+  n110 -->|Chooses| n109
+  n110 -->|Chooses| n106
+  n110 -->|Chooses| n108
+  n110 -->|Chooses| n15
+  n110 -->|In| n112
   n110 -->|Serves| n45
-  n112 -->|Serves| n45
+  n111 -->|Chooses| n46
+  n111 -->|In| n99
+  n111 -->|In| n100
+  n111 -->|Serves| n45
   n113 -->|Serves| n45
   n114 -->|Serves| n45
-  n114 -->|Applied by| n116
-  n115 -->|Ships| n123
-  n115 -->|Follows the policy| n124
-  n116 -->|In| n129
-  n117 -->|Serves| n45
-  n119 -->|Runs elsewhere| n115
-  n119 -->|Its writer's settings| n118
-  n120 -->|Serves| n45
-  n121 -->|Ships| n119
-  n122 -->|Serves| n45
-  n124 -->|Its obligations| n113
-  n124 -->|Its obligations| n120
-  n124 -->|Its obligations| n112
-  n124 -->|Its obligations| n117
-  n124 -->|Its obligations| n122
-  n126 -->|Serves| n45
-  n127 -->|In| n129
-  n128 -->|Serves| n45
-  n130 -->|In| n125
-  n131 -->|Serves| n45
-  n131 -->|Applied by| n127
-  n131 -->|Applied by| n130
-  n132 -->|Written in| n133
+  n115 -->|Serves| n45
+  n115 -->|Applied by| n117
+  n116 -->|Ships| n124
+  n116 -->|Follows the policy| n125
+  n117 -->|In| n130
+  n118 -->|Serves| n45
+  n120 -->|Runs elsewhere| n116
+  n120 -->|Its writer's settings| n119
+  n121 -->|Serves| n45
+  n122 -->|Ships| n120
+  n123 -->|Serves| n45
+  n125 -->|Its obligations| n114
+  n125 -->|Its obligations| n121
+  n125 -->|Its obligations| n113
+  n125 -->|Its obligations| n118
+  n125 -->|Its obligations| n123
+  n127 -->|Serves| n45
+  n128 -->|In| n130
+  n129 -->|Serves| n45
+  n131 -->|In| n126
+  n132 -->|Serves| n45
+  n132 -->|Applied by| n128
+  n132 -->|Applied by| n131
+  n133 -->|Written in| n134
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

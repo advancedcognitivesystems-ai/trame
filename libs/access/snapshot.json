@@ -710,9 +710,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "168",
+        "version": "170",
         "joins": "language",
-        "at": "../../generations/g168"
+        "at": "../../generations/g170"
       }
     },
     {
@@ -1098,6 +1098,19 @@
         "date": "2026-12-10",
         "what": "What a caller is besides who (ABAC: SubjectAttributes, a provider's claims) and the root account made at a deployment from a secret",
         "fingerprint": "a622cb204fe953cc",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_4_0",
+      "kind": "release",
+      "title": "Version 0.4.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.0",
+        "date": "2026-12-12",
+        "what": "The cost scrypt hashes with is decided (ScryptCost, OWASP's minimum), and a scenario may decide a lighter one for itself",
+        "fingerprint": "64bb5188f2c4705a",
         "language": "shared"
       }
     },
@@ -2911,6 +2924,11 @@
     },
     {
       "from": "releases.R0_3_0",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
       "to": "product.CallersKnown",
       "kind": "serves"
     },

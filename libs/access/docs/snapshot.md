@@ -401,9 +401,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 168
+- Version: 170
 - How it joins the graph: language
-- Its path: ../../generations/g168
+- Its path: ../../generations/g170
 - Serves: Callers known
 
 ### The people of the repository
@@ -584,6 +584,18 @@ Release · `R0_3_0`
 - Released on: 2026-12-10
 - What changes: What a caller is besides who (ABAC: SubjectAttributes, a provider's claims) and the root account made at a deployment from a secret
 - Fingerprint: a622cb204fe953cc
+- Language: shared
+- Serves: Callers known
+
+### Version 0.4.0
+
+Release · `R0_4_0`
+
+- Released by: trame
+- Version: 0.4.0
+- Released on: 2026-12-12
+- What changes: The cost scrypt hashes with is decided (ScryptCost, OWASP's minimum), and a scenario may decide a lighter one for itself
+- Fingerprint: 64bb5188f2c4705a
 - Language: shared
 - Serves: Callers known
 

@@ -49,9 +49,9 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The library of access](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 10 December 2026 by claude  |
+| 1 | produce | [The library of access](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 12 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The library of access](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 10 December 2026 by claude  |
+| 3 | prove | [The library of access](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 12 December 2026 by claude  |
 | 4 | prove | [The root account is made at a deployment](accounts.md#RootMadeAtDeployment) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [The secrets of a deployment](accounts.md#DeploymentSecrets) | **held** |  |
 | 5 | prove | [Who calls carries their attributes](admission.md#AttributesOfTheCaller) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Admitted by identity and roles](admission.md#AdmittedByRoles) | **held** |  |
 | 6 | prove | [Who calls is checked before the body](admission.md#CheckedBeforeTheBody) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Admitted by identity and roles](admission.md#AdmittedByRoles) | **held** |  |
@@ -73,7 +73,7 @@ flowchart TB
 | 22 | prove | [Permit unless deny, played](scenarios.md#CombinedPermitUnlessDeny) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Permit unless deny](combining.md#PermitUnlessDeny) | **held** |  |
 | 23 | prove | [Relations of a model read from its JSON](scenarios.md#ModelWithoutItsParts) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Relations checked here](relations.md#RelationsHere) | **held** |  |
 | 24 | prove | [Relations follow the model](scenarios.md#RelationsFollowTheModel) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Relations checked here](relations.md#RelationsHere) | **held** |  |
-| 25 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 10 December 2026 by claude `evidence/shipments/NextVersion-2026-12-10-28715f9c.json` |
+| 25 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 12 December 2026 by claude `evidence/shipments/NextVersion-2026-12-12-8569c489.json` |
 
 `trame ship NextVersion --by <name>`
 
@@ -106,6 +106,6 @@ flowchart TB
 | 1 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/access-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 12 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 3 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 12 December 2026 by claude  |
-| 4 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 12 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-12-8c8d2703.json` |
+| 4 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 12 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-12-7cd7d543.json` |
 
 `trame ship RunnersWritten --by <name>`

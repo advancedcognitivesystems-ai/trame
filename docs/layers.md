@@ -708,7 +708,7 @@ flowchart TB
     n654["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n655["trame plan runs in the engine<br/><small>Check</small>"]:::unknown
     n656["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n657["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n657["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n658["Read the repository's settings<br/><small>Entry point</small>"]:::held
     n659["The repository's projects<br/><small>Decision</small>"]:::neutral
     n660["C7: libs/access is a project of the repository, carried after the libraries it imports<br/><small>Amendment</small>"]:::neutral
@@ -717,7 +717,7 @@ flowchart TB
     n663["The repository left by hand, in the scenario<br/><small>Decision</small>"]:::neutral
     n664["The repository as decided<br/><small>Shipment</small>"]:::unknown
     n665["The repository's work on a machine<br/><small>Technical choice</small>"]:::unknown
-    n666["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n666["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n667["The SDLC in memory<br/><small>Technical choice</small>"]:::held
     n668["The SDLC on the machine<br/><small>Technical choice</small>"]:::unknown
     n669["What the programs of Trame's SDLC say<br/><small>Message catalog</small>"]:::neutral
@@ -731,7 +731,7 @@ flowchart TB
     n677["C4: libs/signatures is a project of the repository, whose graph the site exports<br/><small>Amendment</small>"]:::neutral
     n678["The site on GitHub Pages<br/><small>Shipment</small>"]:::unknown
     n679["What the repository's site holds<br/><small>Decision</small>"]:::neutral
-    n680["The site's workflow<br/><small>Artefact</small>"]:::unknown
+    n680["The site's workflow<br/><small>Artefact</small>"]:::held
     n681["What it states, published<br/><small>Obligation</small>"]:::neutral
     n682["The engine<br/><small>Artefact</small>"]:::unknown
     n683["Trame's repository<br/><small>Decision</small>"]:::neutral

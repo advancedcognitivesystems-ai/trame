@@ -53,3 +53,19 @@ What a caller is besides who (ABAC: SubjectAttributes, a provider's claims) and 
 
 - Released by: trame
 - Serves: [Callers known](product.md#CallersKnown)
+
+<a id="R0_4_0"></a>
+
+### Version 0.4.0
+
+`R0_4_0` · `src/releases.ts:51`
+
+The cost scrypt hashes with is decided (ScryptCost, OWASP's minimum), and a scenario may decide a lighter one for itself
+
+- Version: `0.4.0`
+- Released on: 12 December 2026
+- Fingerprint: `64bb5188f2c4705a`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Callers known](product.md#CallersKnown)
