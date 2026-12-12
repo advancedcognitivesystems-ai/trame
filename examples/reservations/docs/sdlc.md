@@ -264,6 +264,8 @@ Triggered by `command grant`
 
 - Data: 2
 
+The scenarios run 2 of the 2 branches they measure each way.
+
 - Owner: karim
 - Parameters: `accounts` ← [The accounts a product keeps](../../../libs/access/docs/accounts.md#Accounts) · `roles` ← [Roles](access.md#Roles) · `say` ← [Messages of access](messages.md#AccessMessages) · `exit` ← [Exit status](../../../std/docs/system.md#ExitStatus)
 - Body: inline, in the declaration
@@ -287,6 +289,8 @@ Triggered by `command prepare-root`
 1 branch:
 
 - Own workings: 1
+
+The scenarios run 0 of the 1 branch they measure each way.
 
 - Owner: karim
 - Parameters: `root` ← [The root account](../../../libs/access/docs/accounts.md#RootAccount) · `first` ← [The service's first administrator](#FirstAdministrator) · `say` ← [Messages of the administration](messages.md#AdministrationMessages) · `exit` ← [Exit status](../../../std/docs/system.md#ExitStatus)
@@ -340,6 +344,8 @@ Triggered by `command relate`
 
 - Data: 2
 
+The scenarios run 2 of the 2 branches they measure each way.
+
 - Owner: karim
 - Parameters: `relations` ← [Relations](../../../libs/access/docs/relations.md#Relations) · `say` ← [Messages of the rules](messages.md#RuleMessages) · `exit` ← [Exit status](../../../std/docs/system.md#ExitStatus)
 - Body: inline, in the declaration
@@ -368,6 +374,8 @@ Triggered by `command set-limit`
 3 branches:
 
 - Data: 3
+
+The scenarios run 3 of the 3 branches they measure each way.
 
 - Owner: karim
 - Parameters: `records` ← [Records](../../../libs/data/docs/records.md#Records) · `limits` ← [A support agent's limit](data.md#AgentLimit) · `values` ← [Types of values](../../../std/docs/algebra.md#ValueTypes) · `say` ← [Messages of the administration](messages.md#AdministrationMessages) · `exit` ← [Exit status](../../../std/docs/system.md#ExitStatus)

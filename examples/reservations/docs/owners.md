@@ -6,8 +6,8 @@
 |---|---|---|---|---|
 | The operators | 0 | 0 | 2 | 0 |
 | claude | 0 | 0 | 0 | 2 |
-| karim | 1 | 0 | 22 | 179 |
-| lea | 0 | 0 | 2 | 17 |
+| karim | 1 | 0 | 21 | 179 |
+| lea | 0 | 0 | 1 | 17 |
 | trame | 0 | 0 | 3 | 0 |
 
 <a id="The operators"></a>
@@ -48,7 +48,6 @@ Nothing to decide or watch.
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | blocking | `value-undecided` | Decide "Legal cap on cancellation fees" | [Legal cap on cancellation fees](legal.md#FeeCap) | karim | concerns "Late cancellation fee", "The cap, decided" |
-| warning | `coverage-awaited` | 17 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | karim |  |
 | warning | `assumption-to-check` | Check the assumption before 1 December 2026 (in 32 days) | [Idempotent payment provider](cancellation.md#IdempotentProvider) | karim | no evidence yet |
 | warning | `slo-unmeasured` | No production measurement wired | [Immediate refund](cancellation.md#ImmediateRefund) | karim |  |
 | warning | `decision-cap-uncheckable` | Cap cannot be checked: "Legal cap on cancellation fees" is not decided | [Late cancellation fee](cancellation.md#LateFee) | karim |  |
@@ -261,7 +260,6 @@ Nothing to decide or watch.
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `coverage-awaited` | 1 node of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | lea |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of lea, who answers for “Free cancellation period” | [Ultra period requested by support](support.md#SupportUltraPeriod) | lea |  |
 
 ### Owns

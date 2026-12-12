@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 133 |
+| trame | 0 | 0 | 4 | 134 |
 
 <a id="trame"></a>
 
@@ -12,6 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `coverage-awaited` | 8 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `port-unrealized` | No realization, in any environment | [A rule that guards a call](admission.md#Guarding) | trame |  |
 | warning | `shipment-awaits` | To ship: The library of access is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of access](sdlc.md#TheLibrary) | trame |  |
@@ -32,6 +33,7 @@
 | [The root account is made at a deployment](accounts.md#RootMadeAtDeployment) | Architecture decision | **held** |
 | [The first administrator](accounts.md#RootSettings) | Port |  |
 | [What preparing the root account did](accounts.md#RootStates) | Vocabulary |  |
+| [The cost scrypt hashes with](accounts.md#ScryptCost) | Decision |  |
 | [Scrypt, as OWASP says](accounts.md#ScryptParameters) | Standard |  |
 | [Scrypt in Node.js](accounts.md#ScryptPasswords) | Implementation | **held** |
 | [Secrets in memory](accounts.md#SecretsInMemory) | Function | **held** |
@@ -153,9 +155,3 @@
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |
 | [What the admission says](words.md#AccessWords) | Message catalog |  |
 | [The language of the library's words](words.md#WordsLanguage) | Decision |  |
-
-## unassigned
-
-| Severity | Code | What | Where | Owner | Consequence |
-|---|---|---|---|---|---|
-| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: error (src/code/scrypt-passwords.ts:12, never the way at line 12) | [Scrypt in Node.js](accounts.md#ScryptPasswords) | to be assigned |  |

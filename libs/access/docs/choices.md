@@ -310,7 +310,7 @@ Context: An add-on of the attributes of who calls is a product's: the scenarios 
 
 ### Each algorithm where it is played
 
-`PermitOverridesPlayed` · `src/scenarios.ts:738` · status: **held**
+`PermitOverridesPlayed` · `src/scenarios.ts:741` · status: **held**
 
 Each rule-combining algorithm of XACML 3.0 chosen in an environment of its own, where its scenario plays it.
 
@@ -333,7 +333,7 @@ Context:
 
 ### First applicable, where it is played
 
-`FirstApplicablePlayed` · `src/scenarios.ts:740` · status: **held**
+`FirstApplicablePlayed` · `src/scenarios.ts:743` · status: **held**
 
 In [First applicable](scenarios.md#FirstOne):
 
@@ -354,7 +354,7 @@ Context:
 
 ### Deny unless permit, where it is played
 
-`DenyUnlessPermitPlayed` · `src/scenarios.ts:742` · status: **held**
+`DenyUnlessPermitPlayed` · `src/scenarios.ts:745` · status: **held**
 
 In [Deny unless permit](scenarios.md#DeniedUnlessPermitted):
 
@@ -375,7 +375,7 @@ Context:
 
 ### Permit unless deny, where it is played
 
-`PermitUnlessDenyPlayed` · `src/scenarios.ts:744` · status: **held**
+`PermitUnlessDenyPlayed` · `src/scenarios.ts:747` · status: **held**
 
 In [Permit unless deny](scenarios.md#PermittedUnlessDenied):
 

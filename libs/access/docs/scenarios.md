@@ -59,7 +59,7 @@ The JSON of a model whose relations lack their parts: one made of nothing, a uni
 
 ### Decisions to combine
 
-`CombiningSamples` · `src/scenarios.ts:681` · published
+`CombiningSamples` · `src/scenarios.ts:684` · published
 
 Sequences of decisions of XACML 3.0, and what each algorithm makes of each, in the same order.
 
@@ -106,7 +106,7 @@ The provider the scenarios trust (its issuer, the product's client, the claim of
 
 ### Relations of the scenarios
 
-`RelationSamples` · `src/scenarios.ts:584` · published
+`RelationSamples` · `src/scenarios.ts:587` · published
 
 The links written, and what is checked of them: each user, relation and object, and whether it holds.
 
@@ -145,7 +145,7 @@ People, teams of them, stations managed by people or by a team's members, reserv
 
 ### Every algorithm is played
 
-`EachAlgorithmPlayed` · `src/scenarios.ts:799` · status: **held** · published
+`EachAlgorithmPlayed` · `src/scenarios.ts:802` · status: **held** · published
 
 Each strategy of Combining runs where a binding of the library's own chooses it: a product that chooses one reads it through its port, as these scenarios do.
 
@@ -165,7 +165,7 @@ Consequences: An environment of the library's own for each algorithm but deny-ov
 
 ### Played on what a product runs
 
-`PlayedAsAProductRuns` · `src/scenarios.ts:503` · status: **held** · published
+`PlayedAsAProductRuns` · `src/scenarios.ts:504` · status: **held** · published
 
 The library's scenarios play the accounts and the provider on Node.js's hashing, tokens and signatures: only the database, the clock, the caller and the provider's keys are in memory.
 
@@ -242,8 +242,6 @@ An add-on of the attributes of who calls: the attributes the scenarios give thei
 1 branch:
 
 - Rule: 1
-
-The scenarios run 1 of the 1 branch they measure each way.
 
 - Owner: trame
 - Parameters: `data` ← [What the scenarios give](#AccessData)
@@ -433,7 +431,7 @@ Context: An add-on of the attributes of who calls is a product's: the scenarios 
 
 ### Deny unless permit, where it is played
 
-`DenyUnlessPermitPlayed` · `src/scenarios.ts:742` · status: **held**
+`DenyUnlessPermitPlayed` · `src/scenarios.ts:745` · status: **held**
 
 In [Deny unless permit](#DeniedUnlessPermitted):
 
@@ -454,7 +452,7 @@ Context:
 
 ### First applicable, where it is played
 
-`FirstApplicablePlayed` · `src/scenarios.ts:740` · status: **held**
+`FirstApplicablePlayed` · `src/scenarios.ts:743` · status: **held**
 
 In [First applicable](#FirstOne):
 
@@ -544,7 +542,7 @@ Context:
 
 ### Each algorithm where it is played
 
-`PermitOverridesPlayed` · `src/scenarios.ts:738` · status: **held**
+`PermitOverridesPlayed` · `src/scenarios.ts:741` · status: **held**
 
 Each rule-combining algorithm of XACML 3.0 chosen in an environment of its own, where its scenario plays it.
 
@@ -567,7 +565,7 @@ Context:
 
 ### Permit unless deny, where it is played
 
-`PermitUnlessDenyPlayed` · `src/scenarios.ts:744` · status: **held**
+`PermitUnlessDenyPlayed` · `src/scenarios.ts:747` · status: **held**
 
 In [Permit unless deny](#PermittedUnlessDenied):
 
@@ -710,7 +708,7 @@ Context: A double of the verification would agree with the scenarios whatever No
 
 ### Deny unless permit
 
-`DeniedUnlessPermitted` · `src/scenarios.ts:726`
+`DeniedUnlessPermitted` · `src/scenarios.ts:729`
 
 Where the scenarios play deny-unless-permit.
 
@@ -722,7 +720,7 @@ Where the scenarios play deny-unless-permit.
 
 ### First applicable
 
-`FirstOne` · `src/scenarios.ts:720`
+`FirstOne` · `src/scenarios.ts:723`
 
 Where the scenarios play first-applicable.
 
@@ -746,7 +744,7 @@ Where the relations follow a model a product read from its JSON, parts of which 
 
 ### Permit overrides
 
-`PermitFirst` · `src/scenarios.ts:714`
+`PermitFirst` · `src/scenarios.ts:717`
 
 Where the scenarios play permit-overrides.
 
@@ -758,7 +756,7 @@ Where the scenarios play permit-overrides.
 
 ### Permit unless deny
 
-`PermittedUnlessDenied` · `src/scenarios.ts:732`
+`PermittedUnlessDenied` · `src/scenarios.ts:735`
 
 Where the scenarios play permit-unless-deny.
 
@@ -829,6 +827,10 @@ An account made, a session opened by its password (none by a wrong one), a role 
 | Someone the add-on keeps nothing of carries no attributes | passed |
 | A password kept by another algorithm verifies nothing; one kept with parameters scrypt refuses fails | passed |
 
+In its run only, it decides:
+
+- The cost scrypt hashes with: 1024
+
 <details><summary>The code it runs: 17 nodes</summary>
 
 [SQLite in memory](../.trame/data/docs/records.md#SqliteInMemory), [Commands](../.trame/judgment/docs/effects.md#Commands), [SQLite's tables](../.trame/data/docs/records.md#SqliteTables), [No records to start with](../.trame/data/docs/records.md#StartEmpty), [A value of the description it is of](../.trame/data/docs/documents.md#Conforms), [The caller kept in memory](../.trame/std/docs/access.md#CallerInMemory), [Records in SQL](../.trame/data/docs/records.md#RecordsInSql), [Scrypt in Node.js](accounts.md#ScryptPasswords), [Tokens drawn by Node.js](accounts.md#RandomTokens), [A clock stopped](../.trame/std/docs/running.md#ClockStopped), [Sessions of the scenarios](#ScenarioSessions), [Accounts as records](accounts.md#AccountsAsRecords), [The token a request carries](identification.md#BearerToken), [Identified by a session](accounts.md#BySession), [What the scenarios keep of their people](#ScenarioAttributes), [Deny overrides](combining.md#DenyOverrides), [Admitted by identity and roles](admission.md#AdmittedByRoles)
@@ -841,12 +843,13 @@ An account made, a session opened by its password (none by a wrong one), a role 
 - Effects: asynchronous, network, random, read, time, write
 - Verifies: [Accounts as records](accounts.md#AccountsAsRecords), [Identified by a session](accounts.md#BySession), [The token a request carries](identification.md#BearerToken), [Scrypt in Node.js](accounts.md#ScryptPasswords), [Tokens drawn by Node.js](accounts.md#RandomTokens), [Admitted by identity and roles](admission.md#AdmittedByRoles), [Sessions of the scenarios](#ScenarioSessions), [What the scenarios keep of their people](#ScenarioAttributes)
 - In: [Test](#Test)
+- Decides for itself: [The cost scrypt hashes with](accounts.md#ScryptCost)
 
 <a id="CombinedDenyOverrides"></a>
 
 ### Deny overrides, played
 
-`CombinedDenyOverrides` · `src/scenarios.ts:701` · status: **held**
+`CombinedDenyOverrides` · `src/scenarios.ts:704` · status: **held**
 
 **Deny overrides, played · in [Test](#Test)**
 
@@ -870,7 +873,7 @@ An account made, a session opened by its password (none by a wrong one), a role 
 
 ### Deny unless permit, played
 
-`CombinedDenyUnlessPermit` · `src/scenarios.ts:773` · status: **held**
+`CombinedDenyUnlessPermit` · `src/scenarios.ts:776` · status: **held**
 
 **Deny unless permit, played · in [Deny unless permit](#DeniedUnlessPermitted)**
 
@@ -894,7 +897,7 @@ An account made, a session opened by its password (none by a wrong one), a role 
 
 ### First applicable, played
 
-`CombinedFirstApplicable` · `src/scenarios.ts:761` · status: **held**
+`CombinedFirstApplicable` · `src/scenarios.ts:764` · status: **held**
 
 **First applicable, played · in [First applicable](#FirstOne)**
 
@@ -918,7 +921,7 @@ An account made, a session opened by its password (none by a wrong one), a role 
 
 ### Permit overrides, played
 
-`CombinedPermitOverrides` · `src/scenarios.ts:749` · status: **held**
+`CombinedPermitOverrides` · `src/scenarios.ts:752` · status: **held**
 
 **Permit overrides, played · in [Permit overrides](#PermitFirst)**
 
@@ -942,7 +945,7 @@ An account made, a session opened by its password (none by a wrong one), a role 
 
 ### Permit unless deny, played
 
-`CombinedPermitUnlessDeny` · `src/scenarios.ts:785` · status: **held**
+`CombinedPermitUnlessDeny` · `src/scenarios.ts:788` · status: **held**
 
 **Permit unless deny, played · in [Permit unless deny](#PermittedUnlessDenied)**
 
@@ -966,7 +969,7 @@ An account made, a session opened by its password (none by a wrong one), a role 
 
 ### Rules that guard a call
 
-`GuardsDecideTheCall` · `src/scenarios.ts:548` · status: **held**
+`GuardsDecideTheCall` · `src/scenarios.ts:550` · status: **held**
 
 A person signed in, then admitted with guards: a rule that applies, one that does not, one that fails, permitting or denying; and admitted for an audience that carries an identity they lack.
 
@@ -977,6 +980,10 @@ A person signed in, then admitted with guards: a rule that applies, one that doe
 | A call a rule permits runs the body; a denying rule that applies, a rule that does not apply or one that fails refuses it (403) | passed |
 | A denying rule that fails refuses the call too (403) | passed |
 | An audience that carries an identity the caller lacks is refused before the body (403) | passed |
+
+In its run only, it decides:
+
+- The cost scrypt hashes with: 1024
 
 <details><summary>The code it runs: 17 nodes</summary>
 
@@ -990,12 +997,13 @@ A person signed in, then admitted with guards: a rule that applies, one that doe
 - Effects: asynchronous, network, random, read, time, write
 - Verifies: [Admitted by identity and roles](admission.md#AdmittedByRoles), [Deny overrides](combining.md#DenyOverrides)
 - In: [Test](#Test)
+- Decides for itself: [The cost scrypt hashes with](accounts.md#ScryptCost)
 
 <a id="ModelWithoutItsParts"></a>
 
 ### Relations of a model read from its JSON
 
-`ModelWithoutItsParts` · `src/scenarios.ts:666` · status: **held**
+`ModelWithoutItsParts` · `src/scenarios.ts:669` · status: **held**
 
 Where a product read its model from its JSON, relations whose parts are missing relate nobody.
 
@@ -1022,7 +1030,7 @@ Where a product read its model from its JSON, relations whose parts are missing 
 
 ### A provider identifies its people alone
 
-`ProviderGivesThePersonAlone` · `src/scenarios.ts:483` · status: **held**
+`ProviderGivesThePersonAlone` · `src/scenarios.ts:484` · status: **held**
 
 Trusted without the claims of roles and attributes, a token the provider signed gives its person, without roles nor attributes.
 
@@ -1049,7 +1057,7 @@ Trusted without the claims of roles and attributes, a token the provider signed 
 
 ### A provider identifies its people
 
-`ProviderIdentifiesItsPeople` · `src/scenarios.ts:448` · status: **held**
+`ProviderIdentifiesItsPeople` · `src/scenarios.ts:449` · status: **held**
 
 A token the provider signed for the product, not ended, runs the body for its person and the roles its claim gives; one for another client, one ended, one whose signature was changed, and none at all, are refused (401). One for several clients is admitted, its roles and attributes as far as they can be read; one not yet valid, for nobody, for no client, of no algorithm, or that cannot be read, is refused.
 
@@ -1079,7 +1087,7 @@ A token the provider signed for the product, not ended, runs the body for its pe
 
 ### Relations follow the model
 
-`RelationsFollowTheModel` · `src/scenarios.ts:631` · status: **held**
+`RelationsFollowTheModel` · `src/scenarios.ts:634` · status: **held**
 
 Links written, then checked: directly and through a set of users, through a related object, by the parts a union, an intersection and a difference are made of; a link removed relates nobody any more, even one written twice; a relation no type defines relates nobody, and one that follows itself fails past the depth allowed.
 
@@ -1111,7 +1119,7 @@ Links written, then checked: directly and through a set of users, through a rela
 
 ### The root account made at a deployment
 
-`RootAccountPrepared` · `src/scenarios.ts:520` · status: **held**
+`RootAccountPrepared` · `src/scenarios.ts:521` · status: **held**
 
 Without its secret, nothing; with it, the account made and the role granted, signed in by that password; again, ready; its password changed by its person; the role taken back, an account of that name is left as it is.
 
@@ -1125,6 +1133,10 @@ Without its secret, nothing; with it, the account made and the role granted, sig
 | A password changed by whoever gives the one it replaces opens a session; the old one no longer does, and a wrong one changes nothing | passed |
 | An account of the root's name that holds no such role is left as it is: the role is not granted again | passed |
 
+In its run only, it decides:
+
+- The cost scrypt hashes with: 1024
+
 <details><summary>The code it runs: 15 nodes</summary>
 
 [SQLite in memory](../.trame/data/docs/records.md#SqliteInMemory), [Commands](../.trame/judgment/docs/effects.md#Commands), [SQLite's tables](../.trame/data/docs/records.md#SqliteTables), [No records to start with](../.trame/data/docs/records.md#StartEmpty), [A value of the description it is of](../.trame/data/docs/documents.md#Conforms), [The caller kept in memory](../.trame/std/docs/access.md#CallerInMemory), [Records in SQL](../.trame/data/docs/records.md#RecordsInSql), [Scrypt in Node.js](accounts.md#ScryptPasswords), [Tokens drawn by Node.js](accounts.md#RandomTokens), [A clock stopped](../.trame/std/docs/running.md#ClockStopped), [Sessions of the scenarios](#ScenarioSessions), [Accounts as records](accounts.md#AccountsAsRecords), [The scenarios' first administrator](#ScenarioRoot), [Secrets in memory](accounts.md#SecretsInMemory), [The root account](accounts.md#RootAccount)
@@ -1137,3 +1149,4 @@ Without its secret, nothing; with it, the account made and the role granted, sig
 - Effects: asynchronous, random, read, time, write
 - Verifies: [The root account](accounts.md#RootAccount), [The scenarios' first administrator](#ScenarioRoot), [Secrets in memory](accounts.md#SecretsInMemory), [Accounts as records](accounts.md#AccountsAsRecords)
 - In: [Test](#Test)
+- Decides for itself: [The cost scrypt hashes with](accounts.md#ScryptCost)

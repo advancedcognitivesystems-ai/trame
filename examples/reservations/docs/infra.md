@@ -218,6 +218,8 @@ Keeps every call in memory. A key seen before returns the same reference, withou
 
 - Data: 1
 
+The scenarios run 1 of the 1 branch they measure each way.
+
 - Owner: karim
 - Parameters: `prefix` ← [References of the simulated provider](#SimulatedReference)
 - Body: inline, in the declaration

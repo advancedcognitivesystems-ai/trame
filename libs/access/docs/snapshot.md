@@ -32,6 +32,14 @@ Vocabulary · `RootStates`
 - Words: { made: The account made, its person holding the role, ready: Its person holds the role already, missing: Its secret was not given: nothing made, taken: An account of that name holds no such role: left to the operators }
 - Serves: Callers known
 
+### The cost scrypt hashes with
+
+Decision · `ScryptCost`
+
+- Decided by: trame
+- Value: 131072
+- Rejected: Below OWASP's minimum, a password kept would be cheaper to guess than OWASP's Password Storage Cheat Sheet allows; The cost fixed with the standard, a product could not raise it, and every scenario that makes an account hashed for a third of a second: 165 times in a build of Trame, 46 seconds
+
 ### The root account is made at a deployment
 
 Architecture decision · `RootMadeAtDeployment` · **held**
@@ -143,9 +151,9 @@ Implementation · `RandomTokens` · **held**
 Implementation · `ScryptPasswords` · **held**
 
 - Owner: trame
-- Parameters: { scrypt: accounts.ScryptParameters, encodings: std/system.NodeEncodings }
+- Parameters: { scrypt: accounts.ScryptParameters, cost: accounts.ScryptCost, encodings: std/system.NodeEncodings }
 - Implements: Passwords
-- Depends on: Scrypt, as OWASP says
+- Depends on: Scrypt, as OWASP says, The cost scrypt hashes with
 
 ### Secrets in the environment
 
@@ -921,6 +929,7 @@ Scenario · `AccountsIdentifyTheirPeople` · **held**
 - Parameters: { accounts: accounts.Accounts, admission: admission.CallerAdmission, scope: std/access.TheCaller, passwords: accounts.Passwords, data: scenarios.AccessData, http: std/web.Http, checks: scenarios.AccessChecks }
 - Verifies: Accounts as records, Identified by a session, The token a request carries, Scrypt in Node.js, Tokens drawn by Node.js, Admitted by identity and roles, Sessions of the scenarios, What the scenarios keep of their people
 - In: Test
+- Decides for itself: The cost scrypt hashes with
 - Depends on: The accounts a product keeps, The admission, Passwords, What the scenarios give, What the library's scenarios check
 
 ### Deny overrides, played
@@ -981,6 +990,7 @@ Scenario · `GuardsDecideTheCall` · **held**
 - Parameters: { accounts: accounts.Accounts, admission: admission.CallerAdmission, data: scenarios.AccessData, http: std/web.Http, checks: scenarios.AccessChecks }
 - Verifies: Admitted by identity and roles, Deny overrides
 - In: Test
+- Decides for itself: The cost scrypt hashes with
 - Depends on: The accounts a product keeps, The admission, What the scenarios give, What the library's scenarios check
 
 ### Relations of a model read from its JSON
@@ -1031,6 +1041,7 @@ Scenario · `RootAccountPrepared` · **held**
 - Parameters: { root: accounts.RootAccount, accounts: accounts.Accounts, secrets: accounts.SecretsKept, states: accounts.RootStates, data: scenarios.AccessData, checks: scenarios.AccessChecks }
 - Verifies: The root account, The scenarios' first administrator, Secrets in memory, Accounts as records
 - In: Test
+- Decides for itself: The cost scrypt hashes with
 - Depends on: The root account, The accounts a product keeps, The secrets a scenario gives, What preparing the root account did, What the scenarios give, What the library's scenarios check
 
 ## Access · SDLC
