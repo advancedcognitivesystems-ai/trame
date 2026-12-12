@@ -9,7 +9,7 @@ import { AskedOnce } from "./product"
  * Trame
  * The language the library is written in, at the generation the repository runs, by its path.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "167", joins: "language", at: "../../generations/g167", serves: [AskedOnce] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "168", joins: "language", at: "../../generations/g168", serves: [AskedOnce] })
 
 /**
  * std

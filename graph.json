@@ -969,7 +969,7 @@
           "status": "passed"
         },
         {
-          "name": "A candidate that builds differently and breaks a law is refused, the differences written (  ✗ the generation in place, g168, archived no language that could be given to it | Differences with g168: differences.diff | Not accepted (requirement \"Accept a candidate\"): read the differences, then run again with --accept if they are wanted.)",
+          "name": "A candidate that builds differently and breaks a law is refused, the differences written (  ✓ g167 runs | Differences with g168: differences.diff | Not accepted (requirement \"Accept a candidate\"): read the differences, then run again with --accept if they are wanted.)",
           "status": "passed"
         },
         {

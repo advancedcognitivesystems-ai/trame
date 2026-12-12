@@ -57,13 +57,13 @@ The families of obligations the project's versions are judged by, its rules and 
 The language the project is written in, at the generation that started it: its owner moves it by an amendment.
 
 - Name: `trame`
-- Version: `167`
+- Version: `168`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
-- Its path: `../../generations/g167`
+- Its path: `../../generations/g168`
 
 - Owner: trame
 - Serves: [Data described once](product.md#DataDescribedOnce)

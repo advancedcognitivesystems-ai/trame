@@ -96,7 +96,7 @@ flowchart TB
     n72["Its code verified<br/><small>Obligation</small>"]:::neutral
     n73["Its decisions applied<br/><small>Obligation</small>"]:::neutral
     n74["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n75["The next version<br/><small>Shipment</small>"]:::held
+    n75["The next version<br/><small>Shipment</small>"]:::unknown
     n76["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n77["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n78["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
@@ -104,7 +104,7 @@ flowchart TB
     n80["Its requirements held<br/><small>Obligation</small>"]:::neutral
     n81["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n82["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n83["The judgment<br/><small>Artefact</small>"]:::held
+    n83["The judgment<br/><small>Artefact</small>"]:::unknown
     n84["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Judgment · What it takes"]

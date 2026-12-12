@@ -927,10 +927,10 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 167
+- Version: 168
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g167
+- Its path: ../../generations/g168
 - Serves: Practise yoga on one's own, guided
 
 ### The questions of the machine
