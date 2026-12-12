@@ -703,6 +703,15 @@
       "consequences": "7100bb90",
       "rejected": "b7f95ecd"
     },
+    "sdlc.MergeNoLongerSaid": {
+      "statement": "5a9cbd9c",
+      "owner": "0d9f0cbd",
+      "why": "d3a7fffe",
+      "path": "0e1d5b50",
+      "from": "66beed81",
+      "until": "6a09e667",
+      "removes": "de1514e2"
+    },
     "sdlc.OurBringingBack": {
       "constants": "6a09e667"
     },
