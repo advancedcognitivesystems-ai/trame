@@ -2467,3 +2467,18 @@ export const G165 = release({
   archive: "8bfb7013379fbe61",
   assembledBy: G164,
 })
+
+/**
+ * Generation 166
+ */
+export const G166 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g166",
+  date: "2026-12-12",
+  what: "A removal takes a part out of a published value (kind removal, ADR RemovedByARemoval): the engine takes the key out while it is in force",
+  fingerprint: "2dafcd5bbe5ef565",
+  language: "shared",
+  archive: "72cbd8298b13c3d2",
+  assembledBy: G165,
+})

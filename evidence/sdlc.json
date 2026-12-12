@@ -14530,6 +14530,16 @@
     "seal": "3401c44aede1e786a25da8a26dd31e5b43d2cd187d576fceeb4afb2c774c8810"
   },
   {
+    "node": "commands.Advance",
+    "at": "2026-12-12",
+    "source": "deployed",
+    "value": 1,
+    "fingerprint": "66f376ab",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "20a598a3da9c16e88e2870ba130e15ffca585a947d1a15546fb1318cfb86df4d"
+  },
+  {
     "node": "sdlc.CandidateKeepsTheLaws",
     "at": "2026-12-12",
     "source": "check",
@@ -14578,6 +14588,17 @@
     "seal": "7bded2d73c2418a20353007ee48a306ec34a509844bd820d6babea870306ded3"
   },
   {
+    "node": "sdlc.EngineCandidate",
+    "at": "2026-12-12",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "352e8419c8870bc390aa66954d4a247b71ce98f6a823f99717b96b2f14f2d336",
+    "subject": "sdlc.NextGeneration",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "42d5dd187c8c1a75bf5548548c4f4d817e7920fdded8cc47f24c5f8d5f22c87f"
+  },
+  {
     "node": "sdlc.GraphPage",
     "at": "2026-12-12",
     "source": "built",
@@ -14590,6 +14611,17 @@
     "seal": "df87020ddf959c17e0f439ed6a4bd7f431592076d7155c5491d74bd555e1eb4d"
   },
   {
+    "node": "sdlc.GraphPage",
+    "at": "2026-12-12",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "a63c80935ab17b32bfb7efc2759ef123664aaed8a36e076798a06bba8eb26218",
+    "subject": "sdlc.NextGeneration",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "bba50015cd3b525d767362d936a0d3a9bfdf5da86d3c420cfc2b19f461c71a76"
+  },
+  {
     "node": "sdlc.GraphPageOpens",
     "at": "2026-12-12",
     "source": "check",
@@ -14600,6 +14632,17 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "78521c68ef80a9e09b57326ae3abdb8c304cff3698febf85a69f3844e3db7046"
+  },
+  {
+    "node": "sdlc.NextGeneration",
+    "at": "2026-12-12",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "5dd15995",
+    "url": "evidence/shipments/NextGeneration-2026-12-12-5dd15995.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "f8da943900720ae35d2a0b18a53c99826b5222b12dd37098aed2ea94a91c2d00"
   },
   {
     "node": "sdlc.PullRequestWorkflow",
