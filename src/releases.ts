@@ -2528,3 +2528,18 @@ export const G169 = release({
   archive: "443311eb9298582d",
   assembledBy: G168,
 })
+
+/**
+ * Generation 170
+ */
+export const G170 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g170",
+  date: "2026-12-12",
+  what: "The readings of TypeScript and tree-sitter are kept beside each project by the code that reads them (its own code), in one place for every engine and in the scenarios too: a build after a change to a body of the engine, or after an advance, reads again only what the new code reads otherwise",
+  fingerprint: "3f00b05fd159ebab",
+  language: "shared",
+  archive: "443311eb9298582d",
+  assembledBy: G169,
+})
