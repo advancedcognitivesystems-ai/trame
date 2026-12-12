@@ -248,8 +248,8 @@ flowchart TB
     n214["The way of a preview<br/><small>Policy</small>"]:::neutral
     n215["When the preview runs on GitHub, and what it keeps there<br/><small>Decision</small>"]:::neutral
     n216["D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia<br/><small>Amendment</small>"]:::neutral
-    n217["The preview's script<br/><small>Artefact</small>"]:::unknown
-    n218["The preview's workflow<br/><small>Artefact</small>"]:::unknown
+    n217["The preview's script<br/><small>Artefact</small>"]:::held
+    n218["The preview's workflow<br/><small>Artefact</small>"]:::held
     n219["The product holds<br/><small>Obligation</small>"]:::neutral
     n220["The page is checked by programs<br/><small>Obligation</small>"]:::neutral
     n221["Where the public version is shipped from on GitHub<br/><small>Decision</small>"]:::neutral
@@ -260,10 +260,10 @@ flowchart TB
     n226["Who publishes Poselia<br/><small>Role</small>"]:::neutral
     n227["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
     n228["D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name<br/><small>Amendment</small>"]:::neutral
-    n229["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n229["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n230["Read the public environment<br/><small>Entry point</small>"]:::held
     n231["The rules of the app hold<br/><small>Obligation</small>"]:::neutral
-    n232["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n232["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n233["The evidence of a run on GitHub comes back<br/><small>Architecture decision</small>"]:::unknown
     n234["What the scenarios of the SDLC check<br/><small>Message catalog</small>"]:::neutral
     n235["What the scenarios of the SDLC check at the edges<br/><small>Message catalog</small>"]:::neutral

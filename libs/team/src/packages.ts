@@ -8,7 +8,7 @@ import { DeclaredOnce } from "./product"
  * The language the people are declared in, at the generation the library pins: reached by its path in Trame's
  * repository.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "167", joins: "language", from: "path", at: "../../generations/g167", serves: [DeclaredOnce] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "168", joins: "language", from: "path", at: "../../generations/g168", serves: [DeclaredOnce] })
 
 /**
  * The library of continuous integration
@@ -25,4 +25,4 @@ export const ContinuousIntegration = pkg({
  * The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment
  * library, which left std at 0.35.0 (P4), at the version the project uses.
  */
-export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.6.1", joins: "library", from: "path", at: "../judgment/releases/0.6.1", serves: [DeclaredOnce] })
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.6.2", joins: "library", from: "path", at: "../judgment/releases/0.6.2", serves: [DeclaredOnce] })

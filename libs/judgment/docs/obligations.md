@@ -10,7 +10,7 @@
 
 ### The decisions a shipment applies hold
 
-`Applied` · `src/obligations.ts:86` · status: **held** · published
+`Applied` · `src/obligations.ts:107` · status: **held** · published
 
 Each ADR that a node the shipment reaches applies is to prove.
 
@@ -41,7 +41,7 @@ Each ADR that a node the shipment reaches applies is to prove.
 
 ### The artefacts a shipment ships are checked
 
-`Checked` · `src/obligations.ts:132` · status: **held** · published
+`Checked` · `src/obligations.ts:153` · status: **held** · published
 
 Each check of an artefact the shipment ships is to prove: those a program runs, or all of them.
 
@@ -86,7 +86,7 @@ The scenarios run 1 of the 1 branch they measure each way.
 
 ### Who calls a shipment's programs is identified
 
-`Identified` · `src/obligations.ts:178` · status: **held** · published
+`Identified` · `src/obligations.ts:199` · status: **held** · published
 
 Each entry point the shipment reaches names its audience; an audience whose callers carry an identity (a person, a tenant) is identified where the shipment runs it, or the program lets whoever reaches the entry point call as one of it. Since judgment 0.3.0 (C7, g153), an entry point whose component depends on an admission is identified: its program asks it before the body; an audience reached through an entry point whose component asks none is a gap.
 
@@ -95,12 +95,12 @@ Each entry point the shipment reaches names its audience; an audience whose call
 ```typescript
 () => (sketch: GraphSketch, reach: ObligationReach): ObligationFinding => {
     const asks = (component: string) =>
-      Object.keys((sketch.nodes.find((n) => n.ref === component)?.field(FieldType.deps) ?? {}) as object).includes(ComponentDep.admission)
+      Object.keys((nodeOf(sketch, component)?.field(FieldType.deps) ?? {}) as object).includes(ComponentDep.admission)
     const admitted = (entry: string) => edgesFrom(sketch, entry, EdgeName.partOf).some(asks)
     const audiences = once(reach.reached.filter((r) => kindOf(sketch, r) === KindName.entry && !admitted(r))
       .flatMap((e) => edgesFrom(sketch, e, EntryEdge.audience).map((a) => ({ node: a, via: e }))))
     const carries = (ref: string) => {
-      const c = sketch.nodes.find((n) => n.ref === ref)?.field(AudienceField.carries)
+      const c = nodeOf(sketch, ref)?.field(AudienceField.carries)
       return Array.isArray(c) ? c : []
     }
     return { obliged: [], gaps: audiences.filter((a) => carries(a.node).length).map((a) => a.node) }
@@ -136,7 +136,7 @@ The scenarios run 3 of the 3 branches they measure each way.
 
 ### Whether a project publishes a part
 
-`PartPublished` · `src/obligations.ts:225` · status: **held** · published
+`PartPublished` · `src/obligations.ts:246` · status: **held** · published
 
 A part of a declaration of a kind, by the parts the project publishes: all of them without a choice; those of a kind it names, all or those listed; none of a kind it does not name.
 
@@ -178,7 +178,7 @@ The scenarios run 2 of the 2 branches they measure each way.
 
 ### The artefacts a shipment ships were shipped first by those that precede it
 
-`Preceded` · `src/obligations.ts:263` · status: **held** · published
+`Preceded` · `src/obligations.ts:284` · status: **held** · published
 
 Each shipment named that ships an artefact this one ships is to prove: it must have shipped that artefact first, the same file, before this one may take it (a public version after its preview, a release after staging). A shipment may wait for several; each artefact waits for every one of them that ships it. An artefact none of them ships is a gap: it would go further without having been anywhere before.
 
@@ -213,7 +213,7 @@ Each shipment named that ships an artefact this one ships is to prove: it must h
 
 ### What people decided is published
 
-`Published` · `src/obligations.ts:243` · status: **held** · published
+`Published` · `src/obligations.ts:264` · status: **held** · published
 
 Each part of a declaration the shipment reaches that a publication freezes (what its kind says people decide: a value chosen or cited, a statement), among those the project publishes (its parameters, since judgment 0.6.0: every part without them), is in trame.lock as it is (D1). A declaration with such a part not published yet is a gap: trame publish freezes it, in the pull request that brings it. A part changed after it was published is an error of the graph already: an amendment changes a value, a new node that repeals it a statement.
 
@@ -223,7 +223,7 @@ Each part of a declaration the shipment reaches that a publication freezes (what
 ({ publishes }) => (sketch: GraphSketch, reach: ObligationReach, p?: { parts?: PublishedParts }): ObligationFinding => ({
     obliged: [],
     gaps: reach.reached.filter((r) => {
-      const node = sketch.nodes.find((n) => n.ref === r)
+      const node = nodeOf(sketch, r)
       return (node?.publication ?? []).some((x) => x.state === PublicationState.unpublished && publishes(p?.parts, node!.kind, x.part))
     }),
   })
@@ -260,7 +260,7 @@ The scenarios run 2 of the 2 branches they measure each way.
 
 ### The data a shipment carries is reviewed
 
-`Reviewed` · `src/obligations.ts:99` · status: **held** · published
+`Reviewed` · `src/obligations.ts:120` · status: **held** · published
 
 Each review of a dataset the shipment reaches is to prove. A reached dataset that no review reviews is a gap.
 
@@ -296,7 +296,7 @@ Each review of a dataset the shipment reaches is to prove. A reached dataset tha
 
 ### The project's rules hold
 
-`Ruled` · `src/obligations.ts:149` · status: **held** · published
+`Ruled` · `src/obligations.ts:170` · status: **held** · published
 
 Each rule of the project is to prove: none broken.
 
@@ -333,7 +333,7 @@ The scenarios run 1 of the 1 branch they measure each way.
 
 ### The packages a shipment uses are safe
 
-`Safe` · `src/obligations.ts:162` · status: **held** · published
+`Safe` · `src/obligations.ts:183` · status: **held** · published
 
 Each package a node the shipment reaches uses is to prove: installed at its version, without a known vulnerability.
 
@@ -364,7 +364,7 @@ Each package a node the shipment reaches uses is to prove: installed at its vers
 
 ### The product a shipment serves holds
 
-`Served` · `src/obligations.ts:50` · status: **held** · published
+`Served` · `src/obligations.ts:71` · status: **held** · published
 
 From what the shipment reaches, what it serves; from the requirements served, up through what they refine, to the goals. Every requirement that refines those goals or those requirements, at any depth, is to prove.
 
@@ -426,7 +426,7 @@ The scenarios run 2 of the 2 branches they measure each way.
 
 ### The code a shipment ships is verified
 
-`Verified` · `src/obligations.ts:35` · status: **held** · published
+`Verified` · `src/obligations.ts:56` · status: **held** · published
 
 Each scenario that verifies a node the shipment reaches, and each check whose program verifies one on a machine (its own, or a command the engine keeps, since g122), is to prove. A reached node of the kinds named (entry points, functions…) that none of them verifies is a gap: a check made by hand is the family Checked's business, and proves nothing a machine can run.
 
@@ -470,7 +470,7 @@ The scenarios run 1 of the 1 branch they measure each way.
 
 ### Ways of checking
 
-`CheckWays` · `src/obligations.ts:116`
+`CheckWays` · `src/obligations.ts:137`
 
 Which checks of the shipped artefacts a policy asks: those a program runs, or all of them, by hand too.
 

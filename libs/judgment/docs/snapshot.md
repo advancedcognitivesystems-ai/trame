@@ -288,9 +288,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 167
+- Version: 168
 - How it joins the graph: language
-- Its path: ../../generations/g167
+- Its path: ../../generations/g168
 - Serves: Versions that hold
 
 ### The people of the repository
@@ -431,6 +431,18 @@ Release · `R0_6_1`
 - Released on: 2026-12-11
 - What changes: What is stated and recorded, published: StatementsAndRecords, the parts Trame, std and the libraries publish; the judgment publishes its own
 - Fingerprint: 80d0109515fa5ca5
+- Language: shared
+- Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
+
+### Version 0.6.2
+
+Release · `R0_6_2`
+
+- Released by: trame
+- Version: 0.6.2
+- Released on: 2026-12-12
+- What changes: The sketch a family of obligations reads is indexed once: its nodes by reference, its edges by where they leave and arrive
+- Fingerprint: 2561cbe4cd6dbc29
 - Language: shared
 - Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
 

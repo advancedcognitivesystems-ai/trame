@@ -2292,10 +2292,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/judgment/releases/0.6.1
+- Its path: libs/judgment/releases/0.6.2
 - Serves: A single source of truth
 
 ### The questions of the machine
@@ -4618,6 +4618,20 @@ Release · `G167`
 - Accepted differences: differences.diff
 - Releases: Trame on the command line
 - Assembled by: Generation 166
+
+### Generation 168
+
+Release · `G168`
+
+- Released by: trame
+- Version: g168
+- Released on: 2026-12-12
+- What changes: The graph's queries share their methods and sort each list once; the nodes indexed by kind and by name
+- Fingerprint: 32529169ceacae98
+- Language: shared
+- Language archived: 82d7842610313078
+- Releases: Trame on the command line
+- Assembled by: Generation 167
 
 ### Generation 17
 

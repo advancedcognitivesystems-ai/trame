@@ -5432,10 +5432,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
         "from": "path",
-        "at": "libs/judgment/releases/0.6.1"
+        "at": "libs/judgment/releases/0.6.2"
       }
     },
     {
@@ -8515,6 +8515,20 @@
         "language": "shared",
         "archive": "82d7842610313078",
         "differences": "differences.diff"
+      }
+    },
+    {
+      "id": "releases.G168",
+      "kind": "release",
+      "title": "Generation 168",
+      "fields": {
+        "owner": "trame",
+        "version": "g168",
+        "date": "2026-12-12",
+        "what": "The graph's queries share their methods and sort each list once; the nodes indexed by kind and by name",
+        "fingerprint": "32529169ceacae98",
+        "language": "shared",
+        "archive": "82d7842610313078"
       }
     },
     {
@@ -21909,6 +21923,16 @@
     {
       "from": "releases.G167",
       "to": "releases.G166",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G168",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G168",
+      "to": "releases.G167",
       "kind": "assembledBy"
     },
     {

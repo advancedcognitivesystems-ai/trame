@@ -154,7 +154,7 @@ const body = (deps: Deps) => {
   const { meta, isNode, refOf, ownerOf, guard, getPath, overlaps, Hole, Contested, RESERVED } = deps.prelude.internal
   const { messages } = deps
   const { wholeNode } = deps.syntax
-  const { any, zero } = deps.counts
+  const { any, several, zero } = deps.counts
   const { head } = deps.sequences
   const { optional } = deps.texts
 
@@ -400,47 +400,124 @@ const body = (deps: Deps) => {
       })
     }
 
-    const q = (list: AnyNode[]): Q => {
-      const set = [...new Set(list)].sort((a, b) => refOf(a).localeCompare(refOf(b)))
-      const step = (dir: Direction, name?: string) =>
-        q(set.flatMap((n) => (dir === Direction.out ? leaves(n) : reaches(n)))
-          .filter((e) => (name ? e.name === name : !e.derived))
-          .map((e) => (dir === Direction.out ? e.to : e.from)))
-      return {
-        out: (name) => step(Direction.out, name),
-        in: (name) => step(Direction.in, name),
-        closure: (name, dir = Direction.out) => {
-          const seen = new Set<AnyNode>()
-          let frontier = new Set(set)
-          while (frontier.size) {
-            const next = new Set<AnyNode>()
-            for (const a of frontier) {
-              for (const e of dir === Direction.out ? leaves(a) : reaches(a)) {
-                if (e.name !== name) continue
-                const b = dir === Direction.out ? e.to : e.from
-                if (!seen.has(b)) {
-                  seen.add(b)
-                  next.add(b)
-                }
+    // The references the queries sort by, each made once (since g168): a query sorts its nodes at each step.
+    const refs = new Map<AnyNode, string>()
+    const refKey = (n: AnyNode): string => {
+      const known = refs.get(n)
+      if (known !== undefined) return known
+      const made = refOf(n)
+      refs.set(n, made)
+      return made
+    }
+    // As localeCompare compares, with one collator for every comparison.
+    const collator = new Intl.Collator()
+    const byRef = (a: AnyNode, b: AnyNode) => collator.compare(refKey(a), refKey(b))
+    /** A query's nodes: each once, sorted by their reference; one node, or none, as they are. */
+    const sorted = (list: AnyNode[]): AnyNode[] => {
+      if (!several(list)) return list
+      const set = [...new Set(list)]
+      return several(set) ? set.sort(byRef) : set
+    }
+
+    /**
+     * A query: its methods are shared by every query of the graph (since g168). A query is made at each step of what a
+     * kind reads, and one made of closures cost a build as much as what it read.
+     */
+    class Query implements Q {
+      constructor(private readonly set: AnyNode[]) {}
+
+      private step(dir: Direction, name?: string): Q {
+        const found: AnyNode[] = []
+        for (const n of this.set) {
+          for (const e of dir === Direction.out ? leaves(n) : reaches(n)) {
+            if (name ? e.name === name : !e.derived) found.push(dir === Direction.out ? e.to : e.from)
+          }
+        }
+        return q(found)
+      }
+
+      out(name?: string): Q {
+        return this.step(Direction.out, name)
+      }
+
+      in(name?: string): Q {
+        return this.step(Direction.in, name)
+      }
+
+      closure(name: string, dir: Direction = Direction.out): Q {
+        const seen = new Set<AnyNode>()
+        let frontier = new Set(this.set)
+        while (frontier.size) {
+          const next = new Set<AnyNode>()
+          for (const a of frontier) {
+            for (const e of dir === Direction.out ? leaves(a) : reaches(a)) {
+              if (e.name !== name) continue
+              const b = dir === Direction.out ? e.to : e.from
+              if (!seen.has(b)) {
+                seen.add(b)
+                next.add(b)
               }
             }
-            frontier = next
           }
-          return q([...seen])
-        },
-        where: (test) => q(set.filter((n) => test(view(n)))),
-        nodes: () => set.map((n) => (touch(n), view(n))),
-        first: () => {
-          const n = head(set)
-          if (n === undefined) return undefined
-          touch(n)
-          return view(n)
-        },
-        exists: () => (set.forEach(touch), any(set)),
-        count: () => (set.forEach(touch), set.length),
-        path: (to, via) => head(searchFrom(set, [toNode(to)], via)),
-        paths: (to, via) => searchFrom(set, to.map(toNode), via),
+          frontier = next
+        }
+        return q([...seen])
       }
+
+      where(test: (v: View) => boolean): Q {
+        return new Query(this.set.filter((n) => test(view(n))))
+      }
+
+      nodes(): View[] {
+        return this.set.map((n) => (touch(n), view(n)))
+      }
+
+      first(): View | undefined {
+        const n = head(this.set)
+        if (n === undefined) return undefined
+        touch(n)
+        return view(n)
+      }
+
+      exists(): boolean {
+        this.set.forEach(touch)
+        return any(this.set)
+      }
+
+      count(): number {
+        this.set.forEach(touch)
+        return this.set.length
+      }
+
+      path(to: View | AnyNode, via?: string[]): View[] | undefined {
+        return head(searchFrom(this.set, [toNode(to)], via))
+      }
+
+      paths(to: readonly (View | AnyNode)[], via?: string[]): (View[] | undefined)[] {
+        return searchFrom(this.set, to.map(toNode), via)
+      }
+    }
+    const q = (list: AnyNode[]): Q => new Query(sorted(list))
+
+    // The nodes of each kind, and of each reference or name, sorted once (since g168); again only if the nodes grew.
+    let catalogued: number | undefined
+    const ofKind = new Map<string, AnyNode[]>()
+    const named = new Map<string, AnyNode[]>()
+    let everyNode: AnyNode[] = []
+    const catalogue = () => {
+      if (catalogued === st.nodes.length) return
+      ofKind.clear()
+      named.clear()
+      const add = (m: Map<string, AnyNode[]>, k: string, n: AnyNode) => void (m.get(k)?.push(n) ?? m.set(k, [n]))
+      for (const n of st.nodes) {
+        add(ofKind, meta(n).def.name, n)
+        add(named, refKey(n), n)
+        const id = meta(n).id
+        if (id !== undefined && id !== refKey(n)) add(named, id, n)
+      }
+      for (const [k, list] of ofKind) ofKind.set(k, sorted(list))
+      everyNode = sorted(st.nodes)
+      catalogued = st.nodes.length
     }
 
     // The graph ------------------------------------------------------------------
@@ -449,8 +526,8 @@ const body = (deps: Deps) => {
       moment: st.moment,
       today: st.today,
       state: st,
-      node: (ref) => q(st.nodes.filter((n) => refOf(n) === ref || meta(n).id === ref)),
-      all: (kind) => q(kind ? st.nodes.filter((n) => meta(n).def.name === kind) : st.nodes),
+      node: (ref) => (catalogue(), q(named.get(ref) ?? [])),
+      all: (kind) => (catalogue(), new Query(kind ? ofKind.get(kind) ?? [] : everyNode)),
       from: (start) => q([toNode(start)]),
       view,
       edges: (v, dir): EdgeInfo[] => {

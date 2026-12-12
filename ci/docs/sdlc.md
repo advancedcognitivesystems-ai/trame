@@ -8,8 +8,8 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](#PullRequestWorkflow) | trame |  |
-| warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](#RunnersWritten) | trame |  |
+| warning | `shipment-awaits` | To ship: The library of writers is unknown | [The next version](#NextVersion) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of writers](#TheLibrary) | trame |  |
 
 ## Decision
 
@@ -117,7 +117,7 @@ Context:
 
 ### The pull requests' workflow
 
-`PullRequestWorkflow` · `src/sdlc.ts:104` · status: **unknown**
+`PullRequestWorkflow` · `src/sdlc.ts:104` · status: **held**
 
 The workflow that checks a pull request on GitHub, written from the pipeline of the shipment it runs: it prepares the machine as the plan says, keeps GitHub from merging what people decided, then runs trame ship.
 
@@ -180,7 +180,7 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 12 December 2026, 
 
 ### The library of writers
 
-`TheLibrary` · `src/sdlc.ts:29` · status: **held**
+`TheLibrary` · `src/sdlc.ts:29` · status: **unknown**
 
 The library as its people write it: what a version freezes, and what projects import at that version.
 
@@ -228,7 +228,7 @@ Shipped by [The next version](#NextVersion) 12 December 2026, fingerprint `3c2d4
 
 ### The next version
 
-`NextVersion` · `src/sdlc.ts:52` · status: **held**
+`NextVersion` · `src/sdlc.ts:52` · status: **unknown**
 
 A version of the library of writers, for the projects that import it: shipped by trame release, which freezes and publishes it once it holds.
 
@@ -236,7 +236,7 @@ A version of the library of writers, for the projects that import it: shipped by
 
 | Obligation | Status | Why |
 |---|---|---|
-| [The library of writers](#TheLibrary) | **held** | shipped |
+| [The library of writers](#TheLibrary) | **unknown** | shipped |
 | [A workflow of GitHub Actions](github.md#GitHubWorkflow) | **held** | required |
 | [A script of Bash](shell.md#ShellScript) | **held** | required |
 | [A YAML document](yaml.md#YamlDocument) | **held** | required |
@@ -253,7 +253,7 @@ Shipped 12 December 2026 by claude; its dossier: `evidence/shipments/NextVersion
 
 ### The files that run it elsewhere
 
-`RunnersWritten` · `src/sdlc.ts:118` · status: **unknown**
+`RunnersWritten` · `src/sdlc.ts:118` · status: **held**
 
 The workflow that checks each pull request, written by trame ship from the graph and kept in the repository where GitHub finds it; shipped again when the pipeline it runs changes.
 
@@ -261,9 +261,9 @@ The workflow that checks each pull request, written by trame ship from the graph
 
 | Obligation | Status | Why |
 |---|---|---|
-| [The pull requests' workflow](#PullRequestWorkflow) | **unknown** | shipped |
+| [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 12 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-12-61e4d235.json`.
+Shipped 12 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-12-9fbd28ee.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

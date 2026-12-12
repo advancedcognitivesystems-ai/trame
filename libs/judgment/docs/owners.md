@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 4 | 89 |
+| trame | 0 | 0 | 4 | 90 |
 
 <a id="trame"></a>
 
@@ -70,6 +70,7 @@
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.6.1](releases.md#R0_6_1) | Release |  |
+| [Version 0.6.2](releases.md#R0_6_2) | Release |  |
 | [Directions](rules.md#Directions) | Vocabulary |  |
 | [As many links as asked](rules.md#Linked) | Requirement | **held** |
 | [Criteria of as many links as asked](rules.md#LinkedCriteria) | Acceptance criteria | **held** |

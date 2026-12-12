@@ -15,14 +15,35 @@ import { SharedRules } from "./product"
 // groups its obligations in a policy, one per family: its way of working. The foundations (no literal in a body, a sound
 // graph) are not a family: every shipment proves them.
 
-const edgesFrom = (sketch: GraphSketch, from: string, name: string) => sketch.edges.filter((e) => e.from === from && e.name === name).map((e) => e.to)
-const edgesTo = (sketch: GraphSketch, to: string, name: string) => sketch.edges.filter((e) => e.to === to && e.name === name).map((e) => e.from)
-const kindOf = (sketch: GraphSketch, ref: string) => sketch.nodes.find((n) => n.ref === ref)?.kind
+/**
+ * A sketch indexed once (judgment 0.6.2): its nodes by reference, its edges by where they leave and where they arrive,
+ * each with its name. A family reads the edges of each node it reaches: read through the whole sketch each time, a
+ * build spent ten seconds there.
+ */
+type SketchEdge = GraphSketch["edges"][number]
+interface Indexed { nodes: Map<string, SketchNode>; from: Map<string, SketchEdge[]>; to: Map<string, SketchEdge[]> }
+const indexes = new WeakMap<GraphSketch, Indexed>()
+const indexed = (sketch: GraphSketch): Indexed => {
+  const known = indexes.get(sketch)
+  if (known) return known
+  const add = (m: Map<string, SketchEdge[]>, k: string, e: SketchEdge) => void (m.get(k)?.push(e) ?? m.set(k, [e]))
+  const made: Indexed = { nodes: new Map(sketch.nodes.map((n) => [n.ref, n])), from: new Map(), to: new Map() }
+  for (const e of sketch.edges) {
+    add(made.from, e.from, e)
+    add(made.to, e.to, e)
+  }
+  indexes.set(sketch, made)
+  return made
+}
+const nodeOf = (sketch: GraphSketch, ref: string) => indexed(sketch).nodes.get(ref)
+const edgesFrom = (sketch: GraphSketch, from: string, name: string) => (indexed(sketch).from.get(from) ?? []).filter((e) => e.name === name).map((e) => e.to)
+const edgesTo = (sketch: GraphSketch, to: string, name: string) => (indexed(sketch).to.get(to) ?? []).filter((e) => e.name === name).map((e) => e.from)
+const kindOf = (sketch: GraphSketch, ref: string) => nodeOf(sketch, ref)?.kind
 /** What a machine verifies a node with: the scenarios, and the checks a program runs (one made by hand is not). */
 const verifiedBy = (sketch: GraphSketch, ref: string) => edgesTo(sketch, ref, EdgeName.verifies).filter((s) =>
   kindOf(sketch, s) === KindName.scenario || (kindOf(sketch, s) === KindName.check && (edgesFrom(sketch, s, CheckEdge.runs).length > 0 || runByTheEngine(sketch, s))))
 /** A check a command the engine keeps runs (since g122): a program runs it on a machine too. */
-const runByTheEngine = (sketch: GraphSketch, ref: string) => typeof sketch.nodes.find((n) => n.ref === ref)?.field(CheckField.command) === typeof CheckField.command
+const runByTheEngine = (sketch: GraphSketch, ref: string) => typeof nodeOf(sketch, ref)?.field(CheckField.command) === typeof CheckField.command
 /** The nodes to prove, once each: the first reached node that brought one in stays its reason. */
 const once = (obliged: { node: string; via: string }[]) => obliged.filter((o, i) => obliged.findIndex((x) => x.node === o.node) === i)
 
@@ -180,12 +201,12 @@ export const Identified = requirement({
   refines: [SharedRules],
   body: () => (sketch: GraphSketch, reach: ObligationReach): ObligationFinding => {
     const asks = (component: string) =>
-      Object.keys((sketch.nodes.find((n) => n.ref === component)?.field(FieldType.deps) ?? {}) as object).includes(ComponentDep.admission)
+      Object.keys((nodeOf(sketch, component)?.field(FieldType.deps) ?? {}) as object).includes(ComponentDep.admission)
     const admitted = (entry: string) => edgesFrom(sketch, entry, EdgeName.partOf).some(asks)
     const audiences = once(reach.reached.filter((r) => kindOf(sketch, r) === KindName.entry && !admitted(r))
       .flatMap((e) => edgesFrom(sketch, e, EntryEdge.audience).map((a) => ({ node: a, via: e }))))
     const carries = (ref: string) => {
-      const c = sketch.nodes.find((n) => n.ref === ref)?.field(AudienceField.carries)
+      const c = nodeOf(sketch, ref)?.field(AudienceField.carries)
       return Array.isArray(c) ? c : []
     }
     return { obliged: [], gaps: audiences.filter((a) => carries(a.node).length).map((a) => a.node) }
@@ -247,7 +268,7 @@ export const Published = requirement({
   body: ({ publishes }) => (sketch: GraphSketch, reach: ObligationReach, p?: { parts?: PublishedParts }): ObligationFinding => ({
     obliged: [],
     gaps: reach.reached.filter((r) => {
-      const node = sketch.nodes.find((n) => n.ref === r)
+      const node = nodeOf(sketch, r)
       return (node?.publication ?? []).some((x) => x.state === PublicationState.unpublished && publishes(p?.parts, node!.kind, x.part))
     }),
   }),

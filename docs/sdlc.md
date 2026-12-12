@@ -1436,7 +1436,7 @@ The program of Trame's command line, assembled from the graph for a machine: wha
 
 - Path: `out/local/trame-cli.ts`
 
-Built 12 December 2026 by claude, fingerprint `cc1730ed0b8aac694529e92ce81e8b7efa485315185f3a1afad9de636a73840f`.
+Built 12 December 2026 by claude, fingerprint `72d1ae7b25943ecd9b1a9a6563daa4be5b1ae83adb17373545231ebdb17b18b0`.
 
 Shipped by [The next generation](#NextGeneration) 8 November 2026, fingerprint `7b37d575242fcf8f0998170f818ac1b266c2f3408a5dc31f62eedaf3cbf0f2f4`.
 
@@ -1570,6 +1570,8 @@ Shipped by [The next generation](#NextGeneration) 12 December 2026, fingerprint 
 
 Shipped by [The next generation](#NextGeneration) 12 December 2026, fingerprint `cc1730ed0b8aac694529e92ce81e8b7efa485315185f3a1afad9de636a73840f`.
 
+Shipped by [The next generation](#NextGeneration) 12 December 2026, fingerprint `72d1ae7b25943ecd9b1a9a6563daa4be5b1ae83adb17373545231ebdb17b18b0`.
+
 - Owner: trame
 - Produced by: [Trame on the command line](architecture.md#TrameCli)
 - Used by: [Advance](#AdvanceAGeneration)
@@ -1587,7 +1589,7 @@ The page trame export writes of Trame's graph, which a browser opens as it is: i
 - Path: `trame-page.html`
 - Media type: `text/html; charset=utf-8`
 
-Built 12 December 2026 by claude, fingerprint `ff9de20ad3679733fbbd429059d0043e473de2af838fcb708753aa5ff78831d5`.
+Built 12 December 2026 by claude, fingerprint `0e8b1881ff582eff001712d8b1ca5b9202b18f231d26a6ab43fd3ea4e640df9a`.
 
 Shipped by [The next generation](#NextGeneration) 8 November 2026, fingerprint `99d138159c0e7fce465ffd74ec828b3cfa1bb501acf7d08ed97f495b21eca67a`.
 
@@ -1772,6 +1774,8 @@ Shipped by [The next generation](#NextGeneration) 11 December 2026, fingerprint 
 Shipped by [The next generation](#NextGeneration) 12 December 2026, fingerprint `a63c80935ab17b32bfb7efc2759ef123664aaed8a36e076798a06bba8eb26218`.
 
 Shipped by [The next generation](#NextGeneration) 12 December 2026, fingerprint `ff9de20ad3679733fbbd429059d0043e473de2af838fcb708753aa5ff78831d5`.
+
+Shipped by [The next generation](#NextGeneration) 12 December 2026, fingerprint `0e8b1881ff582eff001712d8b1ca5b9202b18f231d26a6ab43fd3ea4e640df9a`.
 
 - Owner: trame
 - Produced by: [Export](../libs/commands/releases/0.9.0/docs/commands.md#Export)
@@ -2261,7 +2265,7 @@ The engine as the graph describes it now, frozen into the next generation and pi
 | [The resolution does not depend on the order](laws.md#OrderFree) | **held** | [The language serves what it says](#LanguageServed), for [Complete declaration](laws.md#CompleteDeclaration) |
 | [Without evidence, the status is unknown](laws.md#UnknownWithoutEvidence) | **held** | [The language serves what it says](#LanguageServed), for [Complete declaration](laws.md#CompleteDeclaration) |
 
-Shipped 12 December 2026 by claude; its dossier: `evidence/shipments/NextGeneration-2026-12-12-3fa3069c.json`.
+Shipped 12 December 2026 by claude; its dossier: `evidence/shipments/NextGeneration-2026-12-12-38a19abf.json`.
 
 - Owner: trame
 - Ships: [The candidate engine](#EngineCandidate), [The graph page](#GraphPage)
@@ -2315,7 +2319,7 @@ The workflows that check each pull request and make the site, written by trame s
 | [The pull requests' workflow](#PullRequestWorkflow) | **unknown** | shipped |
 | [The site's workflow](#SiteWorkflow) | **unknown** | shipped |
 
-Shipped 12 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-12-47b46411.json`.
+Shipped 12 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-12-026d7288.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow), [The site's workflow](#SiteWorkflow)
@@ -2357,7 +2361,7 @@ Not shipped yet.
 Every ADR a reached node applies holds: an ADR applied only by what proves nothing is a hole to close, not one to leave out of the policy.
 
 - Owner: trame
-- Applies the family: [The decisions a shipment applies hold](../libs/judgment/releases/0.6.1/docs/obligations.md#Applied)
+- Applies the family: [The decisions a shipment applies hold](../libs/judgment/releases/0.6.2/docs/obligations.md#Applied)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - In the policies: [How a generation is made](#GenerationMode)
 
@@ -2370,7 +2374,7 @@ Every ADR a reached node applies holds: an ADR applied only by what proves nothi
 Every rule of Trame's graph holds: none broken.
 
 - Owner: trame
-- Applies the family: [The project's rules hold](../libs/judgment/releases/0.6.1/docs/obligations.md#Ruled)
+- Applies the family: [The project's rules hold](../libs/judgment/releases/0.6.2/docs/obligations.md#Ruled)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - In the policies: [How a generation is made](#GenerationMode), [How a change merges](#MergeMode), [How the repository is set](#SettingsMode), [The way of the site](#SiteMode)
 
@@ -2391,7 +2395,7 @@ Every check of the candidate a program runs: a generation is advanced by a machi
 </details>
 
 - Owner: trame
-- Applies the family: [The artefacts a shipment ships are checked](../libs/judgment/releases/0.6.1/docs/obligations.md#Checked)
+- Applies the family: [The artefacts a shipment ships are checked](../libs/judgment/releases/0.6.2/docs/obligations.md#Checked)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - In the policies: [How a generation is made](#GenerationMode)
 
@@ -2406,7 +2410,7 @@ Each command is for an audience that carries no identity (whoever is at the term
 A gap it finds is an error of the graph.
 
 - Owner: trame
-- Applies the family: [Who calls a shipment's programs is identified](../libs/judgment/releases/0.6.1/docs/obligations.md#Identified)
+- Applies the family: [Who calls a shipment's programs is identified](../libs/judgment/releases/0.6.2/docs/obligations.md#Identified)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - In the policies: [How a generation is made](#GenerationMode), [How the repository is set](#SettingsMode)
 
@@ -2419,7 +2423,7 @@ A gap it finds is an error of the graph.
 Every package the engine uses is installed at its version, without a known vulnerability.
 
 - Owner: trame
-- Applies the family: [The packages a shipment uses are safe](../libs/judgment/releases/0.6.1/docs/obligations.md#Safe)
+- Applies the family: [The packages a shipment uses are safe](../libs/judgment/releases/0.6.2/docs/obligations.md#Safe)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - In the policies: [How a generation is made](#GenerationMode)
 
@@ -2442,7 +2446,7 @@ A gap it finds is an error of the graph.
 </details>
 
 - Owner: trame
-- Applies the family: [The code a shipment ships is verified](../libs/judgment/releases/0.6.1/docs/obligations.md#Verified)
+- Applies the family: [The code a shipment ships is verified](../libs/judgment/releases/0.6.2/docs/obligations.md#Verified)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - In the policies: [How a generation is made](#GenerationMode), [How a change merges](#MergeMode), [How the repository is set](#SettingsMode)
 
@@ -2455,7 +2459,7 @@ A gap it finds is an error of the graph.
 Every requirement of the goals the reached code serves holds, at any depth.
 
 - Owner: trame
-- Applies the family: [The product a shipment serves holds](../libs/judgment/releases/0.6.1/docs/obligations.md#Served)
+- Applies the family: [The product a shipment serves holds](../libs/judgment/releases/0.6.2/docs/obligations.md#Served)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - In the policies: [How a generation is made](#GenerationMode)
 
@@ -2478,7 +2482,7 @@ A gap it finds is an error of the graph.
 </details>
 
 - Owner: trame
-- Applies the family: [What people decided is published](../libs/judgment/releases/0.6.1/docs/obligations.md#Published)
+- Applies the family: [What people decided is published](../libs/judgment/releases/0.6.2/docs/obligations.md#Published)
 - Serves: [A single source of truth](product.md#SingleSource)
 - In the policies: [How a change merges](#MergeMode)
 

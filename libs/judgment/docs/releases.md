@@ -117,3 +117,19 @@ What is stated and recorded, published: StatementsAndRecords, the parts Trame, s
 
 - Released by: trame
 - Serves: [What code may do, said once](product.md#EffectsSaidOnce), [Evidence holds what it says](product.md#EvidenceHolds), [Each project judges as hard as it wants](product.md#JudgedAsAProjectWants), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
+<a id="R0_6_2"></a>
+
+### Version 0.6.2
+
+`R0_6_2` · `src/releases.ts:103`
+
+The sketch a family of obligations reads is indexed once: its nodes by reference, its edges by where they leave and arrive
+
+- Version: `0.6.2`
+- Released on: 12 December 2026
+- Fingerprint: `2561cbe4cd6dbc29`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [What code may do, said once](product.md#EffectsSaidOnce), [Evidence holds what it says](product.md#EvidenceHolds), [Each project judges as hard as it wants](product.md#JudgedAsAProjectWants), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)

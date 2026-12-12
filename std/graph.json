@@ -3697,10 +3697,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
         "from": "path",
-        "at": "../libs/judgment/releases/0.6.1"
+        "at": "../libs/judgment/releases/0.6.2"
       },
       "diagnostics": []
     },
@@ -3712,10 +3712,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "167",
+        "version": "168",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g167"
+        "at": "../generations/g168"
       },
       "diagnostics": []
     },
@@ -8927,7 +8927,7 @@
       },
       "result": {
         "path": "src",
-        "code": "70b02a21"
+        "code": "7e329182"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

@@ -9,7 +9,7 @@ import { DataDescribedOnce } from "./product"
  * Trame
  * The language the project is written in, at the generation that started it: its owner moves it by an amendment.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "167", joins: "language", at: "../../generations/g167", serves: [DataDescribedOnce] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "168", joins: "language", at: "../../generations/g168", serves: [DataDescribedOnce] })
 
 /**
  * std
@@ -41,4 +41,4 @@ export const People = pkg({
  * The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment
  * library, which left std at 0.35.0 (P4), at the version the project uses.
  */
-export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.6.1", joins: "library", from: "path", at: "../judgment/releases/0.6.1", serves: [DataDescribedOnce] })
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.6.2", joins: "library", from: "path", at: "../judgment/releases/0.6.2", serves: [DataDescribedOnce] })

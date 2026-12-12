@@ -21,10 +21,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
         "from": "path",
-        "at": "../judgment/releases/0.6.1"
+        "at": "../judgment/releases/0.6.2"
       }
     },
     {
@@ -34,10 +34,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "167",
+        "version": "168",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g167"
+        "at": "../../generations/g168"
       }
     },
     {

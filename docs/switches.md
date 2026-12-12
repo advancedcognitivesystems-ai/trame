@@ -2,16 +2,16 @@
 
 *Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 12 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **2033 branches in 116 bodies; 0 strategies hidden**
+> **2041 branches in 116 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
 | Rule | A decided value against what the body receives or is answered: a rule of the product | 159 |
-| Data | What the body receives, or what a port answers with it: the product's data | 1642 |
+| Data | What the body receives, or what a port answers with it: the product's data | 1649 |
 | Decided | A decided value alone: a flag, a threshold | 10 |
 | Answer | What a port answers alone, or a failure caught | 83 |
-| Own workings | Nothing the graph passes: the body's constants and its own values | 139 |
+| Own workings | Nothing the graph passes: the body's constants and its own values | 140 |
 
 <a id="rule"></a>
 
@@ -222,18 +222,18 @@ What the body receives, or what a port answers with it: the product's data
 | [Test the laws](commands.md#TestKinds) | 3 | 0 |
 | [Upgrade](commands.md#Upgrade) | 11 | 1 |
 | [Write the manifest](commands.md#WriteManifest) | 18 | 4 |
-| [Style of a delivered page](delivery.md#DeliveredStyle) | 1 | 0 |
+| [Style of a delivered page](delivery.md#DeliveredStyle) | 1 | 1 |
 | [The names a bundle is led by](delivery.md#NamesLed) | 1 | 0 |
 | [Visible text](documents.md#VisibleText) | 2 | 2 |
 | [Assembly](engine.md#Assembly) | 47 | 26 |
 | [Compilation API](engine.md#CompilationApi) | 96 | 54 |
-| [Compiler](engine.md#Compiler) | 228 | 124 |
+| [Compiler](engine.md#Compiler) | 228 | 123 |
 | [Cycles](engine.md#Cycles) | 3 | 3 |
 | [Date bundle](engine.md#DateBundle) | 4 | 0 |
 | [The fingerprint of an engine](engine.md#EngineFingerprint) | 8 | 2 |
 | [Fingerprints](engine.md#Fingerprints) | 3 | 3 |
 | [A measure in a fresh process](engine.md#FreshMeasure) | 3 | 1 |
-| [Graph](engine.md#GraphApi) | 79 | 45 |
+| [Graph](engine.md#GraphApi) | 86 | 53 |
 | [Judged harder](engine.md#JudgedHarder) | 5 | 3 |
 | [Laws](engine.md#Laws) | 41 | 21 |
 | [Lock](engine.md#Lock) | 16 | 2 |
@@ -246,7 +246,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Static reading](engine.md#StaticAnalysis) | 235 | 186 |
 | [Views](engine.md#Views) | 9 | 3 |
 | [Watching a project](engine.md#Watching) | 2 | 0 |
-| [Wiring](engine.md#Wiring) | 39 | 22 |
+| [Wiring](engine.md#Wiring) | 39 | 21 |
 | [Accept a candidate](generations.md#AcceptCandidate) | 1 | 1 |
 | [Records of the releases](generations.md#ReleaseRecords) | 10 | 9 |
 | [Drivers](languages.md#Drivers) | 19 | 5 |
@@ -285,8 +285,8 @@ What the body receives, or what a port answers with it: the product's data
 | [Ship only what holds](shipping.md#ShipOnlyWhatHolds) | 1 | 1 |
 | [Checks of a body](syntax.md#BodyChecks) | 7 | 6 |
 | [Syntax reader](syntax.md#SyntaxReader) | 50 | 36 |
-| [Text](terraform.md#HclString) | 3 | 0 |
-| [Value](terraform.md#HclValue) | 6 | 0 |
+| [Text](terraform.md#HclString) | 3 | 1 |
+| [Value](terraform.md#HclValue) | 6 | 6 |
 | [Checks of a Terraform module](terraform.md#TerraformChecks) | 23 | 11 |
 | [Terraform writer](terraform.md#TerraformWriter) | 3 | 0 |
 | [TypeScript writer](typescript.md#TypeScriptWriter) | 32 | 23 |
@@ -364,9 +364,9 @@ Nothing the graph passes: the body's constants and its own values
 | [What a project takes, written](commands.md#Taking) | 6 | 1 |
 | [Upgrade](commands.md#Upgrade) | 1 | 0 |
 | [Assembly](engine.md#Assembly) | 3 | 1 |
-| [Compilation API](engine.md#CompilationApi) | 9 | 6 |
+| [Compilation API](engine.md#CompilationApi) | 9 | 5 |
 | [Compiler](engine.md#Compiler) | 34 | 7 |
-| [Graph](engine.md#GraphApi) | 1 | 0 |
+| [Graph](engine.md#GraphApi) | 2 | 1 |
 | [Laws](engine.md#Laws) | 7 | 3 |
 | [Static reading](engine.md#StaticAnalysis) | 5 | 5 |
 | [Views](engine.md#Views) | 14 | 4 |
@@ -381,5 +381,5 @@ Nothing the graph passes: the body's constants and its own values
 | [Open the graph page](sdlc.md#OpenTheGraphPage) | 1 | 1 |
 | [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | 1 | 0 |
 | [Syntax reader](syntax.md#SyntaxReader) | 11 | 7 |
-| [Text](terraform.md#HclString) | 6 | 0 |
+| [Text](terraform.md#HclString) | 6 | 1 |
 | [Checks of a Terraform module](terraform.md#TerraformChecks) | 7 | 5 |

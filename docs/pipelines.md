@@ -528,7 +528,7 @@ flowchart TB
 | 136 | prove | [The resolution does not depend on the order](laws.md#OrderFree) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
 | 137 | prove | [Without evidence, the status is unknown](laws.md#UnknownWithoutEvidence) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
 | 138 | deploy | [Advance](commands.md#Advance) | itself | — | **held** | 12 December 2026 by claude  |
-| 139 | record | [The next generation](sdlc.md#NextGeneration) | — | — | **held** | 12 December 2026 by claude `evidence/shipments/NextGeneration-2026-12-12-3fa3069c.json` |
+| 139 | record | [The next generation](sdlc.md#NextGeneration) | — | — | **held** | 12 December 2026 by claude `evidence/shipments/NextGeneration-2026-12-12-38a19abf.json` |
 
 `trame ship NextGeneration --by <name>`
 
@@ -629,7 +629,7 @@ flowchart TB
 | 3 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 4 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **unknown** | 12 December 2026 by claude  |
 | 5 | prove | [The site's workflow](sdlc.md#SiteWorkflow) | — | the shipment | **unknown** | 12 December 2026 by claude  |
-| 6 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **unknown** | 12 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-12-47b46411.json` |
+| 6 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **unknown** | 12 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-12-026d7288.json` |
 
 `trame ship RunnersWritten --by <name>`
 

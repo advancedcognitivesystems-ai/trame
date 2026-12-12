@@ -12,7 +12,7 @@ import { ClassDefinition, Flowchart, Gantt, GanttName, GanttSection, GanttTask, 
 import { PageDocument } from "../../libs/documents/releases/0.8.0/src/page.ts"
 import { FileRendering, TerminalRendering } from "../../libs/documents/releases/0.8.0/src/rendering.ts"
 import { CodeLines, Columns, ItemLine, PaddedCell, PathStep, TerminalLines, TreeBranch } from "../../libs/documents/releases/0.8.0/src/text.ts"
-import { PartPublished } from "../../libs/judgment/releases/0.6.1/src/obligations.ts"
+import { PartPublished } from "../../libs/judgment/releases/0.6.2/src/obligations.ts"
 import { CanonicalRecord } from "../../libs/signatures/releases/0.2.0/src/seals.ts"
 import { TrameCli } from "../../src/architecture.ts"
 import { DeliveredStyle } from "../../src/delivery.ts"

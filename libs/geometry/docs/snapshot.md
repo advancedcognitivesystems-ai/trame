@@ -40,7 +40,7 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -51,7 +51,7 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 167
+- Version: 168
 - How it joins the graph: language
 - Where it comes from: registry
 - Serves: Geometry written once

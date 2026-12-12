@@ -809,10 +809,12 @@ each generation. So the order matters:
 Do not edit `src/`, `kinds/`, `views/`, `trame/`, `std/src/`, the example or Poselia while an advance runs: its builds
 would read two different graphs. Since g74 a run is kept (a scenario played, the reading of TypeScript, the examples of
 the syntax elements): given back while the code it wires and the files its project reads are as they were, in
-`.trame/runs` on a machine, one directory per engine. A build of Trame takes about a minute from nothing, six seconds
-when nothing changed, about thirteen after a change to one body: it plays again only the scenarios that wire what
-changed (a body or a node's declaration; any other file, a kind or a helper in a module, plays them all), reads again
-only the bodies that changed, and checks the types again. Deleting
+`.trame/runs` on a machine, one directory per engine. A build of Trame takes about four and a half minutes from nothing
+(g168: the first build after an advance or a propagation, each project's, is such a build), twelve seconds when
+nothing changed, under a minute after a change to one body: it plays again only the scenarios that wire what changed
+(a body or a node's declaration; any other file, a kind or a helper in a module, plays them all), reads again only the
+bodies that changed, and checks the types again. Most of a build from nothing is Trame's scenarios compiling the
+example and Poselia with files changed in memory, and TypeScript 6 reading the bodies. Deleting
 `.trame/runs` only costs time; never commit it. When the two builds differ, the advance stops and writes them all into `differences.diff`; read it,
 then `--accept` if they are wanted (the promoted generation keeps them), or fix the graph and advance again.
 
