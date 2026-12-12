@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 11 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 12 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Geometry · Angles
 
@@ -40,7 +40,7 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.6.0
+- Version: 0.6.1
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11",
+  "at": "2026-12-12",
   "nodes": [
     {
       "id": "effects.Commands",
@@ -954,6 +954,19 @@
       }
     },
     {
+      "id": "releases.R0_6_1",
+      "kind": "release",
+      "title": "Version 0.6.1",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.1",
+        "date": "2026-12-11",
+        "what": "What is stated and recorded, published: StatementsAndRecords, the parts Trame, std and the libraries publish; the judgment publishes its own",
+        "fingerprint": "80d0109515fa5ca5",
+        "language": "shared"
+      }
+    },
+    {
       "id": "rules.Directions",
       "kind": "vocabulary",
       "title": "Directions",
@@ -1248,7 +1261,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1366,7 +1379,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The judgment",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1802,6 +1815,31 @@
     },
     {
       "from": "releases.R0_6_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_1",
+      "to": "product.EffectsSaidOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_1",
+      "to": "product.EvidenceHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_1",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_1",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_1",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

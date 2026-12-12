@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "nodes": [
     {
       "id": "keys.KeyedProject",
@@ -234,10 +234,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.6.0",
+        "version": "0.6.1",
         "joins": "library",
         "from": "path",
-        "at": "../judgment/releases/0.6.0"
+        "at": "../judgment/releases/0.6.1"
       },
       "diagnostics": []
     },
@@ -1064,7 +1064,7 @@
       },
       "result": {
         "path": "src",
-        "code": "e367dd42"
+        "code": "1d3b8d08"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

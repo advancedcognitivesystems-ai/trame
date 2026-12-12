@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 11 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 12 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Commands · Commands
 
@@ -241,10 +241,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.6.0
+- Version: 0.6.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../judgment/releases/0.6.0
+- Its path: ../judgment/releases/0.6.1
 - Serves: Commands every project runs, written once
 
 ### Trame

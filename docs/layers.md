@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 11 December 2026, ordered by distance to the goals.*
+*The graph in force on 12 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -696,7 +696,7 @@ flowchart TB
     n642["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n643["trame plan runs in the engine<br/><small>Check</small>"]:::unknown
     n644["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n645["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n645["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n646["Read the repository's settings<br/><small>Entry point</small>"]:::held
     n647["The repository's projects<br/><small>Decision</small>"]:::neutral
     n648["C7: libs/access is a project of the repository, carried after the libraries it imports<br/><small>Amendment</small>"]:::neutral
@@ -705,7 +705,7 @@ flowchart TB
     n651["The repository left by hand, in the scenario<br/><small>Decision</small>"]:::neutral
     n652["The repository as decided<br/><small>Shipment</small>"]:::unknown
     n653["The repository's work on a machine<br/><small>Technical choice</small>"]:::unknown
-    n654["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n654["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n655["The SDLC in memory<br/><small>Technical choice</small>"]:::held
     n656["The SDLC on the machine<br/><small>Technical choice</small>"]:::unknown
     n657["What the programs of Trame's SDLC say<br/><small>Message catalog</small>"]:::neutral
@@ -719,7 +719,7 @@ flowchart TB
     n665["C4: libs/signatures is a project of the repository, whose graph the site exports<br/><small>Amendment</small>"]:::neutral
     n666["The site on GitHub Pages<br/><small>Shipment</small>"]:::unknown
     n667["What the repository's site holds<br/><small>Decision</small>"]:::neutral
-    n668["The site's workflow<br/><small>Artefact</small>"]:::unknown
+    n668["The site's workflow<br/><small>Artefact</small>"]:::held
     n669["The engine<br/><small>Artefact</small>"]:::unknown
     n670["Trame's repository<br/><small>Decision</small>"]:::neutral
     n671["Trame's SDLC<br/><small>Component</small>"]:::neutral

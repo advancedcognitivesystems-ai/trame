@@ -15,7 +15,7 @@
     },
     "judgment": {
       "at": ".trame/judgment",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     "machine": {
       "at": ".trame/machine",

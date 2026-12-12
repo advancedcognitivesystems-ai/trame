@@ -7,7 +7,7 @@
     },
     "judgment": {
       "at": ".trame/judgment",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     "team": {
       "at": ".trame/team",
