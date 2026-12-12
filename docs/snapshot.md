@@ -147,6 +147,14 @@ Port · `Programs`
 - Owner: trame
 - Declared effects: process, execution, read
 
+### Where readings are kept
+
+Port · `ReadingStore`
+
+- Owner: trame
+- Declared effects: read, keeps
+- Depends on: Where runs are kept
+
 ### Where runs are kept
 
 Port · `RunStore`
@@ -1277,7 +1285,7 @@ Decision · `LanguageNames`
 Decision · `Layout`
 
 - Decided by: trame
-- Value: { sources: src, documents: docs, documentExtension: .md, output: out, provision: provision, evidence: evidence, evidenceExtension: .json, wordJoint: -, kinds: kinds, views: views, configuration: trame.json, lock: trame.lock, graph: graph.json, snapshot: snapshot.json, page: trame-page.html, prelude: trame, generations: generations, generation: g, origin: ORIGIN.md, engine: engine.json, differences: differences.diff, languages: languages, manifest: package.json, lockfile: package-lock.json, releases: releases, libraryLinks: .trame, runs: runs, runExtension: .json, launcher: trame.sh }
+- Value: { sources: src, documents: docs, documentExtension: .md, output: out, provision: provision, evidence: evidence, evidenceExtension: .json, wordJoint: -, kinds: kinds, views: views, configuration: trame.json, lock: trame.lock, graph: graph.json, snapshot: snapshot.json, page: trame-page.html, prelude: trame, generations: generations, generation: g, origin: ORIGIN.md, engine: engine.json, differences: differences.diff, languages: languages, manifest: package.json, lockfile: package-lock.json, releases: releases, libraryLinks: .trame, runs: runs, readings: readings, runExtension: .json, launcher: trame.sh }
 
 ### The prelude's public API
 
@@ -1755,10 +1763,10 @@ Function · `ShipmentPipeline` · **held**
 Function · `StaticAnalysis` · **held**
 
 - Owner: trame
-- Parameters: { specifiers: std/system.NodeModuleSpecifiers, syntax: std/typescript.TypeScriptSyntax, references: engine.References, file: std/text.TextFile, options: engine.TypeScriptOptions, ts: architecture.TypeScriptCompiler, check: architecture.TypeChecking, kept: architecture.KeptResults, runs: architecture.RunStore, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, paths: architecture.Paths, positions: engine.Positions, docComment: conventions.DocComment, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, textAsCode: std/ecmascript.TextAsCode, libraries: std/languages.TypeScriptLibraries, prelude: conventions.PreludeApi, running: architecture.Prelude }
+- Parameters: { specifiers: std/system.NodeModuleSpecifiers, syntax: std/typescript.TypeScriptSyntax, references: engine.References, file: std/text.TextFile, options: engine.TypeScriptOptions, ts: architecture.TypeScriptCompiler, check: architecture.TypeChecking, kept: architecture.KeptResults, readings: architecture.ReadingStore, code: {  }, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, paths: architecture.Paths, positions: engine.Positions, docComment: conventions.DocComment, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, textAsCode: std/ecmascript.TextAsCode, libraries: std/languages.TypeScriptLibraries, prelude: conventions.PreludeApi, running: architecture.Prelude }
 - Constants: { commandDepth: { value: 3, meaning: How deep the type of a cast is searched for a command: itself, a member or what a function gives, and one step further }, shapeDepth: { value: 4, meaning: How deep a type is read by its structure (B3): its members, theirs, and two steps further; deeper, it is named } }
 - Serves: A specification that runs
-- Depends on: References, Options of the static reading, TypeScript compiler, Type checking, Results kept, Where runs are kept, Hashing, Paths, Positions, Documentation comment, Messages of the compiler, The prelude's public API, Prelude
+- Depends on: References, Options of the static reading, TypeScript compiler, Type checking, Results kept, Where readings are kept, Hashing, Paths, Positions, Documentation comment, Messages of the compiler, The prelude's public API, Prelude
 
 ### Views
 
@@ -1783,9 +1791,9 @@ Function · `Watching` · **held**
 Function · `Wiring` · **held**
 
 - Owner: trame
-- Parameters: { steps: conventions.StepNames, references: std/engine.ReferenceSyntax, values: std/algebra.ValueTypes, layout: conventions.Layout, paths: architecture.Paths, prelude: architecture.Prelude, drivers: languages.Drivers, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages }
+- Parameters: { steps: conventions.StepNames, references: std/engine.ReferenceSyntax, values: std/algebra.ValueTypes, layout: conventions.Layout, paths: architecture.Paths, prelude: architecture.Prelude, drivers: languages.Drivers, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, fingerprints: engine.Fingerprints }
 - Serves: A specification that runs
-- Depends on: Names of steps, Project layout, Paths, Prelude, Drivers, Messages of the compiler
+- Depends on: Names of steps, Project layout, Paths, Prelude, Drivers, Messages of the compiler, Fingerprints
 
 ## Trame · Generations
 
@@ -2546,6 +2554,14 @@ Port · `OriginSources`
 - Declared effects: { origin: , place: read, write, publish: read, write, versions: read }
 - Extension point: true
 
+### One place for every engine
+
+Function · `AcrossEngines` · **held**
+
+- Owner: trame
+- Parameters: { layout: conventions.Layout }
+- Depends on: Project layout
+
 ### Example process
 
 Function · `ExampleProcess` · **held**
@@ -2748,6 +2764,15 @@ Implementation · `PackagesByOrigin` · **held**
 - Parameters: { sources: platform.OriginSources, origins: std/tooling.PackageOrigins }
 - Depends on: The sources of each origin
 
+### Readings kept on disk
+
+Implementation · `ReadingsOnDisk` · **held**
+
+- Owner: trame
+- Parameters: { layout: conventions.Layout, files: platform.EngineFiles, partition: platform.AcrossEngines, scope: engine.KeptRunsScope, encodings: std/system.NodeEncodings }
+- Implements: Where readings are kept
+- Depends on: Project layout, Where the engine's own files are, One place for every engine, What tells a project's runs apart
+
 ### TypeScript compiler
 
 Implementation · `RealTypeScript` · **held**
@@ -2775,7 +2800,7 @@ Implementation · `RunsInTheProcess` · **held**
 Implementation · `RunsOnDisk` · **held**
 
 - Owner: trame
-- Parameters: { layout: conventions.Layout, files: platform.EngineFiles, engines: engine.EngineFingerprint, scope: engine.KeptRunsScope, encodings: std/system.NodeEncodings }
+- Parameters: { layout: conventions.Layout, files: platform.EngineFiles, partition: engine.EngineFingerprint, scope: engine.KeptRunsScope, encodings: std/system.NodeEncodings }
 - Implements: Where runs are kept
 - Depends on: Project layout, Where the engine's own files are, The fingerprint of an engine, What tells a project's runs apart
 
@@ -2944,6 +2969,18 @@ Technical choice · `PackagesByTheirOrigin` · **held**
 - Consequences: The import map leads each name to where the strategy placed the package, through a link under .trame/; npm is one more origin, the code that uses a package untouched.
 - Rejected: One origin for every package of a project, a library developed beside the project and a version published elsewhere are both real cases; A link under node_modules, the TypeScript compiler refuses a module of TypeScript found there
 - Chooses: Packages by their origin
+- In: Local, Test
+- Serves: A technology is changed in one node
+
+### Readings are kept on disk, by the code that reads
+
+Technical choice · `ReadingsKeptOnDisk` · **held**
+
+- Decided by: trame
+- Context: After a change to one body of the engine, a build of Trame read the example and Poselia again with TypeScript and tree-sitter: about seventy seconds of its four and a half minutes.
+- Consequences: The readings are written beside the projects the scenarios compile, under their library links, as the engine's runs are; a project a scenario makes in memory keeps nothing on disk.
+- Rejected: In the process in the scenarios, every build started from nothing reads again what the build before read with the same code
+- Chooses: Readings kept on disk
 - In: Local, Test
 - Serves: A technology is changed in one node
 
@@ -3319,6 +3356,17 @@ Architecture decision · `PublicationChosen` · **held**
 - Rejected: Everything, as a product publishes, each word the engine says, each sample of a scenario, each body of a rule would wait for an approval at each generation; By the way a part changes (stated, cited, chosen), a decision's value and a catalog's words change the same way: a project could not publish one and leave the other; Everything but the modules named, what a kind is does not follow from the module it is in, and a module moved would change what is published
 - Serves: A single source of truth
 - Applied by: Compiler, Lock, Publish
+
+### A reading is kept by the code that reads
+
+Architecture decision · `ReadingsKeptByTheirCode` · **held**
+
+- Decided by: trame
+- Context: After a change to one body of the engine, a build of Trame took about four and a half minutes, as long as a build from nothing: its scenarios read the example and Poselia again with TypeScript and tree-sitter, about seventy seconds, since the scenarios kept their readings in the process only, and the engine its own by engine (g168).
+- Consequences: A reading is given back while the code that reads and the files it read are as they were, whichever process, build or engine asks: after an advance, the new engine reads only what its own code reads otherwise. A run (a scenario played) is still kept by engine on a machine and in the process in the scenarios: the code of the whole engine plays it, which its key does not name. The code that reads names its language and its prelude too: a change to a kind reads everything again.
+- Rejected: Readings kept by engine, as runs are, every advance and every change to a body of the engine read everything again; Readings kept under the code of the whole engine, a change to any body of the engine is another engine: the scenarios would read everything again after each; The scenarios' runs kept on disk too, a scenario's run depends on the whole engine that plays it, which its key does not name
+- Serves: A specification that runs
+- Applied by: Readings are kept on disk, by the code that reads
 
 ### A part of a value is removed by a removal
 
@@ -4633,6 +4681,20 @@ Release · `G168`
 - Releases: Trame on the command line
 - Assembled by: Generation 167
 
+### Generation 169
+
+Release · `G169`
+
+- Released by: trame
+- Version: g169
+- Released on: 2026-12-12
+- What changes: A body may receive its own code (OwnCode): the fingerprint of the code that runs when it is wired, which what it keeps beyond its process is kept under; the digests of the files a project reads are kept for the whole process, and the memory files of the scenarios say the size and time of the disk's
+- Fingerprint: 2ccec50374f719e4
+- Language: shared
+- Language archived: 443311eb9298582d
+- Releases: Trame on the command line
+- Assembled by: Generation 168
+
 ### Generation 17
 
 Release · `G17`
@@ -4646,6 +4708,20 @@ Release · `G17`
 - Accepted differences: differences.diff
 - Releases: Trame on the command line
 - Assembled by: Generation 16
+
+### Generation 170
+
+Release · `G170`
+
+- Released by: trame
+- Version: g170
+- Released on: 2026-12-12
+- What changes: The readings of TypeScript and tree-sitter are kept beside each project by the code that reads them (its own code), in one place for every engine and in the scenarios too: a build after a change to a body of the engine, or after an advance, reads again only what the new code reads otherwise
+- Fingerprint: 3f00b05fd159ebab
+- Language: shared
+- Language archived: 443311eb9298582d
+- Releases: Trame on the command line
+- Assembled by: Generation 169
 
 ### Generation 18
 
@@ -6152,7 +6228,7 @@ Scenario · `CompileExample` · **held**
 
 - Owner: trame
 - Parameters: { compiler: engine.Compiler, currentProcess: architecture.Process, clock: architecture.Clock, shape: scenarios.ExampleShape, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
-- Verifies: Compiler, Project, Static reading, Wiring, Graph, TypeScript compiler, tsx loader, Trame's prelude, Files in memory, over the disk, Node paths, Example process, Results kept in the process
+- Verifies: Compiler, Project, Static reading, Wiring, Graph, TypeScript compiler, tsx loader, Trame's prelude, Files in memory, over the disk, Node paths, Example process, Results kept in the process, Readings kept on disk, One place for every engine
 - In: Test
 - Depends on: Compiler, Process, Clock, Shape of the example, Messages of the scenarios
 
@@ -6664,7 +6740,7 @@ Artefact · `GraphPage` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -6681,7 +6757,7 @@ Artefact · `SiteFiles` · **unknown**
 
 ### The site's workflow
 
-Artefact · `SiteWorkflow` · **unknown**
+Artefact · `SiteWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-site.yml
@@ -6800,7 +6876,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository
@@ -7144,9 +7220,9 @@ Function · `BodyChecks` · **held**
 Function · `SyntaxReader` · **held**
 
 - Owner: trame
-- Parameters: { trees: architecture.SyntaxTrees, captures: syntax.Captures, roles: syntax.LiteralRoles, categories: syntax.LiteralCategories, display: syntax.LiteralDisplay, treeSitter: standards.TreeSitterApi, gnu: std/text.GnuPositions, ecma: std/ecmascript.EcmaScript, textFile: std/text.TextFile, encodings: std/system.NodeEncodings, reading: architecture.FileReading, kept: architecture.KeptResults, runs: architecture.RunStore, layout: conventions.Layout, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts }
+- Parameters: { trees: architecture.SyntaxTrees, captures: syntax.Captures, roles: syntax.LiteralRoles, categories: syntax.LiteralCategories, display: syntax.LiteralDisplay, treeSitter: standards.TreeSitterApi, gnu: std/text.GnuPositions, ecma: std/ecmascript.EcmaScript, textFile: std/text.TextFile, encodings: std/system.NodeEncodings, reading: architecture.FileReading, kept: architecture.KeptResults, readings: architecture.ReadingStore, code: {  }, layout: conventions.Layout, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts }
 - Serves: A specification that runs, A single source of truth
-- Depends on: Syntax trees, Captures, Roles of a literal, Categories of literals, How a literal is shown, tree-sitter API, File reading, Results kept, Where runs are kept, Project layout, Paths, Hashing
+- Depends on: Syntax trees, Captures, Roles of a literal, Categories of literals, How a literal is shown, tree-sitter API, File reading, Results kept, Where readings are kept, Project layout, Paths, Hashing
 
 ### Roles of a literal
 

@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 12 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **60 architecture decisions, 53 held by the nodes that apply them**
+> **61 architecture decisions, 54 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -50,6 +50,7 @@
 | [The words are in catalogs](principles.md#WordsInCatalogs) | **held** | [Messages of an advance](messages.md#AdvanceMessages), [Messages of the commands](messages.md#CommandMessages), [Messages of the compiler](messages.md#CompilerMessages), [Messages of the drivers](messages.md#DriverMessages), [Messages of the laws](messages.md#LawMessages), [Messages of the outputs](messages.md#OutputMessages), [Messages of the platform](messages.md#PlatformMessages), [Messages of the scenarios](messages.md#ScenarioMessages), [Messages of the views](messages.md#ViewMessages), [Checks of a body](syntax.md#BodyChecks), [Syntax reader](syntax.md#SyntaxReader) |
 | [What a command does is played in memory first](principles.md#PlayedInMemoryFirst) | **held** | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [The sample add-ons, second first](scenarios.md#SampleAddOnsInOrder), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [The SDLC in memory](sdlc.md#SdlcInMemory) |
 | [A run is kept while what it reads is as it was](principles.md#RunsKept) | **held** | [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk) |
+| [A reading is kept by the code that reads](principles.md#ReadingsKeptByTheirCode) | **held** | [Readings are kept on disk, by the code that reads](platform.md#ReadingsKeptOnDisk) |
 | [Types checked by TypeScript 7](principles.md#TypesCheckedByTypeScriptSeven) | **held** | [Type checking](architecture.md#TypeChecking), [TypeScript 7](packages.md#TypeScriptSevenPackage), [Checked by TypeScript 7](platform.md#CheckedByTypeScriptSeven), [Checked by TypeScript 6](platform.md#CheckedByTypeScriptSix), [Types checked by TypeScript 7](platform.md#TypesCheckedOutsideTheEngine) |
 | [Evidence is sealed as its project chooses](principles.md#EvidenceSealed) | **unknown** | [Every way, checked](shipping.md#EveryWayChecked), [The key git signs with](shipping.md#GitsKeyAtHand), [No key, in the scenarios](shipping.md#NoKeyInTheScenarios), [Our keys, read on GitHub](shipping.md#OurKeysOnGitHub), [Trame's ways of sealing](shipping.md#OurWaysOfSealing), [The ways of sealing, in the scenarios](shipping.md#SealedInTheScenarios) |
 | [An amendment sits beside the value it changes](principles.md#AmendmentsBesideTheirValue) | **held** | [Amendments go in the sources](platform.md#AmendmentsInPlace) |
@@ -190,7 +191,7 @@ Consequences: libs/documents' decision of the language the documents are written
 
 ### The language receives the graph's values
 
-`TheLanguageReceivesTheGraph` · `src/engine.ts:366` · status: **held** · published
+`TheLanguageReceivesTheGraph` · `src/engine.ts:367` · status: **held** · published
 
 The kinds and the views are files, not nodes: what they write is given to them by the engine, from the graph.
 
@@ -211,7 +212,7 @@ Consequences: The engine gives them the graph's values through the graph they re
 
 ### The laws are requirements
 
-`LawsAreRequirements` · `src/engine.ts:384` · status: **held** · published
+`LawsAreRequirements` · `src/engine.ts:385` · status: **held** · published
 
 Each law of the kinds and the views is a requirement of the module laws: a pure rule, with its acceptance criteria. The functions "Laws" and "Views" observe a kind on nodes drawn at random, or a view on the graph, and ask the rule whether what they saw keeps the law; they phrase what breaks it.
 
@@ -256,7 +257,7 @@ Consequences: Each language has its module (how Trame reads it, what Trame write
 
 ### A catalog counts in its language
 
-`CountsInTheLanguage` · `src/messages.ts:964` · status: **held** · published
+`CountsInTheLanguage` · `src/messages.ts:965` · status: **held** · published
 
 A count and its noun follow the plural rules of the language the catalog is written in, with the forms the catalog writes for each category; nothing below the catalogs presumes a language.
 
@@ -302,7 +303,7 @@ Consequences: Page and the page's program are libs/documents'; the engine assemb
 
 ### The sources of the origins are chosen
 
-`OriginsChosen` · `src/platform.ts:703` · status: **held** · published
+`OriginsChosen` · `src/platform.ts:740` · status: **held** · published
 
 Where a package comes from is a strategy per origin, chosen with the others: never named by what dispatches to it.
 
@@ -323,7 +324,7 @@ Consequences: Each strategy answers for its origin (a word of std's PackageOrigi
 
 ### What the scenarios run is measured by V8
 
-`MeasuredByV8OnTheMachine` · `src/platform.ts:753` · status: **held** · published
+`MeasuredByV8OnTheMachine` · `src/platform.ts:790` · status: **held** · published
 
 Node.js's inspector counts each block of the code as it runs; a measure inside another leaves it whole.
 
@@ -986,11 +987,33 @@ Consequences: A build after a change to one body plays again only the scenarios 
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applied by: [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess)
 
+<a id="ReadingsKeptByTheirCode"></a>
+
+### A reading is kept by the code that reads
+
+`ReadingsKeptByTheirCode` · `src/principles.ts:589` · status: **held** · published
+
+What TypeScript and tree-sitter read of a project is kept beside it under the code that read it (a body's own code, since g169) and the files as they were: every process, build and engine that reads with the same code finds it, the scenarios too (since g170).
+
+Context: After a change to one body of the engine, a build of Trame took about four and a half minutes, as long as a build from nothing: its scenarios read the example and Poselia again with TypeScript and tree-sitter, about seventy seconds, since the scenarios kept their readings in the process only, and the engine its own by engine (g168).
+
+Consequences: A reading is given back while the code that reads and the files it read are as they were, whichever process, build or engine asks: after an advance, the new engine reads only what its own code reads otherwise. A run (a scenario played) is still kept by engine on a machine and in the process in the scenarios: the code of the whole engine plays it, which its key does not name. The code that reads names its language and its prelude too: a change to a kind reads everything again.
+
+| Rejected | Why |
+|---|---|
+| Readings kept by engine, as runs are | every advance and every change to a body of the engine read everything again |
+| Readings kept under the code of the whole engine | a change to any body of the engine is another engine: the scenarios would read everything again after each |
+| The scenarios' runs kept on disk too | a scenario's run depends on the whole engine that plays it, which its key does not name |
+
+- Decided by: trame
+- Serves: [A specification that runs](product.md#ExecutableSpecification)
+- Applied by: [Readings are kept on disk, by the code that reads](platform.md#ReadingsKeptOnDisk)
+
 <a id="TypesCheckedByTypeScriptSeven"></a>
 
 ### Types checked by TypeScript 7
 
-`TypesCheckedByTypeScriptSeven` · `src/principles.ts:588` · status: **held** · published
+`TypesCheckedByTypeScriptSeven` · `src/principles.ts:607` · status: **held** · published
 
 The errors of a project's program are found by TypeScript 7, the compiler rewritten in Go, in a process of its own; the declarations are still read by TypeScript 6, in the engine's process (B3).
 
@@ -1013,7 +1036,7 @@ Consequences: The check is a port of its own (TypeChecking): TypeScript 6's stra
 
 ### Evidence is sealed as its project chooses
 
-`EvidenceSealed` · `src/principles.ts:608` · status: **unknown** · published
+`EvidenceSealed` · `src/principles.ts:627` · status: **unknown** · published
 
 Each record of evidence is sealed by the first of the project's ways that can for its signer, then the engine's: by the key git signs with when its signer declares it, by attribution otherwise; the engine checks every record by the way it names (C4, since g161; by attribution alone since g72).
 
@@ -1035,7 +1058,7 @@ Consequences: A record that no longer holds its seal, or holds a key its signer 
 
 ### An amendment sits beside the value it changes
 
-`AmendmentsBesideTheirValue` · `src/principles.ts:626` · status: **held** · published
+`AmendmentsBesideTheirValue` · `src/principles.ts:645` · status: **held** · published
 
 trame amend, and the page in trame dev, write an amendment into the module that declares the value, after it: whoever reads the module sees the value and what changed it.
 
@@ -1055,7 +1078,7 @@ Consequences: Where amendments go is the port Amendments: in the sources now; on
 
 ### Every question of the machine is an add-on
 
-`MachineQuestionsAsAddOns` · `src/principles.ts:640` · status: **unknown** · published
+`MachineQuestionsAsAddOns` · `src/principles.ts:659` · status: **unknown** · published
 
 What trame doctor asks is answered by add-ons (decided 25 November): the engine's own, chosen in its graph and asked always, then the project's, which a provider's adapter or libs/machine offers and the project chooses.
 
@@ -1075,7 +1098,7 @@ Consequences: A question lives with what needs it: the engine's with the engine,
 
 ### Trame's SDLC runs with std's tooling
 
-`SdlcWithStdTooling` · `src/principles.ts:655` · status: **unknown** · published
+`SdlcWithStdTooling` · `src/principles.ts:674` · status: **unknown** · published
 
 The programs of Trame's SDLC reach files, a browser and GitHub through std's ports, realized once in std: on the machine by its adapters (the engine's process, the disk, Playwright, GitHub's command line, its automatic merge), in memory in the scenarios. Trame adopts std's decisions on its tooling and on its repository.
 
@@ -1096,7 +1119,7 @@ Consequences: A session of Claude Code merges through its proxy (AutoMergeInASes
 
 ### Trame runs the commands libraries offer
 
-`CommandsFromLibraries` · `src/principles.ts:670` · status: **unknown** · published
+`CommandsFromLibraries` · `src/principles.ts:689` · status: **unknown** · published
 
 Opening a pull request, merging it, carrying a version across the repository (std's), what a build would change (libs/commands'): Trame chooses them, with its decisions as their settings, and adopts the libraries' decision.
 
@@ -1117,7 +1140,7 @@ Consequences: A command a library offers changes with a release of the library; 
 
 ### The engine is a provider, for Trame too
 
-`EngineProvidesForTrame` · `src/principles.ts:685` · status: **unknown** · published
+`EngineProvidesForTrame` · `src/principles.ts:704` · status: **unknown** · published
 
 A command, a language of a library, reach the engine through std's ports of its primitives, which the engine realizes through its API (E3): Trame adopts std's decision, for the commands it takes and the languages it reads.
 
@@ -1138,7 +1161,7 @@ Consequences: What Trame's commands and std's languages reach of the engine is w
 
 ### A rule's cases are measured
 
-`RulesCasesMeasured` · `src/principles.ts:700` · status: **held** · published
+`RulesCasesMeasured` · `src/principles.ts:719` · status: **held** · published
 
 Its acceptance criteria, and the examples of a rule that constrains another, are played inside the measure, as a scenario is: they are the cases of the rule (since g164).
 
@@ -1159,7 +1182,7 @@ Consequences: The cases of a rule are played inside a measure of the code they r
 
 ### A scenario decides for itself
 
-`ScenariosDecideForThemselves` · `src/principles.ts:717` · status: **held** · published
+`ScenariosDecideForThemselves` · `src/principles.ts:736` · status: **held** · published
 
 A scenario may give a decision a value of its own, wired in its run only: the way a decided flag is not set to is played (since g164).
 

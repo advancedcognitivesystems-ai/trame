@@ -1,17 +1,30 @@
-// Runs kept on disk, beyond the process: under the project's library links, one directory per engine (the fingerprint of
-// the engine this code belongs to, found from where it is), one file per run, written once and read back as it was. The
-// oldest files go once there are more than the scope keeps; an engine that cannot say what it is keeps nothing on disk.
-// A project that lies in the sources of another (one a library's scenarios compile, in the library and in a copy of its
-// version, since g126) keeps its runs beside that other: nothing is written into sources.
+// Kept on disk, beyond the process: under the project's library links, one directory per partition (the runs: the
+// fingerprint of the engine this code belongs to, found from where it is; the readings, since g170: one for every
+// engine), one file per key, written once and read back as it was. The oldest files go once there are more than the
+// scope keeps, across the partitions; nothing is kept on disk without a partition, nor for a project the disk does not
+// hold (one a scenario made in memory). A project that lies in the sources of another (one a library's scenarios
+// compile, in the library and in a copy of its version, since g126) keeps its runs beside that other: nothing is
+// written into sources.
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs"
 import { dirname, join, relative, sep } from "node:path"
 import { fileURLToPath } from "node:url"
-import type { BodyOf } from "../../../trame/kernel"
-import type { RunsOnDisk } from "../../platform"
+import type { ProvidedBy } from "../../../trame/kernel"
+import type { Layout, RunStore } from "../../architecture"
+import type { NodeEncodings } from "#std/system"
 
-const body: BodyOf<typeof RunsOnDisk> = ({ layout, files, engines, scope, encodings }) => {
-  const engine = engines.identityOf(fileURLToPath(new URL(files.root, import.meta.url)))
+export interface Deps {
+  layout: Layout
+  /** Where the engine's code is, from this file. */
+  files: { root: string }
+  /** What the files kept are partitioned by: the engine the code at a path belongs to, or one place for every engine. */
+  partition: { identityOf(path: string): string | undefined }
+  scope: { kept: number }
+  encodings: ProvidedBy<typeof NodeEncodings>
+}
+
+const body = ({ layout, files, partition, scope, encodings }: Deps): RunStore => {
+  const engine = partition.identityOf(fileURLToPath(new URL(files.root, import.meta.url)))
   const memory = new Map<string, Map<string, unknown>>()
   const pruned = new Set<string>()
 
@@ -42,7 +55,7 @@ const body: BodyOf<typeof RunsOnDisk> = ({ layout, files, engines, scope, encodi
   return {
     at(root) {
       const base = join(keeper(root), layout.libraryLinks, layout.runs)
-      const dir = engine === undefined ? undefined : join(base, engine)
+      const dir = engine === undefined || !existsSync(root) ? undefined : join(base, engine)
       const known = memory.get(root) ?? new Map<string, unknown>()
       memory.set(root, known)
       prune(base)

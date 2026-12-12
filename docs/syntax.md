@@ -9,7 +9,7 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: i.computed (src/code/syntax/checks.ts:47, never the way at line 47) | [Checks of a body](#BodyChecks) | to be assigned |  |
-| warning | `branch-untested` | 15 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: p.matchesOf.get(idOf(c)) (src/code/syntax/reader.ts:132, never the way at line 132), p.byMatch.get(m) (src/code/syntax/reader.ts:132, never the way at line 132), sequence (src/code/syntax/reader.ts:155, never the way at line 156), numeric.most !== undefined (src/code/syntax/reader.ts:177, never the way at line 178), labels[without(best.name, names.rolePrefix)] (src/code/syntax/reader.ts:242, never the way at line 242), !isNamed(rangeOf(c)) (src/code/syntax/reader.ts:267, never the way not written), r.start <= e.offset (src/code/syntax/reader.ts:295, never the way not written), !declaration (src/code/syntax/reader.ts:303, never the way at line 303), found (src/code/syntax/reader.ts:305, never the way not written), up === dir (src/code/syntax/reader.ts:326, never the way at line 326), !reading.existsSync(source.file) (src/code/syntax/reader.ts:337, never the way at line 337), project === undefined (src/code/syntax/reader.ts:341, never the way at line 341), r (src/code/syntax/reader.ts:350, never the way at line 350), inline (src/code/syntax/reader.ts:359, never the way at line 359), r (src/code/syntax/reader.ts:360, never the way at line 360) | [Syntax reader](#SyntaxReader) | to be assigned |  |
+| warning | `branch-untested` | 18 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !r (src/code/syntax/reader.ts:130, never the way not written), p.matchesOf.get(idOf(c)) (src/code/syntax/reader.ts:134, never the way at line 134), p.byMatch.get(m) (src/code/syntax/reader.ts:134, never the way at line 134), sequence (src/code/syntax/reader.ts:157, never the way at line 158), numeric.most !== undefined (src/code/syntax/reader.ts:179, never the way at line 180), labels[without(best.name, names.rolePrefix)] (src/code/syntax/reader.ts:244, never the way at line 244), !isNamed(rangeOf(c)) (src/code/syntax/reader.ts:269, never the way not written), r.start <= e.offset (src/code/syntax/reader.ts:297, never the way not written), !declaration (src/code/syntax/reader.ts:305, never run), found (src/code/syntax/reader.ts:307, never run), known?.text === text (src/code/syntax/reader.ts:317, never the way at line 317), up === dir (src/code/syntax/reader.ts:328, never the way at line 328), !reading.existsSync(source.file) (src/code/syntax/reader.ts:339, never the way at line 339), project === undefined (src/code/syntax/reader.ts:343, never the way at line 343), source.inline (src/code/syntax/reader.ts:351, never the way at line 351), r (src/code/syntax/reader.ts:352, never the way at line 352), inline (src/code/syntax/reader.ts:361, never the way at line 361), r (src/code/syntax/reader.ts:362, never the way at line 362) | [Syntax reader](#SyntaxReader) | to be assigned |  |
 
 ## Standard
 
@@ -73,10 +73,10 @@ The languages the engine analyses beyond what their readers catch, by their tag,
 
 Decides 4 branches of the code:
 
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1205`, Rule, `deps.analyses[description.tag]?.includes(check as BodyCheck)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1212`, Rule, `why === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1231`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1262`, Rule, `named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1211`, Rule, `deps.analyses[description.tag]?.includes(check as BodyCheck)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1218`, Rule, `why === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1237`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1268`, Rule, `named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)`
 
 - Decided by: trame
 - Used by: [Compiler](engine.md#Compiler)
@@ -105,11 +105,11 @@ For each check every body owes (the prelude's BodyCheck), the captures a languag
 
 Decides 5 branches of the code:
 
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1202`, Rule, `deps.answeredByQueries[check as BodyCheck]`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1203`, Rule, `captured === undefined || isEmpty(needed) || needed.some((name) => captured.has(name))`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1212`, Rule, `why === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1231`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1262`, Rule, `named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1208`, Rule, `deps.answeredByQueries[check as BodyCheck]`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1209`, Rule, `captured === undefined || isEmpty(needed) || needed.some((name) => captured.has(name))`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1218`, Rule, `why === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1237`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1268`, Rule, `named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)`
 
 - Decided by: trame
 - Depends on: [Captures](#Captures)
@@ -242,10 +242,10 @@ Reads a body with the grammar and the queries of its language: the literals, the
 - Data: 50
 - Own workings: 11
 
-The scenarios run 45 of the 64 branches they measure each way.
+The scenarios run 42 of the 64 branches they measure each way.
 
 - Owner: trame
-- Parameters: `trees` ← [Syntax trees](architecture.md#SyntaxTrees) · `captures` ← [Captures](#Captures) · `roles` ← [Roles of a literal](#LiteralRoles) · `categories` ← [Categories of literals](#LiteralCategories) · `display` ← [How a literal is shown](#LiteralDisplay) · `treeSitter` ← [tree-sitter API](standards.md#TreeSitterApi) · `gnu` ← [Positions in a file](../std/releases/0.48.0/docs/text.md#GnuPositions) · `ecma` ← [ECMAScript](../std/releases/0.48.0/docs/ecmascript.md#EcmaScript) · `textFile` ← [Text file](../std/releases/0.48.0/docs/text.md#TextFile) · `encodings` ← [Node.js character encodings](../std/releases/0.48.0/docs/system.md#NodeEncodings) · `reading` ← [File reading](architecture.md#FileReading) · `kept` ← [Results kept](architecture.md#KeptResults) · `runs` ← [Where runs are kept](architecture.md#RunStore) · `layout` ← [Project layout](conventions.md#Layout) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.48.0/docs/algorithms.md#Sha256) · `counts` ← [Counts](../std/releases/0.48.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.48.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.48.0/docs/algebra.md#Texts)
+- Parameters: `trees` ← [Syntax trees](architecture.md#SyntaxTrees) · `captures` ← [Captures](#Captures) · `roles` ← [Roles of a literal](#LiteralRoles) · `categories` ← [Categories of literals](#LiteralCategories) · `display` ← [How a literal is shown](#LiteralDisplay) · `treeSitter` ← [tree-sitter API](standards.md#TreeSitterApi) · `gnu` ← [Positions in a file](../std/releases/0.48.0/docs/text.md#GnuPositions) · `ecma` ← [ECMAScript](../std/releases/0.48.0/docs/ecmascript.md#EcmaScript) · `textFile` ← [Text file](../std/releases/0.48.0/docs/text.md#TextFile) · `encodings` ← [Node.js character encodings](../std/releases/0.48.0/docs/system.md#NodeEncodings) · `reading` ← [File reading](architecture.md#FileReading) · `kept` ← [Results kept](architecture.md#KeptResults) · `readings` ← [Where readings are kept](architecture.md#ReadingStore) · `layout` ← [Project layout](conventions.md#Layout) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.48.0/docs/algorithms.md#Sha256) · `counts` ← [Counts](../std/releases/0.48.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.48.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.48.0/docs/algebra.md#Texts) · `code` ← its own code
 - Body: `./code/syntax/reader.ts` (typescript)
 - Effects: execution, keeps, read
 - Serves: [A specification that runs](product.md#ExecutableSpecification), [A single source of truth](product.md#SingleSource)

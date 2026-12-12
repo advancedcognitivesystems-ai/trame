@@ -204,15 +204,15 @@ flowchart TB
   n13["The words are in catalogs<br/><small>Architecture decision</small>"]:::held
   n14["A library is a Trame project, imported by path<br/><small>Architecture decision</small>"]:::held
   n15["Types checked by TypeScript 7<br/><small>Architecture decision</small>"]:::held
-  n16["A library is imported by its name<br/><small>Architecture decision</small>"]:::held
-  n17["The prelude and the compiler know no kind of node<br/><small>Architecture decision</small>"]:::held
-  n18["A package is used by its name<br/><small>Architecture decision</small>"]:::held
-  n19["Kinds and views: the vocabulary, as reviewed files<br/><small>Architecture decision</small>"]:::held
-  n20["The graph is written in TypeScript<br/><small>Architecture decision</small>"]:::held
-  n21["The punctuation is the language's<br/><small>Architecture decision</small>"]:::held
-  n22["A catalog counts in its language<br/><small>Architecture decision</small>"]:::held
-  n23["The prelude: the runtime of the language<br/><small>Architecture decision</small>"]:::held
-  n24["A key is made of its parts<br/><small>Architecture decision</small>"]:::held
+  n16["The graph is written in TypeScript<br/><small>Architecture decision</small>"]:::held
+  n17["The punctuation is the language's<br/><small>Architecture decision</small>"]:::held
+  n18["A catalog counts in its language<br/><small>Architecture decision</small>"]:::held
+  n19["The prelude: the runtime of the language<br/><small>Architecture decision</small>"]:::held
+  n20["A key is made of its parts<br/><small>Architecture decision</small>"]:::held
+  n21["A library is imported by its name<br/><small>Architecture decision</small>"]:::held
+  n22["The prelude and the compiler know no kind of node<br/><small>Architecture decision</small>"]:::held
+  n23["A package is used by its name<br/><small>Architecture decision</small>"]:::held
+  n24["Kinds and views: the vocabulary, as reviewed files<br/><small>Architecture decision</small>"]:::held
   n25["The data a product carries is a dataset<br/><small>Architecture decision</small>"]:::held
   n26["The language receives the graph's values<br/><small>Architecture decision</small>"]:::held
   n27["The traversal API is the only way to read the graph<br/><small>Architecture decision</small>"]:::held
@@ -261,17 +261,17 @@ flowchart TB
   n70["EngineReckons<br/><small>Scenario</small>"]:::held
   n71["The described engine compiles the example<br/><small>Scenario</small>"]:::held
   n72["TypeScript 7 checks as TypeScript 6 does<br/><small>Scenario</small>"]:::held
-  n73["A library carries kinds<br/><small>Scenario</small>"]:::held
-  n74["Shipments run, evidence given<br/><small>Scenario</small>"]:::held
-  n75["An advance, in memory<br/><small>Scenario</small>"]:::held
-  n76["Each branch classed by what decides it<br/><small>Scenario</small>"]:::held
-  n77["The documents write in the decided language<br/><small>Scenario</small>"]:::held
-  n78["A body is read and checked<br/><small>Scenario</small>"]:::held
-  n79["A component assembled<br/><small>Scenario</small>"]:::held
-  n80["What an audience asks is written before the body<br/><small>Scenario</small>"]:::held
-  n81["A body amended runs amended<br/><small>Scenario</small>"]:::held
-  n82["The rules that guard an entry point are built with it<br/><small>Scenario</small>"]:::held
-  n83["A Terraform module is checked<br/><small>Scenario</small>"]:::held
+  n73["Shipments run, evidence given<br/><small>Scenario</small>"]:::held
+  n74["Each branch classed by what decides it<br/><small>Scenario</small>"]:::held
+  n75["A library carries kinds<br/><small>Scenario</small>"]:::held
+  n76["The documents write in the decided language<br/><small>Scenario</small>"]:::held
+  n77["A body is read and checked<br/><small>Scenario</small>"]:::held
+  n78["A component assembled<br/><small>Scenario</small>"]:::held
+  n79["What an audience asks is written before the body<br/><small>Scenario</small>"]:::held
+  n80["A body amended runs amended<br/><small>Scenario</small>"]:::held
+  n81["The rules that guard an entry point are built with it<br/><small>Scenario</small>"]:::held
+  n82["A Terraform module is checked<br/><small>Scenario</small>"]:::held
+  n83["An advance, in memory<br/><small>Scenario</small>"]:::held
   n84["The doctor<br/><small>Scenario</small>"]:::held
   n85["The manifest written<br/><small>Scenario</small>"]:::held
   n86["The packages upgraded<br/><small>Scenario</small>"]:::held
@@ -326,8 +326,8 @@ flowchart TB
   n135["Without evidence, the status is unknown<br/><small>Requirement</small>"]:::held
   n136["Advance<br/><small>Entry point</small>"]:::held
   n137["The next generation<br/><small>Shipment</small>"]:::held
-  n75 -->|Verifies| n136
-  n75 -->|Depends on| n136
+  n83 -->|Verifies| n136
+  n83 -->|Depends on| n136
   n101 -->|Verifies| n136
   n101 -->|Depends on| n136
   n84 -->|Verifies| n9
@@ -349,11 +349,11 @@ flowchart TB
   n51 -->|Applied by| n95
   n14 -->|Applied by| n124
   n14 -->|Applied by| n136
-  n16 -->|Applied by| n125
+  n21 -->|Applied by| n125
   n34 -->|Applied by| n54
   n34 -->|Applied by| n55
   n27 -->|Applied by| n56
-  n18 -->|Applied by| n136
+  n23 -->|Applied by| n136
   n52 -->|Applied by| n136
   n52 -->|Applied by| n121
   n52 -->|Applied by| n71
@@ -404,15 +404,15 @@ flowchart TB
 | 12 | prove | [The words are in catalogs](principles.md#WordsInCatalogs) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Messages of the platform](messages.md#PlatformMessages) | **held** |  |
 | 13 | prove | [A library is a Trame project, imported by path](principles.md#LibrariesAreProjects) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [What belongs to a library](libraries.md#LibraryOfAModule) | **held** |  |
 | 14 | prove | [Types checked by TypeScript 7](principles.md#TypesCheckedByTypeScriptSeven) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Checked by TypeScript 7](platform.md#CheckedByTypeScriptSeven) | **held** |  |
-| 15 | prove | [A library is imported by its name](principles.md#LibrariesByName) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Project](engine.md#Project) | **held** |  |
-| 16 | prove | [The prelude and the compiler know no kind of node](principles.md#NoKindInTheCore) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Project](engine.md#Project) | **held** |  |
-| 17 | prove | [A package is used by its name](principles.md#PackagesByName) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Project](engine.md#Project) | **held** |  |
-| 18 | prove | [Kinds and views: the vocabulary, as reviewed files](principles.md#VocabularyLayer) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Project](engine.md#Project) | **held** |  |
-| 19 | prove | [The graph is written in TypeScript](principles.md#GraphInTypeScript) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Documentation comment](conventions.md#DocComment) | **held** |  |
-| 20 | prove | [The punctuation is the language's](documents.md#PunctuationOfTheLanguage) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Language](messages.md#Language) | **held** | 30 November 2026 by claude  |
-| 21 | prove | [A catalog counts in its language](messages.md#CountsInTheLanguage) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Messages of the compiler](messages.md#CompilerMessages) | **held** |  |
-| 22 | prove | [The prelude: the runtime of the language](principles.md#PreludeLayer) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [The prelude's public API](conventions.md#PreludeApi) | **held** |  |
-| 23 | prove | [A key is made of its parts](principles.md#KeysOfParts) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Static reading](engine.md#StaticAnalysis) | **held** |  |
+| 15 | prove | [The graph is written in TypeScript](principles.md#GraphInTypeScript) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Documentation comment](conventions.md#DocComment) | **held** |  |
+| 16 | prove | [The punctuation is the language's](documents.md#PunctuationOfTheLanguage) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Language](messages.md#Language) | **held** | 30 November 2026 by claude  |
+| 17 | prove | [A catalog counts in its language](messages.md#CountsInTheLanguage) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Messages of the compiler](messages.md#CompilerMessages) | **held** |  |
+| 18 | prove | [The prelude: the runtime of the language](principles.md#PreludeLayer) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [The prelude's public API](conventions.md#PreludeApi) | **held** |  |
+| 19 | prove | [A key is made of its parts](principles.md#KeysOfParts) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Static reading](engine.md#StaticAnalysis) | **held** |  |
+| 20 | prove | [A library is imported by its name](principles.md#LibrariesByName) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Project](engine.md#Project) | **held** |  |
+| 21 | prove | [The prelude and the compiler know no kind of node](principles.md#NoKindInTheCore) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Project](engine.md#Project) | **held** |  |
+| 22 | prove | [A package is used by its name](principles.md#PackagesByName) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Project](engine.md#Project) | **held** |  |
+| 23 | prove | [Kinds and views: the vocabulary, as reviewed files](principles.md#VocabularyLayer) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Project](engine.md#Project) | **held** |  |
 | 24 | prove | [The data a product carries is a dataset](principles.md#DataAsDatasets) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Fingerprints](engine.md#Fingerprints) | **held** |  |
 | 25 | prove | [The language receives the graph's values](engine.md#TheLanguageReceivesTheGraph) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Graph](engine.md#GraphApi) | **held** |  |
 | 26 | prove | [The traversal API is the only way to read the graph](principles.md#OneWayToRead) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Graph](engine.md#GraphApi) | **held** |  |
@@ -464,17 +464,17 @@ flowchart TB
 | 72 | prove | [EngineReckons](scenarios.md#EngineReckons) | — | [The engine is verified](sdlc.md#EngineVerified) via [Cycles](engine.md#Cycles) | **held** |  |
 | 73 | prove | [The described engine compiles the example](scenarios.md#CompileExample) | — | [The engine is verified](sdlc.md#EngineVerified) via [Trame's prelude](platform.md#TramePrelude) | **held** |  |
 | 74 | prove | [TypeScript 7 checks as TypeScript 6 does](scenarios.md#TypesCheckedAsTypeScriptSixChecks) | — | [The engine is verified](sdlc.md#EngineVerified) via [Checked by TypeScript 7](platform.md#CheckedByTypeScriptSeven) | **held** |  |
-| 75 | prove | [A library carries kinds](command-scenarios.md#KindsCarried) | — | [The engine is verified](sdlc.md#EngineVerified) via [Project](engine.md#Project) | **held** |  |
-| 76 | prove | [Shipments run, evidence given](command-scenarios.md#ShipmentsRun) | — | [The engine is verified](sdlc.md#EngineVerified) via [SHA-256 hashes](platform.md#NodeHashing) | **held** |  |
-| 77 | prove | [An advance, in memory](command-scenarios.md#AdvanceInMemory) | — | [The engine is verified](sdlc.md#EngineVerified) via [The fingerprint of an engine](engine.md#EngineFingerprint) | **held** |  |
-| 78 | prove | [Each branch classed by what decides it](scenarios.md#BranchesClassed) | — | [The engine is verified](sdlc.md#EngineVerified) via [Static reading](engine.md#StaticAnalysis) | **held** |  |
-| 79 | prove | [The documents write in the decided language](scenarios.md#DocumentWords) | — | [The engine is verified](sdlc.md#EngineVerified) via [Order of versions](packages.md#VersionOrder) | **held** |  |
-| 80 | prove | [A body is read and checked](command-scenarios.md#BodiesReadAndChecked) | — | [The engine is verified](sdlc.md#EngineVerified) via [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | **held** |  |
-| 81 | prove | [A component assembled](command-scenarios.md#ComponentAssembled) | — | [The engine is verified](sdlc.md#EngineVerified) via [TypeScript writer](typescript.md#TypeScriptWriter) | **held** |  |
-| 82 | prove | [What an audience asks is written before the body](scenarios.md#AdmissionWrittenBeforeTheBody) | — | [The engine is verified](sdlc.md#EngineVerified) via [TypeScript writer](typescript.md#TypeScriptWriter) | **held** |  |
-| 83 | prove | [A body amended runs amended](scenarios.md#AmendedBodiesRun) | — | [The engine is verified](sdlc.md#EngineVerified) via [TypeScript writer](typescript.md#TypeScriptWriter) | **held** |  |
-| 84 | prove | [The rules that guard an entry point are built with it](scenarios.md#GuardsBuiltWithTheEntry) | — | [The engine is verified](sdlc.md#EngineVerified) via [TypeScript writer](typescript.md#TypeScriptWriter) | **held** |  |
-| 85 | prove | [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked) | — | [The engine is verified](sdlc.md#EngineVerified) via [Checks of a Terraform module](terraform.md#TerraformChecks) | **held** |  |
+| 75 | prove | [Shipments run, evidence given](command-scenarios.md#ShipmentsRun) | — | [The engine is verified](sdlc.md#EngineVerified) via [SHA-256 hashes](platform.md#NodeHashing) | **held** |  |
+| 76 | prove | [Each branch classed by what decides it](scenarios.md#BranchesClassed) | — | [The engine is verified](sdlc.md#EngineVerified) via [Static reading](engine.md#StaticAnalysis) | **held** |  |
+| 77 | prove | [A library carries kinds](command-scenarios.md#KindsCarried) | — | [The engine is verified](sdlc.md#EngineVerified) via [Project](engine.md#Project) | **held** |  |
+| 78 | prove | [The documents write in the decided language](scenarios.md#DocumentWords) | — | [The engine is verified](sdlc.md#EngineVerified) via [Order of versions](packages.md#VersionOrder) | **held** |  |
+| 79 | prove | [A body is read and checked](command-scenarios.md#BodiesReadAndChecked) | — | [The engine is verified](sdlc.md#EngineVerified) via [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | **held** |  |
+| 80 | prove | [A component assembled](command-scenarios.md#ComponentAssembled) | — | [The engine is verified](sdlc.md#EngineVerified) via [TypeScript writer](typescript.md#TypeScriptWriter) | **held** |  |
+| 81 | prove | [What an audience asks is written before the body](scenarios.md#AdmissionWrittenBeforeTheBody) | — | [The engine is verified](sdlc.md#EngineVerified) via [TypeScript writer](typescript.md#TypeScriptWriter) | **held** |  |
+| 82 | prove | [A body amended runs amended](scenarios.md#AmendedBodiesRun) | — | [The engine is verified](sdlc.md#EngineVerified) via [TypeScript writer](typescript.md#TypeScriptWriter) | **held** |  |
+| 83 | prove | [The rules that guard an entry point are built with it](scenarios.md#GuardsBuiltWithTheEntry) | — | [The engine is verified](sdlc.md#EngineVerified) via [TypeScript writer](typescript.md#TypeScriptWriter) | **held** |  |
+| 84 | prove | [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked) | — | [The engine is verified](sdlc.md#EngineVerified) via [Checks of a Terraform module](terraform.md#TerraformChecks) | **held** |  |
+| 85 | prove | [An advance, in memory](command-scenarios.md#AdvanceInMemory) | — | [The engine is verified](sdlc.md#EngineVerified) via [The fingerprint of an engine](engine.md#EngineFingerprint) | **held** |  |
 | 86 | prove | [The doctor](command-scenarios.md#DoctorAsks) | — | [The engine is verified](sdlc.md#EngineVerified) via [The runs of a project](engine.md#ProjectRuns) | **held** |  |
 | 87 | prove | [The manifest written](command-scenarios.md#ManifestWritten) | — | [The engine is verified](sdlc.md#EngineVerified) via [Packages by their local path](platform.md#LocalPaths) | **held** |  |
 | 88 | prove | [The packages upgraded](command-scenarios.md#PackagesUpgraded) | — | [The engine is verified](sdlc.md#EngineVerified) via [Packages by their local path](platform.md#LocalPaths) | **held** |  |
@@ -528,7 +528,7 @@ flowchart TB
 | 136 | prove | [The resolution does not depend on the order](laws.md#OrderFree) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
 | 137 | prove | [Without evidence, the status is unknown](laws.md#UnknownWithoutEvidence) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
 | 138 | deploy | [Advance](commands.md#Advance) | itself | — | **held** | 12 December 2026 by claude  |
-| 139 | record | [The next generation](sdlc.md#NextGeneration) | — | — | **held** | 12 December 2026 by claude `evidence/shipments/NextGeneration-2026-12-12-38a19abf.json` |
+| 139 | record | [The next generation](sdlc.md#NextGeneration) | — | — | **held** | 12 December 2026 by claude `evidence/shipments/NextGeneration-2026-12-12-9d5b71e8.json` |
 
 `trame ship NextGeneration --by <name>`
 
@@ -599,16 +599,16 @@ flowchart TB
 
 ## The files that run it elsewhere
 
-> **The files that run it elsewhere does not ship yet: 1 of 3 obligations holds.**
+> **The files that run it elsewhere ships: every obligation holds.**
 
 For the target repository.
 
 ```mermaid
 flowchart TB
-  n0["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+  n0["The pull requests' workflow<br/><small>Artefact</small>"]:::held
   n1["A workflow of GitHub Actions<br/><small>Syntax element</small>"]:::held
-  n2["The site's workflow<br/><small>Artefact</small>"]:::unknown
-  n3["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+  n2["The site's workflow<br/><small>Artefact</small>"]:::held
+  n3["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
   n0 -->|Produced by| n1
   n3 -->|Ships| n0
   n3 -->|Ships| n2
@@ -624,12 +624,12 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `.github/workflows/trame-pull-request.yml` | [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow) | — | **unknown** | 12 December 2026 by claude  |
-| 2 | produce | [The site's workflow](sdlc.md#SiteWorkflow) · `.github/workflows/trame-site.yml` | [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow) | — | **unknown** | 12 December 2026 by claude  |
+| 1 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `.github/workflows/trame-pull-request.yml` | [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow) | — | **held** | 12 December 2026 by claude  |
+| 2 | produce | [The site's workflow](sdlc.md#SiteWorkflow) · `.github/workflows/trame-site.yml` | [A workflow of GitHub Actions](../ci/releases/0.14.0/docs/github.md#GitHubWorkflow) | — | **held** | 12 December 2026 by claude  |
 | 3 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 4 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **unknown** | 12 December 2026 by claude  |
-| 5 | prove | [The site's workflow](sdlc.md#SiteWorkflow) | — | the shipment | **unknown** | 12 December 2026 by claude  |
-| 6 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **unknown** | 12 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-12-026d7288.json` |
+| 4 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 12 December 2026 by claude  |
+| 5 | prove | [The site's workflow](sdlc.md#SiteWorkflow) | — | the shipment | **held** | 12 December 2026 by claude  |
+| 6 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 12 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-12-2728d865.json` |
 
 `trame ship RunnersWritten --by <name>`
 

@@ -1,7 +1,7 @@
 /** Trame · Engine */
 
 import { ReferenceSyntax } from "#std/engine"
-import { code } from "../trame/kernel"
+import { code, OwnCode } from "../trame/kernel"
 import { fn } from "../kinds/function"
 import { decision } from "../kinds/decision"
 import { adr } from "../kinds/adr"
@@ -24,7 +24,7 @@ import { ExitStatus, NodeEncodings, NodeEvents, NodeModuleSpecifiers } from "#st
 import { Iso8601 } from "#std/measures"
 import { Layout, DefaultRank, DocComment, ViewGroupOrder, TrameCommands, StepNames, PreludeApi, LanguageNames } from "./conventions"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
-import { Prelude, FileReading, Paths, ModuleLoader, TypeScriptCompiler, TypeChecking, type CompilerOptions, Hashing, KeptResults, Process, Terminal, Clock, KeptRuns, RunStore, CodeCoverage } from "./architecture"
+import { Prelude, FileReading, Paths, ModuleLoader, TypeScriptCompiler, TypeChecking, type CompilerOptions, Hashing, KeptResults, Process, Terminal, Clock, KeptRuns, RunStore, ReadingStore, CodeCoverage } from "./architecture"
 import { Language, CompilerMessages, LawMessages, ViewMessages, OutputMessages, CommandMessages } from "./messages"
 import { Dates, Lists } from "#documents/language"
 import { Drivers } from "./languages"
@@ -195,14 +195,15 @@ export const TypeScriptOptions = decision<Omit<CompilerOptions, "typeRoots" | "p
 /**
  * Static reading
  * The TypeScript compiler reads the sources without running them: titles, lines, properties, references, type errors.
- * A program read again in the same process, every file the compiler read as it was, gives the reading kept.
+ * A program read again, every file the compiler read as it was, gives the reading kept: in the process, and beside the
+ * project under its own code, for any process, build or engine that reads with the same code (since g170).
  */
 export const StaticAnalysis = fn({
   owner: "trame",
   serves: [ExecutableSpecification],
   deps: {
     specifiers: NodeModuleSpecifiers, syntax: TypeScriptSyntax, references: References, file: TextFile,
-    options: TypeScriptOptions, ts: TypeScriptCompiler, check: TypeChecking, kept: KeptResults, runs: RunStore, hashing: Hashing, sha256: Sha256, encodings: NodeEncodings,
+    options: TypeScriptOptions, ts: TypeScriptCompiler, check: TypeChecking, kept: KeptResults, readings: ReadingStore, code: OwnCode, hashing: Hashing, sha256: Sha256, encodings: NodeEncodings,
     paths: Paths, positions: Positions, docComment: DocComment, counts: Counts, sequences: Sequences, texts: Texts, messages: CompilerMessages,
     textAsCode: TextAsCode, libraries: TypeScriptLibraries, prelude: PreludeApi, running: Prelude,
   },
@@ -220,7 +221,7 @@ export const StaticAnalysis = fn({
 export const Wiring = fn({
   owner: "trame",
   serves: [ExecutableSpecification],
-  deps: { steps: StepNames, references: ReferenceSyntax, values: ValueTypes, layout: Layout, paths: Paths, prelude: Prelude, drivers: Drivers, sequences: Sequences, texts: Texts, messages: CompilerMessages },
+  deps: { steps: StepNames, references: ReferenceSyntax, values: ValueTypes, layout: Layout, paths: Paths, prelude: Prelude, drivers: Drivers, sequences: Sequences, texts: Texts, messages: CompilerMessages, fingerprints: Fingerprints },
   body: code.file<typeof import("./code/engine/wiring").default>("./code/engine/wiring.ts"),
 })
 

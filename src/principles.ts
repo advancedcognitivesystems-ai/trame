@@ -17,7 +17,7 @@ import { DeliveredStyle } from "./delivery"
 import { AcceptCandidate } from "./generations"
 import {
   NodePlatform, NodeMachine, InMemoryScenarios, EsbuildBundles, TreeSitterReads, TsxRuns, CompilerReadsDeclarations, EngineFilesBesideCode, PackagesByOrigin,
-  PackagesByTheirOrigin, FilesInMemoryOverTheDisk, RunsByWhatTheyRead, RunsKeptInTheProcess, RunsKeptOnDisk, AmendmentsInPlace,
+  PackagesByTheirOrigin, FilesInMemoryOverTheDisk, RunsByWhatTheyRead, RunsKeptInTheProcess, RunsKeptOnDisk, ReadingsKeptOnDisk, AmendmentsInPlace,
   CheckedByTypeScriptSix, CheckedByTypeScriptSeven, TypesCheckedOutsideTheEngine,
 } from "./platform"
 import { TypeScriptSevenPackage } from "./packages"
@@ -578,6 +578,25 @@ export const RunsKept = adr({
   },
   serves: [ExecutableSpecification],
   appliedBy: [RunsByWhatTheyRead, RunsKeptOnDisk, RunsKeptInTheProcess],
+})
+
+/**
+ * A reading is kept by the code that reads
+ * What TypeScript and tree-sitter read of a project is kept beside it under the code that read it (a body's own code,
+ * since g169) and the files as they were: every process, build and engine that reads with the same code finds it, the
+ * scenarios too (since g170).
+ */
+export const ReadingsKeptByTheirCode = adr({
+  owner: "trame",
+  context: "After a change to one body of the engine, a build of Trame took about four and a half minutes, as long as a build from nothing: its scenarios read the example and Poselia again with TypeScript and tree-sitter, about seventy seconds, since the scenarios kept their readings in the process only, and the engine its own by engine (g168).",
+  consequences: "A reading is given back while the code that reads and the files it read are as they were, whichever process, build or engine asks: after an advance, the new engine reads only what its own code reads otherwise. A run (a scenario played) is still kept by engine on a machine and in the process in the scenarios: the code of the whole engine plays it, which its key does not name. The code that reads names its language and its prelude too: a change to a kind reads everything again.",
+  rejected: {
+    "Readings kept by engine, as runs are": "every advance and every change to a body of the engine read everything again",
+    "Readings kept under the code of the whole engine": "a change to any body of the engine is another engine: the scenarios would read everything again after each",
+    "The scenarios' runs kept on disk too": "a scenario's run depends on the whole engine that plays it, which its key does not name",
+  },
+  serves: [ExecutableSpecification],
+  appliedBy: [ReadingsKeptOnDisk],
 })
 
 /**

@@ -26,9 +26,9 @@ The kinds whose bodies are the product's code, which scenarios verify: an entry 
 
 Decides 3 branches of the code:
 
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1048`, Rule, `!ownCode(n)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1231`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1433`, Rule, `!ownCode(n) || !runToCheck(g.view(n))`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1053`, Rule, `!ownCode(n)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1237`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1439`, Rule, `!ownCode(n) || !runToCheck(g.view(n))`
 
 - Decided by: trame
 - Rejected: Every body, a scenario's branches are what verifies the code, a catalog's choose words: neither is a way of doing of the product; Code without the syntax elements, a writer is given the settings of the artefacts it writes, a decision: a word of it compared there was a way of doing nobody saw (until g167)

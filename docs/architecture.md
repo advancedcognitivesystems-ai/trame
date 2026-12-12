@@ -10,7 +10,7 @@
 
 ### Trame on the command line
 
-`TrameCli` · `src/architecture.ts:513`
+`TrameCli` · `src/architecture.ts:523`
 
 The `trame` program: build, views, laws, snapshot, publication, export, dev, assembly.
 
@@ -23,7 +23,7 @@ The `trame` program: build, views, laws, snapshot, publication, export, dev, ass
 - Deployed in: [Local](#Local), [Test](#Test)
 - Exposes: [Advance](commands.md#Advance), [Amend](commands.md#Amend), [Assemble a component](commands.md#Assemble), [Audit the packages](commands.md#Audit), [A command of the project, or a view](commands.md#CommandOrView), [Deliver](commands.md#Deliver), [Ask the machine](commands.md#Doctor), [Examples](commands.md#Examples), [Help](commands.md#Help), [Start a project](commands.md#Init), [Measure what the scenarios run](commands.md#Measure), [Publish](commands.md#Publish), [Record evidence](commands.md#RecordEvidence), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [Run a component](commands.md#Run), [Ship](commands.md#Ship), [Test the laws](commands.md#TestKinds), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest)
 - Applies: [The engine: a graph like any product's](principles.md#EngineLayer)
-- Released as: [Generation 1](releases.md#G1), [Generation 10](releases.md#G10), [Generation 100](releases.md#G100), [Generation 101](releases.md#G101), [Generation 102](releases.md#G102), [Generation 103](releases.md#G103), [Generation 104](releases.md#G104), [Generation 105](releases.md#G105), [Generation 106](releases.md#G106), [Generation 107](releases.md#G107), [Generation 108](releases.md#G108), [Generation 109](releases.md#G109), [Generation 11](releases.md#G11), [Generation 110](releases.md#G110), [Generation 111](releases.md#G111), [Generation 112](releases.md#G112), [Generation 113](releases.md#G113), [Generation 114](releases.md#G114), [Generation 115](releases.md#G115), [Generation 116](releases.md#G116), [Generation 117](releases.md#G117), [Generation 118](releases.md#G118), [Generation 119](releases.md#G119), [Generation 12](releases.md#G12), [Generation 120](releases.md#G120), [Generation 121](releases.md#G121), [Generation 122](releases.md#G122), [Generation 123](releases.md#G123), [Generation 124](releases.md#G124), [Generation 125](releases.md#G125), [Generation 126](releases.md#G126), [Generation 127](releases.md#G127), [Generation 128](releases.md#G128), [Generation 129](releases.md#G129), [Generation 13](releases.md#G13), [Generation 130](releases.md#G130), [Generation 131](releases.md#G131), [Generation 132](releases.md#G132), [Generation 133](releases.md#G133), [Generation 134](releases.md#G134), [Generation 135](releases.md#G135), [Generation 136](releases.md#G136), [Generation 137](releases.md#G137), [Generation 138](releases.md#G138), [Generation 139](releases.md#G139), [Generation 14](releases.md#G14), [Generation 140](releases.md#G140), [Generation 141](releases.md#G141), [Generation 142](releases.md#G142), [Generation 143](releases.md#G143), [Generation 144](releases.md#G144), [Generation 145](releases.md#G145), [Generation 146](releases.md#G146), [Generation 147](releases.md#G147), [Generation 148](releases.md#G148), [Generation 149](releases.md#G149), [Generation 15](releases.md#G15), [Generation 150](releases.md#G150), [Generation 151](releases.md#G151), [Generation 152](releases.md#G152), [Generation 153](releases.md#G153), [Generation 154](releases.md#G154), [Generation 155](releases.md#G155), [Generation 156](releases.md#G156), [Generation 157](releases.md#G157), [Generation 158](releases.md#G158), [Generation 159](releases.md#G159), [Generation 16](releases.md#G16), [Generation 160](releases.md#G160), [Generation 161](releases.md#G161), [Generation 162](releases.md#G162), [Generation 163](releases.md#G163), [Generation 164](releases.md#G164), [Generation 165](releases.md#G165), [Generation 166](releases.md#G166), [Generation 167](releases.md#G167), [Generation 168](releases.md#G168), [Generation 17](releases.md#G17), [Generation 18](releases.md#G18), [Generation 19](releases.md#G19), [Generation 2](releases.md#G2), [Generation 20](releases.md#G20), [Generation 21](releases.md#G21), [Generation 22](releases.md#G22), [Generation 23](releases.md#G23), [Generation 24](releases.md#G24), [Generation 25](releases.md#G25), [Generation 26](releases.md#G26), [Generation 27](releases.md#G27), [Generation 28](releases.md#G28), [Generation 29](releases.md#G29), [Generation 3](releases.md#G3), [Generation 30](releases.md#G30), [Generation 31](releases.md#G31), [Generation 32](releases.md#G32), [Generation 33](releases.md#G33), [Generation 34](releases.md#G34), [Generation 35](releases.md#G35), [Generation 36](releases.md#G36), [Generation 37](releases.md#G37), [Generation 38](releases.md#G38), [Generation 39](releases.md#G39), [Generation 4](releases.md#G4), [Generation 40](releases.md#G40), [Generation 41](releases.md#G41), [Generation 42](releases.md#G42), [Generation 43](releases.md#G43), [Generation 44](releases.md#G44), [Generation 45](releases.md#G45), [Generation 46](releases.md#G46), [Generation 47](releases.md#G47), [Generation 48](releases.md#G48), [Generation 49](releases.md#G49), [Generation 5](releases.md#G5), [Generation 50](releases.md#G50), [Generation 51](releases.md#G51), [Generation 52](releases.md#G52), [Generation 53](releases.md#G53), [Generation 54](releases.md#G54), [Generation 55](releases.md#G55), [Generation 56](releases.md#G56), [Generation 57](releases.md#G57), [Generation 58](releases.md#G58), [Generation 59](releases.md#G59), [Generation 6](releases.md#G6), [Generation 60](releases.md#G60), [Generation 61](releases.md#G61), [Generation 62](releases.md#G62), [Generation 63](releases.md#G63), [Generation 64](releases.md#G64), [Generation 65](releases.md#G65), [Generation 66](releases.md#G66), [Generation 67](releases.md#G67), [Generation 68](releases.md#G68), [Generation 69](releases.md#G69), [Generation 7](releases.md#G7), [Generation 70](releases.md#G70), [Generation 71](releases.md#G71), [Generation 72](releases.md#G72), [Generation 73](releases.md#G73), [Generation 74](releases.md#G74), [Generation 75](releases.md#G75), [Generation 76](releases.md#G76), [Generation 77](releases.md#G77), [Generation 78](releases.md#G78), [Generation 79](releases.md#G79), [Generation 8](releases.md#G8), [Generation 80](releases.md#G80), [Generation 81](releases.md#G81), [Generation 82](releases.md#G82), [Generation 83](releases.md#G83), [Generation 84](releases.md#G84), [Generation 85](releases.md#G85), [Generation 86](releases.md#G86), [Generation 87](releases.md#G87), [Generation 88](releases.md#G88), [Generation 89](releases.md#G89), [Generation 9](releases.md#G9), [Generation 90](releases.md#G90), [Generation 91](releases.md#G91), [Generation 92](releases.md#G92), [Generation 93](releases.md#G93), [Generation 94](releases.md#G94), [Generation 95](releases.md#G95), [Generation 96](releases.md#G96), [Generation 97](releases.md#G97), [Generation 98](releases.md#G98), [Generation 99](releases.md#G99)
+- Released as: [Generation 1](releases.md#G1), [Generation 10](releases.md#G10), [Generation 100](releases.md#G100), [Generation 101](releases.md#G101), [Generation 102](releases.md#G102), [Generation 103](releases.md#G103), [Generation 104](releases.md#G104), [Generation 105](releases.md#G105), [Generation 106](releases.md#G106), [Generation 107](releases.md#G107), [Generation 108](releases.md#G108), [Generation 109](releases.md#G109), [Generation 11](releases.md#G11), [Generation 110](releases.md#G110), [Generation 111](releases.md#G111), [Generation 112](releases.md#G112), [Generation 113](releases.md#G113), [Generation 114](releases.md#G114), [Generation 115](releases.md#G115), [Generation 116](releases.md#G116), [Generation 117](releases.md#G117), [Generation 118](releases.md#G118), [Generation 119](releases.md#G119), [Generation 12](releases.md#G12), [Generation 120](releases.md#G120), [Generation 121](releases.md#G121), [Generation 122](releases.md#G122), [Generation 123](releases.md#G123), [Generation 124](releases.md#G124), [Generation 125](releases.md#G125), [Generation 126](releases.md#G126), [Generation 127](releases.md#G127), [Generation 128](releases.md#G128), [Generation 129](releases.md#G129), [Generation 13](releases.md#G13), [Generation 130](releases.md#G130), [Generation 131](releases.md#G131), [Generation 132](releases.md#G132), [Generation 133](releases.md#G133), [Generation 134](releases.md#G134), [Generation 135](releases.md#G135), [Generation 136](releases.md#G136), [Generation 137](releases.md#G137), [Generation 138](releases.md#G138), [Generation 139](releases.md#G139), [Generation 14](releases.md#G14), [Generation 140](releases.md#G140), [Generation 141](releases.md#G141), [Generation 142](releases.md#G142), [Generation 143](releases.md#G143), [Generation 144](releases.md#G144), [Generation 145](releases.md#G145), [Generation 146](releases.md#G146), [Generation 147](releases.md#G147), [Generation 148](releases.md#G148), [Generation 149](releases.md#G149), [Generation 15](releases.md#G15), [Generation 150](releases.md#G150), [Generation 151](releases.md#G151), [Generation 152](releases.md#G152), [Generation 153](releases.md#G153), [Generation 154](releases.md#G154), [Generation 155](releases.md#G155), [Generation 156](releases.md#G156), [Generation 157](releases.md#G157), [Generation 158](releases.md#G158), [Generation 159](releases.md#G159), [Generation 16](releases.md#G16), [Generation 160](releases.md#G160), [Generation 161](releases.md#G161), [Generation 162](releases.md#G162), [Generation 163](releases.md#G163), [Generation 164](releases.md#G164), [Generation 165](releases.md#G165), [Generation 166](releases.md#G166), [Generation 167](releases.md#G167), [Generation 168](releases.md#G168), [Generation 169](releases.md#G169), [Generation 17](releases.md#G17), [Generation 170](releases.md#G170), [Generation 18](releases.md#G18), [Generation 19](releases.md#G19), [Generation 2](releases.md#G2), [Generation 20](releases.md#G20), [Generation 21](releases.md#G21), [Generation 22](releases.md#G22), [Generation 23](releases.md#G23), [Generation 24](releases.md#G24), [Generation 25](releases.md#G25), [Generation 26](releases.md#G26), [Generation 27](releases.md#G27), [Generation 28](releases.md#G28), [Generation 29](releases.md#G29), [Generation 3](releases.md#G3), [Generation 30](releases.md#G30), [Generation 31](releases.md#G31), [Generation 32](releases.md#G32), [Generation 33](releases.md#G33), [Generation 34](releases.md#G34), [Generation 35](releases.md#G35), [Generation 36](releases.md#G36), [Generation 37](releases.md#G37), [Generation 38](releases.md#G38), [Generation 39](releases.md#G39), [Generation 4](releases.md#G4), [Generation 40](releases.md#G40), [Generation 41](releases.md#G41), [Generation 42](releases.md#G42), [Generation 43](releases.md#G43), [Generation 44](releases.md#G44), [Generation 45](releases.md#G45), [Generation 46](releases.md#G46), [Generation 47](releases.md#G47), [Generation 48](releases.md#G48), [Generation 49](releases.md#G49), [Generation 5](releases.md#G5), [Generation 50](releases.md#G50), [Generation 51](releases.md#G51), [Generation 52](releases.md#G52), [Generation 53](releases.md#G53), [Generation 54](releases.md#G54), [Generation 55](releases.md#G55), [Generation 56](releases.md#G56), [Generation 57](releases.md#G57), [Generation 58](releases.md#G58), [Generation 59](releases.md#G59), [Generation 6](releases.md#G6), [Generation 60](releases.md#G60), [Generation 61](releases.md#G61), [Generation 62](releases.md#G62), [Generation 63](releases.md#G63), [Generation 64](releases.md#G64), [Generation 65](releases.md#G65), [Generation 66](releases.md#G66), [Generation 67](releases.md#G67), [Generation 68](releases.md#G68), [Generation 69](releases.md#G69), [Generation 7](releases.md#G7), [Generation 70](releases.md#G70), [Generation 71](releases.md#G71), [Generation 72](releases.md#G72), [Generation 73](releases.md#G73), [Generation 74](releases.md#G74), [Generation 75](releases.md#G75), [Generation 76](releases.md#G76), [Generation 77](releases.md#G77), [Generation 78](releases.md#G78), [Generation 79](releases.md#G79), [Generation 8](releases.md#G8), [Generation 80](releases.md#G80), [Generation 81](releases.md#G81), [Generation 82](releases.md#G82), [Generation 83](releases.md#G83), [Generation 84](releases.md#G84), [Generation 85](releases.md#G85), [Generation 86](releases.md#G86), [Generation 87](releases.md#G87), [Generation 88](releases.md#G88), [Generation 89](releases.md#G89), [Generation 9](releases.md#G9), [Generation 90](releases.md#G90), [Generation 91](releases.md#G91), [Generation 92](releases.md#G92), [Generation 93](releases.md#G93), [Generation 94](releases.md#G94), [Generation 95](releases.md#G95), [Generation 96](releases.md#G96), [Generation 97](releases.md#G97), [Generation 98](releases.md#G98), [Generation 99](releases.md#G99)
 - Produces: [The candidate engine](sdlc.md#EngineCandidate)
 
 ## Ports
@@ -32,7 +32,7 @@ The `trame` program: build, views, laws, snapshot, publication, export, dev, ass
 
 ### Where an amendment goes
 
-`AmendmentPlace` · `src/architecture.ts:280`
+`AmendmentPlace` · `src/architecture.ts:282`
 
 An amendment written by trame amend or from the page is recorded where the project keeps its amendments: a concept, with its strategies. The first writes it in place, in the sources, beside the node it amends; a pull request will be another.
 
@@ -81,7 +81,7 @@ An amendment written by trame amend or from the page is recorded where the proje
 
 ### Bundler
 
-`Bundler` · `src/architecture.ts:439`
+`Bundler` · `src/architecture.ts:449`
 
 Gathers the page's program and what it imports into a single module for the browser.
 
@@ -130,7 +130,7 @@ Decides 1 branch of the code:
 
 ### Clock
 
-`Clock` · `src/architecture.ts:433`
+`Clock` · `src/architecture.ts:443`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -173,7 +173,7 @@ Decides 1 branch of the code:
 
 ### What the code ran
 
-`CodeCoverage` · `src/architecture.ts:399`
+`CodeCoverage` · `src/architecture.ts:401`
 
 A piece of work (a scenario played) run alone and measured: how many times the code at each place asked ran, which says the ways each branch took (since g156). Measuring is a strategy: V8's coverage of the process, or nothing. A process measures from its start when it is started to (since g158: the engine's measure, which trame coverage asks).
 
@@ -216,23 +216,23 @@ A piece of work (a scenario played) run alone and measured: how many times the c
 
 Decides 17 branches of the code:
 
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1048`, Rule, `!ownCode(n)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1304`, Rule, `driver.asked?.({ key: file, file })`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1305`, Rule, `any(asked)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1344`, Rule, `values.isObject(raw)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1345`, Rule, `values.isNumber(factor)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1350`, Rule, `catalog`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1427`, Rule, `g.from(v).in(EdgeName.verifies).where((s) => s.kind === KindName.scenario).exists() || g.from(v).in(EdgeName.accepts).exists() || g.from(v).in(EdgeName.constrains).where((c) => c.kind === KindName.requirement).exists() || (v.kind === KindName.requirement && g.from(v).out(EdgeName.constrains).exists())`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1433`, Rule, `!ownCode(n) || !runToCheck(g.view(n))`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1539`, Rule, `x.on`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1540`, Rule, `x.owner ?? ownerOf(on)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1556`, Rule, `deps.counts.isEmpty(handles)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1561`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1572`, Rule, `e.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1575`, Rule, `evaluating`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1576`, Rule, `b.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1583`, Rule, `evaluating && strategy`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1591`, Rule, `judge`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1053`, Rule, `!ownCode(n)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1310`, Rule, `driver.asked?.({ key: file, file })`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1311`, Rule, `any(asked)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1350`, Rule, `values.isObject(raw)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1351`, Rule, `values.isNumber(factor)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1356`, Rule, `catalog`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1433`, Rule, `g.from(v).in(EdgeName.verifies).where((s) => s.kind === KindName.scenario).exists() || g.from(v).in(EdgeName.accepts).exists() || g.from(v).in(EdgeName.constrains).where((c) => c.kind === KindName.requirement).exists() || (v.kind === KindName.requirement && g.from(v).out(EdgeName.constrains).exists())`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1439`, Rule, `!ownCode(n) || !runToCheck(g.view(n))`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1545`, Rule, `x.on`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1546`, Rule, `x.owner ?? ownerOf(on)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1562`, Rule, `deps.counts.isEmpty(handles)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1567`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1578`, Rule, `e.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1581`, Rule, `evaluating`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1582`, Rule, `b.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1589`, Rule, `evaluating && strategy`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1597`, Rule, `judge`
 
 - Owner: trame
 - Effects: asynchronous, execution
@@ -243,7 +243,7 @@ Decides 17 branches of the code:
 
 ### Command line
 
-`CommandLine` · `src/architecture.ts:476`
+`CommandLine` · `src/architecture.ts:486`
 
 Exposes Trame's commands: reads the arguments, calls the command, exits with its code.
 
@@ -288,7 +288,7 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 
 ### File reading
 
-`FileReading` · `src/architecture.ts:285`
+`FileReading` · `src/architecture.ts:287`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -339,22 +339,22 @@ Decides 55 branches of the code:
 - [Ship](commands.md#Ship), `src/code/commands/ship.ts:256`, Rule, `fingerprint === undefined`
 - [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:121`, Rule, `!deps.reading.existsSync(tsconfig) || deps.reading.readFileSync(tsconfig, deps.encodings.utf8) !== configured`
 - [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:168`, Rule, `JSON.stringify(derived) !== JSON.stringify(configuration)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:316`, Rule, `!existsSync(file)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:319`, Rule, `lock.packages`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:320`, Rule, `path.startsWith(under)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:354`, Rule, `!existsSync(dir)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:356`, Rule, `!f.endsWith(deps.layout.evidenceExtension)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:359`, Rule, `e.seal !== undefined && !holds(e, e.seal)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:363`, Rule, `e.source === EvidenceSource.measured`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:367`, Rule, `out.get(e.node)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:426`, Rule, `!isNode(v)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:427`, Rule, `!meta(v).id`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:443`, Rule, `i`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:445`, Rule, `u`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:447`, Rule, `named_`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:449`, Rule, `r`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:451`, Rule, `b`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:604`, Rule, `!existsSync(file)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:318`, Rule, `!existsSync(file)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:321`, Rule, `lock.packages`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:322`, Rule, `path.startsWith(under)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:356`, Rule, `!existsSync(dir)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:358`, Rule, `!f.endsWith(deps.layout.evidenceExtension)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:361`, Rule, `e.seal !== undefined && !holds(e, e.seal)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:365`, Rule, `e.source === EvidenceSource.measured`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:369`, Rule, `out.get(e.node)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:428`, Rule, `!isNode(v)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:429`, Rule, `!meta(v).id`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:445`, Rule, `i`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:447`, Rule, `u`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:449`, Rule, `named_`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:451`, Rule, `r`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:453`, Rule, `b`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:607`, Rule, `!existsSync(file)`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:356`, Rule, `byPath`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:359`, Rule, `leaves`
 - [Lock](engine.md#Lock), `src/code/engine/lock.ts:52`, Rule, `!exists(root)`
@@ -373,7 +373,7 @@ Decides 55 branches of the code:
 - [Project](engine.md#Project), `src/code/engine/project.ts:109`, Rule, `own === names.name || libraries.some((lib) => lib.name === own)`
 - [Project](engine.md#Project), `src/code/engine/project.ts:115`, Rule, `name === undefined`
 - [Project](engine.md#Project), `src/code/engine/project.ts:116`, Rule, `deps.values.isText(pinned)`
-- [The runs of a project](engine.md#ProjectRuns), `src/code/engine/kept-runs.ts:47`, Rule, `skipped.has(entry.name) || left.has(path)`
+- [The runs of a project](engine.md#ProjectRuns), `src/code/engine/kept-runs.ts:49`, Rule, `skipped.has(entry.name) || left.has(path)`
 - [Packages from the local registry](platform.md#LocalRegistry), `src/code/platform/local-registry.ts:25`, Rule, `!reading.existsSync(at)`
 - [Packages from the local registry](platform.md#LocalRegistry), `src/code/platform/local-registry.ts:29`, Rule, `!reading.existsSync(file)`
 - [Packages from the local registry](platform.md#LocalRegistry), `src/code/platform/local-registry.ts:36`, Rule, `reading.existsSync(dir)`
@@ -389,7 +389,7 @@ Decides 55 branches of the code:
 
 ### File trees
 
-`FileTrees` · `src/architecture.ts:464`
+`FileTrees` · `src/architecture.ts:474`
 
 Copies, links, removes and compares files and directories: what an advance does with documents and generations.
 
@@ -449,7 +449,7 @@ Decides 3 branches of the code:
 
 ### File writing
 
-`FileWriting` · `src/architecture.ts:290`
+`FileWriting` · `src/architecture.ts:292`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -492,7 +492,7 @@ Decides 3 branches of the code:
 
 ### Hashing
 
-`Hashing` · `src/architecture.ts:331`
+`Hashing` · `src/architecture.ts:333`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -529,7 +529,7 @@ Decides 3 branches of the code:
 Decides 2 branches of the code:
 
 - [Advance](commands.md#Advance), `src/code/commands/advance.ts:332`, Rule, `!existsSync(archived)`
-- [Syntax reader](syntax.md#SyntaxReader), `src/code/syntax/reader.ts:344`, Rule, `known`
+- [Syntax reader](syntax.md#SyntaxReader), `src/code/syntax/reader.ts:346`, Rule, `known`
 
 - Owner: trame
 - Used by: [Advance](commands.md#Advance), [Release a version](commands.md#Release), [The fingerprint of an engine](engine.md#EngineFingerprint), [The runs of a project](engine.md#ProjectRuns), [Static reading](engine.md#StaticAnalysis), [Evidence of the SDLC](shipping.md#SdlcEvidence), [Syntax reader](syntax.md#SyntaxReader)
@@ -539,7 +539,7 @@ Decides 2 branches of the code:
 
 ### Results kept
 
-`KeptResults` · `src/architecture.ts:382`
+`KeptResults` · `src/architecture.ts:384`
 
 What a computation found, kept under its key while the process runs. Asked again, the computation finds it there and checks that what it read is as it was before giving it: the reading of a program by the compiler of TypeScript, the parsing of a file by tree-sitter. The scenarios load the same projects again and again; each is read once.
 
@@ -587,7 +587,7 @@ Decides 1 branch of the code:
 
 ### Runs kept
 
-`KeptRuns` · `src/architecture.ts:391`
+`KeptRuns` · `src/architecture.ts:393`
 
 What a run found (a scenario played), kept under the fingerprint of what it ran: given back while the code it runs is as it was and, beyond the process, while the engine and the files the project reads are as they were. A build played Poselia's scenarios eleven times and the example's thirty-six; a shipment compiles Trame's graph a dozen times with the same code.
 
@@ -626,22 +626,22 @@ What a run found (a scenario played), kept under the fingerprint of what it ran:
 Decides 17 branches of the code:
 
 - [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), `src/doctor.ts:136`, Rule, `kept`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1304`, Rule, `driver.asked?.({ key: file, file })`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1305`, Rule, `any(asked)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1344`, Rule, `values.isObject(raw)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1345`, Rule, `values.isNumber(factor)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1350`, Rule, `catalog`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1427`, Rule, `g.from(v).in(EdgeName.verifies).where((s) => s.kind === KindName.scenario).exists() || g.from(v).in(EdgeName.accepts).exists() || g.from(v).in(EdgeName.constrains).where((c) => c.kind === KindName.requirement).exists() || (v.kind === KindName.requirement && g.from(v).out(EdgeName.constrains).exists())`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1433`, Rule, `!ownCode(n) || !runToCheck(g.view(n))`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1539`, Rule, `x.on`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1540`, Rule, `x.owner ?? ownerOf(on)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1556`, Rule, `deps.counts.isEmpty(handles)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1561`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1572`, Rule, `e.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1575`, Rule, `evaluating`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1576`, Rule, `b.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1583`, Rule, `evaluating && strategy`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1591`, Rule, `judge`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1310`, Rule, `driver.asked?.({ key: file, file })`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1311`, Rule, `any(asked)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1350`, Rule, `values.isObject(raw)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1351`, Rule, `values.isNumber(factor)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1356`, Rule, `catalog`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1433`, Rule, `g.from(v).in(EdgeName.verifies).where((s) => s.kind === KindName.scenario).exists() || g.from(v).in(EdgeName.accepts).exists() || g.from(v).in(EdgeName.constrains).where((c) => c.kind === KindName.requirement).exists() || (v.kind === KindName.requirement && g.from(v).out(EdgeName.constrains).exists())`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1439`, Rule, `!ownCode(n) || !runToCheck(g.view(n))`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1545`, Rule, `x.on`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1546`, Rule, `x.owner ?? ownerOf(on)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1562`, Rule, `deps.counts.isEmpty(handles)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1567`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1578`, Rule, `e.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1581`, Rule, `evaluating`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1582`, Rule, `b.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1589`, Rule, `evaluating && strategy`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1597`, Rule, `judge`
 
 - Owner: trame
 - Effects: keeps, read
@@ -652,7 +652,7 @@ Decides 17 branches of the code:
 
 ### Module loader
 
-`ModuleLoader` · `src/architecture.ts:302`
+`ModuleLoader` · `src/architecture.ts:304`
 
 Runs a module of the graph, of a kind or of a view, and reads what it exports.
 
@@ -703,7 +703,7 @@ Runs a module of the graph, of a kind or of a view, and reads what it exports.
 
 ### Packages installed
 
-`PackageInstalls` · `src/architecture.ts:452`
+`PackageInstalls` · `src/architecture.ts:462`
 
 Installs the packages a project's manifest names and keeps its lockfile with them, so that what a runner installs from the lockfile is what the manifest says (since g100). A choice of installer: npm first.
 
@@ -748,7 +748,7 @@ Installs the packages a project's manifest names and keeps its lockfile with the
 
 ### Reports on packages
 
-`PackageReports` · `src/architecture.ts:445`
+`PackageReports` · `src/architecture.ts:455`
 
 What the registry says of the packages a project installs: their known vulnerabilities, their latest versions.
 
@@ -793,7 +793,7 @@ What the registry says of the packages a project installs: their known vulnerabi
 
 ### Paths
 
-`Paths` · `src/architecture.ts:296`
+`Paths` · `src/architecture.ts:298`
 
 Computations on file paths, without touching the files.
 
@@ -856,22 +856,22 @@ Decides 74 branches of the code:
 - [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:121`, Rule, `!deps.reading.existsSync(tsconfig) || deps.reading.readFileSync(tsconfig, deps.encodings.utf8) !== configured`
 - [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:168`, Rule, `JSON.stringify(derived) !== JSON.stringify(configuration)`
 - [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), `src/doctor.ts:116`, Rule, `ran.status === exitStatus.success`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:316`, Rule, `!existsSync(file)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:319`, Rule, `lock.packages`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:320`, Rule, `path.startsWith(under)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:354`, Rule, `!existsSync(dir)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:356`, Rule, `!f.endsWith(deps.layout.evidenceExtension)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:359`, Rule, `e.seal !== undefined && !holds(e, e.seal)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:363`, Rule, `e.source === EvidenceSource.measured`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:367`, Rule, `out.get(e.node)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:426`, Rule, `!isNode(v)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:427`, Rule, `!meta(v).id`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:443`, Rule, `i`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:445`, Rule, `u`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:447`, Rule, `named_`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:449`, Rule, `r`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:451`, Rule, `b`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:604`, Rule, `!existsSync(file)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:318`, Rule, `!existsSync(file)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:321`, Rule, `lock.packages`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:322`, Rule, `path.startsWith(under)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:356`, Rule, `!existsSync(dir)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:358`, Rule, `!f.endsWith(deps.layout.evidenceExtension)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:361`, Rule, `e.seal !== undefined && !holds(e, e.seal)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:365`, Rule, `e.source === EvidenceSource.measured`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:369`, Rule, `out.get(e.node)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:428`, Rule, `!isNode(v)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:429`, Rule, `!meta(v).id`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:445`, Rule, `i`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:447`, Rule, `u`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:449`, Rule, `named_`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:451`, Rule, `r`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:453`, Rule, `b`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:607`, Rule, `!existsSync(file)`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:332`, Rule, `prefix !== undefined && inside.startsWith(prefix)`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:332`, Rule, `inside === module`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:333`, Rule, `rest !== undefined`
@@ -893,7 +893,7 @@ Decides 74 branches of the code:
 - [Project](engine.md#Project), `src/code/engine/project.ts:109`, Rule, `own === names.name || libraries.some((lib) => lib.name === own)`
 - [Project](engine.md#Project), `src/code/engine/project.ts:115`, Rule, `name === undefined`
 - [Project](engine.md#Project), `src/code/engine/project.ts:116`, Rule, `deps.values.isText(pinned)`
-- [The runs of a project](engine.md#ProjectRuns), `src/code/engine/kept-runs.ts:47`, Rule, `skipped.has(entry.name) || left.has(path)`
+- [The runs of a project](engine.md#ProjectRuns), `src/code/engine/kept-runs.ts:49`, Rule, `skipped.has(entry.name) || left.has(path)`
 - [Packages by their local path](platform.md#LocalPaths), `src/code/platform/local-paths.ts:16`, Rule, `!base.split(sep).join(specifiers.separator).startsWith(specifiers.parent)`
 - [Packages from the local registry](platform.md#LocalRegistry), `src/code/platform/local-registry.ts:25`, Rule, `!reading.existsSync(at)`
 - [Packages from the local registry](platform.md#LocalRegistry), `src/code/platform/local-registry.ts:29`, Rule, `!reading.existsSync(file)`
@@ -902,9 +902,9 @@ Decides 74 branches of the code:
 - [A measure recorded](shipping.md#MeasureRecording), `src/code/commands/measure-records.ts:48`, Rule, `reading.existsSync(file)`
 - [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:80`, Rule, `lib !== undefined && locked(lib.home)`
 - [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:101`, Rule, `generationLock !== undefined && generationLock !== repositoryLock`
-- [Syntax reader](syntax.md#SyntaxReader), `src/code/syntax/reader.ts:326`, Rule, `reading.existsSync(deps.paths.join(dir, deps.layout.configuration))`
-- [Syntax reader](syntax.md#SyntaxReader), `src/code/syntax/reader.ts:341`, Rule, `project === undefined`
-- [Syntax reader](syntax.md#SyntaxReader), `src/code/syntax/reader.ts:344`, Rule, `known`
+- [Syntax reader](syntax.md#SyntaxReader), `src/code/syntax/reader.ts:328`, Rule, `reading.existsSync(deps.paths.join(dir, deps.layout.configuration))`
+- [Syntax reader](syntax.md#SyntaxReader), `src/code/syntax/reader.ts:343`, Rule, `project === undefined`
+- [Syntax reader](syntax.md#SyntaxReader), `src/code/syntax/reader.ts:346`, Rule, `known`
 
 - Owner: trame
 - Used by: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [Declarations published](command-scenarios.md#DeclarationsPublished), [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [A value amended](command-scenarios.md#ValueAmended), [Advance](commands.md#Advance), [An amendment prepared](commands.md#Amending), [Assemble a component](commands.md#Assemble), [Audit the packages](commands.md#Audit), [A command of the project, or a view](commands.md#CommandOrView), [Deliver](commands.md#Deliver), [Evidence brought back](commands.md#EvidenceBringing), [Examples](commands.md#Examples), [Start a project](commands.md#Init), [Preparation](commands.md#Preparation), [What a person may do to a project, through the API](commands.md#ProjectActs), [The project's page](commands.md#ProjectPage), [Record evidence](commands.md#RecordEvidence), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [Ship](commands.md#Ship), [What a project takes, written](commands.md#Taking), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A directory copied is the same as the original](doctor.md#TreesAnswer), [Assembly](engine.md#Assembly), [Compiler](engine.md#Compiler), [The fingerprint of an engine](engine.md#EngineFingerprint), [Laws](engine.md#Laws), [Lock](engine.md#Lock), [Project](engine.md#Project), [The runs of a project](engine.md#ProjectRuns), [Static reading](engine.md#StaticAnalysis), [Views](engine.md#Views), [Watching a project](engine.md#Watching), [Wiring](engine.md#Wiring), [Drivers](languages.md#Drivers), [Checked by TypeScript 7](platform.md#CheckedByTypeScriptSeven), [Example process](platform.md#ExampleProcess), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [Files in memory, over the disk](platform.md#MemoryFiles), [No installer in test](platform.md#NoInstallsInTest), [The graph as before](scenarios.md#GraphLikeBefore), [TypeScript 7 checks as TypeScript 6 does](scenarios.md#TypesCheckedAsTypeScriptSixChecks), [A measure recorded](shipping.md#MeasureRecording), [Evidence of the SDLC](shipping.md#SdlcEvidence), [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), [Syntax reader](syntax.md#SyntaxReader), [Terraform writer](terraform.md#TerraformWriter), [TypeScript writer](typescript.md#TypeScriptWriter)
@@ -914,7 +914,7 @@ Decides 74 branches of the code:
 
 ### Prelude
 
-`Prelude` · `src/architecture.ts:272`
+`Prelude` · `src/architecture.ts:274`
 
 The registry of nodes and kinds, and the tooling of frozen programs: what the language shares with the engine.
 
@@ -954,39 +954,39 @@ Decides 53 branches of the code:
 
 - [An amendment prepared](commands.md#Amending), `src/code/commands/amending.ts:134`, Rule, `prepared.refused !== undefined || !prepared.record || a.dryRun`
 - [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:121`, Rule, `!deps.reading.existsSync(tsconfig) || deps.reading.readFileSync(tsconfig, deps.encodings.utf8) !== configured`
-- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:365`, Rule, `v.kind === k.name`
-- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:366`, Rule, `!k.summary || !mine.length`
-- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:368`, Rule, `s`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:359`, Rule, `e.seal !== undefined && !holds(e, e.seal)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:426`, Rule, `!isNode(v)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:427`, Rule, `!meta(v).id`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:443`, Rule, `i`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:445`, Rule, `u`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:447`, Rule, `named_`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:449`, Rule, `r`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:451`, Rule, `b`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1048`, Rule, `!ownCode(n)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1203`, Rule, `captured === undefined || isEmpty(needed) || needed.some((name) => captured.has(name))`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1205`, Rule, `deps.analyses[description.tag]?.includes(check as BodyCheck)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1212`, Rule, `why === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1231`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1262`, Rule, `named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1304`, Rule, `driver.asked?.({ key: file, file })`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1305`, Rule, `any(asked)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1344`, Rule, `values.isObject(raw)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1345`, Rule, `values.isNumber(factor)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1350`, Rule, `catalog`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1427`, Rule, `g.from(v).in(EdgeName.verifies).where((s) => s.kind === KindName.scenario).exists() || g.from(v).in(EdgeName.accepts).exists() || g.from(v).in(EdgeName.constrains).where((c) => c.kind === KindName.requirement).exists() || (v.kind === KindName.requirement && g.from(v).out(EdgeName.constrains).exists())`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1433`, Rule, `!ownCode(n) || !runToCheck(g.view(n))`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1539`, Rule, `x.on`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1540`, Rule, `x.owner ?? ownerOf(on)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1556`, Rule, `deps.counts.isEmpty(handles)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1561`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1572`, Rule, `e.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1575`, Rule, `evaluating`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1576`, Rule, `b.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1583`, Rule, `evaluating && strategy`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1591`, Rule, `judge`
+- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:371`, Rule, `v.kind === k.name`
+- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:372`, Rule, `!k.summary || !mine.length`
+- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:374`, Rule, `s`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:361`, Rule, `e.seal !== undefined && !holds(e, e.seal)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:428`, Rule, `!isNode(v)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:429`, Rule, `!meta(v).id`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:445`, Rule, `i`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:447`, Rule, `u`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:449`, Rule, `named_`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:451`, Rule, `r`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:453`, Rule, `b`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1053`, Rule, `!ownCode(n)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1209`, Rule, `captured === undefined || isEmpty(needed) || needed.some((name) => captured.has(name))`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1211`, Rule, `deps.analyses[description.tag]?.includes(check as BodyCheck)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1218`, Rule, `why === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1237`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1268`, Rule, `named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1310`, Rule, `driver.asked?.({ key: file, file })`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1311`, Rule, `any(asked)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1350`, Rule, `values.isObject(raw)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1351`, Rule, `values.isNumber(factor)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1356`, Rule, `catalog`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1433`, Rule, `g.from(v).in(EdgeName.verifies).where((s) => s.kind === KindName.scenario).exists() || g.from(v).in(EdgeName.accepts).exists() || g.from(v).in(EdgeName.constrains).where((c) => c.kind === KindName.requirement).exists() || (v.kind === KindName.requirement && g.from(v).out(EdgeName.constrains).exists())`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1439`, Rule, `!ownCode(n) || !runToCheck(g.view(n))`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1545`, Rule, `x.on`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1546`, Rule, `x.owner ?? ownerOf(on)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1562`, Rule, `deps.counts.isEmpty(handles)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1567`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1578`, Rule, `e.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1581`, Rule, `evaluating`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1582`, Rule, `b.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1589`, Rule, `evaluating && strategy`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1597`, Rule, `judge`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:218`, Rule, `known && known.kinds.length === kinds.length && known.kinds.every((k, i) => k === kinds[i])`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:255`, Rule, `r instanceof Promise`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:268`, Rule, `!same([JSON.stringify(a), JSON.stringify(b)])`
@@ -1017,7 +1017,7 @@ Decides 53 branches of the code:
 
 ### Process
 
-`Process` · `src/architecture.ts:412`
+`Process` · `src/architecture.ts:422`
 
 The current directory, the environment, and starting other processes.
 
@@ -1078,7 +1078,7 @@ Decides 2 branches of the code:
 
 ### Process log
 
-`ProcessLog` · `src/architecture.ts:577`
+`ProcessLog` · `src/architecture.ts:587`
 
 In a scenario: where the next commands run, what the programs started answer, and which were started.
 
@@ -1122,7 +1122,7 @@ In a scenario: where the next commands run, what the programs started answer, an
 
 ### Programs
 
-`Programs` · `src/architecture.ts:458`
+`Programs` · `src/architecture.ts:468`
 
 Runs another engine (a frozen generation, a candidate) and reads what it prints.
 
@@ -1167,11 +1167,61 @@ Decides 1 branch of the code:
 - Used by: [Advance](commands.md#Advance), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer)
 - Implemented by: [Example process](platform.md#ExampleProcess), [Node programs](platform.md#NodePrograms)
 
+<a id="ReadingStore"></a>
+
+### Where readings are kept
+
+`ReadingStore` · `src/architecture.ts:416`
+
+What a reader found of a project (the reading of its program by TypeScript, of a body by tree-sitter), under a key that names the code that read and the files as they were (since g170): whatever process, build or engine reads with the same code finds it, the scenarios too.
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Browser](#Browser) | none | — |
+| [Local](#Local) | [Readings kept on disk](platform.md#ReadingsOnDisk) | [Readings are kept on disk, by the code that reads](platform.md#ReadingsKeptOnDisk) |
+| [A session of Claude Code](#Session) | none | — |
+| [Test](#Test) | [Readings kept on disk](platform.md#ReadingsOnDisk) | [Readings are kept on disk, by the code that reads](platform.md#ReadingsKeptOnDisk) |
+| [Browser](../ci/releases/0.14.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.14.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.9.0/docs/taken.md#Local) | none | — |
+| [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
+| [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
+| [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.48.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.48.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.48.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.48.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.48.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.48.0/docs/taken.md#Local) | none | — |
+
+Decides 1 branch of the code:
+
+- [Syntax reader](syntax.md#SyntaxReader), `src/code/syntax/reader.ts:346`, Rule, `known`
+
+- Owner: trame
+- Effects: keeps, read
+- Depends on: [Where runs are kept](#RunStore)
+- Used by: [Static reading](engine.md#StaticAnalysis), [Syntax reader](syntax.md#SyntaxReader)
+- Implemented by: [Readings kept on disk](platform.md#ReadingsOnDisk)
+
 <a id="RunStore"></a>
 
 ### Where runs are kept
 
-`RunStore` · `src/architecture.ts:406`
+`RunStore` · `src/architecture.ts:408`
 
 The runs of a project under their keys: in the process (the scenarios of the scenarios, the engine in memory), or on disk beyond it, where the next build, the assembly after it and the generation that rebuilds the same graph find them.
 
@@ -1207,20 +1257,17 @@ The runs of a project under their keys: in the process (the scenarios of the sce
 | [Browser](../std/releases/0.48.0/docs/taken.md#Browser) | none | — |
 | [Local](../std/releases/0.48.0/docs/taken.md#Local) | none | — |
 
-Decides 1 branch of the code:
-
-- [Syntax reader](syntax.md#SyntaxReader), `src/code/syntax/reader.ts:344`, Rule, `known`
-
 - Owner: trame
 - Effects: keeps, read
-- Used by: [The runs of a project](engine.md#ProjectRuns), [Static reading](engine.md#StaticAnalysis), [Syntax reader](syntax.md#SyntaxReader)
+- Used by: [The runs of a project](engine.md#ProjectRuns)
 - Implemented by: [Runs kept in the process](platform.md#RunsInTheProcess), [Runs kept on disk](platform.md#RunsOnDisk)
+- Used by: [Where readings are kept](#ReadingStore)
 
 <a id="SyntaxTrees"></a>
 
 ### Syntax trees
 
-`SyntaxTrees` · `src/architecture.ts:312`
+`SyntaxTrees` · `src/architecture.ts:314`
 
 Parses a text with a tree-sitter grammar, and gives back what queries catch in it, as records. The only place that touches tree-sitter: no node of a tree crosses it.
 
@@ -1266,7 +1313,7 @@ Parses a text with a tree-sitter grammar, and gives back what queries catch in i
 
 ### Terminal
 
-`Terminal` · `src/architecture.ts:425`
+`Terminal` · `src/architecture.ts:435`
 
 The arguments, the outputs, the exit code.
 
@@ -1323,7 +1370,7 @@ Decides 1 branch of the code:
 
 ### Terminal log
 
-`TerminalLog` · `src/architecture.ts:571`
+`TerminalLog` · `src/architecture.ts:581`
 
 What the engine printed, when the terminal is simulated.
 
@@ -1367,7 +1414,7 @@ What the engine printed, when the terminal is simulated.
 
 ### Type checking
 
-`TypeChecking` · `src/architecture.ts:326`
+`TypeChecking` · `src/architecture.ts:328`
 
 The errors of a project's program, as a compiler of TypeScript finds them (B3, since g162): a strategy the engine's graph chooses, TypeScript 6 in the engine's process or TypeScript 7 in a process of its own. Reading the declarations stays with the TypeScript compiler, in the engine's process.
 
@@ -1413,7 +1460,7 @@ The errors of a project's program, as a compiler of TypeScript finds them (B3, s
 
 ### TypeScript compiler
 
-`TypeScriptCompiler` · `src/architecture.ts:318`
+`TypeScriptCompiler` · `src/architecture.ts:320`
 
 Reads the code of the graph and checks it.
 
@@ -1451,8 +1498,8 @@ Reads the code of the graph and checks it.
 
 Decides 2 branches of the code:
 
-- [Static reading](engine.md#StaticAnalysis), `src/code/engine/static-analysis.ts:494`, Rule, `typeOnly || own(module)`
-- [Static reading](engine.md#StaticAnalysis), `src/code/engine/static-analysis.ts:947`, Rule, `lines.slice(titleLines).join(joint)`
+- [Static reading](engine.md#StaticAnalysis), `src/code/engine/static-analysis.ts:496`, Rule, `typeOnly || own(module)`
+- [Static reading](engine.md#StaticAnalysis), `src/code/engine/static-analysis.ts:949`, Rule, `lines.slice(titleLines).join(joint)`
 
 - Owner: trame
 - Effects: read
@@ -1464,7 +1511,7 @@ Decides 2 branches of the code:
 
 ### Write log
 
-`WriteLog` · `src/architecture.ts:565`
+`WriteLog` · `src/architecture.ts:575`
 
 What the engine wrote, when writing is simulated.
 
@@ -1510,7 +1557,7 @@ What the engine wrote, when writing is simulated.
 
 ### Effects come from the vocabulary
 
-`KnownEffects` · `src/architecture.ts:585` · status: **held**
+`KnownEffects` · `src/architecture.ts:595` · status: **held**
 
 A port that declares an effect outside the "Effects" vocabulary, or the effects the language itself reads (LanguageEffect: what is asynchronous), is refused: the rules that read effects would miss it. Every port of the graph is judged, a library's too: its effects reach the components that bind it.
 
@@ -1532,7 +1579,7 @@ Respected everywhere.
 
 ### Only commands write
 
-`OnlyCommandsWrite` · `src/architecture.ts:536` · status: **held**
+`OnlyCommandsWrite` · `src/architecture.ts:546` · status: **held**
 
 The engine computes what to write; only a command writes it to disk: no function of the engine has the effect of writing, its own or through what it depends on.
 
@@ -1553,7 +1600,7 @@ Respected everywhere.
 
 ### Rendering does not read the graph
 
-`RenderingWithoutGraph` · `src/architecture.ts:525` · status: **held**
+`RenderingWithoutGraph` · `src/architecture.ts:535` · status: **held**
 
 A renderer receives only the intermediate format: no function of the module rendering reaches the prelude, even from afar through what it depends on.
 
@@ -1577,7 +1624,7 @@ Respected everywhere.
 
 ### Browser
 
-`Browser` · `src/architecture.ts:507`
+`Browser` · `src/architecture.ts:517`
 
 The browser that opens a page Trame wrote: exported to a file, published, or served by trame dev.
 
@@ -1588,20 +1635,20 @@ The browser that opens a page Trame wrote: exported to a file, published, or ser
 
 ### Local
 
-`Local` · `src/architecture.ts:484`
+`Local` · `src/architecture.ts:494`
 
 The machine where `trame` is started: real files, real terminal, real clock.
 
 - Owner: trame
 - Deploys: [Trame on the command line](#TrameCli), [Trame's SDLC](sdlc.md#TrameSdlc)
-- Technical choices: [What the engine asks the machine](doctor.md#EngineQuestions), [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [Each origin its source](platform.md#EachOriginItsSource), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [NodePlatform](platform.md#NodePlatform), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [Types checked by TypeScript 7](platform.md#TypesCheckedOutsideTheEngine), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce), [Trame's history, on GitHub](sdlc.md#OurHistoryOnGitHub), [Where Trame is, on the machine](sdlc.md#OurPlaceChosen), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine), [The site Trame takes from std](sdlc.md#SiteOfStd), [What the machine must also have](sdlc.md#WhatTheMachineMustHave), [Every way, checked](shipping.md#EveryWayChecked), [The key git signs with](shipping.md#GitsKeyAtHand), [Our keys, read on GitHub](shipping.md#OurKeysOnGitHub), [Trame's ways of sealing](shipping.md#OurWaysOfSealing), [std's languages, read by the engine](syntax.md#StdLanguagesRead)
+- Technical choices: [What the engine asks the machine](doctor.md#EngineQuestions), [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [Each origin its source](platform.md#EachOriginItsSource), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [NodePlatform](platform.md#NodePlatform), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [Readings are kept on disk, by the code that reads](platform.md#ReadingsKeptOnDisk), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [Types checked by TypeScript 7](platform.md#TypesCheckedOutsideTheEngine), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce), [Trame's history, on GitHub](sdlc.md#OurHistoryOnGitHub), [Where Trame is, on the machine](sdlc.md#OurPlaceChosen), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine), [The site Trame takes from std](sdlc.md#SiteOfStd), [What the machine must also have](sdlc.md#WhatTheMachineMustHave), [Every way, checked](shipping.md#EveryWayChecked), [The key git signs with](shipping.md#GitsKeyAtHand), [Our keys, read on GitHub](shipping.md#OurKeysOnGitHub), [Trame's ways of sealing](shipping.md#OurWaysOfSealing), [std's languages, read by the engine](syntax.md#StdLanguagesRead)
 - Runs the programs of: [Into the main branch](sdlc.md#IntoMain), [The next generation](sdlc.md#NextGeneration), [The repository as decided](sdlc.md#RepositorySet), [The site on GitHub Pages](sdlc.md#SiteOnPages)
 
 <a id="Session"></a>
 
 ### A session of Claude Code
 
-`Session` · `src/architecture.ts:491`
+`Session` · `src/architecture.ts:501`
 
 A machine in Anthropic's cloud where Claude works on Trame's repository: real files and terminal, like Local, but GitHub is reached through a proxy that refuses its GraphQL and offers routes of its own (E3).
 
@@ -1612,7 +1659,7 @@ A machine in Anthropic's cloud where Claude works on Trame's repository: real fi
 
 ### Test
 
-`Test` · `src/architecture.ts:500`
+`Test` · `src/architecture.ts:510`
 
 The scenarios: the engine reads the real files of the example (or of the project a scenario enters), but what it writes is kept in memory over them, what it prints too, and the programs it starts answer what the scenario says. The build evaluates here what needs no environment of its own (the examples of syntax elements and languages): in memory, as scenarios are.
 
@@ -1620,4 +1667,4 @@ The scenarios: the engine reads the real files of the example (or of the project
 - The build evaluates here: true
 - Deploys: [Trame on the command line](#TrameCli)
 - Scenarios: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [A body is read and checked](command-scenarios.md#BodiesReadAndChecked), [The command line](command-scenarios.md#CommandLineChooses), [A component assembled](command-scenarios.md#ComponentAssembled), [A component run](command-scenarios.md#ComponentRun), [Declarations published](command-scenarios.md#DeclarationsPublished), [The doctor](command-scenarios.md#DoctorAsks), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [An example's output written again](command-scenarios.md#ExampleOutputRewritten), [The examples of a project, met](command-scenarios.md#ExamplesMet), [A library carries kinds](command-scenarios.md#KindsCarried), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [The packages audited](command-scenarios.md#PackagesAudited), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt), [The page delivered](command-scenarios.md#PageDelivered), [A part of a value removed](command-scenarios.md#PartRemoved), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson), [A command of the project](command-scenarios.md#ProjectCommandRun), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked), [A value amended](command-scenarios.md#ValueAmended), [Add-ons, in the order chosen](scenarios.md#AddOnsInOrder), [What an audience asks is written before the body](scenarios.md#AdmissionWrittenBeforeTheBody), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [Each branch classed by what decides it](scenarios.md#BranchesClassed), [The described engine compiles the example](scenarios.md#CompileExample), [V8 counts each way](scenarios.md#CountedEachWay), [The documents write in the decided language](scenarios.md#DocumentWords), [EngineReckons](scenarios.md#EngineReckons), [The graph as before](scenarios.md#GraphLikeBefore), [The rules that guard an entry point are built with it](scenarios.md#GuardsBuiltWithTheEntry), [A project judges harder, never softer](scenarios.md#JudgingHarder), [The laws of the kinds hold](scenarios.md#KindLaws), [TypeScript 7 checks as TypeScript 6 does](scenarios.md#TypesCheckedAsTypeScriptSixChecks), [A generation advanced in one command](sdlc.md#AdvancedInOneCommand), [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [Trame's history is read on GitHub](sdlc.md#OurHistoryLinked), [The repository is set as the graph decides](sdlc.md#SettingTheRepository)
-- Technical choices: [What the engine asks the machine](doctor.md#EngineQuestions), [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [Each origin its source](platform.md#EachOriginItsSource), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [Scenarios run in memory](platform.md#InMemoryScenarios), [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [NodePlatform](platform.md#NodePlatform), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [Types checked by TypeScript 7](platform.md#TypesCheckedOutsideTheEngine), [The formats of a command's documents](rendering.md#AnswersAsChosen), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [The sample add-ons, second first](scenarios.md#SampleAddOnsInOrder), [Trame's history, on GitHub](sdlc.md#OurHistoryOnGitHub), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [The SDLC in memory](sdlc.md#SdlcInMemory), [Every way, checked](shipping.md#EveryWayChecked), [No key, in the scenarios](shipping.md#NoKeyInTheScenarios), [The ways of sealing, in the scenarios](shipping.md#SealedInTheScenarios), [std's languages, read by the engine](syntax.md#StdLanguagesRead)
+- Technical choices: [What the engine asks the machine](doctor.md#EngineQuestions), [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [Each origin its source](platform.md#EachOriginItsSource), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [Scenarios run in memory](platform.md#InMemoryScenarios), [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [NodePlatform](platform.md#NodePlatform), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [Readings are kept on disk, by the code that reads](platform.md#ReadingsKeptOnDisk), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [Types checked by TypeScript 7](platform.md#TypesCheckedOutsideTheEngine), [The formats of a command's documents](rendering.md#AnswersAsChosen), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [The sample add-ons, second first](scenarios.md#SampleAddOnsInOrder), [Trame's history, on GitHub](sdlc.md#OurHistoryOnGitHub), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [The SDLC in memory](sdlc.md#SdlcInMemory), [Every way, checked](shipping.md#EveryWayChecked), [No key, in the scenarios](shipping.md#NoKeyInTheScenarios), [The ways of sealing, in the scenarios](shipping.md#SealedInTheScenarios), [std's languages, read by the engine](syntax.md#StdLanguagesRead)

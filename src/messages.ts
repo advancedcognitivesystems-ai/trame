@@ -327,6 +327,7 @@ export const ViewMessages = catalog({
     bodyLabel: () => "Body",
     provisioningLabel: () => "Provisioning",
     parametersLabel: () => "Parameters",
+    ownCode: () => "its own code",
     effectsLabel: () => "Effects",
     decisionsToTake: (n: number) => `${plural(n, { one: "decision", other: "decisions" })} to take`,
     errors: (n: number) => plural(n, { one: "error", other: "errors" }),

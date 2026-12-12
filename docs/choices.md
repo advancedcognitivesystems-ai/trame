@@ -2,7 +2,7 @@
 
 *What answers each port in each environment on 12 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **49 technical choices for 79 ports, in 4 environments**
+> **50 technical choices for 80 ports, in 4 environments**
 
 | Port | Local | A session of Claude Code | Test | Browser |
 |---|---|---|---|---|
@@ -20,6 +20,7 @@
 | [Runs kept](architecture.md#KeptRuns) | [The runs of a project](engine.md#ProjectRuns) | — | [The runs of a project](engine.md#ProjectRuns) | — |
 | [What the code ran](architecture.md#CodeCoverage) | [V8's coverage](platform.md#V8Coverage) | — | [V8's coverage](platform.md#V8Coverage) | — |
 | [Where runs are kept](architecture.md#RunStore) | [Runs kept on disk](platform.md#RunsOnDisk) | — | [Runs kept in the process](platform.md#RunsInTheProcess) | — |
+| [Where readings are kept](architecture.md#ReadingStore) | [Readings kept on disk](platform.md#ReadingsOnDisk) | — | [Readings kept on disk](platform.md#ReadingsOnDisk) | — |
 | [Process](architecture.md#Process) | [Node process](platform.md#NodeProcess) | — | [Example process](platform.md#ExampleProcess) | — |
 | [Terminal](architecture.md#Terminal) | [Node terminal](platform.md#NodeTerminal) | — | [Terminal in memory](platform.md#MemoryTerminal) | — |
 | [Clock](architecture.md#Clock) | [System clock](platform.md#SystemClock) | — | [Stopped clock](platform.md#StoppedClock) | — |
@@ -89,7 +90,7 @@
 | Pattern | Status | Followed by |
 |---|---|---|
 | [Strategy](../std/releases/0.48.0/docs/patterns.md#Strategy) | **held** | [Scenarios run in memory](platform.md#InMemoryScenarios), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The terminal in plain text](rendering.md#TerminalInText), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The page in HTML](rendering.md#PageInHtml), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The SDLC in memory](sdlc.md#SdlcInMemory), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [Where Trame is, on the machine](sdlc.md#OurPlaceChosen), [No key, in the scenarios](shipping.md#NoKeyInTheScenarios), [Merged once it holds, unless people decided](../ci/releases/0.14.0/docs/sdlc.md#OurWayOfMerging), [Played on a small project](../libs/commands/releases/0.9.0/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../libs/commands/releases/0.9.0/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../libs/commands/releases/0.9.0/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../libs/commands/releases/0.9.0/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../libs/commands/releases/0.9.0/docs/scenarios.md#PageAsAProjectMakesIt), [Where the small project is, on GitHub](../libs/commands/releases/0.9.0/docs/scenarios.md#TheSmallProjectPlaced), [Merged once it holds, unless people decided](../libs/commands/releases/0.9.0/docs/sdlc.md#OurWayOfMerging), [In the language decided](../libs/documents/releases/0.8.0/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../libs/documents/releases/0.8.0/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../libs/documents/releases/0.8.0/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../libs/documents/releases/0.8.0/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../libs/documents/releases/0.8.0/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../libs/documents/releases/0.8.0/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../libs/documents/releases/0.8.0/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../libs/documents/releases/0.8.0/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../libs/documents/releases/0.8.0/docs/scenarios.md#PageFiguresDrawn), [Merged once it holds, unless people decided](../libs/documents/releases/0.8.0/docs/sdlc.md#OurWayOfMerging), [Judged as the language says](../libs/judgment/releases/0.6.2/docs/scenarios.md#LanguageJudgment), [Judged strictly](../libs/judgment/releases/0.6.2/docs/scenarios.md#StrictJudgment), [Merged once it holds, unless people decided](../libs/judgment/releases/0.6.2/docs/sdlc.md#OurWayOfMerging), [Played on the project whose people sign](../libs/signatures/releases/0.2.0/docs/keys.md#PlayedOnTheKeyedProject), [Judged as the language says](../libs/signatures/releases/0.2.0/docs/scenarios.md#LanguageJudgment), [The key at hand, in memory](../libs/signatures/releases/0.2.0/docs/scenarios.md#KeyOfTheScenarios), [Merged once it holds, unless people decided](../libs/signatures/releases/0.2.0/docs/sdlc.md#OurWayOfMerging), [In memory](../std/releases/0.48.0/docs/scenarios.md#InMemory), [Judged as the language says](../std/releases/0.48.0/docs/scenarios.md#LanguageJudgment), [The scenarios' settings](../std/releases/0.48.0/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../std/releases/0.48.0/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../std/releases/0.48.0/docs/scenarios.md#WhenItHoldsPlayed), [Merged once it holds, unless people decided](../std/releases/0.48.0/docs/sdlc.md#OurWayOfMerging) |
-| [Adapter](../std/releases/0.48.0/docs/patterns.md#Adapter) | **held** | [How the engine makes a page](page.md#PageMadeOnTheMachine), [NodePlatform](platform.md#NodePlatform), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [esbuild bundles the page's program](platform.md#EsbuildBundles), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [Types checked by TypeScript 7](platform.md#TypesCheckedOutsideTheEngine), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [Amendments go in the sources](platform.md#AmendmentsInPlace), [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [GitHub merges once it holds, asked in a session](sdlc.md#AutoMergeInASession), [The key git signs with](shipping.md#GitsKeyAtHand), [std's languages, read by the engine](syntax.md#StdLanguagesRead), [Compiled by the engine that plays them](../libs/commands/releases/0.9.0/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../libs/commands/releases/0.9.0/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../libs/commands/releases/0.9.0/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../libs/commands/releases/0.9.0/docs/scenarios.md#ServedFromTheSmallProject), [The page made on a machine](../libs/documents/releases/0.8.0/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../libs/documents/releases/0.8.0/docs/compositions.md#ThePageInABrowser), [Read by the engine](../libs/documents/releases/0.8.0/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../libs/documents/releases/0.8.0/docs/scenarios.md#SheetsRead), [Compiled by the engine that plays them](../libs/signatures/releases/0.2.0/docs/keys.md#KeysCompiledByTheEngine), [Git's key, read on the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#GitsKeyRead), [Waiting on the machine](../std/releases/0.48.0/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../std/releases/0.48.0/docs/scenarios.md#ReadInTheEngine) |
+| [Adapter](../std/releases/0.48.0/docs/patterns.md#Adapter) | **held** | [How the engine makes a page](page.md#PageMadeOnTheMachine), [NodePlatform](platform.md#NodePlatform), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk), [Readings are kept on disk, by the code that reads](platform.md#ReadingsKeptOnDisk), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [esbuild bundles the page's program](platform.md#EsbuildBundles), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [Types checked by TypeScript 7](platform.md#TypesCheckedOutsideTheEngine), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [Amendments go in the sources](platform.md#AmendmentsInPlace), [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [GitHub merges once it holds, asked in a session](sdlc.md#AutoMergeInASession), [The key git signs with](shipping.md#GitsKeyAtHand), [std's languages, read by the engine](syntax.md#StdLanguagesRead), [Compiled by the engine that plays them](../libs/commands/releases/0.9.0/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../libs/commands/releases/0.9.0/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../libs/commands/releases/0.9.0/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../libs/commands/releases/0.9.0/docs/scenarios.md#ServedFromTheSmallProject), [The page made on a machine](../libs/documents/releases/0.8.0/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../libs/documents/releases/0.8.0/docs/compositions.md#ThePageInABrowser), [Read by the engine](../libs/documents/releases/0.8.0/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../libs/documents/releases/0.8.0/docs/scenarios.md#SheetsRead), [Compiled by the engine that plays them](../libs/signatures/releases/0.2.0/docs/keys.md#KeysCompiledByTheEngine), [Git's key, read on the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#GitsKeyRead), [Waiting on the machine](../std/releases/0.48.0/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../std/releases/0.48.0/docs/scenarios.md#ReadInTheEngine) |
 | [Bridge](../std/releases/0.48.0/docs/patterns.md#Bridge) | **held** | [Documents in Markdown](rendering.md#DocumentsInMarkdown), [The terminal in plain text](rendering.md#TerminalInText), [The page in HTML](rendering.md#PageInHtml), [Files in Markdown, the terminal in text](../libs/commands/releases/0.9.0/docs/scenarios.md#DocumentsAsFiles), [Files in Markdown](../libs/documents/releases/0.8.0/docs/scenarios.md#FilesInMarkdown), [The terminal in text](../libs/documents/releases/0.8.0/docs/scenarios.md#TerminalInText), [The page in HTML](../libs/documents/releases/0.8.0/docs/scenarios.md#PageInHtml) |
 | [Abstract Factory](../std/releases/0.48.0/docs/patterns.md#AbstractFactory) | **held** | [NodePlatform](platform.md#NodePlatform), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [Scenarios run in memory](platform.md#InMemoryScenarios) |
 | [Command](../std/releases/0.48.0/docs/patterns.md#Command) | **held** | [The site Trame takes from std](sdlc.md#SiteOfStd), [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The commands on a machine](../libs/commands/releases/0.9.0/docs/compositions.md#CommandsOnAMachine), [Keys checked on a machine](../libs/signatures/releases/0.2.0/docs/published.md#KeysCheckedOnAMachine) |
@@ -220,7 +221,7 @@ Context: The page's style sheets are files of libs/documents, which its versions
 
 ### NodePlatform
 
-`NodePlatform` · `src/platform.ts:385` · status: **held**
+`NodePlatform` · `src/platform.ts:406` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -252,7 +253,7 @@ Consequences: Node's built-in modules appear only in these implementations; movi
 
 ### On a machine, Node.js reads, writes and runs
 
-`NodeMachine` · `src/platform.ts:404` · status: **held**
+`NodeMachine` · `src/platform.ts:425` · status: **held**
 
 On the machine where trame is started, Node.js reads and writes the files, copies and compares trees, starts processes and other engines, serves HTTP, shows the terminal and gives the time.
 
@@ -290,7 +291,7 @@ Consequences: Writing goes through FileWriting and FileTrees only, which the rul
 
 ### Scenarios write in memory, over the disk
 
-`FilesInMemoryOverTheDisk` · `src/platform.ts:420` · status: **held**
+`FilesInMemoryOverTheDisk` · `src/platform.ts:441` · status: **held**
 
 In the scenarios, the files are read from the disk and what the engine writes is kept in memory over them: one adapter that reads Node's file system and never writes it; the installer writes its lockfile there too.
 
@@ -320,7 +321,7 @@ Consequences: Reading and writing are one realization in the scenarios, so that 
 
 ### Scenarios run in memory
 
-`InMemoryScenarios` · `src/platform.ts:437` · status: **held**
+`InMemoryScenarios` · `src/platform.ts:458` · status: **held**
 
 In the scenarios, what the engine writes is kept in memory over the disk it reads, what it prints is kept, the clock is stopped on the day of the scenarios, the current directory is the example's (or the project a scenario enters), the programs it starts answer what the scenario says, and its server answers the scenario.
 
@@ -355,7 +356,7 @@ Consequences: These realizations touch nothing but the disk they read: the logs 
 
 ### A run is kept while what it reads is as it was
 
-`RunsByWhatTheyRead` · `src/platform.ts:457` · status: **held**
+`RunsByWhatTheyRead` · `src/platform.ts:478` · status: **held**
 
 The runs of a project (its scenarios played) are told apart by the code they wire and the files the project reads; on a machine they are kept on disk, in the scenarios in the process.
 
@@ -384,7 +385,7 @@ Consequences: A scenario is played again only when the code it wires or a file i
 
 ### On a machine, runs are kept on disk
 
-`RunsKeptOnDisk` · `src/platform.ts:471` · status: **held**
+`RunsKeptOnDisk` · `src/platform.ts:492` · status: **held**
 
 In [Local](architecture.md#Local):
 
@@ -407,11 +408,40 @@ Consequences: Each project keeps its runs under .trame/runs, by engine; the olde
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applies: [A run is kept while what it reads is as it was](principles.md#RunsKept)
 
+<a id="ReadingsKeptOnDisk"></a>
+
+### Readings are kept on disk, by the code that reads
+
+`ReadingsKeptOnDisk` · `src/platform.ts:508` · status: **held**
+
+On a machine and in the scenarios, what TypeScript and tree-sitter read of a project is kept beside it, in one place for every engine, under the code that read it and the files as they were (since g170).
+
+In [Local](architecture.md#Local), [Test](architecture.md#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [Where readings are kept](architecture.md#ReadingStore) | [Readings kept on disk](platform.md#ReadingsOnDisk) | an implementation |
+
+Context: After a change to one body of the engine, a build of Trame read the example and Poselia again with TypeScript and tree-sitter: about seventy seconds of its four and a half minutes.
+
+Consequences: The readings are written beside the projects the scenarios compile, under their library links, as the engine's runs are; a project a scenario makes in memory keeps nothing on disk.
+
+| Rejected | Why |
+|---|---|
+| In the process in the scenarios | every build started from nothing reads again what the build before read with the same code |
+
+- Decided by: trame
+- Chooses: [Readings kept on disk](platform.md#ReadingsOnDisk)
+- In: [Local](architecture.md#Local), [Test](architecture.md#Test)
+- Follows: [Adapter](../std/releases/0.48.0/docs/patterns.md#Adapter)
+- Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
+- Applies: [A reading is kept by the code that reads](principles.md#ReadingsKeptByTheirCode)
+
 <a id="RunsKeptInTheProcess"></a>
 
 ### In the scenarios, runs are kept in the process
 
-`RunsKeptInTheProcess` · `src/platform.ts:485` · status: **held**
+`RunsKeptInTheProcess` · `src/platform.ts:522` · status: **held**
 
 In [Test](architecture.md#Test):
 
@@ -438,7 +468,7 @@ Consequences: What a scenario of a scenario's project played is found again in t
 
 ### esbuild bundles the page's program
 
-`EsbuildBundles` · `src/platform.ts:499` · status: **unknown**
+`EsbuildBundles` · `src/platform.ts:536` · status: **unknown**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -464,7 +494,7 @@ Context: The page's program is TypeScript in several modules, the graph's among 
 
 ### tree-sitter reads the bodies
 
-`TreeSitterReads` · `src/platform.ts:515` · status: **held**
+`TreeSitterReads` · `src/platform.ts:552` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -491,7 +521,7 @@ Context: Bodies are written in several languages (TypeScript, Terraform, CSS) an
 
 ### tsx runs TypeScript
 
-`TsxRuns` · `src/platform.ts:532` · status: **held**
+`TsxRuns` · `src/platform.ts:569` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -519,7 +549,7 @@ Consequences: The processes the engine starts import the same runner (the decisi
 
 ### The TypeScript compiler reads the declarations
 
-`CompilerReadsDeclarations` · `src/platform.ts:549` · status: **held**
+`CompilerReadsDeclarations` · `src/platform.ts:586` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -544,7 +574,7 @@ Context: The static analysis needs what only types say: the type argument of a d
 
 ### Types checked by TypeScript 7
 
-`TypesCheckedOutsideTheEngine` · `src/platform.ts:563` · status: **held**
+`TypesCheckedOutsideTheEngine` · `src/platform.ts:600` · status: **held**
 
 The errors of each project's program, as TypeScript 7 finds them in a process of its own (B3).
 
@@ -567,7 +597,7 @@ Context:
 
 ### The engine's own files sit beside its code
 
-`EngineFilesBesideCode` · `src/platform.ts:575` · status: **held**
+`EngineFilesBesideCode` · `src/platform.ts:612` · status: **held**
 
 The prelude is found from the code of the platform, wherever the engine is.
 
@@ -594,7 +624,7 @@ Context: A frozen generation runs from its own directory, and reaches the shared
 
 ### Each package comes from where its reference says
 
-`PackagesByTheirOrigin` · `src/platform.ts:674` · status: **held**
+`PackagesByTheirOrigin` · `src/platform.ts:711` · status: **held**
 
 The language, std, geometry and the projects that use them may be reached by their path (a package developed beside the project) or from the registry of this machine (a version published); npm will be one more origin.
 
@@ -624,7 +654,7 @@ Consequences: The import map leads each name to where the strategy placed the pa
 
 ### Each origin its source
 
-`EachOriginItsSource` · `src/platform.ts:692` · status: **held**
+`EachOriginItsSource` · `src/platform.ts:729` · status: **held**
 
 The path and the local registry answer for their origins: every reference that names one of them is placed by it.
 
@@ -647,7 +677,7 @@ Context:
 
 ### Amendments go in the sources
 
-`AmendmentsInPlace` · `src/platform.ts:719` · status: **held**
+`AmendmentsInPlace` · `src/platform.ts:756` · status: **held**
 
 Until the repository takes them as pull requests, an amendment is written where the graph is: in its sources.
 
@@ -676,7 +706,7 @@ Consequences: The amendment is a declaration in the module of the node it amends
 
 ### What the scenarios run is measured by V8
 
-`MeasuredByV8` · `src/platform.ts:747` · status: **held**
+`MeasuredByV8` · `src/platform.ts:784` · status: **held**
 
 Where the engine measures a project, on the machine, and in the engine's own scenarios: V8's coverage (since g157).
 

@@ -1,13 +1,13 @@
 /** Trame · Syntax */
 
-import { code, type BodyCheck, type HoleCode, type LiteralKind, type ProvidedBy, type Severity } from "../trame/kernel"
+import { code, OwnCode, type BodyCheck, type HoleCode, type LiteralKind, type ProvidedBy, type Severity } from "../trame/kernel"
 import { standard } from "../kinds/standard"
 import { decision } from "../kinds/decision"
 import { catalog } from "../kinds/catalog"
 import { fn } from "../kinds/function"
 import { adr } from "../kinds/adr"
 import { ExecutableSpecification, SingleSource } from "./product"
-import { SyntaxTrees, FileReading, KeptResults, RunStore, Paths, Hashing, Local, Test } from "./architecture"
+import { SyntaxTrees, FileReading, KeptResults, ReadingStore, Paths, Hashing, Local, Test } from "./architecture"
 import { binding } from "../kinds/binding"
 import { ReadByTheEngine } from "#std/engine"
 import { Adapter } from "#std/patterns"
@@ -281,7 +281,7 @@ export const SyntaxReader = fn({
   deps: {
     trees: SyntaxTrees, captures: Captures, roles: LiteralRoles, categories: LiteralCategories, display: LiteralDisplay,
     treeSitter: TreeSitterApi, gnu: GnuPositions, ecma: EcmaScript, textFile: TextFile, encodings: NodeEncodings, reading: FileReading,
-    kept: KeptResults, runs: RunStore, layout: Layout, paths: Paths, hashing: Hashing, sha256: Sha256, counts: Counts, sequences: Sequences, texts: Texts,
+    kept: KeptResults, readings: ReadingStore, code: OwnCode, layout: Layout, paths: Paths, hashing: Hashing, sha256: Sha256, counts: Counts, sequences: Sequences, texts: Texts,
   },
   body: code.file<typeof import("./code/syntax/reader").default>("./code/syntax/reader.ts"),
 })

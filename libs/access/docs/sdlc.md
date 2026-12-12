@@ -154,13 +154,15 @@ The library as its people write it: what a version freezes, and what projects im
 
 - Path: `src`
 
-Built 10 December 2026 by claude, fingerprint `237571712291964e9cd7f2060f084306e88631ab1d1ba9abb57d2d95d3a88599`.
+Built 12 December 2026 by claude, fingerprint `919a993b805b71c48a9d378d40b1d89d15ae7835e417363784a0737ff1afe1e6`.
 
 Shipped by [The next version](#NextVersion) 7 December 2026, fingerprint `fe875cde875c1c1bc679e7b5e61e9422973d2b98ff71e8b1da8fa650d3d9c505`.
 
 Shipped by [The next version](#NextVersion) 7 December 2026, fingerprint `3bfe3a7c9226d76d6c2e22ef9c6b0c9db64cdff61c706e83b668f14822f9d696`.
 
 Shipped by [The next version](#NextVersion) 10 December 2026, fingerprint `237571712291964e9cd7f2060f084306e88631ab1d1ba9abb57d2d95d3a88599`.
+
+Shipped by [The next version](#NextVersion) 12 December 2026, fingerprint `919a993b805b71c48a9d378d40b1d89d15ae7835e417363784a0737ff1afe1e6`.
 
 - Owner: trame
 - A version of the project: true
@@ -203,7 +205,7 @@ A version of the library of access, for the projects that import it: shipped by 
 | [Relations of a model read from its JSON](scenarios.md#ModelWithoutItsParts) | **held** | [Its functions verified](#FunctionsVerified), for [Relations checked here](relations.md#RelationsHere) |
 | [Relations follow the model](scenarios.md#RelationsFollowTheModel) | **held** | [Its functions verified](#FunctionsVerified), for [Relations checked here](relations.md#RelationsHere) |
 
-Shipped 10 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-10-28715f9c.json`.
+Shipped 12 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-12-8569c489.json`.
 
 - Owner: trame
 - Ships: [The library of access](#TheLibrary)
@@ -224,7 +226,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 12 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-12-8c8d2703.json`.
+Shipped 12 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-12-7cd7d543.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

@@ -427,7 +427,10 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   | private to one function | that function's `constants` |
 
 - **A body receives what it needs as parameters** (its `deps`): it imports only the prelude's public API
-  (`#trame/kernel`) as a value, and types from anywhere. A body in a file is
+  (`#trame/kernel`) as a value, and types from anywhere. A body that keeps what it computes beyond its process names
+  `OwnCode` (from `#trame/kernel`) among its dependencies (g169): the wiring gives it the fingerprint of the code that
+  runs when it is wired (its own and all it wires, as written and amended, the values a run decides for itself, the
+  language and the prelude), which it keeps what it computes under. The engine's readers keep their readings so (g170). A body in a file is
   `code.file<typeof import("./code/x").default>("./code/x.ts")`; the file default-exports `(deps: Deps) => api`. A
   requirement's rule is a body too (since g79): `body:` with what it reads in `deps`, never a node named inside it;
   called, the node is the rule its dependencies make.
@@ -809,14 +812,18 @@ each generation. So the order matters:
 Do not edit `src/`, `kinds/`, `views/`, `trame/`, `std/src/`, the example or Poselia while an advance runs: its builds
 would read two different graphs. Since g74 a run is kept (a scenario played, the reading of TypeScript, the examples of
 the syntax elements): given back while the code it wires and the files its project reads are as they were, in
-`.trame/runs` on a machine, one directory per engine. A build of Trame takes about four and a half minutes from nothing
-(g168: the first build after an advance or a propagation, each project's, is such a build), twelve seconds when
-nothing changed, under a minute after a change to one body: it plays again only the scenarios that wire what changed
-(a body or a node's declaration; any other file, a kind or a helper in a module, plays them all), reads again only the
-bodies that changed, and checks the types again. Most of a build from nothing is Trame's scenarios compiling the
-example and Poselia with files changed in memory, and TypeScript 6 reading the bodies. Deleting
-`.trame/runs` only costs time; never commit it. When the two builds differ, the advance stops and writes them all into `differences.diff`; read it,
-then `--accept` if they are wanted (the promoted generation keeps them), or fix the graph and advance again.
+`.trame/runs` on a machine, one directory per engine; since g170 the readings of TypeScript and tree-sitter are kept
+there in one directory for every engine, `readings`, under the code that read them (its own code), the scenarios'
+readings too, so a change to a body of the engine or an advance reads only what the new code reads otherwise. A build of
+Trame takes about four and a half minutes from nothing (g168: the first build after an advance or a propagation, each
+project's, is such a build), twelve seconds when nothing changed, about three and a half minutes after a change to a
+body of the engine (g170: its scenarios compile the example and Poselia again, their readings kept), under a minute
+after a change to another body: it plays again only the scenarios that wire what changed (a body or a node's
+declaration; any other file, a kind or a helper in a module, plays them all), reads again only the bodies that changed,
+and checks the types again. Most of a build from nothing is Trame's scenarios compiling the example and Poselia with
+files changed in memory, and TypeScript 6 reading the bodies. Deleting `.trame/runs` only costs time; never commit it.
+When the two builds differ, the advance stops and writes them all into `differences.diff`; read it, then `--accept` if
+they are wanted (the promoted generation keeps them), or fix the graph and advance again.
 
 ## 8. Checking your work
 
@@ -1118,6 +1125,9 @@ elements), a port answered differently in several environments is answered as in
   the version Trame imports, and its graph found the nodes its libraries choose "without a name". Each project's
   manifest writes its own (g162): after moving a project to a generation, run `trame manifest` there if `trame upgrade`
   did not.
+- A build of Trame holds about two gigabytes of Node's heap, a shipment of a generation more: on a machine of 7 GB,
+  whose default limit is 2.2 GB, g169's advance ran out of it. Run the engine there with
+  `NODE_OPTIONS=--max-old-space-size=4500`; GitHub's runners (16 GB) need nothing.
 - TypeScript 7.1's API reads a project right only as a configured project: a program made from options alone
   (`createPrograms`) loses Node's types and reads the kernel twice. `CheckedByTypeScriptSeven` serves the engine's
   configuration in place of the project's tsconfig.json, through the API's file system, and opens it as a project.

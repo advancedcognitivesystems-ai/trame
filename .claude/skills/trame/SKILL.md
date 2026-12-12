@@ -294,8 +294,10 @@ pull request, never by copying `evidence/` by hand. The repository's site is mad
   then std, ci and Trame at today's date). Trust `docs/` only if the output ends with `written: …`: a refused build
   leaves the old documents.
 - Runs are kept (g74 on): a scenario played, the reading of TypeScript and of each body are given back while what they
-  read is as it was, under `.trame/runs` (never commit it; deleting it only costs time). A build of Trame takes about a
-  minute from nothing, six seconds without change, about thirteen after a change to one body.
+  read is as it was, under `.trame/runs` (never commit it; deleting it only costs time); the readings under the code
+  that read them, for every engine and in the scenarios (g170: `OwnCode`, a body's own code, g169). A build of Trame takes about
+  four and a half minutes from nothing, three and a half after a change to a body of the engine (its scenarios compile
+  the example and Poselia again), under a minute after a change elsewhere, a quarter of a minute when nothing changed.
 - Compare the documents with the previous ones: a change of the language changes no document; a change of the graph
   changes only what it means to. `./trame.sh test-kinds` plays the laws of the kinds and views.
 - A page: export or deliver it and open it in Chromium (Playwright is installed) to see it runs without errors; in a

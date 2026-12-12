@@ -1,5 +1,5 @@
 // Files in memory, over the disk: what a scenario's engine writes stays in memory and is read back first; the disk
-// underneath is read, never written. Trees are copied, linked and removed in memory, compared in the unified format; a
+// underneath is read, never written, and says the size and time of its files. Trees are copied, linked and removed in memory, compared in the unified format; a
 // watch is told of each file written under it. A scenario reads what was written through the write log.
 
 import { readFileSync, existsSync, readdirSync, statSync, realpathSync } from "node:fs"
@@ -104,7 +104,10 @@ const body: BodyOf<typeof MemoryFiles> = ({ paths, temporary, diff, file, events
     statSync: ((p: unknown) => {
       const path = at(p)
       if (!exists(path)) throw new Error(messages.noSuchFileInMemory(path))
-      return { isFile: () => !isDirectory(path), isDirectory: () => isDirectory(path) }
+      // A file of the disk nothing wrote in memory says its size and when it changed, as Node does: what keeps its digest
+      // reads it again only once they change (since g169). One written in memory says neither: it is read each time.
+      const disk = files.has(path) || directories.has(path) || !onDisk(path) ? undefined : statSync(path)
+      return { isFile: () => !isDirectory(path), isDirectory: () => isDirectory(path), ...(disk ? { size: disk.size, mtimeMs: disk.mtimeMs } : {}) }
     }) as never,
     readdirSync: ((p: unknown, options?: { recursive?: boolean; withFileTypes?: boolean }) => {
       const dir = at(p)

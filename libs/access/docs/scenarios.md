@@ -243,6 +243,8 @@ An add-on of the attributes of who calls: the attributes the scenarios give thei
 
 - Rule: 1
 
+The scenarios run 1 of the 1 branch they measure each way.
+
 - Owner: trame
 - Parameters: `data` ← [What the scenarios give](#AccessData)
 - Body: inline, in the declaration

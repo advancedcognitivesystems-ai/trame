@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 4 | 134 |
+| trame | 0 | 0 | 3 | 135 |
 
 <a id="trame"></a>
 
@@ -12,7 +12,6 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `coverage-awaited` | 8 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `port-unrealized` | No realization, in any environment | [A rule that guards a call](admission.md#Guarding) | trame |  |
 | warning | `shipment-awaits` | To ship: The library of access is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of access](sdlc.md#TheLibrary) | trame |  |
@@ -82,6 +81,7 @@
 | [Version 0.1.0](releases.md#R0_1_0) | Release |  |
 | [Version 0.2.0](releases.md#R0_2_0) | Release |  |
 | [Version 0.3.0](releases.md#R0_3_0) | Release |  |
+| [Version 0.4.0](releases.md#R0_4_0) | Release |  |
 | [What the library's scenarios check](scenarios.md#AccessChecks) | Message catalog |  |
 | [What the scenarios give](scenarios.md#AccessData) | Decision |  |
 | [Accounts identify their people](scenarios.md#AccountsIdentifyTheirPeople) | Scenario | **held** |
@@ -155,3 +155,9 @@
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |
 | [What the admission says](words.md#AccessWords) | Message catalog |  |
 | [The language of the library's words](words.md#WordsLanguage) | Decision |  |
+
+## unassigned
+
+| Severity | Code | What | Where | Owner | Consequence |
+|---|---|---|---|---|---|
+| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: error (src/code/scrypt-passwords.ts:12, never the way at line 12) | [Scrypt in Node.js](accounts.md#ScryptPasswords) | to be assigned |  |

@@ -1623,6 +1623,28 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 167](#G167)
+- Assembled: [Generation 169](#G169)
+
+<a id="G169"></a>
+
+### Generation 169
+
+`G169` · `src/releases.ts:2520`
+
+A body may receive its own code (OwnCode): the fingerprint of the code that runs when it is wired, which what it keeps beyond its process is kept under; the digests of the files a project reads are kept for the whole process, and the memory files of the scenarios say the size and time of the disk's
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 168](#G168).
+
+- Version: `g169`
+- Released on: 12 December 2026
+- Fingerprint: `2ccec50374f719e4`
+- Language: the repository's, shared
+- Language archived: `443311eb9298582d`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 168](#G168)
+- Assembled: [Generation 170](#G170)
 
 <a id="G17"></a>
 
@@ -1644,6 +1666,26 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 16](#G16)
 - Assembled: [Generation 18](#G18)
+
+<a id="G170"></a>
+
+### Generation 170
+
+`G170` · `src/releases.ts:2535`
+
+The readings of TypeScript and tree-sitter are kept beside each project by the code that reads them (its own code), in one place for every engine and in the scenarios too: a build after a change to a body of the engine, or after an advance, reads again only what the new code reads otherwise
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 169](#G169).
+
+- Version: `g170`
+- Released on: 12 December 2026
+- Fingerprint: `3f00b05fd159ebab`
+- Language: the repository's, shared
+- Language archived: `443311eb9298582d`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 169](#G169)
 
 <a id="G18"></a>
 

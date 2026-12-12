@@ -2513,3 +2513,33 @@ export const G168 = release({
   archive: "82d7842610313078",
   assembledBy: G167,
 })
+
+/**
+ * Generation 169
+ */
+export const G169 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g169",
+  date: "2026-12-12",
+  what: "A body may receive its own code (OwnCode): the fingerprint of the code that runs when it is wired, which what it keeps beyond its process is kept under; the digests of the files a project reads are kept for the whole process, and the memory files of the scenarios say the size and time of the disk's",
+  fingerprint: "2ccec50374f719e4",
+  language: "shared",
+  archive: "443311eb9298582d",
+  assembledBy: G168,
+})
+
+/**
+ * Generation 170
+ */
+export const G170 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g170",
+  date: "2026-12-12",
+  what: "The readings of TypeScript and tree-sitter are kept beside each project by the code that reads them (its own code), in one place for every engine and in the scenarios too: a build after a change to a body of the engine, or after an advance, reads again only what the new code reads otherwise",
+  fingerprint: "3f00b05fd159ebab",
+  language: "shared",
+  archive: "443311eb9298582d",
+  assembledBy: G169,
+})

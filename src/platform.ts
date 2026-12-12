@@ -8,7 +8,7 @@ import { fn } from "../kinds/function"
 import { binding } from "../kinds/binding"
 import { extensionPoint } from "../kinds/port"
 import { adr } from "../kinds/adr"
-import { Prelude, FileReading, FileWriting, Paths, ModuleLoader, TypeScriptCompiler, TypeChecking, SyntaxTrees, Hashing, KeptResults, Process, Terminal, Clock, Bundler, CommandLine, WriteLog, TerminalLog, ProcessLog, Programs, FileTrees, PackageReports, PackageInstalls, Local, Test, Browser, RunStore, AmendmentPlace, CodeCoverage } from "./architecture"
+import { Prelude, FileReading, FileWriting, Paths, ModuleLoader, TypeScriptCompiler, TypeChecking, SyntaxTrees, Hashing, KeptResults, Process, Terminal, Clock, Bundler, CommandLine, WriteLog, TerminalLog, ProcessLog, Programs, FileTrees, PackageReports, PackageInstalls, Local, Test, Browser, RunStore, ReadingStore, AmendmentPlace, CodeCoverage } from "./architecture"
 import { TypeScriptSyntax, DocBlock, ExportDeclaration, ConstDeclaration, Call, ObjectLiteral, Property, StringLiteral, InlineArray, NamedImport } from "#std/typescript"
 import { EngineFingerprint, KeptRunsScope, ProjectRuns, Positions } from "./engine"
 import { PageLoading } from "#std/platform"
@@ -378,8 +378,29 @@ export const RunsInTheProcess = implementation({
  */
 export const RunsOnDisk = implementation({
   owner: "trame", implements: [RunStore],
-  deps: { layout: Layout, files: EngineFiles, engines: EngineFingerprint, scope: KeptRunsScope, encodings: NodeEncodings },
-  body: code.file("./code/platform/runs-on-disk.ts"),
+  deps: { layout: Layout, files: EngineFiles, partition: EngineFingerprint, scope: KeptRunsScope, encodings: NodeEncodings },
+  body: code.file<typeof import("./code/platform/runs-on-disk").default>("./code/platform/runs-on-disk.ts"),
+})
+
+/**
+ * One place for every engine
+ * What is kept under the code that computed it is kept in one place, whichever engine asks (since g170).
+ */
+export const AcrossEngines = fn({
+  owner: "trame",
+  deps: { layout: Layout },
+  body: ({ layout }) => ({ identityOf: (_path: string): string | undefined => layout.readings }),
+})
+
+/**
+ * Readings kept on disk
+ * Beside the project, under its runs, in one place for every engine: each reading under the code that read it and the
+ * files as they were (since g170). The disk's own body, which keeps the runs by engine.
+ */
+export const ReadingsOnDisk = implementation({
+  owner: "trame", implements: [ReadingStore],
+  deps: { layout: Layout, files: EngineFiles, partition: AcrossEngines, scope: KeptRunsScope, encodings: NodeEncodings },
+  body: code.file<typeof import("./code/platform/runs-on-disk").default>("./code/platform/runs-on-disk.ts"),
 })
 
 export const NodePlatform = binding({
@@ -477,6 +498,22 @@ export const RunsKeptOnDisk = binding({
   context: "The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.",
   consequences: "Each project keeps its runs under .trame/runs, by engine; the oldest go. Deleting the directory loses nothing but time.",
   rejected: { "A server that keeps them": "one more process to start, for what files under the project do" },
+})
+
+/**
+ * Readings are kept on disk, by the code that reads
+ * On a machine and in the scenarios, what TypeScript and tree-sitter read of a project is kept beside it, in one place
+ * for every engine, under the code that read it and the files as they were (since g170).
+ */
+export const ReadingsKeptOnDisk = binding({
+  owner: "trame",
+  chooses: [ReadingsOnDisk],
+  environments: [Local, Test],
+  follows: [Adapter],
+  serves: [ReplaceableTechnology],
+  context: "After a change to one body of the engine, a build of Trame read the example and Poselia again with TypeScript and tree-sitter: about seventy seconds of its four and a half minutes.",
+  consequences: "The readings are written beside the projects the scenarios compile, under their library links, as the engine's runs are; a project a scenario makes in memory keeps nothing on disk.",
+  rejected: { "In the process in the scenarios": "every build started from nothing reads again what the build before read with the same code" },
 })
 
 /**
