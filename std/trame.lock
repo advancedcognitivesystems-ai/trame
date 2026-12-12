@@ -1,0 +1,514 @@
+{
+  "published": {
+    "access.KeptToTheirOwn": {
+      "statement": "11399104",
+      "context": "ec01169a",
+      "consequences": "40bd9b22",
+      "rejected": "7e859fa2"
+    },
+    "access.SaysItsAudience": {
+      "statement": "01e32eac",
+      "context": "b29027fc",
+      "consequences": "ec0d24bc",
+      "rejected": "bab0438b"
+    },
+    "algorithms.DepthFirstSearch": {
+      "statement": "0f92ce89",
+      "constants": "cfa8c265",
+      "source": "94fb7407",
+      "url": "6a09e667"
+    },
+    "algorithms.Mulberry32": {
+      "statement": "3b9fd36b",
+      "constants": "ad81d377",
+      "source": "a1990948",
+      "url": "0f0a1a87"
+    },
+    "algorithms.MultiplicativeHash": {
+      "statement": "cb233ebe",
+      "constants": "925e9d72",
+      "source": "3bfa5d7e",
+      "url": "6a09e667"
+    },
+    "algorithms.Sha256": {
+      "statement": "b24e2d30",
+      "constants": "2e7272f4",
+      "source": "4b950e6a",
+      "url": "072b60df"
+    },
+    "commands.CommandsOfALibrary": {
+      "statement": "a38fc2cf",
+      "context": "d73478ef",
+      "consequences": "9ed1d3bd",
+      "rejected": "d93bcf0e"
+    },
+    "ecmascript.EcmaScript": {
+      "statement": "9f4ed415",
+      "constants": "6923a30f",
+      "source": "e40800c3",
+      "url": "4fc44b74"
+    },
+    "ecmascript.EcmaScriptTypes": {
+      "statement": "645102ee",
+      "constants": "e9d6bd77",
+      "source": "89d879a0",
+      "url": "55269e03"
+    },
+    "ecmascript.UnicodeEscape": {
+      "statement": "c670ed49",
+      "constants": "56a9c77d",
+      "source": "0ebe0fb0",
+      "url": "f9192f02"
+    },
+    "engine.EngineAsAProvider": {
+      "statement": "5d511d77",
+      "context": "3e847791",
+      "consequences": "91282702",
+      "rejected": "d4fc2860"
+    },
+    "engine.ReferenceSyntax": {
+      "statement": "3008067f",
+      "constants": "52bbb0a4",
+      "source": "9be8fcb4",
+      "url": "6a09e667"
+    },
+    "html.Aria": {
+      "statement": "3b9497cf",
+      "constants": "694288f6",
+      "source": "591b28f5",
+      "url": "1760af0f"
+    },
+    "html.Css": {
+      "statement": "28fe2358",
+      "constants": "dd386bda",
+      "source": "82734f78",
+      "url": "1720b37f"
+    },
+    "html.Html": {
+      "statement": "f171d384",
+      "constants": "923ad14b",
+      "source": "d4216fed",
+      "url": "9b46213b"
+    },
+    "html.Svg": {
+      "statement": "ac606175",
+      "constants": "c09ec863",
+      "source": "2587f62c",
+      "url": "10d34956"
+    },
+    "languages.BashScripts": {
+      "statement": "6a4edd0e",
+      "constants": "8b15b220",
+      "source": "3f3f9327",
+      "url": "24bc90b1"
+    },
+    "languages.TreeSitterQueries": {
+      "statement": "2399b528",
+      "constants": "1a255458",
+      "source": "071cf3e2",
+      "url": "5078275e"
+    },
+    "languages.TypeScriptConfiguration": {
+      "statement": "d914c2b5",
+      "constants": "83a5e175",
+      "source": "eb6af80d",
+      "url": "bb47a3ad"
+    },
+    "languages.TypeScriptLibraries": {
+      "statement": "5e678509",
+      "constants": "feb49991",
+      "source": "8e8b7ed7",
+      "url": "78c806d1"
+    },
+    "languages.Yaml": {
+      "statement": "4b1dbe28",
+      "constants": "34b28a32",
+      "source": "13b65967",
+      "url": "a37aa7d0"
+    },
+    "measures.Iso8601": {
+      "statement": "e978413a",
+      "constants": "0566d498",
+      "source": "850c7a6d",
+      "url": "1287d03f"
+    },
+    "measures.LanguageTags": {
+      "statement": "791e9bbf",
+      "constants": "36711e10",
+      "source": "e7a859a4",
+      "url": "2792ed11"
+    },
+    "measures.Ratio": {
+      "statement": "4124d163",
+      "units": "6d94c7ef",
+      "source": "118593da",
+      "url": "45f21637"
+    },
+    "measures.SemanticVersioning": {
+      "statement": "0351b7af",
+      "constants": "d600bc51",
+      "source": "acfc7097",
+      "url": "091166fa"
+    },
+    "measures.SymbolsLanguage": {
+      "statement": "ee159dc8",
+      "rejected": "6a09e667"
+    },
+    "measures.Time": {
+      "statement": "0ab64ac0",
+      "units": "104b3da3",
+      "source": "dcdcbbdc",
+      "url": "45f21637"
+    },
+    "measures.UnitsOfMeasure": {
+      "statement": "92b36885",
+      "constants": "49afc547",
+      "source": "8aca8a07",
+      "url": "45f21637"
+    },
+    "platform.DeviceAsPorts": {
+      "statement": "4c9af9e9",
+      "context": "ed5f400d",
+      "consequences": "35902418",
+      "rejected": "909b7c2f"
+    },
+    "platform.StartsWithThePage": {
+      "statement": "cf420554",
+      "context": "ded303db",
+      "consequences": "3e3e06c2",
+      "rejected": "4dc005d5"
+    },
+    "product.CallersNamed": {
+      "statement": "fa752746"
+    },
+    "product.ChosenCommands": {
+      "statement": "9bbbd7eb"
+    },
+    "product.CitedNotCopied": {
+      "statement": "44019865"
+    },
+    "product.KnownDesigns": {
+      "statement": "71c416f8"
+    },
+    "product.RealizedOnce": {
+      "statement": "b500ad93"
+    },
+    "product.SharedOperations": {
+      "statement": "89eed888"
+    },
+    "product.SharedRules": {
+      "statement": "4d2feaba"
+    },
+    "product.VersionsThatHold": {
+      "statement": "0b3c98ab"
+    },
+    "repository.EvidenceArtefacts": {
+      "statement": "d4d408a4",
+      "rejected": "1290e5fa"
+    },
+    "repository.GitCommandLine": {
+      "statement": "2041f505",
+      "constants": "7053fac5",
+      "source": "a1774bfa",
+      "url": "31628432"
+    },
+    "repository.GitHubAutoMerge": {
+      "statement": "61349142",
+      "constants": "35351c90",
+      "source": "81c45874",
+      "url": "087096ab"
+    },
+    "repository.GitHubCommitsOfAPath": {
+      "statement": "d41d4370",
+      "constants": "38af21e1",
+      "source": "e09592cf",
+      "url": "ee671c8f"
+    },
+    "repository.GitHubPagesSite": {
+      "statement": "1a5e5e60",
+      "constants": "33856517",
+      "source": "239fc1fc",
+      "url": "f009a008"
+    },
+    "repository.GitHubPullRequestsApi": {
+      "statement": "edfff48f",
+      "constants": "25cb5e9d",
+      "source": "d2bd8f6f",
+      "url": "08a1ce42"
+    },
+    "repository.GitHubRepositoryApi": {
+      "statement": "12ad6e49",
+      "constants": "568c56a8",
+      "source": "7b49950b",
+      "url": "a1100864"
+    },
+    "repository.GitHubRunsCli": {
+      "statement": "41f668c2",
+      "constants": "94858331",
+      "source": "666fe7bc",
+      "url": "f076d068"
+    },
+    "repository.HistoryWhereTheRepositoryKeepsIt": {
+      "statement": "6c3ccf2c",
+      "context": "c3ae1492",
+      "consequences": "6184676f",
+      "rejected": "5bc7679f"
+    },
+    "repository.MergingAsStrategies": {
+      "statement": "4fe76ac8",
+      "context": "25954098",
+      "consequences": "1bf54c2d",
+      "rejected": "d1cecc43"
+    },
+    "repository.RepositoryThroughItsApi": {
+      "statement": "5fb71369",
+      "context": "9ec0b887",
+      "consequences": "3c75b4ba",
+      "rejected": "1f0daa16"
+    },
+    "repository.RunsBroughtBack": {
+      "statement": "184e894f",
+      "context": "550afcf2",
+      "consequences": "a70fa514",
+      "rejected": "07c3235c"
+    },
+    "running.RunningThroughPorts": {
+      "statement": "503e23eb",
+      "context": "1e2253be",
+      "consequences": "7cd63d8d",
+      "rejected": "a3bd26fe"
+    },
+    "running.ScenarioInstant": {
+      "statement": "1de99b84",
+      "rejected": "6a09e667"
+    },
+    "scenarios.EachWayOfMergingPlayed": {
+      "statement": "e3056ea5",
+      "context": "a7b8f71c",
+      "consequences": "e81e0799",
+      "rejected": "e3911c14"
+    },
+    "scenarios.HowTheScenariosRun": {
+      "statement": "7acfd134",
+      "context": "2fddd3d8",
+      "consequences": "3e2c5cdd",
+      "rejected": "3ceed182"
+    },
+    "scenarios.MergingSamples": {
+      "statement": "d9dfa32d",
+      "rejected": "6a09e667"
+    },
+    "scenarios.ScenarioCommand": {
+      "statement": "7a4be0da",
+      "rejected": "6a09e667"
+    },
+    "scenarios.ScenarioData": {
+      "statement": "c78a0e52",
+      "rejected": "6a09e667"
+    },
+    "scenarios.ScenarioLanguage": {
+      "statement": "732a741b",
+      "rejected": "6a09e667"
+    },
+    "sdlc.MergedByPeopleWhenTheyDecided": {
+      "statement": "a4ca42de",
+      "context": "abc042af",
+      "consequences": "7100bb90",
+      "rejected": "b7f95ecd"
+    },
+    "sdlc.PullRequestsOnGitHub": {
+      "statement": "1fc9c10b",
+      "rejected": "20a27e26"
+    },
+    "system.ExitStatus": {
+      "statement": "b32344ae",
+      "constants": "c5945e7c",
+      "source": "0c2386c8",
+      "url": "809cfd13"
+    },
+    "system.NodeArguments": {
+      "statement": "6e2a6580",
+      "constants": "237dcfe3",
+      "source": "b1b394e9",
+      "url": "57fcf0b1"
+    },
+    "system.NodeCli": {
+      "statement": "5bdd93d5",
+      "constants": "077aab68",
+      "source": "2dd93824",
+      "url": "fdb091b6"
+    },
+    "system.NodeEncodings": {
+      "statement": "927e3f97",
+      "constants": "e3d966f9",
+      "source": "5cf8a945",
+      "url": "bdeaa9af"
+    },
+    "system.NodeEvents": {
+      "statement": "d23edc06",
+      "constants": "69254f4d",
+      "source": "55526e06",
+      "url": "8181afcf"
+    },
+    "system.NodeModuleSpecifiers": {
+      "statement": "00c8bcc5",
+      "constants": "bf9dbd8c",
+      "source": "bfe3f74a",
+      "url": "7eaaecb3"
+    },
+    "system.NodeProcessApi": {
+      "statement": "2560b87e",
+      "constants": "3700d09a",
+      "source": "0176061d",
+      "url": "59f127f0"
+    },
+    "system.NpmCli": {
+      "statement": "4086e64d",
+      "constants": "5dbb5fbd",
+      "source": "f1082304",
+      "url": "12d06dd8"
+    },
+    "system.NpmManifest": {
+      "statement": "382e93f6",
+      "constants": "62527601",
+      "source": "1ef911e7",
+      "url": "dc37f7b9"
+    },
+    "system.Posix": {
+      "statement": "a45d010e",
+      "constants": "94abd624",
+      "source": "81dc89b3",
+      "url": "4ea6de8b"
+    },
+    "taken.TakenFromTheLibraries": {
+      "statement": "6056c3db",
+      "context": "0eccf6bb",
+      "consequences": "5f9816a4",
+      "rejected": "6a09e667"
+    },
+    "text.GnuPositions": {
+      "statement": "63217c35",
+      "constants": "5a74db89",
+      "source": "d8c21949",
+      "url": "752876e2"
+    },
+    "text.InvisibleCharacters": {
+      "statement": "c825bbd9",
+      "constants": "d27b27ed",
+      "source": "d499a95b",
+      "url": "32134308"
+    },
+    "text.JsonFormatting": {
+      "statement": "fdb72224",
+      "rejected": "6a09e667"
+    },
+    "text.TextFile": {
+      "statement": "1653f225",
+      "constants": "c5f6fe59",
+      "source": "92b00432",
+      "url": "73a54d84"
+    },
+    "text.UnifiedDiff": {
+      "statement": "fa03e747",
+      "constants": "d80c3954",
+      "source": "0b817ef9",
+      "url": "3addf4f4"
+    },
+    "tooling.CommandLanguage": {
+      "statement": "e4e24b5e",
+      "rejected": "6a09e667"
+    },
+    "tooling.HeadlessChromium": {
+      "statement": "31f7e431",
+      "rejected": "0af77fc3"
+    },
+    "tooling.LongOptions": {
+      "statement": "cdc058e2",
+      "constants": "3520501d",
+      "source": "26911e14",
+      "url": "2134be5f"
+    },
+    "tooling.PlaywrightApi": {
+      "statement": "fb8b989e",
+      "constants": "0252d242",
+      "source": "7dfdf8cc",
+      "url": "f4b49baa"
+    },
+    "tooling.StandardOptions": {
+      "statement": "903307a6",
+      "rejected": "32ab3633"
+    },
+    "tooling.ToolingAsPorts": {
+      "statement": "c2d9a2c7",
+      "context": "acfbedd4",
+      "consequences": "ea6767e1",
+      "rejected": "6a09e667"
+    },
+    "typescript.TypeScriptSyntax": {
+      "statement": "fb1d6a3b",
+      "constants": "4867bf00",
+      "source": "238dd907",
+      "url": "4fc44b74"
+    },
+    "web.CssomView": {
+      "statement": "3686fd4f",
+      "constants": "18bf78ce",
+      "source": "0fde2ec5",
+      "url": "4f2e4164"
+    },
+    "web.Http": {
+      "statement": "de921f83",
+      "constants": "56e15755",
+      "source": "8a4e8b5b",
+      "url": "19b904e9"
+    },
+    "web.MediaQueries5": {
+      "statement": "d424daf0",
+      "constants": "e7571178",
+      "source": "c01628d9",
+      "url": "0023177a"
+    },
+    "web.MediaTypes": {
+      "statement": "840ff869",
+      "constants": "8ef1c8ab",
+      "source": "41f76b39",
+      "url": "31a8d001"
+    },
+    "web.ScreenWakeLockApi": {
+      "statement": "8ed75827",
+      "constants": "18e7aa8a",
+      "source": "5fe5d5a9",
+      "url": "87b8c429"
+    },
+    "web.ServerSentEvents": {
+      "statement": "15ff3649",
+      "constants": "dece3bb3",
+      "source": "d4dd7150",
+      "url": "95f1093f"
+    },
+    "web.UiEvents": {
+      "statement": "5eb78343",
+      "constants": "f0b372d1",
+      "source": "f09cecc8",
+      "url": "911c6425"
+    },
+    "web.Uri": {
+      "statement": "13b0ba49",
+      "constants": "d4eed3b9",
+      "source": "a45efb24",
+      "url": "043af3d4"
+    },
+    "web.WebAudioApi": {
+      "statement": "d6f91aa3",
+      "constants": "18512781",
+      "source": "e18e3ac7",
+      "url": "53948908"
+    },
+    "web.WebSpeechApi": {
+      "statement": "f2d6ddbf",
+      "constants": "5d2efd76",
+      "source": "a19529ca",
+      "url": "7d3c0c68"
+    }
+  }
+}

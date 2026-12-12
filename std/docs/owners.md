@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 11 December 2026, and what they own.*
+*What each person must decide, settle or watch on 12 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 380 |
+| trame | 0 | 0 | 3 | 381 |
 
 <a id="trame"></a>
 
@@ -305,6 +305,7 @@
 | [Its requirements held](sdlc.md#RequirementsServed) | Obligation |  |
 | [Its rules held](sdlc.md#RulesHeld) | Obligation |  |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
+| [What it states, published](sdlc.md#StatementsPublished) | Obligation |  |
 | [The standard library](sdlc.md#TheLibrary) | Artefact | **unknown** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Exit status](system.md#ExitStatus) | Standard |  |

@@ -1,6 +1,6 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 11 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 12 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
 > **16 architecture decisions, 15 held by the nodes that apply them**
 
@@ -29,7 +29,7 @@
 
 ### An entry point says who may call it
 
-`SaysItsAudience` · `src/access.ts:43` · status: **held**
+`SaysItsAudience` · `src/access.ts:43` · status: **held** · published
 
 Each entry point names its audience, and the graph checks it against what the entry point reaches: records that belong to someone (a person, a tenant) ask an audience that carries that identity.
 
@@ -51,7 +51,7 @@ Consequences: Every entry point names its audience (an error otherwise); an audi
 
 ### Each caller is kept to their own records
 
-`KeptToTheirOwn` · `src/access.ts:118` · status: **held**
+`KeptToTheirOwn` · `src/access.ts:118` · status: **held** · published
 
 The body of an entry point whose audience carries an identity runs within its caller's scope, which what keeps records reads: a caller reaches only their own, unless their audience reaches every owner's (C7).
 
@@ -74,7 +74,7 @@ Consequences: The admission runs the body within the caller's scope; what keeps 
 
 ### A library offers commands, a project chooses them
 
-`CommandsOfALibrary` · `src/commands.ts:293` · status: **held**
+`CommandsOfALibrary` · `src/commands.ts:293` · status: **held** · published
 
 The commands any project of a repository needs (open a pull request, carry a version across) are written once, in the library; a project runs one when a technical choice of its own chooses it, with its decisions as settings.
 
@@ -97,7 +97,7 @@ Consequences: The library's component LibraryCommands holds the commands; a proj
 
 ### The engine is a provider
 
-`EngineAsAProvider` · `src/engine.ts:189` · status: **held**
+`EngineAsAProvider` · `src/engine.ts:189` · status: **held** · published
 
 What a command needs of the engine (the project compiled at a date, with what a view receives; a language read; later the evidence, the assembly, the publication, the engine's identity) is a port of the library, realized by an adapter that reads the API the language defines; a command, or a language, of a library or a project reaches the engine only through them.
 
@@ -121,7 +121,7 @@ Consequences: Every command reaches the engine the same way, through ports versi
 
 ### A component in a browser starts with its page
 
-`StartsWithThePage` · `src/platform.ts:38`
+`StartsWithThePage` · `src/platform.ts:38` · published
 
 A component that runs in a browser is exposed by the loading of its page: its entry points triggered by the loading run once the document is parsed, and the browser's realization is the one a product binds there.
 
@@ -141,7 +141,7 @@ Consequences: The exposure of a browser's component is the port PageLoading; Bro
 
 ### The device's services, as ports
 
-`DeviceAsPorts` · `src/platform.ts:283` · status: **held**
+`DeviceAsPorts` · `src/platform.ts:283` · status: **held** · published
 
 What a product needs of the device (its preferences, its languages, a voice, the screen awake, the frames of its screen) are ports, with the browser's realizations and, for scenarios, realizations that keep everything in memory.
 
@@ -163,7 +163,7 @@ Consequences: Each service is a port with its effects; the browser's realization
 
 ### How a pull request merges is a strategy
 
-`MergingAsStrategies` · `src/repository.ts:88` · status: **held**
+`MergingAsStrategies` · `src/repository.ts:88` · status: **held** · published
 
 Three ways of merging, each a strategy of one port, which a project chooses where its commands and its workflows are written: the command that opens a pull request and the writer of its workflow ask the way, never a word for it.
 
@@ -183,7 +183,7 @@ Consequences: The port Merging answers whether a person merges a pull request, g
 
 ### A repository is set by its project's graph
 
-`RepositoryThroughItsApi` · `src/repository.ts:828` · status: **held**
+`RepositoryThroughItsApi` · `src/repository.ts:828` · status: **held** · published
 
 The settings of a repository are a decision of the project's graph, applied through a port of the library and read back: realized once for a machine (GitHub's command line) and once in memory. So are its deployment environments (std 0.38.0): who approves a job that deploys there, and from which branch.
 
@@ -204,7 +204,7 @@ Consequences: A project decides its settings (RepositorySettings) and applies th
 
 ### What a run kept comes back by a pull request
 
-`RunsBroughtBack` · `src/repository.ts:967` · status: **held**
+`RunsBroughtBack` · `src/repository.ts:967` · status: **held** · published
 
 The evidence a stage records on GitHub is kept there by its workflow and attested by GitHub; a command brings it back into the project, refused while a file is not attested for the repository, and the project's evidence reaches main by a pull request, as any change (D2).
 
@@ -225,7 +225,7 @@ Consequences: The workflow keeps the evidence as an artefact and has GitHub atte
 
 ### A page carries its day; its history is where the repository keeps it
 
-`HistoryWhereTheRepositoryKeepsIt` · `src/repository.ts:1032` · status: **held**
+`HistoryWhereTheRepositoryKeepsIt` · `src/repository.ts:1032` · status: **held** · published
 
 An exported page carries the day it was exported; its earlier days and versions are read where the project's repository keeps them, which the page links to (std 0.46.0).
 
@@ -249,7 +249,7 @@ Consequences: Each add-on of EarlierVersions a project chooses gives a place the
 
 ### A command that keeps running asks the machine through ports
 
-`RunningThroughPorts` · `src/running.ts:186` · status: **held**
+`RunningThroughPorts` · `src/running.ts:186` · status: **held** · published
 
 trame dev serves a page, waits before it compiles again, says when it compiled: what it asks of the machine is a port of the library, which a project realizes where its commands run.
 
@@ -271,7 +271,7 @@ Consequences: A library's command that keeps running is played in memory like an
 
 ### How the library's scenarios run
 
-`HowTheScenariosRun` · `src/scenarios.ts:1125` · status: **held**
+`HowTheScenariosRun` · `src/scenarios.ts:1125` · status: **held** · published
 
 Every port the library's code touches is played in memory, by the realizations the library offers for that (they keep their port's promise, as a project's scenarios need); a command's settings are the scenario's own; the library judges as the language says (a way the judgment library offers, since 1 December); its languages are read by the engine that builds it, whose grammars no library carries.
 
@@ -292,7 +292,7 @@ Consequences: A project that judges harder chooses EveryWarning or one of its ow
 
 ### Every way of merging is played
 
-`EachWayOfMergingPlayed` · `src/scenarios.ts:1235` · status: **held**
+`EachWayOfMergingPlayed` · `src/scenarios.ts:1235` · status: **held** · published
 
 One environment chooses one way: the others are played in environments of the library's own.
 
@@ -314,7 +314,7 @@ Consequences: An environment of the library's own for the ways by a person and o
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:124` · status: **held**
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:134` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 
@@ -337,7 +337,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:51` · status: **held**
+`TakenFromTheLibraries` · `src/taken.ts:51` · status: **held** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 
@@ -356,7 +356,7 @@ Consequences: The project takes each composition whole in its environments; what
 
 ### The SDLC's tooling is realized once
 
-`ToolingAsPorts` · `src/tooling.ts:586` · status: **held**
+`ToolingAsPorts` · `src/tooling.ts:586` · status: **held** · published
 
 The files of a project and a headless browser are ports of the library, each realized for a machine and in memory: every project's checks and deployments use them, and play them in scenarios, rather than calling the machine itself.
 
