@@ -55,10 +55,10 @@ An amendment written by trame amend or from the page is recorded where the proje
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -100,10 +100,10 @@ Gathers the page's program and what it imports into a single module for the brow
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -147,10 +147,10 @@ Decides 1 branch of the code:
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -197,10 +197,10 @@ A piece of work (a scenario played) run alone and measured: how many times the c
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -262,10 +262,10 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -305,10 +305,10 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -417,10 +417,10 @@ Copies, links, removes and compares files and directories: what an advance does 
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -466,10 +466,10 @@ Decides 3 branches of the code:
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -509,10 +509,10 @@ Decides 3 branches of the code:
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -558,10 +558,10 @@ What a computation found, kept under its key while the process runs. Asked again
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -606,10 +606,10 @@ What a run found (a scenario played), kept under the fingerprint of what it ran:
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -677,10 +677,10 @@ Runs a module of the graph, of a kind or of a view, and reads what it exports.
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -722,10 +722,10 @@ Installs the packages a project's manifest names and keeps its lockfile with the
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -767,10 +767,10 @@ What the registry says of the packages a project installs: their known vulnerabi
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -812,10 +812,10 @@ Computations on file paths, without touching the files.
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -933,10 +933,10 @@ The registry of nodes and kinds, and the tooling of frozen programs: what the la
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -1047,10 +1047,10 @@ The current directory, the environment, and starting other processes.
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -1097,10 +1097,10 @@ In a scenario: where the next commands run, what the programs started answer, an
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -1141,10 +1141,10 @@ Runs another engine (a frozen generation, a candidate) and reads what it prints.
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -1190,10 +1190,10 @@ The runs of a project under their keys: in the process (the scenarios of the sce
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -1239,10 +1239,10 @@ Parses a text with a tree-sitter grammar, and gives back what queries catch in i
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -1293,10 +1293,10 @@ The arguments, the outputs, the exit code.
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -1342,10 +1342,10 @@ What the engine printed, when the terminal is simulated.
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -1386,10 +1386,10 @@ The errors of a project's program, as a compiler of TypeScript finds them (B3, s
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -1432,10 +1432,10 @@ Reads the code of the graph and checks it.
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -1483,10 +1483,10 @@ What the engine wrote, when writing is simulated.
 | [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.6.1/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.6.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.6.1/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.6.2/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.6.2/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.6.2/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.6.2/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [On the machine](../libs/signatures/releases/0.2.0/docs/scenarios.md#OnTheMachine) | none | — |
@@ -1525,8 +1525,8 @@ Respected everywhere.
 </details>
 
 - Owner: trame
-- Applies: [Words of a vocabulary](../libs/judgment/releases/0.6.1/docs/rules.md#WordsOf), [The engine: a graph like any product's](principles.md#EngineLayer), [Code holds no hidden decision](principles.md#NoHiddenDecision)
-- Depends on: [Effects](../libs/judgment/releases/0.6.1/docs/effects.md#Effects)
+- Applies: [Words of a vocabulary](../libs/judgment/releases/0.6.2/docs/rules.md#WordsOf), [The engine: a graph like any product's](principles.md#EngineLayer), [Code holds no hidden decision](principles.md#NoHiddenDecision)
+- Depends on: [Effects](../libs/judgment/releases/0.6.2/docs/effects.md#Effects)
 
 <a id="OnlyCommandsWrite"></a>
 
@@ -1547,7 +1547,7 @@ Respected everywhere.
 </details>
 
 - Owner: trame
-- Applies: [Effects a node may not have](../libs/judgment/releases/0.6.1/docs/rules.md#WithoutEffects), [The engine: a graph like any product's](principles.md#EngineLayer), [Code holds no hidden decision](principles.md#NoHiddenDecision)
+- Applies: [Effects a node may not have](../libs/judgment/releases/0.6.2/docs/rules.md#WithoutEffects), [The engine: a graph like any product's](principles.md#EngineLayer), [Code holds no hidden decision](principles.md#NoHiddenDecision)
 
 <a id="RenderingWithoutGraph"></a>
 
@@ -1568,7 +1568,7 @@ Respected everywhere.
 </details>
 
 - Owner: trame
-- Applies: [A node never reaches what it must not](../libs/judgment/releases/0.6.1/docs/rules.md#NeverReaches), [The engine: a graph like any product's](principles.md#EngineLayer), [The traversal API is the only way to read the graph](principles.md#OneWayToRead), [Kinds and views say what; renderers say how](rendering.md#MeaningThenLook)
+- Applies: [A node never reaches what it must not](../libs/judgment/releases/0.6.2/docs/rules.md#NeverReaches), [The engine: a graph like any product's](principles.md#EngineLayer), [The traversal API is the only way to read the graph](principles.md#OneWayToRead), [Kinds and views say what; renderers say how](rendering.md#MeaningThenLook)
 - Depends on: [Prelude](#Prelude)
 
 ## Environments

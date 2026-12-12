@@ -967,6 +967,19 @@
       }
     },
     {
+      "id": "releases.R0_6_2",
+      "kind": "release",
+      "title": "Version 0.6.2",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.2",
+        "date": "2026-12-12",
+        "what": "The sketch a family of obligations reads is indexed once: its nodes by reference, its edges by where they leave and arrive",
+        "fingerprint": "2561cbe4cd6dbc29",
+        "language": "shared"
+      }
+    },
+    {
       "id": "rules.Directions",
       "kind": "vocabulary",
       "title": "Directions",
@@ -1261,7 +1274,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1379,7 +1392,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The judgment",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1840,6 +1853,31 @@
     },
     {
       "from": "releases.R0_6_1",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_2",
+      "to": "product.EffectsSaidOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_2",
+      "to": "product.EvidenceHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_2",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_2",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_2",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

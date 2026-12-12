@@ -1168,10 +1168,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../judgment/releases/0.6.1
+- Its path: ../judgment/releases/0.6.2
 - Serves: Documents rendered once, for every project
 
 ### Trame

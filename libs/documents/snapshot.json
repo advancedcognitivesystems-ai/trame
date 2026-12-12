@@ -3543,10 +3543,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
         "from": "path",
-        "at": "../judgment/releases/0.6.1"
+        "at": "../judgment/releases/0.6.2"
       }
     },
     {

@@ -17,8 +17,8 @@
       "version": "0.9.0"
     },
     "judgment": {
-      "at": "libs/judgment/releases/0.6.1",
-      "version": "0.6.1"
+      "at": "libs/judgment/releases/0.6.2",
+      "version": "0.6.2"
     },
     "machine": {
       "at": "libs/machine/releases/0.1.1",

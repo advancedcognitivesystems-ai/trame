@@ -2361,7 +2361,7 @@ Not shipped yet.
 Every ADR a reached node applies holds: an ADR applied only by what proves nothing is a hole to close, not one to leave out of the policy.
 
 - Owner: trame
-- Applies the family: [The decisions a shipment applies hold](../libs/judgment/releases/0.6.1/docs/obligations.md#Applied)
+- Applies the family: [The decisions a shipment applies hold](../libs/judgment/releases/0.6.2/docs/obligations.md#Applied)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - In the policies: [How a generation is made](#GenerationMode)
 
@@ -2374,7 +2374,7 @@ Every ADR a reached node applies holds: an ADR applied only by what proves nothi
 Every rule of Trame's graph holds: none broken.
 
 - Owner: trame
-- Applies the family: [The project's rules hold](../libs/judgment/releases/0.6.1/docs/obligations.md#Ruled)
+- Applies the family: [The project's rules hold](../libs/judgment/releases/0.6.2/docs/obligations.md#Ruled)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - In the policies: [How a generation is made](#GenerationMode), [How a change merges](#MergeMode), [How the repository is set](#SettingsMode), [The way of the site](#SiteMode)
 
@@ -2395,7 +2395,7 @@ Every check of the candidate a program runs: a generation is advanced by a machi
 </details>
 
 - Owner: trame
-- Applies the family: [The artefacts a shipment ships are checked](../libs/judgment/releases/0.6.1/docs/obligations.md#Checked)
+- Applies the family: [The artefacts a shipment ships are checked](../libs/judgment/releases/0.6.2/docs/obligations.md#Checked)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - In the policies: [How a generation is made](#GenerationMode)
 
@@ -2410,7 +2410,7 @@ Each command is for an audience that carries no identity (whoever is at the term
 A gap it finds is an error of the graph.
 
 - Owner: trame
-- Applies the family: [Who calls a shipment's programs is identified](../libs/judgment/releases/0.6.1/docs/obligations.md#Identified)
+- Applies the family: [Who calls a shipment's programs is identified](../libs/judgment/releases/0.6.2/docs/obligations.md#Identified)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - In the policies: [How a generation is made](#GenerationMode), [How the repository is set](#SettingsMode)
 
@@ -2423,7 +2423,7 @@ A gap it finds is an error of the graph.
 Every package the engine uses is installed at its version, without a known vulnerability.
 
 - Owner: trame
-- Applies the family: [The packages a shipment uses are safe](../libs/judgment/releases/0.6.1/docs/obligations.md#Safe)
+- Applies the family: [The packages a shipment uses are safe](../libs/judgment/releases/0.6.2/docs/obligations.md#Safe)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - In the policies: [How a generation is made](#GenerationMode)
 
@@ -2446,7 +2446,7 @@ A gap it finds is an error of the graph.
 </details>
 
 - Owner: trame
-- Applies the family: [The code a shipment ships is verified](../libs/judgment/releases/0.6.1/docs/obligations.md#Verified)
+- Applies the family: [The code a shipment ships is verified](../libs/judgment/releases/0.6.2/docs/obligations.md#Verified)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - In the policies: [How a generation is made](#GenerationMode), [How a change merges](#MergeMode), [How the repository is set](#SettingsMode)
 
@@ -2459,7 +2459,7 @@ A gap it finds is an error of the graph.
 Every requirement of the goals the reached code serves holds, at any depth.
 
 - Owner: trame
-- Applies the family: [The product a shipment serves holds](../libs/judgment/releases/0.6.1/docs/obligations.md#Served)
+- Applies the family: [The product a shipment serves holds](../libs/judgment/releases/0.6.2/docs/obligations.md#Served)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - In the policies: [How a generation is made](#GenerationMode)
 
@@ -2482,7 +2482,7 @@ A gap it finds is an error of the graph.
 </details>
 
 - Owner: trame
-- Applies the family: [What people decided is published](../libs/judgment/releases/0.6.1/docs/obligations.md#Published)
+- Applies the family: [What people decided is published](../libs/judgment/releases/0.6.2/docs/obligations.md#Published)
 - Serves: [A single source of truth](product.md#SingleSource)
 - In the policies: [How a change merges](#MergeMode)
 

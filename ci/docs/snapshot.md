@@ -461,10 +461,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../libs/judgment/releases/0.6.1
+- Its path: ../libs/judgment/releases/0.6.2
 - Serves: A shipment runs elsewhere as it runs here
 
 ### Trame
@@ -705,7 +705,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: ../.github/workflows/ci-pull-request.yml
@@ -716,7 +716,7 @@ Artefact · `PullRequestWorkflow` · **unknown**
 
 ### The library of writers
 
-Artefact · `TheLibrary` · **held**
+Artefact · `TheLibrary` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -724,7 +724,7 @@ Artefact · `TheLibrary` · **held**
 
 ### The next version
 
-Shipment · `NextVersion` · **held**
+Shipment · `NextVersion` · **unknown**
 
 - Owner: trame
 - Target: version
@@ -734,7 +734,7 @@ Shipment · `NextVersion` · **held**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository

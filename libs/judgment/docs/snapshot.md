@@ -434,6 +434,18 @@ Release · `R0_6_1`
 - Language: shared
 - Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
 
+### Version 0.6.2
+
+Release · `R0_6_2`
+
+- Released by: trame
+- Version: 0.6.2
+- Released on: 2026-12-12
+- What changes: The sketch a family of obligations reads is indexed once: its nodes by reference, its edges by where they leave and arrive
+- Fingerprint: 2561cbe4cd6dbc29
+- Language: shared
+- Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
+
 ## Judgment · Rules
 
 ### As many links as asked
@@ -656,7 +668,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The judgment
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -664,7 +676,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
