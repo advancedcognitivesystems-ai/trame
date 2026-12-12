@@ -5,8 +5,8 @@
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | The operators | 0 | 0 | 2 | 0 |
-| claude | 0 | 0 | 0 | 1 |
-| karim | 1 | 0 | 21 | 179 |
+| claude | 0 | 0 | 0 | 2 |
+| karim | 1 | 0 | 22 | 179 |
 | lea | 0 | 0 | 2 | 17 |
 | trame | 0 | 0 | 3 | 0 |
 
@@ -36,6 +36,7 @@ Nothing to decide or watch.
 
 | Node | Kind | State |
 |---|---|---|
+| [Merging no longer said in the settings](sdlc.md#MergeNoLongerSaid) | Removal | not in force |
 | [D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name](sdlc.md#PullRequestsOnGitHubAmendment) | Amendment | not in force |
 
 <a id="karim"></a>
@@ -56,6 +57,7 @@ Nothing to decide or watch.
 | warning | `adoption-awaited` | Adopts A library offers commands, a project chooses them and The SDLC's tooling is realized once: its owner has not adopted it yet (trame evidence principles.SdlcWithStd adopted --by karim) | [The service's SDLC runs with std's tooling and commands](principles.md#SdlcWithStd) | karim |  |
 | warning | `shipment-awaits` | To ship: The service is unknown | [Into the main branch](sdlc.md#IntoMain) | karim |  |
 | warning | `artifact-not-built` | Not built yet: trame ship builds it | [The program for a laptop](sdlc.md#LocalProgram) | karim |  |
+| warning | `amendment-awaits-approval` | Awaits the approval of karim, who answers for “How a pull request is checked on GitHub” | [Merging no longer said in the settings](sdlc.md#MergeNoLongerSaid) | karim |  |
 | warning | `shipment-awaits` | To ship: The program for a laptop is unknown | [On this machine](sdlc.md#OnThisMachine) | karim |  |
 | warning | `artifact-not-built` | Not built yet: trame ship builds it | [The program for production](sdlc.md#ProductionProgram) | karim |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of karim, who answers for “How a pull request is checked on GitHub” | [D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name](sdlc.md#PullRequestsOnGitHubAmendment) | karim |  |

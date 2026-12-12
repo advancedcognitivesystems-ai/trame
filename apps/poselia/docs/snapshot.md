@@ -927,10 +927,10 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 165
+- Version: 166
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g165
+- Its path: ../../generations/g166
 - Serves: Practise yoga on one's own, guided
 
 ### The questions of the machine
@@ -1492,7 +1492,7 @@ Decision · `PublicEnvironment`
 Decision · `PullRequestsOnGitHub`
 
 - Decided by: ghalaax
-- Value: { on: { pullRequests: main }, job: poselia, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, pullRequest: { review: true, merge: onceItHoldsUnlessDecided }, runner: github-actions }
+- Value: { on: { pullRequests: main }, job: poselia, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, pullRequest: { review: true }, runner: github-actions }
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person
 
 ### What the scenarios of the SDLC write

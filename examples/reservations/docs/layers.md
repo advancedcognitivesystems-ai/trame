@@ -198,46 +198,47 @@ flowchart TB
     n160["The way of this machine<br/><small>Policy</small>"]:::neutral
     n161["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
     n162["How a change merges<br/><small>Policy</small>"]:::neutral
-    n163["On a laptop<br/><small>Check</small>"]:::unknown
-    n164["On staging<br/><small>Check</small>"]:::unknown
-    n165["On this machine<br/><small>Shipment</small>"]:::unknown
-    n166["The operators<br/><small>Role</small>"]:::neutral
-    n167["Our pull requests<br/><small>Function</small>"]:::unknown
-    n168["The service's root account<br/><small>Function</small>"]:::held
-    n169["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
-    n170["The packages are safe<br/><small>Obligation</small>"]:::neutral
-    n171["Prepare the root account<br/><small>Entry point</small>"]:::held
-    n172["Prepare the storage<br/><small>Entry point</small>"]:::held
-    n173["The program for production<br/><small>Artefact</small>"]:::unknown
-    n174["What people decided, published<br/><small>Obligation</small>"]:::neutral
-    n175["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n176["D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name<br/><small>Amendment</small>"]:::neutral
-    n177["Pull requests opened by the library<br/><small>Technical choice</small>"]:::unknown
-    n178["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
-    n179["Relate<br/><small>Entry point</small>"]:::held
-    n180["A release<br/><small>Shipment</small>"]:::unknown
-    n181["The way of a release<br/><small>Policy</small>"]:::neutral
-    n182["The service's SDLC<br/><small>Component</small>"]:::neutral
-    n183["The root account, in the scenarios<br/><small>Technical choice</small>"]:::held
-    n184["The root account, where the service is deployed<br/><small>Technical choice</small>"]:::held
-    n185["The rules hold<br/><small>Obligation</small>"]:::neutral
-    n186["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
-    n187["Secrets where the service is deployed<br/><small>Technical choice</small>"]:::unknown
-    n188["Set an agent's limit<br/><small>Entry point</small>"]:::held
-    n189["The service<br/><small>Artefact</small>"]:::unknown
+    n163["Merging no longer said in the settings<br/><small>Removal</small>"]:::neutral
+    n164["On a laptop<br/><small>Check</small>"]:::unknown
+    n165["On staging<br/><small>Check</small>"]:::unknown
+    n166["On this machine<br/><small>Shipment</small>"]:::unknown
+    n167["The operators<br/><small>Role</small>"]:::neutral
+    n168["Our pull requests<br/><small>Function</small>"]:::unknown
+    n169["The service's root account<br/><small>Function</small>"]:::held
+    n170["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
+    n171["The packages are safe<br/><small>Obligation</small>"]:::neutral
+    n172["Prepare the root account<br/><small>Entry point</small>"]:::held
+    n173["Prepare the storage<br/><small>Entry point</small>"]:::held
+    n174["The program for production<br/><small>Artefact</small>"]:::unknown
+    n175["What people decided, published<br/><small>Obligation</small>"]:::neutral
+    n176["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n177["D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name<br/><small>Amendment</small>"]:::neutral
+    n178["Pull requests opened by the library<br/><small>Technical choice</small>"]:::unknown
+    n179["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n180["Relate<br/><small>Entry point</small>"]:::held
+    n181["A release<br/><small>Shipment</small>"]:::unknown
+    n182["The way of a release<br/><small>Policy</small>"]:::neutral
+    n183["The service's SDLC<br/><small>Component</small>"]:::neutral
+    n184["The root account, in the scenarios<br/><small>Technical choice</small>"]:::held
+    n185["The root account, where the service is deployed<br/><small>Technical choice</small>"]:::held
+    n186["The rules hold<br/><small>Obligation</small>"]:::neutral
+    n187["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n188["Secrets where the service is deployed<br/><small>Technical choice</small>"]:::unknown
+    n189["Set an agent's limit<br/><small>Entry point</small>"]:::held
+    n190["The service<br/><small>Artefact</small>"]:::unknown
   end
   subgraph standards["Reservations · Standards"]
-    n190["API of the payment provider<br/><small>Standard</small>"]:::neutral
-    n191["Paths of entry points<br/><small>Standard</small>"]:::neutral
+    n191["API of the payment provider<br/><small>Standard</small>"]:::neutral
+    n192["Paths of entry points<br/><small>Standard</small>"]:::neutral
   end
   subgraph support["Support requests"]
-    n192["Ultra period requested by support<br/><small>Amendment</small>"]:::neutral
+    n193["Ultra period requested by support<br/><small>Amendment</small>"]:::neutral
   end
   subgraph taken["Reservations · What it takes"]
-    n193["Browser<br/><small>Environment</small>"]:::neutral
-    n194["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::unknown
-    n195["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n196["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+    n194["Browser<br/><small>Environment</small>"]:::neutral
+    n195["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::unknown
+    n196["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n197["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   n0 -->|Serves| n32
   n1 -->|Serves| n32
@@ -349,7 +350,7 @@ flowchart TB
   n62 -->|In| n72
   n63 -->|Implements| n24
   n63 -->|Depends on| n75
-  n63 -->|Depends on| n190
+  n63 -->|Depends on| n191
   n63 -->|Depends on| n105
   n64 -->|Chooses| n69
   n64 -->|In| n92
@@ -362,7 +363,7 @@ flowchart TB
   n67 -->|In| n66
   n69 -->|Implements| n22
   n69 -->|Depends on| n23
-  n69 -->|Depends on| n191
+  n69 -->|Depends on| n192
   n69 -->|Depends on| n79
   n69 -->|Depends on| n105
   n70 -->|Depends on| n84
@@ -431,9 +432,9 @@ flowchart TB
   n113 -->|Members| n112
   n113 -->|Serves| n32
   n114 -->|Serves| n32
+  n114 -->|Applied by| n185
+  n114 -->|Applied by| n188
   n114 -->|Applied by| n184
-  n114 -->|Applied by| n187
-  n114 -->|Applied by| n183
   n114 -->|Applied by| n51
   n115 -->|Serves| n32
   n115 -->|Applied by| n95
@@ -460,7 +461,7 @@ flowchart TB
   n120 -->|Applied by| n80
   n121 -->|Serves| n32
   n121 -->|Applied by| n150
-  n121 -->|Applied by| n177
+  n121 -->|Applied by| n178
   n122 -->|Serves| n32
   n122 -->|Applied by| n63
   n123 -->|Serves| n32
@@ -485,12 +486,12 @@ flowchart TB
   n132 -->|Serves| n32
   n132 -->|Depends on| n27
   n133 -->|Depends on| n134
-  n135 -->|Verifies| n171
-  n135 -->|Verifies| n168
+  n135 -->|Verifies| n172
+  n135 -->|Verifies| n169
   n135 -->|Verifies| n11
   n135 -->|Verifies| n9
   n135 -->|In| n92
-  n135 -->|Depends on| n171
+  n135 -->|Depends on| n172
   n135 -->|Depends on| n153
   n135 -->|Depends on| n144
   n135 -->|Depends on| n141
@@ -517,14 +518,14 @@ flowchart TB
   n137 -->|Verifies| n132
   n137 -->|Verifies| n126
   n137 -->|Verifies| n128
-  n137 -->|Verifies| n179
-  n137 -->|Verifies| n188
+  n137 -->|Verifies| n180
+  n137 -->|Verifies| n189
   n137 -->|Verifies| n133
   n137 -->|In| n92
   n137 -->|Depends on| n17
   n137 -->|Depends on| n16
   n137 -->|Depends on| n155
-  n137 -->|Depends on| n179
+  n137 -->|Depends on| n180
   n137 -->|Depends on| n5
   n137 -->|Depends on| n6
   n137 -->|Depends on| n15
@@ -533,7 +534,7 @@ flowchart TB
   n137 -->|Depends on| n131
   n137 -->|Depends on| n132
   n137 -->|Depends on| n126
-  n137 -->|Depends on| n188
+  n137 -->|Depends on| n189
   n137 -->|Depends on| n142
   n137 -->|Depends on| n103
   n137 -->|Depends on| n49
@@ -587,9 +588,9 @@ flowchart TB
   n145 -->|Depends on| n141
   n145 -->|Depends on| n101
   n145 -->|Depends on| n107
-  n146 -->|Verifies| n172
+  n146 -->|Verifies| n173
   n146 -->|In| n92
-  n146 -->|Depends on| n172
+  n146 -->|Depends on| n173
   n146 -->|Depends on| n49
   n146 -->|Depends on| n48
   n146 -->|Depends on| n110
@@ -600,92 +601,93 @@ flowchart TB
   n152 -->|Serves| n32
   n154 -->|Serves| n32
   n155 -->|Serves| n32
-  n155 -->|Part of| n182
+  n155 -->|Part of| n183
   n155 -->|Depends on| n4
   n155 -->|Depends on| n102
-  n157 -->|Ships| n189
+  n157 -->|Ships| n190
   n157 -->|Follows the policy| n162
   n158 -->|Serves| n32
   n159 -->|Produced by| n28
   n159 -->|Assembled for| n66
   n160 -->|Its obligations| n149
-  n160 -->|Its obligations| n185
+  n160 -->|Its obligations| n186
   n160 -->|Its obligations| n158
   n161 -->|Serves| n32
-  n161 -->|Applied by| n169
-  n162 -->|Its obligations| n174
-  n163 -->|Checks| n159
-  n163 -->|Signed by| n166
-  n163 -->|Verifies| n60
-  n164 -->|Checks| n173
-  n164 -->|Signed by| n166
-  n164 -->|Verifies| n69
-  n164 -->|Verifies| n71
-  n164 -->|Verifies| n63
-  n164 -->|Verifies| n91
-  n165 -->|Ships| n159
-  n165 -->|Deployed by| n172
-  n165 -->|Deployed by| n171
-  n165 -->|Programs assembled for| n66
-  n165 -->|Follows the policy| n160
-  n167 -->|Serves| n32
-  n167 -->|Depends on| n156
+  n161 -->|Applied by| n170
+  n162 -->|Its obligations| n175
+  n163 -->|Removes (not in force)| n176
+  n164 -->|Checks| n159
+  n164 -->|Signed by| n167
+  n164 -->|Verifies| n60
+  n165 -->|Checks| n174
+  n165 -->|Signed by| n167
+  n165 -->|Verifies| n69
+  n165 -->|Verifies| n71
+  n165 -->|Verifies| n63
+  n165 -->|Verifies| n91
+  n166 -->|Ships| n159
+  n166 -->|Deployed by| n173
+  n166 -->|Deployed by| n172
+  n166 -->|Programs assembled for| n66
+  n166 -->|Follows the policy| n160
   n168 -->|Serves| n32
-  n168 -->|Depends on| n153
-  n169 -->|In| n66
-  n170 -->|Serves| n32
+  n168 -->|Depends on| n156
+  n169 -->|Serves| n32
+  n169 -->|Depends on| n153
+  n170 -->|In| n66
   n171 -->|Serves| n32
-  n171 -->|Part of| n182
-  n171 -->|Depends on| n153
-  n171 -->|Depends on| n104
   n172 -->|Serves| n32
-  n172 -->|Part of| n182
-  n172 -->|Depends on| n49
-  n172 -->|Depends on| n48
-  n172 -->|Depends on| n46
-  n172 -->|Depends on| n105
-  n173 -->|Produced by| n28
-  n174 -->|Serves| n32
-  n176 -->|Amends (not in force)| n175
-  n177 -->|Chooses| n167
-  n177 -->|In| n66
-  n178 -->|Runs elsewhere| n157
-  n178 -->|Its writer's settings| n175
-  n179 -->|Serves| n32
-  n179 -->|Part of| n182
-  n179 -->|Depends on| n109
-  n180 -->|Ships| n173
-  n180 -->|Ships| n159
-  n180 -->|Programs assembled for| n72
-  n180 -->|Follows the policy| n181
-  n181 -->|Its obligations| n149
-  n181 -->|Its obligations| n154
-  n181 -->|Its obligations| n151
-  n181 -->|Its obligations| n152
-  n181 -->|Its obligations| n185
-  n181 -->|Its obligations| n170
-  n181 -->|Its obligations| n158
-  n181 -->|Its obligations| n148
-  n182 -->|Deployed in| n66
-  n183 -->|Chooses| n168
-  n183 -->|In| n92
-  n184 -->|Chooses| n168
-  n184 -->|In| n66
-  n184 -->|In| n72
-  n185 -->|Serves| n32
-  n186 -->|Ships| n178
-  n187 -->|In| n66
-  n187 -->|In| n72
-  n188 -->|Serves| n32
-  n188 -->|Part of| n182
-  n188 -->|Depends on| n46
-  n188 -->|Depends on| n104
-  n192 -->|Amends| n33
-  n194 -->|In| n66
-  n195 -->|In| n193
-  n196 -->|Serves| n32
-  n196 -->|Applied by| n194
-  n196 -->|Applied by| n195
+  n172 -->|Part of| n183
+  n172 -->|Depends on| n153
+  n172 -->|Depends on| n104
+  n173 -->|Serves| n32
+  n173 -->|Part of| n183
+  n173 -->|Depends on| n49
+  n173 -->|Depends on| n48
+  n173 -->|Depends on| n46
+  n173 -->|Depends on| n105
+  n174 -->|Produced by| n28
+  n175 -->|Serves| n32
+  n177 -->|Amends (not in force)| n176
+  n178 -->|Chooses| n168
+  n178 -->|In| n66
+  n179 -->|Runs elsewhere| n157
+  n179 -->|Its writer's settings| n176
+  n180 -->|Serves| n32
+  n180 -->|Part of| n183
+  n180 -->|Depends on| n109
+  n181 -->|Ships| n174
+  n181 -->|Ships| n159
+  n181 -->|Programs assembled for| n72
+  n181 -->|Follows the policy| n182
+  n182 -->|Its obligations| n149
+  n182 -->|Its obligations| n154
+  n182 -->|Its obligations| n151
+  n182 -->|Its obligations| n152
+  n182 -->|Its obligations| n186
+  n182 -->|Its obligations| n171
+  n182 -->|Its obligations| n158
+  n182 -->|Its obligations| n148
+  n183 -->|Deployed in| n66
+  n184 -->|Chooses| n169
+  n184 -->|In| n92
+  n185 -->|Chooses| n169
+  n185 -->|In| n66
+  n185 -->|In| n72
+  n186 -->|Serves| n32
+  n187 -->|Ships| n179
+  n188 -->|In| n66
+  n188 -->|In| n72
+  n189 -->|Serves| n32
+  n189 -->|Part of| n183
+  n189 -->|Depends on| n46
+  n189 -->|Depends on| n104
+  n193 -->|Amends| n33
+  n195 -->|In| n66
+  n196 -->|In| n194
+  n197 -->|Serves| n32
+  n197 -->|Applied by| n195
+  n197 -->|Applied by| n196
   n7 -.->|Depends on| n131
   n7 -.->|Depends on| n132
   n7 -.->|Depends on| n126
@@ -697,16 +699,17 @@ flowchart TB
   n49 -.->|Depends on| n47
   n49 -.->|Depends on| n39
   n49 -.->|Depends on| n50
-  n41 -.-|Overlaps| n192
+  n41 -.-|Overlaps| n193
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
   classDef unknown fill:#e9edf0,stroke:#65707c,color:#17202a
   classDef neutral fill:#ffffff,stroke:#5a6672,color:#17202a
-  style n40,n41,n42,n100,n176,n192 stroke-dasharray:4 3
+  style n40,n41,n42,n100,n163,n177,n193 stroke-dasharray:4 3
   style n40 opacity:0.5
   style n100 opacity:0.5
-  style n176 opacity:0.5
+  style n163 opacity:0.5
+  style n177 opacity:0.5
 ```
 
 *Each rank is one edge further from a goal than the rank above it. The nodes connected to no goal are at the very bottom.*

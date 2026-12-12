@@ -49,9 +49,9 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Open the page](sdlc.md#OpenThePage) | `src/code/open-the-page.ts:17` | a truth | `!(await none(selectors.play))` | [Headless browser](../.trame/std/docs/tooling.md#HeadlessBrowser), [Languages offered](content.md#Languages) | both ways |
 | [Open the page](sdlc.md#OpenThePage) | `src/code/open-the-page.ts:21` | a truth | `await none(selectors.player)` | [Headless browser](../.trame/std/docs/tooling.md#HeadlessBrowser), [Languages offered](content.md#Languages) | both ways |
 | [Open the page](sdlc.md#OpenThePage) | `src/code/open-the-page.ts:22` | a truth | `await none(selectors.landmarks)` | [Headless browser](../.trame/std/docs/tooling.md#HeadlessBrowser), [Languages offered](content.md#Languages) | both ways |
-| [Read the public environment](sdlc.md#ReadThePublicEnvironment) | `src/sdlc.ts:333` | a truth | `differs.length` | [A repository on GitHub](../.trame/std/docs/repository.md#RepositoryApi), [Poselia's repository](sdlc.md#PoseliaRepository) | both ways |
-| [Set the public environment](sdlc.md#SetThePublicEnvironment) | `src/sdlc.ts:354` | a presence | `failed !== undefined` | [A repository on GitHub](../.trame/std/docs/repository.md#RepositoryApi), [Poselia's repository](sdlc.md#PoseliaRepository) | both ways |
-| [Set the public environment](sdlc.md#SetThePublicEnvironment) | `src/sdlc.ts:356` | a truth | `differs.length` | [A repository on GitHub](../.trame/std/docs/repository.md#RepositoryApi), [Poselia's repository](sdlc.md#PoseliaRepository) | both ways |
+| [Read the public environment](sdlc.md#ReadThePublicEnvironment) | `src/sdlc.ts:334` | a truth | `differs.length` | [A repository on GitHub](../.trame/std/docs/repository.md#RepositoryApi), [Poselia's repository](sdlc.md#PoseliaRepository) | not measured |
+| [Set the public environment](sdlc.md#SetThePublicEnvironment) | `src/sdlc.ts:355` | a presence | `failed !== undefined` | [A repository on GitHub](../.trame/std/docs/repository.md#RepositoryApi), [Poselia's repository](sdlc.md#PoseliaRepository) | not measured |
+| [Set the public environment](sdlc.md#SetThePublicEnvironment) | `src/sdlc.ts:357` | a truth | `differs.length` | [A repository on GitHub](../.trame/std/docs/repository.md#RepositoryApi), [Poselia's repository](sdlc.md#PoseliaRepository) | not measured |
 | [A breath within its bounds](settings.md#BreathWithinBounds) | `src/settings.ts:69` | a truth | `within(p.inhale, b.least) && within(p.holdTop, b.none) && within(p.exhale, b.least)` | [Bounds of a breath](settings.md#BreathBounds) | both ways |
 | [A breath measured by tapping](settings.md#MeasuredBreath) | `src/settings.ts:133` | a threshold | `counts.count(taps) < tapping.least` | [Tapping](settings.md#Tapping) | both ways |
 | [The voice the person chose](settings.md#VoiceChoice) | `src/settings.ts:225` | a truth | `on(parts.voice)` | [What the practice says and rings](settings.md#VoiceParts), [Preferences](../.trame/std/docs/platform.md#PreferencesStore) | both ways |
@@ -130,7 +130,7 @@ What a port answers alone, or a failure caught
 | [Show the home page](app.md#ShowHome) | 2 | 0 |
 | [Play a practice](practice.md#PlayPractice) | 4 | 1 |
 | [Open the page](sdlc.md#OpenThePage) | 1 | 1 |
-| [Place the page](sdlc.md#PlaceThePage) | 1 | 1 |
+| [Place the page](sdlc.md#PlaceThePage) | 1 | 0 |
 | [The person's breath](settings.md#PersonBreath) | 1 | 1 |
 
 <a id="internal"></a>
