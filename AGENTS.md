@@ -516,10 +516,12 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   that answer together are an extension point's add-ons (Trame's `OriginSources`: each origin of a package its source).
 - **Every branch is classed** (g155, ADR `EveryBranchClassed`). Every body owes the check `branches` (TypeScript answers
   it by the engine's analysis, std 0.45.0): each if, conditional expression, switch, logical operator outside a condition
-  and catch of an entry point, a function, an implementation or a rule (`BranchesOfCode`) is read with what its
-  condition reads of the body's parameters, and classed by what the graph passes under each (`WhatADependencyGives`: a
-  decision is decided, a port's answer is an answer, a value read of a port that does nothing to the world is a
-  setting), in this order: **word** (a decided value compared with a word: a strategy hidden in the body, refused as
+  and catch of an entry point, a function, an implementation, a rule or a syntax element (`BranchesOfCode`; syntax
+  elements since g167) is read with what its condition reads of the body's parameters, and classed by what the graph
+  passes under each (`WhatADependencyGives`: a decision is decided, a port's answer is an answer, a value read of a port
+  that does nothing to the world is a setting; what the body receives when it runs is data, but a writer's settings,
+  the argument the engine gives a writer after the plan, are the artefact's decision: decided, since g167), in this
+  order: **word** (a decided value compared with a word: a strategy hidden in the body, refused as
   `strategy-hidden`, `BranchesRefused`), **rule** (a decided value against data: `fee > cap`), **data** (what the body
   receives, or a port answers with it), **decided** (a flag or a threshold alone), **answer** (what a port answers
   alone, a failure caught), **own workings** (nothing the graph passes). The view `switches` (`docs/switches.md`)
@@ -551,7 +553,8 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   `switches` says how the scenarios ran each branch; a code node's card, how many of its branches run both ways. Since
   g164 a rule's cases are measured too (ADR `RulesCasesMeasured`): its acceptance criteria and the examples of a rule
   that constrains another are played inside the measure (the graph's `measured`, never kept: they run at every build),
-  and a rule they play is judged as code a scenario verifies. A scenario may decide a value for itself (ADR
+  and a rule they play is judged as code a scenario verifies; since g167 a syntax element's examples are its cases the
+  same way. A scenario may decide a value for itself (ADR
   `ScenariosDecideForThemselves`): `given: [decides(MarksWhen, { still: false, moving: false })]` (`decides` from
   `#trame/kinds/scenario`, typed as the decision's value) wires it so in its run only, whatever depends on it receiving
   that value, to play the way a decided flag or threshold is not set to; a decision given that nothing it runs reads is

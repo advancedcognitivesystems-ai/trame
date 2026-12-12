@@ -1,6 +1,6 @@
-diff -ru /tmp/zB5POM/reference/reservations/docs/sdlc.md /tmp/zB5POM/candidate/reservations/docs/sdlc.md
---- /tmp/zB5POM/reference/reservations/docs/sdlc.md	2026-12-12 09:57:43.310044175 +0100
-+++ /tmp/zB5POM/candidate/reservations/docs/sdlc.md	2026-12-12 09:58:53.152673320 +0100
+diff -ru /tmp/hiZccM/reference/reservations/docs/sdlc.md /tmp/hiZccM/candidate/reservations/docs/sdlc.md
+--- /tmp/hiZccM/reference/reservations/docs/sdlc.md	2026-12-12 10:27:21.170298401 +0100
++++ /tmp/hiZccM/candidate/reservations/docs/sdlc.md	2026-12-12 10:33:32.286986521 +0100
 @@ -84,6 +84,35 @@
  | artefacts | { days: 30 } |
  | pullRequest | { review: true, merge: onceItHoldsUnlessDecided } |
@@ -37,9 +37,9 @@ diff -ru /tmp/zB5POM/reference/reservations/docs/sdlc.md /tmp/zB5POM/candidate/r
  - Decided by: karim
  - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person
  - Part removed by (not in force): [Merging no longer said in the settings](#MergeNoLongerSaid)
-diff -ru /tmp/zB5POM/reference/trame/docs/index.md /tmp/zB5POM/candidate/trame/docs/index.md
---- /tmp/zB5POM/reference/trame/docs/index.md	2026-12-12 09:58:16.137571297 +0100
-+++ /tmp/zB5POM/candidate/trame/docs/index.md	2026-12-12 10:04:28.233385928 +0100
+diff -ru /tmp/hiZccM/reference/trame/docs/index.md /tmp/hiZccM/candidate/trame/docs/index.md
+--- /tmp/hiZccM/reference/trame/docs/index.md	2026-12-12 10:33:16.349911222 +0100
++++ /tmp/hiZccM/candidate/trame/docs/index.md	2026-12-12 10:34:05.292874815 +0100
 @@ -55,7 +55,7 @@
  
  | Severity | Code | What | Where | Owner | Consequence |
@@ -49,9 +49,9 @@ diff -ru /tmp/zB5POM/reference/trame/docs/index.md /tmp/zB5POM/candidate/trame/d
  | warning | `adoption-awaited` | Adopts The page is assembled and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence browser.OurPageAssembled adopted --by trame) | [Trame's page, assembled](browser.md#OurPageAssembled) | trame |  |
  | warning | `adoption-awaited` | Adopts The documents' choices, taken whole and The documents speak the views' language: its owner has not adopted it yet (trame evidence documents.PunctuationOfTheLanguage adopted --by trame) | [The punctuation is the language's](documents.md#PunctuationOfTheLanguage) | trame |  |
  | warning | `package-unaudited` | No report yet: trame audit asks the registry | [Grammar of Bash](packages.md#BashGrammar) | trame |  |
-diff -ru /tmp/zB5POM/reference/trame/docs/owners.md /tmp/zB5POM/candidate/trame/docs/owners.md
---- /tmp/zB5POM/reference/trame/docs/owners.md	2026-12-12 09:58:16.137571297 +0100
-+++ /tmp/zB5POM/candidate/trame/docs/owners.md	2026-12-12 10:04:28.233385928 +0100
+diff -ru /tmp/hiZccM/reference/trame/docs/owners.md /tmp/hiZccM/candidate/trame/docs/owners.md
+--- /tmp/hiZccM/reference/trame/docs/owners.md	2026-12-12 10:33:16.349911222 +0100
++++ /tmp/hiZccM/candidate/trame/docs/owners.md	2026-12-12 10:34:05.292874815 +0100
 @@ -53,7 +53,7 @@
  
  | Severity | Code | What | Where | Owner | Consequence |
@@ -61,9 +61,9 @@ diff -ru /tmp/zB5POM/reference/trame/docs/owners.md /tmp/zB5POM/candidate/trame/
  | warning | `adoption-awaited` | Adopts The page is assembled and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence browser.OurPageAssembled adopted --by trame) | [Trame's page, assembled](browser.md#OurPageAssembled) | trame |  |
  | warning | `adoption-awaited` | Adopts The documents' choices, taken whole and The documents speak the views' language: its owner has not adopted it yet (trame evidence documents.PunctuationOfTheLanguage adopted --by trame) | [The punctuation is the language's](documents.md#PunctuationOfTheLanguage) | trame |  |
  | warning | `package-unaudited` | No report yet: trame audit asks the registry | [Grammar of Bash](packages.md#BashGrammar) | trame |  |
-diff -ru /tmp/zB5POM/reference/trame/docs/sdlc.md /tmp/zB5POM/candidate/trame/docs/sdlc.md
---- /tmp/zB5POM/reference/trame/docs/sdlc.md	2026-12-12 09:58:16.137571297 +0100
-+++ /tmp/zB5POM/candidate/trame/docs/sdlc.md	2026-12-12 10:04:28.233385928 +0100
+diff -ru /tmp/hiZccM/reference/trame/docs/sdlc.md /tmp/hiZccM/candidate/trame/docs/sdlc.md
+--- /tmp/hiZccM/reference/trame/docs/sdlc.md	2026-12-12 10:33:16.349911222 +0100
++++ /tmp/hiZccM/candidate/trame/docs/sdlc.md	2026-12-12 10:34:05.292874815 +0100
 @@ -189,6 +189,35 @@
  | runner | github-actions |
  | pullRequest | { review: false } |
@@ -136,9 +136,9 @@ diff -ru /tmp/zB5POM/reference/trame/docs/sdlc.md /tmp/zB5POM/candidate/trame/do
  - Decided by: trame
  - Rejected: On a schedule, the site would show main as it was hours before; The site kept as an artefact for days, GitHub serves it once deployed: the artefact is only how it reaches Pages
  - Amended by (not in force): [C7: libs/access is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment), [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2)
-diff -ru /tmp/zB5POM/reference/trame/docs/switches.md /tmp/zB5POM/candidate/trame/docs/switches.md
---- /tmp/zB5POM/reference/trame/docs/switches.md	2026-12-12 09:58:16.137571297 +0100
-+++ /tmp/zB5POM/candidate/trame/docs/switches.md	2026-12-12 10:04:28.233385928 +0100
+diff -ru /tmp/hiZccM/reference/trame/docs/switches.md /tmp/hiZccM/candidate/trame/docs/switches.md
+--- /tmp/hiZccM/reference/trame/docs/switches.md	2026-12-12 10:33:16.349911222 +0100
++++ /tmp/hiZccM/candidate/trame/docs/switches.md	2026-12-12 10:34:05.292874815 +0100
 @@ -2,16 +2,16 @@
  
  *Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 30 October 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
@@ -182,9 +182,9 @@ diff -ru /tmp/zB5POM/reference/trame/docs/switches.md /tmp/zB5POM/candidate/tram
  | [Syntax reader](syntax.md#SyntaxReader) | 11 | 0 |
 +| [Text](terraform.md#HclString) | 6 | 0 |
  | [Checks of a Terraform module](terraform.md#TerraformChecks) | 7 | 0 |
-diff -ru /tmp/zB5POM/reference/trame/graph.json /tmp/zB5POM/candidate/trame/graph.json
---- /tmp/zB5POM/reference/trame/graph.json	2026-12-12 09:58:16.138930591 +0100
-+++ /tmp/zB5POM/candidate/trame/graph.json	2026-12-12 10:04:28.235053797 +0100
+diff -ru /tmp/hiZccM/reference/trame/graph.json /tmp/hiZccM/candidate/trame/graph.json
+--- /tmp/hiZccM/reference/trame/graph.json	2026-12-12 10:33:16.353773062 +0100
++++ /tmp/hiZccM/candidate/trame/graph.json	2026-12-12 10:34:05.294220565 +0100
 @@ -34952,7 +34952,7 @@
      {
        "severity": "warning",
@@ -195,9 +195,9 @@ diff -ru /tmp/zB5POM/reference/trame/graph.json /tmp/zB5POM/candidate/trame/grap
    ]
  }
 \ No newline at end of file
-diff -ru /tmp/zB5POM/reference/trame/terminal.txt /tmp/zB5POM/candidate/trame/terminal.txt
---- /tmp/zB5POM/reference/trame/terminal.txt	2026-12-12 09:58:16.139363347 +0100
-+++ /tmp/zB5POM/candidate/trame/terminal.txt	2026-12-12 10:04:28.235574128 +0100
+diff -ru /tmp/hiZccM/reference/trame/terminal.txt /tmp/hiZccM/candidate/trame/terminal.txt
+--- /tmp/hiZccM/reference/trame/terminal.txt	2026-12-12 10:33:16.354250066 +0100
++++ /tmp/hiZccM/candidate/trame/terminal.txt	2026-12-12 10:34:05.294745692 +0100
 @@ -408,7 +408,7 @@
    TypeScriptWriter                   held
  

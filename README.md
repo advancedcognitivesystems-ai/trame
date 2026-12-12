@@ -40,7 +40,9 @@ measured too (g156; V8's own count of each block, through Node.js's inspector, s
 `trame coverage`, in a process of its own (V8 counting slows all the code it runs), and kept as evidence every build
 reads; a rule, a data branch or a decided flag whose way no scenario takes is warned (`branch-untested`). Since g164 a
 rule's acceptance criteria are measured as its cases, and a scenario may decide a value for itself, in its run only, to
-play the way a decided flag is not set to. A node that depends on a realization rather than its port, or a choice without its architecture decision, is an
+play the way a decided flag is not set to. Since g167 a syntax element is code too: its branches are classed, its
+examples are its cases, and a writer's settings (the decision of the artefact it writes) are decided, so a word of them
+compared in a writer is refused. A node that depends on a realization rather than its port, or a choice without its architecture decision, is an
 error too (ADR "Every branch is classed by what decides it"; AGENTS.md, section 5e, says how to write such code).
 
 ## Where to read the graph
