@@ -5,7 +5,7 @@ import { obligation } from "#trame/kinds/obligation"
 import { policy } from "#trame/kinds/policy"
 import { shipment } from "#trame/kinds/shipment"
 import { decision } from "#trame/kinds/decision"
-import { Safe } from "#judgment/obligations"
+import { Safe, Published, StatementsAndRecords } from "#judgment/obligations"
 import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { AskedOnce } from "./product"
 import { binding } from "#trame/kinds/binding"
@@ -13,6 +13,7 @@ import { adr } from "#trame/kinds/adr"
 import { Strategy } from "#std/patterns"
 import { MergedUnlessDecided } from "#std/repository"
 import { Local } from "./taken"
+import { Severity } from "#trame/kernel"
 
 // How a version of the library becomes available (C1): through its own graph. Its questions are offered, never chosen
 // here: a project that chooses one proves it, with a check that names trame doctor. What a version proves is the
@@ -31,10 +32,20 @@ export const TheLibrary = artifact({ owner: "trame", path: "src", version: true 
 export const PackagesSafe = obligation({ owner: "trame", applies: Safe, serves: [AskedOnce] })
 
 /**
+ * What it states, published
+ * What the library states and records is published in trame.lock before a version: its goals and ADRs, the statements of
+ * its requirements and decisions, what it cites; its words, the data of its scenarios, the values of its decisions and
+ * the bodies of its rules change with each version, held by what verifies them (judgment 0.6.1).
+ */
+export const StatementsPublished = obligation({
+  owner: "trame", applies: Published, params: { parts: StatementsAndRecords }, gaps: Severity.error, serves: [AskedOnce],
+})
+
+/**
  * How a version is made
  * The way the library releases a version: its packages safe; and the foundations, as always.
  */
-export const VersionMode = policy({ owner: "trame", obligations: [PackagesSafe] })
+export const VersionMode = policy({ owner: "trame", obligations: [PackagesSafe, StatementsPublished] })
 
 /**
  * The next version

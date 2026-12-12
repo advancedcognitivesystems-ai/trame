@@ -44,13 +44,13 @@ import { DocumentMarkup } from "#documents/markup"
 import { AttributeSelector } from "#documents/html"
 import { Language, ScenarioMessages } from "./messages"
 import { PageApp, ShowGraph, ExplorerFigures, BrowserWindow, BrowserMemory, BrowserFeed, BrowserAmendments, BrowserEvidence, BrowserDecompression } from "#documents/browser"
-import { Verified, Served, Applied, Checked, Ruled, Safe, Identified } from "#judgment/obligations"
+import { Verified, Served, Applied, Checked, Ruled, Safe, Identified, Published, StatementsAndRecords } from "#judgment/obligations"
 import { TrameCli, Local, Session, Process, ProcessLog } from "./architecture"
 import { ProgramNames } from "./typescript"
 import { TestKinds, Advance, Doctor } from "./commands"
 import { DiskReading, DiskWriting, DiskTrees, NodeProcess, NodePrograms, NodeTerminal, SystemClock, NpmReports, NpmInstall, RunsOnDisk } from "./platform"
 import { NodeHttpServing } from "#std/running"
-import { ExecutableSpecification } from "./product"
+import { ExecutableSpecification, SingleSource } from "./product"
 import { TheOperators } from "#std/access"
 import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { RepositoryApi, RepositoryKept, RepositoryCompared, GitHubCliRepository, RepositoryInMemory } from "#std/repository"
@@ -440,11 +440,22 @@ export const NextGeneration = shipment({
 export const TheEngine = artifact({ owner: "trame", path: "src", version: true })
 
 /**
- * How a change merges
- * The way Trame takes a change into its main branch: the code it brings verified (a gap is an error), the rules held;
- * and the foundations, as always. What the candidate of a generation proves besides is the advance's business.
+ * What it states, published
+ * What the engine states and records is published in trame.lock before it merges into main: its goals and ADRs, the statements of
+ * its requirements and decisions, what it cites; its words, the data of its scenarios, the values of its decisions and
+ * the bodies of its rules change with each version, held by what verifies them (judgment 0.6.1).
  */
-export const MergeMode = policy({ owner: "trame", obligations: [EngineVerified, ArchitectureRuled] })
+export const StatementsPublished = obligation({
+  owner: "trame", applies: Published, params: { parts: StatementsAndRecords }, gaps: Severity.error, serves: [SingleSource],
+})
+
+/**
+ * How a change merges
+ * The way Trame takes a change into its main branch: the code it brings verified (a gap is an error), the rules held,
+ * what it states published; and the foundations, as always. What the candidate of a generation proves besides is the
+ * advance's business.
+ */
+export const MergeMode = policy({ owner: "trame", obligations: [EngineVerified, ArchitectureRuled, StatementsPublished] })
 
 /**
  * Into the main branch

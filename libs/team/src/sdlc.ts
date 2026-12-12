@@ -10,6 +10,10 @@ import { Strategy } from "#std/patterns"
 import { MergedUnlessDecided } from "#std/repository"
 import { Local } from "./taken"
 import { DeclaredOnce } from "./product"
+import { Published, StatementsAndRecords } from "#judgment/obligations"
+import { obligation } from "#trame/kinds/obligation"
+import { policy } from "#trame/kinds/policy"
+import { Severity } from "#trame/kernel"
 
 // How a version of the library becomes available (C1): through its own graph. The library holds no code: what a
 // version must prove is the foundations (no literal, no value nobody decided, no error of the graph: each actor
@@ -22,11 +26,27 @@ import { DeclaredOnce } from "./product"
 export const TheLibrary = artifact({ owner: "trame", path: "src", version: true })
 
 /**
+ * What it states, published
+ * What the library states and records is published in trame.lock before a version: its goals and ADRs, the statements of
+ * its requirements and decisions, what it cites; its words, the data of its scenarios, the values of its decisions and
+ * the bodies of its rules change with each version, held by what verifies them (judgment 0.6.1).
+ */
+export const StatementsPublished = obligation({
+  owner: "trame", applies: Published, params: { parts: StatementsAndRecords }, gaps: Severity.error, serves: [DeclaredOnce],
+})
+
+/**
+ * How a version is made
+ * The way the library releases a version: what it states published; and the foundations, as always.
+ */
+export const VersionMode = policy({ owner: "trame", obligations: [StatementsPublished] })
+
+/**
  * The next version
  * A version of the people of the repository, for the projects that import it: shipped by trame release, which freezes
  * and publishes it once it holds.
  */
-export const NextVersion = shipment({ owner: "trame", target: "version", ships: [TheLibrary] })
+export const NextVersion = shipment({ owner: "trame", target: "version", ships: [TheLibrary], policy: VersionMode })
 
 /**
  * How a pull request is checked on GitHub

@@ -5,7 +5,7 @@ import { obligation } from "#trame/kinds/obligation"
 import { policy } from "#trame/kinds/policy"
 import { shipment } from "#trame/kinds/shipment"
 import { KindName, Severity } from "#trame/kernel"
-import { Verified, Served, Applied, Ruled, Safe, Identified, Reviewed } from "#judgment/obligations"
+import { Verified, Served, Applied, Ruled, Safe, Identified, Reviewed, Published, StatementsAndRecords } from "#judgment/obligations"
 import { VersionsThatHold } from "./product"
 import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { decision } from "#trame/kinds/decision"
@@ -74,6 +74,16 @@ export const CallersIdentified = obligation({ owner: "trame", applies: Identifie
 export const DataReviewed = obligation({ owner: "trame", applies: Reviewed, gaps: Severity.error, serves: [VersionsThatHold] })
 
 /**
+ * What it states, published
+ * What the standard library states and records is published in trame.lock before a version: its goals and ADRs, the statements of
+ * its requirements and decisions, what it cites; its words, the data of its scenarios, the values of its decisions and
+ * the bodies of its rules change with each version, held by what verifies them (judgment 0.6.1).
+ */
+export const StatementsPublished = obligation({
+  owner: "trame", applies: Published, params: { parts: StatementsAndRecords }, gaps: Severity.error, serves: [VersionsThatHold],
+})
+
+/**
  * How a version is made
  * The way the standard library releases a version: its functions verified (a gap is an error), the requirements of its
  * goals held, its decisions applied, its rules held, its packages safe, its callers identified, its data reviewed; and the
@@ -81,7 +91,7 @@ export const DataReviewed = obligation({ owner: "trame", applies: Reviewed, gaps
  */
 export const VersionMode = policy({
   owner: "trame",
-  obligations: [FunctionsVerified, RequirementsServed, DecisionsApplied, RulesHeld, PackagesSafe, CallersIdentified, DataReviewed],
+  obligations: [FunctionsVerified, RequirementsServed, DecisionsApplied, RulesHeld, PackagesSafe, CallersIdentified, DataReviewed, StatementsPublished],
 })
 
 /**

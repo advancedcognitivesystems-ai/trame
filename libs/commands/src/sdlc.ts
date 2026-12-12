@@ -6,7 +6,7 @@ import { policy } from "#trame/kinds/policy"
 import { shipment } from "#trame/kinds/shipment"
 import { decision } from "#trame/kinds/decision"
 import { KindName, Severity } from "#trame/kernel"
-import { Verified, Served, Applied, Safe, Identified } from "#judgment/obligations"
+import { Verified, Served, Applied, Safe, Identified, Published, StatementsAndRecords } from "#judgment/obligations"
 import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { WrittenOnce } from "./product"
 import { binding } from "#trame/kinds/binding"
@@ -59,11 +59,21 @@ export const PackagesSafe = obligation({ owner: "trame", applies: Safe, serves: 
 export const CallersIdentified = obligation({ owner: "trame", applies: Identified, gaps: Severity.error, serves: [WrittenOnce] })
 
 /**
+ * What it states, published
+ * What the library states and records is published in trame.lock before a version: its goals and ADRs, the statements of
+ * its requirements and decisions, what it cites; its words, the data of its scenarios, the values of its decisions and
+ * the bodies of its rules change with each version, held by what verifies them (judgment 0.6.1).
+ */
+export const StatementsPublished = obligation({
+  owner: "trame", applies: Published, params: { parts: StatementsAndRecords }, gaps: Severity.error, serves: [WrittenOnce],
+})
+
+/**
  * How a version is made
  * The way the library releases a version: its code verified (a gap is an error), the requirements of its goal held, its
  * decisions applied, its packages safe, its callers identified; and the foundations, as always.
  */
-export const VersionMode = policy({ owner: "trame", obligations: [CodeVerified, RequirementsServed, DecisionsApplied, PackagesSafe, CallersIdentified] })
+export const VersionMode = policy({ owner: "trame", obligations: [CodeVerified, RequirementsServed, DecisionsApplied, PackagesSafe, CallersIdentified, StatementsPublished] })
 
 /**
  * The next version
