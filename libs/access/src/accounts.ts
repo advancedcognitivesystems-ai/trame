@@ -85,6 +85,20 @@ export const ScryptParameters = standard({
   },
 })
 
+/**
+ * The cost scrypt hashes with
+ * N, the CPU and memory cost scrypt is given when it hashes a password: OWASP's minimum, 2^17, which a product may raise.
+ * What was hashed keeps its cost, and is checked with it. A scenario may decide a lighter one for itself, in its run only.
+ */
+export const ScryptCost = decision<number>({
+  owner: "trame",
+  value: 131072,
+  rejected: {
+    "Below OWASP's minimum": "a password kept would be cheaper to guess than OWASP's Password Storage Cheat Sheet allows",
+    "The cost fixed with the standard": "a product could not raise it, and every scenario that makes an account hashed for a third of a second: 165 times in a build of Trame, 46 seconds",
+  },
+})
+
 /** A password hashed, and a password checked against what was kept. */
 export interface PasswordHashing {
   hash(password: string): Promise<string>
@@ -100,11 +114,12 @@ export const Passwords = port<PasswordHashing>({ owner: "trame", declaredEffects
 
 /**
  * Scrypt in Node.js
- * Node.js's scrypt with OWASP's parameters, a salt drawn by its random source, the hashes compared in constant time.
+ * Node.js's scrypt with OWASP's parameters at the cost decided, a salt drawn by its random source, the hashes compared
+ * in constant time.
  */
 export const ScryptPasswords = implementation({
   owner: "trame", implements: [Passwords],
-  deps: { scrypt: ScryptParameters, encodings: NodeEncodings },
+  deps: { scrypt: ScryptParameters, cost: ScryptCost, encodings: NodeEncodings },
   body: code.file("./code/scrypt-passwords.ts"),
 })
 

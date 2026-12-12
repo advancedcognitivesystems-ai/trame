@@ -44,3 +44,16 @@ export const R0_3_0 = release({
   language: "shared",
   serves: [CallersKnown],
 })
+
+/**
+ * Version 0.4.0
+ */
+export const R0_4_0 = release({
+  owner: "trame",
+  version: "0.4.0",
+  date: "2026-12-12",
+  what: "The cost scrypt hashes with is decided (ScryptCost, OWASP's minimum), and a scenario may decide a lighter one for itself",
+  fingerprint: "64bb5188f2c4705a",
+  language: "shared",
+  serves: [CallersKnown],
+})

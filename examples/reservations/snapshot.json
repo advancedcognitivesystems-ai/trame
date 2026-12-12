@@ -1934,7 +1934,10 @@
           "says": "messages.AdministrationChecks",
           "refused": "messages.RefusalChecks"
         },
-        "body": "(function)"
+        "body": "(function)",
+        "values": [
+          1024
+        ]
       }
     },
     {
@@ -1990,7 +1993,10 @@
           "says": "messages.RuleChecks",
           "refused": "messages.RefusalChecks"
         },
-        "body": "(function)"
+        "body": "(function)",
+        "values": [
+          1024
+        ]
       }
     },
     {
@@ -2143,7 +2149,10 @@
           "says": "messages.AccessChecks",
           "refusals": "messages.RefusalChecks"
         },
-        "body": "(function)"
+        "body": "(function)",
+        "values": [
+          1024
+        ]
       }
     },
     {

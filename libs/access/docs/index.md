@@ -6,7 +6,7 @@
 
 | Module | Goals | Standards | Vocabularies | Decisions | Architecture decisions | Ports | Releases | Functions | Message catalogs | Implementations | Packages | Technical choices | Environments | Scenarios | Artefacts | Shipments | Obligations | Policies | Entities | Open issues |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [Access · Accounts](accounts.md) | 0 | 2 | 1 | 0 | 1 | 7 | 0 | 4 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 1 |
+| [Access · Accounts](accounts.md) | 0 | 2 | 1 | 1 | 1 | 7 | 0 | 4 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
 | [Access · Admission](admission.md) | 0 | 0 | 0 | 0 | 2 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | [Access · Attributes](attributes.md) | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [Access · Combining](combining.md) | 0 | 1 | 0 | 0 | 1 | 1 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -39,7 +39,7 @@ The libraries the project imports: their nodes take part in the graph, their doc
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: error (src/code/scrypt-passwords.ts:12, never the way at line 12) | [Scrypt in Node.js](accounts.md#ScryptPasswords) | to be assigned |  |
+| warning | `coverage-awaited` | 8 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `port-unrealized` | No realization, in any environment | [A rule that guards a call](admission.md#Guarding) | trame |  |
 | warning | `shipment-awaits` | To ship: The library of access is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of access](sdlc.md#TheLibrary) | trame |  |

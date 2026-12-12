@@ -118,8 +118,6 @@ A Deny wins over any Permit; an error where a Deny could have been the decision 
 
 - Data: 5
 
-The scenarios run 5 of the 5 branches they measure each way.
-
 - Owner: trame
 - Parameters: `xacml` ← [XACML 3.0](#Xacml)
 - Body: inline, in the declaration

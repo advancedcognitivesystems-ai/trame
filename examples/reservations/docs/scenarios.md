@@ -27,7 +27,7 @@ The password the drivers sign up with, a wrong one, and the role an operator gra
 
 ### An agent's limit, in the scenarios
 
-`ScenarioLimit` · `src/scenarios.ts:227` · published
+`ScenarioLimit` · `src/scenarios.ts:228` · published
 
 The most the agent of the scenarios may cancel for a driver, in francs (C7, the end).
 
@@ -42,7 +42,7 @@ The most the agent of the scenarios may cancel for a driver, in francs (C7, the 
 
 ### The scenarios' relations
 
-`ScenarioRelations` · `src/scenarios.ts:210` · published
+`ScenarioRelations` · `src/scenarios.ts:211` · published
 
 A station's manager and a support agent, as they sign up; the links the operators write: the manager's station, and the station of two reservations.
 
@@ -59,7 +59,7 @@ A station's manager and a support agent, as they sign up; the links the operator
 
 ### The root account of the scenarios
 
-`ScenarioRoot` · `src/scenarios.ts:296` · published
+`ScenarioRoot` · `src/scenarios.ts:298` · published
 
 Who an administrator grants a role, who tries to without being one, and the password the root account changes to.
 
@@ -91,7 +91,7 @@ An identifier that no reservation has.
 
 ### Administered through the API
 
-`AdministeredThroughTheApi` · `src/scenarios.ts:307` · status: **held**
+`AdministeredThroughTheApi` · `src/scenarios.ts:309` · status: **held**
 
 Deployed without its secret, the service makes no root account; given it, the root account is made and signs in with it, grants a person a role through the API (a driver cannot, 403), changes its password and signs in with the new one only; deployed again, it is found ready.
 
@@ -110,6 +110,10 @@ Deployed without its secret, the service makes no root account; given it, the ro
 | The root account changes its password through the API, then signs in with the new one only | passed |
 | Deployed again, the root account is found ready | passed |
 
+In its run only, it decides:
+
+- The cost scrypt hashes with: 1024
+
 <details><summary>The code it runs: 25 nodes</summary>
 
 [SQLite in memory](../../../libs/data/docs/records.md#SqliteInMemory), [Commands](../../../libs/judgment/docs/effects.md#Commands), [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables), [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity), [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms), [The caller kept in memory](../../../std/docs/access.md#CallerInMemory), [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql), [Scrypt in Node.js](../../../libs/access/docs/accounts.md#ScryptPasswords), [Tokens drawn by Node.js](../../../libs/access/docs/accounts.md#RandomTokens), [Stopped clock](infra.md#StoppedClock), [The service's sessions](infra.md#OurSessions), [Accounts as records](../../../libs/access/docs/accounts.md#AccountsAsRecords), [The service's root account](sdlc.md#OurRoot), [Secrets in memory](../../../libs/access/docs/accounts.md#SecretsInMemory), [The root account](../../../libs/access/docs/accounts.md#RootAccount), [Prepare the root account](sdlc.md#PrepareRoot), [Sign up](api.md#SignUp), [Sign in](api.md#SignIn), [Grant a role](api.md#GrantByAnAdministrator), [Change one's password](api.md#ChangePassword), [The token a request carries](../../../libs/access/docs/identification.md#BearerToken), [Identified by a session](../../../libs/access/docs/accounts.md#BySession), [An agent's limit, carried](rules.md#LimitOfAnAgent), [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides), [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles)
@@ -122,6 +126,7 @@ Deployed without its secret, the service makes no root account; given it, the ro
 - Effects: asynchronous, network, random, read, time, write
 - Verifies: [Prepare the root account](sdlc.md#PrepareRoot), [The service's root account](sdlc.md#OurRoot), [The root account](../../../libs/access/docs/accounts.md#RootAccount), [Secrets in memory](../../../libs/access/docs/accounts.md#SecretsInMemory), [Grant a role](api.md#GrantByAnAdministrator), [Change one's password](api.md#ChangePassword)
 - In: [Test](infra.md#Test)
+- Decides for itself: [The cost scrypt hashes with](../../../libs/access/docs/accounts.md#ScryptCost)
 
 <a id="ComplianceScenario"></a>
 
@@ -154,7 +159,7 @@ Deployed without its secret, the service makes no root account; given it, the ro
 
 ### What guards a reservation
 
-`GuardedByRules` · `src/scenarios.ts:236` · status: **held**
+`GuardedByRules` · `src/scenarios.ts:237` · status: **held**
 
 The operators relate a manager to their station and two reservations to theirs: the manager reads the one at their station, not the other (403). An agent granted support, their limit set at 25 francs, cancels for a driver a reservation not started yet, never one on an ultra charger nor one that costs more: the rule that denies wins, as deny-overrides says (403).
 
@@ -173,6 +178,10 @@ The operators relate a manager to their station and two reservations to theirs: 
 | The operators' commands refuse a line without what they need: grant, relate, set-limit | passed |
 | A limit set again replaces the one before | passed |
 
+In its run only, it decides:
+
+- The cost scrypt hashes with: 1024
+
 <details><summary>The code it runs: 35 nodes</summary>
 
 [SQLite in memory](../../../libs/data/docs/records.md#SqliteInMemory), [Commands](../../../libs/judgment/docs/effects.md#Commands), [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables), [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity), [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms), [The caller kept in memory](../../../std/docs/access.md#CallerInMemory), [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql), [Scrypt in Node.js](../../../libs/access/docs/accounts.md#ScryptPasswords), [Tokens drawn by Node.js](../../../libs/access/docs/accounts.md#RandomTokens), [Stopped clock](infra.md#StoppedClock), [The service's sessions](infra.md#OurSessions), [Accounts as records](../../../libs/access/docs/accounts.md#AccountsAsRecords), [Sign up](api.md#SignUp), [Sign in](api.md#SignIn), [Grant a role](sdlc.md#GrantRole), [The service's relations follow its model](rules.md#OurModel), [Relations checked here](../../../libs/access/docs/relations.md#RelationsHere), [Relate](sdlc.md#Relate), [The token a request carries](../../../libs/access/docs/identification.md#BearerToken), [Identified by a session](../../../libs/access/docs/accounts.md#BySession), [An agent's limit, carried](rules.md#LimitOfAnAgent), [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides), [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles), [Reservations as records](infra.md#ReservationRecords), [End of free cancellation](api.md#FreeCancellationEnd), [Read a reservation at one's station](api.md#ReadStationReservation), [Cancellations as records](infra.md#CancellationRecords), [Simulated payment provider](infra.md#SimulatedPayment), [Lead time of a cancellation](api.md#LeadTime), [Cancel for a driver](api.md#CancelForADriver), [A manager of its station](rules.md#ManagerOfItsStation), [Not started yet](rules.md#NotStartedYet), [On an ultra charger](rules.md#OnAnUltraCharger), [Above their limit](rules.md#AboveTheirLimit), [Set an agent's limit](sdlc.md#SetLimit)
@@ -185,6 +194,7 @@ The operators relate a manager to their station and two reservations to theirs: 
 - Effects: asynchronous, network, random, read, third-party, time, write
 - Verifies: [Read a reservation at one's station](api.md#ReadStationReservation), [Cancel for a driver](api.md#CancelForADriver), [A manager of its station](rules.md#ManagerOfItsStation), [Not started yet](rules.md#NotStartedYet), [On an ultra charger](rules.md#OnAnUltraCharger), [Above their limit](rules.md#AboveTheirLimit), [An agent's limit, carried](rules.md#LimitOfAnAgent), [Relate](sdlc.md#Relate), [Set an agent's limit](sdlc.md#SetLimit), [Relations checked here](../../../libs/access/docs/relations.md#RelationsHere), [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides), [The service's relations follow its model](rules.md#OurModel)
 - In: [Test](infra.md#Test)
+- Decides for itself: [The cost scrypt hashes with](../../../libs/access/docs/accounts.md#ScryptCost)
 
 <a id="ReadScenario"></a>
 
@@ -295,6 +305,10 @@ Two drivers sign up (the second account of one of them refused) and sign in (a w
 | Reading any reservation takes the role support (403 without it) | passed |
 | Once granted the role, an agent reads any driver's reservation | passed |
 
+In its run only, it decides:
+
+- The cost scrypt hashes with: 1024
+
 <details><summary>The code it runs: 24 nodes</summary>
 
 [SQLite in memory](../../../libs/data/docs/records.md#SqliteInMemory), [Commands](../../../libs/judgment/docs/effects.md#Commands), [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables), [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity), [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms), [The caller kept in memory](../../../std/docs/access.md#CallerInMemory), [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql), [Scrypt in Node.js](../../../libs/access/docs/accounts.md#ScryptPasswords), [Tokens drawn by Node.js](../../../libs/access/docs/accounts.md#RandomTokens), [Stopped clock](infra.md#StoppedClock), [The service's sessions](infra.md#OurSessions), [Accounts as records](../../../libs/access/docs/accounts.md#AccountsAsRecords), [Sign up](api.md#SignUp), [Sign in](api.md#SignIn), [Reservations as records](infra.md#ReservationRecords), [End of free cancellation](api.md#FreeCancellationEnd), [Read a reservation](api.md#ReadReservation), [Read any reservation](api.md#ReadAnyReservation), [Grant a role](sdlc.md#GrantRole), [The token a request carries](../../../libs/access/docs/identification.md#BearerToken), [Identified by a session](../../../libs/access/docs/accounts.md#BySession), [An agent's limit, carried](rules.md#LimitOfAnAgent), [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides), [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles)
@@ -307,6 +321,7 @@ Two drivers sign up (the second account of one of them refused) and sign in (a w
 - Effects: asynchronous, network, random, read, time, write
 - Verifies: [Sign up](api.md#SignUp), [Sign in](api.md#SignIn), [Read any reservation](api.md#ReadAnyReservation), [Grant a role](sdlc.md#GrantRole), [Accounts as records](../../../libs/access/docs/accounts.md#AccountsAsRecords), [Identified by a session](../../../libs/access/docs/accounts.md#BySession), [The token a request carries](../../../libs/access/docs/identification.md#BearerToken), [Scrypt in Node.js](../../../libs/access/docs/accounts.md#ScryptPasswords), [Tokens drawn by Node.js](../../../libs/access/docs/accounts.md#RandomTokens), [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles), [The caller kept in memory](../../../std/docs/access.md#CallerInMemory), [The service's sessions](infra.md#OurSessions)
 - In: [Test](infra.md#Test)
+- Decides for itself: [The cost scrypt hashes with](../../../libs/access/docs/accounts.md#ScryptCost)
 
 <a id="StoragePrepared"></a>
 
