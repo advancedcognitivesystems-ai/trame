@@ -55,6 +55,8 @@ export interface Layout {
   libraryLinks: string
   /** Under the library links, where the runs kept beyond the process are written (one directory per engine). */
   runs: string
+  /** Under the runs, where the readings are written, for every engine (since g170): each under the code that read it. */
+  readings: string
   /** What a run kept on disk is written in. */
   runExtension: string
   /** At the root of Trame's repository, the script that runs the generation a project pins. */
@@ -404,6 +406,14 @@ export const CodeCoverage = port<CodeCoverage>({ owner: "trame", declaredEffects
  * disk beyond it, where the next build, the assembly after it and the generation that rebuilds the same graph find them.
  */
 export const RunStore = port<RunStore>({ owner: "trame", declaredEffects: effects("read", "keeps") })
+
+/**
+ * Where readings are kept
+ * What a reader found of a project (the reading of its program by TypeScript, of a body by tree-sitter), under a key that
+ * names the code that read and the files as they were (since g170): whatever process, build or engine reads with the
+ * same code finds it, the scenarios too.
+ */
+export const ReadingStore = port<RunStore>({ owner: "trame", declaredEffects: effects("read", "keeps") })
 
 /**
  * Process

@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 30 October 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 12 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -146,6 +146,14 @@ Port · `Programs`
 
 - Owner: trame
 - Declared effects: process, execution, read
+
+### Where readings are kept
+
+Port · `ReadingStore`
+
+- Owner: trame
+- Declared effects: read, keeps
+- Depends on: Where runs are kept
 
 ### Where runs are kept
 
@@ -1277,7 +1285,7 @@ Decision · `LanguageNames`
 Decision · `Layout`
 
 - Decided by: trame
-- Value: { sources: src, documents: docs, documentExtension: .md, output: out, provision: provision, evidence: evidence, evidenceExtension: .json, wordJoint: -, kinds: kinds, views: views, configuration: trame.json, lock: trame.lock, graph: graph.json, snapshot: snapshot.json, page: trame-page.html, prelude: trame, generations: generations, generation: g, origin: ORIGIN.md, engine: engine.json, differences: differences.diff, languages: languages, manifest: package.json, lockfile: package-lock.json, releases: releases, libraryLinks: .trame, runs: runs, runExtension: .json, launcher: trame.sh }
+- Value: { sources: src, documents: docs, documentExtension: .md, output: out, provision: provision, evidence: evidence, evidenceExtension: .json, wordJoint: -, kinds: kinds, views: views, configuration: trame.json, lock: trame.lock, graph: graph.json, snapshot: snapshot.json, page: trame-page.html, prelude: trame, generations: generations, generation: g, origin: ORIGIN.md, engine: engine.json, differences: differences.diff, languages: languages, manifest: package.json, lockfile: package-lock.json, releases: releases, libraryLinks: .trame, runs: runs, readings: readings, runExtension: .json, launcher: trame.sh }
 
 ### The prelude's public API
 
@@ -1755,10 +1763,10 @@ Function · `ShipmentPipeline` · **held**
 Function · `StaticAnalysis` · **held**
 
 - Owner: trame
-- Parameters: { specifiers: std/system.NodeModuleSpecifiers, syntax: std/typescript.TypeScriptSyntax, references: engine.References, file: std/text.TextFile, options: engine.TypeScriptOptions, ts: architecture.TypeScriptCompiler, check: architecture.TypeChecking, kept: architecture.KeptResults, runs: architecture.RunStore, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, paths: architecture.Paths, positions: engine.Positions, docComment: conventions.DocComment, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, textAsCode: std/ecmascript.TextAsCode, libraries: std/languages.TypeScriptLibraries, prelude: conventions.PreludeApi, running: architecture.Prelude }
+- Parameters: { specifiers: std/system.NodeModuleSpecifiers, syntax: std/typescript.TypeScriptSyntax, references: engine.References, file: std/text.TextFile, options: engine.TypeScriptOptions, ts: architecture.TypeScriptCompiler, check: architecture.TypeChecking, kept: architecture.KeptResults, readings: architecture.ReadingStore, code: {  }, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, paths: architecture.Paths, positions: engine.Positions, docComment: conventions.DocComment, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, textAsCode: std/ecmascript.TextAsCode, libraries: std/languages.TypeScriptLibraries, prelude: conventions.PreludeApi, running: architecture.Prelude }
 - Constants: { commandDepth: { value: 3, meaning: How deep the type of a cast is searched for a command: itself, a member or what a function gives, and one step further }, shapeDepth: { value: 4, meaning: How deep a type is read by its structure (B3): its members, theirs, and two steps further; deeper, it is named } }
 - Serves: A specification that runs
-- Depends on: References, Options of the static reading, TypeScript compiler, Type checking, Results kept, Where runs are kept, Hashing, Paths, Positions, Documentation comment, Messages of the compiler, The prelude's public API, Prelude
+- Depends on: References, Options of the static reading, TypeScript compiler, Type checking, Results kept, Where readings are kept, Hashing, Paths, Positions, Documentation comment, Messages of the compiler, The prelude's public API, Prelude
 
 ### Views
 
@@ -2202,7 +2210,7 @@ Function · `VersionOrder` · **held**
 
 ### Grammar of Bash
 
-Package · `BashGrammar` · **unknown**
+Package · `BashGrammar` · **held**
 
 - Owner: trame
 - Name: tree-sitter-bash
@@ -2392,7 +2400,7 @@ Package · `TypeScriptPackage` · **held**
 
 ### TypeScript 7
 
-Package · `TypeScriptSevenPackage` · **unknown**
+Package · `TypeScriptSevenPackage` · **held**
 
 - Owner: trame
 - Name: typescript
@@ -2413,7 +2421,7 @@ Package · `WebTreeSitterPackage` · **held**
 
 ### Grammar of YAML
 
-Package · `YamlGrammar` · **unknown**
+Package · `YamlGrammar` · **held**
 
 - Owner: trame
 - Name: @tree-sitter-grammars/tree-sitter-yaml
@@ -2546,6 +2554,14 @@ Port · `OriginSources`
 - Declared effects: { origin: , place: read, write, publish: read, write, versions: read }
 - Extension point: true
 
+### One place for every engine
+
+Function · `AcrossEngines` · **held**
+
+- Owner: trame
+- Parameters: { layout: conventions.Layout }
+- Depends on: Project layout
+
 ### Example process
 
 Function · `ExampleProcess` · **held**
@@ -2582,7 +2598,7 @@ Function · `StoppedClock` · **held**
 
 ### Checked by TypeScript 7
 
-Implementation · `CheckedByTypeScriptSeven` · **unknown**
+Implementation · `CheckedByTypeScriptSeven` · **held**
 
 - Owner: trame
 - Parameters: { configuration: std/languages.TypeScriptConfiguration, positions: engine.Positions, file: std/text.TextFile, paths: architecture.Paths }
@@ -2748,6 +2764,15 @@ Implementation · `PackagesByOrigin` · **held**
 - Parameters: { sources: platform.OriginSources, origins: std/tooling.PackageOrigins }
 - Depends on: The sources of each origin
 
+### Readings kept on disk
+
+Implementation · `ReadingsOnDisk` · **held**
+
+- Owner: trame
+- Parameters: { layout: conventions.Layout, files: platform.EngineFiles, partition: platform.AcrossEngines, scope: engine.KeptRunsScope, encodings: std/system.NodeEncodings }
+- Implements: Where readings are kept
+- Depends on: Project layout, Where the engine's own files are, One place for every engine, What tells a project's runs apart
+
 ### TypeScript compiler
 
 Implementation · `RealTypeScript` · **held**
@@ -2775,7 +2800,7 @@ Implementation · `RunsInTheProcess` · **held**
 Implementation · `RunsOnDisk` · **unknown**
 
 - Owner: trame
-- Parameters: { layout: conventions.Layout, files: platform.EngineFiles, engines: engine.EngineFingerprint, scope: engine.KeptRunsScope, encodings: std/system.NodeEncodings }
+- Parameters: { layout: conventions.Layout, files: platform.EngineFiles, partition: engine.EngineFingerprint, scope: engine.KeptRunsScope, encodings: std/system.NodeEncodings }
 - Implements: Where runs are kept
 - Depends on: Project layout, Where the engine's own files are, The fingerprint of an engine, What tells a project's runs apart
 
@@ -2818,7 +2843,7 @@ Implementation · `V8Coverage` · **held**
 
 ### tree-sitter in WebAssembly
 
-Implementation · `WebTreeSitter` · **unknown**
+Implementation · `WebTreeSitter` · **held**
 
 - Owner: trame
 - Parameters: { messages: messages.PlatformMessages }
@@ -2947,6 +2972,18 @@ Technical choice · `PackagesByTheirOrigin` · **held**
 - In: Local, Test
 - Serves: A technology is changed in one node
 
+### Readings are kept on disk, by the code that reads
+
+Technical choice · `ReadingsKeptOnDisk` · **held**
+
+- Decided by: trame
+- Context: After a change to one body of the engine, a build of Trame read the example and Poselia again with TypeScript and tree-sitter: about seventy seconds of its four and a half minutes.
+- Consequences: The readings are written beside the projects the scenarios compile, under their library links, as the engine's runs are; a project a scenario makes in memory keeps nothing on disk.
+- Rejected: In the process in the scenarios, every build started from nothing reads again what the build before read with the same code
+- Chooses: Readings kept on disk
+- In: Local, Test
+- Serves: A technology is changed in one node
+
 ### A run is kept while what it reads is as it was
 
 Technical choice · `RunsByWhatTheyRead` · **held**
@@ -2985,7 +3022,7 @@ Technical choice · `RunsKeptOnDisk` · **unknown**
 
 ### tree-sitter reads the bodies
 
-Technical choice · `TreeSitterReads` · **unknown**
+Technical choice · `TreeSitterReads` · **held**
 
 - Decided by: trame
 - Context: Bodies are written in several languages (TypeScript, Terraform, CSS) and read alike, by one reader and the queries of each language.
@@ -3008,7 +3045,7 @@ Technical choice · `TsxRuns` · **held**
 
 ### Types checked by TypeScript 7
 
-Technical choice · `TypesCheckedOutsideTheEngine` · **unknown**
+Technical choice · `TypesCheckedOutsideTheEngine` · **held**
 
 - Decided by: trame
 - Chooses: Checked by TypeScript 7
@@ -3320,6 +3357,17 @@ Architecture decision · `PublicationChosen` · **held**
 - Serves: A single source of truth
 - Applied by: Compiler, Lock, Publish
 
+### A reading is kept by the code that reads
+
+Architecture decision · `ReadingsKeptByTheirCode` · **held**
+
+- Decided by: trame
+- Context: After a change to one body of the engine, a build of Trame took about four and a half minutes, as long as a build from nothing: its scenarios read the example and Poselia again with TypeScript and tree-sitter, about seventy seconds, since the scenarios kept their readings in the process only, and the engine its own by engine (g168).
+- Consequences: A reading is given back while the code that reads and the files it read are as they were, whichever process, build or engine asks: after an advance, the new engine reads only what its own code reads otherwise. A run (a scenario played) is still kept by engine on a machine and in the process in the scenarios: the code of the whole engine plays it, which its key does not name. The code that reads names its language and its prelude too: a change to a kind reads everything again.
+- Rejected: Readings kept by engine, as runs are, every advance and every change to a body of the engine read everything again; Readings kept under the code of the whole engine, a change to any body of the engine is another engine: the scenarios would read everything again after each; The scenarios' runs kept on disk too, a scenario's run depends on the whole engine that plays it, which its key does not name
+- Serves: A specification that runs
+- Applied by: Readings are kept on disk, by the code that reads
+
 ### A part of a value is removed by a removal
 
 Architecture decision · `RemovedByARemoval` · **held**
@@ -3410,7 +3458,7 @@ Architecture decision · `TrameBuildsTrame` · **held**
 
 ### Types checked by TypeScript 7
 
-Architecture decision · `TypesCheckedByTypeScriptSeven` · **unknown**
+Architecture decision · `TypesCheckedByTypeScriptSeven` · **held**
 
 - Decided by: trame
 - Context: Checking the types of Trame's graph took five seconds of TypeScript 6 at each build that changed its code, in the engine's process, which also reads the declarations. TypeScript 7 checks it in under a second, but in a process of its own: each question asked of its checker crosses to it (0.07 ms, against 0.015 ms in the engine's process), and the static reading asks its questions one by one.
@@ -4632,6 +4680,20 @@ Release · `G168`
 - Language archived: 82d7842610313078
 - Releases: Trame on the command line
 - Assembled by: Generation 167
+
+### Generation 169
+
+Release · `G169`
+
+- Released by: trame
+- Version: g169
+- Released on: 2026-12-12
+- What changes: A body may receive its own code (OwnCode): the fingerprint of the code that runs when it is wired, which what it keeps beyond its process is kept under; the digests of the files a project reads are kept for the whole process, and the memory files of the scenarios say the size and time of the disk's
+- Fingerprint: 2ccec50374f719e4
+- Language: shared
+- Language archived: 443311eb9298582d
+- Releases: Trame on the command line
+- Assembled by: Generation 168
 
 ### Generation 17
 
@@ -6152,7 +6214,7 @@ Scenario · `CompileExample` · **held**
 
 - Owner: trame
 - Parameters: { compiler: engine.Compiler, currentProcess: architecture.Process, clock: architecture.Clock, shape: scenarios.ExampleShape, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
-- Verifies: Compiler, Project, Static reading, Wiring, Graph, TypeScript compiler, tsx loader, Trame's prelude, Files in memory, over the disk, Node paths, Example process, Results kept in the process
+- Verifies: Compiler, Project, Static reading, Wiring, Graph, TypeScript compiler, tsx loader, Trame's prelude, Files in memory, over the disk, Node paths, Example process, Results kept in the process, Readings kept on disk, One place for every engine
 - In: Test
 - Depends on: Compiler, Process, Clock, Shape of the example, Messages of the scenarios
 
@@ -6272,7 +6334,7 @@ Decision · `HowAGenerationAdvances`
 Decision · `MainBranch`
 
 - Decided by: trame
-- Value: { branch: main, checks: trame, std, ci, data, team, machine, commands, documents, judgment, reservations, poselia, upToDate: false, approvals: 0, method: merge, autoMerge: true, deletesMerged: true, pages: false }
+- Value: { branch: main, checks: trame, std, ci, data, team, machine, commands, documents, judgment, access, signatures, reservations, poselia, upToDate: false, approvals: 0, method: merge, autoMerge: true, deletesMerged: true, pages: true }
 - Rejected: Squashed, a branch would merge as one commit, and the generations it advances are each a commit; An approval required, the person who opens a pull request with their own account cannot approve it; Up to date with main first, each pull request would merge main into itself again, and run its checks again, whenever another one merged; The check of geometry, geometry runs from the registry of a machine, which a runner of GitHub does not have yet; Pages now, the site that gathers Trame's graph and Poselia's preview is still to be decided
 
 ### The machines Trame runs on
@@ -6296,7 +6358,7 @@ Decision · `PullRequestsOnGitHub`
 Decision · `RepositoryProjects`
 
 - Decided by: trame
-- Value: { name: trame, dir: ., runners: RunnersWritten, reads: reservations }, { name: std, dir: std, runners: RunnersWritten }, { name: ci, dir: ci, runners: RunnersWritten }, { name: team, dir: libs/team, runners: RunnersWritten }, { name: data, dir: libs/data, runners: RunnersWritten }, { name: machine, dir: libs/machine, runners: RunnersWritten }, { name: judgment, dir: libs/judgment, runners: RunnersWritten }, { name: commands, dir: libs/commands, runners: RunnersWritten }, { name: documents, dir: libs/documents, runners: RunnersWritten }, { name: geometry, dir: libs/geometry }, { name: reservations, dir: examples/reservations, runners: RunnersWritten, scenarios: true }, { name: poselia, dir: apps/poselia, runners: RunnersWritten }
+- Value: { name: trame, dir: ., runners: RunnersWritten, reads: reservations }, { name: std, dir: std, runners: RunnersWritten }, { name: ci, dir: ci, runners: RunnersWritten }, { name: team, dir: libs/team, runners: RunnersWritten }, { name: data, dir: libs/data, runners: RunnersWritten }, { name: machine, dir: libs/machine, runners: RunnersWritten }, { name: judgment, dir: libs/judgment, runners: RunnersWritten }, { name: commands, dir: libs/commands, runners: RunnersWritten }, { name: documents, dir: libs/documents, runners: RunnersWritten }, { name: access, dir: libs/access, runners: RunnersWritten }, { name: signatures, dir: libs/signatures, runners: RunnersWritten }, { name: geometry, dir: libs/geometry }, { name: reservations, dir: examples/reservations, runners: RunnersWritten, scenarios: true }, { name: poselia, dir: apps/poselia, runners: RunnersWritten }
 - Rejected: Found on the disk, by their trame.json, a generation keeps a copy of the example, which is not a project of the repository; In the order they are carried, the order follows from the libraries each one imports; what one reads besides is said
 
 ### The repository left by hand, in the scenario
@@ -6311,7 +6373,7 @@ Decision · `RepositoryScenarioData`
 Decision · `SiteOnGitHub`
 
 - Decided by: trame
-- Value: { on: { manual: true, branches: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 1 }, runner: github-actions, pages: true, alsoInstalls: std, ci, libs/team, libs/data, libs/machine, libs/judgment, libs/commands, libs/documents, examples/reservations, apps/poselia }
+- Value: { on: { manual: true, branches: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 1 }, runner: github-actions, pages: true, alsoInstalls: std, ci, libs/team, libs/data, libs/machine, libs/judgment, libs/commands, libs/documents, libs/access, libs/signatures, examples/reservations, apps/poselia }
 - Rejected: On a schedule, the site would show main as it was hours before; The site kept as an artefact for days, GitHub serves it once deployed: the artefact is only how it reaches Pages
 
 ### What the repository's site holds
@@ -6719,7 +6781,7 @@ Check · `CandidateRunsOnTheMachine` · **unknown**
 
 ### What the scenarios run is measured
 
-Check · `CoverageMeasured` · **unknown**
+Check · `CoverageMeasured` · **held**
 
 - Owner: trame
 - Signed by: Trame's maintainers
@@ -7144,9 +7206,9 @@ Function · `BodyChecks` · **held**
 Function · `SyntaxReader` · **held**
 
 - Owner: trame
-- Parameters: { trees: architecture.SyntaxTrees, captures: syntax.Captures, roles: syntax.LiteralRoles, categories: syntax.LiteralCategories, display: syntax.LiteralDisplay, treeSitter: standards.TreeSitterApi, gnu: std/text.GnuPositions, ecma: std/ecmascript.EcmaScript, textFile: std/text.TextFile, encodings: std/system.NodeEncodings, reading: architecture.FileReading, kept: architecture.KeptResults, runs: architecture.RunStore, layout: conventions.Layout, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts }
+- Parameters: { trees: architecture.SyntaxTrees, captures: syntax.Captures, roles: syntax.LiteralRoles, categories: syntax.LiteralCategories, display: syntax.LiteralDisplay, treeSitter: standards.TreeSitterApi, gnu: std/text.GnuPositions, ecma: std/ecmascript.EcmaScript, textFile: std/text.TextFile, encodings: std/system.NodeEncodings, reading: architecture.FileReading, kept: architecture.KeptResults, readings: architecture.ReadingStore, code: {  }, layout: conventions.Layout, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts }
 - Serves: A specification that runs, A single source of truth
-- Depends on: Syntax trees, Captures, Roles of a literal, Categories of literals, How a literal is shown, tree-sitter API, File reading, Results kept, Where runs are kept, Project layout, Paths, Hashing
+- Depends on: Syntax trees, Captures, Roles of a literal, Categories of literals, How a literal is shown, tree-sitter API, File reading, Results kept, Where readings are kept, Project layout, Paths, Hashing
 
 ### Roles of a literal
 

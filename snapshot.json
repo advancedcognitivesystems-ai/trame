@@ -1,5 +1,5 @@
 {
-  "at": "2026-10-30",
+  "at": "2026-12-12",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -331,6 +331,18 @@
           "process",
           "execution",
           "read"
+        ]
+      }
+    },
+    {
+      "id": "architecture.ReadingStore",
+      "kind": "port",
+      "title": "Where readings are kept",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": [
+          "read",
+          "keeps"
         ]
       }
     },
@@ -3184,6 +3196,7 @@
           "releases": "releases",
           "libraryLinks": ".trame",
           "runs": "runs",
+          "readings": "readings",
           "runExtension": ".json",
           "launcher": "trame.sh"
         }
@@ -4561,7 +4574,8 @@
           "ts": "architecture.TypeScriptCompiler",
           "check": "architecture.TypeChecking",
           "kept": "architecture.KeptResults",
-          "runs": "architecture.RunStore",
+          "readings": "architecture.ReadingStore",
+          "code": {},
           "hashing": "architecture.Hashing",
           "sha256": "std/algorithms.Sha256",
           "encodings": "std/system.NodeEncodings",
@@ -5322,7 +5336,7 @@
       "id": "packages.BashGrammar",
       "kind": "package",
       "title": "Grammar of Bash",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "packageName": "tree-sitter-bash",
@@ -5596,7 +5610,7 @@
       "id": "packages.TypeScriptSevenPackage",
       "kind": "package",
       "title": "TypeScript 7",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "packageName": "typescript",
@@ -5643,7 +5657,7 @@
       "id": "packages.YamlGrammar",
       "kind": "package",
       "title": "Grammar of YAML",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "packageName": "@tree-sitter-grammars/tree-sitter-yaml",
@@ -5708,6 +5722,19 @@
       }
     },
     {
+      "id": "platform.AcrossEngines",
+      "kind": "function",
+      "title": "One place for every engine",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "layout": "conventions.Layout"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "platform.AmendmentsInPlace",
       "kind": "binding",
       "title": "Amendments go in the sources",
@@ -5725,7 +5752,7 @@
       "id": "platform.CheckedByTypeScriptSeven",
       "kind": "implementation",
       "title": "Checked by TypeScript 7",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6383,6 +6410,40 @@
       }
     },
     {
+      "id": "platform.ReadingsKeptOnDisk",
+      "kind": "binding",
+      "title": "Readings are kept on disk, by the code that reads",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "After a change to one body of the engine, a build of Trame read the example and Poselia again with TypeScript and tree-sitter: about seventy seconds of its four and a half minutes.",
+        "consequences": "The readings are written beside the projects the scenarios compile, under their library links, as the engine's runs are; a project a scenario makes in memory keeps nothing on disk.",
+        "rejected": {
+          "In the process in the scenarios": "every build started from nothing reads again what the build before read with the same code"
+        }
+      }
+    },
+    {
+      "id": "platform.ReadingsOnDisk",
+      "kind": "implementation",
+      "title": "Readings kept on disk",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "layout": "conventions.Layout",
+          "files": "platform.EngineFiles",
+          "partition": "platform.AcrossEngines",
+          "scope": "engine.KeptRunsScope",
+          "encodings": "std/system.NodeEncodings"
+        },
+        "body": {
+          "file": "./code/platform/runs-on-disk.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
       "id": "platform.RealTypeScript",
       "kind": "implementation",
       "title": "TypeScript compiler",
@@ -6473,7 +6534,7 @@
         "deps": {
           "layout": "conventions.Layout",
           "files": "platform.EngineFiles",
-          "engines": "engine.EngineFingerprint",
+          "partition": "engine.EngineFingerprint",
           "scope": "engine.KeptRunsScope",
           "encodings": "std/system.NodeEncodings"
         },
@@ -6557,7 +6618,7 @@
       "id": "platform.TreeSitterReads",
       "kind": "binding",
       "title": "tree-sitter reads the bodies",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Bodies are written in several languages (TypeScript, Terraform, CSS) and read alike, by one reader and the queries of each language.",
@@ -6606,7 +6667,7 @@
       "id": "platform.TypesCheckedOutsideTheEngine",
       "kind": "binding",
       "title": "Types checked by TypeScript 7",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -6644,7 +6705,7 @@
       "id": "platform.WebTreeSitter",
       "kind": "implementation",
       "title": "tree-sitter in WebAssembly",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7060,6 +7121,22 @@
       }
     },
     {
+      "id": "principles.ReadingsKeptByTheirCode",
+      "kind": "adr",
+      "title": "A reading is kept by the code that reads",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "After a change to one body of the engine, a build of Trame took about four and a half minutes, as long as a build from nothing: its scenarios read the example and Poselia again with TypeScript and tree-sitter, about seventy seconds, since the scenarios kept their readings in the process only, and the engine its own by engine (g168).",
+        "consequences": "A reading is given back while the code that reads and the files it read are as they were, whichever process, build or engine asks: after an advance, the new engine reads only what its own code reads otherwise. A run (a scenario played) is still kept by engine on a machine and in the process in the scenarios: the code of the whole engine plays it, which its key does not name. The code that reads names its language and its prelude too: a change to a kind reads everything again.",
+        "rejected": {
+          "Readings kept by engine, as runs are": "every advance and every change to a body of the engine read everything again",
+          "Readings kept under the code of the whole engine": "a change to any body of the engine is another engine: the scenarios would read everything again after each",
+          "The scenarios' runs kept on disk too": "a scenario's run depends on the whole engine that plays it, which its key does not name"
+        }
+      }
+    },
+    {
       "id": "principles.RemovedByARemoval",
       "kind": "adr",
       "title": "A part of a value is removed by a removal",
@@ -7184,7 +7261,7 @@
       "id": "principles.TypesCheckedByTypeScriptSeven",
       "kind": "adr",
       "title": "Types checked by TypeScript 7",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Checking the types of Trame's graph took five seconds of TypeScript 6 at each build that changed its code, in the engine's process, which also reads the declarations. TypeScript 7 checks it in under a second, but in a process of its own: each question asked of its checker crosses to it (0.07 ms, against 0.015 ms in the engine's process), and the static reading asks its questions one by one.",
@@ -8530,6 +8607,20 @@
         "fingerprint": "32529169ceacae98",
         "language": "shared",
         "archive": "82d7842610313078"
+      }
+    },
+    {
+      "id": "releases.G169",
+      "kind": "release",
+      "title": "Generation 169",
+      "fields": {
+        "owner": "trame",
+        "version": "g169",
+        "date": "2026-12-12",
+        "what": "A body may receive its own code (OwnCode): the fingerprint of the code that runs when it is wired, which what it keeps beyond its process is kept under; the digests of the files a project reads are kept for the whole process, and the memory files of the scenarios say the size and time of the disk's",
+        "fingerprint": "2ccec50374f719e4",
+        "language": "shared",
+        "archive": "443311eb9298582d"
       }
     },
     {
@@ -10829,7 +10920,7 @@
       "id": "sdlc.CoverageMeasured",
       "kind": "check",
       "title": "What the scenarios run is measured",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -11019,6 +11110,8 @@
             "commands",
             "documents",
             "judgment",
+            "access",
+            "signatures",
             "reservations",
             "poselia"
           ],
@@ -11027,7 +11120,7 @@
           "method": "merge",
           "autoMerge": true,
           "deletesMerged": true,
-          "pages": false
+          "pages": true
         },
         "rejected": {
           "Squashed": "a branch would merge as one commit, and the generations it advances are each a commit",
@@ -11491,6 +11584,16 @@
             "runners": "RunnersWritten"
           },
           {
+            "name": "access",
+            "dir": "libs/access",
+            "runners": "RunnersWritten"
+          },
+          {
+            "name": "signatures",
+            "dir": "libs/signatures",
+            "runners": "RunnersWritten"
+          },
+          {
             "name": "geometry",
             "dir": "libs/geometry"
           },
@@ -11694,6 +11797,8 @@
             "libs/judgment",
             "libs/commands",
             "libs/documents",
+            "libs/access",
+            "libs/signatures",
             "examples/reservations",
             "apps/poselia"
           ]
@@ -12561,7 +12666,8 @@
           "encodings": "std/system.NodeEncodings",
           "reading": "architecture.FileReading",
           "kept": "architecture.KeptResults",
-          "runs": "architecture.RunStore",
+          "readings": "architecture.ReadingStore",
+          "code": {},
           "layout": "conventions.Layout",
           "paths": "architecture.Paths",
           "hashing": "architecture.Hashing",
@@ -18659,7 +18765,7 @@
     },
     {
       "from": "engine.StaticAnalysis",
-      "to": "architecture.RunStore",
+      "to": "architecture.ReadingStore",
       "kind": "deps"
     },
     {
@@ -19266,6 +19372,11 @@
       "from": "page.ThePageIsTheLibrarys",
       "to": "page.PageMadeOnTheMachine",
       "kind": "appliedBy"
+    },
+    {
+      "from": "platform.AcrossEngines",
+      "to": "conventions.Layout",
+      "kind": "deps"
     },
     {
       "from": "platform.AmendmentsInPlace",
@@ -19921,6 +20032,51 @@
       "from": "platform.PackagesByTheirOrigin",
       "to": "product.ReplaceableTechnology",
       "kind": "serves"
+    },
+    {
+      "from": "platform.ReadingsKeptOnDisk",
+      "to": "platform.ReadingsOnDisk",
+      "kind": "chooses"
+    },
+    {
+      "from": "platform.ReadingsKeptOnDisk",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "platform.ReadingsKeptOnDisk",
+      "to": "architecture.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "platform.ReadingsKeptOnDisk",
+      "to": "product.ReplaceableTechnology",
+      "kind": "serves"
+    },
+    {
+      "from": "platform.ReadingsOnDisk",
+      "to": "architecture.ReadingStore",
+      "kind": "implements"
+    },
+    {
+      "from": "platform.ReadingsOnDisk",
+      "to": "conventions.Layout",
+      "kind": "deps"
+    },
+    {
+      "from": "platform.ReadingsOnDisk",
+      "to": "platform.EngineFiles",
+      "kind": "deps"
+    },
+    {
+      "from": "platform.ReadingsOnDisk",
+      "to": "platform.AcrossEngines",
+      "kind": "deps"
+    },
+    {
+      "from": "platform.ReadingsOnDisk",
+      "to": "engine.KeptRunsScope",
+      "kind": "deps"
     },
     {
       "from": "platform.RealTypeScript",
@@ -20775,6 +20931,16 @@
     {
       "from": "principles.PublicationChosen",
       "to": "commands.Publish",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.ReadingsKeptByTheirCode",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "principles.ReadingsKeptByTheirCode",
+      "to": "platform.ReadingsKeptOnDisk",
       "kind": "appliedBy"
     },
     {
@@ -21925,6 +22091,16 @@
     {
       "from": "releases.G168",
       "to": "releases.G167",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G169",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G169",
+      "to": "releases.G168",
       "kind": "assembledBy"
     },
     {
@@ -23225,6 +23401,16 @@
     {
       "from": "scenarios.CompileExample",
       "to": "platform.ResultsInTheProcess",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.CompileExample",
+      "to": "platform.ReadingsOnDisk",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.CompileExample",
+      "to": "platform.AcrossEngines",
       "kind": "verifies"
     },
     {
@@ -25049,7 +25235,7 @@
     },
     {
       "from": "syntax.SyntaxReader",
-      "to": "architecture.RunStore",
+      "to": "architecture.ReadingStore",
       "kind": "deps"
     },
     {
@@ -25301,6 +25487,11 @@
       "from": "typescript.TypeScriptWriter",
       "to": "messages.DriverMessages",
       "kind": "deps"
+    },
+    {
+      "from": "architecture.ReadingStore",
+      "to": "architecture.RunStore",
+      "kind": "uses"
     },
     {
       "from": "architecture.RenderingWithoutGraph",

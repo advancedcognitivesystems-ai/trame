@@ -19,7 +19,7 @@ export const Layout = decision<LayoutType>({
     graph: "graph.json", snapshot: "snapshot.json", page: "trame-page.html",
     prelude: "trame", generations: "generations", generation: "g", origin: "ORIGIN.md", engine: "engine.json", differences: "differences.diff",
     languages: "languages", manifest: "package.json", lockfile: "package-lock.json",
-    releases: "releases", libraryLinks: ".trame", runs: "runs", runExtension: ".json", launcher: "trame.sh",
+    releases: "releases", libraryLinks: ".trame", runs: "runs", readings: "readings", runExtension: ".json", launcher: "trame.sh",
   },
 })
 

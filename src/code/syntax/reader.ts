@@ -28,8 +28,10 @@ export interface Deps {
   reading: FileReading
   /** Where the files parsed are kept while the process runs, each with its text. */
   kept: KeptResults
-  /** Where what a body was read to say is kept beyond the process, by the project it belongs to (on a machine, on disk). */
-  runs: RunStore
+  /** Where what a body was read to say is kept beyond the process, by the project it belongs to, under its own code (since g170). */
+  readings: RunStore
+  /** Its own code (since g170): what read a body, which a reading kept beyond the process is kept under. */
+  code: string
   /** What names a project's root (its configuration), where readings are kept. */
   layout: Layout
   paths: Paths
@@ -336,9 +338,9 @@ const body = (deps: Deps) => {
   function readSource(language: LanguageDescription, source: BodySource): Reading {
     if (!reading.existsSync(source.file)) return nothing()
     const text = String(reading.readFileSync(source.file, encodings.utf8))
-    const key = digest(JSON.stringify([language.grammar, language.queries, source.inline, text]))
+    const key = digest(JSON.stringify([deps.code, language.grammar, language.queries, source.inline, text]))
     const project = projectOf(deps.paths.dirname(source.file))
-    const store = project === undefined ? undefined : deps.runs.at(project)
+    const store = project === undefined ? undefined : deps.readings.at(project)
     const id = JSON.stringify([[key]])
     const known = (kept.get(id) ?? store?.get(key)) as Reading | undefined
     if (known) {

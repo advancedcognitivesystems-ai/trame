@@ -646,8 +646,12 @@ are as they were: every file under its root, its libraries, its kinds, its views
 packages installed (the lockfile is read), the repository's history, the frozen generations, and what the project
 writes itself (its documents, graph and snapshot, programs, evidence, artefacts and deliveries). The runs are kept in
 the process in the scenarios, and on a machine on disk under `.trame/runs`, one directory per engine (deleting it costs
-only time). The reading of a project by the compiler of TypeScript is kept the same way, as are the readings of the
-syntax elements' examples and, in the process, the laws of the kinds. A build of Trame used to play its scenarios
+only time). The readings of the syntax elements' examples are kept the same way and, in the process, the laws of the
+kinds. Since g170 what TypeScript and tree-sitter read of a project is kept beside it in one directory for every engine,
+`.trame/runs/readings`, under the code that read it: a body that keeps what it computes beyond its process names
+`OwnCode` among its dependencies (g169), and the wiring gives it the fingerprint of the code that runs when it is wired.
+The scenarios keep their readings there too: after a change to a body of the engine, or an advance, a build reads
+again only what the new code reads otherwise. A build of Trame used to play its scenarios
 2,030 times (Poselia's eleven times, the example's thirty-six). It now plays 246 of them the first time and none the
 next: 138 seconds before, about 95 for the first build after a change, 17 for the next. Shipping a generation, which
 compiles Trame's graph a dozen times with the same code, went from 36 minutes (g73) to under 10 (g74), then about 6

@@ -118,8 +118,10 @@ export interface Deps {
   check: TypeCheck
   /** Where a program's reading is kept while the process runs, with the digest of each file the compiler read. */
   kept: KeptResults
-  /** Where it is kept beyond the process (on a machine, on disk), with the same digests. */
-  runs: RunStore
+  /** Where it is kept beyond the process, with the same digests, under its own code (since g170). */
+  readings: RunStore
+  /** Its own code (since g170): what read a program, which a reading kept beyond the process is kept under. */
+  code: string
   hashing: Hashing
   sha256: { algorithm: string }
   encodings: ProvidedBy<typeof NodeEncodings>
@@ -239,14 +241,14 @@ const body = (deps: Deps) => {
   const digestsOf = (files: readonly string[]): [string, string | undefined][] => files.map((file) => [file, digestOf(file)])
   /** What was kept under a key, in the process or beyond it, while every file it depends on is as it was. */
   const keptUnder = <T, W>(root: string, key: string, from: (w: W) => T): T | undefined => {
-    const known = (deps.kept.get(key) as Kept<T> | undefined) ?? ((w) => w && { files: w.files, found: from(w.found) })(deps.runs.at(root).get(key) as Kept<W> | undefined)
+    const known = (deps.kept.get(key) as Kept<T> | undefined) ?? ((w) => w && { files: w.files, found: from(w.found) })(deps.readings.at(root).get(key) as Kept<W> | undefined)
     if (!known || !known.files.every(([file, seen]) => digestOf(file) === seen)) return undefined
     deps.kept.set(key, known)
     return known.found
   }
   const keep = <T, W>(root: string, key: string, files: [string, string | undefined][], found: T, written: W) => {
     deps.kept.set(key, { files, found })
-    deps.runs.at(root).set(key, { files, found: written })
+    deps.readings.at(root).set(key, { files, found: written })
   }
 
   /**
@@ -266,8 +268,8 @@ const body = (deps: Deps) => {
       .filter((d) => ts.sys.directoryExists(d))
     // The options the program is read and checked with, as a tsconfig.json writes them (B3, since g162).
     const compilerOptions: CompilerOptions = { ...options, typeRoots, paths }
-    const checkKey = digest(JSON.stringify([ts.version, root, modules, extra, paths, options.types, typeRoots]))
-    const readKey = digest(JSON.stringify([[ts.version, root, modules, paths]]))
+    const checkKey = digest(JSON.stringify([deps.code, ts.version, root, modules, extra, paths, options.types, typeRoots]))
+    const readKey = digest(JSON.stringify([[deps.code, ts.version, root, modules, paths]]))
     const keptReading = keptUnder<Reading, WrittenReading>(root, readKey, readReading)
     const keptCheck = keptUnder<Checked, Checked>(root, checkKey, (checked) => checked)
     if (keptReading && keptCheck?.uses && keptCheck.referenced && keptCheck.textAsCode && keptCheck.reaches && keptCheck.forgedCommands && keptCheck.branches) {

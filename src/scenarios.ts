@@ -25,7 +25,7 @@ import { CommandMessages, ScenarioMessages } from "./messages"
 import { Lists, Dates } from "#documents/language"
 import { Counts, Texts } from "#std/algebra"
 import { TrameCommands, Layout } from "./conventions"
-import { RealTypeScript, TsxLoader, TramePrelude, NodePaths, ExampleProcess, MemoryFiles, MemoryTerminal, StoppedClock, ResultsInTheProcess, CheckedByTypeScriptSix, CheckedByTypeScriptSeven } from "./platform"
+import { RealTypeScript, TsxLoader, TramePrelude, NodePaths, ExampleProcess, MemoryFiles, MemoryTerminal, StoppedClock, ResultsInTheProcess, ReadingsOnDisk, AcrossEngines, CheckedByTypeScriptSix, CheckedByTypeScriptSeven } from "./platform"
 import { FileRendering, Common, MarkdownSyntax, MermaidDiagrams } from "#documents/rendering"
 import { VisibleText } from "./documents"
 import { Punctuation, Units, DocumentsWrittenIn, InTheDecidedLanguage } from "#documents/language"
@@ -43,13 +43,13 @@ export const ExampleShape = decision<{ scenarios: number }>({ owner: "trame", va
  * The compiler assembled from this graph loads the reservations project (its files read from the disk, its TypeScript
  * run by tsx and checked by the compiler of TypeScript, its declarations read statically) and compiles it at the date of
  * the scenarios: every scenario of the example found, wired and held. Loaded again in the same process, it reads the
- * same: the reading the compiler of TypeScript made is kept, its files unchanged.
+ * same: the reading the compiler of TypeScript made is kept, its files unchanged, beside the example too (since g170).
  */
 export const CompileExample = scenario({
   owner: "trame",
   verifies: [
     Compiler, Project, StaticAnalysis, Wiring, GraphApi, RealTypeScript, TsxLoader, TramePrelude, MemoryFiles, NodePaths, ExampleProcess,
-    ResultsInTheProcess,
+    ResultsInTheProcess, ReadingsOnDisk, AcrossEngines,
   ],
   env: Test,
   deps: { compiler: Compiler, currentProcess: Process, clock: Clock, shape: ExampleShape, counts: Counts, messages: ScenarioMessages },

@@ -530,6 +530,12 @@
       "consequences": "bc8b63cc",
       "rejected": "faf118ff"
     },
+    "principles.ReadingsKeptByTheirCode": {
+      "statement": "d2d271b9",
+      "context": "47a08ce2",
+      "consequences": "932f7795",
+      "rejected": "765c7f38"
+    },
     "principles.RemovedByARemoval": {
       "statement": "366250b6",
       "context": "948b3dad",
