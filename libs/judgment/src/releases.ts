@@ -96,3 +96,16 @@ export const R0_6_1 = release({
   language: "shared",
   serves: [EffectsSaidOnce, EvidenceHolds, JudgedAsAProjectWants, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.6.2
+ */
+export const R0_6_2 = release({
+  owner: "trame",
+  version: "0.6.2",
+  date: "2026-12-12",
+  what: "The sketch a family of obligations reads is indexed once: its nodes by reference, its edges by where they leave and arrive",
+  fingerprint: "2561cbe4cd6dbc29",
+  language: "shared",
+  serves: [EffectsSaidOnce, EvidenceHolds, JudgedAsAProjectWants, SharedRules, VersionsThatHold],
+})

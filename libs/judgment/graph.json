@@ -555,7 +555,7 @@
       "id": "obligations.Applied",
       "kind": "requirement",
       "title": "The decisions a shipment applies hold",
-      "source": "src/obligations.ts:86",
+      "source": "src/obligations.ts:107",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -567,7 +567,7 @@
       "id": "obligations.AppliedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the decisions applied",
-      "source": "src/obligations.ts:435",
+      "source": "src/obligations.ts:456",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -585,7 +585,7 @@
       "id": "obligations.Checked",
       "kind": "requirement",
       "title": "The artefacts a shipment ships are checked",
-      "source": "src/obligations.ts:132",
+      "source": "src/obligations.ts:153",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -606,7 +606,7 @@
       "id": "obligations.CheckedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the artefacts checked",
-      "source": "src/obligations.ts:454",
+      "source": "src/obligations.ts:475",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -632,7 +632,7 @@
       "id": "obligations.CheckWays",
       "kind": "vocabulary",
       "title": "Ways of checking",
-      "source": "src/obligations.ts:116",
+      "source": "src/obligations.ts:137",
       "fields": {
         "owner": "trame",
         "words": {
@@ -646,7 +646,7 @@
       "id": "obligations.Identified",
       "kind": "requirement",
       "title": "Who calls a shipment's programs is identified",
-      "source": "src/obligations.ts:178",
+      "source": "src/obligations.ts:199",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -658,7 +658,7 @@
       "id": "obligations.IdentifiedCriteria",
       "kind": "acceptance",
       "title": "Criteria of who calls",
-      "source": "src/obligations.ts:317",
+      "source": "src/obligations.ts:338",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -692,7 +692,7 @@
       "id": "obligations.PartPublished",
       "kind": "requirement",
       "title": "Whether a project publishes a part",
-      "source": "src/obligations.ts:225",
+      "source": "src/obligations.ts:246",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -704,7 +704,7 @@
       "id": "obligations.PartPublishedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the parts a project publishes",
-      "source": "src/obligations.ts:364",
+      "source": "src/obligations.ts:385",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -738,7 +738,7 @@
       "id": "obligations.Preceded",
       "kind": "requirement",
       "title": "The artefacts a shipment ships were shipped first by those that precede it",
-      "source": "src/obligations.ts:263",
+      "source": "src/obligations.ts:284",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -750,7 +750,7 @@
       "id": "obligations.PrecededCriteria",
       "kind": "acceptance",
       "title": "Criteria of the stages",
-      "source": "src/obligations.ts:381",
+      "source": "src/obligations.ts:402",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -776,7 +776,7 @@
       "id": "obligations.Published",
       "kind": "requirement",
       "title": "What people decided is published",
-      "source": "src/obligations.ts:243",
+      "source": "src/obligations.ts:264",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -791,7 +791,7 @@
       "id": "obligations.PublishedCriteria",
       "kind": "acceptance",
       "title": "Criteria of what is published",
-      "source": "src/obligations.ts:343",
+      "source": "src/obligations.ts:364",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -833,7 +833,7 @@
       "id": "obligations.Reviewed",
       "kind": "requirement",
       "title": "The data a shipment carries is reviewed",
-      "source": "src/obligations.ts:99",
+      "source": "src/obligations.ts:120",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -848,7 +848,7 @@
       "id": "obligations.ReviewedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the data reviewed",
-      "source": "src/obligations.ts:444",
+      "source": "src/obligations.ts:465",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -870,7 +870,7 @@
       "id": "obligations.Ruled",
       "kind": "requirement",
       "title": "The project's rules hold",
-      "source": "src/obligations.ts:149",
+      "source": "src/obligations.ts:170",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -882,7 +882,7 @@
       "id": "obligations.RuledCriteria",
       "kind": "acceptance",
       "title": "Criteria of the rules held",
-      "source": "src/obligations.ts:468",
+      "source": "src/obligations.ts:489",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -900,7 +900,7 @@
       "id": "obligations.Safe",
       "kind": "requirement",
       "title": "The packages a shipment uses are safe",
-      "source": "src/obligations.ts:162",
+      "source": "src/obligations.ts:183",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -912,7 +912,7 @@
       "id": "obligations.SafeCriteria",
       "kind": "acceptance",
       "title": "Criteria of the packages safe",
-      "source": "src/obligations.ts:477",
+      "source": "src/obligations.ts:498",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -930,7 +930,7 @@
       "id": "obligations.Served",
       "kind": "requirement",
       "title": "The product a shipment serves holds",
-      "source": "src/obligations.ts:50",
+      "source": "src/obligations.ts:71",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -942,7 +942,7 @@
       "id": "obligations.ServedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the product served",
-      "source": "src/obligations.ts:420",
+      "source": "src/obligations.ts:441",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -968,7 +968,7 @@
       "id": "obligations.Verified",
       "kind": "requirement",
       "title": "The code a shipment ships is verified",
-      "source": "src/obligations.ts:35",
+      "source": "src/obligations.ts:56",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -983,7 +983,7 @@
       "id": "obligations.VerifiedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the code verified",
-      "source": "src/obligations.ts:395",
+      "source": "src/obligations.ts:416",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2046,7 +2046,7 @@
       },
       "result": {
         "path": "src",
-        "code": "37646522"
+        "code": "76e8e9e2"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
