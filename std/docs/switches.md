@@ -94,8 +94,8 @@ What the body receives, or what a port answers with it: the product's data
 | [Node's command line](tooling.md#NodeProgramCommands) | 4 | 0 |
 | [Programs run by Node](tooling.md#NodeProgramRuns) | 2 | 0 |
 | [Programs run in memory](tooling.md#ProgramRunsInMemory) | 2 | 2 |
-| [Object](typescript.md#ObjectLiteral) | 1 | 0 |
-| [Property](typescript.md#Property) | 2 | 0 |
+| [Object](typescript.md#ObjectLiteral) | 1 | 1 |
+| [Property](typescript.md#Property) | 2 | 2 |
 
 <a id="answer"></a>
 
