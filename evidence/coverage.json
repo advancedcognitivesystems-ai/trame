@@ -4,7 +4,7 @@
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "e412f423",
+    "fingerprint": "717ec49f",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -209,7 +209,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5e34df5820bd7532d400902d5f3b4ed6a13582301f878700aa00de7cb581060b"
+    "seal": "e2bb6bcfaeef4a61bfbe200645261b2aa7080fddabb61c99b828118139a92de8"
   },
   {
     "node": "branches.TwoWays",
@@ -237,7 +237,7 @@
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "e1150f08",
+    "fingerprint": "020d794e",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.DoctorAsks",
@@ -348,301 +348,299 @@
       }
     ],
     "signature": "attribution",
-    "seal": "c309bb99c5133135b2076771ec5eb43cc677508757d6c289f6aa621f313be149"
+    "seal": "1ab54ed9f18537fa9205063520807c8dd9ad1801feb697f2d0ea29e838811827"
   },
   {
     "node": "commands.Advance",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "41bd2b76",
+    "fingerprint": "d1cb5829",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.AdvanceStopsOrRefuses"
     ],
-    "value": 22,
+    "value": 24,
     "ran": [
       {
-        "line": 104,
-        "column": 39,
-        "run": "one-way",
-        "left": [
-          105
-        ]
-      },
-      {
         "line": 109,
-        "column": 11,
+        "column": 39,
         "run": "one-way",
         "left": [
           110
         ]
       },
       {
-        "line": 112,
+        "line": 114,
+        "column": 11,
+        "run": "one-way",
+        "left": [
+          115
+        ]
+      },
+      {
+        "line": 117,
         "column": 38,
         "run": "both",
         "left": []
       },
       {
-        "line": 113,
+        "line": 118,
         "column": 19,
         "run": "one-way",
         "left": [
-          114
-        ]
-      },
-      {
-        "line": 115,
-        "column": 6,
-        "run": "one-way",
-        "left": [
-          117
+          119
         ]
       },
       {
         "line": 120,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          122
+        ]
+      },
+      {
+        "line": 125,
         "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 130,
+        "line": 135,
         "column": 6,
         "run": "one-way",
         "left": [
-          132
+          137
         ]
       },
       {
-        "line": 140,
+        "line": 145,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 156,
+        "line": 161,
         "column": 78,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 165,
+        "line": 170,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 171,
+        "line": 176,
         "column": 40,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 172,
+        "line": 177,
         "column": 40,
         "run": "both",
         "left": []
       },
       {
-        "line": 183,
+        "line": 188,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 190,
+        "line": 195,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 196,
+        "line": 201,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 204,
+        "line": 209,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 208,
+        "line": 213,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 216,
-        "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 218,
+        "line": 221,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
         "line": 223,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 228,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 229,
+        "line": 234,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 235,
+        "line": 240,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 238,
+        "line": 243,
         "column": 8,
         "run": "one-way",
         "left": [
-          239
+          244
         ]
       },
       {
-        "line": 242,
+        "line": 247,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 246,
+        "line": 251,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 248,
+        "line": 253,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 252,
+        "line": 257,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 254,
+        "line": 259,
         "column": 8,
         "run": "one-way",
         "left": [
-          255
+          260
         ]
       },
       {
-        "line": 258,
+        "line": 263,
         "column": 61,
         "run": "both",
         "left": []
       },
       {
-        "line": 264,
+        "line": 269,
         "column": 38,
         "run": "both",
         "left": []
       },
       {
-        "line": 266,
+        "line": 271,
         "column": 6,
         "run": "one-way",
         "left": [
-          267
+          272
         ]
       },
       {
-        "line": 270,
+        "line": 275,
         "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 279,
-        "column": 6,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 279,
-        "column": 94,
-        "run": "one-way",
-        "left": [
-          280
-        ]
-      },
-      {
-        "line": 282,
-        "column": 16,
-        "run": "one-way",
-        "left": [
-          283
-        ]
-      },
-      {
-        "line": 283,
-        "column": 18,
         "run": "both",
         "left": []
       },
       {
         "line": 284,
         "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 284,
+        "column": 94,
         "run": "one-way",
         "left": [
           285
         ]
       },
       {
-        "line": 285,
-        "column": 19,
+        "line": 287,
+        "column": 16,
+        "run": "one-way",
+        "left": [
+          288
+        ]
+      },
+      {
+        "line": 288,
+        "column": 18,
         "run": "both",
         "left": []
       },
       {
         "line": 289,
         "column": 6,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 293,
-        "column": 6,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 299,
-        "column": 6,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 302,
-        "column": 8,
         "run": "one-way",
         "left": [
-          304
+          290
         ]
       },
       {
+        "line": 290,
+        "column": 19,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 294,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 298,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 315,
+        "column": 74,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 317,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
         "line": 318,
-        "column": 24,
+        "column": 35,
         "run": "one-way",
         "left": [
           319
@@ -650,104 +648,176 @@
       },
       {
         "line": 320,
-        "column": 64,
-        "run": "one-way",
-        "left": [
-          321
-        ]
-      },
-      {
-        "line": 323,
-        "column": 63,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 331,
-        "column": 8,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 339,
-        "column": 8,
-        "run": "one-way",
-        "left": [
-          340
-        ]
-      },
-      {
-        "line": 360,
-        "column": 39,
-        "run": "never",
-        "left": [
-          361
-        ],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 364,
-        "column": 10,
-        "run": "never",
-        "left": [
-          366
-        ],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 375,
-        "column": 19,
-        "run": "one-way",
-        "left": [
-          376
-        ]
-      },
-      {
-        "line": 378,
-        "column": 46,
+        "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 382,
+        "line": 320,
+        "column": 40,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 321,
+        "column": 15,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 323,
         "column": 13,
         "run": "both",
         "left": []
       },
       {
-        "line": 386,
+        "line": 328,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 330,
+        "column": 22,
+        "run": "one-way",
+        "left": [
+          331
+        ]
+      },
+      {
+        "line": 331,
+        "column": 19,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 332,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 342,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 345,
+        "column": 8,
+        "run": "one-way",
+        "left": [
+          347
+        ]
+      },
+      {
+        "line": 361,
+        "column": 24,
+        "run": "one-way",
+        "left": [
+          362
+        ]
+      },
+      {
+        "line": 363,
+        "column": 64,
+        "run": "one-way",
+        "left": [
+          364
+        ]
+      },
+      {
+        "line": 366,
+        "column": 108,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 375,
+        "column": 8,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 383,
+        "column": 8,
+        "run": "one-way",
+        "left": [
+          384
+        ]
+      },
+      {
+        "line": 404,
+        "column": 39,
+        "run": "never",
+        "left": [
+          405
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 408,
+        "column": 10,
+        "run": "never",
+        "left": [
+          410
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 419,
+        "column": 19,
+        "run": "one-way",
+        "left": [
+          420
+        ]
+      },
+      {
+        "line": 422,
+        "column": 46,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 426,
+        "column": 13,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 430,
         "column": 28,
         "run": "one-way",
         "left": [
-          387
+          431
         ]
       },
       {
-        "line": 387,
+        "line": 431,
         "column": 76,
         "run": "one-way",
         "left": [
-          388
+          432
         ]
       },
       {
-        "line": 398,
+        "line": 442,
         "column": 10,
         "run": "both",
         "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "c18da4dc25acb6ae5fbd64faedeb51a4703245fc352f81e412969c0b3eba30cc"
+    "seal": "993fb66579b886e2d78b9d9c8dd3eea721df4e7be3b9e156b78d7f508244ae6c"
   },
   {
     "node": "commands.Amend",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "ba564fd1",
+    "fingerprint": "88f601b3",
     "scenarios": [
       "command-scenarios.ValueAmended"
     ],
@@ -805,14 +875,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "cd6cf7eb4cc893b7b5e6741fdc44fd775a3390c295d4333ee3e6ea7dd8ca492e"
+    "seal": "0018a974b867abdbc5d4c4319142da1ebb96328679f0ee0e1317c10de60fc298"
   },
   {
     "node": "commands.Amending",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "860e9d8d",
+    "fingerprint": "dd07222f",
     "scenarios": [
       "command-scenarios.ValueAmended"
     ],
@@ -995,14 +1065,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "71aa301cf1baea27a119788929c592cab98f7a615a64619d541f8518ad4e54be"
+    "seal": "9a25acbbc3ad679de110fa90984c68d5e414d9354d68c057bb7ba66d83079ce1"
   },
   {
     "node": "commands.Assembler",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "31c66134",
+    "fingerprint": "2f03f44b",
     "scenarios": [
       "command-scenarios.ComponentAssembled",
       "command-scenarios.ComponentRun",
@@ -1139,14 +1209,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "bacf6b29c8f518c1bf4a539734f8684eb8666ebeab8fa4ce82bb3bec86a006d5"
+    "seal": "04ac87b3369fcb62e02e4be5b5b2bd5189f7d83d0378d185044a4c904dd2859c"
   },
   {
     "node": "commands.Audit",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "3e4859b8",
+    "fingerprint": "e37701ca",
     "scenarios": [
       "command-scenarios.PackagesAudited"
     ],
@@ -1257,14 +1327,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ec293fc064dd33977b8a9d657242ec4606dc73511360896db204d6f2bac94dbd"
+    "seal": "d6553dacb0d9f4f5729fb3929c4b3b8db407ae9fb3ce8edabac7c0415f46b083"
   },
   {
     "node": "commands.CommandOrView",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "34d1bbc6",
+    "fingerprint": "9f505ae2",
     "scenarios": [
       "command-scenarios.LibraryCommandRun",
       "command-scenarios.ProjectCommandRun"
@@ -1390,14 +1460,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "6605a4630b953e5a12ffd46aa2a8e9c07acac2919ffac56857387059e5d187e6"
+    "seal": "77f535b525606d86990ded3d1925a386ca7fcd4c958dadbcb54bb16a78af0cf9"
   },
   {
     "node": "commands.Deliver",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "769b4876",
+    "fingerprint": "1abd7906",
     "scenarios": [
       "command-scenarios.PageDelivered",
       "command-scenarios.ShipmentsRun",
@@ -1501,14 +1571,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ccd9cb0476ba99190f32a19f8e0a14a3e9dcb738d08c196c2cd4abb408549e08"
+    "seal": "be4c6c0ca5dc01d81e0cd6b8a9236c815853d753e6f25e565f40375ef3c4dfe4"
   },
   {
     "node": "commands.Doctor",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "1b60a0d8",
+    "fingerprint": "e1f3c7cb",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -1551,14 +1621,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5a64a83995b5900d866b185079c64b7dd031d9a6af8af940c60524209c315087"
+    "seal": "84ce0bb8be95652c34f314d7fe161da2c65237fe90ae76820e9aaa31918a42b3"
   },
   {
     "node": "commands.EvidenceBringing",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "ba0e40c3",
+    "fingerprint": "57b3cc03",
     "scenarios": [
       "command-scenarios.EvidenceBroughtBack"
     ],
@@ -1613,14 +1683,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "83e9484c18aee8200de8d43301acfad222fd37eab97572f46679cde8c9acb383"
+    "seal": "4b289a91013ced32a2f42c355b3cc21f7a944ee31c26172e1bb1e43f3d219a7f"
   },
   {
     "node": "commands.EvidenceGiving",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "d6dc7ae7",
+    "fingerprint": "eeda6822",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -1893,14 +1963,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5b9ea756da4d4854d38a8dc6b0918b8627e55ef6a6298ff077a513a92bda7258"
+    "seal": "7fd4a889cae8583cad264e86ff8eef6a3a680dd31697779b49607f2c730f7660"
   },
   {
     "node": "commands.EvidenceSealing",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "42ebcd38",
+    "fingerprint": "12b99939",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -1964,7 +2034,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "2414e556501fce4da9fc11a95e4b9b3bac90120e11b116c8d2774d0995e16d39"
+    "seal": "ca1d842cfb7186d9df833e4f963bb782fc257028c5eef896d241fbb126021cd1"
   },
   {
     "node": "commands.ExampleRewriting",
@@ -2049,7 +2119,7 @@
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "81b60103",
+    "fingerprint": "7d456bf7",
     "scenarios": [
       "command-scenarios.ExamplesMet"
     ],
@@ -2127,14 +2197,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a2927d41d614c281b3bd41387c7c0dd16eedd02d1ed14066b15182f4b9a64f5c"
+    "seal": "82071c831e69782ac25227b2ff55841e08d7965f1edf6232dfe57f46076b95a1"
   },
   {
     "node": "commands.Help",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "691da6a0",
+    "fingerprint": "9e161284",
     "scenarios": [
       "command-scenarios.LibraryCommandRun",
       "command-scenarios.ProjectCommandRun"
@@ -2203,190 +2273,228 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b9d87d84902e75ccf64c934dc48ef0e7a33168d16954e8cc861fcd300bb4e571"
+    "seal": "4148d0f1bd61940633e2d036010100024e9b9086407836e415baafe0d870e62b"
   },
   {
     "node": "commands.Init",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "9ddd1fc4",
+    "fingerprint": "2827dd40",
     "scenarios": [
       "command-scenarios.ProjectRepaired",
       "command-scenarios.ProjectStarted"
     ],
-    "value": 6,
+    "value": 13,
     "ran": [
       {
-        "line": 95,
+        "line": 100,
         "column": 24,
         "run": "both",
         "left": []
       },
       {
-        "line": 97,
+        "line": 102,
         "column": 16,
         "run": "both",
         "left": []
       },
       {
-        "line": 97,
+        "line": 102,
         "column": 26,
         "run": "one-way",
         "left": [
-          98
+          103
         ]
       },
       {
-        "line": 99,
+        "line": 104,
         "column": 6,
         "run": "one-way",
         "left": [
-          100
+          105
         ]
       },
       {
-        "line": 108,
+        "line": 113,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 113,
-        "column": 40,
-        "run": "one-way",
-        "left": [
-          114
-        ]
+        "line": 116,
+        "column": 15,
+        "run": "both",
+        "left": []
       },
       {
         "line": 120,
+        "column": 17,
+        "run": "one-way",
+        "left": [
+          121
+        ]
+      },
+      {
+        "line": 133,
+        "column": 40,
+        "run": "one-way",
+        "left": [
+          134
+        ]
+      },
+      {
+        "line": 133,
+        "column": 75,
+        "run": "never",
+        "left": [
+          134,
+          134
+        ]
+      },
+      {
+        "line": 140,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 124,
+        "line": 144,
         "column": 24,
         "run": "one-way",
         "left": [
-          125
+          145
         ]
       },
       {
-        "line": 124,
+        "line": 144,
         "column": 115,
         "run": "one-way",
         "left": [
-          125
+          145
         ]
       },
       {
-        "line": 135,
+        "line": 151,
+        "column": 37,
+        "run": "one-way",
+        "left": [
+          152
+        ]
+      },
+      {
+        "line": 157,
+        "column": 17,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 157,
+        "column": 35,
+        "run": "one-way",
+        "left": [
+          158
+        ]
+      },
+      {
+        "line": 162,
         "column": 17,
         "run": "one-way",
         "left": [
-          136
+          163
         ]
       },
       {
-        "line": 140,
-        "column": 17,
-        "run": "one-way",
-        "left": [
-          141
-        ]
-      },
-      {
-        "line": 148,
+        "line": 170,
         "column": 16,
         "run": "both",
         "left": []
       },
       {
-        "line": 149,
+        "line": 171,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 173,
+        "line": 195,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 174,
+        "line": 196,
         "column": 13,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 176,
-        "column": 6,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 182,
-        "column": 6,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 185,
-        "column": 8,
-        "run": "one-way",
-        "left": [
-          186
-        ]
-      },
-      {
-        "line": 191,
-        "column": 20,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 193,
-        "column": 22,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 195,
+        "line": 198,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
         "line": 204,
-        "column": 11,
-        "run": "one-way",
-        "left": [
-          205
-        ]
+        "column": 6,
+        "run": "both",
+        "left": []
       },
       {
         "line": 207,
-        "column": 19,
+        "column": 8,
         "run": "one-way",
         "left": [
           208
         ]
+      },
+      {
+        "line": 213,
+        "column": 20,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 215,
+        "column": 22,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 217,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 226,
+        "column": 11,
+        "run": "one-way",
+        "left": [
+          227
+        ]
+      },
+      {
+        "line": 229,
+        "column": 19,
+        "run": "one-way",
+        "left": [
+          230
+        ]
       }
     ],
     "signature": "attribution",
-    "seal": "32414fa596aa4b552c89754d7bbb605606e9025d0c648e18d2bc667602cca0f1"
+    "seal": "53f94074b9b8d64c6f62a08ff6351ed289b2678b9f136311efb04f2a1c74f7c9"
   },
   {
     "node": "commands.Measure",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "a63a3ac2",
+    "fingerprint": "6347509f",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand"
     ],
@@ -2402,14 +2510,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e014a54ea84453c38a892d1b2f2b47f61476ebdbb8e48aada556b5e6576440aa"
+    "seal": "5bf2b33046c48e96ec208b4d43de032715d3366edd19fec29eedc0967dabb3b4"
   },
   {
     "node": "commands.Preparation",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "81e40113",
+    "fingerprint": "c8e73165",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -2846,14 +2954,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9e61f931d287dfa71d9cba171d092d74239378652d908fa25c3129f4b43677cc"
+    "seal": "abd242cbdfa0852ef97f1c830cccb84b889b14fc4b98683f02e38a924fc6df6f"
   },
   {
     "node": "commands.ProjectActs",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "72c51768",
+    "fingerprint": "a8073d35",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand"
     ],
@@ -2894,14 +3002,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "be226dea6bf2d437db97bf04418f58e2771c5bbb84a3b7d5a821c203c3fb618e"
+    "seal": "6f39d6719b3dc1f3fd752538930cc8e25660eb5b12f64ac7f9611e112023d5b3"
   },
   {
     "node": "commands.ProjectCommands",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "debe54bd",
+    "fingerprint": "cae9bf9b",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -3012,14 +3120,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8746458537c8d831ff8de863467340050b626392631cc272c074764460a3afed"
+    "seal": "e578888af8a7b09b6c48cac4d3d543b9263c7a9bd091bb53776654d1b27d3751"
   },
   {
     "node": "commands.ProjectPage",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "cabad90f",
+    "fingerprint": "e6f8b620",
     "scenarios": [
       "command-scenarios.PageAsTheProjectAssemblesIt"
     ],
@@ -3095,14 +3203,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "872f8bbcd43e9ebf19814c431f2317d8c4b6a09164643c913bf14c03f438611b"
+    "seal": "8a1d36d1fbeb46bf7c50f5bba113953fcf80da6768437baa4697e4530051f53d"
   },
   {
     "node": "commands.Publish",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "3ed16749",
+    "fingerprint": "93321d91",
     "scenarios": [
       "command-scenarios.DeclarationsPublished",
       "command-scenarios.PartsChosenPublished",
@@ -3145,14 +3253,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "53a646969bb42dfcbe3ddbd754eb8b98ee19a9b39581ec7cde2db3462bb39095"
+    "seal": "6d44e2855f4048d2ef5bf54aac67933d13923c22d78bfe28a3ce40fe8ae2dd11"
   },
   {
     "node": "commands.RecordEvidence",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "ccde2577",
+    "fingerprint": "9fbfe772",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -3222,14 +3330,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "96dc7cd5509f0ddf89029defb09feaffedf5cd0548091422012c7bf2a5f69fc9"
+    "seal": "a1f20d4987868d172c6d7db7ea1fe222b2d46ce32968e6aa12827c378d58c9b1"
   },
   {
     "node": "commands.ReferencesModule",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "73f0b0f1",
+    "fingerprint": "194378a6",
     "scenarios": [
       "command-scenarios.ProjectStarted"
     ],
@@ -3269,14 +3377,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3def495cacef52f58a37764d6e82df6c73ef2110a7e3880ea946496e5066eba4"
+    "seal": "c6fcd1bf12eca2421b4368a579e710e990a79fa21428bd98d971260b71c2f007"
   },
   {
     "node": "commands.Registry",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "55024742",
+    "fingerprint": "f86ddf2e",
     "scenarios": [
       "command-scenarios.RegistryFilled"
     ],
@@ -3320,14 +3428,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f72edb206efbf7f90c6654ed96f5eee077774fd864911be2e4e7555d9e731049"
+    "seal": "f6bed2ef335fae379f209debed000ff1d3ccafa471abf6e18d2f5f31d89d8314"
   },
   {
     "node": "commands.Release",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "75b66f55",
+    "fingerprint": "996a160d",
     "scenarios": [
       "command-scenarios.LibraryReleased"
     ],
@@ -3481,14 +3589,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "6913591ce8e7d1f1acc9965af89e830fea8f45cc034afad78b6bfe67e703e1ff"
+    "seal": "d4bb933e5b4730a64b6865b24c7f084bba71a1318743fc3f8572b634ae0f9755"
   },
   {
     "node": "commands.RenderView",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "90533eb1",
+    "fingerprint": "c294257b",
     "scenarios": [
       "command-scenarios.ProjectCommandRun"
     ],
@@ -3537,14 +3645,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "2e7a996116749a7a71912e3cf6eb70491031ce0926683989a6ecba165499cb8c"
+    "seal": "26a47ec8947faee7c1407f5ea10c118b9a9f4d29adda217afd55043f5082cd2d"
   },
   {
     "node": "commands.Run",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "42ca27ef",
+    "fingerprint": "20b9882d",
     "scenarios": [
       "command-scenarios.ComponentRun"
     ],
@@ -3560,14 +3668,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "dd2a0e86feb2676a85ba3bcdc03fdf21c7ffddda068bb278e6bc2f41409c00e6"
+    "seal": "9950418c089b0960f1b525b3a108fbe232257bc3badaf1858d97d63b1a36b316"
   },
   {
     "node": "commands.Ship",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "a69f3dcd",
+    "fingerprint": "e39c17f0",
     "scenarios": [
       "command-scenarios.LibraryReleased",
       "command-scenarios.ShipmentsRun",
@@ -4058,14 +4166,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d40e240e89b41edfeb60ff12352fb851d3cc5b88b6da423a589fd95558ff4084"
+    "seal": "b3ddcc34ee3ffdae20acb1d5fbbf4346fd95e4a309f9277bb69b8365fa8f6e13"
   },
   {
     "node": "commands.Taking",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "b64f5650",
+    "fingerprint": "96065983",
     "scenarios": [
       "command-scenarios.ProjectRepaired",
       "command-scenarios.ProjectStarted"
@@ -4300,14 +4408,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5f620ed1d6906e1e41660c4cd33b59c6e69459483adb664741c3f3d018c02558"
+    "seal": "72afb24b23c25243ecf96fed8b06ec44a27f8efcd9479ff948d81ccf6febeab4"
   },
   {
     "node": "commands.TestKinds",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "80014a55",
+    "fingerprint": "7a0dac02",
     "scenarios": [
       "command-scenarios.LawsTested"
     ],
@@ -4339,14 +4447,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "27e8f965ecd563d61bde72d04abb10bcb764d67203d390ee97a73dc1bf426f7c"
+    "seal": "929ace81dd939cec5815d160ec59257f141ad9aff300017629fd815673937c72"
   },
   {
     "node": "commands.Upgrade",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "db0f6073",
+    "fingerprint": "e83feaf5",
     "scenarios": [
       "command-scenarios.PackagesUpgraded"
     ],
@@ -4450,14 +4558,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ec49bfc2bb8bb10b675c89a96cb2783c3471f95cec0319af1ca54ad321f7caf0"
+    "seal": "25b23ce01876d4fe174c877afa5cb6d17d5cba49331477bb231c2b11be83da78"
   },
   {
     "node": "commands.WriteManifest",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "65b1691d",
+    "fingerprint": "a78b014c",
     "scenarios": [
       "command-scenarios.ManifestWritten"
     ],
@@ -4517,141 +4625,147 @@
         "left": []
       },
       {
-        "line": 114,
+        "line": 113,
+        "column": 35,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 115,
         "column": 53,
         "run": "one-way",
         "left": [
-          115
+          116
         ]
       },
       {
-        "line": 120,
+        "line": 121,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 125,
+        "line": 126,
         "column": 2,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 136,
+        "line": 137,
         "column": 11,
         "run": "one-way",
         "left": [
-          137
+          138
         ]
       },
       {
-        "line": 139,
+        "line": 140,
         "column": 6,
         "run": "one-way",
         "left": [
-          140
+          141
         ]
       },
       {
-        "line": 147,
+        "line": 148,
         "column": 11,
         "run": "both",
         "left": []
       },
       {
-        "line": 150,
+        "line": 151,
         "column": 6,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 161,
+        "line": 164,
         "column": 12,
         "run": "one-way",
         "left": [
-          162
+          165
         ]
       },
       {
-        "line": 163,
+        "line": 166,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 166,
+        "line": 169,
         "column": 55,
         "run": "one-way",
         "left": [
-          167
+          170
         ]
       },
       {
-        "line": 167,
+        "line": 170,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 183,
+        "line": 186,
         "column": 13,
         "run": "one-way",
         "left": [
-          184
+          187
         ]
       },
       {
-        "line": 192,
+        "line": 195,
         "column": 17,
         "run": "one-way",
         "left": [
-          195
-        ]
-      },
-      {
-        "line": 196,
-        "column": 6,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 196,
-        "column": 13,
-        "run": "one-way",
-        "left": [
-          197
+          198
         ]
       },
       {
         "line": 199,
         "column": 6,
-        "run": "never",
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 199,
+        "column": 13,
+        "run": "one-way",
         "left": [
           200
+        ]
+      },
+      {
+        "line": 202,
+        "column": 6,
+        "run": "never",
+        "left": [
+          203
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 200,
+        "line": 203,
         "column": 19,
         "run": "never",
         "left": [
-          201,
-          201
+          204,
+          204
         ]
       }
     ],
     "signature": "attribution",
-    "seal": "49f40200e68a447275222a220a976f9441540534c0675d5431600cebef1b0d36"
+    "seal": "6c2bef73389247b87913c3a741ba9bc26f82df4d1e8bc23d45cfb56ed6243e58"
   },
   {
     "node": "delivery.DeliveredStyle",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "52fe9010",
+    "fingerprint": "d5e84ec0",
     "scenarios": [
       "command-scenarios.PageDelivered",
       "command-scenarios.ShipmentsRun",
@@ -4668,14 +4782,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "0c6a7aba42dff7f4b96c9dea8a844ca08837eb107c7bd11a88c2762c70d2148e"
+    "seal": "d7379eca7c8df4d204f7a2de2647b7064a6ea96ed6c4f204f39a38784a70f592"
   },
   {
     "node": "delivery.NamesLed",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "f3c13eab",
+    "fingerprint": "024285b4",
     "scenarios": [
       "command-scenarios.PageAsTheProjectAssemblesIt",
       "command-scenarios.PageDelivered",
@@ -4694,14 +4808,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9b27e9025e48c3ef531ecf32abd24dbad11c0608d19067758e448cff11de2f1e"
+    "seal": "734a15593c26fd4dec0b00251a05cb1cf7cddb3194003e769da70a1b15e43f6a"
   },
   {
     "node": "doctor.Asking",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "acea7892",
+    "fingerprint": "ad7e39c1",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4717,14 +4831,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "c61c3b84155ee12493b89b1bc7bb1807d3f12dcdca5c782622b65f95584546e9"
+    "seal": "1eb8e48d173e4e08485bab9a3f8ba50df93d50eac0ae1937ffc5aa8f5a47d1d8"
   },
   {
     "node": "doctor.InstallerAnswers",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "a0c95596",
+    "fingerprint": "9d6cf1c5",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4739,14 +4853,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "cb81689e078e52a210ee8c9b4c5a51e77360b3a0f976ea69dab39880805f8ffb"
+    "seal": "cb725c3a4696ae5b7118ab6f2ead92ff66cc7b839fab6a056b317520aa93a166"
   },
   {
     "node": "doctor.ProgramsAnswer",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "2c5f453e",
+    "fingerprint": "09505c6d",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4760,14 +4874,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5fdcd9f7c7ce744fb0e685092dc46ab6864acd0886d89184f1bd6e1383a2192a"
+    "seal": "5fc312db63df9fa03ce293c04dedc7d46ff6c7821f3fc7c8139a2856cbc159bc"
   },
   {
     "node": "doctor.RunsAnswer",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "b0ba92e4",
+    "fingerprint": "59411817",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4782,14 +4896,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "fb6bb3a6266cc81a479cf98a4a4bb6a509332237fcd4e01501341a0a45b553ed"
+    "seal": "129ec39e113b262a116eb562e3653f469566c7554286e2bdd3d701a0ca661eed"
   },
   {
     "node": "doctor.TreesAnswer",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "053de8c2",
+    "fingerprint": "a65f24b1",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4804,7 +4918,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "960cc01b8a32f076f61195a3b6dfe52912b61cd3bdf93ad6d0e06df0e968c3d8"
+    "seal": "4c667a2b0b83cf9283b23e49a7209facd9bd2630c4d774332bbccf0f384cee23"
   },
   {
     "node": "documents.VisibleText",
@@ -4838,7 +4952,7 @@
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "bed3b661",
+    "fingerprint": "a675ad80",
     "scenarios": [
       "command-scenarios.ComponentAssembled",
       "command-scenarios.ComponentRun",
@@ -5222,14 +5336,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "228bb9c0f1b1fcb5ed614653a95803d91d34e6616e4d914abe43a4713f32e256"
+    "seal": "d944862b78fd80b5fe0d010f1caef098bf5f140c1c4341076cad8471de8db33e"
   },
   {
     "node": "engine.CompilationApi",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "e6fc8684",
+    "fingerprint": "eeae6002",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -5944,10 +6058,8 @@
       {
         "line": 367,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          368
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 368,
@@ -6033,14 +6145,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "c59d0105c32c8c246fc021051fec1e79f97573ab0b8a2e7a06265d80c4473d02"
+    "seal": "24d46016e80f36d99acba9b8210bed64d87298ef024cfc393d5b9979431fb370"
   },
   {
     "node": "engine.Compiler",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "a9f90174",
+    "fingerprint": "70a7354b",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -6069,6 +6181,22 @@
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
       "command-scenarios.ValueAmended",
+      "judgment/obligations.AppliedCriteria",
+      "judgment/obligations.CheckedCriteria",
+      "judgment/obligations.IdentifiedCriteria",
+      "judgment/obligations.PartPublishedCriteria",
+      "judgment/obligations.PrecededCriteria",
+      "judgment/obligations.PublishedCriteria",
+      "judgment/obligations.ReviewedCriteria",
+      "judgment/obligations.RuledCriteria",
+      "judgment/obligations.SafeCriteria",
+      "judgment/obligations.ServedCriteria",
+      "judgment/obligations.VerifiedCriteria",
+      "judgment/rules.LinkedCriteria",
+      "judgment/rules.NeverReachesCriteria",
+      "judgment/rules.ReachesCriteria",
+      "judgment/rules.WithoutEffectsCriteria",
+      "judgment/rules.WordsOfCriteria",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
       "scenarios.BranchesClassed",
@@ -6077,7 +6205,7 @@
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.KindLaws"
     ],
-    "value": 115,
+    "value": 114,
     "ran": [
       {
         "line": 286,
@@ -6299,30 +6427,30 @@
         "left": []
       },
       {
-        "line": 501,
-        "column": 8,
-        "run": "one-way",
-        "left": [
-          502
-        ]
-      },
-      {
-        "line": 504,
-        "column": 69,
-        "run": "one-way",
-        "left": [
-          505
-        ]
-      },
-      {
-        "line": 528,
-        "column": 80,
+        "line": 491,
+        "column": 36,
         "run": "both",
         "left": []
       },
       {
-        "line": 536,
-        "column": 10,
+        "line": 502,
+        "column": 8,
+        "run": "one-way",
+        "left": [
+          503
+        ]
+      },
+      {
+        "line": 505,
+        "column": 69,
+        "run": "one-way",
+        "left": [
+          506
+        ]
+      },
+      {
+        "line": 529,
+        "column": 80,
         "run": "both",
         "left": []
       },
@@ -6334,31 +6462,31 @@
       },
       {
         "line": 538,
-        "column": 21,
-        "run": "one-way",
-        "left": [
-          539
-        ]
+        "column": 10,
+        "run": "both",
+        "left": []
       },
       {
         "line": 539,
         "column": 21,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 540,
-        "column": 15,
         "run": "one-way",
         "left": [
-          541
+          540
         ]
       },
       {
-        "line": 542,
-        "column": 10,
+        "line": 540,
+        "column": 21,
         "run": "both",
         "left": []
+      },
+      {
+        "line": 541,
+        "column": 15,
+        "run": "one-way",
+        "left": [
+          542
+        ]
       },
       {
         "line": 543,
@@ -6367,67 +6495,67 @@
         "left": []
       },
       {
-        "line": 562,
+        "line": 544,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 563,
         "column": 41,
         "run": "both",
         "left": []
       },
       {
-        "line": 564,
+        "line": 565,
         "column": 54,
         "run": "both",
         "left": []
       },
       {
-        "line": 566,
+        "line": 567,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 569,
+        "line": 570,
         "column": 19,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 571,
-        "column": 71,
         "run": "both",
         "left": []
       },
       {
         "line": 572,
-        "column": 36,
+        "column": 71,
         "run": "both",
         "left": []
       },
       {
         "line": 573,
+        "column": 36,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 574,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 576,
+        "line": 577,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 579,
+        "line": 580,
         "column": 24,
         "run": "both",
         "left": []
       },
       {
-        "line": 583,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 595,
+        "line": 584,
         "column": 10,
         "run": "both",
         "left": []
@@ -6435,457 +6563,455 @@
       {
         "line": 596,
         "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 597,
+        "column": 10,
         "run": "one-way",
         "left": [
-          597
+          598
         ]
       },
       {
-        "line": 598,
+        "line": 599,
         "column": 20,
         "run": "one-way",
         "left": [
-          599
+          600
         ]
       },
       {
-        "line": 598,
+        "line": 599,
         "column": 68,
         "run": "both",
         "left": []
       },
       {
-        "line": 606,
+        "line": 607,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 615,
+        "line": 616,
         "column": 10,
         "run": "one-way",
         "left": [
-          616
+          617
         ]
       },
       {
-        "line": 617,
+        "line": 618,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 620,
+        "line": 621,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 624,
+        "line": 625,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 627,
+        "line": 628,
         "column": 22,
         "run": "both",
         "left": []
       },
       {
-        "line": 631,
+        "line": 632,
         "column": 31,
         "run": "both",
         "left": []
       },
       {
-        "line": 632,
+        "line": 633,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 633,
+        "line": 634,
         "column": 42,
         "run": "both",
         "left": []
       },
       {
-        "line": 643,
+        "line": 644,
         "column": 13,
         "run": "both",
         "left": []
       },
       {
-        "line": 643,
+        "line": 644,
         "column": 78,
         "run": "one-way",
         "left": [
-          644
+          645
         ]
       },
       {
-        "line": 648,
+        "line": 649,
         "column": 10,
         "run": "one-way",
         "left": [
-          649
+          650
         ]
       },
       {
-        "line": 650,
+        "line": 651,
         "column": 37,
         "run": "one-way",
         "left": [
-          651
+          652
         ]
       },
       {
-        "line": 653,
+        "line": 654,
         "column": 28,
         "run": "both",
         "left": []
       },
       {
-        "line": 653,
+        "line": 654,
         "column": 51,
         "run": "one-way",
         "left": [
-          654
+          655
         ]
       },
       {
-        "line": 654,
+        "line": 655,
         "column": 29,
         "run": "both",
         "left": []
       },
       {
-        "line": 670,
+        "line": 671,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 670,
+        "line": 671,
         "column": 36,
         "run": "both",
         "left": []
       },
       {
-        "line": 670,
+        "line": 671,
         "column": 59,
         "run": "one-way",
         "left": [
-          671
+          672
         ]
       },
       {
-        "line": 673,
+        "line": 674,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 675,
+        "line": 676,
         "column": 19,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 677,
+        "line": 678,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 677,
+        "line": 678,
         "column": 50,
         "run": "both",
         "left": []
       },
       {
-        "line": 680,
+        "line": 681,
         "column": 52,
         "run": "both",
         "left": []
       },
       {
-        "line": 681,
+        "line": 682,
         "column": 13,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 684,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 684,
-        "column": 41,
         "run": "both",
         "left": []
       },
       {
         "line": 685,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          686
-        ]
+        "run": "both",
+        "left": []
       },
       {
-        "line": 687,
+        "line": 685,
+        "column": 41,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 686,
         "column": 10,
         "run": "one-way",
         "left": [
-          688
-        ]
-      },
-      {
-        "line": 687,
-        "column": 60,
-        "run": "never",
-        "left": [
-          688,
-          688
+          687
         ]
       },
       {
         "line": 688,
         "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 688,
-        "column": 31,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 688,
-        "column": 32,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 688,
-        "column": 81,
         "run": "one-way",
         "left": [
           689
         ]
       },
       {
-        "line": 692,
-        "column": 31,
-        "run": "one-way",
+        "line": 688,
+        "column": 60,
+        "run": "never",
         "left": [
-          693
+          689,
+          689
         ]
       },
       {
-        "line": 714,
+        "line": 689,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 721,
-        "column": 34,
+        "line": 689,
+        "column": 31,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 689,
+        "column": 32,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 689,
+        "column": 81,
         "run": "one-way",
         "left": [
-          722
+          690
         ]
       },
       {
-        "line": 736,
+        "line": 693,
+        "column": 31,
+        "run": "one-way",
+        "left": [
+          694
+        ]
+      },
+      {
+        "line": 715,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 722,
+        "column": 34,
+        "run": "one-way",
+        "left": [
+          723
+        ]
+      },
+      {
+        "line": 737,
         "column": 26,
         "run": "both",
         "left": []
       },
       {
-        "line": 736,
+        "line": 737,
         "column": 57,
         "run": "both",
         "left": []
       },
       {
-        "line": 736,
+        "line": 737,
         "column": 86,
         "run": "both",
         "left": []
       },
       {
-        "line": 737,
+        "line": 738,
         "column": 14,
         "run": "one-way",
         "left": [
-          739
+          740
         ]
       },
       {
-        "line": 741,
+        "line": 742,
         "column": 16,
         "run": "one-way",
         "left": [
-          742
+          743
         ]
       },
       {
-        "line": 743,
+        "line": 744,
         "column": 16,
         "run": "both",
         "left": []
       },
       {
-        "line": 745,
+        "line": 746,
         "column": 16,
         "run": "one-way",
         "left": [
-          747
+          748
         ]
       },
       {
-        "line": 748,
+        "line": 749,
         "column": 16,
         "run": "one-way",
         "left": [
-          749
+          750
         ]
       },
       {
-        "line": 753,
+        "line": 754,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 755,
+        "line": 756,
         "column": 14,
         "run": "both",
         "left": []
-      },
-      {
-        "line": 758,
-        "column": 16,
-        "run": "one-way",
-        "left": [
-          759
-        ]
       },
       {
         "line": 759,
         "column": 16,
         "run": "one-way",
         "left": [
-          761
+          760
         ]
       },
       {
         "line": 760,
+        "column": 16,
+        "run": "one-way",
+        "left": [
+          762
+        ]
+      },
+      {
+        "line": 761,
         "column": 18,
         "run": "never",
         "left": [
-          761
+          762
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 765,
+        "line": 766,
         "column": 69,
         "run": "one-way",
         "left": [
-          766
+          767
         ]
       },
       {
-        "line": 767,
+        "line": 768,
         "column": 16,
         "run": "one-way",
         "left": [
-          768
+          769
         ]
       },
       {
-        "line": 773,
+        "line": 774,
         "column": 24,
         "run": "both",
         "left": []
       },
       {
-        "line": 774,
+        "line": 775,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 776,
+        "line": 777,
         "column": 14,
         "run": "one-way",
         "left": [
-          778
+          779
         ]
       },
       {
-        "line": 780,
-        "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
         "line": 781,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 781,
+        "line": 782,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 782,
         "column": 32,
         "run": "both",
         "left": []
       },
       {
-        "line": 783,
+        "line": 784,
         "column": 27,
         "run": "both",
         "left": []
       },
       {
-        "line": 785,
+        "line": 786,
         "column": 39,
         "run": "both",
         "left": []
       },
       {
-        "line": 786,
+        "line": 787,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 786,
+        "line": 787,
         "column": 82,
         "run": "both",
         "left": []
       },
       {
-        "line": 800,
+        "line": 801,
         "column": 10,
         "run": "both",
         "left": []
-      },
-      {
-        "line": 802,
-        "column": 10,
-        "run": "one-way",
-        "left": [
-          803
-        ]
       },
       {
         "line": 803,
@@ -6897,305 +7023,304 @@
       },
       {
         "line": 804,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          805
+        ]
+      },
+      {
+        "line": 805,
         "column": 15,
         "run": "both",
         "left": []
       },
       {
-        "line": 812,
+        "line": 813,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 814,
+        "line": 815,
         "column": 10,
         "run": "one-way",
         "left": [
-          816
+          817
         ]
       },
       {
-        "line": 815,
+        "line": 816,
         "column": 12,
         "run": "never",
         "left": [
-          816
+          817
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 818,
-        "column": 22,
-        "run": "one-way",
-        "left": [
-          819
-        ]
-      },
-      {
         "line": 819,
-        "column": 12,
+        "column": 22,
         "run": "one-way",
         "left": [
           820
         ]
       },
       {
-        "line": 821,
+        "line": 820,
         "column": 12,
         "run": "one-way",
         "left": [
-          823
+          821
         ]
       },
       {
-        "line": 826,
+        "line": 822,
+        "column": 12,
+        "run": "one-way",
+        "left": [
+          824
+        ]
+      },
+      {
+        "line": 827,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 827,
+        "line": 828,
         "column": 14,
         "run": "one-way",
         "left": [
-          829
+          830
         ]
       },
       {
-        "line": 833,
+        "line": 834,
         "column": 14,
         "run": "one-way",
         "left": [
-          835
+          836
         ]
       },
       {
-        "line": 845,
+        "line": 846,
         "column": 53,
         "run": "both",
         "left": []
       },
       {
-        "line": 858,
+        "line": 859,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 861,
+        "line": 862,
         "column": 14,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 861,
+        "line": 862,
         "column": 35,
         "run": "never",
         "left": [
-          862
+          863
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 869,
+        "line": 870,
         "column": 27,
         "run": "never",
         "left": [
-          870
+          871
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 874,
+        "line": 875,
         "column": 12,
         "run": "one-way",
         "left": [
-          876
+          877
         ]
       },
       {
-        "line": 875,
+        "line": 876,
         "column": 18,
         "run": "never",
         "left": [
-          876,
-          876
+          877,
+          877
         ]
       },
       {
-        "line": 887,
+        "line": 888,
         "column": 12,
         "run": "one-way",
         "left": [
-          889
+          890
         ]
       },
       {
-        "line": 889,
+        "line": 890,
         "column": 14,
         "run": "never",
         "left": [
-          890,
-          892
-        ]
-      },
-      {
-        "line": 891,
-        "column": 16,
-        "run": "never",
-        "left": [
-          892,
+          891,
           893
         ]
       },
       {
-        "line": 897,
+        "line": 892,
+        "column": 16,
+        "run": "never",
+        "left": [
+          893,
+          894
+        ]
+      },
+      {
+        "line": 898,
         "column": 55,
+        "run": "one-way",
+        "left": [
+          901
+        ]
+      },
+      {
+        "line": 899,
+        "column": 73,
         "run": "one-way",
         "left": [
           900
         ]
       },
       {
-        "line": 898,
-        "column": 73,
-        "run": "one-way",
-        "left": [
-          899
-        ]
-      },
-      {
-        "line": 900,
+        "line": 901,
         "column": 12,
         "run": "one-way",
         "left": [
-          902
+          903
         ]
       },
       {
-        "line": 906,
+        "line": 907,
         "column": 12,
         "run": "one-way",
         "left": [
-          920
+          921
         ]
       },
       {
-        "line": 908,
+        "line": 909,
         "column": 45,
         "run": "one-way",
         "left": [
-          909
+          910
         ]
       },
       {
-        "line": 910,
+        "line": 911,
         "column": 14,
         "run": "one-way",
         "left": [
-          912
+          913
         ]
       },
       {
-        "line": 916,
+        "line": 917,
         "column": 29,
         "run": "one-way",
         "left": [
-          917
+          918
         ]
       },
       {
-        "line": 921,
+        "line": 922,
         "column": 56,
         "run": "both",
         "left": []
       },
       {
-        "line": 928,
+        "line": 929,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 932,
+        "line": 933,
         "column": 6,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 936,
+        "line": 937,
         "column": 10,
         "run": "one-way",
         "left": [
-          938
+          939
         ]
       },
       {
-        "line": 937,
+        "line": 938,
         "column": 23,
         "run": "never",
         "left": [
-          938,
-          938
+          939,
+          939
         ]
       },
       {
-        "line": 943,
+        "line": 944,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 944,
+        "line": 945,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 947,
+        "line": 948,
         "column": 21,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 948,
+        "line": 949,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 953,
+        "line": 954,
         "column": 10,
         "run": "one-way",
         "left": [
-          955
+          956
         ]
       },
       {
-        "line": 954,
+        "line": 955,
         "column": 8,
         "run": "never",
         "left": [
-          955
-        ],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 957,
-        "column": 14,
-        "run": "never",
-        "left": [
-          958
+          956
         ],
         "unwrittenLeft": true
       },
       {
         "line": 958,
-        "column": 10,
+        "column": 14,
         "run": "never",
         "left": [
           959
@@ -7203,301 +7328,302 @@
         "unwrittenLeft": true
       },
       {
-        "line": 964,
-        "column": 56,
+        "line": 959,
+        "column": 10,
         "run": "never",
         "left": [
-          965
+          960
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 981,
+        "line": 965,
+        "column": 56,
+        "run": "never",
+        "left": [
+          966
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 982,
         "column": 8,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 987,
+        "line": 988,
         "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 988,
-        "column": 23,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 988,
-        "column": 45,
         "run": "both",
         "left": []
       },
       {
         "line": 989,
+        "column": 23,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 989,
+        "column": 45,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 990,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 996,
+        "line": 997,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1025,
+        "line": 1026,
         "column": 17,
         "run": "both",
         "left": []
       },
       {
-        "line": 1029,
+        "line": 1030,
         "column": 94,
         "run": "both",
         "left": []
       },
       {
-        "line": 1045,
+        "line": 1046,
         "column": 36,
         "run": "both",
         "left": []
       },
       {
-        "line": 1047,
+        "line": 1048,
         "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 1051,
+        "line": 1052,
         "column": 31,
         "run": "both",
         "left": []
       },
       {
-        "line": 1051,
+        "line": 1052,
         "column": 42,
         "run": "one-way",
         "left": [
-          1052
+          1053
         ]
       },
       {
-        "line": 1052,
+        "line": 1053,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1054,
+        "line": 1055,
         "column": 29,
         "run": "one-way",
         "left": [
-          1055
+          1056
         ]
       },
       {
-        "line": 1054,
+        "line": 1055,
         "column": 64,
         "run": "one-way",
         "left": [
-          1055
+          1056
         ]
       },
       {
-        "line": 1056,
+        "line": 1057,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 1079,
+        "line": 1080,
         "column": 22,
         "run": "never",
         "left": [
-          1080
+          1081
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1081,
+        "line": 1082,
         "column": 20,
         "run": "never",
         "left": [
-          1082
+          1083
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1095,
+        "line": 1096,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 1095,
+        "line": 1096,
         "column": 8,
         "run": "one-way",
         "left": [
-          1098
+          1099
         ]
       },
       {
-        "line": 1097,
+        "line": 1098,
         "column": 12,
         "run": "never",
         "left": [
-          1098
+          1099
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1104,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
         "line": 1105,
-        "column": 74,
+        "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1107,
-        "column": 10,
+        "line": 1106,
+        "column": 74,
         "run": "both",
         "left": []
       },
       {
         "line": 1108,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1109,
         "column": 46,
         "run": "one-way",
         "left": [
-          1109
+          1110
         ]
       },
       {
-        "line": 1114,
+        "line": 1115,
         "column": 15,
         "run": "both",
         "left": []
       },
       {
-        "line": 1114,
+        "line": 1115,
         "column": 8,
         "run": "one-way",
         "left": [
-          1117
+          1118
         ]
       },
       {
-        "line": 1116,
+        "line": 1117,
         "column": 15,
         "run": "never",
         "left": [
-          1117
+          1118
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1124,
+        "line": 1125,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1125,
+        "line": 1126,
         "column": 10,
         "run": "one-way",
         "left": [
-          1126
+          1127
         ]
       },
       {
-        "line": 1129,
+        "line": 1130,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1131,
+        "line": 1132,
         "column": 24,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1140,
-        "column": 10,
         "run": "both",
         "left": []
       },
       {
         "line": 1141,
-        "column": 35,
-        "run": "one-way",
-        "left": [
-          1142
-        ]
-      },
-      {
-        "line": 1148,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
+        "line": 1142,
+        "column": 35,
+        "run": "one-way",
+        "left": [
+          1143
+        ]
+      },
+      {
         "line": 1149,
-        "column": 22,
+        "column": 10,
         "run": "both",
         "left": []
       },
       {
         "line": 1150,
+        "column": 22,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1151,
         "column": 10,
         "run": "one-way",
         "left": [
-          1151
+          1152
         ]
       },
       {
-        "line": 1159,
+        "line": 1160,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1160,
+        "line": 1161,
         "column": 12,
         "run": "one-way",
         "left": [
-          1162
+          1163
         ]
       },
       {
-        "line": 1161,
+        "line": 1162,
         "column": 74,
         "run": "never",
         "left": [
-          1162
+          1163
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1166,
-        "column": 24,
-        "run": "one-way",
-        "left": [
-          1167
-        ]
-      },
-      {
         "line": 1167,
-        "column": 26,
+        "column": 24,
         "run": "one-way",
         "left": [
           1168
@@ -7505,671 +7631,669 @@
       },
       {
         "line": 1168,
-        "column": 14,
-        "run": "one-way",
-        "left": [
-          1170
-        ]
-      },
-      {
-        "line": 1171,
-        "column": 14,
-        "run": "one-way",
-        "left": [
-          1172
-        ]
-      },
-      {
-        "line": 1173,
         "column": 26,
         "run": "one-way",
         "left": [
-          1174
+          1169
+        ]
+      },
+      {
+        "line": 1169,
+        "column": 14,
+        "run": "one-way",
+        "left": [
+          1171
+        ]
+      },
+      {
+        "line": 1172,
+        "column": 14,
+        "run": "one-way",
+        "left": [
+          1173
         ]
       },
       {
         "line": 1174,
-        "column": 14,
+        "column": 26,
         "run": "one-way",
         "left": [
-          1176
+          1175
         ]
       },
       {
         "line": 1175,
+        "column": 14,
+        "run": "one-way",
+        "left": [
+          1177
+        ]
+      },
+      {
+        "line": 1176,
         "column": 99,
         "run": "never",
         "left": [
-          1176
+          1177
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1188,
+        "line": 1189,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1189,
+        "line": 1190,
         "column": 37,
         "run": "both",
         "left": []
       },
       {
-        "line": 1191,
+        "line": 1192,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 1193,
+        "line": 1194,
         "column": 22,
         "run": "both",
         "left": []
       },
       {
-        "line": 1194,
+        "line": 1195,
         "column": 122,
         "run": "one-way",
         "left": [
-          1195
-        ]
-      },
-      {
-        "line": 1196,
-        "column": 22,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1196,
-        "column": 30,
-        "run": "one-way",
-        "left": [
-          1197
-        ]
-      },
-      {
-        "line": 1196,
-        "column": 143,
-        "run": "one-way",
-        "left": [
-          1197
+          1196
         ]
       },
       {
         "line": 1197,
+        "column": 22,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1197,
+        "column": 30,
+        "run": "one-way",
+        "left": [
+          1198
+        ]
+      },
+      {
+        "line": 1197,
+        "column": 143,
+        "run": "one-way",
+        "left": [
+          1198
+        ]
+      },
+      {
+        "line": 1198,
         "column": 88,
         "run": "both",
         "left": []
       },
       {
-        "line": 1201,
+        "line": 1202,
         "column": 8,
         "run": "one-way",
         "left": [
-          1204
+          1205
         ]
       },
       {
-        "line": 1206,
+        "line": 1207,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1207,
-        "column": 26,
-        "run": "one-way",
-        "left": [
-          1208
-        ]
-      },
-      {
         "line": 1208,
-        "column": 17,
+        "column": 26,
         "run": "one-way",
         "left": [
           1209
         ]
       },
       {
-        "line": 1210,
+        "line": 1209,
+        "column": 17,
+        "run": "one-way",
+        "left": [
+          1210
+        ]
+      },
+      {
+        "line": 1211,
         "column": 12,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1210,
+        "line": 1211,
         "column": 49,
         "run": "one-way",
         "left": [
-          1211
+          1212
         ]
       },
       {
-        "line": 1215,
+        "line": 1216,
         "column": 12,
         "run": "one-way",
         "left": [
-          1216
-        ]
-      },
-      {
-        "line": 1217,
-        "column": 12,
-        "run": "one-way",
-        "left": [
-          1219
+          1217
         ]
       },
       {
         "line": 1218,
+        "column": 12,
+        "run": "one-way",
+        "left": [
+          1220
+        ]
+      },
+      {
+        "line": 1219,
         "column": 17,
         "run": "never",
         "left": [
-          1219
+          1220
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1228,
+        "line": 1229,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1236,
+        "line": 1237,
         "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1240,
-        "column": 23,
         "run": "both",
         "left": []
       },
       {
         "line": 1241,
+        "column": 23,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1242,
         "column": 30,
         "run": "both",
         "left": []
       },
       {
-        "line": 1243,
+        "line": 1244,
         "column": 17,
         "run": "both",
         "left": []
       },
       {
-        "line": 1246,
+        "line": 1247,
         "column": 47,
         "run": "both",
         "left": []
       },
       {
-        "line": 1249,
+        "line": 1250,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1251,
+        "line": 1252,
         "column": 43,
         "run": "both",
         "left": []
       },
       {
-        "line": 1251,
+        "line": 1252,
         "column": 77,
-        "run": "one-way",
-        "left": [
-          1252
-        ]
+        "run": "both",
+        "left": []
       },
       {
-        "line": 1257,
+        "line": 1258,
         "column": 46,
         "run": "one-way",
         "left": [
-          1258
+          1259
         ]
       },
       {
-        "line": 1257,
+        "line": 1258,
         "column": 72,
         "run": "both",
         "left": []
       },
       {
-        "line": 1262,
+        "line": 1263,
         "column": 34,
         "run": "both",
         "left": []
       },
       {
-        "line": 1267,
+        "line": 1268,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1269,
+        "line": 1270,
         "column": 43,
         "run": "both",
         "left": []
       },
       {
-        "line": 1279,
+        "line": 1280,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1281,
+        "line": 1282,
         "column": 33,
         "run": "one-way",
         "left": [
-          1282
+          1283
         ]
       },
       {
-        "line": 1282,
+        "line": 1283,
         "column": 14,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1288,
+        "line": 1289,
         "column": 52,
         "run": "one-way",
         "left": [
-          1289
+          1290
         ]
       },
       {
-        "line": 1292,
+        "line": 1293,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1294,
+        "line": 1295,
         "column": 12,
         "run": "one-way",
         "left": [
-          1296
+          1297
         ]
       },
       {
-        "line": 1299,
+        "line": 1300,
         "column": 32,
         "run": "one-way",
         "left": [
-          1300
+          1301
         ]
       },
       {
-        "line": 1303,
+        "line": 1304,
         "column": 69,
         "run": "both",
         "left": []
       },
       {
-        "line": 1309,
+        "line": 1310,
         "column": 22,
         "run": "both",
         "left": []
       },
       {
-        "line": 1310,
+        "line": 1311,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1311,
+        "line": 1312,
         "column": 30,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1320,
+        "line": 1321,
         "column": 31,
         "run": "one-way",
         "left": [
-          1321
+          1322
         ]
       },
       {
-        "line": 1328,
+        "line": 1329,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1333,
+        "line": 1334,
         "column": 8,
         "run": "one-way",
         "left": [
-          1336
+          1337
         ]
       },
       {
-        "line": 1338,
+        "line": 1339,
         "column": 12,
         "run": "one-way",
         "left": [
-          1339
+          1340
         ]
       },
       {
-        "line": 1346,
+        "line": 1347,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1349,
-        "column": 21,
-        "run": "one-way",
-        "left": [
-          1350
-        ]
-      },
-      {
         "line": 1350,
-        "column": 58,
+        "column": 21,
         "run": "one-way",
         "left": [
           1351
         ]
       },
       {
-        "line": 1355,
+        "line": 1351,
+        "column": 58,
+        "run": "one-way",
+        "left": [
+          1352
+        ]
+      },
+      {
+        "line": 1356,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1355,
+        "line": 1356,
         "column": 8,
         "run": "one-way",
         "left": [
-          1357
+          1358
         ]
       },
       {
-        "line": 1366,
+        "line": 1367,
         "column": 24,
         "run": "both",
         "left": []
       },
       {
-        "line": 1367,
+        "line": 1368,
         "column": 10,
         "run": "one-way",
         "left": [
-          1368
+          1369
         ]
       },
       {
-        "line": 1373,
+        "line": 1374,
         "column": 55,
         "run": "both",
         "left": []
       },
       {
-        "line": 1376,
+        "line": 1377,
         "column": 12,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1381,
+        "line": 1382,
         "column": 20,
         "run": "one-way",
         "left": [
-          1382
-        ]
-      },
-      {
-        "line": 1383,
-        "column": 39,
-        "run": "one-way",
-        "left": [
-          1384
+          1383
         ]
       },
       {
         "line": 1384,
-        "column": 10,
+        "column": 39,
         "run": "one-way",
         "left": [
-          1386
+          1385
         ]
       },
       {
-        "line": 1395,
+        "line": 1385,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          1387
+        ]
+      },
+      {
+        "line": 1396,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1398,
+        "line": 1399,
         "column": 8,
         "run": "one-way",
         "left": [
-          1401
+          1402
         ]
       },
       {
-        "line": 1400,
+        "line": 1401,
         "column": 12,
         "run": "never",
         "left": [
-          1401
+          1402
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1418,
+        "line": 1419,
         "column": 15,
         "run": "one-way",
         "left": [
-          1419
+          1420
         ]
       },
       {
-        "line": 1425,
+        "line": 1426,
         "column": 40,
         "run": "one-way",
         "left": [
-          1426
+          1427
         ]
       },
       {
-        "line": 1425,
+        "line": 1426,
         "column": 72,
         "run": "both",
         "left": []
       },
       {
-        "line": 1426,
+        "line": 1427,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1427,
+        "line": 1428,
         "column": 13,
         "run": "one-way",
         "left": [
-          1428
+          1429
         ]
       },
       {
-        "line": 1427,
+        "line": 1428,
         "column": 66,
         "run": "one-way",
         "left": [
-          1428
+          1429
         ]
       },
       {
-        "line": 1427,
+        "line": 1428,
         "column": 90,
         "run": "one-way",
         "left": [
-          1428
+          1429
         ]
       },
       {
-        "line": 1432,
+        "line": 1433,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 1438,
+        "line": 1439,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1441,
+        "line": 1442,
         "column": 10,
         "run": "both",
         "left": []
-      },
-      {
-        "line": 1446,
-        "column": 14,
-        "run": "one-way",
-        "left": [
-          1447
-        ]
       },
       {
         "line": 1447,
+        "column": 14,
+        "run": "one-way",
+        "left": [
+          1448
+        ]
+      },
+      {
+        "line": 1448,
         "column": 48,
         "run": "both",
         "left": []
       },
       {
-        "line": 1448,
-        "column": 42,
-        "run": "one-way",
-        "left": [
-          1449
-        ]
-      },
-      {
         "line": 1449,
-        "column": 14,
+        "column": 42,
         "run": "one-way",
         "left": [
           1450
         ]
       },
       {
-        "line": 1451,
+        "line": 1450,
+        "column": 14,
+        "run": "one-way",
+        "left": [
+          1451
+        ]
+      },
+      {
+        "line": 1452,
         "column": 127,
         "run": "one-way",
         "left": [
-          1452
+          1453
         ]
       },
       {
-        "line": 1456,
+        "line": 1457,
         "column": 61,
         "run": "one-way",
         "left": [
-          1457
+          1458
         ]
       },
       {
-        "line": 1460,
+        "line": 1461,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1461,
+        "line": 1462,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1461,
+        "line": 1462,
         "column": 54,
         "run": "both",
         "left": []
       },
       {
-        "line": 1469,
+        "line": 1470,
         "column": 18,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1470,
+        "line": 1471,
         "column": 12,
         "run": "one-way",
         "left": [
-          1471
+          1472
         ]
       },
       {
-        "line": 1473,
+        "line": 1474,
         "column": 12,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1477,
+        "line": 1478,
         "column": 16,
         "run": "never",
         "left": [
-          1478,
-          1478
+          1479,
+          1479
         ]
       },
       {
-        "line": 1480,
+        "line": 1481,
         "column": 10,
         "run": "one-way",
         "left": [
-          1481
-        ]
-      },
-      {
-        "line": 1484,
-        "column": 46,
-        "run": "one-way",
-        "left": [
-          1485
-        ]
-      },
-      {
-        "line": 1484,
-        "column": 51,
-        "run": "one-way",
-        "left": [
-          1485
+          1482
         ]
       },
       {
         "line": 1485,
-        "column": 10,
+        "column": 46,
+        "run": "one-way",
+        "left": [
+          1486
+        ]
+      },
+      {
+        "line": 1485,
+        "column": 51,
         "run": "one-way",
         "left": [
           1486
@@ -8177,126 +8301,125 @@
       },
       {
         "line": 1486,
-        "column": 163,
+        "column": 10,
         "run": "one-way",
         "left": [
           1487
         ]
       },
       {
-        "line": 1491,
-        "column": 37,
+        "line": 1487,
+        "column": 163,
         "run": "one-way",
         "left": [
-          1492
+          1488
         ]
       },
       {
-        "line": 1493,
-        "column": 10,
+        "line": 1492,
+        "column": 37,
         "run": "one-way",
         "left": [
-          1494
+          1493
         ]
       },
       {
         "line": 1494,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          1495
+        ]
+      },
+      {
+        "line": 1495,
         "column": 50,
         "run": "both",
         "left": []
       },
       {
-        "line": 1495,
+        "line": 1496,
         "column": 13,
         "run": "one-way",
         "left": [
-          1496
+          1497
         ]
       },
       {
-        "line": 1500,
+        "line": 1501,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1501,
+        "line": 1502,
         "column": 49,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1504,
+        "line": 1505,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1505,
+        "line": 1506,
         "column": 14,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1506,
+        "line": 1507,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 1510,
+        "line": 1511,
         "column": 59,
         "run": "both",
         "left": []
       },
       {
-        "line": 1513,
+        "line": 1514,
         "column": 24,
         "run": "one-way",
         "left": [
-          1514
+          1515
         ]
       },
       {
-        "line": 1514,
+        "line": 1515,
         "column": 21,
         "run": "one-way",
         "left": [
-          1517
+          1518
         ]
       },
       {
-        "line": 1516,
+        "line": 1517,
         "column": 38,
         "run": "never",
         "left": [
-          1517
+          1518
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1522,
+        "line": 1523,
         "column": 40,
         "run": "never",
         "left": [
-          1523,
-          1523
+          1524,
+          1524
         ]
       },
       {
-        "line": 1529,
-        "column": 15,
-        "run": "never",
-        "left": [
-          1530
-        ],
-        "unwrittenLeft": true
-      },
-      {
         "line": 1530,
-        "column": 16,
+        "column": 15,
         "run": "never",
         "left": [
           1531
@@ -8304,145 +8427,154 @@
         "unwrittenLeft": true
       },
       {
-        "line": 1536,
+        "line": 1531,
+        "column": 16,
+        "run": "never",
+        "left": [
+          1532
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 1537,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1539,
+        "line": 1540,
         "column": 8,
         "run": "one-way",
         "left": [
-          1542
+          1543
         ]
       },
       {
-        "line": 1541,
+        "line": 1542,
         "column": 12,
         "run": "never",
         "left": [
-          1542
+          1543
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1544,
-        "column": 19,
-        "run": "one-way",
-        "left": [
-          1545
-        ]
-      },
-      {
         "line": 1545,
-        "column": 116,
+        "column": 19,
         "run": "one-way",
         "left": [
           1546
         ]
       },
       {
-        "line": 1553,
+        "line": 1546,
+        "column": 116,
+        "run": "one-way",
+        "left": [
+          1547
+        ]
+      },
+      {
+        "line": 1554,
         "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 1554,
+        "line": 1555,
         "column": 13,
         "run": "both",
         "left": []
       },
       {
-        "line": 1561,
+        "line": 1562,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 1562,
+        "line": 1563,
         "column": 10,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1566,
+        "line": 1567,
         "column": 12,
         "run": "one-way",
         "left": [
-          1568
+          1569
         ]
       },
       {
-        "line": 1577,
+        "line": 1578,
         "column": 64,
         "run": "both",
         "left": []
       },
       {
-        "line": 1580,
+        "line": 1581,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 1581,
+        "line": 1582,
         "column": 20,
         "run": "both",
         "left": []
       },
       {
-        "line": 1588,
+        "line": 1589,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 1591,
+        "line": 1592,
         "column": 8,
         "run": "one-way",
         "left": [
-          1594
+          1595
         ]
       },
       {
-        "line": 1596,
+        "line": 1597,
         "column": 20,
         "run": "one-way",
         "left": [
-          1597
+          1598
         ]
       },
       {
-        "line": 1596,
+        "line": 1597,
         "column": 68,
         "run": "both",
         "left": []
       },
       {
-        "line": 1604,
+        "line": 1605,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1608,
+        "line": 1609,
         "column": 35,
         "run": "both",
         "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "ab37b825ceb1e15118691db131c79b327623bbe300886e89190d71c5c978d114"
+    "seal": "96b0144808246fc6992ba0025fa19fc53f3f6efbe4634fd972907f70bb570c12"
   },
   {
     "node": "engine.Cycles",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "77fbad72",
+    "fingerprint": "db9f4b4e",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -8500,7 +8632,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4c72ba9e17232b6fc87c45bed922eb98fef0be21a350d56f40f60fa3552aef90"
+    "seal": "0cb7a0808cdca74182e6cf33697b56712d030d436bee29118bc71137c58b87c5"
   },
   {
     "node": "engine.DateBundle",
@@ -8565,7 +8697,7 @@
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "ea89df4a",
+    "fingerprint": "e5ae3dbf",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -8590,6 +8722,7 @@
       "command-scenarios.PartsChosenPublished",
       "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
+      "command-scenarios.ProjectStarted",
       "command-scenarios.PublishedValueChanged",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
@@ -8601,7 +8734,7 @@
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry"
     ],
-    "value": 6,
+    "value": 7,
     "ran": [
       {
         "line": 43,
@@ -8648,33 +8781,39 @@
         "left": []
       },
       {
-        "line": 106,
-        "column": 10,
-        "run": "never",
+        "line": 103,
+        "column": 51,
+        "run": "one-way",
         "left": [
-          107
-        ],
+          104
+        ]
+      },
+      {
+        "line": 107,
+        "column": 10,
+        "run": "one-way",
+        "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 108,
+        "line": 109,
         "column": 13,
         "run": "never",
         "left": [
-          109,
-          109
+          110,
+          110
         ]
       }
     ],
     "signature": "attribution",
-    "seal": "ff1b7c0af834eef22d0561076f2d68817a3fe1e95566a3c1f3a2a135c2d73832"
+    "seal": "fff191e49273b6707e0aec58001246c5638f0e7b59ea81fe4251155300f22302"
   },
   {
     "node": "engine.Fingerprints",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "feecdaa2",
+    "fingerprint": "4f650ffe",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -8732,14 +8871,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "204c7dc9de39102c0074e7553523cc01dccec2ee42a48f02c5f03af333be6129"
+    "seal": "96ad537a06e36c0c9a382e3d7bfbf0966415e1001f1eec2cba8b639c12824a23"
   },
   {
     "node": "engine.FreshMeasure",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "7380ce38",
+    "fingerprint": "2f963325",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand"
     ],
@@ -8775,16 +8914,17 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f6c9c01e7bee76310697e5910df6b39c044fd971c1d6c1a81e98d962cafe2ac8"
+    "seal": "6da4c8bc9b09fa69a7ec41e8f35d51551c580adfbb583b407c3d343c4a3fd2b1"
   },
   {
     "node": "engine.GraphApi",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "d328ebc8",
+    "fingerprint": "73eaf5bd",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
+      "command-scenarios.AdvanceInMemory",
       "command-scenarios.AdvanceStopsOrRefuses",
       "command-scenarios.ComponentAssembled",
       "command-scenarios.ComponentRun",
@@ -9422,14 +9562,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "968254a54f01501c6826574ab6ec34303164a44c2c7826bde418f653ae00cbb1"
+    "seal": "ffa94578af63c51911b7211a87be23afe0761f166694f2c67cb662ec637a49ee"
   },
   {
     "node": "engine.JudgedHarder",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "142429d6",
+    "fingerprint": "9853cfa5",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -9500,14 +9640,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e168df4fdfab4a9a7465d4d00eaa2211cf5f14cc32f4e6defa53a12d31eb28e8"
+    "seal": "ad2c527ece97013d0cc7b4b027d2bc709f3aa388e01849b3f6e729611fe00ecf"
   },
   {
     "node": "engine.Laws",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "2acb559d",
+    "fingerprint": "91f3cb09",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -10070,14 +10210,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "2ed02a66499acf122f72726c20190f3497e59d89e7e7a98b0474a09a83a37da4"
+    "seal": "b341b1c5cbdefdd490a620eedf7e99cc79bcc13c369ad43c0f5bb2fd2c6f5b07"
   },
   {
     "node": "engine.Lock",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "e51aae79",
+    "fingerprint": "b893d2df",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -10280,17 +10420,16 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ae71af179525a6ef6c13b3fdb8f172746562fda1fe4c5bebe69cf6b5d05d19a7"
+    "seal": "60d1f266a3f399d8eb47289e5aa0316cd553f82b0bb9bc825f382afa69318fdf"
   },
   {
     "node": "engine.MachineOutputs",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "1e2538b9",
+    "fingerprint": "bfedafdd",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
-      "command-scenarios.ComponentAssembled",
       "command-scenarios.EngineApiGiven",
       "command-scenarios.LibraryReleased",
       "command-scenarios.ManifestWritten",
@@ -10420,17 +10559,16 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ead153ccd10d626c1cbbe65806d60b4dfe04ec611f12b86fb4aebd88db2bf84d"
+    "seal": "7174e41d4a3cb5dbc395f12b4a3cce92063d7449b10b002686f7a33832b32b09"
   },
   {
     "node": "engine.PayloadBuilder",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "002ef1c4",
+    "fingerprint": "f1a7dc7f",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
-      "command-scenarios.ComponentAssembled",
       "command-scenarios.EngineApiGiven",
       "command-scenarios.LibraryReleased",
       "command-scenarios.ManifestWritten",
@@ -10495,14 +10633,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "2689b01e072b7c26d9997b3318256e279768570d6b0085e6ebd51d09d3454d88"
+    "seal": "05ba4298df43e33da52b57d424419e81f35e9b2c92e997ba91643ddb2ff33aee"
   },
   {
     "node": "engine.Project",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "d0dc3c29",
+    "fingerprint": "ff7656fb",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -10542,7 +10680,7 @@
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.KindLaws"
     ],
-    "value": 5,
+    "value": 8,
     "ran": [
       {
         "line": 64,
@@ -10630,17 +10768,39 @@
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
+      },
+      {
+        "line": 140,
+        "column": 33,
+        "run": "one-way",
+        "left": [
+          141
+        ]
+      },
+      {
+        "line": 142,
+        "column": 33,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 143,
+        "column": 11,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
       }
     ],
     "signature": "attribution",
-    "seal": "a5d59b993092100f1f0669864593a5eae611fd7d4545edaf0c84535471db0c6d"
+    "seal": "5b532a5675c0ae50794a3753a6a0ee567153e2b105831fb4113bc39675433376"
   },
   {
     "node": "engine.ProjectRuns",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "8cdd0f43",
+    "fingerprint": "3047a2bf",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -10717,14 +10877,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "1135b2723aeeddc08846d57d8c3f706d53d24d705ef83c0c1838b5374d51c488"
+    "seal": "4cecaf8aac9cfb6c513c57f0fe049f0446213bc0a7e834456dc8b91f56665a5b"
   },
   {
     "node": "engine.References",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "e52cea1f",
+    "fingerprint": "41ef5aba",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -10819,14 +10979,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "61169911f3e6898ff7328bae6a1a6dd197b2ed5132390908053f6f927d1c2b17"
+    "seal": "47ad0af260cc63d513a9976b090e01aaff74c68a55966a885f07d8dd9c0b3919"
   },
   {
     "node": "engine.ShipmentPipeline",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "75afce1e",
+    "fingerprint": "df9d1378",
     "scenarios": [
       "command-scenarios.EngineApiGiven",
       "command-scenarios.LawsTested",
@@ -10956,14 +11116,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "bd0450f4599769f4c07323695d98041863c5e484d55438821743e79a12948a6b"
+    "seal": "e6a877c41fd1dbb74f4ad38d1f4f800fd11d2230523e1936c8f53bc0e2903c87"
   },
   {
     "node": "engine.StaticAnalysis",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "5ec00619",
+    "fingerprint": "88af0e52",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -10999,7 +11159,7 @@
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry"
     ],
-    "value": 63,
+    "value": 61,
     "ran": [
       {
         "line": 172,
@@ -11173,37 +11333,15 @@
         "left": []
       },
       {
-        "line": 282,
+        "line": 285,
         "column": 23,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 283,
-        "column": 21,
-        "run": "one-way",
-        "left": [
-          284
-        ]
-      },
-      {
-        "line": 284,
-        "column": 48,
-        "run": "one-way",
-        "left": [
-          285
-        ]
-      },
-      {
-        "line": 285,
-        "column": 27,
-        "run": "both",
-        "left": []
-      },
-      {
         "line": 286,
-        "column": 33,
+        "column": 21,
         "run": "one-way",
         "left": [
           287
@@ -11211,268 +11349,280 @@
       },
       {
         "line": 287,
-        "column": 23,
-        "run": "both",
-        "left": []
+        "column": 48,
+        "run": "one-way",
+        "left": [
+          288
+        ]
       },
       {
         "line": 288,
-        "column": 20,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 289,
         "column": 27,
         "run": "both",
         "left": []
       },
       {
+        "line": 289,
+        "column": 33,
+        "run": "one-way",
+        "left": [
+          290
+        ]
+      },
+      {
         "line": 290,
-        "column": 21,
+        "column": 23,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 291,
+        "column": 20,
         "run": "both",
         "left": []
       },
       {
         "line": 292,
+        "column": 27,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 293,
+        "column": 21,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 295,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 316,
+        "line": 319,
         "column": 6,
         "run": "one-way",
         "left": [
-          317
+          320
         ]
-      },
-      {
-        "line": 320,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 321,
-        "column": 10,
-        "run": "both",
-        "left": []
       },
       {
         "line": 323,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          324
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 324,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 326,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          327
+        ]
+      },
+      {
+        "line": 327,
         "column": 13,
         "run": "both",
         "left": []
       },
       {
-        "line": 327,
-        "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 328,
-        "column": 18,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 329,
+        "line": 330,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
         "line": 331,
-        "column": 23,
+        "column": 18,
         "run": "both",
         "left": []
       },
       {
         "line": 332,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 333,
-        "column": 10,
-        "run": "one-way",
-        "left": [
-          334
-        ]
-      },
-      {
-        "line": 345,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 353,
-        "column": 6,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 356,
-        "column": 13,
-        "run": "one-way",
-        "left": [
-          357
-        ]
-      },
-      {
-        "line": 356,
-        "column": 57,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 364,
-        "column": 20,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 365,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 372,
-        "column": 12,
-        "run": "one-way",
-        "left": [
-          373
-        ]
-      },
-      {
-        "line": 372,
-        "column": 49,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 373,
+        "line": 334,
         "column": 23,
         "run": "both",
         "left": []
       },
       {
-        "line": 379,
+        "line": 335,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 380,
+        "line": 336,
         "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 385,
-        "column": 12,
         "run": "one-way",
         "left": [
-          387
+          337
         ]
       },
       {
-        "line": 389,
+        "line": 348,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 356,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 359,
+        "column": 13,
+        "run": "one-way",
+        "left": [
+          360
+        ]
+      },
+      {
+        "line": 359,
+        "column": 57,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 367,
+        "column": 20,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 368,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 375,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 375,
+        "column": 49,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 376,
+        "column": 23,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 382,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 383,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 388,
+        "column": 12,
+        "run": "one-way",
+        "left": [
+          390
+        ]
+      },
+      {
+        "line": 392,
         "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 390,
+        "line": 393,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 393,
+        "line": 396,
         "column": 14,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 395,
+        "line": 398,
         "column": 19,
-        "run": "one-way",
-        "left": [
-          398
-        ]
+        "run": "both",
+        "left": []
       },
       {
-        "line": 402,
+        "line": 405,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 403,
+        "line": 406,
         "column": 13,
         "run": "one-way",
         "left": [
-          414
+          417
         ]
       },
       {
-        "line": 406,
+        "line": 409,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 410,
+        "line": 413,
         "column": 17,
         "run": "both",
         "left": []
       },
       {
-        "line": 414,
+        "line": 417,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 428,
+        "line": 431,
         "column": 18,
         "run": "both",
         "left": []
       },
       {
-        "line": 429,
+        "line": 432,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 433,
+        "line": 436,
         "column": 12,
         "run": "one-way",
         "left": [
-          434
+          437
         ]
-      },
-      {
-        "line": 435,
-        "column": 12,
-        "run": "both",
-        "left": []
       },
       {
         "line": 438,
@@ -11481,189 +11631,119 @@
         "left": []
       },
       {
-        "line": 440,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
         "line": 441,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 443,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 455,
-        "column": 47,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 456,
-        "column": 50,
+        "line": 444,
+        "column": 10,
         "run": "both",
         "left": []
       },
       {
         "line": 458,
+        "column": 18,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 460,
+        "column": 11,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 466,
+        "column": 47,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 467,
+        "column": 50,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 469,
         "column": 6,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 461,
+        "line": 472,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 462,
+        "line": 473,
         "column": 13,
         "run": "both",
         "left": []
       },
       {
-        "line": 466,
+        "line": 477,
         "column": 18,
         "run": "both",
         "left": []
       },
       {
-        "line": 467,
+        "line": 478,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 470,
+        "line": 481,
         "column": 12,
         "run": "one-way",
         "left": [
-          471
+          482
         ]
       },
       {
-        "line": 472,
+        "line": 483,
         "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 477,
-        "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 481,
-        "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 482,
-        "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 487,
-        "column": 14,
         "run": "both",
         "left": []
       },
       {
         "line": 488,
-        "column": 29,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 489,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 490,
-        "column": 27,
-        "run": "one-way",
-        "left": [
-          491
-        ]
-      },
-      {
-        "line": 491,
-        "column": 32,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 491,
-        "column": 38,
-        "run": "one-way",
-        "left": [
-          492
-        ]
-      },
-      {
-        "line": 491,
-        "column": 89,
-        "run": "never",
-        "left": [
-          492,
-          492
-        ]
-      },
-      {
-        "line": 491,
-        "column": 133,
-        "run": "never",
-        "left": [
-          492,
-          492
-        ]
-      },
-      {
         "line": 492,
-        "column": 16,
-        "run": "one-way",
-        "left": [
-          493
-        ]
-      },
-      {
-        "line": 493,
-        "column": 29,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 495,
-        "column": 16,
+        "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 496,
-        "column": 25,
-        "run": "one-way",
-        "left": [
-          497
-        ]
+        "line": 493,
+        "column": 14,
+        "run": "both",
+        "left": []
       },
       {
-        "line": 496,
-        "column": 57,
+        "line": 498,
+        "column": 14,
         "run": "both",
         "left": []
       },
       {
         "line": 499,
-        "column": 27,
+        "column": 29,
         "run": "both",
         "left": []
       },
@@ -11674,169 +11754,214 @@
         "left": []
       },
       {
+        "line": 501,
+        "column": 27,
+        "run": "one-way",
+        "left": [
+          502
+        ]
+      },
+      {
+        "line": 502,
+        "column": 32,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 502,
+        "column": 38,
+        "run": "one-way",
+        "left": [
+          503
+        ]
+      },
+      {
+        "line": 502,
+        "column": 89,
+        "run": "never",
+        "left": [
+          503,
+          503
+        ]
+      },
+      {
+        "line": 502,
+        "column": 133,
+        "run": "never",
+        "left": [
+          503,
+          503
+        ]
+      },
+      {
         "line": 503,
-        "column": 30,
+        "column": 16,
+        "run": "one-way",
+        "left": [
+          504
+        ]
+      },
+      {
+        "line": 504,
+        "column": 29,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 506,
+        "column": 16,
         "run": "both",
         "left": []
       },
       {
-        "line": 504,
+        "line": 507,
+        "column": 25,
+        "run": "one-way",
+        "left": [
+          508
+        ]
+      },
+      {
+        "line": 507,
+        "column": 57,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 510,
+        "column": 27,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 511,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 505,
+        "line": 514,
+        "column": 30,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 515,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 516,
         "column": 65,
         "run": "both",
         "left": []
       },
       {
-        "line": 505,
+        "line": 516,
         "column": 103,
         "run": "both",
         "left": []
       },
       {
-        "line": 509,
+        "line": 520,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 520,
+        "line": 531,
         "column": 18,
         "run": "both",
         "left": []
       },
       {
-        "line": 521,
+        "line": 532,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 524,
+        "line": 535,
         "column": 12,
         "run": "one-way",
         "left": [
-          525
+          536
         ]
       },
       {
-        "line": 526,
+        "line": 537,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 528,
+        "line": 539,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 530,
+        "line": 541,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 552,
+        "line": 563,
         "column": 84,
         "run": "both",
         "left": []
       },
       {
-        "line": 560,
+        "line": 571,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 561,
+        "line": 572,
         "column": 38,
         "run": "one-way",
         "left": [
-          562
+          573
         ]
       },
       {
-        "line": 561,
+        "line": 572,
         "column": 72,
         "run": "both",
         "left": []
       },
       {
-        "line": 565,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 566,
-        "column": 13,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 569,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 571,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 573,
-        "column": 15,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 575,
+        "line": 576,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
         "line": 577,
-        "column": 20,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 578,
-        "column": 12,
+        "column": 13,
         "run": "both",
         "left": []
       },
       {
-        "line": 579,
-        "column": 18,
+        "line": 580,
+        "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 581,
-        "column": 15,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 583,
+        "line": 582,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
         "line": 584,
-        "column": 10,
+        "column": 15,
         "run": "both",
         "left": []
       },
@@ -11847,8 +11972,33 @@
         "left": []
       },
       {
-        "line": 590,
+        "line": 588,
+        "column": 20,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 589,
         "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 590,
+        "column": 18,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 592,
+        "column": 15,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 594,
+        "column": 10,
         "run": "both",
         "left": []
       },
@@ -11860,311 +12010,303 @@
       },
       {
         "line": 597,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 601,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 606,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 608,
         "column": 12,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 597,
+        "line": 608,
         "column": 59,
         "run": "both",
         "left": []
       },
       {
-        "line": 600,
+        "line": 611,
         "column": 42,
         "run": "both",
         "left": []
       },
       {
-        "line": 604,
+        "line": 615,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 606,
+        "line": 617,
         "column": 12,
         "run": "one-way",
         "left": [
-          607
+          618
         ]
       },
       {
-        "line": 607,
+        "line": 618,
         "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 608,
+        "line": 619,
         "column": 18,
         "run": "both",
         "left": []
       },
       {
-        "line": 609,
+        "line": 620,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 612,
-        "column": 15,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 615,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 616,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 617,
-        "column": 15,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 618,
-        "column": 15,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 620,
-        "column": 17,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 621,
+        "line": 623,
         "column": 15,
         "run": "both",
         "left": []
       },
       {
         "line": 626,
-        "column": 23,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 627,
-        "column": 52,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 627,
-        "column": 74,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 634,
-        "column": 6,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 638,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 641,
-        "column": 16,
+        "line": 627,
+        "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 642,
-        "column": 13,
+        "line": 628,
+        "column": 15,
         "run": "both",
         "left": []
       },
       {
-        "line": 650,
-        "column": 104,
+        "line": 629,
+        "column": 15,
         "run": "both",
         "left": []
       },
       {
-        "line": 660,
-        "column": 12,
+        "line": 631,
+        "column": 17,
         "run": "both",
         "left": []
       },
       {
-        "line": 661,
-        "column": 12,
+        "line": 632,
+        "column": 15,
         "run": "both",
         "left": []
       },
       {
-        "line": 663,
+        "line": 637,
         "column": 23,
         "run": "both",
         "left": []
       },
       {
-        "line": 663,
-        "column": 44,
+        "line": 638,
+        "column": 52,
         "run": "both",
         "left": []
       },
       {
-        "line": 664,
-        "column": 14,
+        "line": 638,
+        "column": 74,
         "run": "both",
         "left": []
       },
       {
-        "line": 664,
-        "column": 53,
+        "line": 645,
+        "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 665,
-        "column": 14,
+        "line": 649,
+        "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 680,
-        "column": 46,
+        "line": 652,
+        "column": 16,
         "run": "both",
         "left": []
       },
       {
-        "line": 680,
-        "column": 62,
+        "line": 653,
+        "column": 13,
         "run": "both",
         "left": []
       },
       {
-        "line": 691,
+        "line": 661,
+        "column": 104,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 671,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 695,
+        "line": 672,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 674,
+        "column": 23,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 674,
+        "column": 44,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 675,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 675,
+        "column": 53,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 676,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 691,
+        "column": 46,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 691,
+        "column": 62,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 702,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 706,
         "column": 13,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 699,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 700,
-        "column": 51,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 702,
-        "column": 17,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 704,
-        "column": 17,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 705,
-        "column": 58,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 706,
-        "column": 57,
-        "run": "one-way",
-        "left": [
-          707
-        ]
-      },
-      {
-        "line": 708,
-        "column": 17,
-        "run": "both",
-        "left": []
-      },
-      {
         "line": 710,
-        "column": 52,
+        "column": 10,
         "run": "both",
         "left": []
       },
       {
         "line": 711,
+        "column": 51,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 713,
         "column": 17,
         "run": "both",
         "left": []
       },
       {
-        "line": 712,
+        "line": 715,
+        "column": 17,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 716,
+        "column": 58,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 717,
+        "column": 57,
+        "run": "one-way",
+        "left": [
+          718
+        ]
+      },
+      {
+        "line": 719,
+        "column": 17,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 721,
+        "column": 52,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 722,
+        "column": 17,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 723,
         "column": 24,
         "run": "one-way",
         "left": [
-          713
+          724
         ]
       },
       {
-        "line": 733,
+        "line": 744,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 736,
+        "line": 747,
         "column": 20,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 739,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 739,
-        "column": 26,
-        "run": "one-way",
-        "left": [
-          740
-        ]
-      },
-      {
-        "line": 740,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 748,
-        "column": 10,
         "run": "both",
         "left": []
       },
@@ -12175,139 +12317,149 @@
         "left": []
       },
       {
-        "line": 752,
+        "line": 750,
+        "column": 26,
+        "run": "one-way",
+        "left": [
+          751
+        ]
+      },
+      {
+        "line": 751,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 759,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 761,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 763,
         "column": 14,
         "run": "one-way",
         "left": [
-          754
+          765
         ]
       },
       {
-        "line": 772,
+        "line": 783,
         "column": 23,
         "run": "one-way",
         "left": [
-          773
+          784
         ]
       },
       {
-        "line": 773,
+        "line": 784,
         "column": 13,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 776,
+        "line": 787,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 778,
+        "line": 789,
         "column": 23,
         "run": "both",
         "left": []
       },
       {
-        "line": 779,
+        "line": 790,
         "column": 22,
         "run": "both",
         "left": []
       },
       {
-        "line": 780,
+        "line": 791,
         "column": 12,
         "run": "one-way",
         "left": [
-          782
+          793
         ]
       },
       {
-        "line": 781,
+        "line": 792,
         "column": 21,
         "run": "never",
         "left": [
-          782,
-          782
+          793,
+          793
         ]
       },
       {
-        "line": 796,
+        "line": 807,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 798,
+        "line": 809,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 799,
+        "line": 810,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 815,
+        "line": 826,
         "column": 13,
         "run": "both",
         "left": []
       },
       {
-        "line": 820,
+        "line": 831,
         "column": 10,
         "run": "never",
         "left": [
-          822
+          833
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 821,
+        "line": 832,
         "column": 24,
         "run": "never",
         "left": [
-          822
+          833
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 821,
+        "line": 832,
         "column": 49,
         "run": "never",
         "left": [
-          822
+          833
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 828,
+        "line": 839,
         "column": 25,
         "run": "both",
         "left": []
       },
       {
-        "line": 830,
-        "column": 18,
-        "run": "one-way",
-        "left": [
-          831
-        ]
-      },
-      {
-        "line": 831,
-        "column": 12,
-        "run": "one-way",
-        "left": [
-          832
-        ]
-      },
-      {
         "line": 841,
-        "column": 10,
+        "column": 18,
         "run": "one-way",
         "left": [
           842
@@ -12315,63 +12467,50 @@
       },
       {
         "line": 842,
+        "column": 12,
+        "run": "one-way",
+        "left": [
+          843
+        ]
+      },
+      {
+        "line": 852,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          853
+        ]
+      },
+      {
+        "line": 853,
         "column": 20,
         "run": "both",
         "left": []
       },
       {
-        "line": 844,
+        "line": 855,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 845,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 866,
-        "column": 13,
-        "run": "never",
-        "left": [
-          867
-        ],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 868,
-        "column": 35,
-        "run": "never",
-        "left": [
-          869
-        ],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 871,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 873,
+        "line": 856,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
         "line": 877,
-        "column": 14,
-        "run": "one-way",
+        "column": 13,
+        "run": "never",
         "left": [
-          879
-        ]
+          878
+        ],
+        "unwrittenLeft": true
       },
       {
         "line": 879,
-        "column": 16,
+        "column": 35,
         "run": "never",
         "left": [
           880
@@ -12379,222 +12518,251 @@
         "unwrittenLeft": true
       },
       {
-        "line": 880,
-        "column": 28,
-        "run": "never",
-        "left": [
-          881
-        ],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 881,
-        "column": 16,
-        "run": "never",
-        "left": [
-          882
-        ],
-        "unwrittenLeft": true
-      },
-      {
         "line": 882,
-        "column": 16,
-        "run": "never",
-        "left": [
-          883
-        ],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 905,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 907,
+        "line": 884,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 888,
+        "column": 14,
+        "run": "one-way",
+        "left": [
+          890
+        ]
+      },
+      {
+        "line": 890,
+        "column": 16,
+        "run": "never",
+        "left": [
+          891
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 891,
+        "column": 28,
+        "run": "never",
+        "left": [
+          892
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 892,
+        "column": 16,
+        "run": "never",
+        "left": [
+          893
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 893,
+        "column": 16,
+        "run": "never",
+        "left": [
+          894
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 916,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 918,
         "column": 10,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 912,
+        "line": 923,
         "column": 24,
         "run": "both",
         "left": []
       },
       {
-        "line": 916,
+        "line": 927,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 932,
+        "line": 943,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 944,
+        "line": 955,
         "column": 30,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 946,
+        "line": 957,
         "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 948,
-        "column": 29,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 952,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 953,
-        "column": 27,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 954,
-        "column": 29,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 956,
-        "column": 29,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 958,
-        "column": 27,
         "run": "both",
         "left": []
       },
       {
         "line": 959,
-        "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 962,
-        "column": 22,
+        "column": 29,
         "run": "both",
         "left": []
       },
       {
         "line": 963,
-        "column": 26,
+        "column": 12,
         "run": "both",
         "left": []
       },
       {
         "line": 964,
-        "column": 16,
-        "run": "one-way",
-        "left": [
-          966
-        ]
+        "column": 27,
+        "run": "both",
+        "left": []
       },
       {
         "line": 965,
+        "column": 29,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 967,
+        "column": 29,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 969,
+        "column": 27,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 970,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 973,
+        "column": 22,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 974,
+        "column": 26,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 975,
+        "column": 16,
+        "run": "one-way",
+        "left": [
+          977
+        ]
+      },
+      {
+        "line": 976,
         "column": 21,
         "run": "never",
         "left": [
-          966
+          977
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 967,
+        "line": 978,
         "column": 16,
         "run": "one-way",
         "left": [
-          968
+          979
         ]
       },
       {
-        "line": 969,
+        "line": 980,
         "column": 22,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 970,
+        "line": 981,
         "column": 16,
         "run": "one-way",
         "left": [
-          971
+          982
         ]
       },
       {
-        "line": 975,
+        "line": 986,
         "column": 16,
         "run": "both",
         "left": []
       },
       {
-        "line": 977,
+        "line": 988,
         "column": 18,
         "run": "both",
         "left": []
       },
       {
-        "line": 978,
+        "line": 989,
         "column": 29,
         "run": "both",
         "left": []
       },
       {
-        "line": 979,
+        "line": 990,
         "column": 32,
         "run": "both",
         "left": []
       },
       {
-        "line": 980,
+        "line": 991,
         "column": 18,
         "run": "both",
         "left": []
       },
       {
-        "line": 985,
+        "line": 996,
         "column": 22,
         "run": "both",
         "left": []
       },
       {
-        "line": 992,
+        "line": 1003,
         "column": 20,
         "run": "both",
         "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "1b2d42f917fdcf486fa5b47ff75afb0af1cd040b4c8190b5e04d83f4e33cc04c"
+    "seal": "a0d868c1a0c0d1e65a0cc22f91ac4fff76d90337d788d0c6a402a28e55261f29"
   },
   {
     "node": "engine.Views",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "8ec88cda",
+    "fingerprint": "0712799b",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -12861,14 +13029,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "187eb516295f304820fb0e3b974e4261e1e55e2df4881dfa2105d6bbec759e44"
+    "seal": "e05efbfd019f08f3502cf39dbaed6fce071fb159b02e70a4458e7bac0f5237a4"
   },
   {
     "node": "engine.Watching",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "b10d1518",
+    "fingerprint": "8df9e974",
     "scenarios": [
       "command-scenarios.EngineApiGiven"
     ],
@@ -12900,14 +13068,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "6c101066e2e69cd6845d35b8a0bc6b5b3f30099b495ad82ee7e8b9544b170fee"
+    "seal": "9b74ca0e3abf64b506e086121195158d0ce5c6e010392c72131020ccad4d6ab8"
   },
   {
     "node": "engine.Wiring",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "b961c766",
+    "fingerprint": "da07d8af",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -12947,7 +13115,7 @@
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.KindLaws"
     ],
-    "value": 25,
+    "value": 24,
     "ran": [
       {
         "line": 73,
@@ -13147,10 +13315,8 @@
       {
         "line": 188,
         "column": 62,
-        "run": "one-way",
-        "left": [
-          189
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 192,
@@ -13304,14 +13470,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3deb0936bd47cbbc31a27bf40a7b57675af0496ef39c3b7475ee1d2a3e47f3f2"
+    "seal": "a9c55342ee5fafa86e59f1102664d7c9dc9d96bbd761c7de9de897170a716a92"
   },
   {
     "node": "generations.AcceptCandidate",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "f2a8c79d",
+    "fingerprint": "fdb480c6",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.AdvanceStopsOrRefuses",
@@ -13327,14 +13493,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a7e3c538da425b68821180d8fcef0daf84deb3cdc0ac1ed6106669d65064ac95"
+    "seal": "8b6fe47483a811b0379d184762da7c2f475cc675db0d6beceff77a7a9f248b40"
   },
   {
     "node": "generations.ReleaseRecords",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "0b8e194a",
+    "fingerprint": "a3888289",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.AdvanceStopsOrRefuses",
@@ -13406,14 +13572,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "1674aa51087d06d87e976317f4bfc6c60d16bc694ed49a4a02151cf66466b647"
+    "seal": "50d5d0c0799cd9e336c04b9c742131d55680362d39425f55fba034efae77cca5"
   },
   {
     "node": "languages.Drivers",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "d97926fb",
+    "fingerprint": "49301da7",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -13598,19 +13764,19 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5cfefad6636f249f3312d335128b00419345c9c81df26aff8654717c4389280a"
+    "seal": "e99e8d3bb36ebe071ac4367702a97b621ed419920a01d4fe4438e5a75c9c7ba9"
   },
   {
     "node": "laws.AnswersWithoutCrashing",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "2f59a1d4",
+    "fingerprint": "c53d6da4",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
-      "command-scenarios.ComponentAssembled",
       "command-scenarios.EvidenceForSomeone",
       "command-scenarios.ManifestWritten",
+      "command-scenarios.MeasuredOnDemand",
       "laws.AnswersWithoutCrashingCriteria"
     ],
     "value": 0,
@@ -13623,19 +13789,19 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d75cc62bdc36d1fb76cf97b95cdb625f8423fcf13f21d0fc8cce4b9b86e312f8"
+    "seal": "4e111e7f4bf03109556787251d96a0564235c0092750585399929862093e52d4"
   },
   {
     "node": "laws.BlockingHoleHasOwner",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "86cf920d",
+    "fingerprint": "b7297dbd",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
-      "command-scenarios.ComponentAssembled",
       "command-scenarios.EvidenceForSomeone",
       "command-scenarios.ManifestWritten",
+      "command-scenarios.MeasuredOnDemand",
       "laws.BlockingHoleHasOwnerCriteria"
     ],
     "value": 1,
@@ -13655,19 +13821,19 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ff57a4525e5dbd083ab82f0ad1016d0410da44a69cbd1f637dfed11ed2ba0d3b"
+    "seal": "f85675e5ffbbc094c16cb849544e0bfabc125a746001004c1557171e121b6139"
   },
   {
     "node": "laws.CompleteDeclaration",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "b17dca0f",
+    "fingerprint": "6d1d7c7f",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
-      "command-scenarios.ComponentAssembled",
       "command-scenarios.EvidenceForSomeone",
       "command-scenarios.ManifestWritten",
+      "command-scenarios.MeasuredOnDemand",
       "laws.CompleteDeclarationCriteria"
     ],
     "value": 0,
@@ -13686,14 +13852,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "871776e579e6df769dea3e95c82a76041afbbf081dc1944a2bf7086ebb7c6224"
+    "seal": "85e97869c0d31bd3650cdc91c5f9f4a49edceeaafaf81353d5e0959d44040555"
   },
   {
     "node": "laws.CompleteViewDeclaration",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "9bf02b49",
+    "fingerprint": "7a252548",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -13739,19 +13905,19 @@
       }
     ],
     "signature": "attribution",
-    "seal": "106cf0fcb91127116d765917c58a221e6b5eda396f5d46e549baf18c36878b9e"
+    "seal": "f49524abd45b5cbf26bab144f8965bfed85bf3c3c09aca2f1b6189e6327f3cf2"
   },
   {
     "node": "laws.HoleHasCode",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "436043c6",
+    "fingerprint": "4cebbeb6",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
-      "command-scenarios.ComponentAssembled",
       "command-scenarios.EvidenceForSomeone",
       "command-scenarios.ManifestWritten",
+      "command-scenarios.MeasuredOnDemand",
       "laws.HoleHasCodeCriteria"
     ],
     "value": 0,
@@ -13764,17 +13930,16 @@
       }
     ],
     "signature": "attribution",
-    "seal": "eb9be502f8ff33ec1a72ac3a2a84b0a9417836a46791a5d079b29d9ab0483e54"
+    "seal": "0439af596cb88dfb2b407faa7eb439c44a9a65beab745bf768b54b59d2b1edad"
   },
   {
     "node": "laws.IntermediateFormatOnly",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "21acb33d",
+    "fingerprint": "55db89f1",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
-      "command-scenarios.ComponentAssembled",
       "command-scenarios.EngineApiGiven",
       "command-scenarios.LawsTested",
       "command-scenarios.LibraryReleased",
@@ -13794,19 +13959,19 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8212d02540b977aec769fcf0eac647bae31dded938e63cf984d6beffe595650e"
+    "seal": "cffc5353adca3717c61ccb1444c87ea16c428d649a6090f968c7c3e479b8402c"
   },
   {
     "node": "laws.UnknownWithoutEvidence",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "ac8d234a",
+    "fingerprint": "f65578fa",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
-      "command-scenarios.ComponentAssembled",
       "command-scenarios.EvidenceForSomeone",
       "command-scenarios.ManifestWritten",
+      "command-scenarios.MeasuredOnDemand",
       "laws.UnknownWithoutEvidenceCriteria"
     ],
     "value": 0,
@@ -13819,14 +13984,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b43f3e19fbf2b30d619ad8a0dbfb1027e7c2e6fcba2e9cda917bf4c4ca4f2ac9"
+    "seal": "5e05eac5e94c64933ecbc332d7e1bad78c5be3099e468e4102f78ecb74239be0"
   },
   {
     "node": "libraries.LibraryOfAModule",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "b706ebaa",
+    "fingerprint": "4deb0f56",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -13873,14 +14038,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "57e1fa88127abe4a7dcc8e4306099dfb02747c64eb8d75005c16f6cc08b6d1cf"
+    "seal": "dc0976c08a609763d76e51b735a5bbf319e5931e554ac689883ddabd910ed6d7"
   },
   {
     "node": "libraries.ReleaseIsSettled",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "bd35c16a",
+    "fingerprint": "1c5f7f12",
     "scenarios": [
       "command-scenarios.LibraryReleased",
       "libraries.ReleaseIsSettledCriteria"
@@ -13895,14 +14060,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4bb5df8da131c41424f58ae0a238e7db2c20aaa230bc970f18111a2241d2932b"
+    "seal": "e9322b3b28aed6a0d7a068621ace4c5066f66bb6a97597a73b37653f280460d4"
   },
   {
     "node": "packages.VersionOrder",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "ca4b5b92",
+    "fingerprint": "a8c5812e",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -13941,51 +14106,51 @@
     "value": 3,
     "ran": [
       {
-        "line": 139,
+        "line": 137,
         "column": 19,
         "run": "one-way",
         "left": [
-          140
+          138
         ]
       },
       {
-        "line": 139,
+        "line": 137,
         "column": 36,
         "run": "one-way",
         "left": [
-          140
+          138
         ]
       },
       {
-        "line": 140,
+        "line": 138,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 148,
+        "line": 146,
         "column": 13,
         "run": "both",
         "left": []
       },
       {
-        "line": 148,
+        "line": 146,
         "column": 47,
         "run": "one-way",
         "left": [
-          149
+          147
         ]
       }
     ],
     "signature": "attribution",
-    "seal": "840b24aec82ba1575a80225d0891d03b8cbb1952d803a93f553b49afc9c8070e"
+    "seal": "32e70a3417149acd35aeb0f2a74ef29b7479b6382e74a8744a31bd05c8a45871"
   },
   {
     "node": "platform.CheckedByTypeScriptSeven",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "34f018fd",
+    "fingerprint": "01ee787a",
     "scenarios": [
       "command-scenarios.ProjectStarted",
       "scenarios.TypesCheckedAsTypeScriptSixChecks"
@@ -14022,7 +14187,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a0c6bdf85d385b7e0dfc2bf1730f1dcf705c156a70f3bf6e302e4455454cf852"
+    "seal": "d3bb2f1ecd51df99c301b63a4d660df19650a2c1ddc9a03b514b5276d82c13fa"
   },
   {
     "node": "platform.CheckedByTypeScriptSix",
@@ -14050,7 +14215,7 @@
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "1de7e273",
+    "fingerprint": "a53f4ea4",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.AdvanceStopsOrRefuses",
@@ -14091,14 +14256,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "319782b045954e3fa123836794a833166e6a27189a08ce3a6dc5c79cfa7c0c27"
+    "seal": "296c2f1542dc46d55216afd59edad2f7c840241d246bab8c98ce94ab328ffe30"
   },
   {
     "node": "platform.InPlaceSources",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "b64cc284",
+    "fingerprint": "5352bf66",
     "scenarios": [
       "command-scenarios.ValueAmended"
     ],
@@ -14166,14 +14331,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "eba46f4447569a892e3f5ea9a17d1d07c5d38f7d5b55cdb81e76694a539f6d64"
+    "seal": "7878e5dab0ab3efd9aabd4d108a4a8a1118c318bb0c4802999c96af6ab6a61c8"
   },
   {
     "node": "platform.LocalPaths",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "f1951032",
+    "fingerprint": "b90d742d",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14255,26 +14420,26 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9a8f2e9ba84806b163f237149f0d13e3a0b3554f5a6fa6066cd616914b3f6f13"
+    "seal": "dcec7853dc10667607f0c8980fa820ea3cb09ec481b47c61fde143ae05299a48"
   },
   {
     "node": "platform.LocalRegistry",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "0e5e42c6",
+    "fingerprint": "189ba97a",
     "scenarios": [
+      "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
+      "command-scenarios.EngineApiGiven",
       "command-scenarios.LibraryReleased",
-      "command-scenarios.ManifestWritten",
-      "command-scenarios.PackagesAudited",
-      "command-scenarios.PackagesUpgraded",
-      "command-scenarios.PageDelivered",
-      "command-scenarios.RegistryFilled",
-      "command-scenarios.ShipmentsRun",
-      "command-scenarios.StagesShipped"
+      "command-scenarios.MeasuredOnDemand",
+      "command-scenarios.ProjectRepaired",
+      "command-scenarios.ProjectStarted",
+      "command-scenarios.PublishedValueChanged",
+      "command-scenarios.RegistryFilled"
     ],
-    "value": 1,
+    "value": 2,
     "ran": [
       {
         "line": 12,
@@ -14295,23 +14460,31 @@
         "left": []
       },
       {
-        "line": 35,
+        "line": 34,
         "column": 13,
         "run": "one-way",
         "left": [
-          36
+          35
+        ]
+      },
+      {
+        "line": 39,
+        "column": 13,
+        "run": "one-way",
+        "left": [
+          40
         ]
       }
     ],
     "signature": "attribution",
-    "seal": "728eadbd3b7bf3ebde3f043560fce40daa2c9c884ff813bf61f4b1e7e6c09258"
+    "seal": "6ef3be59fe81224e0da6c791bf414a57af85efcad4577d41923f6d90f9844814"
   },
   {
     "node": "platform.MemoryFiles",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "05cc0093",
+    "fingerprint": "f2f04e5a",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14565,7 +14738,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "53a13e8cb6938e1b7398553e7754a09022e788af1a9c2b67c67c22dac689e94e"
+    "seal": "fb662374915fad8672c928441b3b2dfa7d2ee5a678c0e644dac20bf2f7bf8226"
   },
   {
     "node": "platform.NodeCommandLine",
@@ -14650,7 +14823,7 @@
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "c87d1a44",
+    "fingerprint": "edae9301",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14675,6 +14848,7 @@
       "command-scenarios.PartsChosenPublished",
       "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
+      "command-scenarios.ProjectStarted",
       "command-scenarios.PublishedValueChanged",
       "command-scenarios.RegistryFilled",
       "command-scenarios.ShipmentsRun",
@@ -14687,42 +14861,51 @@
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry"
     ],
-    "value": 1,
+    "value": 2,
     "ran": [
       {
-        "line": 13,
+        "line": 14,
         "column": 8,
         "run": "one-way",
         "left": [
-          14
+          15
         ]
       },
       {
-        "line": 16,
+        "line": 17,
         "column": 66,
         "run": "both",
         "left": []
       },
       {
-        "line": 16,
+        "line": 17,
         "column": 82,
         "run": "one-way",
         "left": [
-          17
+          18
+        ]
+      },
+      {
+        "line": 25,
+        "column": 15,
+        "run": "one-way",
+        "left": [
+          26
         ]
       }
     ],
     "signature": "attribution",
-    "seal": "29e3985d9822f7d38a21bc08d1cd54347280a5df9be1ff546df69fea6ecfd8e3"
+    "seal": "41c9781398f1f2bcdde1fb099371236ad2bc34b20e8aef99d7e8141c68d633cf"
   },
   {
     "node": "platform.ReadingsOnDisk",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "1af4fc95",
+    "fingerprint": "da3c90df",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
+      "command-scenarios.AdvanceInMemory",
       "command-scenarios.ComponentAssembled",
       "command-scenarios.ComponentRun",
       "command-scenarios.DeclarationsPublished",
@@ -14756,7 +14939,7 @@
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry"
     ],
-    "value": 2,
+    "value": 1,
     "ran": [
       {
         "line": 32,
@@ -14817,20 +15000,19 @@
       {
         "line": 74,
         "column": 14,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "bd599399554469e7da25da4df7146d14078b6c6f58428f1a7c389e5b5c0a5b20"
+    "seal": "55a5c7e7c55c8cdb9df08bd914e89cae31c03021902b495302eb30f9707699e4"
   },
   {
     "node": "platform.TsxLoader",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "2bd5c30f",
+    "fingerprint": "f49668bd",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14869,6 +15051,7 @@
       "command-scenarios.TerraformModulesChecked",
       "command-scenarios.ValueAmended",
       "commands/scenarios.BuildWritesTheDocuments",
+      "commands/scenarios.ComparedByHand",
       "commands/scenarios.CoverageOfTheSmallProject",
       "commands/scenarios.DevServesThePage",
       "commands/scenarios.PageExported",
@@ -14884,8 +15067,12 @@
       "documents/scenarios.LanguageWritten",
       "documents/scenarios.TheExplorerDraws",
       "documents/scenarios.ThePageIsMade",
+      "documents/scenarios.VariantsRendered",
       "judgment/scenarios.JudgedAsTheLanguage",
       "judgment/scenarios.JudgedStrictly",
+      "npm/scenarios.NewestPublishedOnce",
+      "npm/scenarios.SourceAnswersForTheNames",
+      "npm/scenarios.UnnamedProjectLeft",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
       "scenarios.BranchesClassed",
@@ -14923,7 +15110,7 @@
       "std/scenarios.SiteMadeFromItsProjects",
       "std/scenarios.ToolingInMemory"
     ],
-    "value": 5,
+    "value": 6,
     "ran": [
       {
         "line": 19,
@@ -14957,14 +15144,21 @@
         "left": []
       },
       {
-        "line": 31,
-        "column": 8,
+        "line": 30,
+        "column": 46,
         "run": "both",
         "left": []
       },
       {
+        "line": 31,
+        "column": 47,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
         "line": 34,
-        "column": 16,
+        "column": 17,
         "run": "one-way",
         "left": [
           35
@@ -14972,67 +15166,75 @@
       },
       {
         "line": 35,
-        "column": 8,
-        "run": "one-way",
-        "left": [
-          36
-        ]
-      },
-      {
-        "line": 35,
-        "column": 74,
+        "column": 38,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 39,
-        "column": 46,
+        "line": 38,
+        "column": 8,
         "run": "both",
         "left": []
       },
       {
         "line": 41,
+        "column": 16,
+        "run": "one-way",
+        "left": [
+          42
+        ]
+      },
+      {
+        "line": 42,
+        "column": 8,
+        "run": "one-way",
+        "left": [
+          43
+        ]
+      },
+      {
+        "line": 46,
         "column": 9,
         "run": "both",
         "left": []
       },
       {
-        "line": 45,
+        "line": 50,
         "column": 45,
         "run": "one-way",
         "left": [
-          46
+          51
         ]
       },
       {
-        "line": 46,
+        "line": 51,
         "column": 13,
         "run": "both",
         "left": []
       },
       {
-        "line": 53,
+        "line": 58,
         "column": 87,
         "run": "both",
         "left": []
       },
       {
-        "line": 55,
+        "line": 60,
         "column": 34,
         "run": "both",
         "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "ea8aed7dfdaa632f955f839abd8921354cf1b45c7545fde2e1c3d181c8f71b22"
+    "seal": "cc6ed7430e9f10e8b720a490ee9da8646513c4090cdc7d2e91e05d7ca609bf98"
   },
   {
     "node": "platform.V8Coverage",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "66c3e57c",
+    "fingerprint": "ded15d61",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand",
       "scenarios.CountedEachWay"
@@ -15177,14 +15379,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ae639acc39b53e906ce749f24d34098abafe1d427449a35a17e79b6b4975eca4"
+    "seal": "6cbd7f6db98be0efa726bb60e4ff80fef9a7c8560b0139d5902ad43851903482"
   },
   {
     "node": "platform.WebTreeSitter",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "aac858ce",
+    "fingerprint": "7e978848",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -15283,14 +15485,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4362e28c82ce563a900dd1163188851b9c298d481da9e65aa5953a46ab6eb37f"
+    "seal": "d65d080a061fbc3b21307efa0888ae6d3b8550973ae58e905e9e6f1dcb302a1e"
   },
   {
     "node": "sdlc.AdvanceAGeneration",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "28108202",
+    "fingerprint": "ac13b066",
     "scenarios": [
       "sdlc.AdvancedInOneCommand"
     ],
@@ -15342,7 +15544,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f3429694ca7e0fee3efc349c5f0d3b8a407fc90bce363a738b0ebe80a217ff58"
+    "seal": "d87c3868aa3a6b2f4cdae80067623deeeab0dc47b61b638a61777cc908f98296"
   },
   {
     "node": "sdlc.ApplyTheRepositorySettings",
@@ -15457,58 +15659,58 @@
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "cc593b37",
+    "fingerprint": "d4369f10",
     "scenarios": [
       "sdlc.OurCommandsSettled"
     ],
     "value": 0,
     "ran": [
       {
-        "line": 865,
+        "line": 955,
         "column": 21,
         "run": "one-way",
         "left": [
-          866
+          956
         ]
       },
       {
-        "line": 870,
+        "line": 960,
         "column": 55,
         "run": "both",
         "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "0769eeac8d2e4b89be86621f4d4f1931af1b0871438ad9ea82b4a90e660738e7"
+    "seal": "bc3e134ca885339f538d5bcbeb7cdd598a10349a951161a428b51814ad23dea6"
   },
   {
     "node": "sdlc.OurSite",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "6815c58d",
+    "fingerprint": "c61125aa",
     "scenarios": [
       "sdlc.OurCommandsSettled"
     ],
     "value": 1,
     "ran": [
       {
-        "line": 735,
+        "line": 742,
         "column": 37,
         "run": "both",
         "left": []
       },
       {
-        "line": 736,
+        "line": 743,
         "column": 40,
         "run": "one-way",
         "left": [
-          737
+          744
         ]
       }
     ],
     "signature": "attribution",
-    "seal": "0abdb7c4948ddcbf170509229ab60d6f7e2c90786914c0430bbd3ff05bf08bda"
+    "seal": "52545ba9385a1a2da060b9d828c50506bcaf547bfe943636d8fc0eb8bb86c8d5"
   },
   {
     "node": "sdlc.ReadTheRepositorySettings",
@@ -15558,7 +15760,7 @@
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "8c304a76",
+    "fingerprint": "c3363a6b",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand"
     ],
@@ -15602,14 +15804,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ddf493da7004ce1d6f2856b74159fb491ecf1254ac113aae0658fe15a9f6d77f"
+    "seal": "d228bdbc1211220f70edebc25d60c95d5df1386186d0127db7525c499c37ad44"
   },
   {
     "node": "shipping.ProgramPerson",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "b3bcf497",
+    "fingerprint": "9cd54e12",
     "scenarios": [
       "command-scenarios.ProgramsGivenThePerson",
       "command-scenarios.ShipmentsRun",
@@ -15643,14 +15845,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "446595478f1e8a054df28797af19e3c51c925c790ae403a7171c35c92bb0356d"
+    "seal": "bb5c6038c295f259c87b13ccbaf8e00c531698d157cd1a8220b24c19fcbe74c5"
   },
   {
     "node": "shipping.SdlcEvidence",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "7ee00d05",
+    "fingerprint": "cff81688",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceBroughtBack",
@@ -15706,14 +15908,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ae2b6a0c0870cb8b952bb551e74f7c2fbc14cd35a845af363cc81ca20f90b9dc"
+    "seal": "88c359c2217139f583f3ffe187d41e451f77c7c2f02095d26cecc192081eafa0"
   },
   {
     "node": "shipping.ShipmentRunPlan",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "e93d14e5",
+    "fingerprint": "a8d17898",
     "scenarios": [
       "command-scenarios.LibraryReleased",
       "command-scenarios.ShipmentsRun",
@@ -15837,14 +16039,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e47e4cda372d077a9a8aa10b7d56c5b549e9585e7ee3a823237f44d3bd673be3"
+    "seal": "91126fd8cb53596ef8a69d82fde5a3be3ac836e99421928b68df7d038440237b"
   },
   {
     "node": "shipping.ShipOnlyWhatHolds",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "e973cd38",
+    "fingerprint": "dc18b7a5",
     "scenarios": [
       "command-scenarios.LibraryReleased",
       "command-scenarios.ShipmentsRun",
@@ -15861,14 +16063,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "200702ae80a318d00ee9ba4a6a3113086ec024acbf5c20bfce0eae46a825968a"
+    "seal": "2d8a87f6b2ae51d30b1a432d7a92ee117077aff3202c6047de8be5ac85b77051"
   },
   {
     "node": "syntax.BodyChecks",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "f83bf832",
+    "fingerprint": "3f6277cc",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.BodiesReadAndChecked",
@@ -15958,14 +16160,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "98680296acf6fd0b9640c5ed1caa7f82b3341adc3b04daad11ef345a4619827b"
+    "seal": "e910845653252f6148ab4622dcd38e9e352628d916578f5180f5f187c9e52ae6"
   },
   {
     "node": "syntax.SyntaxReader",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "330b21f7",
+    "fingerprint": "8d49a251",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -16438,14 +16640,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "87ed26a6571d85ff27387e98963f5577a3de152a8719281952b9d10bf57c3fec"
+    "seal": "2c1757dfb115f4d31beaf13dce0362328c19a73a88299612e67564262cfda806"
   },
   {
     "node": "terraform.HclString",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "3f1f7ef4",
+    "fingerprint": "fa5078dd",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -16562,14 +16764,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "acaf2822efece41b0716914fbe394e67d148eef4245f55845732a8c9c4d21261"
+    "seal": "8ae04c3cad257c16589ce3eb6b86437e4fd71f73ee01b12a9bd414a5a343f510"
   },
   {
     "node": "terraform.HclValue",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "21f729e2",
+    "fingerprint": "d82c1a24",
     "scenarios": [
       "command-scenarios.ComponentAssembled",
       "terraform.HclValue"
@@ -16614,14 +16816,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "949d4fd56e3f5041a6eb1d4131475f10e186dd5d0f2117a240b5f872221a341c"
+    "seal": "691a1710841d67fab7adb102bb3af94612715f427b0f4057b1fbfbe0e576b9a6"
   },
   {
     "node": "terraform.TerraformChecks",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "d0af48bc",
+    "fingerprint": "10c893c2",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -16870,14 +17072,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "1bdd635ea74753c188a24d88e14124b087aee422752140c035151e8ac9581151"
+    "seal": "dcb080b36478bb6f261e3e3af123ce422c89dfad5fe5e9953001a65f6c4dc05f"
   },
   {
     "node": "terraform.TerraformWriter",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "e11888be",
+    "fingerprint": "9b2f9cb8",
     "scenarios": [
       "command-scenarios.ComponentAssembled"
     ],
@@ -16909,14 +17111,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "12688c7cd76a3f4b0424867bff44c743fc095fb388272c347a7111c9480538b2"
+    "seal": "af5dc8bea4bb9e3ed3c641288b87c8d453229a29f80572841c6db0b422081bc5"
   },
   {
     "node": "typescript.TypeScriptWriter",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "92dc91e2",
+    "fingerprint": "97d56b61",
     "scenarios": [
       "command-scenarios.ComponentAssembled",
       "command-scenarios.ComponentRun",
@@ -16939,212 +17141,224 @@
         "left": []
       },
       {
-        "line": 98,
+        "line": 101,
+        "column": 15,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 103,
+        "column": 13,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 110,
         "column": 10,
         "run": "one-way",
         "left": [
-          99
+          111
         ]
       },
       {
-        "line": 100,
+        "line": 112,
         "column": 29,
         "run": "both",
         "left": []
       },
       {
-        "line": 106,
+        "line": 118,
         "column": 60,
         "run": "one-way",
         "left": [
-          107
+          119
         ]
       },
       {
-        "line": 106,
+        "line": 118,
         "column": 87,
         "run": "never",
         "left": [
-          107
+          119
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 107,
+        "line": 119,
         "column": 36,
         "run": "one-way",
         "left": [
-          108
+          120
         ]
       },
       {
-        "line": 117,
+        "line": 129,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 119,
+        "line": 131,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 120,
+        "line": 132,
         "column": 44,
         "run": "both",
         "left": []
       },
       {
-        "line": 124,
+        "line": 136,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 128,
+        "line": 140,
         "column": 39,
         "run": "one-way",
         "left": [
-          129
+          141
         ]
       },
       {
-        "line": 130,
+        "line": 142,
         "column": 37,
         "run": "both",
         "left": []
       },
       {
-        "line": 134,
+        "line": 146,
         "column": 50,
         "run": "both",
         "left": []
       },
       {
-        "line": 138,
+        "line": 150,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 141,
+        "line": 153,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 146,
+        "line": 158,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 152,
+        "line": 164,
         "column": 18,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 154,
-        "column": 18,
-        "run": "one-way",
-        "left": [
-          155
-        ]
-      },
-      {
-        "line": 155,
-        "column": 41,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 161,
-        "column": 24,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 163,
-        "column": 43,
         "run": "both",
         "left": []
       },
       {
         "line": 166,
+        "column": 18,
+        "run": "one-way",
+        "left": [
+          167
+        ]
+      },
+      {
+        "line": 167,
+        "column": 41,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 173,
+        "column": 24,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 175,
+        "column": 43,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 178,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 174,
+        "line": 186,
         "column": 28,
         "run": "one-way",
         "left": [
-          175
+          187
         ]
       },
       {
-        "line": 183,
+        "line": 195,
         "column": 21,
         "run": "one-way",
         "left": [
-          184
+          196
         ]
       },
       {
-        "line": 187,
+        "line": 199,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 188,
+        "line": 200,
         "column": 20,
         "run": "both",
         "left": []
       },
       {
-        "line": 189,
+        "line": 201,
         "column": 33,
         "run": "both",
         "left": []
       },
       {
-        "line": 190,
+        "line": 202,
         "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 192,
+        "line": 204,
         "column": 34,
         "run": "both",
         "left": []
       },
       {
-        "line": 195,
+        "line": 207,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 214,
+        "line": 226,
         "column": 10,
         "run": "one-way",
         "left": [
-          215
+          227
         ]
       },
       {
-        "line": 216,
+        "line": 228,
         "column": 10,
         "run": "both",
         "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "93fdffc4b2a4a9b040f2ebd305452a8b2644a54d2ad95b6bd3273d409501f686"
+    "seal": "9a3e5c7b65cfb3ee3cef44d6ef8ff083cc4784ea590625b11664fdf6d0a839e6"
   }
 ]

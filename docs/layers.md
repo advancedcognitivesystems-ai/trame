@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 16 December 2026, ordered by distance to the goals.*
+*The graph in force on 30 October 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -282,7 +282,7 @@ flowchart TB
     n246["Words of the views<br/><small>Message catalog</small>"]:::neutral
   end
   subgraph packages["Trame · Packages"]
-    n247["Grammar of Bash<br/><small>Package</small>"]:::held
+    n247["Grammar of Bash<br/><small>Package</small>"]:::unknown
     n248["The library of continuous integration<br/><small>Package</small>"]:::neutral
     n249["Grammar of CSS<br/><small>Package</small>"]:::held
     n250["The renderers of documents<br/><small>Package</small>"]:::neutral
@@ -302,10 +302,10 @@ flowchart TB
     n264["tsx<br/><small>Package</small>"]:::held
     n265["Grammar of TypeScript<br/><small>Package</small>"]:::held
     n266["TypeScript<br/><small>Package</small>"]:::held
-    n267["TypeScript 7<br/><small>Package</small>"]:::held
+    n267["TypeScript 7<br/><small>Package</small>"]:::unknown
     n268["Order of versions<br/><small>Function</small>"]:::held
     n269["web-tree-sitter<br/><small>Package</small>"]:::held
-    n270["Grammar of YAML<br/><small>Package</small>"]:::held
+    n270["Grammar of YAML<br/><small>Package</small>"]:::unknown
   end
   subgraph page["Trame · The page"]
     n271["Bundle of the page<br/><small>Decision</small>"]:::neutral
@@ -316,7 +316,7 @@ flowchart TB
   subgraph platform["Trame · Platform"]
     n275["One place for every engine<br/><small>Function</small>"]:::held
     n276["Amendments go in the sources<br/><small>Technical choice</small>"]:::held
-    n277["Checked by TypeScript 7<br/><small>Implementation</small>"]:::held
+    n277["Checked by TypeScript 7<br/><small>Implementation</small>"]:::unknown
     n278["Checked by TypeScript 6<br/><small>Implementation</small>"]:::neutral
     n279["The TypeScript compiler reads the declarations<br/><small>Technical choice</small>"]:::held
     n280["System files, for reading<br/><small>Implementation</small>"]:::unknown
@@ -374,13 +374,13 @@ flowchart TB
     n332["Time of the scenarios<br/><small>Decision</small>"]:::neutral
     n333["Trame's names on npm<br/><small>Technical choice</small>"]:::unknown
     n334["Trame's prelude<br/><small>Implementation</small>"]:::held
-    n335["tree-sitter reads the bodies<br/><small>Technical choice</small>"]:::held
+    n335["tree-sitter reads the bodies<br/><small>Technical choice</small>"]:::unknown
     n336["tsx loader<br/><small>Implementation</small>"]:::held
     n337["tsx runs TypeScript<br/><small>Technical choice</small>"]:::held
-    n338["Types checked by TypeScript 7<br/><small>Technical choice</small>"]:::held
+    n338["Types checked by TypeScript 7<br/><small>Technical choice</small>"]:::unknown
     n339["Runner of TypeScript<br/><small>Decision</small>"]:::neutral
     n340["V8's coverage<br/><small>Implementation</small>"]:::held
-    n341["tree-sitter in WebAssembly<br/><small>Implementation</small>"]:::held
+    n341["tree-sitter in WebAssembly<br/><small>Implementation</small>"]:::unknown
   end
   subgraph principles["Trame · Principles"]
     n342["Who acts is declared<br/><small>Architecture decision</small>"]:::held
@@ -420,7 +420,7 @@ flowchart TB
     n376["A version ships through the graph<br/><small>Architecture decision</small>"]:::unknown
     n377["A technology is chosen in one node<br/><small>Architecture decision</small>"]:::unknown
     n378["Trame builds Trame<br/><small>Architecture decision</small>"]:::held
-    n379["Types checked by TypeScript 7<br/><small>Architecture decision</small>"]:::held
+    n379["Types checked by TypeScript 7<br/><small>Architecture decision</small>"]:::unknown
     n380["An undecided value blocks; it does not crash<br/><small>Architecture decision</small>"]:::held
     n381["Without evidence, a status is unknown<br/><small>Architecture decision</small>"]:::held
     n382["Kinds and views: the vocabulary, as reviewed files<br/><small>Architecture decision</small>"]:::held
@@ -718,7 +718,7 @@ flowchart TB
     n664["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n665["trame plan runs in the engine<br/><small>Check</small>"]:::unknown
     n666["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n667["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n667["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
     n668["Read the repository's settings<br/><small>Entry point</small>"]:::held
     n669["The repository's projects<br/><small>Decision</small>"]:::neutral
     n670["C7: libs/access is a project of the repository, carried after the libraries it imports<br/><small>Amendment</small>"]:::neutral
@@ -742,7 +742,7 @@ flowchart TB
     n688["C4: libs/signatures is a project of the repository, whose graph the site exports<br/><small>Amendment</small>"]:::neutral
     n689["The site on GitHub Pages<br/><small>Shipment</small>"]:::unknown
     n690["What the repository's site holds<br/><small>Decision</small>"]:::neutral
-    n691["The site's workflow<br/><small>Artefact</small>"]:::held
+    n691["The site's workflow<br/><small>Artefact</small>"]:::unknown
     n692["What it states, published<br/><small>Obligation</small>"]:::neutral
     n693["The engine<br/><small>Artefact</small>"]:::unknown
     n694["The engine on npm<br/><small>Architecture decision</small>"]:::unknown
@@ -2996,10 +2996,10 @@ flowchart TB
   n636 -->|Serves| n386
   n637 -->|Signed by| n642
   n637 -->|Verifies| n656
-  n639 -->|Amends| n638
-  n640 -->|Amends| n638
-  n641 -->|Amends| n638
-  n641 -->|Replaces| n640
+  n639 -->|Amends (not in force)| n638
+  n640 -->|Amends (not in force)| n638
+  n641 -->|Amends (not in force)| n638
+  n641 -->|Replaces (not in force)| n640
   n643 -->|Serves| n386
   n643 -->|Applied by| n664
   n644 -->|Its obligations| n624
@@ -3102,11 +3102,11 @@ flowchart TB
   n668 -->|Depends on| n695
   n668 -->|Depends on| n638
   n668 -->|Depends on| n680
-  n670 -->|Amends| n669
-  n671 -->|Amends| n669
-  n671 -->|Replaces| n670
-  n672 -->|Amends| n669
-  n672 -->|Replaces| n671
+  n670 -->|Amends (not in force)| n669
+  n671 -->|Amends (not in force)| n669
+  n671 -->|Replaces (not in force)| n670
+  n672 -->|Amends (not in force)| n669
+  n672 -->|Replaces (not in force)| n671
   n673 -->|Run by| n668
   n673 -->|Signed by| n642
   n675 -->|Requires| n673
@@ -3139,9 +3139,9 @@ flowchart TB
   n685 -->|Chooses| n663
   n685 -->|In| n13
   n685 -->|Serves| n386
-  n687 -->|Amends| n686
-  n688 -->|Amends| n686
-  n688 -->|Replaces| n687
+  n687 -->|Amends (not in force)| n686
+  n688 -->|Amends (not in force)| n686
+  n688 -->|Replaces (not in force)| n687
   n689 -->|Ships| n683
   n689 -->|Programs assembled for| n13
   n689 -->|Follows the policy| n684
@@ -3271,17 +3271,20 @@ flowchart TB
   n23 -.->|Depends on| n25
   n24 -.->|Depends on| n19
   n718 -.->|Depends on| n720
-  n640 -.-|Overlaps| n641
-  n670 -.-|Overlaps| n671
-  n670 -.-|Overlaps| n672
-  n671 -.-|Overlaps| n672
-  n687 -.-|Overlaps| n688
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
   classDef unknown fill:#e9edf0,stroke:#65707c,color:#17202a
   classDef neutral fill:#ffffff,stroke:#5a6672,color:#17202a
   style n590,n596,n639,n640,n641,n670,n671,n672,n687,n688 stroke-dasharray:4 3
+  style n639 opacity:0.5
+  style n640 opacity:0.5
+  style n641 opacity:0.5
+  style n670 opacity:0.5
+  style n671 opacity:0.5
+  style n672 opacity:0.5
+  style n687 opacity:0.5
+  style n688 opacity:0.5
 ```
 
 *Each rank is one edge further from a goal than the rank above it. The nodes connected to no goal are at the very bottom.*

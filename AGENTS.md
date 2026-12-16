@@ -1164,7 +1164,8 @@ elements), a port answered differently in several environments is answered as in
 - A build of Trame holds about two gigabytes of Node's heap, a shipment of a generation more: on a machine of 7 GB,
   whose default limit is 2.2 GB, g169's advance ran out of it. Run the engine there with
   `NODE_OPTIONS=--max-old-space-size=4500`; GitHub's runners (16 GB) need nothing. Since g171 an advance there runs with
-  `3600` (each process then collects sooner: two engines, the measure and a build, share the machine). A propagation's
+  `3600` (each process then collects sooner: two engines, the measure and a build, share the machine), since g172 with
+  `3000` (at `3600` the kernel killed the measure). A propagation's
   step in Trame (`upgrade`) starts the manifest again in nested engines and was killed twice for lack of memory: run
   `./trame.sh upgrade` then `./trame.sh manifest` in Trame by hand, build, then the projects after it (Poselia).
 - The example reads std, data, commands, documents, judgment and access as they are, and with them how they make their
@@ -1174,6 +1175,17 @@ elements), a port answered differently in several environments is answered as in
 - TypeScript 7.1's API reads a project right only as a configured project: a program made from options alone
   (`createPrograms`) loses Node's types and reads the kernel twice. `CheckedByTypeScriptSeven` serves the engine's
   configuration in place of the project's tsconfig.json, through the API's file system, and opens it as a project.
+- An engine installed from npm lies inside the project it reads (`node_modules/@acs/trame`): before g172 its kinds'
+  catalogs of words were judged as the project's own language (`literal-in-language`), its kinds and views written into
+  the project's tsconfig.json, and its own files led to the project's libraries. Since g172 the project API tells the
+  engine's own files apart (`ofTheEngine`), unless the project lies within the engine (the language's home).
+- The static analysis took every file under `node_modules` for a package's: a library installed from npm had each name
+  its bodies use reported as reaching something undescribed (`effect-undescribed`, 772 on std). Since g172 a file the
+  program is given (a module or a body of the graph) is the graph's, wherever it lies.
+- Since g172 a program names a library's modules by the library's name (`#std/tooling`): a program assembled before
+  imports them by their path from the program, which only the generation's layout holds.
+- `npm-publish` in Trame reads the records of the generations from `graph.json` (the archive of each one's language):
+  build Trame after a promotion, so that the newest generation is there, before its workflow publishes it.
 
 ## 10. Reading further
 
