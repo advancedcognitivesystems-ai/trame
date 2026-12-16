@@ -1,6 +1,6 @@
 # Owners
 
-*What each person must decide, settle or watch on 12 December 2026, and what they own.*
+*What each person must decide, settle or watch on 16 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
@@ -8,8 +8,8 @@
 | People who try it on a phone | 0 | 0 | 1 | 0 |
 | Who publishes Poselia | 0 | 0 | 1 | 0 |
 | claude | 0 | 0 | 0 | 3 |
-| ghalaax | 0 | 0 | 27 | 277 |
-| trame | 0 | 0 | 1 | 1 |
+| ghalaax | 0 | 0 | 28 | 277 |
+| trame | 0 | 0 | 2 | 1 |
 
 <a id="A teacher who practises"></a>
 
@@ -79,6 +79,7 @@ Nothing to decide or watch.
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `coverage-awaited` | 37 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | ghalaax |  |
 | warning | `adoption-awaited` | Adopts An entity is described once: its owner has not adopted it yet (trame evidence principles.KeptOnThePhone adopted --by ghalaax) | [What the app keeps stays on the device](principles.md#KeptOnThePhone) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The public environment, read is unknown | [The public environment, set](sdlc.md#EnvironmentSet) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia is unknown | [Into the main branch](sdlc.md#IntoMain) | ghalaax |  |
@@ -396,16 +397,10 @@ Nothing to decide or watch.
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code, branches | [Style of the page](app.md#PageStyle) | trame |  |
+| warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “The axes” | [The axes of the mat](space.md#AxesOfTheMat) | trame |  |
 
 ### Owns
 
 | Node | Kind | State |
 |---|---|---|
 | [The judgment](packages.md#Judgment) | Package |  |
-
-## unassigned
-
-| Severity | Code | What | Where | Owner | Consequence |
-|---|---|---|---|---|---|
-| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: at (src/body.ts:404, never the way at line 404) | [A pose ready to move](body.md#KeyOf) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: order.at(k) (src/practice.ts:141, never the way at line 141) | [A hold of whole breaths](practice.md#HoldPhases) | to be assigned |  |
