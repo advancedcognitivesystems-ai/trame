@@ -95,7 +95,7 @@ const leavesHoles = (self: View, g: Graph) => {
   const modules = new Set(own.map((v) => v.module))
   return [
     ...leaves.filter((m) => self.library === undefined && !modules.has(m))
-      .map((m) => hole.error(HoleCode.artifactLeavesUnknown, say.artifactLeavesUnknown(m), self.owner)),
+      .map((m) => hole.warning(HoleCode.artifactLeavesUnknown, say.artifactLeavesUnknown(m), self.owner)),
     ...own.filter((v) => !left.has(v.module)).flatMap((v) => g.from(v).out().where((w) => w.library === undefined && left.has(w.module)).nodes()
       .map((w) => hole.error(HoleCode.artifactCarriesLeft, say.artifactCarriesLeft(v.title, w.title, w.module), v.owner))),
   ]

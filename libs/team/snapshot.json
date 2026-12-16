@@ -2,16 +2,50 @@
   "at": "2026-12-16",
   "nodes": [
     {
+      "id": "npm.OurNamesOnNpm",
+      "kind": "decision",
+      "title": "Our names on npm",
+      "fields": {
+        "owner": "ghalaax",
+        "value": {
+          "names": {
+            "trame": "@acs/trame",
+            "std": "@acs/trame-std",
+            "ci": "@acs/trame-ci",
+            "judgment": "@acs/trame-judgment",
+            "documents": "@acs/trame-documents",
+            "commands": "@acs/trame-commands",
+            "data": "@acs/trame-data",
+            "access": "@acs/trame-access",
+            "signatures": "@acs/trame-signatures",
+            "machine": "@acs/trame-machine",
+            "geometry": "@acs/trame-geometry",
+            "npm": "@acs/trame-npm"
+          },
+          "generations": {
+            "before": "0.",
+            "after": ".0"
+          },
+          "repository": "https://github.com/advancedcognitivesystems-ai/trame"
+        },
+        "rejected": {
+          "Each package under a scope of its own": "@trame and its kin may be taken; the company's scope says who publishes",
+          "The generation as the major (171.0.0)": "it would say each generation is stable, which no generation promises yet",
+          "The people of the repository on npm too": "who works on the company's projects is the company's to keep"
+        }
+      }
+    },
+    {
       "id": "packages.ContinuousIntegration",
       "kind": "package",
       "title": "The library of continuous integration",
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.15.0",
+        "version": "0.16.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.15.0"
+        "at": "../../ci/releases/0.16.0"
       }
     },
     {
@@ -117,6 +151,19 @@
         "date": "2026-12-16",
         "what": "Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes",
         "fingerprint": "d7a932f939a416a2",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_3_0",
+      "kind": "release",
+      "title": "Version 0.3.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.3.0",
+        "date": "2026-12-16",
+        "what": "How the company calls its packages on npm: a catalog the projects read",
+        "fingerprint": "ecffbf6f84ccd58f",
         "language": "shared"
       }
     },
@@ -329,9 +376,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.51.0",
+        "version": "0.52.0",
         "joins": "library",
-        "at": "../../std/releases/0.51.0"
+        "at": "../../std/releases/0.52.0"
       }
     },
     {
@@ -399,6 +446,11 @@
     },
     {
       "from": "releases.R0_2_0",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_3_0",
       "to": "product.DeclaredOnce",
       "kind": "serves"
     },

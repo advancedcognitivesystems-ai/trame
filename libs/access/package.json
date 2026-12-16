@@ -6,6 +6,7 @@
     "#data/*": "./.trame/data/src/*.ts",
     "#documents/*": "./.trame/documents/src/*.ts",
     "#judgment/*": "./.trame/judgment/src/*.ts",
+    "#npm/*": "./.trame/npm/src/*.ts",
     "#std/*": "./.trame/std/src/*.ts",
     "#team/*": "./.trame/team/src/*.ts",
     "#trame/kernel": "./.trame/trame/trame/kernel.ts",

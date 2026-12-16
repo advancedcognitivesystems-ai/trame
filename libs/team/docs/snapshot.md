@@ -2,6 +2,16 @@
 
 *The exact state expected on 16 December 2026, without history: the values in force, without the amendments that produced them.*
 
+## Team · On npm
+
+### Our names on npm
+
+Decision · `OurNamesOnNpm`
+
+- Decided by: ghalaax
+- Value: { names: { trame: @acs/trame, std: @acs/trame-std, ci: @acs/trame-ci, judgment: @acs/trame-judgment, documents: @acs/trame-documents, commands: @acs/trame-commands, data: @acs/trame-data, access: @acs/trame-access, signatures: @acs/trame-signatures, machine: @acs/trame-machine, geometry: @acs/trame-geometry, npm: @acs/trame-npm }, generations: { before: 0., after: .0 }, repository: https://github.com/advancedcognitivesystems-ai/trame }
+- Rejected: Each package under a scope of its own, @trame and its kin may be taken; the company's scope says who publishes; The generation as the major (171.0.0), it would say each generation is stable, which no generation promises yet; The people of the repository on npm too, who works on the company's projects is the company's to keep
+
 ## Team · Packages
 
 ### The library of continuous integration
@@ -10,10 +20,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.15.0
+- Version: 0.16.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.15.0
+- Its path: ../../ci/releases/0.16.0
 - Serves: Who acts is declared once
 
 ### The judgment
@@ -112,6 +122,18 @@ Release · `R0_2_0`
 - Released on: 2026-12-16
 - What changes: Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
 - Fingerprint: d7a932f939a416a2
+- Language: shared
+- Serves: Who acts is declared once
+
+### Version 0.3.0
+
+Release · `R0_3_0`
+
+- Released by: trame
+- Version: 0.3.0
+- Released on: 2026-12-16
+- What changes: How the company calls its packages on npm: a catalog the projects read
+- Fingerprint: ecffbf6f84ccd58f
 - Language: shared
 - Serves: Who acts is declared once
 
@@ -234,9 +256,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.51.0
+- Version: 0.52.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.51.0
+- Its path: ../../std/releases/0.52.0
 - Serves: Who acts is declared once
 
 ### What the libraries offer, taken: CommandsOnAMachine

@@ -67,6 +67,7 @@ How a project judges the problems the language raises: the severity it gives eac
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | [Every warning an error](#EveryWarning) | [Judged strictly](scenarios.md#StrictJudgment) |
 | [Test](scenarios.md#Test) | [As the language says](#AsTheLanguageSays) | [Judged as the language says](scenarios.md#LanguageJudgment) |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |

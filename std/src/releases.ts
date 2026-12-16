@@ -798,3 +798,16 @@ export const R0_51_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.52.0
+ */
+export const R0_52_0 = release({
+  owner: "trame",
+  version: "0.52.0",
+  date: "2026-12-16",
+  what: "A published package says the packages of Trame it is read with and those its code runs with; a source of packages may run a program (npm's)",
+  fingerprint: "cd1f6f9db3856b2a",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

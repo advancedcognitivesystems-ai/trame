@@ -1,0 +1,77 @@
+{
+  "published": {
+    "product.ReachedFromNpm": {
+      "statement": "124ccc0b"
+    },
+    "publication.PublishedTakenWhole": {
+      "statement": "a8f85c91",
+      "context": "853cf272",
+      "consequences": "600d3fd5",
+      "rejected": "c2fee030"
+    },
+    "registry.NpmAnOrigin": {
+      "statement": "b0d6819a",
+      "context": "1676b2ba",
+      "consequences": "a8641fc4",
+      "rejected": "180bf93c"
+    },
+    "registry.NpmPlace": {
+      "statement": "efcf8764",
+      "rejected": "593aae80"
+    },
+    "registry.NpmWords": {
+      "statement": "af5516f4",
+      "constants": "6b4d04a2",
+      "source": "c61c5e34",
+      "url": "6cb3b244"
+    },
+    "scenarios.HowTheScenariosRun": {
+      "statement": "9ec2b58b",
+      "context": "86b198b8",
+      "consequences": "4cf0d9d7",
+      "rejected": "415b67fc"
+    },
+    "scenarios.ReleasedProject": {
+      "statement": "6c1be81e",
+      "rejected": "6a09e667"
+    },
+    "scenarios.ScenarioNames": {
+      "statement": "d0f65db6",
+      "rejected": "6a09e667"
+    },
+    "scenarios.ScenarioPackages": {
+      "statement": "aa7f2d7e",
+      "rejected": "6a09e667"
+    },
+    "sdlc.MergedByPeopleWhenTheyDecided": {
+      "statement": "a4ca42de",
+      "context": "abc042af",
+      "consequences": "7100bb90",
+      "rejected": "b7f95ecd"
+    },
+    "sdlc.NpmSettings": {
+      "statement": "3d5dec8d",
+      "rejected": "49fdfef1"
+    },
+    "sdlc.PullRequestsOnGitHub": {
+      "statement": "05cb25db",
+      "rejected": "20a27e26"
+    },
+    "taken.JudgedWhereItIsMade": {
+      "statement": "934cc72f",
+      "context": "4b1c212e",
+      "consequences": "c2ffce0b",
+      "rejected": "b2252a69"
+    },
+    "taken.TakenFromTheLibraries": {
+      "statement": "6056c3db",
+      "context": "0eccf6bb",
+      "consequences": "5f9816a4",
+      "rejected": "6a09e667"
+    },
+    "words.WordsLanguage": {
+      "statement": "cb75bdec",
+      "rejected": "6a09e667"
+    }
+  }
+}

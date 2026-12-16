@@ -11,7 +11,7 @@
     ],
     "paths": {
       "#ci/*": [
-        "./ci/releases/0.15.0/src/*"
+        "./ci/releases/0.16.0/src/*"
       ],
       "#commands/*": [
         "./libs/commands/releases/0.10.0/src/*"
@@ -29,10 +29,10 @@
         "./libs/signatures/releases/0.3.0/src/*"
       ],
       "#std/*": [
-        "./std/releases/0.51.0/src/*"
+        "./std/releases/0.52.0/src/*"
       ],
       "#team/*": [
-        "./libs/team/releases/0.2.0/src/*"
+        "./libs/team/releases/0.3.0/src/*"
       ],
       "#trame/kernel": [
         "./trame/kernel"

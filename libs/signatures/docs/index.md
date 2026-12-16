@@ -12,9 +12,9 @@
 | [Signatures · Keys published](published.md) | 0 | 1 | 0 | 0 | 1 | 1 | 1 | 0 | 0 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [Signatures · Releases](releases.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [Signatures · Scenarios](scenarios.md) | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 5 | 2 | 3 | 0 | 0 | 0 | 0 | 0 |
-| [Signatures · SDLC](sdlc.md) | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 2 | 2 | 5 | 1 | 0 |
+| [Signatures · SDLC](sdlc.md) | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 3 | 3 | 5 | 1 | 0 |
 | [Signatures · Seals](seals.md) | 0 | 2 | 1 | 1 | 1 | 0 | 4 | 0 | 2 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| [Signatures · What it takes](taken.md) | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [Signatures · What it takes](taken.md) | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 5 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [Signatures · Words](words.md) | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Libraries
@@ -23,12 +23,13 @@ The libraries the project imports: their nodes take part in the graph, their doc
 
 | Library | Modules | Nodes | Open issues |
 |---|---|---|---|
-| [ci 0.15.0](../.trame/ci/docs/index.md) | Continuous integration · GitHub Actions, Continuous integration · npm, Continuous integration · Product, Continuous integration · Shell, Continuous integration · YAML | 9 | Nothing to report |
+| [ci 0.16.0](../.trame/ci/docs/index.md) | Continuous integration · GitHub Actions, Continuous integration · npm, Continuous integration · Product, Continuous integration · Shell, Continuous integration · YAML | 9 | Nothing to report |
 | [commands 0.10.0](../.trame/commands/docs/index.md) | Commands · Commands, Commands · Compositions, Commands · Product, Commands · Scenarios | 57 | 3 points to watch |
 | [documents 0.9.0](../.trame/documents/docs/index.md) | Documents · Appearance, Documents · The page in a browser, Documents · Compositions, Documents · HTML, Documents · Language, Documents · Markdown, Documents · Documents in the page, Documents · Mermaid, Documents · The page, Documents · Product, Documents · Rendering, Documents · Samples, Documents · Scenarios, Documents · Terminal text | 207 | 3 points to watch |
 | [judgment 0.8.0](../.trame/judgment/docs/index.md) | Judgment · Effects, Judgment · Hardening, Judgment · Obligations, Judgment · Product, Judgment · Rules, Judgment · Scenarios | 59 | 1 error · 1 point to watch |
-| [std 0.51.0](../.trame/std/docs/index.md) | Standard library · Access, Standard library · Algebra, Standard library · Algorithms, Standard library · Commands, Standard library · ECMAScript, Standard library · The engine, Standard library · HTML and CSS, Standard library · Languages, Standard library · Measures, Standard library · Design patterns, Standard library · Platform, Standard library · Product, Standard library · Repositories on GitHub, Standard library · Running, Standard library · Scenarios, Standard library · System, Standard library · Text, Standard library · Tooling, Standard library · TypeScript, Standard library · Web | 297 | 3 points to watch |
-| [team 0.2.0](../.trame/team/docs/index.md) | Team · People, Team · Product | 5 | Nothing to report |
+| [npm 0.1.1](../.trame/npm/docs/index.md) | npm · Product, npm · Publication, npm · The registry, npm · Scenarios, npm · Words | 31 | Nothing to report |
+| [std 0.52.0](../.trame/std/docs/index.md) | Standard library · Access, Standard library · Algebra, Standard library · Algorithms, Standard library · Commands, Standard library · ECMAScript, Standard library · The engine, Standard library · HTML and CSS, Standard library · Languages, Standard library · Measures, Standard library · Design patterns, Standard library · Platform, Standard library · Product, Standard library · Repositories on GitHub, Standard library · Running, Standard library · Scenarios, Standard library · System, Standard library · Text, Standard library · Tooling, Standard library · TypeScript, Standard library · Web | 297 | 2 points to watch |
+| [team 0.3.0](../.trame/team/docs/index.md) | Team · On npm, Team · People, Team · Product | 6 | Nothing to report |
 
 ## Open issues
 

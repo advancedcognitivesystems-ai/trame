@@ -918,6 +918,22 @@ Its version leaves how it is made out: where its packages come from, its release
 - Released by: trame
 - Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
 
+<a id="R0_52_0"></a>
+
+### Version 0.52.0
+
+`R0_52_0` · `src/releases.ts:805`
+
+A published package says the packages of Trame it is read with and those its code runs with; a source of packages may run a program (npm's)
+
+- Version: `0.52.0`
+- Released on: 16 December 2026
+- Fingerprint: `cd1f6f9db3856b2a`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
 <a id="R0_6_0"></a>
 
 ### Version 0.6.0

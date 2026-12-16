@@ -104,6 +104,7 @@ Whether a user (type:id, or a set of users) is related to an object by a relatio
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | none | — |
 | [First applicable](scenarios.md#FirstOne) | none | — |
 | [A model read from its JSON](scenarios.md#ModelFromJson) | [Relations checked here](#RelationsHere) | [Accounts on a database in memory](scenarios.md#AccountsInMemory) |
@@ -143,6 +144,7 @@ The settings of the relations: a product answers them with its decision, its mod
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | none | — |
 | [First applicable](scenarios.md#FirstOne) | none | — |
 | [A model read from its JSON](scenarios.md#ModelFromJson) | [The model read from its JSON](scenarios.md#ModelOfItsJson) | [The model read from its JSON, where it is played](scenarios.md#ModelReadFromJson) |

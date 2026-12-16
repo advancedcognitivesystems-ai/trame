@@ -5,16 +5,17 @@
     "data": "../../libs/data",
     "ci": {
       "path": "../../ci",
-      "version": "0.13.0"
+      "version": "0.16.0"
     },
     "team": {
       "path": "../../libs/team",
-      "version": "0.1.0"
+      "version": "0.3.0"
     },
     "commands": "../../libs/commands",
     "documents": "../../libs/documents",
     "judgment": "../../libs/judgment",
-    "access": "../../libs/access"
+    "access": "../../libs/access",
+    "npm": "../../libs/npm"
   },
   "engine": "../../generations/g171"
 }

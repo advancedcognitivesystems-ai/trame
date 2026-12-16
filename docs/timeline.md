@@ -21,6 +21,8 @@ gantt
     In force : 2026-12-10, 2027-01-15
   section C4  libs/signatures is a project of the repository; its check is required on each pull request
     In force : 2026-12-10, 2027-01-15
+  section Trame in public  libs/npm is a project of the repository, carried after the libraries it imports
+    In force : 2026-12-16, 2027-01-15
   section Date of the graph
     16 December 2026 : milestone, 2026-12-16, 0d
 ```

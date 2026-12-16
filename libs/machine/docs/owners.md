@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 1 | 33 |
+| trame | 0 | 0 | 1 | 40 |
 
 <a id="trame"></a>
 
@@ -36,6 +36,9 @@
 | [Version 0.2.0](releases.md#R0_2_0) | Release |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
 | [The next version](sdlc.md#NextVersion) | Shipment | **held** |
+| [How a version is published on npm](sdlc.md#NpmSettings) | Decision |  |
+| [The npm workflow](sdlc.md#NpmWorkflow) | Artefact | **held** |
+| [On npm](sdlc.md#OnNpm) | Shipment | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
@@ -49,5 +52,9 @@
 | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
 | [documents](taken.md#documentsLibrary) | Package |  |
 | [Local](taken.md#Local) | Environment |  |
+| [The company's names on npm, chosen](taken.md#NamesChosen) | Technical choice | **unknown** |
+| [Our names on npm, here](taken.md#NamesOnNpmHere) | Function | **unknown** |
+| [npm](taken.md#npmLibrary) | Package |  |
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
-| [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |
+| [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) | Technical choice | **held** |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **unknown** |

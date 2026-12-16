@@ -26,32 +26,32 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 
 Decides 26 branches of the code:
 
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:241`, Decided, `!!settings.pages`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:246`, Rule, `settings.runner !== undefined && p.for !== undefined`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:248`, Decided, `settings.on.manual`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:249`, Decided, `settings.on.branches || settings.on.tags`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:250`, Decided, `settings.on.branches`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:251`, Decided, `settings.on.tags`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:253`, Decided, `settings.on.schedule`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:254`, Decided, `settings.on.pullRequests`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:258`, Decided, `settings.on.pullRequests`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:265`, Decided, `pr`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:266`, Decided, `pr`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:268`, Decided, `pr.review`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:269`, Rule, `keep.length`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:291`, Decided, `settings.alsoInstalls`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:315`, Decided, `settings.attest`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:319`, Decided, `settings.artefacts.evidence?.days`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:338`, Decided, `settings.job`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:347`, Rule, `settings.stages?.[before.shipment]?.job`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:348`, Rule, `said?.job`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:350`, Rule, `said?.environment`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:352`, Rule, `said?.approval`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:364`, Decided, `settings.job`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:368`, Decided, `pr`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:372`, Decided, `settings.pages`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:373`, Decided, `settings.attest || settings.pages`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:374`, Decided, `settings.attest`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:247`, Decided, `!!settings.pages`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:252`, Rule, `settings.runner !== undefined && p.for !== undefined`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:254`, Decided, `settings.on.manual`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:255`, Decided, `settings.on.branches || settings.on.tags`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:256`, Decided, `settings.on.branches`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:257`, Decided, `settings.on.tags`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:259`, Decided, `settings.on.schedule`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:260`, Decided, `settings.on.pullRequests`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:264`, Decided, `settings.on.pullRequests`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:271`, Decided, `pr`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:272`, Decided, `pr`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:274`, Decided, `pr.review`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:275`, Rule, `keep.length`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:297`, Decided, `settings.alsoInstalls`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:321`, Decided, `settings.attest`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:325`, Decided, `settings.artefacts.evidence?.days`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:344`, Decided, `settings.job`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:353`, Rule, `settings.stages?.[before.shipment]?.job`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:354`, Rule, `said?.job`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:356`, Rule, `said?.environment`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:358`, Rule, `said?.approval`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:370`, Decided, `settings.job`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:374`, Decided, `pr`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:378`, Decided, `settings.pages`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:380`, Decided, `settings.attest || settings.pages || settings.packages`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:381`, Decided, `settings.attest`
 
 - Decided by: trame
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person
@@ -180,11 +180,13 @@ The library as its people write it: what a version freezes, and what projects im
 - Path: `src`
 - Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
-Built 16 December 2026 by claude, fingerprint `b1c5b745ed4a45bcce8dc6e66f75a242aa5393cbfa4692d5b41768428b66ba52`.
+Built 16 December 2026 by claude, fingerprint `d2627b1733184631cb436dd37f51355e9ee7d944d69a4c7a78ae04a571d3aaa1`.
 
 Shipped by [The next version](#NextVersion) 20 November 2026, fingerprint `3136b3d5896cf222189defc9f49e7d37159b58081d7166cfb711e7bf5806a1c8`.
 
 Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `b1c5b745ed4a45bcce8dc6e66f75a242aa5393cbfa4692d5b41768428b66ba52`.
+
+Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `d2627b1733184631cb436dd37f51355e9ee7d944d69a4c7a78ae04a571d3aaa1`.
 
 - Owner: trame
 - A version of the project: true
@@ -207,7 +209,7 @@ A version of the people of the repository, for the projects that import it: ship
 |---|---|---|
 | [The people of the repository](#TheLibrary) | **held** | shipped |
 
-Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-16-7a4fd4c6.json`.
+Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-16-3929b2e9.json`.
 
 - Owner: trame
 - Ships: [The people of the repository](#TheLibrary)
@@ -228,7 +230,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-16-0adeae17.json`.
+Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-16-1c26c08a.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

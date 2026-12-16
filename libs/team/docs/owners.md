@@ -4,8 +4,8 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| ghalaax | 0 | 0 | 0 | 4 |
-| trame | 0 | 0 | 0 | 23 |
+| ghalaax | 0 | 0 | 0 | 5 |
+| trame | 0 | 0 | 0 | 24 |
 
 <a id="ghalaax"></a>
 
@@ -17,6 +17,7 @@ Nothing to decide or watch.
 
 | Node | Kind | State |
 |---|---|---|
+| [Our names on npm](npm.md#OurNamesOnNpm) | Decision |  |
 | [Claude](people.md#Claude) | Actor |  |
 | [ghalaax](people.md#Ghalaax) | Actor |  |
 | [The runner of GitHub Actions](people.md#GitHubRunner) | Actor |  |
@@ -38,6 +39,7 @@ Nothing to decide or watch.
 | [Who acts is declared once](product.md#DeclaredOnce) | Goal |  |
 | [Version 0.1.0](releases.md#R0_1_0) | Release |  |
 | [Version 0.2.0](releases.md#R0_2_0) | Release |  |
+| [Version 0.3.0](releases.md#R0_3_0) | Release |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
 | [The next version](sdlc.md#NextVersion) | Shipment | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
@@ -55,3 +57,9 @@ Nothing to decide or watch.
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
 | [std](taken.md#stdLibrary) | Package |  |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |
+
+## unassigned
+
+| Severity | Code | What | Where | Owner | Consequence |
+|---|---|---|---|---|---|
+| warning | `not-connected-to-root` | Connected to no root (goal, architecture rule) | [Our names on npm](npm.md#OurNamesOnNpm) | to be assigned |  |

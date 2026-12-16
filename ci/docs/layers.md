@@ -30,46 +30,54 @@ flowchart TB
     n14["Version 0.13.0<br/><small>Release</small>"]:::neutral
     n15["Version 0.14.0<br/><small>Release</small>"]:::neutral
     n16["Version 0.15.0<br/><small>Release</small>"]:::neutral
-    n17["Version 0.2.0<br/><small>Release</small>"]:::neutral
-    n18["Version 0.3.0<br/><small>Release</small>"]:::neutral
-    n19["Version 0.4.0<br/><small>Release</small>"]:::neutral
-    n20["Version 0.5.0<br/><small>Release</small>"]:::neutral
-    n21["Version 0.6.0<br/><small>Release</small>"]:::neutral
-    n22["Version 0.7.0<br/><small>Release</small>"]:::neutral
-    n23["Version 0.8.0<br/><small>Release</small>"]:::neutral
-    n24["Version 0.9.0<br/><small>Release</small>"]:::neutral
+    n17["Version 0.16.0<br/><small>Release</small>"]:::neutral
+    n18["Version 0.2.0<br/><small>Release</small>"]:::neutral
+    n19["Version 0.3.0<br/><small>Release</small>"]:::neutral
+    n20["Version 0.4.0<br/><small>Release</small>"]:::neutral
+    n21["Version 0.5.0<br/><small>Release</small>"]:::neutral
+    n22["Version 0.6.0<br/><small>Release</small>"]:::neutral
+    n23["Version 0.7.0<br/><small>Release</small>"]:::neutral
+    n24["Version 0.8.0<br/><small>Release</small>"]:::neutral
+    n25["Version 0.9.0<br/><small>Release</small>"]:::neutral
   end
   subgraph sdlc["Continuous integration · SDLC"]
-    n25["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n26["The next version<br/><small>Shipment</small>"]:::held
-    n27["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
-    n28["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n29["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n30["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n31["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n32["The library of writers<br/><small>Artefact</small>"]:::held
-    n33["How a version is made<br/><small>Policy</small>"]:::neutral
+    n26["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
+    n27["The next version<br/><small>Shipment</small>"]:::held
+    n28["How a version is published on npm<br/><small>Decision</small>"]:::neutral
+    n29["The npm workflow<br/><small>Artefact</small>"]:::held
+    n30["On npm<br/><small>Shipment</small>"]:::held
+    n31["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
+    n32["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n33["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n34["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n35["What it states, published<br/><small>Obligation</small>"]:::neutral
+    n36["The library of writers<br/><small>Artefact</small>"]:::held
+    n37["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph shell["Continuous integration · Shell"]
-    n34["A script of Bash<br/><small>Syntax element</small>"]:::held
+    n38["A script of Bash<br/><small>Syntax element</small>"]:::held
   end
   subgraph taken["Continuous integration · What it takes"]
-    n35["Browser<br/><small>Environment</small>"]:::neutral
-    n36["commands<br/><small>Package</small>"]:::neutral
-    n37["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n38["documents<br/><small>Package</small>"]:::neutral
-    n39["Local<br/><small>Environment</small>"]:::neutral
-    n40["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n41["std<br/><small>Package</small>"]:::neutral
-    n42["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n39["Browser<br/><small>Environment</small>"]:::neutral
+    n40["commands<br/><small>Package</small>"]:::neutral
+    n41["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n42["documents<br/><small>Package</small>"]:::neutral
+    n43["Local<br/><small>Environment</small>"]:::neutral
+    n44["The company's names on npm, chosen<br/><small>Technical choice</small>"]:::unknown
+    n45["Our names on npm, here<br/><small>Function</small>"]:::unknown
+    n46["npm<br/><small>Package</small>"]:::neutral
+    n47["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n48["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::held
+    n49["std<br/><small>Package</small>"]:::neutral
+    n50["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   subgraph yaml["Continuous integration · YAML"]
-    n43["A YAML document<br/><small>Syntax element</small>"]:::held
+    n51["A YAML document<br/><small>Syntax element</small>"]:::held
   end
   n0 -->|Serves| n8
   n1 -->|Defined by| n0
   n1 -->|Depends on| n0
-  n1 -->|Depends on| n43
+  n1 -->|Depends on| n51
   n1 -->|Depends on| n4
   n1 -->|Depends on| n3
   n1 -->|Depends on| n2
@@ -107,29 +115,44 @@ flowchart TB
   n23 -->|Serves| n9
   n24 -->|Serves| n8
   n24 -->|Serves| n9
+  n25 -->|Serves| n8
   n25 -->|Serves| n9
-  n25 -->|Applied by| n27
-  n26 -->|Ships| n32
-  n26 -->|Requires| n43
-  n26 -->|Requires| n34
-  n26 -->|Requires| n1
-  n26 -->|Follows the policy| n33
-  n27 -->|In| n39
+  n26 -->|Serves| n9
+  n26 -->|Applied by| n31
+  n27 -->|Ships| n36
+  n27 -->|Requires| n51
+  n27 -->|Requires| n38
+  n27 -->|Requires| n1
+  n27 -->|Follows the policy| n37
   n29 -->|Produced by| n1
-  n29 -->|Runs elsewhere| n26
+  n29 -->|Runs elsewhere| n30
   n29 -->|Its writer's settings| n28
-  n30 -->|Ships| n29
-  n31 -->|Serves| n9
-  n33 -->|Its obligations| n31
-  n34 -->|Depends on| n4
-  n36 -->|Serves| n9
-  n37 -->|In| n39
-  n38 -->|Serves| n9
-  n40 -->|In| n35
-  n41 -->|Serves| n9
+  n30 -->|Ships| n36
+  n30 -->|Programs assembled for| n43
+  n31 -->|In| n43
+  n33 -->|Produced by| n1
+  n33 -->|Runs elsewhere| n27
+  n33 -->|Its writer's settings| n32
+  n34 -->|Ships| n33
+  n34 -->|Ships| n29
+  n35 -->|Serves| n9
+  n37 -->|Its obligations| n35
+  n38 -->|Depends on| n4
+  n40 -->|Serves| n9
+  n41 -->|In| n43
   n42 -->|Serves| n9
-  n42 -->|Applied by| n37
-  n42 -->|Applied by| n40
+  n44 -->|Chooses| n45
+  n44 -->|In| n43
+  n45 -->|Serves| n9
+  n46 -->|Serves| n9
+  n47 -->|In| n39
+  n48 -->|In| n43
+  n49 -->|Serves| n9
+  n50 -->|Serves| n9
+  n50 -->|Applied by| n41
+  n50 -->|Applied by| n47
+  n50 -->|Applied by| n44
+  n50 -->|Applied by| n48
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

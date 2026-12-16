@@ -5,8 +5,8 @@
   ],
   "libraries": {
     "ci": {
-      "at": "ci/releases/0.15.0",
-      "version": "0.15.0"
+      "at": "ci/releases/0.16.0",
+      "version": "0.16.0"
     },
     "documents": {
       "at": "libs/documents/releases/0.9.0",
@@ -25,16 +25,16 @@
       "version": "0.2.0"
     },
     "team": {
-      "at": "libs/team/releases/0.2.0",
-      "version": "0.2.0"
+      "at": "libs/team/releases/0.3.0",
+      "version": "0.3.0"
     },
     "signatures": {
       "at": "libs/signatures/releases/0.3.0",
       "version": "0.3.0"
     },
     "std": {
-      "at": "std/releases/0.51.0",
-      "version": "0.51.0"
+      "at": "std/releases/0.52.0",
+      "version": "0.52.0"
     }
   },
   "engine": "generations/g171"

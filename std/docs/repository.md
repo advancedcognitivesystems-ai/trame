@@ -467,6 +467,7 @@ How GitHub is asked to merge a pull request once it holds: by its command line w
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | none | — |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -501,6 +502,7 @@ The branch a person works on in the repository: which it is, pushed, and what it
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Branches kept in memory](#BranchesInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -544,6 +546,7 @@ Decides 15 branches of the code:
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Branches kept in memory](#BranchesInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -570,6 +573,7 @@ Once the checks a repository requires hold, by a person, or by GitHub once someo
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | [Merged by a person](#MergedByAPerson) | [Each way of merging where it is played](scenarios.md#ByAPersonPlayed) |
 | [Test](scenarios.md#Test) | [Merged once it holds, unless people decided](#MergedUnlessDecided) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | [Merged when it holds](#MergedWhenItHolds) | [Merged when it holds, where it is played](scenarios.md#WhenItHoldsPlayed) |
@@ -579,7 +583,7 @@ Once the checks a repository requires hold, by a person, or by GitHub once someo
 
 Decides 1 branch of the code:
 
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:269`, Rule, `keep.length`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:275`, Rule, `keep.length`
 
 - Owner: trame
 - Used by: [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), [Open a pull request](commands.md#OpenPullRequest), [Merged by a person, played](scenarios.md#MergedByAPersonPlayed), [Merged unless people decided, played](scenarios.md#MergedUnlessDecidedPlayed), [Merged when it holds, played](scenarios.md#MergedWhenItHoldsPlayed)
@@ -601,6 +605,7 @@ What a project decides when its history is read on GitHub: its repository, the b
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Where the scenarios' project is on GitHub](scenarios.md#ScenarioPlaceOnGitHub) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -638,6 +643,7 @@ The pull requests of a repository on GitHub: the one a branch has open, one open
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Pull requests kept in memory](#PullRequestsInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -679,6 +685,7 @@ Decides 13 branches of the code:
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Pull requests kept in memory](#PullRequestsInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -712,6 +719,7 @@ Applies a project's settings to a repository and reads them back, with the right
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [A repository kept in memory](#RepositoryInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -740,6 +748,7 @@ What a scenario sets of a repository kept in memory, and the settings applied to
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [A repository kept in memory](#RepositoryInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -771,6 +780,7 @@ What a run of a workflow kept, and whether GitHub attests that each file was mad
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Runs kept in memory](#RunsInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -804,6 +814,7 @@ What a scenario sets of a run kept in memory.
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Runs kept in memory](#RunsInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |

@@ -72,6 +72,7 @@ A rule-combining algorithm of XACML 3.0: the decisions of an entry point's rules
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | [Deny unless permit](#DenyUnlessPermit) | [Deny unless permit, where it is played](scenarios.md#DenyUnlessPermitPlayed) |
 | [First applicable](scenarios.md#FirstOne) | [First applicable](#FirstApplicable) | [First applicable, where it is played](scenarios.md#FirstApplicablePlayed) |
 | [A model read from its JSON](scenarios.md#ModelFromJson) | [Deny overrides](#DenyOverrides) | [Accounts on a database in memory](scenarios.md#AccountsInMemory) |

@@ -73,6 +73,7 @@ Where the entities a product keeps whole live, each under its name: a person's b
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [PostgreSQL's statements](scenarios.md#PostgresStatementsOnly) | none | — |
 | [Seeded tables](scenarios.md#SeededTables) | none | — |
 | [Test](scenarios.md#Test) | [Documents kept in the preferences](#DocumentsInPreferences) | [Documents, in memory](scenarios.md#InMemory) |

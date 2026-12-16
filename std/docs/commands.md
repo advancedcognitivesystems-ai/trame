@@ -63,6 +63,7 @@ The settings of the command bring-back: a project answers it with its own decisi
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Where the scenarios' runs are brought back from](scenarios.md#ScenarioBringingBack) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -94,6 +95,7 @@ The settings of the command propagate: the project at the repository's root answ
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -129,6 +131,7 @@ The settings of the command pull-request: a project answers it with its own deci
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -173,6 +176,7 @@ The settings of the command make-site: a project answers it with its own decisio
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [How the scenarios' site is made](scenarios.md#ScenarioSite) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |

@@ -19,6 +19,9 @@
       "#documents/*": [
         "./.trame/documents/src/*"
       ],
+      "#npm/*": [
+        "./.trame/npm/src/*"
+      ],
       "#std/*": [
         "./.trame/std/src/*"
       ],

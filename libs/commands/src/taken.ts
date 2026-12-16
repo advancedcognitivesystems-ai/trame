@@ -6,6 +6,12 @@ import { environment } from "#trame/kinds/environment"
 import { WrittenOnce } from "./product"
 import { CommandsOnAMachine } from "#commands/compositions"
 import { ThePageInABrowser, DocumentsTakenWhole } from "#documents/compositions"
+import { fn } from "#trame/kinds/function"
+import { PublishedFromAMachine, PublishedTakenWhole } from "#npm/publication"
+import { NpmNames } from "#npm/registry"
+import { OurNamesOnNpm } from "#team/npm"
+import { Strategy } from "#std/patterns"
+import { pkg } from "#trame/kinds/package"
 
 /**
  * Local
@@ -32,6 +38,30 @@ export const CommandsTaken = binding({ owner: "trame", takes: [CommandsOnAMachin
 export const PageTaken = binding({ owner: "trame", takes: [ThePageInABrowser], environments: [Browser] })
 
 /**
+ * npm
+ * The library that publishes the project's versions on npm, at the version the language's home uses.
+ */
+export const npmLibrary = pkg({ owner: "trame", packageName: "npm", version: "0.1.1", joins: "library", at: "../npm/releases/0.1.1", serves: [WrittenOnce] })
+
+/**
+ * Our names on npm, here
+ * How the company calls its packages on npm, as its catalog decides (libs/team): what it names nowhere stays its own.
+ */
+export const NamesOnNpmHere = fn({ owner: "trame", implements: [NpmNames], deps: { names: OurNamesOnNpm }, body: ({ names }) => names, serves: [WrittenOnce] })
+
+/**
+ * The company's names on npm, chosen
+ * Where the project's commands run, its packages are called on npm as the company decides.
+ */
+export const NamesChosen = binding({ owner: "trame", chooses: [NamesOnNpmHere], environments: [Local], follows: [Strategy] })
+
+/**
+ * What libs/npm offers, taken: PublishedFromAMachine
+ * Taken whole where the commands run: trame npm-publish publishes the newest version the project froze.
+ */
+export const PublishedTaken = binding({ owner: "trame", takes: [PublishedFromAMachine], environments: [Local] })
+
+/**
  * Taken from the libraries
  * The commands every project runs and its page, as the libraries compose them, taken whole.
  */
@@ -40,6 +70,6 @@ export const TakenFromTheLibraries = adr({
   context: "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
   consequences: "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.",
   serves: [WrittenOnce],
-  adopts: [DocumentsTakenWhole],
-  appliedBy: [CommandsTaken, PageTaken],
+  adopts: [DocumentsTakenWhole, PublishedTakenWhole],
+  appliedBy: [CommandsTaken, PageTaken, NamesChosen, PublishedTaken],
 })

@@ -365,10 +365,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.15.0
+- Version: 0.16.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.15.0
+- Its path: ../../ci/releases/0.16.0
 - Serves: Callers known
 
 ### The library of data
@@ -412,10 +412,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.2.0
+- Version: 0.3.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../team/releases/0.2.0
+- Its path: ../team/releases/0.3.0
 - Serves: Callers known
 
 ### std
@@ -424,10 +424,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.51.0
+- Version: 0.52.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.51.0
+- Its path: ../../std/releases/0.52.0
 - Serves: Callers known
 
 ## Access · Product
@@ -1070,6 +1070,14 @@ Scenario · `RootAccountPrepared` · **held**
 
 ## Access · SDLC
 
+### How a version is published on npm
+
+Decision · `NpmSettings`
+
+- Decided by: trame
+- Value: { on: { branches: main }, job: access-npm, runsOn: ubuntu-24.04, node: 24, artefacts: { days: 1 }, runner: github-actions, packages: true }
+- Rejected: Published from a person's machine at each version, a token would live on a machine, and nothing would say which workflow published; Published by hand, on demand, a version merged would wait for someone to remember it
+
 ### How a pull request is checked on GitHub
 
 Decision · `PullRequestsOnGitHub`
@@ -1095,6 +1103,16 @@ Technical choice · `OurWayOfMerging` · **held**
 
 - Decided by: trame
 - In: Local
+
+### The npm workflow
+
+Artefact · `NpmWorkflow` · **held**
+
+- Owner: trame
+- Path: ../../.github/workflows/access-npm.yml
+- Media type: application/yaml
+- Runs elsewhere: On npm
+- Its writer's settings: How a version is published on npm
 
 ### The pull requests' workflow
 
@@ -1124,13 +1142,22 @@ Shipment · `NextVersion` · **held**
 - Ships: The library of access
 - Follows the policy: How a version is made
 
+### On npm
+
+Shipment · `OnNpm` · **held**
+
+- Owner: trame
+- Target: npm
+- Ships: The library of access
+- Programs assembled for: Local
+
 ### The files that run it elsewhere
 
 Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository
-- Ships: The pull requests' workflow
+- Ships: The pull requests' workflow, The npm workflow
 
 ### Its decisions applied
 
@@ -1180,13 +1207,21 @@ Policy · `VersionMode`
 
 ### Taken from the libraries
 
-Architecture decision · `TakenFromTheLibraries` · **held**
+Architecture decision · `TakenFromTheLibraries` · **unknown**
 
 - Decided by: trame
 - Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
 - Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
 - Serves: Callers known
-- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser
+- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser, The company's names on npm, chosen, What libs/npm offers, taken: PublishedFromAMachine
+
+### Our names on npm, here
+
+Function · `NamesOnNpmHere` · **unknown**
+
+- Owner: trame
+- Parameters: { names: team/npm.OurNamesOnNpm }
+- Serves: Callers known
 
 ### commands
 
@@ -1210,12 +1245,31 @@ Package · `documentsLibrary`
 - Its path: ../documents/releases/0.9.0
 - Serves: Callers known
 
+### npm
+
+Package · `npmLibrary`
+
+- Owner: trame
+- Name: npm
+- Version: 0.1.1
+- How it joins the graph: library
+- Its path: ../npm/releases/0.1.1
+- Serves: Callers known
+
 ### What the libraries offer, taken: CommandsOnAMachine
 
 Technical choice · `CommandsTaken` · **held**
 
 - Decided by: trame
 - Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
+- In: Local
+
+### The company's names on npm, chosen
+
+Technical choice · `NamesChosen` · **unknown**
+
+- Decided by: trame
+- Chooses: Our names on npm, here
 - In: Local
 
 ### What the libraries offer, taken: ThePageInABrowser
@@ -1225,6 +1279,14 @@ Technical choice · `PageTaken` · **held**
 - Decided by: trame
 - Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
 - In: Browser
+
+### What libs/npm offers, taken: PublishedFromAMachine
+
+Technical choice · `PublishedTaken` · **held**
+
+- Decided by: trame
+- Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
+- In: Local
 
 ### Browser
 

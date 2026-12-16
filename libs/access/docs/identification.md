@@ -28,6 +28,7 @@ Identifies the caller of a request: a person (or a tenant), and the roles they h
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | none | — |
 | [First applicable](scenarios.md#FirstOne) | none | — |
 | [A model read from its JSON](scenarios.md#ModelFromJson) | [Identified by a session](accounts.md#BySession) | [Accounts on a database in memory](scenarios.md#AccountsInMemory) |

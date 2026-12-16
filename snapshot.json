@@ -5352,10 +5352,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.15.0",
+        "version": "0.16.0",
         "joins": "library",
         "from": "path",
-        "at": "ci/releases/0.15.0"
+        "at": "ci/releases/0.16.0"
       }
     },
     {
@@ -5528,10 +5528,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/team/releases/0.2.0"
+        "at": "libs/team/releases/0.3.0"
       }
     },
     {
@@ -5554,10 +5554,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.51.0",
+        "version": "0.52.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.51.0"
+        "at": "std/releases/0.52.0"
       }
     },
     {
@@ -11500,7 +11500,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -11586,6 +11586,11 @@
           {
             "name": "documents",
             "dir": "libs/documents",
+            "runners": "RunnersWritten"
+          },
+          {
+            "name": "npm",
+            "dir": "libs/npm",
             "runners": "RunnersWritten"
           },
           {
@@ -11677,7 +11682,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -11853,7 +11858,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",

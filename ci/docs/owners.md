@@ -4,13 +4,15 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 0 | 44 |
+| trame | 0 | 0 | 1 | 52 |
 
 <a id="trame"></a>
 
 ## trame
 
-Nothing to decide or watch.
+| Severity | Code | What | Where | Owner | Consequence |
+|---|---|---|---|---|---|
+| warning | `coverage-awaited` | 2 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 
 ### Owns
 
@@ -33,6 +35,7 @@ Nothing to decide or watch.
 | [Version 0.13.0](releases.md#R0_13_0) | Release |  |
 | [Version 0.14.0](releases.md#R0_14_0) | Release |  |
 | [Version 0.15.0](releases.md#R0_15_0) | Release |  |
+| [Version 0.16.0](releases.md#R0_16_0) | Release |  |
 | [Version 0.2.0](releases.md#R0_2_0) | Release |  |
 | [Version 0.3.0](releases.md#R0_3_0) | Release |  |
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
@@ -43,6 +46,9 @@ Nothing to decide or watch.
 | [Version 0.9.0](releases.md#R0_9_0) | Release |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
 | [The next version](sdlc.md#NextVersion) | Shipment | **held** |
+| [How a version is published on npm](sdlc.md#NpmSettings) | Decision |  |
+| [The npm workflow](sdlc.md#NpmWorkflow) | Artefact | **held** |
+| [On npm](sdlc.md#OnNpm) | Shipment | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
 | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
@@ -56,13 +62,11 @@ Nothing to decide or watch.
 | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
 | [documents](taken.md#documentsLibrary) | Package |  |
 | [Local](taken.md#Local) | Environment |  |
+| [The company's names on npm, chosen](taken.md#NamesChosen) | Technical choice | **unknown** |
+| [Our names on npm, here](taken.md#NamesOnNpmHere) | Function | **unknown** |
+| [npm](taken.md#npmLibrary) | Package |  |
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
+| [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) | Technical choice | **held** |
 | [std](taken.md#stdLibrary) | Package |  |
-| [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **unknown** |
 | [A YAML document](yaml.md#YamlDocument) | Syntax element | **held** |
-
-## unassigned
-
-| Severity | Code | What | Where | Owner | Consequence |
-|---|---|---|---|---|---|
-| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: keep.length (src/github.ts:269, never the way at line 269) | [A workflow of GitHub Actions](github.md#GitHubWorkflow) | to be assigned |  |

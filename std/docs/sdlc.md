@@ -4,13 +4,64 @@
 
 > **Nothing to report**
 
-## Decision
+## Decisions
+
+<a id="NpmSettings"></a>
+
+### How a version is published on npm
+
+`NpmSettings` · `src/sdlc.ts:176` · published
+
+At each push on main, on GitHub's Ubuntu 24.04 machine with Node.js 24, whose npm publishes by trusted publishing: its job, named std-npm, proves to npm with the workflow's identity which repository and which workflow publish.
+
+| Case | Value |
+|---|---|
+| on | { branches: main } |
+| job | std-npm |
+| runsOn | ubuntu-24.04 |
+| node | 24 |
+| artefacts | { days: 1 } |
+| runner | github-actions |
+| packages | true |
+
+Decides 26 branches of the code:
+
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:247`, Decided, `!!settings.pages`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:252`, Rule, `settings.runner !== undefined && p.for !== undefined`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:254`, Decided, `settings.on.manual`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:255`, Decided, `settings.on.branches || settings.on.tags`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:256`, Decided, `settings.on.branches`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:257`, Decided, `settings.on.tags`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:259`, Decided, `settings.on.schedule`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:260`, Decided, `settings.on.pullRequests`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:264`, Decided, `settings.on.pullRequests`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:271`, Decided, `pr`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:272`, Decided, `pr`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:274`, Decided, `pr.review`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:275`, Rule, `keep.length`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:297`, Decided, `settings.alsoInstalls`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:321`, Decided, `settings.attest`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:325`, Decided, `settings.artefacts.evidence?.days`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:344`, Decided, `settings.job`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:353`, Rule, `settings.stages?.[before.shipment]?.job`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:354`, Rule, `said?.job`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:356`, Rule, `said?.environment`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:358`, Rule, `said?.approval`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:370`, Decided, `settings.job`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:374`, Decided, `pr`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:378`, Decided, `settings.pages`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:380`, Decided, `settings.attest || settings.pages || settings.packages`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:381`, Decided, `settings.attest`
+
+- Decided by: trame
+- Rejected: Published from a person's machine at each version, a token would live on a machine, and nothing would say which workflow published; Published by hand, on demand, a version merged would wait for someone to remember it
+- Sets the writer of: [The npm workflow](#NpmWorkflow)
 
 <a id="PullRequestsOnGitHub"></a>
 
 ### How a pull request is checked on GitHub
 
-`PullRequestsOnGitHub` · `src/sdlc.ts:111` · published
+`PullRequestsOnGitHub` · `src/sdlc.ts:112` · published
 
 At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22: its job, named std, is a check the repository requires; it keeps GitHub from merging a pull request that changes what people decided (a trame.lock of the repository), which a person then merges (D1).
 
@@ -26,32 +77,32 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 
 Decides 26 branches of the code:
 
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:241`, Decided, `!!settings.pages`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:246`, Rule, `settings.runner !== undefined && p.for !== undefined`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:248`, Decided, `settings.on.manual`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:249`, Decided, `settings.on.branches || settings.on.tags`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:250`, Decided, `settings.on.branches`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:251`, Decided, `settings.on.tags`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:253`, Decided, `settings.on.schedule`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:254`, Decided, `settings.on.pullRequests`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:258`, Decided, `settings.on.pullRequests`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:265`, Decided, `pr`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:266`, Decided, `pr`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:268`, Decided, `pr.review`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:269`, Rule, `keep.length`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:291`, Decided, `settings.alsoInstalls`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:315`, Decided, `settings.attest`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:319`, Decided, `settings.artefacts.evidence?.days`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:338`, Decided, `settings.job`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:347`, Rule, `settings.stages?.[before.shipment]?.job`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:348`, Rule, `said?.job`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:350`, Rule, `said?.environment`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:352`, Rule, `said?.approval`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:364`, Decided, `settings.job`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:368`, Decided, `pr`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:372`, Decided, `settings.pages`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:373`, Decided, `settings.attest || settings.pages`
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:374`, Decided, `settings.attest`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:247`, Decided, `!!settings.pages`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:252`, Rule, `settings.runner !== undefined && p.for !== undefined`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:254`, Decided, `settings.on.manual`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:255`, Decided, `settings.on.branches || settings.on.tags`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:256`, Decided, `settings.on.branches`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:257`, Decided, `settings.on.tags`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:259`, Decided, `settings.on.schedule`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:260`, Decided, `settings.on.pullRequests`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:264`, Decided, `settings.on.pullRequests`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:271`, Decided, `pr`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:272`, Decided, `pr`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:274`, Decided, `pr.review`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:275`, Rule, `keep.length`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:297`, Decided, `settings.alsoInstalls`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:321`, Decided, `settings.attest`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:325`, Decided, `settings.artefacts.evidence?.days`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:344`, Decided, `settings.job`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:353`, Rule, `settings.stages?.[before.shipment]?.job`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:354`, Rule, `said?.job`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:356`, Rule, `said?.environment`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:358`, Rule, `said?.approval`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:370`, Decided, `settings.job`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:374`, Decided, `pr`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:378`, Decided, `settings.pages`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:380`, Decided, `settings.attest || settings.pages || settings.packages`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:381`, Decided, `settings.attest`
 
 - Decided by: trame
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person
@@ -63,7 +114,7 @@ Decides 26 branches of the code:
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:135` · status: **held** · published
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:136` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 
@@ -86,7 +137,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### Merged once it holds, unless people decided
 
-`OurWayOfMerging` · `src/sdlc.ts:129` · status: **held**
+`OurWayOfMerging` · `src/sdlc.ts:130` · status: **held**
 
 GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows are written (std 0.44.0, ci 0.13.0).
 
@@ -106,11 +157,32 @@ Context:
 
 ## Artefacts
 
+<a id="NpmWorkflow"></a>
+
+### The npm workflow
+
+`NpmWorkflow` · `src/sdlc.ts:189` · status: **held**
+
+The workflow that publishes the library's newest version on npm, written from the pipeline of the shipment it runs.
+
+- Path: `../.github/workflows/std-npm.yml`
+- Media type: `application/yaml`
+
+Built 16 December 2026 by claude, fingerprint `8c05022dacd2fbf7341ff29b9764b82c0a66e6fd065ddde0d5928a3d66a73fef`.
+
+Shipped by [The files that run it elsewhere](#RunnersWritten) 16 December 2026, fingerprint `8c05022dacd2fbf7341ff29b9764b82c0a66e6fd065ddde0d5928a3d66a73fef`.
+
+- Owner: trame
+- Produced by: [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow)
+- Runs elsewhere: [On npm](#OnNpm)
+- Its writer's settings: [How a version is published on npm](#NpmSettings)
+- Shipped by: [The files that run it elsewhere](#RunnersWritten)
+
 <a id="PullRequestWorkflow"></a>
 
 ### The pull requests' workflow
 
-`PullRequestWorkflow` · `src/sdlc.ts:153` · status: **held**
+`PullRequestWorkflow` · `src/sdlc.ts:154` · status: **held**
 
 The workflow that checks a pull request on GitHub, written from the pipeline of the shipment it runs: it prepares the machine as the plan says, keeps GitHub from merging what people decided, then runs trame ship.
 
@@ -173,14 +245,14 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 16 December 2026, 
 
 ### The standard library
 
-`TheLibrary` · `src/sdlc.ts:28` · status: **held**
+`TheLibrary` · `src/sdlc.ts:29` · status: **held**
 
 The library as its people write it: what a version freezes, and what projects import at that version; how it makes its versions (where its packages come from, its releases, its shipment, the commands it takes) stays here.
 
 - Path: `src`
 - Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
-Built 16 December 2026 by claude, fingerprint `4b2301730c973301db0eaf3d06ec7b0b8f2bab5fae555b756a28c541a7ea48cb`.
+Built 16 December 2026 by claude, fingerprint `9baeea8635b36fd9e7b30ef9b508460bf6169e15258c58670cb61521a9c558a1`.
 
 Shipped by [The next version](#NextVersion) 10 November 2026, fingerprint `899a945c8e6cedd8f5b631d42814486280ce02f0b93c4e2b7dac85775c2c8c9d`.
 
@@ -276,10 +348,12 @@ Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `850a5
 
 Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `4b2301730c973301db0eaf3d06ec7b0b8f2bab5fae555b756a28c541a7ea48cb`.
 
+Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `9baeea8635b36fd9e7b30ef9b508460bf6169e15258c58670cb61521a9c558a1`.
+
 - Owner: trame
 - A version of the project: true
 - Leaves out the modules: packages, releases, sdlc, taken
-- Shipped by: [The next version](#NextVersion)
+- Shipped by: [The next version](#NextVersion), [On npm](#OnNpm)
 
 ## Shipments
 
@@ -287,7 +361,7 @@ Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `4b230
 
 ### The next version
 
-`NextVersion` · `src/sdlc.ts:103` · status: **held**
+`NextVersion` · `src/sdlc.ts:104` · status: **held**
 
 A version of the standard library, for the projects that import it: shipped by trame release, which freezes and publishes it once it holds.
 
@@ -338,18 +412,40 @@ A version of the standard library, for the projects that import it: shipped by t
 | [Documents without a format](scenarios.md#NoFormatChosen) | **held** | [Its functions verified](#FunctionsVerified), for [A command's line, read](tooling.md#CommandLineRead) |
 | [Playwright](tooling.md#PlaywrightPackage) | **held** | [Its packages safe](#PackagesSafe), for [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) |
 
-Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-16-d0bfa6f4.json`.
+Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-16-857472e3.json`.
 
 - Owner: trame
 - Ships: [The standard library](#TheLibrary)
 - Follows the policy: [How a version is made](#VersionMode)
 - Run elsewhere by: [The pull requests' workflow](#PullRequestWorkflow)
 
+<a id="OnNpm"></a>
+
+### On npm
+
+`OnNpm` · `src/sdlc.ts:169` · status: **held**
+
+The newest version the library froze, published on npm unless npm holds it: by GitHub Actions at each push on main, by trusted publishing, once a person published its first version from a machine (npm attaches a publisher of trust only to a package it holds). It proves the foundations: the version itself was proved by the shipment that froze it.
+
+- Target: `npm`
+
+| Obligation | Status | Why |
+|---|---|---|
+| [The standard library](#TheLibrary) | **held** | shipped |
+
+Not shipped yet.
+
+- Owner: trame
+- Ships: [The standard library](#TheLibrary)
+- Deployed by: [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm)
+- Programs assembled for: [Local](taken.md#Local)
+- Run elsewhere by: [The npm workflow](#NpmWorkflow)
+
 <a id="RunnersWritten"></a>
 
 ### The files that run it elsewhere
 
-`RunnersWritten` · `src/sdlc.ts:167` · status: **held**
+`RunnersWritten` · `src/sdlc.ts:203` · status: **held**
 
 The workflow that checks each pull request, written by trame ship from the graph and kept in the repository where GitHub finds it; shipped again when the pipeline it runs changes.
 
@@ -357,12 +453,13 @@ The workflow that checks each pull request, written by trame ship from the graph
 
 | Obligation | Status | Why |
 |---|---|---|
+| [The npm workflow](#NpmWorkflow) | **held** | shipped |
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-16-ac39d2ec.json`.
+Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-16-191705ba.json`.
 
 - Owner: trame
-- Ships: [The pull requests' workflow](#PullRequestWorkflow)
+- Ships: [The pull requests' workflow](#PullRequestWorkflow), [The npm workflow](#NpmWorkflow)
 
 ## Obligations
 
@@ -370,7 +467,7 @@ Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/RunnersWrit
 
 ### Its callers identified
 
-`CallersIdentified` · `src/sdlc.ts:68`
+`CallersIdentified` · `src/sdlc.ts:69`
 
 An entry point the library offers is for an audience its version identifies: one carrying an identity that nothing identifies keeps the version (C6; the library offers none yet).
 
@@ -385,7 +482,7 @@ A gap it finds is an error of the graph.
 
 ### Its data reviewed
 
-`DataReviewed` · `src/sdlc.ts:75`
+`DataReviewed` · `src/sdlc.ts:76`
 
 Every dataset the library's version carries is reviewed by the people of a role: one no review reviews keeps the version (the library carries none yet).
 
@@ -400,7 +497,7 @@ A gap it finds is an error of the graph.
 
 ### Its decisions applied
 
-`DecisionsApplied` · `src/sdlc.ts:49`
+`DecisionsApplied` · `src/sdlc.ts:50`
 
 Every architecture decision the library's nodes apply holds.
 
@@ -413,7 +510,7 @@ Every architecture decision the library's nodes apply holds.
 
 ### Its functions verified
 
-`FunctionsVerified` · `src/sdlc.ts:35`
+`FunctionsVerified` · `src/sdlc.ts:36`
 
 Every function of the library is verified by a scenario: a function nothing proves is an error, and keeps the version. A structure is verified by its laws; an adapter the library offers, by the projects that choose it.
 
@@ -436,7 +533,7 @@ A gap it finds is an error of the graph.
 
 ### Its packages safe
 
-`PackagesSafe` · `src/sdlc.ts:61`
+`PackagesSafe` · `src/sdlc.ts:62`
 
 Every package the library's code uses is installed at its version, without a known vulnerability.
 
@@ -449,7 +546,7 @@ Every package the library's code uses is installed at its version, without a kno
 
 ### Its requirements held
 
-`RequirementsServed` · `src/sdlc.ts:43`
+`RequirementsServed` · `src/sdlc.ts:44`
 
 Every requirement of the goals the library's code serves holds, at any depth.
 
@@ -462,7 +559,7 @@ Every requirement of the goals the library's code serves holds, at any depth.
 
 ### Its rules held
 
-`RulesHeld` · `src/sdlc.ts:55`
+`RulesHeld` · `src/sdlc.ts:56`
 
 Every rule of the library's graph holds.
 
@@ -475,7 +572,7 @@ Every rule of the library's graph holds.
 
 ### What it states, published
 
-`StatementsPublished` · `src/sdlc.ts:83`
+`StatementsPublished` · `src/sdlc.ts:84`
 
 What the standard library states and records is published in trame.lock before a version: its goals and ADRs, the statements of its requirements and decisions, what it cites; its words, the data of its scenarios, the values of its decisions and the bodies of its rules change with each version, held by what verifies them (judgment 0.6.1).
 
@@ -500,7 +597,7 @@ A gap it finds is an error of the graph.
 
 ### How a version is made
 
-`VersionMode` · `src/sdlc.ts:93`
+`VersionMode` · `src/sdlc.ts:94`
 
 The way the standard library releases a version: its functions verified (a gap is an error), the requirements of its goals held, its decisions applied, its rules held, its packages safe, its callers identified, its data reviewed; and the foundations, as always.
 

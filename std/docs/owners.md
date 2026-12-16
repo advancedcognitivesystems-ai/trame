@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 386 |
+| trame | 0 | 0 | 2 | 394 |
 
 <a id="trame"></a>
 
@@ -186,6 +186,7 @@
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.50.0](releases.md#R0_50_0) | Release |  |
 | [Version 0.51.0](releases.md#R0_51_0) | Release |  |
+| [Version 0.52.0](releases.md#R0_52_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [Version 0.8.0](releases.md#R0_8_0) | Release |  |
@@ -299,6 +300,9 @@
 | [Its functions verified](sdlc.md#FunctionsVerified) | Obligation |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
 | [The next version](sdlc.md#NextVersion) | Shipment | **held** |
+| [How a version is published on npm](sdlc.md#NpmSettings) | Decision |  |
+| [The npm workflow](sdlc.md#NpmWorkflow) | Artefact | **held** |
+| [On npm](sdlc.md#OnNpm) | Shipment | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
@@ -326,8 +330,12 @@
 | [The library judges its own build](taken.md#JudgedWhereItIsMade) | Architecture decision | **held** |
 | [Judged as the language says](taken.md#LanguageJudgment) | Technical choice | **held** |
 | [Local](taken.md#Local) | Environment |  |
+| [The company's names on npm, chosen](taken.md#NamesChosen) | Technical choice | **unknown** |
+| [Our names on npm, here](taken.md#NamesOnNpmHere) | Function | **unknown** |
+| [npm](taken.md#npmLibrary) | Package |  |
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
-| [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |
+| [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) | Technical choice | **held** |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **unknown** |
 | [Positions in a file](text.md#GnuPositions) | Standard |  |
 | [Characters that do not show](text.md#InvisibleCharacters) | Standard |  |
 | [JSON formatting](text.md#JsonFormatting) | Decision |  |
@@ -405,9 +413,3 @@
 | [URI](web.md#Uri) | Standard |  |
 | [Web Audio API](web.md#WebAudioApi) | Standard |  |
 | [Web Speech API](web.md#WebSpeechApi) | Standard |  |
-
-## unassigned
-
-| Severity | Code | What | Where | Owner | Consequence |
-|---|---|---|---|---|---|
-| warning | `not-connected-to-root` | Connected to no root (goal, architecture rule) | [The sources of each origin](tooling.md#OriginSources) | to be assigned |  |

@@ -79,6 +79,12 @@ export interface WorkflowSettings {
    * the environment GitHub keeps for its pages.
    */
   readonly pages?: boolean
+  /**
+   * Whether the shipment it runs publishes packages on npm by trusted publishing (ci 0.16.0): the workflow's identity
+   * (OpenID Connect) proves to npm which repository and which workflow publish, and npm records it as the provenance of
+   * each version.
+   */
+  readonly packages?: boolean
 }
 
 /**
@@ -370,13 +376,28 @@ export const GitHubWorkflow = syntax({
         ...(approves ? [[gh.actions, text(gh.read)] as const] : []),
         // The site is deployed with the workflow's identity too (ci 0.12.0).
         ...(settings.pages ? [[gh.pages, text(gh.write)] as const] : []),
-        ...(settings.attest || settings.pages ? [[gh.idToken, text(gh.write)] as const] : []),
+        // npm's trusted publishing is proved with it too (ci 0.16.0).
+        ...(settings.attest || settings.pages || settings.packages ? [[gh.idToken, text(gh.write)] as const] : []),
         ...(settings.attest ? [[gh.attestations, text(gh.write)] as const] : []),
       ] }],
       [gh.jobs, { map: jobs }],
     ] })
   },
   examples: [
+    // A library's version published on npm at each push on main, by trusted publishing (ci 0.16.0).
+    {
+      input: [
+        {
+          shipment: "OnNpm", title: "On npm", project: "libs/x", command: ["../../trame.sh", "ship", "OnNpm", "--by"], for: "--for",
+          file: ".github/workflows/x-npm.yml", toRoot: "../..", installs: ["."], prepares: [], delivers: [], evidence: "libs/x/evidence",
+          deployed: { command: ["../../trame.sh", "evidence"], verdict: "passed", by: "--by", url: "--url" },
+          review: { command: ["../../trame.sh", "view", "review", "--format", "md"], lock: "trame.lock" },
+          from: { artefact: "sdlc.NpmWorkflow", settings: "sdlc.NpmSettings" },
+        },
+        { on: { branches: ["main"] }, job: "x-npm", runsOn: "ubuntu-24.04", node: 24, artefacts: { days: 1 }, runner: "github-actions", packages: true },
+      ],
+      output: "# Written by trame ship from the graph, for the shipment \"On npm\" of libs/x\n# From the artefact sdlc.NpmWorkflow and its settings sdlc.NpmSettings\n# Do not edit: change those nodes, then ship.\nname: \"x-npm · On npm\"\non:\n  push:\n    branches:\n      - main\npermissions:\n  contents: read\n  id-token: write\njobs:\n  x-npm:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24\n      - run: npm ci\n        working-directory: \".\"\n      - run: \"../../trame.sh ship OnNpm --by github-actions --for \\\"${{ github.actor }}\\\"\"\n        working-directory: libs/x\n",
+    },
     // A site published at each tag (the files it publishes in several directories), the packages restored, the file's
     // origin without its settings (ci 0.14.0).
     {

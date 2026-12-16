@@ -1,0 +1,25 @@
+# Written by trame ship from the graph, for the shipment "On npm" of libs/judgment
+# From the artefact sdlc.NpmWorkflow and its settings sdlc.NpmSettings declared in libs/judgment/src/sdlc.ts
+# Do not edit: change those nodes, then ship.
+name: "judgment-npm · On npm"
+on:
+  push:
+    branches:
+      - main
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  judgment-npm:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: "."
+      - run: npm ci
+        working-directory: libs/judgment
+      - run: "../../trame.sh ship OnNpm --by github-actions --for \"${{ github.actor }}\""
+        working-directory: libs/judgment

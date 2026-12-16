@@ -707,7 +707,7 @@ const body = () => ({
   artifactVersionProduced: () => "A version of the project is the project as its people write it: nothing produces it",
   artifactLeaves: () => "Leaves out the modules",
   artifactLeavesWithoutVersion: () => "Only a version of the project leaves modules out (leaves)",
-  artifactLeavesUnknown: (module: string) => `Leaves out ${module}, which is no module of the project`,
+  artifactLeavesUnknown: (module: string) => `Leaves out ${module}, which is no module of the project yet (a misspelt name would leave nothing out)`,
   artifactCarriesLeft: (node: string, other: string, module: string) => `${node} goes with the version and depends on ${other}, of ${module}, which the version leaves out: a project that imports the version could not load it`,
   artifactMedia: () => "Media type",
   artifactProducedBy: () => "Produced by",

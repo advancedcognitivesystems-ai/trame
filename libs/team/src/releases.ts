@@ -31,3 +31,16 @@ export const R0_2_0 = release({
   language: "shared",
   serves: [DeclaredOnce],
 })
+
+/**
+ * Version 0.3.0
+ */
+export const R0_3_0 = release({
+  owner: "trame",
+  version: "0.3.0",
+  date: "2026-12-16",
+  what: "How the company calls its packages on npm: a catalog the projects read",
+  fingerprint: "ecffbf6f84ccd58f",
+  language: "shared",
+  serves: [DeclaredOnce],
+})

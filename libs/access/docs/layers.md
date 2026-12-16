@@ -145,28 +145,35 @@ flowchart TB
     n115["Its functions verified<br/><small>Obligation</small>"]:::neutral
     n116["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
     n117["The next version<br/><small>Shipment</small>"]:::held
-    n118["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
-    n119["Its packages safe<br/><small>Obligation</small>"]:::neutral
-    n120["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n121["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n122["Its requirements held<br/><small>Obligation</small>"]:::neutral
-    n123["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n124["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n125["The library of access<br/><small>Artefact</small>"]:::held
-    n126["How a version is made<br/><small>Policy</small>"]:::neutral
+    n118["How a version is published on npm<br/><small>Decision</small>"]:::neutral
+    n119["The npm workflow<br/><small>Artefact</small>"]:::held
+    n120["On npm<br/><small>Shipment</small>"]:::held
+    n121["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
+    n122["Its packages safe<br/><small>Obligation</small>"]:::neutral
+    n123["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n124["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n125["Its requirements held<br/><small>Obligation</small>"]:::neutral
+    n126["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n127["What it states, published<br/><small>Obligation</small>"]:::neutral
+    n128["The library of access<br/><small>Artefact</small>"]:::held
+    n129["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Access · What it takes"]
-    n127["Browser<br/><small>Environment</small>"]:::neutral
-    n128["commands<br/><small>Package</small>"]:::neutral
-    n129["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n130["documents<br/><small>Package</small>"]:::neutral
-    n131["Local<br/><small>Environment</small>"]:::neutral
-    n132["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n133["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n130["Browser<br/><small>Environment</small>"]:::neutral
+    n131["commands<br/><small>Package</small>"]:::neutral
+    n132["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n133["documents<br/><small>Package</small>"]:::neutral
+    n134["Local<br/><small>Environment</small>"]:::neutral
+    n135["The company's names on npm, chosen<br/><small>Technical choice</small>"]:::unknown
+    n136["Our names on npm, here<br/><small>Function</small>"]:::unknown
+    n137["npm<br/><small>Package</small>"]:::neutral
+    n138["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n139["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::held
+    n140["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   subgraph words["Access · Words"]
-    n134["What the admission says<br/><small>Message catalog</small>"]:::neutral
-    n135["The language of the library's words<br/><small>Decision</small>"]:::neutral
+    n141["What the admission says<br/><small>Message catalog</small>"]:::neutral
+    n142["The language of the library's words<br/><small>Decision</small>"]:::neutral
   end
   n0 -->|Serves| n45
   n2 -->|Serves| n45
@@ -216,7 +223,7 @@ flowchart TB
   n22 -->|Depends on| n28
   n22 -->|Depends on| n29
   n22 -->|Depends on| n36
-  n22 -->|Depends on| n134
+  n22 -->|Depends on| n141
   n23 -->|Serves| n45
   n23 -->|Applied by| n28
   n23 -->|Applied by| n22
@@ -282,7 +289,7 @@ flowchart TB
   n60 -->|Serves| n45
   n61 -->|Serves| n45
   n62 -->|Serves| n45
-  n63 -->|Written in| n135
+  n63 -->|Written in| n142
   n65 -->|Verifies| n2
   n65 -->|Verifies| n3
   n65 -->|Verifies| n37
@@ -469,29 +476,41 @@ flowchart TB
   n114 -->|Serves| n45
   n115 -->|Serves| n45
   n116 -->|Serves| n45
-  n116 -->|Applied by| n118
-  n117 -->|Ships| n125
-  n117 -->|Follows the policy| n126
-  n118 -->|In| n131
-  n119 -->|Serves| n45
-  n121 -->|Runs elsewhere| n117
-  n121 -->|Its writer's settings| n120
+  n116 -->|Applied by| n121
+  n117 -->|Ships| n128
+  n117 -->|Follows the policy| n129
+  n119 -->|Runs elsewhere| n120
+  n119 -->|Its writer's settings| n118
+  n120 -->|Ships| n128
+  n120 -->|Programs assembled for| n134
+  n121 -->|In| n134
   n122 -->|Serves| n45
-  n123 -->|Ships| n121
-  n124 -->|Serves| n45
-  n126 -->|Its obligations| n115
-  n126 -->|Its obligations| n122
-  n126 -->|Its obligations| n114
-  n126 -->|Its obligations| n119
-  n126 -->|Its obligations| n124
-  n128 -->|Serves| n45
-  n129 -->|In| n131
-  n130 -->|Serves| n45
-  n132 -->|In| n127
+  n124 -->|Runs elsewhere| n117
+  n124 -->|Its writer's settings| n123
+  n125 -->|Serves| n45
+  n126 -->|Ships| n124
+  n126 -->|Ships| n119
+  n127 -->|Serves| n45
+  n129 -->|Its obligations| n115
+  n129 -->|Its obligations| n125
+  n129 -->|Its obligations| n114
+  n129 -->|Its obligations| n122
+  n129 -->|Its obligations| n127
+  n131 -->|Serves| n45
+  n132 -->|In| n134
   n133 -->|Serves| n45
-  n133 -->|Applied by| n129
-  n133 -->|Applied by| n132
-  n134 -->|Written in| n135
+  n135 -->|Chooses| n136
+  n135 -->|In| n134
+  n136 -->|Serves| n45
+  n137 -->|Serves| n45
+  n138 -->|In| n130
+  n139 -->|In| n134
+  n140 -->|Serves| n45
+  n140 -->|Applied by| n132
+  n140 -->|Applied by| n138
+  n140 -->|Applied by| n135
+  n140 -->|Applied by| n139
+  n141 -->|Written in| n142
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

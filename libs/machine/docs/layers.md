@@ -31,23 +31,30 @@ flowchart TB
   subgraph sdlc["Machine · SDLC"]
     n16["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
     n17["The next version<br/><small>Shipment</small>"]:::held
-    n18["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
-    n19["Its packages safe<br/><small>Obligation</small>"]:::neutral
-    n20["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n21["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n22["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n23["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n24["The questions of the machine<br/><small>Artefact</small>"]:::held
-    n25["How a version is made<br/><small>Policy</small>"]:::neutral
+    n18["How a version is published on npm<br/><small>Decision</small>"]:::neutral
+    n19["The npm workflow<br/><small>Artefact</small>"]:::held
+    n20["On npm<br/><small>Shipment</small>"]:::held
+    n21["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
+    n22["Its packages safe<br/><small>Obligation</small>"]:::neutral
+    n23["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n24["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n25["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n26["What it states, published<br/><small>Obligation</small>"]:::neutral
+    n27["The questions of the machine<br/><small>Artefact</small>"]:::held
+    n28["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Machine · What it takes"]
-    n26["Browser<br/><small>Environment</small>"]:::neutral
-    n27["commands<br/><small>Package</small>"]:::neutral
-    n28["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n29["documents<br/><small>Package</small>"]:::neutral
-    n30["Local<br/><small>Environment</small>"]:::neutral
-    n31["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n32["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n29["Browser<br/><small>Environment</small>"]:::neutral
+    n30["commands<br/><small>Package</small>"]:::neutral
+    n31["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n32["documents<br/><small>Package</small>"]:::neutral
+    n33["Local<br/><small>Environment</small>"]:::neutral
+    n34["The company's names on npm, chosen<br/><small>Technical choice</small>"]:::unknown
+    n35["Our names on npm, here<br/><small>Function</small>"]:::unknown
+    n36["npm<br/><small>Package</small>"]:::neutral
+    n37["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n38["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::held
+    n39["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   n0 -->|Depends on| n2
   n2 -->|Written in| n1
@@ -65,24 +72,36 @@ flowchart TB
   n14 -->|Serves| n12
   n15 -->|Serves| n12
   n16 -->|Serves| n12
-  n16 -->|Applied by| n18
-  n17 -->|Ships| n24
-  n17 -->|Follows the policy| n25
-  n18 -->|In| n30
-  n19 -->|Serves| n12
-  n21 -->|Runs elsewhere| n17
-  n21 -->|Its writer's settings| n20
-  n22 -->|Ships| n21
-  n23 -->|Serves| n12
-  n25 -->|Its obligations| n19
-  n25 -->|Its obligations| n23
-  n27 -->|Serves| n12
-  n28 -->|In| n30
-  n29 -->|Serves| n12
-  n31 -->|In| n26
+  n16 -->|Applied by| n21
+  n17 -->|Ships| n27
+  n17 -->|Follows the policy| n28
+  n19 -->|Runs elsewhere| n20
+  n19 -->|Its writer's settings| n18
+  n20 -->|Ships| n27
+  n20 -->|Programs assembled for| n33
+  n21 -->|In| n33
+  n22 -->|Serves| n12
+  n24 -->|Runs elsewhere| n17
+  n24 -->|Its writer's settings| n23
+  n25 -->|Ships| n24
+  n25 -->|Ships| n19
+  n26 -->|Serves| n12
+  n28 -->|Its obligations| n22
+  n28 -->|Its obligations| n26
+  n30 -->|Serves| n12
+  n31 -->|In| n33
   n32 -->|Serves| n12
-  n32 -->|Applied by| n28
-  n32 -->|Applied by| n31
+  n34 -->|Chooses| n35
+  n34 -->|In| n33
+  n35 -->|Serves| n12
+  n36 -->|Serves| n12
+  n37 -->|In| n29
+  n38 -->|In| n33
+  n39 -->|Serves| n12
+  n39 -->|Applied by| n31
+  n39 -->|Applied by| n37
+  n39 -->|Applied by| n34
+  n39 -->|Applied by| n38
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

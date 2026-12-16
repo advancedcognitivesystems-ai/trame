@@ -23,7 +23,30 @@ Syntax element · `GitHubWorkflow` · **held**
 - Address: https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions
 - Marks: { fetchBase: { value: git fetch --depth=1 origin "$GITHUB_BASE_REF", meaning: Fetches the branch the pull request merges into (git-fetch; GITHUB_BASE_REF, set by Actions on a pull request) }, baseLock: { value: git show "FETCH_HEAD:./$LOCK" > "$LOCK" || rm -f "$LOCK", meaning: Puts the lock of that branch in the project's, or none when it has none (git-show) }, toReview: { value: > "$RUNNER_TEMP/review.md", meaning: After the words that write the review: where it is written }, branchLock: { value: git checkout -- "$LOCK" || rm -f "$LOCK", meaning: Puts the branch's lock back, or none when it has none }, marked: { value: printf '%s\n\n' "$MARKER" | cat - "$RUNNER_TEMP/review.md" > "$RUNNER_TEMP/comment.md", meaning: The comment: the mark of the project's review, then the review }, findComment: { value: id="$(gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" --paginate --jq '[.[] | select(.body | startswith(env.MARKER))][0].id // empty')", meaning: The comment of the project's review already written, by its mark (gh api; the REST API's issue comments) }, writeComment: { value: if [ -n "$id" ]; then gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F "body=@$RUNNER_TEMP/comment.md" > /dev/null; else gh pr comment "$NUMBER" --body-file "$RUNNER_TEMP/comment.md"; fi, meaning: Writes it again, or writes it the first time }, keepByHand: { value: gh pr merge "$NUMBER" --disable-auto || true, meaning: Keeps GitHub from merging it: a person merges it (gh pr merge --disable-auto) }, keepWhenDecided: { value: git diff --quiet FETCH_HEAD -- "$LOCK" || gh pr merge "$NUMBER" --disable-auto || true, meaning: Keeps GitHub from merging it when the project's lock changed: what its people decided (git-diff --quiet; a path from the project's directory, where the step runs: each project watches its own, and a copy of a lock kept elsewhere is none) }, tokenVariable: { value: GH_TOKEN, meaning: The variable gh reads its token from }, numberVariable: { value: NUMBER, meaning: The variable that holds the pull request's number }, lockVariable: { value: LOCK, meaning: The variable that holds the project's lock }, markerVariable: { value: MARKER, meaning: The variable that holds the mark of the project's review }, markOpen: { value: <!-- The review of, meaning: Opens the mark of a project's review, a comment Markdown does not show }, markClose: { value: -->, meaning: Closes it }, job: { value: ship, meaning: The name of the one job }, delivered: { value: delivered, meaning: The name of the step that uploads what the shipment ships, whose address is recorded after it }, space: { value:  , meaning: Separates the words of a command }, quote: { value: ", meaning: Around the person's name, given to the shell as one word }, written: { value: Written by trame ship from the graph, for the shipment, meaning: What the workflow's first comment says }, of: { value: of, meaning: Between the shipment and its project, in that comment }, fromArtefact: { value: From the artefact, meaning: Opens the comment that names the nodes the file comes from (ci 0.7.0) }, andSettings: { value: and its settings, meaning: Before the decision of its settings, in that comment }, declaredIn: { value: declared in, meaning: Before the file that declares them, in that comment }, edit: { value: Do not edit: change those nodes, then ship., meaning: The comment that says where to change it }, named: { value: ·, meaning: Between the job and the shipment, in the workflow's name }, separator: { value: /, meaning: Separates the directories of a path, in a workflow }, allFiles: { value: **, meaning: After a directory: every file under it, as the patterns of actions/attest read it }, passing: { value: 1, meaning: How many days GitHub keeps the evidence a stage passes to the next, when the settings keep none }, approver: { value: who="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" --jq '[.[] | select(.state == "approved")][0].user.login // empty')", meaning: Who approved the job's environment, by their login on GitHub (gh api; the REST API's approvals of a workflow run) }, approved: { value: test -n "$who", meaning: Fails when nobody approved it: an environment GitHub made without reviewers lets a job run unapproved }, approverVariable: { value: $who, meaning: The variable that holds who approved it }, deployment: { value: deployment, meaning: The name of the step that deploys the site, whose address is recorded after it } }
 - Parameters: { standard: github.GitHubActions, yaml: yaml.YamlDocument, npm: npm.Npm, actions: github.PinnedActions, merging: std/repository.Merging, kept: std/repository.EvidenceArtefacts, site: github.PagesActions }
-- Examples: { input: { shipment: Site, title: The site, project: ., command: ./trame.sh, ship, Site, --by, file: .github/workflows/site.yml, toRoot: ., installs: ., restore: npm, run, restore, prepares: , delivers: { artifact: Pages, path: site/index.html }, { artifact: Graphs, path: graphs/index.html }, evidence: evidence, deployed: { command: ./trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ./trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheSite } }, { on: { tags: v* }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 1 }, pages: true }, output: # Written by trame ship from the graph, for the shipment "The site" of .
+- Examples: { input: { shipment: OnNpm, title: On npm, project: libs/x, command: ../../trame.sh, ship, OnNpm, --by, for: --for, file: .github/workflows/x-npm.yml, toRoot: ../.., installs: ., prepares: , delivers: , evidence: libs/x/evidence, deployed: { command: ../../trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ../../trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.NpmWorkflow, settings: sdlc.NpmSettings } }, { on: { branches: main }, job: x-npm, runsOn: ubuntu-24.04, node: 24, artefacts: { days: 1 }, runner: github-actions, packages: true }, output: # Written by trame ship from the graph, for the shipment "On npm" of libs/x
+# From the artefact sdlc.NpmWorkflow and its settings sdlc.NpmSettings
+# Do not edit: change those nodes, then ship.
+name: "x-npm · On npm"
+on:
+  push:
+    branches:
+      - main
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  x-npm:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: "."
+      - run: "../../trame.sh ship OnNpm --by github-actions --for \"${{ github.actor }}\""
+        working-directory: libs/x
+ }, { input: { shipment: Site, title: The site, project: ., command: ./trame.sh, ship, Site, --by, file: .github/workflows/site.yml, toRoot: ., installs: ., restore: npm, run, restore, prepares: , delivers: { artifact: Pages, path: site/index.html }, { artifact: Graphs, path: graphs/index.html }, evidence: evidence, deployed: { command: ./trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ./trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheSite } }, { on: { tags: v* }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 1 }, pages: true }, output: # Written by trame ship from the graph, for the shipment "The site" of .
 # From the artefact sdlc.TheSite
 # Do not edit: change those nodes, then ship.
 name: The site
@@ -485,10 +508,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.2.0
+- Version: 0.3.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../libs/team/releases/0.2.0
+- Its path: ../libs/team/releases/0.3.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ## Continuous integration · Product
@@ -591,6 +614,18 @@ Release · `R0_15_0`
 - Language: shared
 - Serves: Each place is a writer, A shipment runs elsewhere as it runs here
 
+### Version 0.16.0
+
+Release · `R0_16_0`
+
+- Released by: trame
+- Version: 0.16.0
+- Released on: 2026-12-16
+- What changes: A workflow may publish packages on npm by trusted publishing: the workflow's identity proves who publishes
+- Fingerprint: 1489397b176412d2
+- Language: shared
+- Serves: Each place is a writer, A shipment runs elsewhere as it runs here
+
 ### Version 0.2.0
 
 Release · `R0_2_0`
@@ -689,6 +724,14 @@ Release · `R0_9_0`
 
 ## Continuous integration · SDLC
 
+### How a version is published on npm
+
+Decision · `NpmSettings`
+
+- Decided by: trame
+- Value: { on: { branches: main }, job: ci-npm, runsOn: ubuntu-24.04, node: 24, artefacts: { days: 1 }, runner: github-actions, packages: true }
+- Rejected: Published from a person's machine at each version, a token would live on a machine, and nothing would say which workflow published; Published by hand, on demand, a version merged would wait for someone to remember it
+
 ### How a pull request is checked on GitHub
 
 Decision · `PullRequestsOnGitHub`
@@ -714,6 +757,17 @@ Technical choice · `OurWayOfMerging` · **held**
 
 - Decided by: trame
 - In: Local
+
+### The npm workflow
+
+Artefact · `NpmWorkflow` · **held**
+
+- Owner: trame
+- Path: ../.github/workflows/ci-npm.yml
+- Media type: application/yaml
+- Produced by: A workflow of GitHub Actions
+- Runs elsewhere: On npm
+- Its writer's settings: How a version is published on npm
 
 ### The pull requests' workflow
 
@@ -745,13 +799,22 @@ Shipment · `NextVersion` · **held**
 - Requires: A YAML document, A script of Bash, A workflow of GitHub Actions
 - Follows the policy: How a version is made
 
+### On npm
+
+Shipment · `OnNpm` · **held**
+
+- Owner: trame
+- Target: npm
+- Ships: The library of writers
+- Programs assembled for: Local
+
 ### The files that run it elsewhere
 
 Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository
-- Ships: The pull requests' workflow
+- Ships: The pull requests' workflow, The npm workflow
 
 ### What it states, published
 
@@ -810,13 +873,21 @@ cd "apps/poselia"
 
 ### Taken from the libraries
 
-Architecture decision · `TakenFromTheLibraries` · **held**
+Architecture decision · `TakenFromTheLibraries` · **unknown**
 
 - Decided by: trame
 - Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
 - Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
 - Serves: A shipment runs elsewhere as it runs here
-- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser
+- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser, The company's names on npm, chosen, What libs/npm offers, taken: PublishedFromAMachine
+
+### Our names on npm, here
+
+Function · `NamesOnNpmHere` · **unknown**
+
+- Owner: trame
+- Parameters: { names: team/npm.OurNamesOnNpm }
+- Serves: A shipment runs elsewhere as it runs here
 
 ### commands
 
@@ -840,15 +911,26 @@ Package · `documentsLibrary`
 - Its path: ../libs/documents/releases/0.9.0
 - Serves: A shipment runs elsewhere as it runs here
 
+### npm
+
+Package · `npmLibrary`
+
+- Owner: trame
+- Name: npm
+- Version: 0.1.1
+- How it joins the graph: library
+- Its path: ../libs/npm/releases/0.1.1
+- Serves: A shipment runs elsewhere as it runs here
+
 ### std
 
 Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.51.0
+- Version: 0.52.0
 - How it joins the graph: library
-- Its path: ../std/releases/0.51.0
+- Its path: ../std/releases/0.52.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### What the libraries offer, taken: CommandsOnAMachine
@@ -859,6 +941,14 @@ Technical choice · `CommandsTaken` · **held**
 - Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
 - In: Local
 
+### The company's names on npm, chosen
+
+Technical choice · `NamesChosen` · **unknown**
+
+- Decided by: trame
+- Chooses: Our names on npm, here
+- In: Local
+
 ### What the libraries offer, taken: ThePageInABrowser
 
 Technical choice · `PageTaken` · **held**
@@ -866,6 +956,14 @@ Technical choice · `PageTaken` · **held**
 - Decided by: trame
 - Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
 - In: Browser
+
+### What libs/npm offers, taken: PublishedFromAMachine
+
+Technical choice · `PublishedTaken` · **held**
+
+- Decided by: trame
+- Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
+- In: Local
 
 ### Browser
 
