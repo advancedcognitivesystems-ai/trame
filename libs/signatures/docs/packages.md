@@ -15,13 +15,13 @@
 The commands every project runs, which the library takes.
 
 - Name: `commands`
-- Version: `0.9.0`
+- Version: `0.10.0`
 - Installed: Not installed in the project: its lockfile lists no commands
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../commands/releases/0.9.0`
+- Its path: `../commands/releases/0.10.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
@@ -35,14 +35,14 @@ The commands every project runs, which the library takes.
 The writers of the files that run a shipment elsewhere (GitHub Actions), at the version the project uses, by its path in Trame's repository: the workflow that checks each pull request is written from the graph.
 
 - Name: `ci`
-- Version: `0.14.0`
+- Version: `0.15.0`
 - Installed: Not installed in the project: its lockfile lists no ci
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../../ci/releases/0.14.0`
+- Its path: `../../ci/releases/0.15.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
@@ -56,13 +56,13 @@ The writers of the files that run a shipment elsewhere (GitHub Actions), at the 
 The documents' renderers and page, which the library takes.
 
 - Name: `documents`
-- Version: `0.8.0`
+- Version: `0.9.0`
 - Installed: Not installed in the project: its lockfile lists no documents
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../documents/releases/0.8.0`
+- Its path: `../documents/releases/0.9.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
@@ -76,14 +76,14 @@ The documents' renderers and page, which the library takes.
 The families of obligations a version of the library proves.
 
 - Name: `judgment`
-- Version: `0.7.0`
+- Version: `0.8.0`
 - Installed: Not installed in the project: its lockfile lists no judgment
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../judgment/releases/0.7.0`
+- Its path: `../judgment/releases/0.8.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
@@ -97,13 +97,13 @@ The families of obligations a version of the library proves.
 The language the library is written in, at the generation the repository runs, by its path.
 
 - Name: `trame`
-- Version: `170`
+- Version: `171`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
-- Its path: `../../generations/g170`
+- Its path: `../../generations/g171`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
@@ -117,14 +117,14 @@ The language the library is written in, at the generation the repository runs, b
 Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
 
 - Name: `team`
-- Version: `0.1.0`
+- Version: `0.2.0`
 - Installed: Not installed in the project: its lockfile lists no team
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../team/releases/0.1.0`
+- Its path: `../team/releases/0.2.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
@@ -138,13 +138,13 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The library the signatures are written with: the operations their bodies share, the patterns their choices follow, the standards they cite.
 
 - Name: `std`
-- Version: `0.49.0`
+- Version: `0.51.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../std/releases/0.49.0`
+- Its path: `../../std/releases/0.51.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)

@@ -174,3 +174,16 @@ export const R0_8_0 = release({
   language: "shared",
   serves: [RenderedOnce, ShownInAPage],
 })
+
+/**
+ * Version 0.9.0
+ */
+export const R0_9_0 = release({
+  owner: "trame",
+  version: "0.9.0",
+  date: "2026-12-16",
+  what: "Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes",
+  fingerprint: "f3aa0c2c0f7e2ed7",
+  language: "shared",
+  serves: [RenderedOnce, ShownInAPage],
+})

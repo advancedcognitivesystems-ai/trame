@@ -53,3 +53,19 @@ Whether the keys the actors declare are those their people publish: the extensio
 
 - Released by: trame
 - Serves: [Keys as their people publish them](product.md#KeysAsPublished), [Evidence sealed as its project chooses](product.md#SealedAsChosen), [Versions that hold](product.md#VersionsThatHold)
+
+<a id="R0_3_0"></a>
+
+### Version 0.3.0
+
+`R0_3_0` · `src/releases.ts:51`
+
+Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
+
+- Version: `0.3.0`
+- Released on: 16 December 2026
+- Fingerprint: `7d8b550878f35f0f`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Keys as their people publish them](product.md#KeysAsPublished), [Evidence sealed as its project chooses](product.md#SealedAsChosen), [Versions that hold](product.md#VersionsThatHold)

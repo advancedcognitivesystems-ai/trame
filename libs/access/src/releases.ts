@@ -57,3 +57,16 @@ export const R0_4_0 = release({
   language: "shared",
   serves: [CallersKnown],
 })
+
+/**
+ * Version 0.5.0
+ */
+export const R0_5_0 = release({
+  owner: "trame",
+  version: "0.5.0",
+  date: "2026-12-16",
+  what: "Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes",
+  fingerprint: "d8d6899d7cec6b41",
+  language: "shared",
+  serves: [CallersKnown],
+})

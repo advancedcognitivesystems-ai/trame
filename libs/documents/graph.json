@@ -4765,10 +4765,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.14.0",
+        "version": "0.15.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.14.0"
+        "at": "../../ci/releases/0.15.0"
       },
       "diagnostics": []
     },
@@ -4780,10 +4780,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
         "from": "path",
-        "at": "../judgment/releases/0.7.0"
+        "at": "../judgment/releases/0.8.0"
       },
       "diagnostics": []
     },
@@ -4795,9 +4795,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "170",
+        "version": "171",
         "joins": "language",
-        "at": "../../generations/g170"
+        "at": "../../generations/g171"
       },
       "diagnostics": []
     },
@@ -4809,10 +4809,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "joins": "library",
         "from": "path",
-        "at": "../team/releases/0.1.0"
+        "at": "../team/releases/0.2.0"
       },
       "diagnostics": []
     },
@@ -4824,9 +4824,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.49.0",
+        "version": "0.51.0",
         "joins": "library",
-        "at": "../../std/releases/0.49.0"
+        "at": "../../std/releases/0.51.0"
       },
       "diagnostics": []
     },
@@ -5844,9 +5844,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: r.errors.length (src/code/page/page.ts:84, never the way at line 84), missing.length (src/code/page/page.ts:98, never the way at line 98)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "page.PageDocument",
@@ -7070,6 +7068,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_9_0",
+      "kind": "release",
+      "title": "Version 0.9.0",
+      "source": "src/releases.ts:181",
+      "fields": {
+        "owner": "trame",
+        "version": "0.9.0",
+        "date": "2026-12-16",
+        "what": "Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes",
+        "fingerprint": "f3aa0c2c0f7e2ed7",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "rendering.AnswersAtATerminal",
       "kind": "function",
       "title": "Documents at a terminal",
@@ -7142,9 +7155,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 9 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: key (src/code/rendering/common.ts:39, never the way at line 39), i.t (src/code/rendering/common.ts:83, never the way not written), p (src/code/rendering/common.ts:118, never the way at line 118), r.arbiter (src/code/rendering/common.ts:122, never the way at line 122), r.applied.length === r.claimants.length (src/code/rendering/common.ts:127, never the way at line 129), r.because.length (src/code/rendering/common.ts:131, never the way at line 131), !map.has(b.ref) (src/code/rendering/common.ts:171, never the way not written), !map.has(ch.ref) (src/code/rendering/common.ts:173, never the way not written), identifier(ref) (src/code/rendering/common.ts:180, never the way at line 180)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "rendering.DocumentIds",
@@ -7269,9 +7280,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: x.detail !== undefined (src/code/rendering/markdown.ts:77, never the way at line 77)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "rendering.MermaidDiagrams",
@@ -7305,9 +7314,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: members.length (src/code/rendering/mermaid.ts:59, never the way not written), role === EdgeRole.winner || role === EdgeRole.support (src/code/rendering/mermaid.ts:70, never the way at line 70), key !== undefined (src/code/rendering/mermaid.ts:88, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "rendering.MermaidFigures",
@@ -7453,9 +7460,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: loc.file (src/code/rendering/document.ts:37, never the way at line 37), i.t (src/code/rendering/document.ts:42, never the way not written), b.type (src/code/rendering/document.ts:72, never the way at line 103)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "rendering.RenderingMessages",
@@ -7523,9 +7528,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 4 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: current (src/code/rendering/svg-figures.ts:87, never the way not written), (groupIndex.get(a.module) ?? zero) - (groupIndex.get(b.module) ?? zero) (src/code/rendering/svg-figures.ts:102, never the way not written), neighbours.get(n.ref) (src/code/rendering/svg-figures.ts:115, never the way at line 115), e.role === EdgeRole.contested (src/code/rendering/svg-figures.ts:136, never the way at line 136)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "rendering.TerminalFigures",
@@ -7592,9 +7595,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: e.to === ref (src/code/rendering/text-figures.ts:81, never the way at line 81), e.active (src/code/rendering/text-figures.ts:82, never the way at line 82)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "rendering.TextRendering",
@@ -9553,7 +9554,7 @@
       "id": "sdlc.CodeVerified",
       "kind": "obligation",
       "title": "Its code verified",
-      "source": "src/sdlc.ts:32",
+      "source": "src/sdlc.ts:33",
       "fields": {
         "owner": "trame",
         "params": {
@@ -9569,7 +9570,7 @@
       "id": "sdlc.DecisionsApplied",
       "kind": "obligation",
       "title": "Its decisions applied",
-      "source": "src/sdlc.ts:46",
+      "source": "src/sdlc.ts:47",
       "fields": {
         "owner": "trame"
       },
@@ -9579,7 +9580,7 @@
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
-      "source": "src/sdlc.ts:108",
+      "source": "src/sdlc.ts:109",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -9596,8 +9597,8 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "source": "src/sdlc.ts:76",
-      "status": "unknown",
+      "source": "src/sdlc.ts:77",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -9682,16 +9683,6 @@
           {
             "node": "scenarios.HowTheScenariosRender",
             "via": "scenarios.FiguresInMermaid",
-            "obligation": "sdlc.DecisionsApplied"
-          },
-          {
-            "node": "sdlc.MergedByPeopleWhenTheyDecided",
-            "via": "sdlc.OurWayOfMerging",
-            "obligation": "sdlc.DecisionsApplied"
-          },
-          {
-            "node": "taken.TakenFromTheLibraries",
-            "via": "taken.CommandsTaken",
             "obligation": "sdlc.DecisionsApplied"
           }
         ],
@@ -9807,11 +9798,6 @@
           "mermaid.NodeStyle",
           "mermaid.StyleProperties",
           "mermaid.Subgraph",
-          "packages.ContinuousIntegration",
-          "packages.Judgment",
-          "packages.Language",
-          "packages.People",
-          "packages.StandardLibrary",
           "page.Banner",
           "page.Brand",
           "page.CompilationState",
@@ -9901,24 +9887,6 @@
           "scenarios.TheExplorerDraws",
           "scenarios.ThePageIsMade",
           "scenarios.VariantsRendered",
-          "sdlc.CodeVerified",
-          "sdlc.DecisionsApplied",
-          "sdlc.MergedByPeopleWhenTheyDecided",
-          "sdlc.NextVersion",
-          "sdlc.OurWayOfMerging",
-          "sdlc.PackagesSafe",
-          "sdlc.PullRequestsOnGitHub",
-          "sdlc.PullRequestWorkflow",
-          "sdlc.RequirementsServed",
-          "sdlc.RunnersWritten",
-          "sdlc.StatementsPublished",
-          "sdlc.VersionMode",
-          "taken.Browser",
-          "taken.commandsLibrary",
-          "taken.CommandsTaken",
-          "taken.Local",
-          "taken.PageTaken",
-          "taken.TakenFromTheLibraries",
           "text.BoxDrawing",
           "text.CodeLines",
           "text.Columns",
@@ -9931,15 +9899,13 @@
           "text.TreeBranch"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The renderers of documents is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
       "kind": "binding",
       "title": "Merged once it holds, unless people decided",
-      "source": "src/sdlc.ts:102",
+      "source": "src/sdlc.ts:103",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -9950,7 +9916,7 @@
       "id": "sdlc.PackagesSafe",
       "kind": "obligation",
       "title": "Its packages safe",
-      "source": "src/sdlc.ts:52",
+      "source": "src/sdlc.ts:53",
       "fields": {
         "owner": "trame"
       },
@@ -9960,7 +9926,7 @@
       "id": "sdlc.PullRequestsOnGitHub",
       "kind": "decision",
       "title": "How a pull request is checked on GitHub",
-      "source": "src/sdlc.ts:84",
+      "source": "src/sdlc.ts:85",
       "fields": {
         "owner": "trame",
         "value": {
@@ -9991,7 +9957,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:125",
+      "source": "src/sdlc.ts:126",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -10008,7 +9974,7 @@
       "id": "sdlc.RequirementsServed",
       "kind": "obligation",
       "title": "Its requirements held",
-      "source": "src/sdlc.ts:40",
+      "source": "src/sdlc.ts:41",
       "fields": {
         "owner": "trame"
       },
@@ -10018,7 +9984,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:139",
+      "source": "src/sdlc.ts:140",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -10038,7 +10004,7 @@
       "id": "sdlc.StatementsPublished",
       "kind": "obligation",
       "title": "What it states, published",
-      "source": "src/sdlc.ts:60",
+      "source": "src/sdlc.ts:61",
       "fields": {
         "owner": "trame",
         "params": {
@@ -10073,26 +10039,30 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The renderers of documents",
-      "source": "src/sdlc.ts:26",
-      "status": "unknown",
+      "source": "src/sdlc.ts:27",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
-        "version": true
+        "version": true,
+        "leaves": [
+          "packages",
+          "releases",
+          "sdlc",
+          "taken"
+        ]
       },
       "result": {
         "path": "src",
-        "code": "ad4f620c"
+        "code": "b97cfb26"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
       "kind": "policy",
       "title": "How a version is made",
-      "source": "src/sdlc.ts:69",
+      "source": "src/sdlc.ts:70",
       "fields": {
         "owner": "trame"
       },
@@ -10116,9 +10086,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.9.0",
+        "version": "0.10.0",
         "joins": "library",
-        "at": "../commands/releases/0.9.0"
+        "at": "../commands/releases/0.10.0"
       },
       "diagnostics": []
     },
@@ -13562,6 +13532,16 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_9_0",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_9_0",
+      "to": "product.ShownInAPage",
+      "kind": "serves"
+    },
+    {
       "from": "rendering.AnswersAtATerminal",
       "to": "product.RenderedOnce",
       "kind": "serves"
@@ -15539,5 +15519,11 @@
     }
   ],
   "resolutions": [],
-  "diagnostics": []
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "where": "evidence",
+      "what": "19 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
+    }
+  ]
 }

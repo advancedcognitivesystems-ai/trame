@@ -57,3 +57,16 @@ export const R0_3_0 = release({
   language: "shared",
   serves: [GeometryWrittenOnce],
 })
+
+/**
+ * Version 0.4.0
+ */
+export const R0_4_0 = release({
+  owner: "trame",
+  version: "0.4.0",
+  date: "2026-12-16",
+  what: "Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes",
+  fingerprint: "8cd3e895cdbd722f",
+  language: "shared",
+  serves: [GeometryWrittenOnce],
+})

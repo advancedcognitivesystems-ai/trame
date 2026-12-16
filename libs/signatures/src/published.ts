@@ -20,7 +20,6 @@ import { TerminalText } from "#documents/text"
 import { SshSignatureFormat } from "./seals"
 import { KeysAsPublished } from "./product"
 import { WordsLanguage } from "./words"
-import { Local } from "./taken"
 
 // An actor declares the public keys it signs with in the graph (C4): the engine counts a signature by one of them, and
 // by no other. Where a person is known elsewhere publishes the keys they sign with (GitHub, for its users): a project
@@ -137,18 +136,6 @@ export const KeysCheckedOnAMachine = binding({
 })
 
 /**
- * The library's keys command
- * The library offers its command and runs it where its commands run, reading no place: the people it names are declared
- * in libs/team, whose keys the projects that choose GitHub's place check.
- */
-export const KeysCheckedHere = binding({
-  owner: "trame",
-  takes: [KeysCheckedOnAMachine],
-  environments: [Local],
-  serves: [KeysAsPublished],
-})
-
-/**
  * Keys checked where their people publish them
  * A check runs the keys command where a project's commands run: the keys its actors declare against those GitHub
  * publishes, never at a build.
@@ -162,5 +149,5 @@ export const KeysCheckedWherePublished = adr({
     "Keys taken from GitHub, none declared": "the graph would no longer say whose signature counts: what GitHub answers today would",
   },
   serves: [KeysAsPublished],
-  appliedBy: [PublishedKeys, SigningKeysOnGitHub, KeysOfTheActors, KeysCheckedOnAMachine, KeysCheckedHere],
+  appliedBy: [PublishedKeys, SigningKeysOnGitHub, KeysOfTheActors, KeysCheckedOnAMachine],
 })

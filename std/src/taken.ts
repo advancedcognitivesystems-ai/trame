@@ -5,6 +5,9 @@ import { adr } from "#trame/kinds/adr"
 import { environment } from "#trame/kinds/environment"
 import { pkg } from "#trame/kinds/package"
 import { RealizedOnce } from "./product"
+import { Test } from "./scenarios"
+import { Strategy } from "./patterns"
+import { AsTheLanguageSays } from "#judgment/hardening"
 import { CommandsOnAMachine, CommandsTakenWhole } from "#commands/compositions"
 import { ThePageInABrowser, DocumentsTakenWhole } from "#documents/compositions"
 
@@ -12,13 +15,13 @@ import { ThePageInABrowser, DocumentsTakenWhole } from "#documents/compositions"
  * commands
  * A library the project builds on, at the version the language's home uses.
  */
-export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", version: "0.9.0", joins: "library", at: "../libs/commands/releases/0.9.0", serves: [RealizedOnce] })
+export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", version: "0.10.0", joins: "library", at: "../libs/commands/releases/0.10.0", serves: [RealizedOnce] })
 
 /**
  * documents
  * A library the project builds on, at the version the language's home uses.
  */
-export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", version: "0.8.0", joins: "library", at: "../libs/documents/releases/0.8.0", serves: [RealizedOnce] })
+export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", version: "0.9.0", joins: "library", at: "../libs/documents/releases/0.9.0", serves: [RealizedOnce] })
 
 /**
  * Local
@@ -55,4 +58,34 @@ export const TakenFromTheLibraries = adr({
   serves: [RealizedOnce],
   adopts: [CommandsTakenWhole, DocumentsTakenWhole],
   appliedBy: [CommandsTaken, PageTaken],
+})
+
+/**
+ * Judged as the language says
+ * Where the library's build evaluates, it raises nothing: each problem as the language judges it.
+ */
+export const LanguageJudgment = binding({
+  owner: "trame",
+  chooses: [AsTheLanguageSays],
+  environments: [Test],
+  follows: [Strategy],
+  serves: [RealizedOnce],
+  context: "The library raises nothing the language does not: its warnings are points to watch, as in any project that says nothing.",
+})
+
+/**
+ * The library judges its own build
+ * How the library judges itself is part of how it makes its versions, which a version leaves out: its content imports
+ * no library (Trame in public, std 0.51.0).
+ */
+export const JudgedWhereItIsMade = adr({
+  owner: "trame",
+  context: "A library's warnings are often what its projects decide (a port nobody realizes here); how the library judges its own build concerns that build, never a project that imports a version of it.",
+  consequences: "The library chooses judgment's way AsTheLanguageSays where its build evaluates, beside what else makes its versions; a project that imports it judges as it chooses.",
+  rejected: {
+    "The choice among the scenarios": "the scenarios go with each version, and would import the judgment library into std's content",
+    "Strict judgment for the library itself": "a library's warnings are often what its projects decide",
+  },
+  serves: [RealizedOnce],
+  appliedBy: [LanguageJudgment],
 })

@@ -2543,3 +2543,18 @@ export const G170 = release({
   archive: "443311eb9298582d",
   assembledBy: G169,
 })
+
+/**
+ * Generation 171
+ */
+export const G171 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g171",
+  date: "2026-12-16",
+  what: "A version names the modules it leaves out, and trame release freezes only what it carries; the sources of each origin are std's (0.50.0)",
+  fingerprint: "3673527746d0f5fc",
+  language: "shared",
+  archive: "1ea4bccc8169eba4",
+  assembledBy: G170,
+})

@@ -324,5 +324,6 @@ compare the example with its documents, and the advance builds with both generat
 then bring it back once the generation is in place. A frozen program wires what older kinds gave, through the live
 kinds: a change of a kind's form keeps the old form readable (with a warning) until nothing writes it. A
 library's new nodes reach a project that pins a version only after `trame release <version> "what" --by <name>` in the library (it ships the library's `NextVersion`
-first, an artefact `version: true` that holds all its code, and freezes nothing while it does not hold) and the new
+first, an artefact `version: true` that holds all its code but the modules it `leaves`, its making, since g171, and
+freezes nothing while it does not hold) and the new
 version in the project's `trame.json`, then `trame manifest`.

@@ -55,24 +55,14 @@ The public keys a provider signs its tokens with.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [PostgreSQL's statements](../.trame/data/docs/scenarios.md#PostgresStatementsOnly) | none | — |
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/data/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/data/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | none | — |
 | [First applicable](scenarios.md#FirstOne) | none | — |
 | [A model read from its JSON](scenarios.md#ModelFromJson) | none | — |
@@ -85,8 +75,6 @@ The public keys a provider signs its tokens with.
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -109,24 +97,14 @@ The settings of identification by a provider: a product answers them with its ow
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [PostgreSQL's statements](../.trame/data/docs/scenarios.md#PostgresStatementsOnly) | none | — |
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/data/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/data/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | none | — |
 | [First applicable](scenarios.md#FirstOne) | none | — |
 | [A model read from its JSON](scenarios.md#ModelFromJson) | none | — |
@@ -139,8 +117,6 @@ The settings of identification by a provider: a product answers them with its ow
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 

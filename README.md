@@ -264,7 +264,8 @@ project's `package.json` from its `trame.json` (`"#std/*": "./std/src/*.ts"`, or
 library is outside the package), and the engine gives the TypeScript compiler the same names. The laws refuse a file
 that reaches into a library by a path, and say which name to write. **A version is shipped, then frozen** by `trame release 0.1.0
 "what changes" --by <name>`, run in the library. Since g101 a library ships its versions through its own graph, as
-Trame ships its generations: an artefact that is a version of the project (`version: true`) holds all its code, so the
+Trame ships its generations: an artefact that is a version of the project (`version: true`) holds all its code but the
+modules it leaves (`leaves`, since g171: how the project makes its versions, which a release does not freeze), so the
 shipment that ships it (`NextVersion`) reaches every node of the library, and its policy derives what to prove from all
 of it (std's: its functions verified, the requirements of its goals served, its decisions applied, its rules held, its
 packages safe; ci's writers, each by its examples); what the library only offers (an adapter, a requirement nothing in
@@ -281,8 +282,8 @@ writes where each name leads in the project's `package.json`: `#trame/*` to the 
 "module"`. The kinds and views of a project are those of the language, from the engine that reads it; `trame.json`
 names only those the project carries besides (a library that brings kinds). Trame's own repository is the language's
 home: it reaches `kinds/` and `trame/` where they are. Where a package comes from is a port of std, `PackageSources`,
-with its strategies: a local path now (`LocalPaths`: the package where it is, or a link under `.trame/` when it lies
-outside the project), a registry later; moving a package out of this repository changes only where it comes from. Since
+with its strategies, each an add-on of std's `OriginSources` (std 0.50.0): a local path (`LocalPaths`: the package where
+it is, or a link under `.trame/` when it lies outside the project), the registry of the machine, npm's next; moving a package out of this repository changes only where it comes from. Since
 g89 a relative import that leaves its package refuses the build, and says which name to write. Since g91 a project's graph references the packages of Trame it uses, each a `package` node that says how it joins
 the graph (`joins`: the language, a library), where it comes from (`from`: a word of std's `PackageOrigins`, by its
 path or from the registry of this machine) and its path (`at`); `trame manifest` places each one by its origin and

@@ -7,11 +7,11 @@
 | Decision | Status | Applied by |
 |---|---|---|
 | [Played on a graph, published in memory](keys.md#KeysPlayedOnAGraph) | **held** | [Compiled by the engine that plays them](keys.md#KeysCompiledByTheEngine), [Keys published in the scenarios](keys.md#KeysOfTheScenarios), [Played on the project whose people sign](keys.md#PlayedOnTheKeyedProject) |
-| [Keys checked where their people publish them](published.md#KeysCheckedWherePublished) | **held** | [The library's keys command](published.md#KeysCheckedHere), [Keys checked on a machine](published.md#KeysCheckedOnAMachine), [Keys](published.md#KeysOfTheActors), [Where keys are published](published.md#PublishedKeys), [Signing keys on GitHub](published.md#SigningKeysOnGitHub) |
+| [Keys checked where their people publish them](published.md#KeysCheckedWherePublished) | **held** | [Keys checked on a machine](published.md#KeysCheckedOnAMachine), [Keys](published.md#KeysOfTheActors), [Where keys are published](published.md#PublishedKeys), [Signing keys on GitHub](published.md#SigningKeysOnGitHub) |
 | [Played on what a project runs](scenarios.md#PlayedAsAProjectRuns) | **held** | [Every way checked](scenarios.md#EveryWayChecked), [Git's key, read on the machine](scenarios.md#GitsKeyRead), [The key at hand, in memory](scenarios.md#KeyOfTheScenarios), [Judged as the language says](scenarios.md#LanguageJudgment), [Sealed as a project would](scenarios.md#SealedInOrder) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 | [Evidence sealed as its project chooses](seals.md#SealedByTheWaysChosen) | **held** | [Attribution](seals.md#Attribution), [Attribution, checked](seals.md#AttributionCheck), [Git's key for signing](seals.md#GitSigningKey), [The checks of seals](seals.md#SealChecks), [The ways of sealing](seals.md#SealWays), [Signatures](seals.md#Signatures), [The key at hand](seals.md#SigningKeys), [SSH signatures, checked](seals.md#SshSignatureCheck), [Signed by SSH key](seals.md#SshSignatures) |
-| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [The library's keys command](taken.md#KeysCheckedHere), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
 
 ## Signatures · Scenarios of the keys
 
@@ -41,7 +41,7 @@ Consequences: The scenarios compile a small project of the library's own, whose 
 
 ### Keys checked where their people publish them
 
-`KeysCheckedWherePublished` · `src/published.ts:156` · status: **held** · published
+`KeysCheckedWherePublished` · `src/published.ts:143` · status: **held** · published
 
 A check runs the keys command where a project's commands run: the keys its actors declare against those GitHub publishes, never at a build.
 
@@ -56,7 +56,7 @@ Consequences: Each place people publish keys at is an add-on of PublishedKeys (G
 
 - Decided by: trame
 - Serves: [Keys as their people publish them](product.md#KeysAsPublished)
-- Applied by: [Where keys are published](published.md#PublishedKeys), [Signing keys on GitHub](published.md#SigningKeysOnGitHub), [Keys](published.md#KeysOfTheActors), [Keys checked on a machine](published.md#KeysCheckedOnAMachine), [The library's keys command](published.md#KeysCheckedHere)
+- Applied by: [Where keys are published](published.md#PublishedKeys), [Signing keys on GitHub](published.md#SigningKeysOnGitHub), [Keys](published.md#KeysOfTheActors), [Keys checked on a machine](published.md#KeysCheckedOnAMachine)
 
 ## Signatures · Scenarios
 
@@ -86,7 +86,7 @@ Consequences: The scenarios hash and verify for real; the signature they check i
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:112` · status: **held** · published
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:113` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 
@@ -133,7 +133,7 @@ Consequences: A project chooses its ways of sealing in order (Signatures, an ext
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:38` · status: **held** · published
+`TakenFromTheLibraries` · `src/taken.ts:51` · status: **held** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 
@@ -143,5 +143,5 @@ Consequences: The project takes each composition whole in its environments; what
 
 - Decided by: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
-- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
+- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [The library's keys command](taken.md#KeysCheckedHere)
 - Adopts: [The commands, taken whole](../.trame/commands/docs/compositions.md#CommandsTakenWhole), [The documents' choices, taken whole](../.trame/documents/docs/compositions.md#DocumentsTakenWhole)

@@ -10,7 +10,7 @@
 
 ### Ways of merging, played
 
-`MergingSamples` · `src/scenarios.ts:1142` · published
+`MergingSamples` · `src/scenarios.ts:1128` · published
 
 Locks a pull request changes (none, then one), and the lines a workflow offers to keep GitHub from merging it: what each way of merging answers of them, in that order.
 
@@ -27,7 +27,7 @@ Locks a pull request changes (none, then one), and the lines a workflow offers t
 
 ### A command's line, in the scenarios
 
-`ScenarioCommand` · `src/scenarios.ts:1011` · published
+`ScenarioCommand` · `src/scenarios.ts:997` · published
 
 A command that declares an argument and two options (one that takes a value, one that does not), the lines a person might type for it, and the document it answers; a command that declares nothing, and a route of HTTP.
 
@@ -46,7 +46,7 @@ A command that declares an argument and two options (one that takes a value, one
 
 ### What the library's scenarios are given
 
-`ScenarioData` · `src/scenarios.ts:210` · published
+`ScenarioData` · `src/scenarios.ts:196` · published
 
 Two seeds and a text; how many numbers to draw, between which bounds; items and their weights; a preference and a value; a sentence and its language; the seconds turned; a file, its text and its copy; a page, a selector, a text, an error.
 
@@ -81,7 +81,7 @@ Two seeds and a text; how many numbers to draw, between which bounds; items and 
 
 ### The language of the library's scenarios
 
-`ScenarioLanguage` · `src/scenarios.ts:110` · published
+`ScenarioLanguage` · `src/scenarios.ts:96` · published
 
 | Case | Value |
 |---|---|
@@ -96,7 +96,7 @@ Two seeds and a text; how many numbers to draw, between which bounds; items and 
 
 ### Every way of merging is played
 
-`EachWayOfMergingPlayed` · `src/scenarios.ts:1235` · status: **held** · published
+`EachWayOfMergingPlayed` · `src/scenarios.ts:1221` · status: **held** · published
 
 One environment chooses one way: the others are played in environments of the library's own.
 
@@ -116,7 +116,7 @@ Consequences: An environment of the library's own for the ways by a person and o
 
 ### How the library's scenarios run
 
-`HowTheScenariosRun` · `src/scenarios.ts:1125` · status: **held** · published
+`HowTheScenariosRun` · `src/scenarios.ts:1111` · status: **held** · published
 
 Every port the library's code touches is played in memory, by the realizations the library offers for that (they keep their port's promise, as a project's scenarios need); a command's settings are the scenario's own; the library judges as the language says (a way the judgment library offers, since 1 December); its languages are read by the engine that builds it, whose grammars no library carries.
 
@@ -131,7 +131,7 @@ Consequences: A project that judges harder chooses EveryWarning or one of its ow
 
 - Decided by: trame
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
-- Applied by: [In memory](#InMemory), [Waiting on the machine](#WaitingAsAPersonWould), [The scenarios' settings](#ScenarioSettings), [Judged as the language says](#LanguageJudgment), [Read by the engine that builds](#ReadInTheEngine), [The formats of the scenarios](#FormatsOfTheScenarios), [The scenarios' history, on GitHub](#HistoryOfTheScenarios)
+- Applied by: [In memory](#InMemory), [Waiting on the machine](#WaitingAsAPersonWould), [The scenarios' settings](#ScenarioSettings), [Read by the engine that builds](#ReadInTheEngine), [The formats of the scenarios](#FormatsOfTheScenarios), [The scenarios' history, on GitHub](#HistoryOfTheScenarios)
 
 ## Functions
 
@@ -139,7 +139,7 @@ Consequences: A project that judges harder chooses EveryWarning or one of its ow
 
 ### Where the scenarios' runs are brought back from
 
-`ScenarioBringingBack` · `src/scenarios.ts:348` · status: **held**
+`ScenarioBringingBack` · `src/scenarios.ts:334` · status: **held**
 
 The settings of bring-back in the library's scenarios: a repository, and the artefacts that hold evidence.
 
@@ -155,7 +155,7 @@ The settings of bring-back in the library's scenarios: a repository, and the art
 
 ### Where the scenarios' project is on GitHub
 
-`ScenarioPlaceOnGitHub` · `src/scenarios.ts:368` · status: **held**
+`ScenarioPlaceOnGitHub` · `src/scenarios.ts:354` · status: **held**
 
 A library's documents in a repository on GitHub, as a project says where its history is read.
 
@@ -171,7 +171,7 @@ A library's documents in a repository on GitHub, as a project says where its his
 
 ### How the scenarios' versions are carried
 
-`ScenarioPropagation` · `src/scenarios.ts:338` · status: **held**
+`ScenarioPropagation` · `src/scenarios.ts:324` · status: **held**
 
 The settings of propagate in the library's scenarios: four projects, one read by the root, one built at its day.
 
@@ -187,7 +187,7 @@ The settings of propagate in the library's scenarios: four projects, one read by
 
 ### How the scenarios' pull requests are opened
 
-`ScenarioPullRequests` · `src/scenarios.ts:328` · status: **held**
+`ScenarioPullRequests` · `src/scenarios.ts:314` · status: **held**
 
 The settings of pull-request in the library's scenarios: a repository, its base and its two projects.
 
@@ -203,7 +203,7 @@ The settings of pull-request in the library's scenarios: a repository, its base 
 
 ### How the scenarios' site is made
 
-`ScenarioSite` · `src/scenarios.ts:358` · status: **held**
+`ScenarioSite` · `src/scenarios.ts:344` · status: **held**
 
 The settings of make-site in the library's scenarios: two projects' graphs, the root's and a library's, and one app.
 
@@ -221,7 +221,7 @@ The settings of make-site in the library's scenarios: two projects' graphs, the 
 
 ### What the scenarios of merging check
 
-`MergingChecks` · `src/scenarios.ts:1161`
+`MergingChecks` · `src/scenarios.ts:1147`
 
 <details><summary>The messages, in code</summary>
 
@@ -243,7 +243,7 @@ The settings of make-site in the library's scenarios: two projects' graphs, the 
 
 ### What the library's scenarios check
 
-`ScenarioChecks` · `src/scenarios.ts:115`
+`ScenarioChecks` · `src/scenarios.ts:101`
 
 <details><summary>The messages, in code</summary>
 
@@ -346,7 +346,7 @@ The settings of make-site in the library's scenarios: two projects' graphs, the 
 
 ### Each way of merging where it is played
 
-`ByAPersonPlayed` · `src/scenarios.ts:1188` · status: **held**
+`ByAPersonPlayed` · `src/scenarios.ts:1174` · status: **held**
 
 The ways of merging by a person and once it holds, each chosen in an environment of its own; the way unless people decided is chosen where the other scenarios run.
 
@@ -369,7 +369,7 @@ Context:
 
 ### The formats of the scenarios
 
-`FormatsOfTheScenarios` · `src/scenarios.ts:968` · status: **held**
+`FormatsOfTheScenarios` · `src/scenarios.ts:954` · status: **held**
 
 In the library's scenarios, a command's documents are written in JSON, the format the library offers.
 
@@ -392,7 +392,7 @@ Context: The library offers one format of its own; Markdown and text are libs/do
 
 ### The scenarios' history, on GitHub
 
-`HistoryOfTheScenarios` · `src/scenarios.ts:981` · status: **held**
+`HistoryOfTheScenarios` · `src/scenarios.ts:967` · status: **held**
 
 In the library's scenarios, a project's earlier versions are read on GitHub, where the scenarios say it is.
 
@@ -415,7 +415,7 @@ Context: The library offers one place a project's history is read at, GitHub: it
 
 ### In memory
 
-`InMemory` · `src/scenarios.ts:55` · status: **held**
+`InMemory` · `src/scenarios.ts:54` · status: **held**
 
 In the library's scenarios, each port of a device or of the tooling is answered by its realization kept in memory.
 
@@ -450,34 +450,11 @@ Context: A realization kept in memory is what a project's scenarios run in place
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Applies: [How the library's scenarios run](#HowTheScenariosRun)
 
-<a id="LanguageJudgment"></a>
-
-### Judged as the language says
-
-`LanguageJudgment` · `src/scenarios.ts:98` · status: **held**
-
-Where the library's build evaluates, it raises nothing: each problem as the language judges it.
-
-In [Test](#Test):
-
-| Port | Answered by | Which is |
-|---|---|---|
-| [Hardening](../.trame/judgment/docs/hardening.md#Hardening) | [As the language says](../.trame/judgment/docs/hardening.md#AsTheLanguageSays) | a function |
-
-Context: The library raises nothing the language does not: its warnings are points to watch, as in any project that says nothing.
-
-- Decided by: trame
-- Chooses: [As the language says](../.trame/judgment/docs/hardening.md#AsTheLanguageSays)
-- In: [Test](#Test)
-- Follows: [Strategy](patterns.md#Strategy)
-- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
-- Applies: [How the library's scenarios run](#HowTheScenariosRun)
-
 <a id="ReadInTheEngine"></a>
 
 ### Read by the engine that builds
 
-`ReadInTheEngine` · `src/scenarios.ts:85` · status: **held**
+`ReadInTheEngine` · `src/scenarios.ts:84` · status: **held**
 
 Where the library's build evaluates, its languages (HTML, CSS) are read by the engine that compiles it: their examples, and what the syntax elements of a library write in them.
 
@@ -500,7 +477,7 @@ Context: Reading a language is the engine's: the grammar and its reader are the 
 
 ### The scenarios' settings
 
-`ScenarioSettings` · `src/scenarios.ts:378` · status: **held**
+`ScenarioSettings` · `src/scenarios.ts:364` · status: **held**
 
 Where the library's scenarios run, its commands read the settings the scenarios give.
 
@@ -527,7 +504,7 @@ Context: A command of the library reads its settings through its ports: a scenar
 
 ### Waiting on the machine
 
-`WaitingAsAPersonWould` · `src/scenarios.ts:71` · status: **held**
+`WaitingAsAPersonWould` · `src/scenarios.ts:70` · status: **held**
 
 In the library's scenarios, a function waited for is called by Node.js's timers: a scenario waits as a person would.
 
@@ -550,7 +527,7 @@ Context: A wait kept in memory would call at once what a person waits for: the s
 
 ### Merged when it holds, where it is played
 
-`WhenItHoldsPlayed` · `src/scenarios.ts:1190` · status: **held**
+`WhenItHoldsPlayed` · `src/scenarios.ts:1176` · status: **held**
 
 In [Merged when it holds](#WhenItHolds):
 
@@ -573,7 +550,7 @@ Context:
 
 ### Merged by a person
 
-`MergingByAPerson` · `src/scenarios.ts:1175`
+`MergingByAPerson` · `src/scenarios.ts:1161`
 
 Where the scenarios play the way of merging by a person.
 
@@ -585,20 +562,20 @@ Where the scenarios play the way of merging by a person.
 
 ### Test
 
-`Test` · `src/scenarios.ts:49`
+`Test` · `src/scenarios.ts:48`
 
 Where the library's scenarios run: its realizations kept in memory.
 
 - Owner: trame
 - The build evaluates here: true
 - Scenarios: [Who calls, kept in memory](#CallerKeptInMemory), [The device, in memory](#DeviceInMemory), [Seeded draws keep their promise](#DrawsKeepTheirPromise), [An environment kept in memory](#EnvironmentInMemoryKeeps), [A project's history on GitHub](#HistoryOnGitHubPlayed), [The languages read by the engine](#LanguagesRead), [A command's line read, its answer written](#LinesReadAnswersWritten), [A pull request merged once it holds](#MergedOnceItHolds), [Merged unless people decided, played](#MergedUnlessDecidedPlayed), [A version carried across the projects](#PropagatedInOrder), [A pull request opened](#PullRequestOpened), [A repository kept in memory](#RepositoryInMemoryKeeps), [Running, in memory](#RunningInMemory), [A run brought back only when GitHub attests it](#RunsBroughtBackWhenAttested), [A site made from its projects](#SiteMadeFromItsProjects), [The tooling, in memory](#ToolingInMemory)
-- Technical choices: [The formats of the scenarios](#FormatsOfTheScenarios), [The scenarios' history, on GitHub](#HistoryOfTheScenarios), [In memory](#InMemory), [Judged as the language says](#LanguageJudgment), [Read by the engine that builds](#ReadInTheEngine), [The scenarios' settings](#ScenarioSettings), [Waiting on the machine](#WaitingAsAPersonWould)
+- Technical choices: [The formats of the scenarios](#FormatsOfTheScenarios), [The scenarios' history, on GitHub](#HistoryOfTheScenarios), [In memory](#InMemory), [Read by the engine that builds](#ReadInTheEngine), [The scenarios' settings](#ScenarioSettings), [Waiting on the machine](#WaitingAsAPersonWould), [Judged as the language says](taken.md#LanguageJudgment)
 
 <a id="WhenItHolds"></a>
 
 ### Merged when it holds
 
-`WhenItHolds` · `src/scenarios.ts:1181`
+`WhenItHolds` · `src/scenarios.ts:1167`
 
 Where the scenarios play the way of merging once it holds.
 
@@ -610,7 +587,7 @@ Where the scenarios play the way of merging once it holds.
 
 ### Without formats
 
-`WithoutFormats` · `src/scenarios.ts:1099`
+`WithoutFormats` · `src/scenarios.ts:1085`
 
 Where the scenarios play a project that chose no format for its commands' answers.
 
@@ -623,7 +600,7 @@ Where the scenarios play a project that chose no format for its commands' answer
 
 ### Who calls, kept in memory
 
-`CallerKeptInMemory` · `src/scenarios.ts:527` · status: **held**
+`CallerKeptInMemory` · `src/scenarios.ts:513` · status: **held**
 
 Outside any scope nobody calls; within one, the work and what it awaits read its caller; after it, and after work that fails, the scope before it is back.
 
@@ -649,7 +626,7 @@ Outside any scope nobody calls; within one, the work and what it awaits read its
 
 ### The device, in memory
 
-`DeviceInMemory` · `src/scenarios.ts:819` · status: **held**
+`DeviceInMemory` · `src/scenarios.ts:805` · status: **held**
 
 The preferences kept read back what was set; the voice is heard saying what it says, in its language; the screen kept awake is released; time turned by hand calls each frame started, with the seconds since its start, until it stops.
 
@@ -679,7 +656,7 @@ The preferences kept read back what was set; the voice is heard saying what it s
 
 ### Seeded draws keep their promise
 
-`DrawsKeepTheirPromise` · `src/scenarios.ts:791` · status: **held**
+`DrawsKeepTheirPromise` · `src/scenarios.ts:777` · status: **held**
 
 The same seed draws the same numbers, another seed others; integers drawn stay within their bounds and reach both; an element is drawn by its weight, and one that weighs nothing never is.
 
@@ -708,7 +685,7 @@ The same seed draws the same numbers, another seed others; integers drawn stay w
 
 ### An environment kept in memory
 
-`EnvironmentInMemoryKeeps` · `src/scenarios.ts:760` · status: **held**
+`EnvironmentInMemoryKeeps` · `src/scenarios.ts:746` · status: **held**
 
 An environment nobody set is missing; set, it is read back as set and holds its settings; set otherwise (another reviewer, another branch), it differs from them in both. Refused, nothing is set; kept otherwise by GitHub, it is read back as kept.
 
@@ -739,7 +716,7 @@ An environment nobody set is missing; set, it is read back as set and holds its 
 
 ### A project's history on GitHub
 
-`HistoryOnGitHubPlayed` · `src/scenarios.ts:995` · status: **held**
+`HistoryOnGitHubPlayed` · `src/scenarios.ts:981` · status: **held**
 
 Where the scenarios say a project is on GitHub, its earlier versions are the commits of its branch that changed its documents, on GitHub's site.
 
@@ -765,7 +742,7 @@ Where the scenarios say a project is on GitHub, its earlier versions are the com
 
 ### The languages read by the engine
 
-`LanguagesRead` · `src/scenarios.ts:888` · status: **held**
+`LanguagesRead` · `src/scenarios.ts:874` · status: **held**
 
 HTML and CSS, read through the port the engine realizes: each grammar loads, and each query uses only the predicates tree-sitter evaluates (none kept aside, which would let a pattern catch too much).
 
@@ -795,7 +772,7 @@ HTML and CSS, read through the port the engine realizes: each grammar loads, and
 
 ### A command's line read, its answer written
 
-`LinesReadAnswersWritten` · `src/scenarios.ts:1048` · status: **held**
+`LinesReadAnswersWritten` · `src/scenarios.ts:1034` · status: **held**
 
 The sample command, its lines read by what it declares (its argument and options by name, std's format apart), refused when it lacks its argument or names an option nobody declares; the document it answers written in JSON, by default and when the line names it, several as their list, and refused in a format nobody chose. A command that declares nothing, and a route of HTTP, are read with nothing of their own; a route of HTTP is kept as it is, and an answer that is no documents given back as it is.
 
@@ -829,7 +806,7 @@ The sample command, its lines read by what it declares (its argument and options
 
 ### Merged by a person, played
 
-`MergedByAPersonPlayed` · `src/scenarios.ts:1195` · status: **held**
+`MergedByAPersonPlayed` · `src/scenarios.ts:1181` · status: **held**
 
 **Merged by a person, played · in [Merged by a person](#MergingByAPerson)**
 
@@ -853,7 +830,7 @@ The sample command, its lines read by what it declares (its argument and options
 
 ### A pull request merged once it holds
 
-`MergedOnceItHolds` · `src/scenarios.ts:453` · status: **held**
+`MergedOnceItHolds` · `src/scenarios.ts:439` · status: **held**
 
 The pull request of the branch checked out waits while no check ran, one runs or one failed; once its checks passed it is merged by the method decided, saying that it changes a project's lock, and the base is checked out; merged, it is not merged again. A number misread, a branch without a pull request, a number GitHub does not know, checks or files nobody can read, a merge GitHub refuses, a pull request merged from another branch and a base that cannot be checked out are each said.
 
@@ -891,7 +868,7 @@ The pull request of the branch checked out waits while no check ran, one runs or
 
 ### Merged unless people decided, played
 
-`MergedUnlessDecidedPlayed` · `src/scenarios.ts:1221` · status: **held**
+`MergedUnlessDecidedPlayed` · `src/scenarios.ts:1207` · status: **held**
 
 **Merged unless people decided, played · in [Test](#Test)**
 
@@ -915,7 +892,7 @@ The pull request of the branch checked out waits while no check ran, one runs or
 
 ### Merged when it holds, played
 
-`MergedWhenItHoldsPlayed` · `src/scenarios.ts:1208` · status: **held**
+`MergedWhenItHoldsPlayed` · `src/scenarios.ts:1194` · status: **held**
 
 **Merged when it holds, played · in [Merged when it holds](#WhenItHolds)**
 
@@ -939,7 +916,7 @@ The pull request of the branch checked out waits while no check ran, one runs or
 
 ### Documents without a format
 
-`NoFormatChosen` · `src/scenarios.ts:1105` · status: **held**
+`NoFormatChosen` · `src/scenarios.ts:1091` · status: **held**
 
 Where no format is chosen, a command's documents are refused, saying so.
 
@@ -966,7 +943,7 @@ Where no format is chosen, a command's documents are refused, saying so.
 
 ### A version carried across the projects
 
-`PropagatedInOrder` · `src/scenarios.ts:666` · status: **held**
+`PropagatedInOrder` · `src/scenarios.ts:652` · status: **held**
 
 Each project is carried after the libraries it imports and the projects it reads, built at its day when it has one; its files that run elsewhere are written again where the upgrade moved a reference, and only there; a step that fails stops it there.
 
@@ -999,7 +976,7 @@ Each project is carried after the libraries it imports and the projects it reads
 
 ### A pull request opened
 
-`PullRequestOpened` · `src/scenarios.ts:393` · status: **held**
+`PullRequestOpened` · `src/scenarios.ts:379` · status: **held**
 
 A branch that changes nothing people decided is pushed, its pull request opened and GitHub asked to merge it once it holds; one that changes a project's lock is opened, and left to a person; one whose pull request is open finds it; on the base itself, nothing happens. Without a title, with changes nobody can read, or when GitHub refuses, it says so.
 
@@ -1035,7 +1012,7 @@ A branch that changes nothing people decided is pushed, its pull request opened 
 
 ### A repository kept in memory
 
-`RepositoryInMemoryKeeps` · `src/scenarios.ts:729` · status: **held**
+`RepositoryInMemoryKeeps` · `src/scenarios.ts:715` · status: **held**
 
 A repository left by hand is read back as it was, and compared with the settings: what differs is said, part by part. The settings applied are kept for the scenario, and the repository read back holds them all, its pages when asked. A repository nobody set is read as unprotected; settings refused are not applied.
 
@@ -1065,7 +1042,7 @@ A repository left by hand is read back as it was, and compared with the settings
 
 ### Running, in memory
 
-`RunningInMemory` · `src/scenarios.ts:910` · status: **held**
+`RunningInMemory` · `src/scenarios.ts:896` · status: **held**
 
 The clock of the scenarios stopped; a server started in memory asked as a browser would, a text posted to it; a function waited for, another given up; the lines a command prints as it goes kept.
 
@@ -1098,7 +1075,7 @@ The clock of the scenarios stopped; a server started in memory asked as a browse
 
 ### A run brought back only when GitHub attests it
 
-`RunsBroughtBackWhenAttested` · `src/scenarios.ts:559` · status: **held**
+`RunsBroughtBackWhenAttested` · `src/scenarios.ts:545` · status: **held**
 
 A run that cannot be read, or that kept nothing, is refused; an artefact one of whose files GitHub does not attest for the repository is left, and said, the others brought back; none attested, nothing reaches the engine; an attested run hands each artefact's files to the engine, and says what it added; a refusal of the engine stops it there.
 
@@ -1130,7 +1107,7 @@ A run that cannot be read, or that kept nothing, is refused; an artefact one of 
 
 ### A site made from its projects
 
-`SiteMadeFromItsProjects` · `src/scenarios.ts:617` · status: **held**
+`SiteMadeFromItsProjects` · `src/scenarios.ts:603` · status: **held**
 
 Each project's graph is exported into the site, from its directory, then each app is delivered again and shipped to the site for the person who makes it, and its file copied where the site serves it; a step that fails stops it there; without a person, nothing is made.
 
@@ -1162,7 +1139,7 @@ Each project's graph is exported into the site, from its directory, then each ap
 
 ### The tooling, in memory
 
-`ToolingInMemory` · `src/scenarios.ts:853` · status: **held**
+`ToolingInMemory` · `src/scenarios.ts:839` · status: **held**
 
 A file written exists, is read back, copied and fingerprinted alike, and kept for the scenario; a page scripted shows what it was given, and the clicks on it are kept.
 

@@ -111,9 +111,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.9.0
+- Version: 0.10.0
 - How it joins the graph: library
-- Its path: ../commands/releases/0.9.0
+- Its path: ../commands/releases/0.10.0
 - Serves: Versions that hold
 
 ### The library of continuous integration
@@ -122,10 +122,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.14.0
+- Version: 0.15.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.14.0
+- Its path: ../../ci/releases/0.15.0
 - Serves: Versions that hold
 
 ### documents
@@ -134,9 +134,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
-- Its path: ../documents/releases/0.8.0
+- Its path: ../documents/releases/0.9.0
 - Serves: Versions that hold
 
 ### The judgment
@@ -145,10 +145,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../judgment/releases/0.7.0
+- Its path: ../judgment/releases/0.8.0
 - Serves: Versions that hold
 
 ### Trame
@@ -157,9 +157,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 170
+- Version: 171
 - How it joins the graph: language
-- Its path: ../../generations/g170
+- Its path: ../../generations/g171
 - Serves: Versions that hold
 
 ### The people of the repository
@@ -168,10 +168,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.1.0
+- Version: 0.2.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../team/releases/0.1.0
+- Its path: ../team/releases/0.2.0
 - Serves: Versions that hold
 
 ### std
@@ -180,9 +180,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.49.0
+- Version: 0.51.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.49.0
+- Its path: ../../std/releases/0.51.0
 - Serves: Versions that hold
 
 ## Signatures · Product
@@ -226,7 +226,7 @@ Architecture decision · `KeysCheckedWherePublished` · **held**
 - Consequences: Each place people publish keys at is an add-on of PublishedKeys (GitHub's, SigningKeysOnGitHub, so far); the command keys looks for each key declared where its actor is known, and fails on one that is not published there. A project takes it by KeysCheckedOnAMachine, chooses the places it reads, and has a check of its shipments run it, which proves them.
 - Rejected: Keys read from GitHub at each build, every build would need the network, and the limit of calls without a token; Keys taken from GitHub, none declared, the graph would no longer say whose signature counts: what GitHub answers today would
 - Serves: Keys as their people publish them
-- Applied by: Where keys are published, Signing keys on GitHub, Keys, Keys checked on a machine, The library's keys command
+- Applied by: Where keys are published, Signing keys on GitHub, Keys, Keys checked on a machine
 
 ### The library's commands
 
@@ -273,17 +273,6 @@ Implementation · `SigningKeysOnGitHub`
 - Implements: Where keys are published
 - Depends on: GitHub's signing keys, SSH signatures
 
-### The library's keys command
-
-Technical choice · `KeysCheckedHere` · **held**
-
-- Decided by: trame
-- Context: A key copied wrong into the graph counts no signature, and one its person no longer signs with counts old ones still: the graph alone cannot tell.
-- Chooses: Keys
-- Takes: Keys checked on a machine
-- In: Local
-- Serves: Keys as their people publish them
-
 ### Keys checked on a machine
 
 Technical choice · `KeysCheckedOnAMachine`
@@ -328,6 +317,18 @@ Release · `R0_2_0`
 - Released on: 2026-12-10
 - What changes: Whether the keys the actors declare are those their people publish: the extension point PublishedKeys, GitHub's signing keys (SigningKeysOnGitHub), the command keys and the composition KeysCheckedOnAMachine; a signature made for another namespace and a record given through an agent played
 - Fingerprint: 5d8d850ac4e2f173
+- Language: shared
+- Serves: Keys as their people publish them, Evidence sealed as its project chooses, Versions that hold
+
+### Version 0.3.0
+
+Release · `R0_3_0`
+
+- Released by: trame
+- Version: 0.3.0
+- Released on: 2026-12-16
+- What changes: Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
+- Fingerprint: 7d8b550878f35f0f
 - Language: shared
 - Serves: Keys as their people publish them, Evidence sealed as its project chooses, Versions that hold
 
@@ -500,15 +501,16 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The library of signatures
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
 - A version of the project: true
+- Leaves out the modules: packages, releases, sdlc, taken
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -718,7 +720,7 @@ Architecture decision · `TakenFromTheLibraries` · **held**
 - Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
 - Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
 - Serves: Versions that hold
-- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser
+- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser, The library's keys command
 
 ### What the libraries offer, taken: CommandsOnAMachine
 
@@ -727,6 +729,17 @@ Technical choice · `CommandsTaken` · **held**
 - Decided by: trame
 - Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
 - In: Local
+
+### The library's keys command
+
+Technical choice · `KeysCheckedHere` · **held**
+
+- Decided by: trame
+- Context: A key copied wrong into the graph counts no signature, and one its person no longer signs with counts old ones still: the graph alone cannot tell.
+- Chooses: Keys
+- Takes: Keys checked on a machine
+- In: Local
+- Serves: Keys as their people publish them
 
 ### What the libraries offer, taken: ThePageInABrowser
 

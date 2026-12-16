@@ -34,13 +34,13 @@ Consequences: The project takes each composition whole in its environments; what
 A library the project builds on, at the version the language's home uses.
 
 - Name: `commands`
-- Version: `0.9.0`
+- Version: `0.10.0`
 - Installed: Not installed in the project: its lockfile lists no commands
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../commands/releases/0.9.0`
+- Its path: `../commands/releases/0.10.0`
 
 - Owner: trame
 - Serves: [Who acts is declared once](product.md#DeclaredOnce)
@@ -54,13 +54,13 @@ A library the project builds on, at the version the language's home uses.
 A library the project builds on, at the version the language's home uses.
 
 - Name: `documents`
-- Version: `0.8.0`
+- Version: `0.9.0`
 - Installed: Not installed in the project: its lockfile lists no documents
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../documents/releases/0.8.0`
+- Its path: `../documents/releases/0.9.0`
 
 - Owner: trame
 - Serves: [Who acts is declared once](product.md#DeclaredOnce)
@@ -74,13 +74,13 @@ A library the project builds on, at the version the language's home uses.
 A library the project builds on, at the version the language's home uses.
 
 - Name: `std`
-- Version: `0.49.0`
+- Version: `0.51.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../std/releases/0.49.0`
+- Its path: `../../std/releases/0.51.0`
 
 - Owner: trame
 - Serves: [Who acts is declared once](product.md#DeclaredOnce)

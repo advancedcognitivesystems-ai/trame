@@ -187,3 +187,16 @@ export const R0_14_0 = release({
   language: "shared",
   serves: [OneWriterPerPlace, RunsElsewhere],
 })
+
+/**
+ * Version 0.15.0
+ */
+export const R0_15_0 = release({
+  owner: "trame",
+  version: "0.15.0",
+  date: "2026-12-16",
+  what: "Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes",
+  fingerprint: "5ad0434f8cac7525",
+  language: "shared",
+  serves: [OneWriterPerPlace, RunsElsewhere],
+})

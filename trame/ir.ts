@@ -216,6 +216,9 @@ export const HoleCode = {
   artifactWithoutPath: "artifact-without-path",
   artifactWithoutProducer: "artifact-without-producer",
   artifactVersionProduced: "artifact-version-produced",
+  artifactLeavesWithoutVersion: "artifact-leaves-without-version",
+  artifactLeavesUnknown: "artifact-leaves-unknown",
+  artifactCarriesLeft: "artifact-carries-left",
   artifactRunsNothing: "artifact-runs-nothing",
   artifactPublishesWithoutWriter: "artifact-publishes-without-writer",
   artifactNotBuilt: "artifact-not-built",
@@ -602,7 +605,7 @@ export interface Delegation {
   readonly for: string
   readonly until: string
 }
-export const ArtifactField = { path: "path", media: "media", version: "version" } as const
+export const ArtifactField = { path: "path", media: "media", version: "version", leaves: "leaves" } as const
 export const ArtifactEdge = { producedBy: "producedBy", runs: "runs", thenRuns: "thenRuns", settings: "settings", publishes: "publishes", carries: "carries" } as const
 export const CheckField = { steps: "steps", command: "command" } as const
 export const CheckEdge = { on: "on", runs: "runs", by: "by" } as const

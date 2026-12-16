@@ -462,19 +462,11 @@ How GitHub is asked to merge a pull request once it holds: by its command line w
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | none | — |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -504,19 +496,11 @@ The branch a person works on in the repository: which it is, pushed, and what it
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Branches kept in memory](#BranchesInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -555,19 +539,11 @@ Decides 15 branches of the code:
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Branches kept in memory](#BranchesInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -589,19 +565,11 @@ Once the checks a repository requires hold, by a person, or by GitHub once someo
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | [Merged once it holds, unless people decided](#MergedUnlessDecided) | [Merged once it holds, unless people decided](../.trame/ci/docs/sdlc.md#OurWayOfMerging) |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | [Merged once it holds, unless people decided](#MergedUnlessDecided) | [Merged once it holds, unless people decided](../.trame/commands/docs/sdlc.md#OurWayOfMerging) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | [Merged once it holds, unless people decided](#MergedUnlessDecided) | [Merged once it holds, unless people decided](../.trame/documents/docs/sdlc.md#OurWayOfMerging) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | [Merged once it holds, unless people decided](#MergedUnlessDecided) | [Merged once it holds, unless people decided](../.trame/judgment/docs/sdlc.md#OurWayOfMerging) |
 | [Merged by a person](scenarios.md#MergingByAPerson) | [Merged by a person](#MergedByAPerson) | [Each way of merging where it is played](scenarios.md#ByAPersonPlayed) |
 | [Test](scenarios.md#Test) | [Merged once it holds, unless people decided](#MergedUnlessDecided) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | [Merged when it holds](#MergedWhenItHolds) | [Merged when it holds, where it is played](scenarios.md#WhenItHoldsPlayed) |
@@ -628,19 +596,11 @@ What a project decides when its history is read on GitHub: its repository, the b
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [Where the small project is on GitHub](../.trame/commands/docs/scenarios.md#SmallProjectOnGitHub) | [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Where the scenarios' project is on GitHub](scenarios.md#ScenarioPlaceOnGitHub) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -673,19 +633,11 @@ The pull requests of a repository on GitHub: the one a branch has open, one open
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Pull requests kept in memory](#PullRequestsInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -722,19 +674,11 @@ Decides 13 branches of the code:
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Pull requests kept in memory](#PullRequestsInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -763,19 +707,11 @@ Applies a project's settings to a repository and reads them back, with the right
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [A repository kept in memory](#RepositoryInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -799,19 +735,11 @@ What a scenario sets of a repository kept in memory, and the settings applied to
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [A repository kept in memory](#RepositoryInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -838,19 +766,11 @@ What a run of a workflow kept, and whether GitHub attests that each file was mad
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Runs kept in memory](#RunsInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -879,19 +799,11 @@ What a scenario sets of a run kept in memory.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Runs kept in memory](#RunsInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -995,8 +907,8 @@ GitHub merges a pull request once it holds, unless it changes what people decide
 - Body: inline, in the declaration
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Implements: [How a pull request is merged](#Merging)
-- Chosen by: [Merged once it holds, unless people decided](../.trame/ci/docs/sdlc.md#OurWayOfMerging), [Merged once it holds, unless people decided](../.trame/commands/docs/sdlc.md#OurWayOfMerging), [Merged once it holds, unless people decided](../.trame/documents/docs/sdlc.md#OurWayOfMerging), [Merged once it holds, unless people decided](../.trame/judgment/docs/sdlc.md#OurWayOfMerging), [In memory](scenarios.md#InMemory), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging)
 - Applies: [How a pull request merges is a strategy](#MergingAsStrategies)
+- Chosen by: [In memory](scenarios.md#InMemory), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging)
 - Verified by: [Merged unless people decided, played](scenarios.md#MergedUnlessDecidedPlayed)
 
 <a id="MergedWhenItHolds"></a>

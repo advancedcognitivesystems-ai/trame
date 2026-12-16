@@ -58,7 +58,6 @@ Consequences: A project takes the composition by a choice of its own and adopts 
 - Decided by: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Applied by: [The commands on a machine](compositions.md#CommandsOnAMachine)
-- Adopted by: [Taken from the libraries](../.trame/ci/docs/taken.md#TakenFromTheLibraries), [Taken from the libraries](../.trame/documents/docs/taken.md#TakenFromTheLibraries), [Taken from the libraries](../.trame/judgment/docs/taken.md#TakenFromTheLibraries), [Taken from the libraries](../.trame/std/docs/taken.md#TakenFromTheLibraries)
 
 ## Commands · Scenarios
 
@@ -110,7 +109,7 @@ Consequences: What a build writes is what the engine's build wrote, character fo
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:115` · status: **held** · published
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:116` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 

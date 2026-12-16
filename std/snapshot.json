@@ -2721,10 +2721,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.14.0",
+        "version": "0.15.0",
         "joins": "library",
         "from": "path",
-        "at": "../ci/releases/0.14.0"
+        "at": "../ci/releases/0.15.0"
       }
     },
     {
@@ -2734,10 +2734,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
         "from": "path",
-        "at": "../libs/judgment/releases/0.7.0"
+        "at": "../libs/judgment/releases/0.8.0"
       }
     },
     {
@@ -2747,10 +2747,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "170",
+        "version": "171",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g170"
+        "at": "../generations/g171"
       }
     },
     {
@@ -2760,10 +2760,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "joins": "library",
         "from": "path",
-        "at": "../libs/team/releases/0.1.0"
+        "at": "../libs/team/releases/0.2.0"
       }
     },
     {
@@ -3890,6 +3890,32 @@
         "date": "2026-10-26",
         "what": "Seeded draws: a number, an integer between bounds, an element by its weight, the same from the same seed",
         "fingerprint": "c0645b631e7479b5",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_50_0",
+      "kind": "release",
+      "title": "Version 0.50.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.50.0",
+        "date": "2026-12-16",
+        "what": "The sources of each origin are std's extension point OriginSources, beside PackageSources, so that a library offers one; npm is an origin",
+        "fingerprint": "9c89db86d4c1736f",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_51_0",
+      "kind": "release",
+      "title": "Version 0.51.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.51.0",
+        "date": "2026-12-16",
+        "what": "Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes",
+        "fingerprint": "7a0f2756fd0cce6c",
         "language": "shared"
       }
     },
@@ -5458,16 +5484,6 @@
       }
     },
     {
-      "id": "scenarios.LanguageJudgment",
-      "kind": "binding",
-      "title": "Judged as the language says",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "context": "The library raises nothing the language does not: its warnings are points to watch, as in any project that says nothing."
-      }
-    },
-    {
       "id": "scenarios.LanguagesRead",
       "kind": "scenario",
       "title": "The languages read by the engine",
@@ -6462,7 +6478,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -6588,11 +6604,17 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The standard library",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
-        "version": true
+        "version": true,
+        "leaves": [
+          "packages",
+          "releases",
+          "sdlc",
+          "taken"
+        ]
       }
     },
     {
@@ -6926,9 +6948,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.9.0",
+        "version": "0.10.0",
         "joins": "library",
-        "at": "../libs/commands/releases/0.9.0"
+        "at": "../libs/commands/releases/0.10.0"
       }
     },
     {
@@ -6948,9 +6970,34 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "joins": "library",
-        "at": "../libs/documents/releases/0.8.0"
+        "at": "../libs/documents/releases/0.9.0"
+      }
+    },
+    {
+      "id": "taken.JudgedWhereItIsMade",
+      "kind": "adr",
+      "title": "The library judges its own build",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A library's warnings are often what its projects decide (a port nobody realizes here); how the library judges its own build concerns that build, never a project that imports a version of it.",
+        "consequences": "The library chooses judgment's way AsTheLanguageSays where its build evaluates, beside what else makes its versions; a project that imports it judges as it chooses.",
+        "rejected": {
+          "The choice among the scenarios": "the scenarios go with each version, and would import the judgment library into std's content",
+          "Strict judgment for the library itself": "a library's warnings are often what its projects decide"
+        }
+      }
+    },
+    {
+      "id": "taken.LanguageJudgment",
+      "kind": "binding",
+      "title": "Judged as the language says",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The library raises nothing the language does not: its warnings are points to watch, as in any project that says nothing."
       }
     },
     {
@@ -7434,6 +7481,29 @@
       }
     },
     {
+      "id": "tooling.OriginSources",
+      "kind": "port",
+      "title": "The sources of each origin",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "origin": [],
+          "place": [
+            "read",
+            "write"
+          ],
+          "publish": [
+            "read",
+            "write"
+          ],
+          "versions": [
+            "read"
+          ]
+        },
+        "extension": true
+      }
+    },
+    {
       "id": "tooling.PackageOrigins",
       "kind": "vocabulary",
       "title": "Where a package comes from",
@@ -7441,7 +7511,8 @@
         "owner": "trame",
         "words": {
           "path": "Reached where it is on the machine, by its path",
-          "registry": "Installed at its version from a registry where it was published"
+          "registry": "Installed at its version from a registry where it was published",
+          "npm": "Installed at its version from npm's registry, where the shipment that releases it published it"
         }
       }
     },
@@ -11877,6 +11948,86 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_50_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_50_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_50_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_50_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_50_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_50_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_50_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_50_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_51_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_51_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_51_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_51_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_51_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_51_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_51_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_51_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_6_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -12993,11 +13144,6 @@
     },
     {
       "from": "scenarios.HowTheScenariosRun",
-      "to": "scenarios.LanguageJudgment",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "scenarios.HowTheScenariosRun",
       "to": "scenarios.ReadInTheEngine",
       "kind": "appliedBy"
     },
@@ -13108,21 +13254,6 @@
     },
     {
       "from": "scenarios.InMemory",
-      "to": "product.RealizedOnce",
-      "kind": "serves"
-    },
-    {
-      "from": "scenarios.LanguageJudgment",
-      "to": "scenarios.Test",
-      "kind": "environments"
-    },
-    {
-      "from": "scenarios.LanguageJudgment",
-      "to": "patterns.Strategy",
-      "kind": "follows"
-    },
-    {
-      "from": "scenarios.LanguageJudgment",
       "to": "product.RealizedOnce",
       "kind": "serves"
     },
@@ -14308,6 +14439,31 @@
     },
     {
       "from": "taken.documentsLibrary",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.JudgedWhereItIsMade",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.JudgedWhereItIsMade",
+      "to": "taken.LanguageJudgment",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.LanguageJudgment",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.LanguageJudgment",
+      "to": "patterns.Strategy",
+      "kind": "follows"
+    },
+    {
+      "from": "taken.LanguageJudgment",
       "to": "product.RealizedOnce",
       "kind": "serves"
     },

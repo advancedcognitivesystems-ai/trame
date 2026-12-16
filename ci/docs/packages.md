@@ -15,14 +15,14 @@
 The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment library, which left std at 0.35.0 (P4), at the version the project uses.
 
 - Name: `judgment`
-- Version: `0.7.0`
+- Version: `0.8.0`
 - Installed: Not installed in the project: its lockfile lists no judgment
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../libs/judgment/releases/0.7.0`
+- Its path: `../libs/judgment/releases/0.8.0`
 
 - Owner: trame
 - Serves: [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)
@@ -36,14 +36,14 @@ The families of obligations the project's versions are judged by, its rules and 
 The language the writers are written in, at the generation the library pins: reached by its path in Trame's repository.
 
 - Name: `trame`
-- Version: `170`
+- Version: `171`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
 - Where it comes from: `path`
-- Its path: `../generations/g170`
+- Its path: `../generations/g171`
 
 - Owner: trame
 - Serves: [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)
@@ -57,14 +57,14 @@ The language the writers are written in, at the generation the library pins: rea
 Who works on Trame's repository, declared once as actors (C4): every owner of this library names one of them. The library team writes its workflow with this one, at a frozen version: each imports the other's, never the one being written (since g114, a project's own name leads to its own sources).
 
 - Name: `team`
-- Version: `0.1.0`
+- Version: `0.2.0`
 - Installed: Not installed in the project: its lockfile lists no team
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../libs/team/releases/0.1.0`
+- Its path: `../libs/team/releases/0.2.0`
 
 - Owner: trame
 - Serves: [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)

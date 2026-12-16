@@ -10,7 +10,7 @@
 
 ### GitHub's signing keys
 
-`GitHubSigningKeys` · `src/published.ts:53` · published
+`GitHubSigningKeys` · `src/published.ts:52` · published
 
 The SSH keys a user of GitHub signs with, which GitHub's REST API gives anyone for a public user, without a token: a list of objects, each holding a key in OpenSSH's form.
 
@@ -32,7 +32,7 @@ Source: GitHub REST API: Users, SSH signing keys (List SSH signing keys for a us
 
 ### Keys checked where their people publish them
 
-`KeysCheckedWherePublished` · `src/published.ts:156` · status: **held** · published
+`KeysCheckedWherePublished` · `src/published.ts:143` · status: **held** · published
 
 A check runs the keys command where a project's commands run: the keys its actors declare against those GitHub publishes, never at a build.
 
@@ -47,7 +47,7 @@ Consequences: Each place people publish keys at is an add-on of PublishedKeys (G
 
 - Decided by: trame
 - Serves: [Keys as their people publish them](product.md#KeysAsPublished)
-- Applied by: [Where keys are published](#PublishedKeys), [Signing keys on GitHub](#SigningKeysOnGitHub), [Keys](#KeysOfTheActors), [Keys checked on a machine](#KeysCheckedOnAMachine), [The library's keys command](#KeysCheckedHere)
+- Applied by: [Where keys are published](#PublishedKeys), [Signing keys on GitHub](#SigningKeysOnGitHub), [Keys](#KeysOfTheActors), [Keys checked on a machine](#KeysCheckedOnAMachine)
 
 ## Component
 
@@ -55,7 +55,7 @@ Consequences: Each place people publish keys at is an add-on of PublishedKeys (G
 
 ### The library's commands
 
-`SignatureCommands` · `src/published.ts:83`
+`SignatureCommands` · `src/published.ts:82`
 
 The component whose entry points are the commands the library offers. It names no environment: a project assembles it where its choice holds, in the engine's process.
 
@@ -73,7 +73,7 @@ The component whose entry points are the commands the library offers. It names n
 
 ### Where keys are published
 
-`PublishedKeys` · `src/published.ts:46`
+`PublishedKeys` · `src/published.ts:45`
 
 The places a project reads the keys its actors publish, each an add-on that answers for one place an actor's identities name: a key is looked for at each place where its actor is known.
 
@@ -86,27 +86,17 @@ An extension point: every realization chosen in an environment answers it, in th
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [On the machine](scenarios.md#OnTheMachine) | none | — |
 | [Test](scenarios.md#Test) | [Keys published in memory](keys.md#KeysPublishedHere) | [Keys published in the scenarios](keys.md#KeysOfTheScenarios) |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -123,7 +113,7 @@ An extension point: every realization chosen in an environment answers it, in th
 
 ### Keys
 
-`KeysOfTheActors` · `src/published.ts:117` · status: **held**
+`KeysOfTheActors` · `src/published.ts:116` · status: **held**
 
 trame keys: each public key an actor of the project at hand declares, looked for at each place where its actor is known (an identity whose place an add-on of PublishedKeys answers for). It succeeds when every key declared is published there, and says each one.
 
@@ -144,7 +134,7 @@ The scenarios run 5 of the 6 branches they measure each way.
 - For: [Anyone](../.trame/std/docs/access.md#Anyone)
 - Verified by: [Keys as their people publish them](keys.md#KeysAsTheirPeoplePublish), [Keys not as published](keys.md#KeysNotAsPublished)
 - Used by: [Keys as their people publish them](keys.md#KeysAsTheirPeoplePublish), [Keys not as published](keys.md#KeysNotAsPublished)
-- Chosen by: [The library's keys command](#KeysCheckedHere), [Keys checked on a machine](#KeysCheckedOnAMachine)
+- Chosen by: [Keys checked on a machine](#KeysCheckedOnAMachine), [The library's keys command](taken.md#KeysCheckedHere)
 - Applies: [Keys checked where their people publish them](#KeysCheckedWherePublished)
 
 ## Message catalog
@@ -153,7 +143,7 @@ The scenarios run 5 of the 6 branches they measure each way.
 
 ### What the keys command says
 
-`KeysWords` · `src/published.ts:92`
+`KeysWords` · `src/published.ts:91`
 
 <details><summary>The messages, in code</summary>
 
@@ -186,7 +176,7 @@ The scenarios run 5 of the 6 branches they measure each way.
 
 ### Signing keys on GitHub
 
-`SigningKeysOnGitHub` · `src/published.ts:71`
+`SigningKeysOnGitHub` · `src/published.ts:70`
 
 The keys a user of GitHub signs with, read from GitHub's REST API with Node.js's fetch, each kept as its type and its key: what GitHub answers is the person's own. Nothing when GitHub cannot be reached or answers no list (an unknown login, a limit of calls without a token).
 
@@ -201,38 +191,13 @@ The keys a user of GitHub signs with, read from GitHub's REST API with Node.js's
 - Implements: [Where keys are published](#PublishedKeys)
 - Applies: [Keys checked where their people publish them](#KeysCheckedWherePublished)
 
-## Technical choices
-
-<a id="KeysCheckedHere"></a>
-
-### The library's keys command
-
-`KeysCheckedHere` · `src/published.ts:144` · status: **held**
-
-The library offers its command and runs it where its commands run, reading no place: the people it names are declared in libs/team, whose keys the projects that choose GitHub's place check.
-
-In [Local](taken.md#Local):
-
-Takes [Keys checked on a machine](#KeysCheckedOnAMachine), and what it chooses:
-
-| Port | Answered by | Which is |
-|---|---|---|
-| the command keys | [Keys](#KeysOfTheActors) | a command of a library |
-
-Context: A key copied wrong into the graph counts no signature, and one its person no longer signs with counts old ones still: the graph alone cannot tell.
-
-- Decided by: trame
-- Chooses: [Keys](#KeysOfTheActors)
-- Takes: [Keys checked on a machine](#KeysCheckedOnAMachine)
-- In: [Local](taken.md#Local)
-- Serves: [Keys as their people publish them](product.md#KeysAsPublished)
-- Applies: [Keys checked where their people publish them](#KeysCheckedWherePublished)
+## Technical choice
 
 <a id="KeysCheckedOnAMachine"></a>
 
 ### Keys checked on a machine
 
-`KeysCheckedOnAMachine` · `src/published.ts:131`
+`KeysCheckedOnAMachine` · `src/published.ts:130`
 
 The keys command: a project takes it where its commands run, chooses there the places it reads keys at (GitHub's, SigningKeysOnGitHub), and has a check of its shipments run it.
 
@@ -248,5 +213,5 @@ Context: A key copied wrong into the graph counts no signature, and one its pers
 - Chooses: [Keys](#KeysOfTheActors)
 - Follows: [Command](../.trame/std/docs/patterns.md#Command)
 - Serves: [Keys as their people publish them](product.md#KeysAsPublished)
-- Taken by: [The library's keys command](#KeysCheckedHere)
 - Applies: [Keys checked where their people publish them](#KeysCheckedWherePublished)
+- Taken by: [The library's keys command](taken.md#KeysCheckedHere)

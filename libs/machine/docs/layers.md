@@ -26,27 +26,28 @@ flowchart TB
   subgraph releases["Machine · Releases"]
     n13["Version 0.1.0<br/><small>Release</small>"]:::neutral
     n14["Version 0.1.1<br/><small>Release</small>"]:::neutral
+    n15["Version 0.2.0<br/><small>Release</small>"]:::neutral
   end
   subgraph sdlc["Machine · SDLC"]
-    n15["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n16["The next version<br/><small>Shipment</small>"]:::unknown
-    n17["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
-    n18["Its packages safe<br/><small>Obligation</small>"]:::neutral
-    n19["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n20["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n21["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n22["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n23["The questions of the machine<br/><small>Artefact</small>"]:::unknown
-    n24["How a version is made<br/><small>Policy</small>"]:::neutral
+    n16["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
+    n17["The next version<br/><small>Shipment</small>"]:::held
+    n18["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
+    n19["Its packages safe<br/><small>Obligation</small>"]:::neutral
+    n20["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n21["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n22["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n23["What it states, published<br/><small>Obligation</small>"]:::neutral
+    n24["The questions of the machine<br/><small>Artefact</small>"]:::held
+    n25["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Machine · What it takes"]
-    n25["Browser<br/><small>Environment</small>"]:::neutral
-    n26["commands<br/><small>Package</small>"]:::neutral
-    n27["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n28["documents<br/><small>Package</small>"]:::neutral
-    n29["Local<br/><small>Environment</small>"]:::neutral
-    n30["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n31["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n26["Browser<br/><small>Environment</small>"]:::neutral
+    n27["commands<br/><small>Package</small>"]:::neutral
+    n28["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n29["documents<br/><small>Package</small>"]:::neutral
+    n30["Local<br/><small>Environment</small>"]:::neutral
+    n31["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n32["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   end
   n0 -->|Depends on| n2
   n2 -->|Written in| n1
@@ -63,24 +64,25 @@ flowchart TB
   n13 -->|Serves| n12
   n14 -->|Serves| n12
   n15 -->|Serves| n12
-  n15 -->|Applied by| n17
-  n16 -->|Ships| n23
-  n16 -->|Follows the policy| n24
-  n17 -->|In| n29
-  n18 -->|Serves| n12
-  n20 -->|Runs elsewhere| n16
-  n20 -->|Its writer's settings| n19
-  n21 -->|Ships| n20
-  n22 -->|Serves| n12
-  n24 -->|Its obligations| n18
-  n24 -->|Its obligations| n22
-  n26 -->|Serves| n12
-  n27 -->|In| n29
-  n28 -->|Serves| n12
-  n30 -->|In| n25
-  n31 -->|Serves| n12
-  n31 -->|Applied by| n27
-  n31 -->|Applied by| n30
+  n16 -->|Serves| n12
+  n16 -->|Applied by| n18
+  n17 -->|Ships| n24
+  n17 -->|Follows the policy| n25
+  n18 -->|In| n30
+  n19 -->|Serves| n12
+  n21 -->|Runs elsewhere| n17
+  n21 -->|Its writer's settings| n20
+  n22 -->|Ships| n21
+  n23 -->|Serves| n12
+  n25 -->|Its obligations| n19
+  n25 -->|Its obligations| n23
+  n27 -->|Serves| n12
+  n28 -->|In| n30
+  n29 -->|Serves| n12
+  n31 -->|In| n26
+  n32 -->|Serves| n12
+  n32 -->|Applied by| n28
+  n32 -->|Applied by| n31
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

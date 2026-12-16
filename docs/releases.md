@@ -1686,6 +1686,27 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 169](#G169)
+- Assembled: [Generation 171](#G171)
+
+<a id="G171"></a>
+
+### Generation 171
+
+`G171` · `src/releases.ts:2550`
+
+A version names the modules it leaves out, and trame release freezes only what it carries; the sources of each origin are std's (0.50.0)
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 170](#G170).
+
+- Version: `g171`
+- Released on: 16 December 2026
+- Fingerprint: `3673527746d0f5fc`
+- Language: the repository's, shared
+- Language archived: `1ea4bccc8169eba4`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 170](#G170)
 
 <a id="G18"></a>
 

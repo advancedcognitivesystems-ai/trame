@@ -159,7 +159,7 @@ export const VersionOrder = fn({
  * repository, at the version it froze.
  */
 export const StandardLibrary = pkg({
-  owner: "trame", packageName: "std", version: "0.49.0", joins: "library", from: "path", at: "std/releases/0.49.0", serves: [SingleSource],
+  owner: "trame", packageName: "std", version: "0.51.0", joins: "library", from: "path", at: "std/releases/0.51.0", serves: [SingleSource],
 })
 
 /**
@@ -169,7 +169,7 @@ export const StandardLibrary = pkg({
  * Trame's graph (D1).
  */
 export const ContinuousIntegration = pkg({
-  owner: "trame", packageName: "ci", version: "0.14.0", joins: "library", from: "path", at: "ci/releases/0.14.0", serves: [SingleSource],
+  owner: "trame", packageName: "ci", version: "0.15.0", joins: "library", from: "path", at: "ci/releases/0.15.0", serves: [SingleSource],
 })
 
 /**
@@ -193,7 +193,7 @@ export const NpmLockfile = standard({
  * Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.1.0", joins: "library", from: "path", at: "libs/team/releases/0.1.0",
+  owner: "trame", packageName: "team", version: "0.2.0", joins: "library", from: "path", at: "libs/team/releases/0.2.0",
   serves: [SingleSource],
 })
 
@@ -203,7 +203,7 @@ export const People = pkg({
  * the version it uses, by its path in the repository.
  */
 export const Machine = pkg({
-  owner: "trame", packageName: "machine", version: "0.1.1", joins: "library", from: "path", at: "libs/machine/releases/0.1.1",
+  owner: "trame", packageName: "machine", version: "0.2.0", joins: "library", from: "path", at: "libs/machine/releases/0.2.0",
   serves: [SingleSource],
 })
 
@@ -213,7 +213,7 @@ export const Machine = pkg({
  * at the version it uses, by its path in the repository.
  */
 export const GenericCommands = pkg({
-  owner: "trame", packageName: "commands", version: "0.9.0", joins: "library", from: "path", at: "libs/commands/releases/0.9.0",
+  owner: "trame", packageName: "commands", version: "0.10.0", joins: "library", from: "path", at: "libs/commands/releases/0.10.0",
   serves: [SingleSource],
 })
 
@@ -224,7 +224,7 @@ export const GenericCommands = pkg({
  * the one renderer the page gives its syntax: at the version Trame uses, by its path in the repository.
  */
 export const DocumentRenderers = pkg({
-  owner: "trame", packageName: "documents", version: "0.8.0", joins: "library", from: "path", at: "libs/documents/releases/0.8.0",
+  owner: "trame", packageName: "documents", version: "0.9.0", joins: "library", from: "path", at: "libs/documents/releases/0.9.0",
   serves: [SingleSource],
 })
 
@@ -235,7 +235,7 @@ export const DocumentRenderers = pkg({
  * the version Trame uses, by its path in the repository.
  */
 export const Judgment = pkg({
-  owner: "trame", packageName: "judgment", version: "0.7.0", joins: "library", from: "path", at: "libs/judgment/releases/0.7.0",
+  owner: "trame", packageName: "judgment", version: "0.8.0", joins: "library", from: "path", at: "libs/judgment/releases/0.8.0",
   serves: [SingleSource],
 })
 
@@ -245,6 +245,6 @@ export const Judgment = pkg({
  * checks, every one; at the version Trame uses, by its path in the repository.
  */
 export const SignaturesLibrary = pkg({
-  owner: "trame", packageName: "signatures", version: "0.2.0", joins: "library", from: "path", at: "libs/signatures/releases/0.2.0",
+  owner: "trame", packageName: "signatures", version: "0.3.0", joins: "library", from: "path", at: "libs/signatures/releases/0.3.0",
   serves: [SingleSource],
 })

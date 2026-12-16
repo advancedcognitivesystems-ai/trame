@@ -15,14 +15,14 @@
 The writers of the workflow and the script that ship Poselia's preview elsewhere.
 
 - Name: `ci`
-- Version: `0.14.0`
+- Version: `0.15.0`
 - Installed: Not installed in the project: its lockfile lists no ci
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../../ci/releases/0.14.0`
+- Its path: `../../ci/releases/0.15.0`
 
 - Owner: ghalaax
 - Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)
@@ -36,14 +36,14 @@ The writers of the workflow and the script that ship Poselia's preview elsewhere
 What the app keeps on the device, described once: the person's breath.
 
 - Name: `data`
-- Version: `0.8.0`
+- Version: `0.9.0`
 - Installed: Not installed in the project: its lockfile lists no data
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../../libs/data/releases/0.8.0`
+- Its path: `../../libs/data/releases/0.9.0`
 
 - Owner: ghalaax
 - Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)
@@ -57,14 +57,14 @@ What the app keeps on the device, described once: the person's breath.
 The vectors and the angles the body computes with.
 
 - Name: `geometry`
-- Version: `0.3.0`
+- Version: `0.4.0`
 - Installed: Not installed in the project: its lockfile lists no geometry
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../../libs/geometry/releases/0.3.0`
+- Its path: `../../libs/geometry/releases/0.4.0`
 
 - Owner: ghalaax
 - Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)
@@ -78,14 +78,14 @@ The vectors and the angles the body computes with.
 The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment library, which left std at 0.35.0 (P4), at the version the project uses.
 
 - Name: `judgment`
-- Version: `0.7.0`
+- Version: `0.8.0`
 - Installed: Not installed in the project: its lockfile lists no judgment
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../../libs/judgment/releases/0.7.0`
+- Its path: `../../libs/judgment/releases/0.8.0`
 
 - Owner: trame
 - Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)
@@ -99,14 +99,14 @@ The families of obligations the project's versions are judged by, its rules and 
 The language Poselia is written in, at the generation it pins: reached by its path in Trame's repository.
 
 - Name: `trame`
-- Version: `170`
+- Version: `171`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
 - Where it comes from: `path`
-- Its path: `../../generations/g170`
+- Its path: `../../generations/g171`
 
 - Owner: ghalaax
 - Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)
@@ -120,14 +120,14 @@ The language Poselia is written in, at the generation it pins: reached by its pa
 What trame doctor asks of the machine Poselia ships from, which belongs to no provider: its system, Node, Git.
 
 - Name: `machine`
-- Version: `0.1.1`
+- Version: `0.2.0`
 - Installed: Not installed in the project: its lockfile lists no machine
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../../libs/machine/releases/0.1.1`
+- Its path: `../../libs/machine/releases/0.2.0`
 
 - Owner: ghalaax
 - Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)
@@ -141,14 +141,14 @@ What trame doctor asks of the machine Poselia ships from, which belongs to no pr
 Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
 
 - Name: `team`
-- Version: `0.1.0`
+- Version: `0.2.0`
 - Installed: Not installed in the project: its lockfile lists no team
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../../libs/team/releases/0.1.0`
+- Its path: `../../libs/team/releases/0.2.0`
 
 - Owner: ghalaax
 - Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)
@@ -162,14 +162,14 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The structures, standards, ports of the device and of the SDLC Poselia builds on.
 
 - Name: `std`
-- Version: `0.49.0`
+- Version: `0.51.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../../std/releases/0.49.0`
+- Its path: `../../std/releases/0.51.0`
 
 - Owner: ghalaax
 - Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)

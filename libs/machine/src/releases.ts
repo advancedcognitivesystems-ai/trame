@@ -31,3 +31,16 @@ export const R0_1_1 = release({
   language: "shared",
   serves: [AskedOnce],
 })
+
+/**
+ * Version 0.2.0
+ */
+export const R0_2_0 = release({
+  owner: "trame",
+  version: "0.2.0",
+  date: "2026-12-16",
+  what: "Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes",
+  fingerprint: "31d9e11ad94d2437",
+  language: "shared",
+  serves: [AskedOnce],
+})

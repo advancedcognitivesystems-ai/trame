@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 5 | 244 |
+| trame | 0 | 0 | 4 | 245 |
 
 <a id="trame"></a>
 
@@ -14,9 +14,8 @@
 |---|---|---|---|---|---|
 | warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code, branches | [Style sheet of a narrow screen](page.md#NarrowScreenStyle) | trame |  |
 | warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code, branches | [Style sheet of the page](page.md#PageStyle) | trame |  |
+| warning | `coverage-awaited` | 19 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `adoption-stale` | What it adopts has changed since it was adopted on 30 November 2026: to adopt again (trame evidence scenarios.HowTheScenariosRender adopted --by trame), or to decide otherwise | [The scenarios render as a project does](scenarios.md#HowTheScenariosRender) | trame |  |
-| warning | `shipment-awaits` | To ship: The renderers of documents is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The renderers of documents](sdlc.md#TheLibrary) | trame |  |
 
 ### Owns
 
@@ -186,6 +185,7 @@
 | [Version 0.6.2](releases.md#R0_6_2) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [Version 0.8.0](releases.md#R0_8_0) | Release |  |
+| [Version 0.9.0](releases.md#R0_9_0) | Release |  |
 | [Documents at a terminal](rendering.md#AnswersAtATerminal) | Function | **held** |
 | [Documents in Markdown](rendering.md#AnswersInMarkdown) | Function | **held** |
 | [Common rendering](rendering.md#Common) | Function | **held** |
@@ -240,7 +240,7 @@
 | [Its code verified](sdlc.md#CodeVerified) | Obligation |  |
 | [Its decisions applied](sdlc.md#DecisionsApplied) | Obligation |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
-| [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
+| [The next version](sdlc.md#NextVersion) | Shipment | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
@@ -248,7 +248,7 @@
 | [Its requirements held](sdlc.md#RequirementsServed) | Obligation |  |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [What it states, published](sdlc.md#StatementsPublished) | Obligation |  |
-| [The renderers of documents](sdlc.md#TheLibrary) | Artefact | **unknown** |
+| [The renderers of documents](sdlc.md#TheLibrary) | Artefact | **held** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Browser](taken.md#Browser) | Environment |  |
 | [commands](taken.md#commandsLibrary) | Package |  |
@@ -272,10 +272,3 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `branch-untested` | 10 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: current (src/code/rendering/explorer.ts:107, never the way not written), n.history (src/code/rendering/explorer.ts:122, never the way at line 122), heads.get(first) (src/code/rendering/explorer.ts:172, never the way not written), n.open (src/code/rendering/explorer.ts:241, never the way at line 241), places.get(k) (src/code/rendering/explorer.ts:250, never the way at line 250), place(p).y - place(q).y (src/code/rendering/explorer.ts:255, never the way at line 255), e.active (src/code/rendering/explorer.ts:303, never the way at line 303), x.all.has(layer) (src/code/rendering/explorer.ts:333, never the way at line 333), rest > zero (src/code/rendering/explorer.ts:335, never the way at line 335), rest > zero (src/code/rendering/explorer.ts:343, never the way at line 344) | [Explorer of a graph](browser.md#ExplorerFigures) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: r.errors.length (src/code/page/page.ts:84, never the way at line 84), missing.length (src/code/page/page.ts:98, never the way at line 98) | [Page](page.md#Page) | to be assigned |  |
-| warning | `branch-untested` | 9 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: key (src/code/rendering/common.ts:39, never the way at line 39), i.t (src/code/rendering/common.ts:83, never the way not written), p (src/code/rendering/common.ts:118, never the way at line 118), r.arbiter (src/code/rendering/common.ts:122, never the way at line 122), r.applied.length === r.claimants.length (src/code/rendering/common.ts:127, never the way at line 129), r.because.length (src/code/rendering/common.ts:131, never the way at line 131), !map.has(b.ref) (src/code/rendering/common.ts:171, never the way not written), !map.has(ch.ref) (src/code/rendering/common.ts:173, never the way not written), identifier(ref) (src/code/rendering/common.ts:180, never the way at line 180) | [Common rendering](rendering.md#Common) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: x.detail !== undefined (src/code/rendering/markdown.ts:77, never the way at line 77) | [Markdown writer](rendering.md#MarkdownSyntax) | to be assigned |  |
-| warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: members.length (src/code/rendering/mermaid.ts:59, never the way not written), role === EdgeRole.winner \|\| role === EdgeRole.support (src/code/rendering/mermaid.ts:70, never the way at line 70), key !== undefined (src/code/rendering/mermaid.ts:88, never the way not written) | [Mermaid diagrams](rendering.md#MermaidDiagrams) | to be assigned |  |
-| warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: loc.file (src/code/rendering/document.ts:37, never the way at line 37), i.t (src/code/rendering/document.ts:42, never the way not written), b.type (src/code/rendering/document.ts:72, never the way at line 103) | [The renderer](rendering.md#Rendering) | to be assigned |  |
-| warning | `branch-untested` | 4 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: current (src/code/rendering/svg-figures.ts:87, never the way not written), (groupIndex.get(a.module) ?? zero) - (groupIndex.get(b.module) ?? zero) (src/code/rendering/svg-figures.ts:102, never the way not written), neighbours.get(n.ref) (src/code/rendering/svg-figures.ts:115, never the way at line 115), e.role === EdgeRole.contested (src/code/rendering/svg-figures.ts:136, never the way at line 136) | [Figures in SVG](rendering.md#SvgFigures) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: e.to === ref (src/code/rendering/text-figures.ts:81, never the way at line 81), e.active (src/code/rendering/text-figures.ts:82, never the way at line 82) | [Figures as text](rendering.md#TextFigures) | to be assigned |  |

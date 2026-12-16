@@ -15,14 +15,14 @@
 The writers of the files that run a shipment elsewhere (GitHub Actions), at the version the project uses, by its path in Trame's repository: the workflow that checks each pull request is written from the graph.
 
 - Name: `ci`
-- Version: `0.14.0`
+- Version: `0.15.0`
 - Installed: Not installed in the project: its lockfile lists no ci
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../../ci/releases/0.14.0`
+- Its path: `../../ci/releases/0.15.0`
 
 - Owner: trame
 - Serves: [Who acts is declared once](product.md#DeclaredOnce)
@@ -36,14 +36,14 @@ The writers of the files that run a shipment elsewhere (GitHub Actions), at the 
 The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment library, which left std at 0.35.0 (P4), at the version the project uses.
 
 - Name: `judgment`
-- Version: `0.7.0`
+- Version: `0.8.0`
 - Installed: Not installed in the project: its lockfile lists no judgment
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../judgment/releases/0.7.0`
+- Its path: `../judgment/releases/0.8.0`
 
 - Owner: trame
 - Serves: [Who acts is declared once](product.md#DeclaredOnce)
@@ -57,14 +57,14 @@ The families of obligations the project's versions are judged by, its rules and 
 The language the people are declared in, at the generation the library pins: reached by its path in Trame's repository.
 
 - Name: `trame`
-- Version: `170`
+- Version: `171`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
 - Where it comes from: `path`
-- Its path: `../../generations/g170`
+- Its path: `../../generations/g171`
 
 - Owner: trame
 - Serves: [Who acts is declared once](product.md#DeclaredOnce)

@@ -2224,10 +2224,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.14.0
+- Version: 0.15.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ci/releases/0.14.0
+- Its path: ci/releases/0.15.0
 - Serves: A single source of truth
 
 ### Grammar of CSS
@@ -2246,10 +2246,10 @@ Package · `DocumentRenderers`
 
 - Owner: trame
 - Name: documents
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/documents/releases/0.8.0
+- Its path: libs/documents/releases/0.9.0
 - Serves: A single source of truth
 
 ### esbuild
@@ -2268,10 +2268,10 @@ Package · `GenericCommands`
 
 - Owner: trame
 - Name: commands
-- Version: 0.9.0
+- Version: 0.10.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/commands/releases/0.9.0
+- Its path: libs/commands/releases/0.10.0
 - Serves: A single source of truth
 
 ### Grammar of HCL
@@ -2300,10 +2300,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/judgment/releases/0.7.0
+- Its path: libs/judgment/releases/0.8.0
 - Serves: A single source of truth
 
 ### The questions of the machine
@@ -2312,10 +2312,10 @@ Package · `Machine`
 
 - Owner: trame
 - Name: machine
-- Version: 0.1.1
+- Version: 0.2.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/machine/releases/0.1.1
+- Its path: libs/machine/releases/0.2.0
 - Serves: A single source of truth
 
 ### Types of Node.js
@@ -2336,10 +2336,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.1.0
+- Version: 0.2.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/team/releases/0.1.0
+- Its path: libs/team/releases/0.2.0
 - Serves: A single source of truth
 
 ### The signatures
@@ -2348,10 +2348,10 @@ Package · `SignaturesLibrary`
 
 - Owner: trame
 - Name: signatures
-- Version: 0.2.0
+- Version: 0.3.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/signatures/releases/0.2.0
+- Its path: libs/signatures/releases/0.3.0
 - Serves: A single source of truth
 
 ### The standard library
@@ -2360,10 +2360,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.49.0
+- Version: 0.51.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.49.0
+- Its path: std/releases/0.51.0
 - Serves: A single source of truth
 
 ### tsx
@@ -2544,15 +2544,7 @@ Architecture decision · `OriginsChosen` · **held**
 - Consequences: Each strategy answers for its origin (a word of std's PackageOrigins) as an add-on of the extension point OriginSources; a choice takes them all (EachOriginItsSource, pattern Plugin), and PackagesByOrigin asks the one whose origin a reference names. npm will be one more add-on, chosen the same way (since g155).
 - Rejected: Strategies named by the dispatch, the dispatch chose them where no choice of the graph sees it; One port per origin, every user of the packages would have to know the origins
 - Serves: A technology is changed in one node
-- Applied by: The sources of each origin, Each origin its source, Packages by their origin
-
-### The sources of each origin
-
-Port · `OriginSources`
-
-- Owner: trame
-- Declared effects: { origin: , place: read, write, publish: read, write, versions: read }
-- Extension point: true
+- Applied by: Each origin its source, Packages by their origin
 
 ### One place for every engine
 
@@ -2617,14 +2609,14 @@ Implementation · `CheckedByTypeScriptSix`
 
 ### System files, for reading
 
-Implementation · `DiskReading` · **held**
+Implementation · `DiskReading` · **unknown**
 
 - Owner: trame
 - Implements: File reading
 
 ### Trees on disk
 
-Implementation · `DiskTrees` · **held**
+Implementation · `DiskTrees` · **unknown**
 
 - Owner: trame
 - Parameters: { diff: std/text.UnifiedDiff, node: std/system.NodeCli, events: std/system.NodeEvents }
@@ -2632,7 +2624,7 @@ Implementation · `DiskTrees` · **held**
 
 ### System files, for writing
 
-Implementation · `DiskWriting` · **held**
+Implementation · `DiskWriting` · **unknown**
 
 - Owner: trame
 - Implements: File writing
@@ -2660,7 +2652,6 @@ Implementation · `LocalPaths` · **held**
 
 - Owner: trame
 - Parameters: { trees: architecture.FileTrees, writing: architecture.FileWriting, reading: architecture.FileReading, paths: architecture.Paths, specifiers: std/system.NodeModuleSpecifiers, sequences: std/algebra.Sequences, origins: std/tooling.PackageOrigins }
-- Implements: The sources of each origin
 - Depends on: File trees, File writing, File reading, Paths
 
 ### Packages from the local registry
@@ -2669,7 +2660,6 @@ Implementation · `LocalRegistry` · **held**
 
 - Owner: trame
 - Parameters: { trees: architecture.FileTrees, writing: architecture.FileWriting, reading: architecture.FileReading, paths: architecture.Paths, place: platform.LocalRegistryPlace, npm: std/system.NpmManifest, layout: conventions.Layout, origins: std/tooling.PackageOrigins }
-- Implements: The sources of each origin
 - Depends on: File trees, File writing, File reading, Paths, Where the local registry is, Project layout
 
 ### Files in memory, over the disk
@@ -2706,7 +2696,7 @@ Implementation · `NodePaths` · **held**
 
 ### Node process
 
-Implementation · `NodeProcess` · **held**
+Implementation · `NodeProcess` · **unknown**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, node: std/system.NodeCli, runner: platform.TypeScriptRunner, variables: conventions.TrameEnvironment, exit: std/system.ExitStatus, values: std/algebra.ValueTypes }
@@ -2715,7 +2705,7 @@ Implementation · `NodeProcess` · **held**
 
 ### Node programs
 
-Implementation · `NodePrograms` · **held**
+Implementation · `NodePrograms` · **unknown**
 
 - Owner: trame
 - Parameters: { node: std/system.NodeCli, runner: platform.TypeScriptRunner, events: std/system.NodeEvents }
@@ -2724,7 +2714,7 @@ Implementation · `NodePrograms` · **held**
 
 ### Node terminal
 
-Implementation · `NodeTerminal` · **held**
+Implementation · `NodeTerminal` · **unknown**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, exitStatus: std/system.ExitStatus, events: std/system.NodeEvents, posix: std/system.Posix, messages: messages.PlatformMessages }
@@ -2742,7 +2732,7 @@ Implementation · `NoInstallsInTest` · **held**
 
 ### npm installs
 
-Implementation · `NpmInstall` · **held**
+Implementation · `NpmInstall` · **unknown**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, node: std/system.NodeCli, events: std/system.NodeEvents, exitStatus: std/system.ExitStatus }
@@ -2750,7 +2740,7 @@ Implementation · `NpmInstall` · **held**
 
 ### npm's reports
 
-Implementation · `NpmReports` · **held**
+Implementation · `NpmReports` · **unknown**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, values: std/algebra.ValueTypes, counts: std/algebra.Counts, punctuation: documents/language.Punctuation }
@@ -2761,8 +2751,7 @@ Implementation · `NpmReports` · **held**
 Implementation · `PackagesByOrigin` · **held**
 
 - Owner: trame
-- Parameters: { sources: platform.OriginSources, origins: std/tooling.PackageOrigins }
-- Depends on: The sources of each origin
+- Parameters: { sources: std/tooling.OriginSources, origins: std/tooling.PackageOrigins }
 
 ### Readings kept on disk
 
@@ -2797,7 +2786,7 @@ Implementation · `RunsInTheProcess` · **held**
 
 ### Runs kept on disk
 
-Implementation · `RunsOnDisk` · **held**
+Implementation · `RunsOnDisk` · **unknown**
 
 - Owner: trame
 - Parameters: { layout: conventions.Layout, files: platform.EngineFiles, partition: engine.EngineFingerprint, scope: engine.KeptRunsScope, encodings: std/system.NodeEncodings }
@@ -2806,7 +2795,7 @@ Implementation · `RunsOnDisk` · **held**
 
 ### System clock
 
-Implementation · `SystemClock` · **held**
+Implementation · `SystemClock` · **unknown**
 
 - Owner: trame
 - Parameters: { iso: std/measures.Iso8601, environment: conventions.TrameEnvironment, sequences: std/algebra.Sequences }
@@ -2938,7 +2927,7 @@ Technical choice · `MeasuredByV8` · **held**
 
 ### On a machine, Node.js reads, writes and runs
 
-Technical choice · `NodeMachine` · **held**
+Technical choice · `NodeMachine` · **unknown**
 
 - Decided by: trame
 - Context: What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.
@@ -3010,7 +2999,7 @@ Technical choice · `RunsKeptInTheProcess` · **held**
 
 ### On a machine, runs are kept on disk
 
-Technical choice · `RunsKeptOnDisk` · **held**
+Technical choice · `RunsKeptOnDisk` · **unknown**
 
 - Decided by: trame
 - Context: The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.
@@ -3392,7 +3381,7 @@ Architecture decision · `RulesCasesMeasured` · **held**
 
 ### A run is kept while what it reads is as it was
 
-Architecture decision · `RunsKept` · **held**
+Architecture decision · `RunsKept` · **unknown**
 
 - Decided by: trame
 - Context: A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).
@@ -3425,7 +3414,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **held**
+Architecture decision · `ShippedThroughTheGraph` · **unknown**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -4722,6 +4711,20 @@ Release · `G170`
 - Language archived: 443311eb9298582d
 - Releases: Trame on the command line
 - Assembled by: Generation 169
+
+### Generation 171
+
+Release · `G171`
+
+- Released by: trame
+- Version: g171
+- Released on: 2026-12-16
+- What changes: A version names the modules it leaves out, and trame release freezes only what it carries; the sources of each origin are std's (0.50.0)
+- Fingerprint: 3673527746d0f5fc
+- Language: shared
+- Language archived: 1ea4bccc8169eba4
+- Releases: Trame on the command line
+- Assembled by: Generation 170
 
 ### Generation 18
 
@@ -6724,7 +6727,7 @@ Role · `Maintainers`
 
 ### The candidate engine
 
-Artefact · `EngineCandidate` · **held**
+Artefact · `EngineCandidate` · **unknown**
 
 - Owner: trame
 - Path: out/local/trame-cli.ts
@@ -6740,7 +6743,7 @@ Artefact · `GraphPage` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -6757,7 +6760,7 @@ Artefact · `SiteFiles` · **unknown**
 
 ### The site's workflow
 
-Artefact · `SiteWorkflow` · **held**
+Artefact · `SiteWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-site.yml
@@ -6776,7 +6779,7 @@ Artefact · `TheEngine` · **unknown**
 
 ### The candidate plays the laws
 
-Check · `CandidateKeepsTheLaws` · **held**
+Check · `CandidateKeepsTheLaws` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -6785,7 +6788,7 @@ Check · `CandidateKeepsTheLaws` · **held**
 
 ### The candidate runs on the machine
 
-Check · `CandidateRunsOnTheMachine` · **held**
+Check · `CandidateRunsOnTheMachine` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -6853,7 +6856,7 @@ Shipment · `IntoMain` · **unknown**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **held**
+Shipment · `NextGeneration` · **unknown**
 
 - Owner: trame
 - Target: generation
@@ -6876,7 +6879,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository

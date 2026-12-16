@@ -69,3 +69,19 @@ The cost scrypt hashes with is decided (ScryptCost, OWASP's minimum), and a scen
 
 - Released by: trame
 - Serves: [Callers known](product.md#CallersKnown)
+
+<a id="R0_5_0"></a>
+
+### Version 0.5.0
+
+`R0_5_0` · `src/releases.ts:64`
+
+Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
+
+- Version: `0.5.0`
+- Released on: 16 December 2026
+- Fingerprint: `d8d6899d7cec6b41`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Callers known](product.md#CallersKnown)

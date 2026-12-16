@@ -814,10 +814,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.14.0",
+        "version": "0.15.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.14.0"
+        "at": "../../ci/releases/0.15.0"
       },
       "diagnostics": []
     },
@@ -829,10 +829,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "data",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "joins": "library",
         "from": "path",
-        "at": "../data/releases/0.8.0"
+        "at": "../data/releases/0.9.0"
       },
       "diagnostics": []
     },
@@ -844,10 +844,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
         "from": "path",
-        "at": "../judgment/releases/0.7.0"
+        "at": "../judgment/releases/0.8.0"
       },
       "diagnostics": []
     },
@@ -859,9 +859,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "170",
+        "version": "171",
         "joins": "language",
-        "at": "../../generations/g170"
+        "at": "../../generations/g171"
       },
       "diagnostics": []
     },
@@ -873,10 +873,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "joins": "library",
         "from": "path",
-        "at": "../team/releases/0.1.0"
+        "at": "../team/releases/0.2.0"
       },
       "diagnostics": []
     },
@@ -888,10 +888,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.49.0",
+        "version": "0.51.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.49.0"
+        "at": "../../std/releases/0.51.0"
       },
       "diagnostics": []
     },
@@ -1322,6 +1322,21 @@
         "date": "2026-12-12",
         "what": "The cost scrypt hashes with is decided (ScryptCost, OWASP's minimum), and a scenario may decide a lighter one for itself",
         "fingerprint": "64bb5188f2c4705a",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_5_0",
+      "kind": "release",
+      "title": "Version 0.5.0",
+      "source": "src/releases.ts:64",
+      "fields": {
+        "owner": "trame",
+        "version": "0.5.0",
+        "date": "2026-12-16",
+        "what": "Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes",
+        "fingerprint": "d8d6899d7cec6b41",
         "language": "shared"
       },
       "diagnostics": []
@@ -2586,7 +2601,7 @@
       "id": "sdlc.DecisionsApplied",
       "kind": "obligation",
       "title": "Its decisions applied",
-      "source": "src/sdlc.ts:46",
+      "source": "src/sdlc.ts:47",
       "fields": {
         "owner": "trame"
       },
@@ -2596,7 +2611,7 @@
       "id": "sdlc.FunctionsVerified",
       "kind": "obligation",
       "title": "Its functions verified",
-      "source": "src/sdlc.ts:32",
+      "source": "src/sdlc.ts:33",
       "fields": {
         "owner": "trame",
         "params": {
@@ -2612,7 +2627,7 @@
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
-      "source": "src/sdlc.ts:108",
+      "source": "src/sdlc.ts:109",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2629,8 +2644,8 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "source": "src/sdlc.ts:76",
-      "status": "unknown",
+      "source": "src/sdlc.ts:77",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -2670,16 +2685,6 @@
           {
             "node": "scenarios.EachAlgorithmPlayed",
             "via": "scenarios.DenyUnlessPermitPlayed",
-            "obligation": "sdlc.DecisionsApplied"
-          },
-          {
-            "node": "sdlc.MergedByPeopleWhenTheyDecided",
-            "via": "sdlc.OurWayOfMerging",
-            "obligation": "sdlc.DecisionsApplied"
-          },
-          {
-            "node": "taken.TakenFromTheLibraries",
-            "via": "taken.CommandsTaken",
             "obligation": "sdlc.DecisionsApplied"
           },
           {
@@ -2786,12 +2791,6 @@
           "combining.Xacml",
           "identification.BearerToken",
           "identification.Identification",
-          "packages.ContinuousIntegration",
-          "packages.Data",
-          "packages.Judgment",
-          "packages.Language",
-          "packages.People",
-          "packages.StandardLibrary",
           "product.CallersKnown",
           "provider.ByProvider",
           "provider.JsonWebTokens",
@@ -2856,38 +2855,17 @@
           "scenarios.ScenarioSettings",
           "scenarios.SignaturesForReal",
           "scenarios.Test",
-          "sdlc.DecisionsApplied",
-          "sdlc.FunctionsVerified",
-          "sdlc.MergedByPeopleWhenTheyDecided",
-          "sdlc.NextVersion",
-          "sdlc.OurWayOfMerging",
-          "sdlc.PackagesSafe",
-          "sdlc.PullRequestsOnGitHub",
-          "sdlc.PullRequestWorkflow",
-          "sdlc.RequirementsServed",
-          "sdlc.RunnersWritten",
-          "sdlc.StatementsPublished",
-          "sdlc.VersionMode",
-          "taken.Browser",
-          "taken.commandsLibrary",
-          "taken.CommandsTaken",
-          "taken.documentsLibrary",
-          "taken.Local",
-          "taken.PageTaken",
-          "taken.TakenFromTheLibraries",
           "words.AccessWords",
           "words.WordsLanguage"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The library of access is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
       "kind": "binding",
       "title": "Merged once it holds, unless people decided",
-      "source": "src/sdlc.ts:102",
+      "source": "src/sdlc.ts:103",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -2898,7 +2876,7 @@
       "id": "sdlc.PackagesSafe",
       "kind": "obligation",
       "title": "Its packages safe",
-      "source": "src/sdlc.ts:52",
+      "source": "src/sdlc.ts:53",
       "fields": {
         "owner": "trame"
       },
@@ -2908,7 +2886,7 @@
       "id": "sdlc.PullRequestsOnGitHub",
       "kind": "decision",
       "title": "How a pull request is checked on GitHub",
-      "source": "src/sdlc.ts:84",
+      "source": "src/sdlc.ts:85",
       "fields": {
         "owner": "trame",
         "value": {
@@ -2939,7 +2917,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:126",
+      "source": "src/sdlc.ts:127",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2956,7 +2934,7 @@
       "id": "sdlc.RequirementsServed",
       "kind": "obligation",
       "title": "Its requirements held",
-      "source": "src/sdlc.ts:40",
+      "source": "src/sdlc.ts:41",
       "fields": {
         "owner": "trame"
       },
@@ -2966,7 +2944,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:140",
+      "source": "src/sdlc.ts:141",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2986,7 +2964,7 @@
       "id": "sdlc.StatementsPublished",
       "kind": "obligation",
       "title": "What it states, published",
-      "source": "src/sdlc.ts:60",
+      "source": "src/sdlc.ts:61",
       "fields": {
         "owner": "trame",
         "params": {
@@ -3021,26 +2999,30 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The library of access",
-      "source": "src/sdlc.ts:26",
-      "status": "unknown",
+      "source": "src/sdlc.ts:27",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
-        "version": true
+        "version": true,
+        "leaves": [
+          "packages",
+          "releases",
+          "sdlc",
+          "taken"
+        ]
       },
       "result": {
         "path": "src",
-        "code": "586872cc"
+        "code": "e92c5fc3"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
       "kind": "policy",
       "title": "How a version is made",
-      "source": "src/sdlc.ts:69",
+      "source": "src/sdlc.ts:70",
       "fields": {
         "owner": "trame"
       },
@@ -3064,9 +3046,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.9.0",
+        "version": "0.10.0",
         "joins": "library",
-        "at": "../commands/releases/0.9.0"
+        "at": "../commands/releases/0.10.0"
       },
       "diagnostics": []
     },
@@ -3090,9 +3072,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "joins": "library",
-        "at": "../documents/releases/0.8.0"
+        "at": "../documents/releases/0.9.0"
       },
       "diagnostics": []
     },
@@ -3817,6 +3799,11 @@
     },
     {
       "from": "releases.R0_4_0",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_5_0",
       "to": "product.CallersKnown",
       "kind": "serves"
     },

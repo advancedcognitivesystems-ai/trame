@@ -101,14 +101,31 @@ const body = (deps: Deps): Handler => async (req) => {
   // The shipment of a version, when the library declares one: it must hold before anything is frozen.
   const shipsVersion = ctx.comp.all(KindName.shipment).nodes()
     .find((s) => ctx.comp.from(s).out(ShipmentEdge.ships).nodes().some((a) => a.field(ArtifactField.version) === true))
+  // What the version leaves out (since g171): the modules that make its versions, which a project that imports it never
+  // reads. Refused before anything is shipped while a module it carries imports one of them.
+  const graphDriver = deps.drivers.graphDriver()
+  const sourceDir = join(home, layout.sources)
+  const versionOf = shipsVersion ? ctx.comp.from(shipsVersion).out(ShipmentEdge.ships).nodes().find((a) => a.field(ArtifactField.version) === true) : undefined
+  const leaves = versionOf?.field(ArtifactField.leaves)
+  const left = (Array.isArray(leaves) ? (leaves as readonly string[]) : []).map((m) => join(sourceDir, m))
+  const stem = (path: string) => graphDriver.extensions.reduce((p, e) => join(dirname(p), basename(p, e)), path)
+  const sourceFiles = trees.files(sourceDir).filter((x) => graphDriver.extensions.some((e) => x.endsWith(e)))
+  const carried = sourceFiles.filter((f) => !left.includes(stem(join(sourceDir, f))))
+  const reaching = carried.flatMap((f) => (graphDriver.read?.({ key: join(sourceDir, f), file: join(sourceDir, f) }).imports ?? [])
+    .map((i) => i.module)
+    .filter((m) => (m.startsWith(specifiers.current) || m.startsWith(specifiers.parent)) && left.includes(stem(resolve(dirname(join(sourceDir, f)), m))))
+    .map((m) => messages.releaseCarriesLeft(f, m)))
+  if (deps.counts.any(reaching)) return refuse(o, reaching)
+
   if (shipsVersion) {
     if (o.by === undefined) return refuse(o, [messages.releaseShipsFirst(shipsVersion.title)])
     const shipped = await deps.ship({ params: { command: deps.line.ship }, body: { args: [shipsVersion.id, deps.line.by, o.by] } })
     if (shipped.status !== deps.exitStatus.success) return refuse(o, [messages.releaseKept(version, shipsVersion.title)])
   }
 
-  // Its graph and its code, as they are; its documents, written at this version.
-  trees.copy(join(home, layout.sources), join(dest, layout.sources))
+  // Its graph and its code, as they are, but the modules it leaves; its documents, written at this version.
+  trees.copy(sourceDir, join(dest, layout.sources))
+  for (const f of sourceFiles.filter((x) => !carried.includes(x))) trees.remove(join(dest, layout.sources, f))
   const docs = views(o, ctx.comp).filter((d) => d.file)
   const rendering = renderingContext(docs, ctx)
   mkdirSync(join(dest, layout.documents), { recursive: true })
@@ -119,7 +136,6 @@ const body = (deps: Deps): Handler => async (req) => {
     const path = relative(from, to).split(deps.paths.sep).join(specifiers.separator)
     return path.startsWith(specifiers.parent) ? path : specifiers.current + path
   }
-  const graphDriver = deps.drivers.graphDriver()
   for (const f of trees.files(join(dest, layout.sources)).filter((x) => graphDriver.extensions.some((e) => x.endsWith(e)))) {
     const original = join(home, layout.sources, f)
     const copy = join(dest, layout.sources, f)

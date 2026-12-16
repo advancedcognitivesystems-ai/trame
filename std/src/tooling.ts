@@ -563,10 +563,27 @@ export const PackageSources = port<PackageSource>({
   declaredEffects: { place: ["read", "write"], publish: ["read", "write"], versions: ["read"] },
 })
 
+/** A source of the packages of one origin: the word of PackageOrigins it answers for, and how it reaches them. */
+export interface SourceOfAnOrigin extends PackageSource {
+  readonly origin: string
+}
+
+/**
+ * The sources of each origin
+ * Where a package comes from, origin by origin: each strategy answers for one word of PackageOrigins (by its path, from
+ * a registry), and every one a choice makes is asked by the origin a reference names. Declared in Trame's graph until
+ * std 0.50.0, beside the port it answers for since, so that a library offers the source of an origin (npm's).
+ */
+export const OriginSources = extensionPoint<SourceOfAnOrigin>({
+  owner: "trame",
+  declaredEffects: { origin: [], place: ["read", "write"], publish: ["read", "write"], versions: ["read"] },
+})
+
 /**
  * Where a package comes from
  * The origins a reference to a package names: by its path (a directory on the machine, the package as it is or a
- * version it froze), from a registry (a version published). npm will be one more.
+ * version it froze), from the registry of the machine (a version published there), from npm's (a version the shipment
+ * that releases it published there, since std 0.50.0).
  */
 export const PackageOrigins = vocabulary({
   owner: "trame",
@@ -574,6 +591,7 @@ export const PackageOrigins = vocabulary({
   words: {
     path: "Reached where it is on the machine, by its path",
     registry: "Installed at its version from a registry where it was published",
+    npm: "Installed at its version from npm's registry, where the shipment that releases it published it",
   },
 })
 

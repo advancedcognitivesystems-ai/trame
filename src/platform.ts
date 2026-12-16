@@ -6,13 +6,12 @@ import { decision } from "../kinds/decision"
 import { implementation } from "../kinds/implementation"
 import { fn } from "../kinds/function"
 import { binding } from "../kinds/binding"
-import { extensionPoint } from "../kinds/port"
 import { adr } from "../kinds/adr"
 import { Prelude, FileReading, FileWriting, Paths, ModuleLoader, TypeScriptCompiler, TypeChecking, SyntaxTrees, Hashing, KeptResults, Process, Terminal, Clock, Bundler, CommandLine, WriteLog, TerminalLog, ProcessLog, Programs, FileTrees, PackageReports, PackageInstalls, Local, Test, Browser, RunStore, ReadingStore, AmendmentPlace, CodeCoverage } from "./architecture"
 import { TypeScriptSyntax, DocBlock, ExportDeclaration, ConstDeclaration, Call, ObjectLiteral, Property, StringLiteral, InlineArray, NamedImport } from "#std/typescript"
 import { EngineFingerprint, KeptRunsScope, ProjectRuns, Positions } from "./engine"
 import { PageLoading } from "#std/platform"
-import { PackageSources, PackageOrigins, type PackageSource } from "#std/tooling"
+import { PackageSources, PackageOrigins, OriginSources } from "#std/tooling"
 import { Http } from "#std/web"
 import { TsxPackage, TypeScriptPackage, TypeScriptSevenPackage, NodeTypes, WebTreeSitterPackage, TypeScriptGrammar, HtmlGrammar, CssGrammar, BashGrammar, YamlGrammar, EsbuildPackage, NpmLockfile } from "./packages"
 import { ExitStatus, NodeArguments, NodeCli, NodeEvents, Posix, NpmCli, NodeModuleSpecifiers, NodeEncodings, NpmManifest } from "#std/system"
@@ -635,22 +634,6 @@ export const InPlaceSources = implementation({
     values: ValueTypes, texts: Texts, counts: Counts,
   },
   body: code.file("./code/platform/in-place-sources.ts"),
-})
-
-/** A source of the packages of one origin: the word of PackageOrigins it answers for, and how it reaches them. */
-export interface SourceOfAnOrigin extends PackageSource {
-  readonly origin: string
-}
-
-/**
- * The sources of each origin
- * Where a package comes from, origin by origin: each strategy answers for one word of PackageOrigins (by its path, from
- * the registry), and every one a choice makes is asked by the origin a reference names (since g155: reached through
- * this point, no longer by name).
- */
-export const OriginSources = extensionPoint<SourceOfAnOrigin>({
-  owner: "trame",
-  declaredEffects: { origin: [], place: ["read", "write"], publish: ["read", "write"], versions: ["read"] },
 })
 
 /**

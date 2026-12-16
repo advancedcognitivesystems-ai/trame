@@ -5,7 +5,7 @@
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | ghalaax | 0 | 0 | 0 | 3 |
-| trame | 0 | 0 | 2 | 26 |
+| trame | 0 | 0 | 0 | 27 |
 
 <a id="ghalaax"></a>
 
@@ -25,10 +25,7 @@ Nothing to decide or watch.
 
 ## trame
 
-| Severity | Code | What | Where | Owner | Consequence |
-|---|---|---|---|---|---|
-| warning | `shipment-awaits` | To ship: The library of geometry is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of geometry](sdlc.md#TheLibrary) | trame |  |
+Nothing to decide or watch.
 
 ### Owns
 
@@ -43,11 +40,12 @@ Nothing to decide or watch.
 | [The standard library](packages.md#StandardLibrary) | Package |  |
 | [Geometry written once](product.md#GeometryWrittenOnce) | Goal |  |
 | [Version 0.3.0](releases.md#R0_3_0) | Release |  |
+| [Version 0.4.0](releases.md#R0_4_0) | Release |  |
 | [Its decisions applied](sdlc.md#DecisionsApplied) | Obligation |  |
-| [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
+| [The next version](sdlc.md#NextVersion) | Shipment | **held** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [What it states, published](sdlc.md#StatementsPublished) | Obligation |  |
-| [The library of geometry](sdlc.md#TheLibrary) | Artefact | **unknown** |
+| [The library of geometry](sdlc.md#TheLibrary) | Artefact | **held** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Browser](taken.md#Browser) | Environment |  |
 | [commands](taken.md#commandsLibrary) | Package |  |

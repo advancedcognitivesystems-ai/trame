@@ -34,7 +34,7 @@ Consequences: The project takes each composition whole in its environments; what
 A library the project builds on, at the version the language's home uses, from the registry of this machine.
 
 - Name: `commands`
-- Version: `0.9.0`
+- Version: `0.10.0`
 - Installed: Not installed in the project: its lockfile lists no commands
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
@@ -54,7 +54,7 @@ A library the project builds on, at the version the language's home uses, from t
 A library the project builds on, at the version the language's home uses, from the registry of this machine.
 
 - Name: `documents`
-- Version: `0.8.0`
+- Version: `0.9.0`
 - Installed: Not installed in the project: its lockfile lists no documents
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry

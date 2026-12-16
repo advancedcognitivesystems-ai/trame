@@ -461,10 +461,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../libs/judgment/releases/0.7.0
+- Its path: ../libs/judgment/releases/0.8.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### Trame
@@ -473,10 +473,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 170
+- Version: 171
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g170
+- Its path: ../generations/g171
 - Serves: A shipment runs elsewhere as it runs here
 
 ### The people of the repository
@@ -485,10 +485,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.1.0
+- Version: 0.2.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../libs/team/releases/0.1.0
+- Its path: ../libs/team/releases/0.2.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ## Continuous integration · Product
@@ -576,6 +576,18 @@ Release · `R0_14_0`
 - Released on: 2026-12-12
 - What changes: Writers' examples that take each way: a site at each tag, packages restored, a pull request nobody reviews, three stages; the stage before each found by its place
 - Fingerprint: 0aa9b25a2ce5cb45
+- Language: shared
+- Serves: Each place is a writer, A shipment runs elsewhere as it runs here
+
+### Version 0.15.0
+
+Release · `R0_15_0`
+
+- Released by: trame
+- Version: 0.15.0
+- Released on: 2026-12-16
+- What changes: Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
+- Fingerprint: 5ad0434f8cac7525
 - Language: shared
 - Serves: Each place is a writer, A shipment runs elsewhere as it runs here
 
@@ -716,15 +728,16 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The library of writers
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
 - A version of the project: true
+- Leaves out the modules: packages, releases, sdlc, taken
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -811,9 +824,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.9.0
+- Version: 0.10.0
 - How it joins the graph: library
-- Its path: ../libs/commands/releases/0.9.0
+- Its path: ../libs/commands/releases/0.10.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### documents
@@ -822,9 +835,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
-- Its path: ../libs/documents/releases/0.8.0
+- Its path: ../libs/documents/releases/0.9.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### std
@@ -833,9 +846,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.49.0
+- Version: 0.51.0
 - How it joins the graph: library
-- Its path: ../std/releases/0.49.0
+- Its path: ../std/releases/0.51.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### What the libraries offer, taken: CommandsOnAMachine

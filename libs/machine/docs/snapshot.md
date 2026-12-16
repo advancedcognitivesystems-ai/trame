@@ -67,10 +67,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.14.0
+- Version: 0.15.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.14.0
+- Its path: ../../ci/releases/0.15.0
 - Serves: The machine is asked once
 
 ### The judgment
@@ -79,10 +79,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../judgment/releases/0.7.0
+- Its path: ../judgment/releases/0.8.0
 - Serves: The machine is asked once
 
 ### Trame
@@ -91,9 +91,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 170
+- Version: 171
 - How it joins the graph: language
-- Its path: ../../generations/g170
+- Its path: ../../generations/g171
 - Serves: The machine is asked once
 
 ### The people of the repository
@@ -102,10 +102,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.1.0
+- Version: 0.2.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../team/releases/0.1.0
+- Its path: ../team/releases/0.2.0
 - Serves: The machine is asked once
 
 ### std
@@ -114,9 +114,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.49.0
+- Version: 0.51.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.49.0
+- Its path: ../../std/releases/0.51.0
 - Serves: The machine is asked once
 
 ## Machine · Product
@@ -150,6 +150,18 @@ Release · `R0_1_1`
 - Released on: 2026-12-01
 - What changes: Its versions are judged by the judgment library's families (P4), on std 0.35.0
 - Fingerprint: 01bd214724f83a15
+- Language: shared
+- Serves: The machine is asked once
+
+### Version 0.2.0
+
+Release · `R0_2_0`
+
+- Released by: trame
+- Version: 0.2.0
+- Released on: 2026-12-16
+- What changes: Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
+- Fingerprint: 31d9e11ad94d2437
 - Language: shared
 - Serves: The machine is asked once
 
@@ -193,15 +205,16 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The questions of the machine
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
 - A version of the project: true
+- Leaves out the modules: packages, releases, sdlc, taken
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -256,9 +269,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.9.0
+- Version: 0.10.0
 - How it joins the graph: library
-- Its path: ../commands/releases/0.9.0
+- Its path: ../commands/releases/0.10.0
 - Serves: The machine is asked once
 
 ### documents
@@ -267,9 +280,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
-- Its path: ../documents/releases/0.8.0
+- Its path: ../documents/releases/0.9.0
 - Serves: The machine is asked once
 
 ### What the libraries offer, taken: CommandsOnAMachine

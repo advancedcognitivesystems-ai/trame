@@ -33,7 +33,6 @@ import { HtmlMarkup, CssStyleSheets, TypeScript } from "./languages"
 import { Counts, Sequences } from "./algebra"
 import { ExitStatus, Posix } from "./system"
 import { RepositoryApi, RepositoryKept, RepositoryInMemory, RepositoryCompared, EnvironmentCompared } from "./repository"
-import { AsTheLanguageSays } from "#judgment/hardening"
 import { TheCaller, CallerInMemory } from "./access"
 import type { EnvironmentSettings, EnvironmentState, RepositorySettings, RepositoryState } from "./repository"
 import { PullRequests } from "./repository"
@@ -89,19 +88,6 @@ export const ReadInTheEngine = binding({
   follows: [Adapter],
   serves: [RealizedOnce],
   context: "Reading a language is the engine's: the grammar and its reader are the engine's packages, which no library carries.",
-})
-
-/**
- * Judged as the language says
- * Where the library's build evaluates, it raises nothing: each problem as the language judges it.
- */
-export const LanguageJudgment = binding({
-  owner: "trame",
-  chooses: [AsTheLanguageSays],
-  environments: [Test],
-  follows: [Strategy],
-  serves: [RealizedOnce],
-  context: "The library raises nothing the language does not: its warnings are points to watch, as in any project that says nothing.",
 })
 
 /**
@@ -1131,7 +1117,7 @@ export const HowTheScenariosRun = adr({
     "Strict judgment for the library itself": "a library's warnings are often what its projects decide (a port nobody realizes here)",
   },
   serves: [RealizedOnce],
-  appliedBy: [InMemory, WaitingAsAPersonWould, ScenarioSettings, LanguageJudgment, ReadInTheEngine, FormatsOfTheScenarios, HistoryOfTheScenarios],
+  appliedBy: [InMemory, WaitingAsAPersonWould, ScenarioSettings, ReadInTheEngine, FormatsOfTheScenarios, HistoryOfTheScenarios],
 })
 
 /**

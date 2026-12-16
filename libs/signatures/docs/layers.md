@@ -33,19 +33,19 @@ flowchart TB
   end
   subgraph published["Signatures · Keys published"]
     n21["GitHub's signing keys<br/><small>Standard</small>"]:::neutral
-    n22["The library's keys command<br/><small>Technical choice</small>"]:::held
-    n23["Keys checked on a machine<br/><small>Technical choice</small>"]:::neutral
-    n24["Keys checked where their people publish them<br/><small>Architecture decision</small>"]:::held
-    n25["Keys<br/><small>Entry point</small>"]:::held
-    n26["What the keys command says<br/><small>Message catalog</small>"]:::neutral
-    n27["Where keys are published<br/><small>Port</small>"]:::neutral
-    n28["The library's commands<br/><small>Component</small>"]:::neutral
-    n29["Signing keys on GitHub<br/><small>Implementation</small>"]:::neutral
+    n22["Keys checked on a machine<br/><small>Technical choice</small>"]:::neutral
+    n23["Keys checked where their people publish them<br/><small>Architecture decision</small>"]:::held
+    n24["Keys<br/><small>Entry point</small>"]:::held
+    n25["What the keys command says<br/><small>Message catalog</small>"]:::neutral
+    n26["Where keys are published<br/><small>Port</small>"]:::neutral
+    n27["The library's commands<br/><small>Component</small>"]:::neutral
+    n28["Signing keys on GitHub<br/><small>Implementation</small>"]:::neutral
   end
   subgraph releases["Signatures · Releases"]
-    n30["Version 0.1.0<br/><small>Release</small>"]:::neutral
-    n31["Version 0.1.1<br/><small>Release</small>"]:::neutral
-    n32["Version 0.2.0<br/><small>Release</small>"]:::neutral
+    n29["Version 0.1.0<br/><small>Release</small>"]:::neutral
+    n30["Version 0.1.1<br/><small>Release</small>"]:::neutral
+    n31["Version 0.2.0<br/><small>Release</small>"]:::neutral
+    n32["Version 0.3.0<br/><small>Release</small>"]:::neutral
   end
   subgraph scenarios["Signatures · Scenarios"]
     n33["Every way checked<br/><small>Technical choice</small>"]:::held
@@ -66,7 +66,7 @@ flowchart TB
     n46["Its code verified<br/><small>Obligation</small>"]:::neutral
     n47["Its decisions applied<br/><small>Obligation</small>"]:::neutral
     n48["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n49["The next version<br/><small>Shipment</small>"]:::unknown
+    n49["The next version<br/><small>Shipment</small>"]:::held
     n50["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n51["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n52["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
@@ -74,7 +74,7 @@ flowchart TB
     n54["Its requirements held<br/><small>Obligation</small>"]:::neutral
     n55["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n56["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n57["The library of signatures<br/><small>Artefact</small>"]:::unknown
+    n57["The library of signatures<br/><small>Artefact</small>"]:::held
     n58["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph seals["Signatures · Seals"]
@@ -98,31 +98,32 @@ flowchart TB
   subgraph taken["Signatures · What it takes"]
     n75["Browser<br/><small>Environment</small>"]:::neutral
     n76["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n77["Local<br/><small>Environment</small>"]:::neutral
-    n78["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n79["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n77["The library's keys command<br/><small>Technical choice</small>"]:::held
+    n78["Local<br/><small>Environment</small>"]:::neutral
+    n79["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n80["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   end
   subgraph words["Signatures · Words"]
-    n80["The language of the library's words<br/><small>Decision</small>"]:::neutral
+    n81["The language of the library's words<br/><small>Decision</small>"]:::neutral
   end
-  n1 -->|Verifies| n25
+  n1 -->|Verifies| n24
   n1 -->|Verifies| n7
   n1 -->|Verifies| n10
   n1 -->|In| n45
-  n1 -->|Depends on| n25
+  n1 -->|Depends on| n24
   n1 -->|Depends on| n8
-  n1 -->|Depends on| n26
+  n1 -->|Depends on| n25
   n1 -->|Depends on| n2
-  n2 -->|Written in| n80
+  n2 -->|Written in| n81
   n3 -->|In| n45
   n3 -->|Serves| n18
-  n4 -->|Verifies| n25
+  n4 -->|Verifies| n24
   n4 -->|Verifies| n7
   n4 -->|Verifies| n10
   n4 -->|In| n45
-  n4 -->|Depends on| n25
+  n4 -->|Depends on| n24
   n4 -->|Depends on| n8
-  n4 -->|Depends on| n26
+  n4 -->|Depends on| n25
   n4 -->|Depends on| n2
   n5 -->|Chooses| n7
   n5 -->|In| n45
@@ -132,7 +133,7 @@ flowchart TB
   n6 -->|Applied by| n9
   n6 -->|Applied by| n5
   n7 -->|Serves| n18
-  n7 -->|Implements| n27
+  n7 -->|Implements| n26
   n7 -->|Implements| n8
   n9 -->|Chooses| n10
   n9 -->|In| n45
@@ -147,29 +148,27 @@ flowchart TB
   n16 -->|Serves| n20
   n17 -->|Serves| n20
   n21 -->|Serves| n18
-  n22 -->|Chooses| n25
-  n22 -->|Takes| n23
-  n22 -->|In| n77
+  n22 -->|Chooses| n24
   n22 -->|Serves| n18
-  n23 -->|Chooses| n25
   n23 -->|Serves| n18
+  n23 -->|Applied by| n26
+  n23 -->|Applied by| n28
+  n23 -->|Applied by| n24
+  n23 -->|Applied by| n22
   n24 -->|Serves| n18
-  n24 -->|Applied by| n27
-  n24 -->|Applied by| n29
-  n24 -->|Applied by| n25
-  n24 -->|Applied by| n23
-  n24 -->|Applied by| n22
-  n25 -->|Serves| n18
-  n25 -->|Part of| n28
-  n25 -->|Depends on| n27
-  n25 -->|Depends on| n26
-  n26 -->|Written in| n80
-  n26 -->|Depends on| n80
-  n29 -->|Implements| n27
-  n29 -->|Depends on| n21
-  n29 -->|Depends on| n73
+  n24 -->|Part of| n27
+  n24 -->|Depends on| n26
+  n24 -->|Depends on| n25
+  n25 -->|Written in| n81
+  n25 -->|Depends on| n81
+  n28 -->|Implements| n26
+  n28 -->|Depends on| n21
+  n28 -->|Depends on| n73
+  n29 -->|Serves| n19
+  n29 -->|Serves| n20
   n30 -->|Serves| n19
   n30 -->|Serves| n20
+  n31 -->|Serves| n18
   n31 -->|Serves| n19
   n31 -->|Serves| n20
   n32 -->|Serves| n18
@@ -198,7 +197,7 @@ flowchart TB
   n39 -->|Applied by| n33
   n39 -->|Applied by| n36
   n39 -->|Applied by| n35
-  n40 -->|Written in| n80
+  n40 -->|Written in| n81
   n41 -->|Chooses| n74
   n41 -->|Chooses| n59
   n41 -->|In| n45
@@ -228,7 +227,7 @@ flowchart TB
   n48 -->|Applied by| n50
   n49 -->|Ships| n57
   n49 -->|Follows the policy| n58
-  n50 -->|In| n77
+  n50 -->|In| n78
   n51 -->|Serves| n20
   n53 -->|Runs elsewhere| n49
   n53 -->|Its writer's settings| n52
@@ -277,11 +276,16 @@ flowchart TB
   n74 -->|Depends on| n73
   n74 -->|Depends on| n62
   n74 -->|Depends on| n69
-  n76 -->|In| n77
-  n78 -->|In| n75
-  n79 -->|Serves| n20
-  n79 -->|Applied by| n76
-  n79 -->|Applied by| n78
+  n76 -->|In| n78
+  n77 -->|Chooses| n24
+  n77 -->|Takes| n22
+  n77 -->|In| n78
+  n77 -->|Serves| n18
+  n79 -->|In| n75
+  n80 -->|Serves| n20
+  n80 -->|Applied by| n76
+  n80 -->|Applied by| n79
+  n80 -->|Applied by| n77
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

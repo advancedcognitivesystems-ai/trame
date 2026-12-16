@@ -95,23 +95,15 @@ The language the documents are written in, which the views speak: its tag and it
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | [In the language decided](#InTheDecidedLanguage) | [What the libraries offer, taken: ThePageInABrowser](../.trame/ci/docs/taken.md#PageTaken) |
-| [Local](../.trame/ci/docs/taken.md#Local) | [In the language decided](#InTheDecidedLanguage) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken) |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [In the language decided](#InTheDecidedLanguage) | [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [In the language decided](#InTheDecidedLanguage) | [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage) |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | [In the language decided](#InTheDecidedLanguage) | [What the libraries offer, taken: ThePageInABrowser](../.trame/commands/docs/taken.md#PageTaken) |
-| [Local](../.trame/commands/docs/taken.md#Local) | [In the language decided](#InTheDecidedLanguage) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | [In the language decided](#InTheDecidedLanguage) | [What the libraries offer, taken: ThePageInABrowser](../.trame/judgment/docs/taken.md#PageTaken) |
-| [Local](../.trame/judgment/docs/taken.md#Local) | [In the language decided](#InTheDecidedLanguage) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken) |
 | [Test](scenarios.md#Test) | [In the language decided](#InTheDecidedLanguage) | [The scenarios' language](scenarios.md#InTheScenariosLanguage) |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../.trame/std/docs/taken.md#Browser) | [In the language decided](#InTheDecidedLanguage) | [What the libraries offer, taken: ThePageInABrowser](../.trame/std/docs/taken.md#PageTaken) |
-| [Local](../.trame/std/docs/taken.md#Local) | [In the language decided](#InTheDecidedLanguage) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken) |
 | [Browser](taken.md#Browser) | [In the language decided](#InTheDecidedLanguage) | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
 | [Local](taken.md#Local) | [In the language decided](#InTheDecidedLanguage) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
@@ -155,7 +147,7 @@ The language of the documents, as the library decided it: what every project cho
 - Body: inline, in the declaration
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
 - Implements: [The language of the documents](#DocumentLanguage)
-- Chosen by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](../.trame/ci/docs/taken.md#PageTaken), [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](../.trame/commands/docs/taken.md#PageTaken), [In the language decided](compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](compositions.md#DocumentsInTheirSyntaxes), [The page in a browser](compositions.md#ThePageInABrowser), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](../.trame/judgment/docs/taken.md#PageTaken), [The scenarios' language](scenarios.md#InTheScenariosLanguage), [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](../.trame/std/docs/taken.md#PageTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
+- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [In the language decided](compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](compositions.md#DocumentsInTheirSyntaxes), [The page in a browser](compositions.md#ThePageInABrowser), [The scenarios' language](scenarios.md#InTheScenariosLanguage), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
 - Applies: [The documents speak the views' language](#TheViewsLanguage)
 - Verified by: [The language of the documents, written](scenarios.md#LanguageWritten)
 
@@ -203,8 +195,6 @@ A number written in decimal digits; a value of a quantity of the graph in the la
 
 - Rule: 1
 - Data: 3
-
-The scenarios run 4 of the 4 branches they measure each way.
 
 - Owner: trame
 - Parameters: `display` ← [How a number is written](#NumberDisplay) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `values` ← [Types of values](../.trame/std/docs/algebra.md#ValueTypes)

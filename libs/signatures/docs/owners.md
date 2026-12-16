@@ -4,16 +4,13 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 81 |
+| trame | 0 | 0 | 0 | 82 |
 
 <a id="trame"></a>
 
 ## trame
 
-| Severity | Code | What | Where | Owner | Consequence |
-|---|---|---|---|---|---|
-| warning | `shipment-awaits` | To ship: The library of signatures is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of signatures](sdlc.md#TheLibrary) | trame |  |
+Nothing to decide or watch.
 
 ### Owns
 
@@ -41,7 +38,6 @@
 | [Evidence sealed as its project chooses](product.md#SealedAsChosen) | Goal |  |
 | [Versions that hold](product.md#VersionsThatHold) | Goal |  |
 | [GitHub's signing keys](published.md#GitHubSigningKeys) | Standard |  |
-| [The library's keys command](published.md#KeysCheckedHere) | Technical choice | **held** |
 | [Keys checked on a machine](published.md#KeysCheckedOnAMachine) | Technical choice |  |
 | [Keys checked where their people publish them](published.md#KeysCheckedWherePublished) | Architecture decision | **held** |
 | [Keys](published.md#KeysOfTheActors) | Entry point | **held** |
@@ -52,6 +48,7 @@
 | [Version 0.1.0](releases.md#R0_1_0) | Release |  |
 | [Version 0.1.1](releases.md#R0_1_1) | Release |  |
 | [Version 0.2.0](releases.md#R0_2_0) | Release |  |
+| [Version 0.3.0](releases.md#R0_3_0) | Release |  |
 | [Every way checked](scenarios.md#EveryWayChecked) | Technical choice | **held** |
 | [Git's key, as the machine has it](scenarios.md#GitsKeyAsTheMachineHasIt) | Scenario | **held** |
 | [Git's key, read on the machine](scenarios.md#GitsKeyRead) | Technical choice | **held** |
@@ -68,7 +65,7 @@
 | [Its code verified](sdlc.md#CodeVerified) | Obligation |  |
 | [Its decisions applied](sdlc.md#DecisionsApplied) | Obligation |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
-| [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
+| [The next version](sdlc.md#NextVersion) | Shipment | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
@@ -76,7 +73,7 @@
 | [Its requirements held](sdlc.md#RequirementsServed) | Obligation |  |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [What it states, published](sdlc.md#StatementsPublished) | Obligation |  |
-| [The library of signatures](sdlc.md#TheLibrary) | Artefact | **unknown** |
+| [The library of signatures](sdlc.md#TheLibrary) | Artefact | **held** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Attribution](seals.md#Attribution) | Implementation | **held** |
 | [Attribution, checked](seals.md#AttributionCheck) | Implementation | **held** |
@@ -96,6 +93,7 @@
 | [Signed by SSH key](seals.md#SshSignatures) | Implementation | **held** |
 | [Browser](taken.md#Browser) | Environment |  |
 | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
+| [The library's keys command](taken.md#KeysCheckedHere) | Technical choice | **held** |
 | [Local](taken.md#Local) | Environment |  |
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |

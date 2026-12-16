@@ -85,12 +85,12 @@ What the body receives, or what a port answers with it: the product's data
 | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | 5 | 5 |
 | [A repository compared with its settings](repository.md#RepositoryCompared) | 3 | 3 |
 | [A repository kept in memory](repository.md#RepositoryInMemory) | 5 | 5 |
-| [A server in memory](running.md#ServerInMemory) | 5 | 5 |
+| [A server in memory](running.md#ServerInMemory) | 5 | 0 |
 | [Documents in JSON](tooling.md#AnswersInJson) | 1 | 1 |
 | [A browser kept in memory](tooling.md#BrowserInMemory) | 2 | 2 |
 | [A command's line, read](tooling.md#CommandLineRead) | 10 | 10 |
 | [Commands, their lines read and their answers written](tooling.md#CommandLines) | 6 | 6 |
-| [Files kept in memory](tooling.md#FilesInMemory) | 3 | 3 |
+| [Files kept in memory](tooling.md#FilesInMemory) | 3 | 0 |
 | [Node's command line](tooling.md#NodeProgramCommands) | 4 | 0 |
 | [Programs run by Node](tooling.md#NodeProgramRuns) | 2 | 0 |
 | [Programs run in memory](tooling.md#ProgramRunsInMemory) | 2 | 2 |

@@ -5,7 +5,8 @@ import { adr } from "#trame/kinds/adr"
 import { environment } from "#trame/kinds/environment"
 import { CommandsOnAMachine, CommandsTakenWhole } from "#commands/compositions"
 import { ThePageInABrowser, DocumentsTakenWhole } from "#documents/compositions"
-import { VersionsThatHold } from "./product"
+import { VersionsThatHold, KeysAsPublished } from "./product"
+import { KeysCheckedOnAMachine } from "./published"
 
 /**
  * Local
@@ -32,6 +33,18 @@ export const CommandsTaken = binding({ owner: "trame", takes: [CommandsOnAMachin
 export const PageTaken = binding({ owner: "trame", takes: [ThePageInABrowser], environments: [Browser] })
 
 /**
+ * The library's keys command
+ * The library offers its command and runs it where its commands run, reading no place: the people it names are declared
+ * in libs/team, whose keys the projects that choose GitHub's place check.
+ */
+export const KeysCheckedHere = binding({
+  owner: "trame",
+  takes: [KeysCheckedOnAMachine],
+  environments: [Local],
+  serves: [KeysAsPublished],
+})
+
+/**
  * Taken from the libraries
  * The commands every project runs and its page, as the libraries compose them, taken whole.
  */
@@ -41,5 +54,5 @@ export const TakenFromTheLibraries = adr({
   consequences: "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.",
   serves: [VersionsThatHold],
   adopts: [CommandsTakenWhole, DocumentsTakenWhole],
-  appliedBy: [CommandsTaken, PageTaken],
+  appliedBy: [CommandsTaken, PageTaken, KeysCheckedHere],
 })

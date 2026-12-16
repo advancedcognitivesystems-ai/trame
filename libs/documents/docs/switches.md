@@ -35,9 +35,9 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:641` | a truth | `more` | [The explorer of a graph](markup.md#ExplorerMarkup) | not measured |
 | [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:694` | a truth | `activate(t)` | [Drawing of the explorer](appearance.md#ExplorerDrawing), [The explorer of a graph](markup.md#ExplorerMarkup), [The language of the documents](language.md#DocumentLanguage) | not measured |
 | [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:699` | a truth | `t.matches(activated) && activate(t)` | [Drawing of the explorer](appearance.md#ExplorerDrawing), [The explorer of a graph](markup.md#ExplorerMarkup), [The language of the documents](language.md#DocumentLanguage) | not measured |
-| [Values with their units](language.md#Units) | `src/language.ts:154` | a truth | `Number.isInteger(written)` | [How a number is written](language.md#NumberDisplay) | both ways |
-| [Page](page.md#Page) | `src/code/page/page.ts:98` | a truth | `missing.length` | [Motion](appearance.md#Motion), [Opacities](appearance.md#Opacities), [Page layout](appearance.md#PageLayout), [Radii](appearance.md#Radii), [The page's style sheets](page.md#PageSheets), [Spacing](appearance.md#Spacing), [Style of the standalone document](page.md#StandaloneStyle), [Strokes](appearance.md#Strokes), [Type scale](appearance.md#TypeScale) | one way |
-| [HTML writer](rendering.md#HtmlSyntax) | `src/code/rendering/html.ts:102` | a threshold | `depth > headings.section` | [Documents in the page](markup.md#DocumentMarkup) | both ways |
+| [Values with their units](language.md#Units) | `src/language.ts:154` | a truth | `Number.isInteger(written)` | [How a number is written](language.md#NumberDisplay) | not measured |
+| [Page](page.md#Page) | `src/code/page/page.ts:98` | a truth | `missing.length` | [Motion](appearance.md#Motion), [Opacities](appearance.md#Opacities), [Page layout](appearance.md#PageLayout), [Radii](appearance.md#Radii), [The page's style sheets](page.md#PageSheets), [Spacing](appearance.md#Spacing), [Style of the standalone document](page.md#StandaloneStyle), [Strokes](appearance.md#Strokes), [Type scale](appearance.md#TypeScale) | not measured |
+| [HTML writer](rendering.md#HtmlSyntax) | `src/code/rendering/html.ts:102` | a threshold | `depth > headings.section` | [Documents in the page](markup.md#DocumentMarkup) | not measured |
 
 <a id="business"></a>
 
@@ -49,25 +49,25 @@ What the body receives, or what a port answers with it: the product's data
 |---|---|---|
 | [Explorer of a graph](browser.md#ExplorerFigures) | 40 | 30 |
 | [Show the graph](browser.md#ShowGraph) | 68 | 0 |
-| [Attributes](html.md#HtmlAttributes) | 1 | 1 |
-| [Path data](html.md#PathData) | 2 | 2 |
-| [Values with their units](language.md#Units) | 3 | 3 |
-| [Backtick string](markdown.md#BacktickString) | 1 | 1 |
-| [Blank line](markdown.md#BlankLine) | 1 | 1 |
-| [Code span](markdown.md#CodeSpan) | 1 | 1 |
-| [Relative reference](markdown.md#RelativeReference) | 2 | 2 |
-| [Page](page.md#Page) | 3 | 2 |
-| [Document of the page](page.md#PageDocument) | 1 | 1 |
-| [Common rendering](rendering.md#Common) | 37 | 28 |
-| [HTML writer](rendering.md#HtmlSyntax) | 30 | 30 |
-| [Markdown writer](rendering.md#MarkdownSyntax) | 22 | 21 |
-| [Mermaid diagrams](rendering.md#MermaidDiagrams) | 13 | 10 |
-| [Plain text writer](rendering.md#PlainTextSyntax) | 9 | 9 |
-| [The renderer](rendering.md#Rendering) | 15 | 12 |
-| [Figures in SVG](rendering.md#SvgFigures) | 45 | 41 |
-| [Figures as text](rendering.md#TextFigures) | 15 | 13 |
-| [Columns](text.md#Columns) | 3 | 3 |
-| [Tree branch](text.md#TreeBranch) | 2 | 2 |
+| [Attributes](html.md#HtmlAttributes) | 1 | 0 |
+| [Path data](html.md#PathData) | 2 | 0 |
+| [Values with their units](language.md#Units) | 3 | 0 |
+| [Backtick string](markdown.md#BacktickString) | 1 | 0 |
+| [Blank line](markdown.md#BlankLine) | 1 | 0 |
+| [Code span](markdown.md#CodeSpan) | 1 | 0 |
+| [Relative reference](markdown.md#RelativeReference) | 2 | 0 |
+| [Page](page.md#Page) | 3 | 0 |
+| [Document of the page](page.md#PageDocument) | 1 | 0 |
+| [Common rendering](rendering.md#Common) | 37 | 0 |
+| [HTML writer](rendering.md#HtmlSyntax) | 30 | 0 |
+| [Markdown writer](rendering.md#MarkdownSyntax) | 22 | 0 |
+| [Mermaid diagrams](rendering.md#MermaidDiagrams) | 13 | 0 |
+| [Plain text writer](rendering.md#PlainTextSyntax) | 9 | 0 |
+| [The renderer](rendering.md#Rendering) | 15 | 0 |
+| [Figures in SVG](rendering.md#SvgFigures) | 45 | 0 |
+| [Figures as text](rendering.md#TextFigures) | 15 | 0 |
+| [Columns](text.md#Columns) | 3 | 0 |
+| [Tree branch](text.md#TreeBranch) | 2 | 0 |
 
 <a id="decided"></a>
 
@@ -107,4 +107,4 @@ Nothing the graph passes: the body's constants and its own values
 | [Explorer of a graph](browser.md#ExplorerFigures) | 4 | 2 |
 | [Show the graph](browser.md#ShowGraph) | 80 | 0 |
 | [Page](page.md#Page) | 1 | 0 |
-| [Figures in SVG](rendering.md#SvgFigures) | 7 | 7 |
+| [Figures in SVG](rendering.md#SvgFigures) | 7 | 0 |

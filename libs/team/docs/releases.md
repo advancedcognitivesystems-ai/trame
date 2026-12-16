@@ -4,7 +4,7 @@
 
 > **Nothing to report**
 
-## Release
+## Releases
 
 <a id="R0_1_0"></a>
 
@@ -17,6 +17,22 @@ Who works on Trame's repository, declared once (C4): ghalaax, a person; Claude, 
 - Version: `0.1.0`
 - Released on: 20 November 2026
 - Fingerprint: `c5d2496591cc61d5`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who acts is declared once](product.md#DeclaredOnce)
+
+<a id="R0_2_0"></a>
+
+### Version 0.2.0
+
+`R0_2_0` · `src/releases.ts:25`
+
+Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
+
+- Version: `0.2.0`
+- Released on: 16 December 2026
+- Fingerprint: `d7a932f939a416a2`
 - Language: the repository's, shared
 
 - Released by: trame
