@@ -942,9 +942,7 @@
           "A word of a vocabulary": "a word cannot say what its callers carry, nor be read against what an entry point reaches"
         }
       },
-      "diagnostics": [
-        "error: An entry point says who may call it ships, and nothing proves it (What it states, published)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "obligations.Served",
@@ -1113,9 +1111,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.48.0",
+        "version": "0.49.0",
         "joins": "library",
-        "at": "../../std/releases/0.48.0"
+        "at": "../../std/releases/0.49.0"
       },
       "diagnostics": []
     },
@@ -1285,6 +1283,21 @@
         "date": "2026-12-12",
         "what": "The sketch a family of obligations reads is indexed once: its nodes by reference, its edges by where they leave and arrive",
         "fingerprint": "2561cbe4cd6dbc29",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_7_0",
+      "kind": "release",
+      "title": "Version 0.7.0",
+      "source": "src/releases.ts:116",
+      "fields": {
+        "owner": "trame",
+        "version": "0.7.0",
+        "date": "2026-12-16",
+        "what": "The decision that an entry point says who may call it, stated beside the family Identified that proves it",
+        "fingerprint": "39d17777ff30a89d",
         "language": "shared"
       },
       "diagnostics": []
@@ -1748,11 +1761,6 @@
             "obligation": "sdlc.DecisionsApplied"
           },
           {
-            "node": "std/access.SaysItsAudience",
-            "via": "obligations.Identified",
-            "obligation": "sdlc.DecisionsApplied"
-          },
-          {
             "node": "scenarios.HowTheScenariosRun",
             "via": "scenarios.LanguageJudgment",
             "obligation": "sdlc.DecisionsApplied"
@@ -1848,13 +1856,7 @@
             "obligation": "sdlc.RequirementsServed"
           }
         ],
-        "gaps": [
-          {
-            "node": "obligations.SaysItsAudience",
-            "obligation": "sdlc.StatementsPublished",
-            "weight": "error"
-          }
-        ],
+        "gaps": [],
         "preceded": [],
         "reached": [
           "sdlc.TheLibrary",
@@ -2093,7 +2095,7 @@
       },
       "result": {
         "path": "src",
-        "code": "a68d673f"
+        "code": "3bbf2f2f"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -2618,6 +2620,31 @@
     },
     {
       "from": "releases.R0_6_2",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.EffectsSaidOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.EvidenceHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

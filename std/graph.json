@@ -21,9 +21,7 @@
         "why": "The decision is proven by judgment's family Identified, which imports std: stated in judgment beside it, std's content imports no library"
       },
       "active": true,
-      "diagnostics": [
-        "error: The decision that an entry point says who may call it, with the family that proves it ships, and nothing proves it (What it states, published)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "access.CallerInMemory",
@@ -3711,10 +3709,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
         "from": "path",
-        "at": "../libs/judgment/releases/0.6.2"
+        "at": "../libs/judgment/releases/0.7.0"
       },
       "diagnostics": []
     },
@@ -5023,6 +5021,21 @@
         "date": "2026-12-11",
         "what": "Doubles that refuse: git, GitHub's pull requests and repository refuse as a scenario says; programs that fail on a word; every branch run both ways",
         "fingerprint": "4e55700db44421c9",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_49_0",
+      "kind": "release",
+      "title": "Version 0.49.0",
+      "source": "src/releases.ts:766",
+      "fields": {
+        "owner": "trame",
+        "version": "0.49.0",
+        "date": "2026-12-16",
+        "what": "Its content imports no library: the decision that an entry point says who may call it is judgment's now, repealed here",
+        "fingerprint": "b3b69ecf9db939f2",
         "language": "shared"
       },
       "diagnostics": []
@@ -8452,13 +8465,7 @@
             "obligation": "sdlc.PackagesSafe"
           }
         ],
-        "gaps": [
-          {
-            "node": "access.AudienceDecisionWithItsProof",
-            "obligation": "sdlc.StatementsPublished",
-            "weight": "error"
-          }
-        ],
+        "gaps": [],
         "preceded": [],
         "reached": [
           "sdlc.TheLibrary",
@@ -8948,7 +8955,7 @@
       },
       "result": {
         "path": "src",
-        "code": "9aa39377"
+        "code": "dc7d3315"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -14789,6 +14796,46 @@
     },
     {
       "from": "releases.R0_48_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_49_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_49_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_49_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_49_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_49_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_49_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_49_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_49_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

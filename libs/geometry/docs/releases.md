@@ -53,3 +53,19 @@ On g145, std 0.36.1 and the judgment: its versions judged by the judgment's obli
 
 - Released by: ghalaax
 - Serves: [Geometry written once](product.md#GeometryWrittenOnce)
+
+<a id="R0_3_0"></a>
+
+### Version 0.3.0
+
+`R0_3_0` · `src/releases.ts:51`
+
+Geometry belongs to the team: its nodes are owned by trame, and it publishes what it states and records
+
+- Version: `0.3.0`
+- Released on: 16 December 2026
+- Fingerprint: `b72cfa83e346118a`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Geometry written once](product.md#GeometryWrittenOnce)

@@ -854,6 +854,22 @@ Doubles that refuse: git, GitHub's pull requests and repository refuse as a scen
 - Released by: trame
 - Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
 
+<a id="R0_49_0"></a>
+
+### Version 0.49.0
+
+`R0_49_0` · `src/releases.ts:766`
+
+Its content imports no library: the decision that an entry point says who may call it is judgment's now, repealed here
+
+- Version: `0.49.0`
+- Released on: 16 December 2026
+- Fingerprint: `b3b69ecf9db939f2`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
 <a id="R0_5_0"></a>
 
 ### Version 0.5.0

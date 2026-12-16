@@ -133,3 +133,19 @@ The sketch a family of obligations reads is indexed once: its nodes by reference
 
 - Released by: trame
 - Serves: [What code may do, said once](product.md#EffectsSaidOnce), [Evidence holds what it says](product.md#EvidenceHolds), [Each project judges as hard as it wants](product.md#JudgedAsAProjectWants), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
+<a id="R0_7_0"></a>
+
+### Version 0.7.0
+
+`R0_7_0` · `src/releases.ts:116`
+
+The decision that an entry point says who may call it, stated beside the family Identified that proves it
+
+- Version: `0.7.0`
+- Released on: 16 December 2026
+- Fingerprint: `39d17777ff30a89d`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [What code may do, said once](product.md#EffectsSaidOnce), [Evidence holds what it says](product.md#EvidenceHolds), [Each project judges as hard as it wants](product.md#JudgedAsAProjectWants), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)

@@ -903,6 +903,40 @@
     "seal": "35acde8d7110ac135a712cb6015d3937f5ee1955c693f25ddcad4ccf684bf5b5"
   },
   {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-16",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "40f1332fa01d49c3b7a3a16456e17209891e258a1a81774bd6f37cedf84061ba",
+    "code": "8834fa1e",
+    "by": "claude",
+    "engine": "51efe72c7e5eb4fb",
+    "signature": "attribution",
+    "seal": "a925e5c5fe4d1781a214f9485885bf217a9d5005c55e5b2ba29a6f4596c03706"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-16",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "40f1332fa01d49c3b7a3a16456e17209891e258a1a81774bd6f37cedf84061ba",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "e9a0db64d4dd902b26132ae5069c2e5e895ac37ffd1580ef068099afce3eae30"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-16",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "f5159773",
+    "url": "evidence/shipments/RunnersWritten-2026-12-16-f5159773.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "c8ed62e89353a762acd368bb10b062b18d9b68b82cc4bc5b5108dd4d1bfb0a18"
+  },
+  {
     "node": "sdlc.TheLibrary",
     "at": "2026-12-16",
     "source": "built",

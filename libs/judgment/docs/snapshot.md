@@ -321,9 +321,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.48.0
+- Version: 0.49.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.48.0
+- Its path: ../../std/releases/0.49.0
 - Serves: Versions that hold
 
 ## Judgment · Product
@@ -453,6 +453,18 @@ Release · `R0_6_2`
 - Released on: 2026-12-12
 - What changes: The sketch a family of obligations reads is indexed once: its nodes by reference, its edges by where they leave and arrive
 - Fingerprint: 2561cbe4cd6dbc29
+- Language: shared
+- Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
+
+### Version 0.7.0
+
+Release · `R0_7_0`
+
+- Released by: trame
+- Version: 0.7.0
+- Released on: 2026-12-16
+- What changes: The decision that an entry point says who may call it, stated beside the family Identified that proves it
+- Fingerprint: 39d17777ff30a89d
 - Language: shared
 - Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
 

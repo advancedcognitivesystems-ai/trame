@@ -41,7 +41,7 @@ Consequences: A project chooses a realization of Hardening by a binding where it
 
 ### An entry point says who may call it
 
-`SaysItsAudience` · `src/obligations.ts:345` · status: **held**
+`SaysItsAudience` · `src/obligations.ts:345` · status: **held** · published
 
 Each entry point names its audience, and the graph checks it against what the entry point reaches: records that belong to someone (a person, a tenant) ask an audience that carries that identity. Stated in std until std 0.49.0, here since judgment 0.7.0, beside the family that proves it.
 

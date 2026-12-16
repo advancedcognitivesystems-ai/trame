@@ -40,7 +40,7 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.6.2
+- Version: 0.7.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -73,7 +73,7 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.48.0
+- Version: 0.49.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -121,6 +121,18 @@ Release · `R0_2_1`
 - Released on: 2026-12-01
 - What changes: On g145, std 0.36.1 and the judgment: its versions judged by the judgment's obligations (P4), its commands and page taken from the libraries
 - Fingerprint: 67a3dd14df7f4096
+- Language: shared
+- Serves: Geometry written once
+
+### Version 0.3.0
+
+Release · `R0_3_0`
+
+- Released by: trame
+- Version: 0.3.0
+- Released on: 2026-12-16
+- What changes: Geometry belongs to the team: its nodes are owned by trame, and it publishes what it states and records
+- Fingerprint: b72cfa83e346118a
 - Language: shared
 - Serves: Geometry written once
 

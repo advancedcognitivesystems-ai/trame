@@ -19,7 +19,7 @@ export const Language = pkg({
  * The structures, standards, ports of the device and of the SDLC Poselia builds on.
  */
 export const StandardLibrary = pkg({
-  owner: "ghalaax", packageName: "std", version: "0.48.0", joins: "library", from: "path", at: "../../std/releases/0.48.0",
+  owner: "ghalaax", packageName: "std", version: "0.49.0", joins: "library", from: "path", at: "../../std/releases/0.49.0",
   serves: [PractiseGuided],
 })
 
@@ -37,7 +37,7 @@ export const ContinuousIntegration = pkg({
  * The vectors and the angles the body computes with.
  */
 export const Geometry = pkg({
-  owner: "ghalaax", packageName: "geometry", version: "0.2.1", joins: "library", from: "path", at: "../../libs/geometry/releases/0.2.1",
+  owner: "ghalaax", packageName: "geometry", version: "0.3.0", joins: "library", from: "path", at: "../../libs/geometry/releases/0.3.0",
   serves: [PractiseGuided],
 })
 
@@ -73,4 +73,4 @@ export const MachineQuestions = pkg({
  * The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment
  * library, which left std at 0.35.0 (P4), at the version the project uses.
  */
-export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.6.2", joins: "library", from: "path", at: "../../libs/judgment/releases/0.6.2", serves: [PractiseGuided] })
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.7.0", joins: "library", from: "path", at: "../../libs/judgment/releases/0.7.0", serves: [PractiseGuided] })

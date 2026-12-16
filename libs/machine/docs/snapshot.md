@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 12 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 16 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Machine · Questions
 
@@ -79,10 +79,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.6.2
+- Version: 0.7.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../judgment/releases/0.6.2
+- Its path: ../judgment/releases/0.7.0
 - Serves: The machine is asked once
 
 ### Trame
@@ -114,9 +114,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.48.0
+- Version: 0.49.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.48.0
+- Its path: ../../std/releases/0.49.0
 - Serves: The machine is asked once
 
 ## Machine · Product

@@ -28,11 +28,11 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The library of geometry](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 1 December 2026 by claude  |
+| 1 | produce | [The library of geometry](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 16 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The library of geometry](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 1 December 2026 by claude  |
+| 3 | prove | [The library of geometry](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 16 December 2026 by claude  |
 | 4 | prove | [A vector is three numbers](vectors.md#VectorsAsTriples) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Angle](angles.md#Angle) | **held** |  |
-| 5 | prove | [Taken from the libraries](taken.md#TakenFromTheLibraries) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | **held** |  |
-| 6 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 1 December 2026 by claude `evidence/shipments/NextVersion-2026-12-01-f0aec408.json` |
+| 5 | prove | [Taken from the libraries](taken.md#TakenFromTheLibraries) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | **held** | 16 December 2026 by claude  |
+| 6 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 16 December 2026 by claude `evidence/shipments/NextVersion-2026-12-16-35197c4e.json` |
 
 `trame ship NextVersion --by <name>`

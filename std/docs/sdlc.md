@@ -124,7 +124,7 @@ The workflow that checks a pull request on GitHub, written from the pipeline of 
 - Path: `../.github/workflows/std-pull-request.yml`
 - Media type: `application/yaml`
 
-Built 12 December 2026 by claude, fingerprint `3d09d233f4465885d57867c9386637f158d2accf0b610d0ec0dafe86fdc4e958`.
+Built 16 December 2026 by claude, fingerprint `3d09d233f4465885d57867c9386637f158d2accf0b610d0ec0dafe86fdc4e958`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 19 November 2026, fingerprint `822da0f07b6f23d43a3f7567285ff69d3934c9fe04db4e84df4ed9e9d8459667`.
 
@@ -168,6 +168,8 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 11 December 2026, 
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 12 December 2026, fingerprint `3d09d233f4465885d57867c9386637f158d2accf0b610d0ec0dafe86fdc4e958`.
 
+Shipped by [The files that run it elsewhere](#RunnersWritten) 16 December 2026, fingerprint `3d09d233f4465885d57867c9386637f158d2accf0b610d0ec0dafe86fdc4e958`.
+
 - Owner: trame
 - Produced by: [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow)
 - Runs elsewhere: [The next version](#NextVersion)
@@ -184,7 +186,7 @@ The library as its people write it: what a version freezes, and what projects im
 
 - Path: `src`
 
-Built 11 December 2026 by claude, fingerprint `6af10c9f7ee1bfa7d6999093b7c37c08d8306a11808db0973287407418b38112`.
+Built 16 December 2026 by claude, fingerprint `888cfbef1af79463268d56f326112a4ec880222e812376185162de9d37ec53ac`.
 
 Shipped by [The next version](#NextVersion) 10 November 2026, fingerprint `899a945c8e6cedd8f5b631d42814486280ce02f0b93c4e2b7dac85775c2c8c9d`.
 
@@ -274,6 +276,8 @@ Shipped by [The next version](#NextVersion) 11 December 2026, fingerprint `5530e
 
 Shipped by [The next version](#NextVersion) 11 December 2026, fingerprint `6af10c9f7ee1bfa7d6999093b7c37c08d8306a11808db0973287407418b38112`.
 
+Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `888cfbef1af79463268d56f326112a4ec880222e812376185162de9d37ec53ac`.
+
 - Owner: trame
 - A version of the project: true
 - Shipped by: [The next version](#NextVersion)
@@ -337,7 +341,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [Documents without a format](scenarios.md#NoFormatChosen) | **held** | [Its functions verified](#FunctionsVerified), for [A command's line, read](tooling.md#CommandLineRead) |
 | [Playwright](tooling.md#PlaywrightPackage) | **held** | [Its packages safe](#PackagesSafe), for [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) |
 
-Shipped 11 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-11-5b3b7ae7.json`.
+Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-16-d4f86855.json`.
 
 - Owner: trame
 - Ships: [The standard library](#TheLibrary)
@@ -358,7 +362,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 12 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-12-636001bd.json`.
+Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-16-87b097cc.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

@@ -846,9 +846,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.48.0",
+        "version": "0.49.0",
         "joins": "library",
-        "at": "../../std/releases/0.48.0"
+        "at": "../../std/releases/0.49.0"
       }
     },
     {
@@ -992,6 +992,19 @@
         "date": "2026-12-12",
         "what": "The sketch a family of obligations reads is indexed once: its nodes by reference, its edges by where they leave and arrive",
         "fingerprint": "2561cbe4cd6dbc29",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_7_0",
+      "kind": "release",
+      "title": "Version 0.7.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.7.0",
+        "date": "2026-12-16",
+        "what": "The decision that an entry point says who may call it, stated beside the family Identified that proves it",
+        "fingerprint": "39d17777ff30a89d",
         "language": "shared"
       }
     },
@@ -1899,6 +1912,31 @@
     },
     {
       "from": "releases.R0_6_2",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.EffectsSaidOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.EvidenceHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

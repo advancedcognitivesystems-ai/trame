@@ -51,7 +51,7 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
         "from": "registry"
       },
@@ -93,7 +93,7 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.48.0",
+        "version": "0.49.0",
         "joins": "library",
         "from": "registry"
       },
@@ -150,6 +150,21 @@
         "date": "2026-12-01",
         "what": "On g145, std 0.36.1 and the judgment: its versions judged by the judgment's obligations (P4), its commands and page taken from the libraries",
         "fingerprint": "67a3dd14df7f4096",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_3_0",
+      "kind": "release",
+      "title": "Version 0.3.0",
+      "source": "src/releases.ts:51",
+      "fields": {
+        "owner": "trame",
+        "version": "0.3.0",
+        "date": "2026-12-16",
+        "what": "Geometry belongs to the team: its nodes are owned by trame, and it publishes what it states and records",
+        "fingerprint": "b72cfa83e346118a",
         "language": "shared"
       },
       "diagnostics": []
@@ -279,7 +294,7 @@
       },
       "result": {
         "path": "src",
-        "code": "2c143c6c"
+        "code": "b918c853"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -381,9 +396,7 @@
       "result": {
         "adopted": "ccd26d79"
       },
-      "diagnostics": [
-        "warning: Adopts The commands, taken whole and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by trame)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "vectors.Axes",
@@ -591,6 +604,11 @@
     },
     {
       "from": "releases.R0_2_1",
+      "to": "product.GeometryWrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_3_0",
       "to": "product.GeometryWrittenOnce",
       "kind": "serves"
     },
