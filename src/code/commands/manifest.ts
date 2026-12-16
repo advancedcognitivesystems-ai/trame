@@ -153,7 +153,9 @@ const body = (deps: Deps): Handler => async (req) => {
     const configuration = JSON.parse(deps.reading.readFileSync(file, deps.encodings.utf8)) as Record<string, unknown>
     const libraries: Record<string, { at: string; version?: string }> = {}
     let engine: string | undefined
-    for (const v of references) {
+    // The language first (since g172): a library an origin resolves with what it is read with (npm's peers) finds it.
+    const isLanguage = (v: (typeof references)[number]) => text(v, PackageField.joins) === PackageJoins.language
+    for (const v of [...references.filter(isLanguage), ...references.filter((v) => !isLanguage(v))]) {
       const atPath = text(v, PackageField.at)
       const name = String(v.field(PackageField.name))
       const version = text(v, PackageField.version)

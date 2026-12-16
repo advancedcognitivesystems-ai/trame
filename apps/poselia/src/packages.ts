@@ -19,7 +19,7 @@ export const Language = pkg({
  * The structures, standards, ports of the device and of the SDLC Poselia builds on.
  */
 export const StandardLibrary = pkg({
-  owner: "ghalaax", packageName: "std", version: "0.52.0", joins: "library", from: "path", at: "../../std/releases/0.52.0",
+  owner: "ghalaax", packageName: "std", version: "0.53.0", joins: "library", from: "path", at: "../../std/releases/0.53.0",
   serves: [PractiseGuided],
 })
 
@@ -55,7 +55,7 @@ export const Data = pkg({
  * Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
  */
 export const People = pkg({
-  owner: "ghalaax", packageName: "team", version: "0.3.0", joins: "library", from: "path", at: "../../libs/team/releases/0.3.0",
+  owner: "ghalaax", packageName: "team", version: "0.4.0", joins: "library", from: "path", at: "../../libs/team/releases/0.4.0",
   serves: [PractiseGuided],
 })
 

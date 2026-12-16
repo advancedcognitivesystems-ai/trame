@@ -11,7 +11,7 @@
 | [A command is played on a real graph](scenarios.md#PlayedOnARealGraph) | **held** | [Compiled by the engine that plays them](scenarios.md#CompiledByTheEngine), [Played on a small project](scenarios.md#PlayedOnASmallProject) |
 | [A command writes documents as a project does](scenarios.md#WrittenAsAProjectDoes) | **held** | [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles), [In the language libs/documents decided](scenarios.md#DocumentsLanguage), [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments), [The small project's history, on GitHub](scenarios.md#HistoryOfTheSmallProject), [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](scenarios.md#PageFilesAsOnAMachine), [The small project, served](scenarios.md#ServedFromTheSmallProject), [Where the small project is, on GitHub](scenarios.md#TheSmallProjectPlaced), [Waiting as a person would](scenarios.md#WaitingOnTheMachine) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
-| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [The company's names on npm, chosen](taken.md#NamesChosen), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 
 ## Commands · Commands
 
@@ -132,7 +132,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:68` · status: **unknown** · published
+`TakenFromTheLibraries` · `src/taken.ts:52` · status: **unknown** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 
@@ -142,5 +142,5 @@ Consequences: The project takes each composition whole in its environments; what
 
 - Decided by: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
-- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [The company's names on npm, chosen](taken.md#NamesChosen), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
-- Adopts: [The documents' choices, taken whole](../.trame/documents/docs/compositions.md#DocumentsTakenWhole), [Published from a machine, taken whole](../.trame/npm/docs/publication.md#PublishedTakenWhole)
+- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
+- Adopts: [The documents' choices, taken whole](../.trame/documents/docs/compositions.md#DocumentsTakenWhole), [Published from a machine, taken whole, under Trame's names](../.trame/npm/docs/publication.md#PublishedUnderTrameNames)

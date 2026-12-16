@@ -117,12 +117,10 @@ flowchart TB
     n95["Browser<br/><small>Environment</small>"]:::neutral
     n96["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
     n97["Local<br/><small>Environment</small>"]:::neutral
-    n98["The company's names on npm, chosen<br/><small>Technical choice</small>"]:::unknown
-    n99["Our names on npm, here<br/><small>Function</small>"]:::unknown
-    n100["npm<br/><small>Package</small>"]:::neutral
-    n101["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n102["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::held
-    n103["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+    n98["npm<br/><small>Package</small>"]:::neutral
+    n99["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n100["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
+    n101["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   n0 -->|Serves| n27
   n0 -->|Part of| n2
@@ -370,17 +368,13 @@ flowchart TB
   n96 -->|Chooses| n4
   n96 -->|Takes| n19
   n96 -->|In| n97
-  n98 -->|Chooses| n99
-  n98 -->|In| n97
-  n99 -->|Serves| n27
-  n100 -->|Serves| n27
-  n101 -->|In| n95
-  n102 -->|In| n97
-  n103 -->|Serves| n27
-  n103 -->|Applied by| n96
-  n103 -->|Applied by| n101
-  n103 -->|Applied by| n98
-  n103 -->|Applied by| n102
+  n98 -->|Serves| n27
+  n99 -->|In| n95
+  n100 -->|In| n97
+  n101 -->|Serves| n27
+  n101 -->|Applied by| n96
+  n101 -->|Applied by| n99
+  n101 -->|Applied by| n100
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

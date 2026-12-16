@@ -10,7 +10,7 @@
 
 ### The library judges its own build
 
-`JudgedWhereItIsMade` · `src/taken.ts:98` · status: **held** · published
+`JudgedWhereItIsMade` · `src/taken.ts:83` · status: **held** · published
 
 How the library judges itself is part of how it makes its versions, which a version leaves out.
 
@@ -30,7 +30,7 @@ Consequences: The library chooses judgment's way AsTheLanguageSays where its bui
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:76` · status: **unknown** · published
+`TakenFromTheLibraries` · `src/taken.ts:61` · status: **unknown** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 
@@ -40,25 +40,8 @@ Consequences: The project takes each composition whole in its environments; what
 
 - Decided by: trame
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
-- Applied by: [What the libraries offer, taken: CommandsOnAMachine](#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](#PageTaken), [The company's names on npm, chosen](#NamesChosen), [What libs/npm offers, taken: PublishedFromAMachine](#PublishedTaken)
+- Applied by: [What the libraries offer, taken: CommandsOnAMachine](#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](#PublishedTaken)
 - Adopts: [The commands, taken whole](../.trame/commands/docs/compositions.md#CommandsTakenWhole), [The documents' choices, taken whole](../.trame/documents/docs/compositions.md#DocumentsTakenWhole)
-
-## Function
-
-<a id="NamesOnNpmHere"></a>
-
-### Our names on npm, here
-
-`NamesOnNpmHere` · `src/taken.ts:58` · status: **unknown**
-
-How the company calls its packages on npm, as its catalog decides (libs/team): what it names nowhere stays its own.
-
-- Owner: trame
-- Parameters: `names` ← [Our names on npm](../.trame/team/docs/npm.md#OurNamesOnNpm)
-- Body: inline, in the declaration
-- Serves: [Reached from npm](product.md#ReachedFromNpm)
-- Implements: [The names on npm](registry.md#NpmNames)
-- Chosen by: [The company's names on npm, chosen](#NamesChosen)
 
 ## Packages
 
@@ -66,7 +49,7 @@ How the company calls its packages on npm, as its catalog decides (libs/team): w
 
 ### commands
 
-`commandsLibrary` · `src/taken.ts:22`
+`commandsLibrary` · `src/taken.ts:19`
 
 A library the project builds on, at the version the language's home uses.
 
@@ -86,7 +69,7 @@ A library the project builds on, at the version the language's home uses.
 
 ### documents
 
-`documentsLibrary` · `src/taken.ts:28`
+`documentsLibrary` · `src/taken.ts:25`
 
 A library the project builds on, at the version the language's home uses.
 
@@ -108,7 +91,7 @@ A library the project builds on, at the version the language's home uses.
 
 ### What the libraries offer, taken: CommandsOnAMachine
 
-`CommandsTaken` · `src/taken.ts:46` · status: **held**
+`CommandsTaken` · `src/taken.ts:43` · status: **held**
 
 Taken whole in Local, written by trame init.
 
@@ -159,7 +142,7 @@ Context: Every project runs the same commands on its own graph: the engine's own
 
 ### Judged as the language says
 
-`LanguageJudgment` · `src/taken.ts:89` · status: **held**
+`LanguageJudgment` · `src/taken.ts:74` · status: **held**
 
 Where the library's build evaluates, it raises nothing: each problem as the language judges it.
 
@@ -178,33 +161,11 @@ Context: The library raises nothing the language does not: its warnings are poin
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
 - Applies: [The library judges its own build](#JudgedWhereItIsMade)
 
-<a id="NamesChosen"></a>
-
-### The company's names on npm, chosen
-
-`NamesChosen` · `src/taken.ts:64` · status: **unknown**
-
-Where the project's commands run, its packages are called on npm as the company decides.
-
-In [Local](#Local):
-
-| Port | Answered by | Which is |
-|---|---|---|
-| [The names on npm](registry.md#NpmNames) | [Our names on npm, here](#NamesOnNpmHere) | a function |
-
-Context: 
-
-- Decided by: trame
-- Chooses: [Our names on npm, here](#NamesOnNpmHere)
-- In: [Local](#Local)
-- Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
-- Applies: [Taken from the libraries](#TakenFromTheLibraries)
-
 <a id="PageTaken"></a>
 
 ### What the libraries offer, taken: ThePageInABrowser
 
-`PageTaken` · `src/taken.ts:52` · status: **held**
+`PageTaken` · `src/taken.ts:49` · status: **held**
 
 Taken whole in Browser, written by trame init.
 
@@ -235,7 +196,7 @@ Context: A project assembles the library's page for its own environment of a bro
 
 ### What libs/npm offers, taken: PublishedFromAMachine
 
-`PublishedTaken` · `src/taken.ts:70` · status: **held**
+`PublishedTaken` · `src/taken.ts:55` · status: **unknown**
 
 Taken whole where the commands run: trame npm-publish publishes the newest version the project froze.
 
@@ -246,13 +207,15 @@ Takes [Published on npm, from a machine](publication.md#PublishedFromAMachine), 
 | Port | Answered by | Which is |
 |---|---|---|
 | the command npm-publish | [Published on npm](publication.md#PublishOnNpm) | a command of a library |
+| [The versions a project froze](publication.md#FrozenVersions) | [A library's releases](publication.md#ReleasesOfALibrary) | a function |
+| [The names on npm](registry.md#NpmNames) | [Trame's names](registry.md#NamesOfTrame) | a function |
 | [npm's command line](registry.md#NpmCli) | [npm on the machine](registry.md#NpmOnTheMachine) | an implementation |
 | [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) | [Packages from npm](registry.md#NpmRegistry) | an implementation |
 
 Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
 
 - Decided by: trame
-- Chooses: [Published on npm](publication.md#PublishOnNpm), [Packages from npm](registry.md#NpmRegistry), [npm on the machine](registry.md#NpmOnTheMachine)
+- Chooses: [Published on npm](publication.md#PublishOnNpm), [Packages from npm](registry.md#NpmRegistry), [npm on the machine](registry.md#NpmOnTheMachine), [Trame's names](registry.md#NamesOfTrame), [A library's releases](publication.md#ReleasesOfALibrary)
 - Takes: [Published on npm, from a machine](publication.md#PublishedFromAMachine)
 - In: [Local](#Local)
 - Applies: [Taken from the libraries](#TakenFromTheLibraries)
@@ -263,7 +226,7 @@ Context: Each project publishes its own versions: the command reads the project 
 
 ### Browser
 
-`Browser` · `src/taken.ts:40`
+`Browser` · `src/taken.ts:37`
 
 Where the project runs what it takes from the libraries, written by trame init.
 
@@ -274,10 +237,10 @@ Where the project runs what it takes from the libraries, written by trame init.
 
 ### Local
 
-`Local` · `src/taken.ts:34`
+`Local` · `src/taken.ts:31`
 
 Where the project runs what it takes from the libraries, written by trame init.
 
 - Owner: trame
 - Runs the programs of: [On npm](sdlc.md#OnNpm)
-- Technical choices: [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [What the libraries offer, taken: CommandsOnAMachine](#CommandsTaken), [The company's names on npm, chosen](#NamesChosen), [What libs/npm offers, taken: PublishedFromAMachine](#PublishedTaken)
+- Technical choices: [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [What the libraries offer, taken: CommandsOnAMachine](#CommandsTaken), [What libs/npm offers, taken: PublishedFromAMachine](#PublishedTaken)

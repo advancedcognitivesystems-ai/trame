@@ -15,7 +15,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "17
  * std
  * A library the project builds on, at the version the language's home uses.
  */
-export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.52.0", joins: "library", at: "../../std/releases/0.52.0", serves: [DataDescribedOnce] })
+export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.53.0", joins: "library", at: "../../std/releases/0.53.0", serves: [DataDescribedOnce] })
 
 /**
  * The library of continuous integration
@@ -32,7 +32,7 @@ export const ContinuousIntegration = pkg({
  * Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.3.0", joins: "library", from: "path", at: "../team/releases/0.3.0",
+  owner: "trame", packageName: "team", version: "0.4.0", joins: "library", from: "path", at: "../team/releases/0.4.0",
   serves: [DataDescribedOnce],
 })
 

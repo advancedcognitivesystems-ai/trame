@@ -10,7 +10,7 @@
 
 ### Trame on the command line
 
-`TrameCli` · `src/architecture.ts:523`
+`TrameCli` · `src/architecture.ts:525`
 
 The `trame` program: build, views, laws, snapshot, publication, export, dev, assembly.
 
@@ -32,7 +32,7 @@ The `trame` program: build, views, laws, snapshot, publication, export, dev, ass
 
 ### Where an amendment goes
 
-`AmendmentPlace` · `src/architecture.ts:282`
+`AmendmentPlace` · `src/architecture.ts:284`
 
 An amendment written by trame amend or from the page is recorded where the project keeps its amendments: a concept, with its strategies. The first writes it in place, in the sources, beside the node it amends; a pull request will be another.
 
@@ -51,12 +51,13 @@ An amendment written by trame amend or from the page is recorded where the proje
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 - Owner: trame
 - Effects: read, write
@@ -67,7 +68,7 @@ An amendment written by trame amend or from the page is recorded where the proje
 
 ### Bundler
 
-`Bundler` · `src/architecture.ts:449`
+`Bundler` · `src/architecture.ts:451`
 
 Gathers the page's program and what it imports into a single module for the browser.
 
@@ -82,12 +83,13 @@ Gathers the page's program and what it imports into a single module for the brow
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 Decides 1 branch of the code:
 
@@ -102,7 +104,7 @@ Decides 1 branch of the code:
 
 ### Clock
 
-`Clock` · `src/architecture.ts:443`
+`Clock` · `src/architecture.ts:445`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -115,12 +117,13 @@ Decides 1 branch of the code:
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 - Owner: trame
 - Effects: read, time
@@ -131,7 +134,7 @@ Decides 1 branch of the code:
 
 ### What the code ran
 
-`CodeCoverage` · `src/architecture.ts:401`
+`CodeCoverage` · `src/architecture.ts:403`
 
 A piece of work (a scenario played) run alone and measured: how many times the code at each place asked ran, which says the ways each branch took (since g156). Measuring is a strategy: V8's coverage of the process, or nothing. A process measures from its start when it is started to (since g158: the engine's measure, which trame coverage asks).
 
@@ -151,12 +154,13 @@ A piece of work (a scenario played) run alone and measured: how many times the c
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 Decides 17 branches of the code:
 
@@ -187,7 +191,7 @@ Decides 17 branches of the code:
 
 ### Command line
 
-`CommandLine` · `src/architecture.ts:486`
+`CommandLine` · `src/architecture.ts:488`
 
 Exposes Trame's commands: reads the arguments, calls the command, exits with its code.
 
@@ -202,12 +206,13 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 - Owner: trame
 - Effects: terminal
@@ -218,7 +223,7 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 
 ### File reading
 
-`FileReading` · `src/architecture.ts:287`
+`FileReading` · `src/architecture.ts:289`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -231,30 +236,32 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
-Decides 55 branches of the code:
+Decides 60 branches of the code:
 
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:121`, Rule, `deps.values.isText(pinned)`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:184`, Rule, `built === undefined`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:191`, Rule, `ex0 === undefined`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:197`, Rule, `self0 === undefined`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:209`, Rule, `assembled === undefined`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:219`, Rule, `!(await compare(lib.root, join(tmp, saves.reference), join(tmp, saves.candidate)))`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:265`, Rule, `r.language === LanguageUse.shared && r.version !== inPlace`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:267`, Rule, `!sample.length`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:271`, Rule, `ran.status === deps.exitStatus.success`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:294`, Rule, `!deps.accept(report)`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:332`, Rule, `!existsSync(archived)`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:126`, Rule, `deps.values.isText(pinned)`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:189`, Rule, `built === undefined`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:196`, Rule, `ex0 === undefined`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:202`, Rule, `self0 === undefined`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:214`, Rule, `assembled === undefined`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:224`, Rule, `!(await compare(lib.root, join(tmp, saves.reference), join(tmp, saves.candidate)))`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:270`, Rule, `r.language === LanguageUse.shared && r.version !== inPlace`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:272`, Rule, `!sample.length`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:276`, Rule, `ran.status === deps.exitStatus.success`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:299`, Rule, `!deps.accept(report)`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:368`, Rule, `existsSync(join(root, file))`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:376`, Rule, `!existsSync(archived)`
 - [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:429`, Rule, `!deps.reading.existsSync(deps.paths.join(at, configuration))`
 - [Ship](commands.md#Ship), `src/code/commands/ship.ts:256`, Rule, `fingerprint === undefined`
 - [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:121`, Rule, `!deps.reading.existsSync(tsconfig) || deps.reading.readFileSync(tsconfig, deps.encodings.utf8) !== configured`
-- [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:168`, Rule, `JSON.stringify(derived) !== JSON.stringify(configuration)`
+- [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:170`, Rule, `JSON.stringify(derived) !== JSON.stringify(configuration)`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:318`, Rule, `!existsSync(file)`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:321`, Rule, `lock.packages`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:322`, Rule, `path.startsWith(under)`
@@ -292,20 +299,24 @@ Decides 55 branches of the code:
 - [The runs of a project](engine.md#ProjectRuns), `src/code/engine/kept-runs.ts:49`, Rule, `skipped.has(entry.name) || left.has(path)`
 - [Packages from the local registry](platform.md#LocalRegistry), `src/code/platform/local-registry.ts:25`, Rule, `!reading.existsSync(at)`
 - [Packages from the local registry](platform.md#LocalRegistry), `src/code/platform/local-registry.ts:29`, Rule, `!reading.existsSync(file)`
-- [Packages from the local registry](platform.md#LocalRegistry), `src/code/platform/local-registry.ts:36`, Rule, `reading.existsSync(dir)`
+- [Packages from the local registry](platform.md#LocalRegistry), `src/code/platform/local-registry.ts:40`, Rule, `reading.existsSync(dir)`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:52`, Rule, `record?.archive === undefined || engine.reaches === undefined`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:57`, Rule, `reading.existsSync(join(generation, file))`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:62`, Rule, `engine.libraries`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:65`, Rule, `made[library] === undefined`
 - [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:80`, Rule, `lib !== undefined && locked(lib.home)`
 - [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:101`, Rule, `generationLock !== undefined && generationLock !== repositoryLock`
 
 - Owner: trame
 - Effects: read
-- Used by: [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [The manifest written](command-scenarios.md#ManifestWritten), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [A published value changed](command-scenarios.md#PublishedValueChanged), [Advance](commands.md#Advance), [Audit the packages](commands.md#Audit), [Deliver](commands.md#Deliver), [Evidence brought back](commands.md#EvidenceBringing), [Examples](commands.md#Examples), [Start a project](commands.md#Init), [Preparation](commands.md#Preparation), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [Ship](commands.md#Ship), [What a project takes, written](commands.md#Taking), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [Compiler](engine.md#Compiler), [The fingerprint of an engine](engine.md#EngineFingerprint), [Laws](engine.md#Laws), [Lock](engine.md#Lock), [Project](engine.md#Project), [The runs of a project](engine.md#ProjectRuns), [Views](engine.md#Views), [Watching a project](engine.md#Watching), [Drivers](languages.md#Drivers), [Amendments in place](platform.md#InPlaceSources), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [The graph as before](scenarios.md#GraphLikeBefore), [A measure recorded](shipping.md#MeasureRecording), [Evidence of the SDLC](shipping.md#SdlcEvidence), [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), [Syntax reader](syntax.md#SyntaxReader)
+- Used by: [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [The manifest written](command-scenarios.md#ManifestWritten), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [A published value changed](command-scenarios.md#PublishedValueChanged), [Advance](commands.md#Advance), [Audit the packages](commands.md#Audit), [Deliver](commands.md#Deliver), [Evidence brought back](commands.md#EvidenceBringing), [Examples](commands.md#Examples), [Start a project](commands.md#Init), [Preparation](commands.md#Preparation), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [Ship](commands.md#Ship), [What a project takes, written](commands.md#Taking), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [Compiler](engine.md#Compiler), [The fingerprint of an engine](engine.md#EngineFingerprint), [Laws](engine.md#Laws), [Lock](engine.md#Lock), [Project](engine.md#Project), [The runs of a project](engine.md#ProjectRuns), [Views](engine.md#Views), [Watching a project](engine.md#Watching), [Drivers](languages.md#Drivers), [Amendments in place](platform.md#InPlaceSources), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [The graph as before](scenarios.md#GraphLikeBefore), [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), [A measure recorded](shipping.md#MeasureRecording), [Evidence of the SDLC](shipping.md#SdlcEvidence), [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), [Syntax reader](syntax.md#SyntaxReader)
 - Implemented by: [System files, for reading](platform.md#DiskReading), [Files in memory, over the disk](platform.md#MemoryFiles)
 
 <a id="FileTrees"></a>
 
 ### File trees
 
-`FileTrees` · `src/architecture.ts:474`
+`FileTrees` · `src/architecture.ts:476`
 
 Copies, links, removes and compares files and directories: what an advance does with documents and generations.
 
@@ -329,12 +340,13 @@ Copies, links, removes and compares files and directories: what an advance does 
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 Decides 3 branches of the code:
 
@@ -344,14 +356,14 @@ Decides 3 branches of the code:
 
 - Owner: trame
 - Effects: process, read, write
-- Used by: [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [Advance](commands.md#Advance), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A directory copied is the same as the original](doctor.md#TreesAnswer), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry)
+- Used by: [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [Advance](commands.md#Advance), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A directory copied is the same as the original](doctor.md#TreesAnswer), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage)
 - Implemented by: [Trees on disk](platform.md#DiskTrees), [Files in memory, over the disk](platform.md#MemoryFiles)
 
 <a id="FileWriting"></a>
 
 ### File writing
 
-`FileWriting` · `src/architecture.ts:292`
+`FileWriting` · `src/architecture.ts:294`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -364,12 +376,13 @@ Decides 3 branches of the code:
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 - Owner: trame
 - Effects: write
@@ -380,7 +393,7 @@ Decides 3 branches of the code:
 
 ### Hashing
 
-`Hashing` · `src/architecture.ts:333`
+`Hashing` · `src/architecture.ts:335`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -393,16 +406,17 @@ Decides 3 branches of the code:
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 Decides 2 branches of the code:
 
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:332`, Rule, `!existsSync(archived)`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:376`, Rule, `!existsSync(archived)`
 - [Syntax reader](syntax.md#SyntaxReader), `src/code/syntax/reader.ts:346`, Rule, `known`
 
 - Owner: trame
@@ -413,7 +427,7 @@ Decides 2 branches of the code:
 
 ### Results kept
 
-`KeptResults` · `src/architecture.ts:384`
+`KeptResults` · `src/architecture.ts:386`
 
 What a computation found, kept under its key while the process runs. Asked again, the computation finds it there and checks that what it read is as it was before giving it: the reading of a program by the compiler of TypeScript, the parsing of a file by tree-sitter. The scenarios load the same projects again and again; each is read once.
 
@@ -428,12 +442,13 @@ What a computation found, kept under its key while the process runs. Asked again
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 Decides 1 branch of the code:
 
@@ -447,7 +462,7 @@ Decides 1 branch of the code:
 
 ### Runs kept
 
-`KeptRuns` · `src/architecture.ts:393`
+`KeptRuns` · `src/architecture.ts:395`
 
 What a run found (a scenario played), kept under the fingerprint of what it ran: given back while the code it runs is as it was and, beyond the process, while the engine and the files the project reads are as they were. A build played Poselia's scenarios eleven times and the example's thirty-six; a shipment compiles Trame's graph a dozen times with the same code.
 
@@ -462,12 +477,13 @@ What a run found (a scenario played), kept under the fingerprint of what it ran:
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 Decides 17 branches of the code:
 
@@ -498,7 +514,7 @@ Decides 17 branches of the code:
 
 ### Module loader
 
-`ModuleLoader` · `src/architecture.ts:304`
+`ModuleLoader` · `src/architecture.ts:306`
 
 Runs a module of the graph, of a kind or of a view, and reads what it exports.
 
@@ -519,12 +535,13 @@ Runs a module of the graph, of a kind or of a view, and reads what it exports.
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 - Owner: trame
 - Effects: execution, read
@@ -535,7 +552,7 @@ Runs a module of the graph, of a kind or of a view, and reads what it exports.
 
 ### Packages installed
 
-`PackageInstalls` · `src/architecture.ts:462`
+`PackageInstalls` · `src/architecture.ts:464`
 
 Installs the packages a project's manifest names and keeps its lockfile with them, so that what a runner installs from the lockfile is what the manifest says (since g100). A choice of installer: npm first.
 
@@ -550,12 +567,13 @@ Installs the packages a project's manifest names and keeps its lockfile with the
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 - Owner: trame
 - Effects: network, process, write
@@ -566,7 +584,7 @@ Installs the packages a project's manifest names and keeps its lockfile with the
 
 ### Reports on packages
 
-`PackageReports` · `src/architecture.ts:455`
+`PackageReports` · `src/architecture.ts:457`
 
 What the registry says of the packages a project installs: their known vulnerabilities, their latest versions.
 
@@ -581,12 +599,13 @@ What the registry says of the packages a project installs: their known vulnerabi
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 - Owner: trame
 - Effects: network, process
@@ -597,7 +616,7 @@ What the registry says of the packages a project installs: their known vulnerabi
 
 ### Paths
 
-`Paths` · `src/architecture.ts:298`
+`Paths` · `src/architecture.ts:300`
 
 Computations on file paths, without touching the files.
 
@@ -612,39 +631,41 @@ Computations on file paths, without touching the files.
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
-Decides 74 branches of the code:
+Decides 80 branches of the code:
 
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:121`, Rule, `deps.values.isText(pinned)`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:184`, Rule, `built === undefined`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:191`, Rule, `ex0 === undefined`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:197`, Rule, `self0 === undefined`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:209`, Rule, `assembled === undefined`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:217`, Rule, `built === undefined`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:219`, Rule, `!(await compare(lib.root, join(tmp, saves.reference), join(tmp, saves.candidate)))`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:224`, Rule, `ex1 === undefined`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:230`, Rule, `self1 === undefined`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:236`, Rule, `reassembled === undefined`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:243`, Rule, `self2 === undefined`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:253`, Rule, `again === undefined`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:259`, Rule, `x.trim()`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:265`, Rule, `r.language === LanguageUse.shared && r.version !== inPlace`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:267`, Rule, `!sample.length`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:271`, Rule, `ran.status === deps.exitStatus.success`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:294`, Rule, `!deps.accept(report)`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:332`, Rule, `!existsSync(archived)`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:399`, Rule, `!deps.project.isHome(project)`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:126`, Rule, `deps.values.isText(pinned)`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:189`, Rule, `built === undefined`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:196`, Rule, `ex0 === undefined`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:202`, Rule, `self0 === undefined`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:214`, Rule, `assembled === undefined`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:222`, Rule, `built === undefined`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:224`, Rule, `!(await compare(lib.root, join(tmp, saves.reference), join(tmp, saves.candidate)))`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:229`, Rule, `ex1 === undefined`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:235`, Rule, `self1 === undefined`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:241`, Rule, `reassembled === undefined`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:248`, Rule, `self2 === undefined`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:258`, Rule, `again === undefined`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:264`, Rule, `x.trim()`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:270`, Rule, `r.language === LanguageUse.shared && r.version !== inPlace`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:272`, Rule, `!sample.length`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:276`, Rule, `ran.status === deps.exitStatus.success`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:299`, Rule, `!deps.accept(report)`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:368`, Rule, `existsSync(join(root, file))`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:376`, Rule, `!existsSync(archived)`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:443`, Rule, `!deps.project.isHome(project)`
 - [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:429`, Rule, `!deps.reading.existsSync(deps.paths.join(at, configuration))`
 - [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:432`, Rule, `!read`
 - [Ship](commands.md#Ship), `src/code/commands/ship.ts:256`, Rule, `fingerprint === undefined`
 - [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:121`, Rule, `!deps.reading.existsSync(tsconfig) || deps.reading.readFileSync(tsconfig, deps.encodings.utf8) !== configured`
-- [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:168`, Rule, `JSON.stringify(derived) !== JSON.stringify(configuration)`
+- [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:170`, Rule, `JSON.stringify(derived) !== JSON.stringify(configuration)`
 - [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), `src/doctor.ts:116`, Rule, `ran.status === exitStatus.success`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:318`, Rule, `!existsSync(file)`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:321`, Rule, `lock.packages`
@@ -687,8 +708,13 @@ Decides 74 branches of the code:
 - [Packages by their local path](platform.md#LocalPaths), `src/code/platform/local-paths.ts:16`, Rule, `!base.split(sep).join(specifiers.separator).startsWith(specifiers.parent)`
 - [Packages from the local registry](platform.md#LocalRegistry), `src/code/platform/local-registry.ts:25`, Rule, `!reading.existsSync(at)`
 - [Packages from the local registry](platform.md#LocalRegistry), `src/code/platform/local-registry.ts:29`, Rule, `!reading.existsSync(file)`
-- [Packages from the local registry](platform.md#LocalRegistry), `src/code/platform/local-registry.ts:36`, Rule, `reading.existsSync(dir)`
+- [Packages from the local registry](platform.md#LocalRegistry), `src/code/platform/local-registry.ts:35`, Rule, `version === undefined || versionOf(name, version) !== at`
+- [Packages from the local registry](platform.md#LocalRegistry), `src/code/platform/local-registry.ts:40`, Rule, `reading.existsSync(dir)`
 - [Files in memory, over the disk](platform.md#MemoryFiles), `src/code/platform/memory-files.ts:67`, Rule, `sequences.head(relative(dir, f).split(sep))`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:52`, Rule, `record?.archive === undefined || engine.reaches === undefined`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:57`, Rule, `reading.existsSync(join(generation, file))`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:62`, Rule, `engine.libraries`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:65`, Rule, `made[library] === undefined`
 - [A measure recorded](shipping.md#MeasureRecording), `src/code/commands/measure-records.ts:48`, Rule, `reading.existsSync(file)`
 - [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:80`, Rule, `lib !== undefined && locked(lib.home)`
 - [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:101`, Rule, `generationLock !== undefined && generationLock !== repositoryLock`
@@ -697,14 +723,14 @@ Decides 74 branches of the code:
 - [Syntax reader](syntax.md#SyntaxReader), `src/code/syntax/reader.ts:346`, Rule, `known`
 
 - Owner: trame
-- Used by: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [Declarations published](command-scenarios.md#DeclarationsPublished), [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [A value amended](command-scenarios.md#ValueAmended), [Advance](commands.md#Advance), [An amendment prepared](commands.md#Amending), [Assemble a component](commands.md#Assemble), [Audit the packages](commands.md#Audit), [A command of the project, or a view](commands.md#CommandOrView), [Deliver](commands.md#Deliver), [Evidence brought back](commands.md#EvidenceBringing), [Examples](commands.md#Examples), [Start a project](commands.md#Init), [Preparation](commands.md#Preparation), [What a person may do to a project, through the API](commands.md#ProjectActs), [The project's page](commands.md#ProjectPage), [Record evidence](commands.md#RecordEvidence), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [Ship](commands.md#Ship), [What a project takes, written](commands.md#Taking), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A directory copied is the same as the original](doctor.md#TreesAnswer), [Assembly](engine.md#Assembly), [Compiler](engine.md#Compiler), [The fingerprint of an engine](engine.md#EngineFingerprint), [Laws](engine.md#Laws), [Lock](engine.md#Lock), [Project](engine.md#Project), [The runs of a project](engine.md#ProjectRuns), [Static reading](engine.md#StaticAnalysis), [Views](engine.md#Views), [Watching a project](engine.md#Watching), [Wiring](engine.md#Wiring), [Drivers](languages.md#Drivers), [Checked by TypeScript 7](platform.md#CheckedByTypeScriptSeven), [Example process](platform.md#ExampleProcess), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [Files in memory, over the disk](platform.md#MemoryFiles), [No installer in test](platform.md#NoInstallsInTest), [The graph as before](scenarios.md#GraphLikeBefore), [TypeScript 7 checks as TypeScript 6 does](scenarios.md#TypesCheckedAsTypeScriptSixChecks), [A measure recorded](shipping.md#MeasureRecording), [Evidence of the SDLC](shipping.md#SdlcEvidence), [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), [Syntax reader](syntax.md#SyntaxReader), [Terraform writer](terraform.md#TerraformWriter), [TypeScript writer](typescript.md#TypeScriptWriter)
+- Used by: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [Declarations published](command-scenarios.md#DeclarationsPublished), [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [A value amended](command-scenarios.md#ValueAmended), [Advance](commands.md#Advance), [An amendment prepared](commands.md#Amending), [Assemble a component](commands.md#Assemble), [Audit the packages](commands.md#Audit), [A command of the project, or a view](commands.md#CommandOrView), [Deliver](commands.md#Deliver), [Evidence brought back](commands.md#EvidenceBringing), [Examples](commands.md#Examples), [Start a project](commands.md#Init), [Preparation](commands.md#Preparation), [What a person may do to a project, through the API](commands.md#ProjectActs), [The project's page](commands.md#ProjectPage), [Record evidence](commands.md#RecordEvidence), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [Ship](commands.md#Ship), [What a project takes, written](commands.md#Taking), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A directory copied is the same as the original](doctor.md#TreesAnswer), [Assembly](engine.md#Assembly), [Compiler](engine.md#Compiler), [The fingerprint of an engine](engine.md#EngineFingerprint), [Laws](engine.md#Laws), [Lock](engine.md#Lock), [Project](engine.md#Project), [The runs of a project](engine.md#ProjectRuns), [Static reading](engine.md#StaticAnalysis), [Views](engine.md#Views), [Watching a project](engine.md#Watching), [Wiring](engine.md#Wiring), [Drivers](languages.md#Drivers), [Checked by TypeScript 7](platform.md#CheckedByTypeScriptSeven), [Example process](platform.md#ExampleProcess), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [Files in memory, over the disk](platform.md#MemoryFiles), [No installer in test](platform.md#NoInstallsInTest), [The graph as before](scenarios.md#GraphLikeBefore), [TypeScript 7 checks as TypeScript 6 does](scenarios.md#TypesCheckedAsTypeScriptSixChecks), [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), [A measure recorded](shipping.md#MeasureRecording), [Evidence of the SDLC](shipping.md#SdlcEvidence), [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), [Syntax reader](syntax.md#SyntaxReader), [Terraform writer](terraform.md#TerraformWriter), [TypeScript writer](typescript.md#TypeScriptWriter)
 - Implemented by: [Node paths](platform.md#NodePaths)
 
 <a id="Prelude"></a>
 
 ### Prelude
 
-`Prelude` · `src/architecture.ts:274`
+`Prelude` · `src/architecture.ts:276`
 
 The registry of nodes and kinds, and the tooling of frozen programs: what the language shares with the engine.
 
@@ -719,12 +745,13 @@ The registry of nodes and kinds, and the tooling of frozen programs: what the la
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 Decides 53 branches of the code:
 
@@ -780,7 +807,7 @@ Decides 53 branches of the code:
 - [Lock](engine.md#Lock), `src/code/engine/lock.ts:104`, Rule, `refused.length`
 - [Lock](engine.md#Lock), `src/code/engine/lock.ts:109`, Rule, `!node`
 - [Lock](engine.md#Lock), `src/code/engine/lock.ts:127`, Rule, `lock.published[ref] !== undefined || !parts.length`
-- [tsx loader](platform.md#TsxLoader), `src/code/platform/tsx-loader.ts:47`, Rule, `file === undefined`
+- [tsx loader](platform.md#TsxLoader), `src/code/platform/tsx-loader.ts:52`, Rule, `file === undefined`
 
 - Owner: trame
 - Effects: read
@@ -793,7 +820,7 @@ Decides 53 branches of the code:
 
 ### Process
 
-`Process` · `src/architecture.ts:422`
+`Process` · `src/architecture.ts:424`
 
 The current directory, the environment, and starting other processes.
 
@@ -819,12 +846,13 @@ The current directory, the environment, and starting other processes.
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 Decides 2 branches of the code:
 
@@ -840,7 +868,7 @@ Decides 2 branches of the code:
 
 ### Process log
 
-`ProcessLog` · `src/architecture.ts:587`
+`ProcessLog` · `src/architecture.ts:589`
 
 In a scenario: where the next commands run, what the programs started answer, and which were started.
 
@@ -855,12 +883,13 @@ In a scenario: where the next commands run, what the programs started answer, an
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 - Owner: trame
 - Used by: [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [A component run](command-scenarios.md#ComponentRun), [The doctor](command-scenarios.md#DoctorAsks), [A library carries kinds](command-scenarios.md#KindsCarried), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [The packages audited](command-scenarios.md#PackagesAudited), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The page delivered](command-scenarios.md#PageDelivered), [A part of a value removed](command-scenarios.md#PartRemoved), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A command of the project](command-scenarios.md#ProjectCommandRun), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [A generation advanced in one command](sdlc.md#AdvancedInOneCommand)
@@ -870,7 +899,7 @@ In a scenario: where the next commands run, what the programs started answer, an
 
 ### Programs
 
-`Programs` · `src/architecture.ts:468`
+`Programs` · `src/architecture.ts:470`
 
 Runs another engine (a frozen generation, a candidate) and reads what it prints.
 
@@ -885,12 +914,13 @@ Runs another engine (a frozen generation, a candidate) and reads what it prints.
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 Decides 1 branch of the code:
 
@@ -905,7 +935,7 @@ Decides 1 branch of the code:
 
 ### Where readings are kept
 
-`ReadingStore` · `src/architecture.ts:416`
+`ReadingStore` · `src/architecture.ts:418`
 
 What a reader found of a project (the reading of its program by TypeScript, of a body by tree-sitter), under a key that names the code that read and the files as they were (since g170): whatever process, build or engine reads with the same code finds it, the scenarios too.
 
@@ -920,12 +950,13 @@ What a reader found of a project (the reading of its program by TypeScript, of a
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 Decides 1 branch of the code:
 
@@ -941,7 +972,7 @@ Decides 1 branch of the code:
 
 ### Where runs are kept
 
-`RunStore` · `src/architecture.ts:408`
+`RunStore` · `src/architecture.ts:410`
 
 The runs of a project under their keys: in the process (the scenarios of the scenarios, the engine in memory), or on disk beyond it, where the next build, the assembly after it and the generation that rebuilds the same graph find them.
 
@@ -956,12 +987,13 @@ The runs of a project under their keys: in the process (the scenarios of the sce
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 - Owner: trame
 - Effects: keeps, read
@@ -973,7 +1005,7 @@ The runs of a project under their keys: in the process (the scenarios of the sce
 
 ### Syntax trees
 
-`SyntaxTrees` · `src/architecture.ts:314`
+`SyntaxTrees` · `src/architecture.ts:316`
 
 Parses a text with a tree-sitter grammar, and gives back what queries catch in it, as records. The only place that touches tree-sitter: no node of a tree crosses it.
 
@@ -988,12 +1020,13 @@ Parses a text with a tree-sitter grammar, and gives back what queries catch in i
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 - Owner: trame
 - Effects: execution, read
@@ -1005,7 +1038,7 @@ Parses a text with a tree-sitter grammar, and gives back what queries catch in i
 
 ### Terminal
 
-`Terminal` · `src/architecture.ts:435`
+`Terminal` · `src/architecture.ts:437`
 
 The arguments, the outputs, the exit code.
 
@@ -1028,12 +1061,13 @@ The arguments, the outputs, the exit code.
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 Decides 1 branch of the code:
 
@@ -1048,7 +1082,7 @@ Decides 1 branch of the code:
 
 ### Terminal log
 
-`TerminalLog` · `src/architecture.ts:581`
+`TerminalLog` · `src/architecture.ts:583`
 
 What the engine printed, when the terminal is simulated.
 
@@ -1063,12 +1097,13 @@ What the engine printed, when the terminal is simulated.
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 - Owner: trame
 - Used by: [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [The command line](command-scenarios.md#CommandLineChooses), [A component assembled](command-scenarios.md#ComponentAssembled), [Declarations published](command-scenarios.md#DeclarationsPublished), [The doctor](command-scenarios.md#DoctorAsks), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [The packages audited](command-scenarios.md#PackagesAudited), [A command of the project](command-scenarios.md#ProjectCommandRun), [A published value changed](command-scenarios.md#PublishedValueChanged), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped)
@@ -1078,7 +1113,7 @@ What the engine printed, when the terminal is simulated.
 
 ### Type checking
 
-`TypeChecking` · `src/architecture.ts:328`
+`TypeChecking` · `src/architecture.ts:330`
 
 The errors of a project's program, as a compiler of TypeScript finds them (B3, since g162): a strategy the engine's graph chooses, TypeScript 6 in the engine's process or TypeScript 7 in a process of its own. Reading the declarations stays with the TypeScript compiler, in the engine's process.
 
@@ -1093,12 +1128,13 @@ The errors of a project's program, as a compiler of TypeScript finds them (B3, s
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 - Owner: trame
 - Effects: process, read
@@ -1110,7 +1146,7 @@ The errors of a project's program, as a compiler of TypeScript finds them (B3, s
 
 ### TypeScript compiler
 
-`TypeScriptCompiler` · `src/architecture.ts:320`
+`TypeScriptCompiler` · `src/architecture.ts:322`
 
 Reads the code of the graph and checks it.
 
@@ -1125,12 +1161,13 @@ Reads the code of the graph and checks it.
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 Decides 2 branches of the code:
 
@@ -1147,7 +1184,7 @@ Decides 2 branches of the code:
 
 ### Write log
 
-`WriteLog` · `src/architecture.ts:575`
+`WriteLog` · `src/architecture.ts:577`
 
 What the engine wrote, when writing is simulated.
 
@@ -1162,12 +1199,13 @@ What the engine wrote, when writing is simulated.
 | [Test](../libs/documents/releases/0.9.0/docs/scenarios.md#Test) | none | — |
 | [Strict](../libs/judgment/releases/0.8.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/npm/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [On the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#OnTheMachine) | none | — |
 | [Test](../libs/signatures/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Merged by a person](../std/releases/0.52.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.52.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.52.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.52.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Merged by a person](../std/releases/0.53.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.53.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
 - Owner: trame
 - Used by: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [A component assembled](command-scenarios.md#ComponentAssembled), [A component run](command-scenarios.md#ComponentRun), [Declarations published](command-scenarios.md#DeclarationsPublished), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [The examples of a project, met](command-scenarios.md#ExamplesMet), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [The packages audited](command-scenarios.md#PackagesAudited), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The page delivered](command-scenarios.md#PageDelivered), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [A value amended](command-scenarios.md#ValueAmended)
@@ -1179,7 +1217,7 @@ What the engine wrote, when writing is simulated.
 
 ### Effects come from the vocabulary
 
-`KnownEffects` · `src/architecture.ts:595` · status: **held**
+`KnownEffects` · `src/architecture.ts:597` · status: **held**
 
 A port that declares an effect outside the "Effects" vocabulary, or the effects the language itself reads (LanguageEffect: what is asynchronous), is refused: the rules that read effects would miss it. Every port of the graph is judged, a library's too: its effects reach the components that bind it.
 
@@ -1201,7 +1239,7 @@ Respected everywhere.
 
 ### Only commands write
 
-`OnlyCommandsWrite` · `src/architecture.ts:546` · status: **held**
+`OnlyCommandsWrite` · `src/architecture.ts:548` · status: **held**
 
 The engine computes what to write; only a command writes it to disk: no function of the engine has the effect of writing, its own or through what it depends on.
 
@@ -1222,7 +1260,7 @@ Respected everywhere.
 
 ### Rendering does not read the graph
 
-`RenderingWithoutGraph` · `src/architecture.ts:535` · status: **held**
+`RenderingWithoutGraph` · `src/architecture.ts:537` · status: **held**
 
 A renderer receives only the intermediate format: no function of the module rendering reaches the prelude, even from afar through what it depends on.
 
@@ -1246,7 +1284,7 @@ Respected everywhere.
 
 ### Browser
 
-`Browser` · `src/architecture.ts:517`
+`Browser` · `src/architecture.ts:519`
 
 The browser that opens a page Trame wrote: exported to a file, published, or served by trame dev.
 
@@ -1257,20 +1295,20 @@ The browser that opens a page Trame wrote: exported to a file, published, or ser
 
 ### Local
 
-`Local` · `src/architecture.ts:494`
+`Local` · `src/architecture.ts:496`
 
 The machine where `trame` is started: real files, real terminal, real clock.
 
 - Owner: trame
 - Deploys: [Trame on the command line](#TrameCli), [Trame's SDLC](sdlc.md#TrameSdlc)
-- Technical choices: [What the engine asks the machine](doctor.md#EngineQuestions), [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [Each origin its source](platform.md#EachOriginItsSource), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [NodePlatform](platform.md#NodePlatform), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [Readings are kept on disk, by the code that reads](platform.md#ReadingsKeptOnDisk), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [Types checked by TypeScript 7](platform.md#TypesCheckedOutsideTheEngine), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce), [Trame's history, on GitHub](sdlc.md#OurHistoryOnGitHub), [Where Trame is, on the machine](sdlc.md#OurPlaceChosen), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine), [The site Trame takes from std](sdlc.md#SiteOfStd), [What the machine must also have](sdlc.md#WhatTheMachineMustHave), [Every way, checked](shipping.md#EveryWayChecked), [The key git signs with](shipping.md#GitsKeyAtHand), [Our keys, read on GitHub](shipping.md#OurKeysOnGitHub), [Trame's ways of sealing](shipping.md#OurWaysOfSealing), [std's languages, read by the engine](syntax.md#StdLanguagesRead)
-- Runs the programs of: [Into the main branch](sdlc.md#IntoMain), [The next generation](sdlc.md#NextGeneration), [The repository as decided](sdlc.md#RepositorySet), [The site on GitHub Pages](sdlc.md#SiteOnPages)
+- Technical choices: [What the engine asks the machine](doctor.md#EngineQuestions), [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [Each origin its source](platform.md#EachOriginItsSource), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [NodePlatform](platform.md#NodePlatform), [npm on this machine](platform.md#NpmOnThisMachine), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [Readings are kept on disk, by the code that reads](platform.md#ReadingsKeptOnDisk), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk), [Trame's names on npm](platform.md#TrameNamesOnNpm), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [Types checked by TypeScript 7](platform.md#TypesCheckedOutsideTheEngine), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce), [Trame's generations published from a machine](sdlc.md#GenerationsPublished), [Trame's history, on GitHub](sdlc.md#OurHistoryOnGitHub), [Where Trame is, on the machine](sdlc.md#OurPlaceChosen), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine), [The site Trame takes from std](sdlc.md#SiteOfStd), [What the machine must also have](sdlc.md#WhatTheMachineMustHave), [Every way, checked](shipping.md#EveryWayChecked), [The key git signs with](shipping.md#GitsKeyAtHand), [Our keys, read on GitHub](shipping.md#OurKeysOnGitHub), [Trame's ways of sealing](shipping.md#OurWaysOfSealing), [std's languages, read by the engine](syntax.md#StdLanguagesRead)
+- Runs the programs of: [Into the main branch](sdlc.md#IntoMain), [The next generation](sdlc.md#NextGeneration), [On npm](sdlc.md#OnNpm), [The repository as decided](sdlc.md#RepositorySet), [The site on GitHub Pages](sdlc.md#SiteOnPages)
 
 <a id="Session"></a>
 
 ### A session of Claude Code
 
-`Session` · `src/architecture.ts:501`
+`Session` · `src/architecture.ts:503`
 
 A machine in Anthropic's cloud where Claude works on Trame's repository: real files and terminal, like Local, but GitHub is reached through a proxy that refuses its GraphQL and offers routes of its own (E3).
 
@@ -1281,7 +1319,7 @@ A machine in Anthropic's cloud where Claude works on Trame's repository: real fi
 
 ### Test
 
-`Test` · `src/architecture.ts:510`
+`Test` · `src/architecture.ts:512`
 
 The scenarios: the engine reads the real files of the example (or of the project a scenario enters), but what it writes is kept in memory over them, what it prints too, and the programs it starts answer what the scenario says. The build evaluates here what needs no environment of its own (the examples of syntax elements and languages): in memory, as scenarios are.
 
@@ -1289,4 +1327,4 @@ The scenarios: the engine reads the real files of the example (or of the project
 - The build evaluates here: true
 - Deploys: [Trame on the command line](#TrameCli)
 - Scenarios: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [A body is read and checked](command-scenarios.md#BodiesReadAndChecked), [The command line](command-scenarios.md#CommandLineChooses), [A component assembled](command-scenarios.md#ComponentAssembled), [A component run](command-scenarios.md#ComponentRun), [Declarations published](command-scenarios.md#DeclarationsPublished), [The doctor](command-scenarios.md#DoctorAsks), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [An example's output written again](command-scenarios.md#ExampleOutputRewritten), [The examples of a project, met](command-scenarios.md#ExamplesMet), [A library carries kinds](command-scenarios.md#KindsCarried), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [The packages audited](command-scenarios.md#PackagesAudited), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt), [The page delivered](command-scenarios.md#PageDelivered), [A part of a value removed](command-scenarios.md#PartRemoved), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson), [A command of the project](command-scenarios.md#ProjectCommandRun), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked), [A value amended](command-scenarios.md#ValueAmended), [Add-ons, in the order chosen](scenarios.md#AddOnsInOrder), [What an audience asks is written before the body](scenarios.md#AdmissionWrittenBeforeTheBody), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [Each branch classed by what decides it](scenarios.md#BranchesClassed), [The described engine compiles the example](scenarios.md#CompileExample), [V8 counts each way](scenarios.md#CountedEachWay), [The documents write in the decided language](scenarios.md#DocumentWords), [EngineReckons](scenarios.md#EngineReckons), [The graph as before](scenarios.md#GraphLikeBefore), [The rules that guard an entry point are built with it](scenarios.md#GuardsBuiltWithTheEntry), [A project judges harder, never softer](scenarios.md#JudgingHarder), [The laws of the kinds hold](scenarios.md#KindLaws), [TypeScript 7 checks as TypeScript 6 does](scenarios.md#TypesCheckedAsTypeScriptSixChecks), [A generation advanced in one command](sdlc.md#AdvancedInOneCommand), [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [Trame's history is read on GitHub](sdlc.md#OurHistoryLinked), [The repository is set as the graph decides](sdlc.md#SettingTheRepository)
-- Technical choices: [What the engine asks the machine](doctor.md#EngineQuestions), [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [Each origin its source](platform.md#EachOriginItsSource), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [Scenarios run in memory](platform.md#InMemoryScenarios), [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [NodePlatform](platform.md#NodePlatform), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [Readings are kept on disk, by the code that reads](platform.md#ReadingsKeptOnDisk), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [Types checked by TypeScript 7](platform.md#TypesCheckedOutsideTheEngine), [The formats of a command's documents](rendering.md#AnswersAsChosen), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [The sample add-ons, second first](scenarios.md#SampleAddOnsInOrder), [Trame's history, on GitHub](sdlc.md#OurHistoryOnGitHub), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [The SDLC in memory](sdlc.md#SdlcInMemory), [Every way, checked](shipping.md#EveryWayChecked), [No key, in the scenarios](shipping.md#NoKeyInTheScenarios), [The ways of sealing, in the scenarios](shipping.md#SealedInTheScenarios), [std's languages, read by the engine](syntax.md#StdLanguagesRead)
+- Technical choices: [What the engine asks the machine](doctor.md#EngineQuestions), [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [Scenarios run in memory](platform.md#InMemoryScenarios), [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [NodePlatform](platform.md#NodePlatform), [The origins of the scenarios](platform.md#OriginsOfTheScenarios), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [Readings are kept on disk, by the code that reads](platform.md#ReadingsKeptOnDisk), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [Types checked by TypeScript 7](platform.md#TypesCheckedOutsideTheEngine), [The formats of a command's documents](rendering.md#AnswersAsChosen), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [The sample add-ons, second first](scenarios.md#SampleAddOnsInOrder), [Trame's history, on GitHub](sdlc.md#OurHistoryOnGitHub), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [The SDLC in memory](sdlc.md#SdlcInMemory), [Every way, checked](shipping.md#EveryWayChecked), [No key, in the scenarios](shipping.md#NoKeyInTheScenarios), [The ways of sealing, in the scenarios](shipping.md#SealedInTheScenarios), [std's languages, read by the engine](syntax.md#StdLanguagesRead)

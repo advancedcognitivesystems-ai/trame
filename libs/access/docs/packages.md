@@ -98,14 +98,14 @@ The language the library is written in, at the generation the repository runs, b
 Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
 
 - Name: `team`
-- Version: `0.3.0`
+- Version: `0.4.0`
 - Installed: Not installed in the project: its lockfile lists no team
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../team/releases/0.3.0`
+- Its path: `../team/releases/0.4.0`
 
 - Owner: trame
 - Serves: [Callers known](product.md#CallersKnown)
@@ -119,14 +119,14 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The standard library: the caller of a request and its scope (std 0.42.0's access), HTTP's statuses and headers, the clock, the measures, the patterns.
 
 - Name: `std`
-- Version: `0.52.0`
+- Version: `0.53.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../../std/releases/0.52.0`
+- Its path: `../../std/releases/0.53.0`
 
 - Owner: trame
 - Serves: [Callers known](product.md#CallersKnown)

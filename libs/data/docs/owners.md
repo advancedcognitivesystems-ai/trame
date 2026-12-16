@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 1 | 110 |
+| trame | 0 | 0 | 2 | 108 |
 
 <a id="trame"></a>
 
@@ -13,6 +13,7 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `coverage-awaited` | 1 node of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
+| warning | `adoption-stale` | What it adopts has changed since it was adopted on 16 December 2026: to adopt again (trame evidence taken.TakenFromTheLibraries adopted --by trame), or to decide otherwise | [Taken from the libraries](taken.md#TakenFromTheLibraries) | trame |  |
 
 ### Owns
 
@@ -121,11 +122,9 @@
 | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
 | [documents](taken.md#documentsLibrary) | Package |  |
 | [Local](taken.md#Local) | Environment |  |
-| [The company's names on npm, chosen](taken.md#NamesChosen) | Technical choice | **unknown** |
-| [Our names on npm, here](taken.md#NamesOnNpmHere) | Function | **unknown** |
 | [npm](taken.md#npmLibrary) | Package |  |
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
-| [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) | Technical choice | **held** |
+| [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) | Technical choice | **unknown** |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **unknown** |
 | [Words of the kinds of data](words.md#DataKindWords) | Message catalog |  |
 

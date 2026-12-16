@@ -10,7 +10,7 @@
 | [The store keeps each caller to their own records](records.md#KeptByTheStore) | **held** | [Records in SQL](records.md#RecordsInSql) |
 | [The library's scenarios keep what they write as a product would](scenarios.md#KeptAsAProductWould) | **held** | [Documents, in memory](scenarios.md#InMemory), [PostgreSQL's dialect, read](scenarios.md#PostgresForScenarios), [Tables seeded, in memory](scenarios.md#SeededForScenarios), [SQLite, in memory](scenarios.md#SqliteForScenarios) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
-| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [The company's names on npm, chosen](taken.md#NamesChosen), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 
 ## Data · Principles
 
@@ -111,7 +111,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:80` · status: **unknown** · published
+`TakenFromTheLibraries` · `src/taken.ts:65` · status: **unknown** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 
@@ -121,5 +121,5 @@ Consequences: The project takes each composition whole in its environments; what
 
 - Decided by: trame
 - Serves: [Data described once](product.md#DataDescribedOnce)
-- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [The company's names on npm, chosen](taken.md#NamesChosen), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
-- Adopts: [The commands, taken whole](../.trame/commands/docs/compositions.md#CommandsTakenWhole), [The documents' choices, taken whole](../.trame/documents/docs/compositions.md#DocumentsTakenWhole), [Published from a machine, taken whole](../.trame/npm/docs/publication.md#PublishedTakenWhole)
+- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
+- Adopts: [The commands, taken whole](../.trame/commands/docs/compositions.md#CommandsTakenWhole), [The documents' choices, taken whole](../.trame/documents/docs/compositions.md#DocumentsTakenWhole), [Published from a machine, taken whole, under Trame's names](../.trame/npm/docs/publication.md#PublishedUnderTrameNames)

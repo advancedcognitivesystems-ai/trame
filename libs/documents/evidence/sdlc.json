@@ -1341,6 +1341,16 @@
     "seal": "c8fa15b437d656961ebd88b57b274c7b6c6c62db1fcbea81d1b42a0b75ee1539"
   },
   {
+    "node": "scenarios.HowTheScenariosRender",
+    "source": "adopted",
+    "fingerprint": "49d3d0ac",
+    "at": "2026-12-16",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "e9a372a73938b094ed81357878093abb8e84d1ce579b0f317201a9e958b498a7"
+  },
+  {
     "node": "sdlc.NextVersion",
     "at": "2026-12-16",
     "source": "shipped",
@@ -1496,5 +1506,15 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "8a5ce29fc100b5fc77983b066b7c346da17efd737cf78e7b84400ac3e5ddd95b"
+  },
+  {
+    "node": "taken.TakenFromTheLibraries",
+    "source": "adopted",
+    "fingerprint": "abe88370",
+    "at": "2026-12-16",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "6ec3a505bee97104179be35d8126c47025a1b88490bc4d314bc45718e39753f4"
   }
 ]

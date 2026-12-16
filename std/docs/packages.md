@@ -78,14 +78,14 @@ The language the library is written in, at the generation it pins: reached by it
 Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
 
 - Name: `team`
-- Version: `0.3.0`
+- Version: `0.4.0`
 - Installed: Not installed in the project: its lockfile lists no team
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../libs/team/releases/0.3.0`
+- Its path: `../libs/team/releases/0.4.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)

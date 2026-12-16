@@ -96,14 +96,14 @@ The language the library is written in, at the generation the repository runs, b
 Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
 
 - Name: `team`
-- Version: `0.3.0`
+- Version: `0.4.0`
 - Installed: Not installed in the project: its lockfile lists no team
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../team/releases/0.3.0`
+- Its path: `../team/releases/0.4.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
@@ -117,13 +117,13 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The library the judgment is written with: the operations its bodies share, the patterns its choices follow, the standards it cites.
 
 - Name: `std`
-- Version: `0.52.0`
+- Version: `0.53.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../std/releases/0.52.0`
+- Its path: `../../std/releases/0.53.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)

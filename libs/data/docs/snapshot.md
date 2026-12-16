@@ -122,10 +122,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.3.0
+- Version: 0.4.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../team/releases/0.3.0
+- Its path: ../team/releases/0.4.0
 - Serves: Data described once
 
 ### std
@@ -134,9 +134,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.52.0
+- Version: 0.53.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.52.0
+- Its path: ../../std/releases/0.53.0
 - Serves: Data described once
 
 ## Data · Principles
@@ -994,15 +994,7 @@ Architecture decision · `TakenFromTheLibraries` · **unknown**
 - Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
 - Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
 - Serves: Data described once
-- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser, The company's names on npm, chosen, What libs/npm offers, taken: PublishedFromAMachine
-
-### Our names on npm, here
-
-Function · `NamesOnNpmHere` · **unknown**
-
-- Owner: trame
-- Parameters: { names: team/npm.OurNamesOnNpm }
-- Serves: Data described once
+- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser, What libs/npm offers, taken: PublishedFromAMachine
 
 ### commands
 
@@ -1032,9 +1024,9 @@ Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.1.1
+- Version: 0.2.0
 - How it joins the graph: library
-- Its path: ../npm/releases/0.1.1
+- Its path: ../npm/releases/0.2.0
 - Serves: Data described once
 
 ### What the libraries offer, taken: CommandsOnAMachine
@@ -1043,14 +1035,6 @@ Technical choice · `CommandsTaken` · **held**
 
 - Decided by: trame
 - Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
-- In: Local
-
-### The company's names on npm, chosen
-
-Technical choice · `NamesChosen` · **unknown**
-
-- Decided by: trame
-- Chooses: Our names on npm, here
 - In: Local
 
 ### What the libraries offer, taken: ThePageInABrowser
@@ -1063,7 +1047,7 @@ Technical choice · `PageTaken` · **held**
 
 ### What libs/npm offers, taken: PublishedFromAMachine
 
-Technical choice · `PublishedTaken` · **held**
+Technical choice · `PublishedTaken` · **unknown**
 
 - Decided by: trame
 - Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.

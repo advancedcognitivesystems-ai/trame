@@ -13,7 +13,7 @@
 | [One renderer, its syntax a choice](rendering.md#OneRendererManySyntaxes) | **held** | [Rendering of the files](rendering.md#FileRendering), [HTML writer](rendering.md#HtmlSyntax), [Markdown writer](rendering.md#MarkdownSyntax), [Mermaid diagrams](rendering.md#MermaidDiagrams), [Rendering in the page](rendering.md#PageRendering), [Plain text writer](rendering.md#PlainTextSyntax), [The renderer](rendering.md#Rendering), [Figures in SVG](rendering.md#SvgFigures), [Rendering in the terminal](rendering.md#TerminalRendering), [Figures as text](rendering.md#TextFigures) |
 | [The scenarios render as a project does](scenarios.md#HowTheScenariosRender) | **held** | [Figures in Mermaid](scenarios.md#FiguresInMermaid), [Files in Markdown](scenarios.md#FilesInMarkdown), [The formats of the answers](scenarios.md#FormatsOfTheAnswers), [The scenarios' language](scenarios.md#InTheScenariosLanguage), [Read by the engine](scenarios.md#LanguagesRead), [The page's figures in SVG](scenarios.md#PageFiguresDrawn), [The page in HTML](scenarios.md#PageInHtml), [Style sheets read beside the library](scenarios.md#SheetsRead), [Figures at a terminal, as text](scenarios.md#TerminalFiguresAsText), [The terminal in text](scenarios.md#TerminalInText) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
-| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [The company's names on npm, chosen](taken.md#NamesChosen), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 
 ## Documents · The page in a browser
 
@@ -183,7 +183,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:74` · status: **unknown** · published
+`TakenFromTheLibraries` · `src/taken.ts:59` · status: **unknown** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 
@@ -193,5 +193,5 @@ Consequences: The project takes each composition whole in its environments; what
 
 - Decided by: trame
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
-- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [The company's names on npm, chosen](taken.md#NamesChosen), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
-- Adopts: [The commands, taken whole](../.trame/commands/docs/compositions.md#CommandsTakenWhole), [Published from a machine, taken whole](../.trame/npm/docs/publication.md#PublishedTakenWhole)
+- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
+- Adopts: [The commands, taken whole](../.trame/commands/docs/compositions.md#CommandsTakenWhole), [Published from a machine, taken whole, under Trame's names](../.trame/npm/docs/publication.md#PublishedUnderTrameNames)

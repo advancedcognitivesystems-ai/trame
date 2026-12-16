@@ -13,7 +13,7 @@ import type { AdvanceMessages, CommandMessages } from "../../messages"
 import type { NodeEncodings, NodeModuleSpecifiers } from "#std/system"
 import type { Sha256 } from "#std/algorithms"
 import type { TextFile, UnifiedDiff } from "#std/text"
-import type { LanguageNames, TrameCommands, TrameEnvironment } from "../../conventions"
+import type { LanguageNames, ProjectStart, TrameCommands, TrameEnvironment } from "../../conventions"
 import type { ReferenceSyntax } from "#std/engine"
 import type { PackageSource } from "#std/tooling"
 import type { Advancement, AdvanceReport, EnginePin, LanguageSharing, Releases } from "../../generations"
@@ -23,7 +23,8 @@ import type { LanguageDescription } from "../../../trame/kernel"
 import type { Api as PreparationApi } from "./preparation"
 import type { Api as RecordsApi, GraphRecords, ReleaseRecord } from "./releases"
 import type { Api as ProjectApi } from "../engine/project"
-import type { Api as EnginesApi } from "../engine/engine-fingerprint"
+import type { Api as EnginesApi, EngineReach } from "../engine/engine-fingerprint"
+import type { Api as DriversApi } from "../languages/drivers"
 
 export interface Deps {
   /** The status the command returns to the system (POSIX). */
@@ -31,6 +32,10 @@ export interface Deps {
   preparation: PreparationApi
   /** The fingerprint of an engine: a generation frozen records its own. */
   engines: EnginesApi
+  /** The reader of the graph's language: what each module imports, from which a generation's reach is followed (since g172). */
+  drivers: DriversApi
+  /** The guides a project receives when it starts: a generation is frozen with them (since g172). */
+  start: ProvidedBy<typeof ProjectStart>
   line: ProvidedBy<typeof TrameCommands>
   layout: Layout
   advancement: ProvidedBy<typeof Advancement>
@@ -297,6 +302,44 @@ const body = (deps: Deps): Handler => async (req) => {
     return stop()
   }
 
+  /**
+   * What a generation's program reaches (since g172): the engine's sources and the libraries its modules import, each
+   * file once, from the program, by what the generation's manifest leads each name to; a module imported for its types
+   * only is never loaded, and is not reached. What the package of the generation carries, and what it runs with.
+   */
+  const reach = (base: string, program: string): EngineReach => {
+    const graphDriver = deps.drivers.graphDriver()
+    const { imports } = JSON.parse(readFileSync(join(base, layout.manifest), deps.encodings.utf8)) as { imports?: Record<string, string> }
+    const [extension] = deps.language.extensions
+    const { resolve, sep } = deps.paths
+    const { specifiers } = deps
+    const fileOf = (path: string) => [path, path + extension].find((f) => existsSync(f) && !deps.reading.statSync(f).isDirectory())
+    const target = (specifier: string, from: string): string | undefined => {
+      if (specifier.startsWith(specifiers.current) || specifier.startsWith(specifiers.parent)) return fileOf(resolve(dirname(from), specifier))
+      const [led] = Object.entries(imports ?? {}).flatMap(([name, to]) => {
+        const [before, after] = name.split(specifiers.pattern)
+        if (after === undefined) return specifier === name ? [to] : []
+        return specifier.startsWith(before) && specifier.endsWith(after) ? [to.split(specifiers.pattern).join(specifier.slice(before.length, specifier.length - after.length))] : []
+      })
+      return led === undefined ? undefined : fileOf(resolve(base, led))
+    }
+    const seen = new Set<string>()
+    const queue = [program]
+    for (let file = queue.shift(); file !== undefined; file = queue.shift()) {
+      if (seen.has(file)) continue
+      seen.add(file)
+      for (const i of graphDriver.read?.({ key: file, file }).imports ?? []) {
+        const to = i.typeOnly || i.computed ? undefined : target(i.module, file)
+        if (to !== undefined) queue.push(to)
+      }
+    }
+    const within = (dir: string) => [...seen].filter((f) => f.startsWith(join(base, dir) + sep))
+    return {
+      sources: within(layout.sources).map((f) => relative(base, f)).sort(),
+      libraries: libraries.filter((lib) => deps.counts.any(within(lib.path))).map((lib) => lib.name).sort(),
+    }
+  }
+
   if (o.promote !== undefined) {
     const number = next(n)
     const dest = join(generations, layout.generation + String(number))
@@ -319,9 +362,10 @@ const body = (deps: Deps): Handler => async (req) => {
     const fingerprint = deps.engines.of(dest, libraries.map((lib) => lib.path)) ?? empty
     // With the libraries it was made with, at their versions: what init references where it runs from the registry.
     const made = Object.fromEntries(libraries.flatMap((lib) => (lib.version === undefined ? [] : [[lib.name, lib.version]])))
-    writeFileSync(join(dest, layout.engine), deps.engines.record(deps.engines.codeOf(dest, libraries.map((lib) => lib.path)), made))
-    // Its packages, as installed: the generation can be run again on them.
-    for (const file of [layout.manifest, layout.lockfile]) if (existsSync(join(root, file))) trees.copy(join(root, file), join(dest, file))
+    // Its packages, as installed: the generation can be run again on them. Its launcher, and the guides a project it
+    // starts receives (since g172): what its package gives as its command, and what trame init copies.
+    for (const file of [layout.manifest, layout.lockfile, layout.launcherScript, ...deps.start.guides]) if (existsSync(join(root, file))) trees.copy(join(root, file), join(dest, file))
+    writeFileSync(join(dest, layout.engine), deps.engines.record(deps.engines.codeOf(dest, libraries.map((lib) => lib.path)), made, reach(dest, program)))
     // The language it was released with, archived once per fingerprint, with the example written in it.
     const language = [layout.prelude, layout.kinds, layout.views]
     const languageFiles = language.flatMap((d) => trees.files(join(root, d)).map((f) => join(d, f)))

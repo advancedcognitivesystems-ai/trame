@@ -12,7 +12,7 @@
     },
     "team": {
       "at": ".trame/team",
-      "version": "0.3.0"
+      "version": "0.4.0"
     },
     "commands": {
       "at": ".trame/commands",
@@ -24,7 +24,7 @@
     },
     "npm": {
       "at": ".trame/npm",
-      "version": "0.1.1"
+      "version": "0.2.0"
     }
   }
 }

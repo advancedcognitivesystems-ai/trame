@@ -10,10 +10,7 @@ import { Strategy } from "#std/patterns"
 import { AsTheLanguageSays } from "#judgment/hardening"
 import { CommandsOnAMachine, CommandsTakenWhole } from "#commands/compositions"
 import { ThePageInABrowser, DocumentsTakenWhole } from "#documents/compositions"
-import { fn } from "#trame/kinds/function"
 import { PublishedFromAMachine } from "#npm/publication"
-import { NpmNames } from "#npm/registry"
-import { OurNamesOnNpm } from "#team/npm"
 
 /**
  * commands
@@ -52,18 +49,6 @@ export const CommandsTaken = binding({ owner: "trame", takes: [CommandsOnAMachin
 export const PageTaken = binding({ owner: "trame", takes: [ThePageInABrowser], environments: [Browser] })
 
 /**
- * Our names on npm, here
- * How the company calls its packages on npm, as its catalog decides (libs/team): what it names nowhere stays its own.
- */
-export const NamesOnNpmHere = fn({ owner: "trame", implements: [NpmNames], deps: { names: OurNamesOnNpm }, body: ({ names }) => names, serves: [ReachedFromNpm] })
-
-/**
- * The company's names on npm, chosen
- * Where the project's commands run, its packages are called on npm as the company decides.
- */
-export const NamesChosen = binding({ owner: "trame", chooses: [NamesOnNpmHere], environments: [Local], follows: [Strategy] })
-
-/**
  * What libs/npm offers, taken: PublishedFromAMachine
  * Taken whole where the commands run: trame npm-publish publishes the newest version the project froze.
  */
@@ -79,7 +64,7 @@ export const TakenFromTheLibraries = adr({
   consequences: "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.",
   serves: [ReachedFromNpm],
   adopts: [CommandsTakenWhole, DocumentsTakenWhole],
-  appliedBy: [CommandsTaken, PageTaken, NamesChosen, PublishedTaken],
+  appliedBy: [CommandsTaken, PageTaken, PublishedTaken],
 })
 
 /**

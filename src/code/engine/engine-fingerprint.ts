@@ -97,10 +97,11 @@ const body = (deps: Deps) => {
     identityOf,
     /**
      * The record a generation keeps of its engine: its fingerprint, and the libraries it was made with, at their
-     * versions (since g141: what trame init references where the generation runs from the registry).
+     * versions (since g141: what trame init references where the generation runs from the registry); what its program
+     * reaches (since g172: what its package carries and runs with).
      */
-    record: (fingerprint: string, libraries: Readonly<Record<string, string>> = {}): string =>
-      JSON.stringify({ fingerprint, libraries }, undefined, deps.json.indentation),
+    record: (fingerprint: string, libraries: Readonly<Record<string, string>> = {}, reaches?: EngineReach): string =>
+      JSON.stringify({ fingerprint, libraries, ...(reaches === undefined ? {} : { reaches }) }, undefined, deps.json.indentation),
     /** The libraries a generation records it was made with, by their names, at their versions; none before g141. */
     libraries: (base: string): Readonly<Record<string, string>> => {
       const file = join(base, layout.engine)
@@ -109,6 +110,12 @@ const body = (deps: Deps) => {
       return deps.values.isObject(libraries) ? Object.fromEntries(Object.entries(libraries).filter(([, v]) => deps.values.isText(v))) as Record<string, string> : {}
     },
   }
+}
+
+/** What a generation's program reaches (since g172): the engine's sources, from the generation, and the libraries by name. */
+export interface EngineReach {
+  sources: readonly string[]
+  libraries: readonly string[]
 }
 
 export type Api = ReturnType<typeof body>

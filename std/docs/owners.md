@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 394 |
+| trame | 0 | 0 | 3 | 393 |
 
 <a id="trame"></a>
 
@@ -13,6 +13,7 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `coverage-awaited` | 2 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
+| warning | `adoption-stale` | What it adopts has changed since it was adopted on 16 December 2026: to adopt again (trame evidence taken.TakenFromTheLibraries adopted --by trame), or to decide otherwise | [Taken from the libraries](taken.md#TakenFromTheLibraries) | trame |  |
 | warning | `port-unrealized` | No realization, in any environment | [Where a package comes from](tooling.md#PackageSources) | trame |  |
 
 ### Owns
@@ -187,6 +188,7 @@
 | [Version 0.50.0](releases.md#R0_50_0) | Release |  |
 | [Version 0.51.0](releases.md#R0_51_0) | Release |  |
 | [Version 0.52.0](releases.md#R0_52_0) | Release |  |
+| [Version 0.53.0](releases.md#R0_53_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [Version 0.8.0](releases.md#R0_8_0) | Release |  |
@@ -330,11 +332,9 @@
 | [The library judges its own build](taken.md#JudgedWhereItIsMade) | Architecture decision | **held** |
 | [Judged as the language says](taken.md#LanguageJudgment) | Technical choice | **held** |
 | [Local](taken.md#Local) | Environment |  |
-| [The company's names on npm, chosen](taken.md#NamesChosen) | Technical choice | **unknown** |
-| [Our names on npm, here](taken.md#NamesOnNpmHere) | Function | **unknown** |
 | [npm](taken.md#npmLibrary) | Package |  |
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
-| [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) | Technical choice | **held** |
+| [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) | Technical choice | **unknown** |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **unknown** |
 | [Positions in a file](text.md#GnuPositions) | Standard |  |
 | [Characters that do not show](text.md#InvisibleCharacters) | Standard |  |

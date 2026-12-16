@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 4 | 100 |
+| trame | 0 | 0 | 5 | 98 |
 
 <a id="trame"></a>
 
@@ -16,6 +16,7 @@
 | warning | `rules-look-alike` | Computes the same kind of answer from the same kind of arguments as “Who calls a shipment's programs is identified” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so | [The data a shipment carries is reviewed](obligations.md#Reviewed) | trame |  |
 | warning | `rules-look-alike` | Computes the same kind of answer from the same kind of arguments as “A node reaches what it must” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so | [A node never reaches what it must not](rules.md#NeverReaches) | trame |  |
 | warning | `rules-look-alike` | Computes the same kind of answer from the same kind of arguments as “A node never reaches what it must not” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so | [A node reaches what it must](rules.md#Reaches) | trame |  |
+| warning | `adoption-stale` | What it adopts has changed since it was adopted on 16 December 2026: to adopt again (trame evidence taken.TakenFromTheLibraries adopted --by trame), or to decide otherwise | [Taken from the libraries](taken.md#TakenFromTheLibraries) | trame |  |
 
 ### Owns
 
@@ -115,11 +116,9 @@
 | [Browser](taken.md#Browser) | Environment |  |
 | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
 | [Local](taken.md#Local) | Environment |  |
-| [The company's names on npm, chosen](taken.md#NamesChosen) | Technical choice | **unknown** |
-| [Our names on npm, here](taken.md#NamesOnNpmHere) | Function | **unknown** |
 | [npm](taken.md#npmLibrary) | Package |  |
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
-| [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) | Technical choice | **held** |
+| [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) | Technical choice | **unknown** |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **unknown** |
 
 ## unassigned

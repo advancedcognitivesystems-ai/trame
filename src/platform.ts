@@ -12,6 +12,7 @@ import { TypeScriptSyntax, DocBlock, ExportDeclaration, ConstDeclaration, Call, 
 import { EngineFingerprint, KeptRunsScope, ProjectRuns, Positions } from "./engine"
 import { PageLoading } from "#std/platform"
 import { PackageSources, PackageOrigins, OriginSources } from "#std/tooling"
+import { NpmRegistry, NpmOnTheMachine, NamesOfTrame } from "#npm/registry"
 import { Http } from "#std/web"
 import { TsxPackage, TypeScriptPackage, TypeScriptSevenPackage, NodeTypes, WebTreeSitterPackage, TypeScriptGrammar, HtmlGrammar, CssGrammar, BashGrammar, YamlGrammar, EsbuildPackage, NpmLockfile } from "./packages"
 import { ExitStatus, NodeArguments, NodeCli, NodeEvents, Posix, NpmCli, NodeModuleSpecifiers, NodeEncodings, NpmManifest } from "#std/system"
@@ -707,13 +708,47 @@ export const PackagesByTheirOrigin = binding({
 
 /**
  * Each origin its source
- * The path and the local registry answer for their origins: every reference that names one of them is placed by it.
+ * The path, the local registry and npm (since g172) answer for their origins: every reference that names one of them
+ * is placed by it.
  */
 export const EachOriginItsSource = binding({
   owner: "trame",
-  chooses: [LocalPaths, LocalRegistry],
-  environments: [Local, Test],
+  chooses: [LocalPaths, LocalRegistry, NpmRegistry],
+  environments: [Local],
   follows: [Plugin],
+})
+
+/**
+ * The origins of the scenarios
+ * The path and the local registry, whose files the scenarios keep in memory: npm answers only on the network.
+ */
+export const OriginsOfTheScenarios = binding({
+  owner: "trame",
+  chooses: [LocalPaths, LocalRegistry],
+  environments: [Test],
+  follows: [Plugin],
+})
+
+/**
+ * npm on this machine
+ * The engine asks npm's command line itself where it runs, to install a project's packages from npm.
+ */
+export const NpmOnThisMachine = binding({
+  owner: "trame",
+  chooses: [NpmOnTheMachine],
+  environments: [Local],
+  follows: [Adapter],
+})
+
+/**
+ * Trame's names on npm
+ * The engine installs Trame's packages under the names libs/npm's catalog gives them.
+ */
+export const TrameNamesOnNpm = binding({
+  owner: "trame",
+  chooses: [NamesOfTrame],
+  environments: [Local],
+  follows: [Strategy],
 })
 
 /**
@@ -729,7 +764,23 @@ export const OriginsChosen = adr({
     "One port per origin": "every user of the packages would have to know the origins",
   },
   serves: [ReplaceableTechnology],
-  appliedBy: [OriginSources, EachOriginItsSource, PackagesByOrigin],
+  appliedBy: [OriginSources, EachOriginItsSource, OriginsOfTheScenarios, PackagesByOrigin],
+})
+
+/**
+ * A project reaches Trame from npm
+ * The engine installs from npm the language and the libraries a project references there (since g172).
+ */
+export const ProjectsFromNpm = adr({
+  owner: "trame",
+  context: "A project outside Trame's repository has none of its paths and no registry of a machine where Trame was published: it reaches the language and the libraries from npm, where each version is published, and an engine installed from npm starts it.",
+  consequences: "The engine chooses libs/npm's source of the origin npm beside the path and the local registry (EachOriginItsSource), npm's command line on the machine (NpmOnThisMachine) and Trame's names there (TrameNamesOnNpm); trame init references the language and the libraries from the origin that holds the engine, trame manifest installs them in the project's node_modules. The scenarios keep the path and the registry: npm answers only on the network.",
+  rejected: {
+    "A source of npm in the engine's own graph": "libs/npm offers it to every project that publishes there, and keeps it with the names it publishes under",
+    "Trame's names on npm in the engine": "the libraries that publish themselves could not read them: libs/npm's catalog is read by both",
+  },
+  serves: [ReplaceableTechnology],
+  appliedBy: [EachOriginItsSource, NpmOnThisMachine, TrameNamesOnNpm],
 })
 
 /**

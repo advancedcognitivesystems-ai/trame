@@ -53,3 +53,19 @@ How the company calls its packages on npm: a catalog the projects read
 
 - Released by: trame
 - Serves: [Who acts is declared once](product.md#DeclaredOnce)
+
+<a id="R0_4_0"></a>
+
+### Version 0.4.0
+
+`R0_4_0` · `src/releases.ts:51`
+
+Trame's names on npm moved to libs/npm, published with it: the catalog here is repealed, the people stay
+
+- Version: `0.4.0`
+- Released on: 16 December 2026
+- Fingerprint: `4c979f969661b67a`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who acts is declared once](product.md#DeclaredOnce)

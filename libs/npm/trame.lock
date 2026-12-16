@@ -9,21 +9,61 @@
       "consequences": "600d3fd5",
       "rejected": "c2fee030"
     },
+    "publication.PublishedTakenWholeRepealed": {
+      "statement": "3143ab00",
+      "owner": "6ee01ae8",
+      "why": "e1e40229",
+      "from": "6a09e667",
+      "repeals": "65c6d761"
+    },
+    "publication.PublishedUnderTrameNames": {
+      "statement": "d2d4cf06",
+      "context": "89b3d5bb",
+      "consequences": "26465b21",
+      "rejected": "72f771d8"
+    },
+    "registry.InTheProjectsModules": {
+      "statement": "8591fea2",
+      "context": "41dcd5d3",
+      "consequences": "4e0a644e",
+      "rejected": "76ccd85f"
+    },
     "registry.NpmAnOrigin": {
       "statement": "b0d6819a",
       "context": "1676b2ba",
       "consequences": "a8641fc4",
       "rejected": "180bf93c"
     },
+    "registry.NpmPackaging": {
+      "statement": "2e2e41ae",
+      "constants": "d6c64b10",
+      "source": "4fac9184",
+      "url": "b775f5b5"
+    },
     "registry.NpmPlace": {
       "statement": "efcf8764",
       "rejected": "593aae80"
+    },
+    "registry.NpmPlacement": {
+      "statement": "365e5c37",
+      "rejected": "68309980"
+    },
+    "registry.NpmPlaceRepealed": {
+      "statement": "9d3a66a6",
+      "owner": "6ee01ae8",
+      "why": "f44be61c",
+      "from": "6a09e667",
+      "repeals": "d12cd614"
     },
     "registry.NpmWords": {
       "statement": "af5516f4",
       "constants": "6b4d04a2",
       "source": "c61c5e34",
       "url": "6cb3b244"
+    },
+    "registry.TrameOnNpm": {
+      "statement": "bc5dc3a5",
+      "rejected": "238e82ee"
     },
     "scenarios.HowTheScenariosRun": {
       "statement": "9ec2b58b",

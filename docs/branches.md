@@ -195,7 +195,7 @@ From what its condition reads and what each parameter brings: its class, its tes
 - Own workings: 1
 
 - Owner: trame
-- Parameters: `gives` ← [What a dependency brings a branch](#WhatADependencyGives) · `refused` ← [Which branches are refused](#BranchesRefused) · `tested` ← [Which branches the scenarios run both ways](#BranchesTested) · `counts` ← [Counts](../std/releases/0.52.0/docs/algebra.md#Counts)
+- Parameters: `gives` ← [What a dependency brings a branch](#WhatADependencyGives) · `refused` ← [Which branches are refused](#BranchesRefused) · `tested` ← [Which branches the scenarios run both ways](#BranchesTested) · `counts` ← [Counts](../std/releases/0.53.0/docs/algebra.md#Counts)
 - Body: `./code/engine/branch-classes.ts` (typescript)
 - Serves: [Every choice is a strategy of its domain](product.md#StrategiesOfTheirDomain)
 - Applies: [The scenarios run each branch both ways](#BranchesRunBothWays), [Every branch is classed by what decides it](#EveryBranchClassed)

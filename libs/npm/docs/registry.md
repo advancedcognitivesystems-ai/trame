@@ -4,13 +4,34 @@
 
 > **Nothing to report**
 
-## Standard
+## Standards
+
+<a id="NpmPackaging"></a>
+
+### npm's dev dependencies and Node's package fields
+
+`NpmPackaging` · `src/registry.ts:155` · published
+
+How a version is installed as an exact dev dependency of a project, and the fields of a manifest by which Node.js resolves what a package's files import and what it offers, and npm runs its programs (since 0.2.0).
+
+Source: npm documentation: npm install (--save-dev, --save-exact); package.json (bin, devDependencies); Node.js documentation, Packages: "exports", "imports", subpath patterns · `https://nodejs.org/api/packages.html#subpath-patterns`
+
+| Constant | Value | Meaning |
+|---|---|---|
+| `saveDev` | `--save-dev` | Written in the manifest's devDependencies: what the project builds with, not what its product runs with |
+| `saveExact` | `--save-exact` | At the very version installed, not a range from it |
+| `exports` | `exports` | What the package offers by name: each subpath, opened by ./, and the file it leads to |
+| `bin` | `bin` | The programs the package gives a command to run: each name and its file |
+
+- Maintained by: trame
+- Serves: [Reached from npm](product.md#ReachedFromNpm)
+- Used by: [npm on the machine](#NpmOnTheMachine), [Packages from npm](#NpmRegistry), [npm's source answers for the names](scenarios.md#SourceAnswersForTheNames)
 
 <a id="NpmWords"></a>
 
 ### npm's command line and manifest
 
-`NpmWords` · `src/registry.ts:61` · published
+`NpmWords` · `src/registry.ts:117` · published
 
 The commands npm's command line is given, and the fields of a manifest npm reads when it publishes a package.
 
@@ -45,35 +66,90 @@ Source: npm documentation: npm view, npm install (--prefix, --no-save, --legacy-
 
 - Maintained by: trame
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
-- Used by: [npm on the machine](#NpmOnTheMachine), [Packages from npm](#NpmRegistry), [The newest version, published once](scenarios.md#NewestPublishedOnce), [npm in memory](scenarios.md#NpmInMemory), [npm's source answers for the project's names](scenarios.md#SourceAnswersForTheNames)
+- Used by: [npm on the machine](#NpmOnTheMachine), [Packages from npm](#NpmRegistry), [The newest version, published once](scenarios.md#NewestPublishedOnce), [npm in memory](scenarios.md#NpmInMemory), [npm's source answers for the names](scenarios.md#SourceAnswersForTheNames)
 
-## Decision
+## Decisions
 
 <a id="NpmPlace"></a>
 
-### Where npm's versions go
+### Where npm's versions go (repealed)
 
-`NpmPlace` · `src/registry.ts:100` · published
+`NpmPlace` · `src/registry.ts:174` · published
 
 A version installed lies under the project's directory of links, as the other origins place theirs, one directory per package and version; a version published leaves from a directory made for it and removed after. What a package holds is its sources: its documents name who decides, and the repository's site serves them.
 
-| Case | Value |
-|---|---|
-| directory | npm |
-| staging | trame-npm- |
-| carries | src |
+**Repealed** by [Installed in the project's modules](#NpmPlaceRepealed): this node is no longer in the graph in force, nor in the snapshot.
 
 - Decided by: trame
+- Value: { directory: npm, staging: trame-npm-, carries: src }
 - Rejected: The project's node_modules, npm owns it: installing the project's packages would take a version of Trame away; Its documents too, they name the people who decide what each node says, and the repository's site serves them
-- Used by: [npm on the machine](#NpmOnTheMachine), [Packages from npm](#NpmRegistry)
+- Repealed by: [Installed in the project's modules](#NpmPlaceRepealed)
 
-## Architecture decision
+<a id="NpmPlacement"></a>
+
+### Where npm's versions go, now
+
+`NpmPlacement` · `src/registry.ts:190` · published
+
+A version installed is an exact dev dependency of the project, in its node_modules: npm keeps it as the manifest says, checks it against the language the project pins (its peers), and gives the engine's launcher its command (npx trame). A version published leaves from a directory made for it and removed after; a library holds its sources and offers each of its modules by its path under them.
+
+| Case | Value |
+|---|---|
+| staging | trame-npm- |
+| library | { carries: src, offers: { *: src/*.ts } } |
+
+- Decided by: trame
+- Rejected: Under the project's directory of links, one directory per version, the engine would be installed twice, once to run and once for npx, and npm could not check a library against the language the project pins; Its documents too, they name the people who decide what each node says, and the repository's site serves them
+- Used by: [A library's releases](publication.md#ReleasesOfALibrary), [npm on the machine](#NpmOnTheMachine)
+- Applies: [In the project's modules](#InTheProjectsModules)
+
+<a id="TrameOnNpm"></a>
+
+### Trame on npm
+
+`TrameOnNpm` · `src/registry.ts:51` · published
+
+The language and each library of Trame are published under the company's scope; a generation is numbered before 1.0 (0.172.0 for g172), each one able to break what used the one before; the repository they come from is the one npm checks their provenance against. Moved here from the company's catalog of its people (team 0.3.0) with libs/npm 0.2.0: published with the library, so that an engine installed from npm installs a project's packages by it.
+
+| Case | Value |
+|---|---|
+| names | { trame: @acs/trame, std: @acs/trame-std, ci: @acs/trame-ci, judgment: @acs/trame-judgment, documents: @acs/trame-documents, commands: @acs/trame-commands, data: @acs/trame-data, access: @acs/trame-access, signatures: @acs/trame-signatures, machine: @acs/trame-machine, geometry: @acs/trame-geometry, npm: @acs/trame-npm } |
+| language | trame |
+| generations | { before: 0., after: .0 } |
+| repository | https://github.com/advancedcognitivesystems-ai/trame |
+
+- Decided by: ghalaax
+- Rejected: Each package under a scope of its own, @trame and its kin may be taken; the company's scope says who publishes; The generation as the major (172.0.0), it would say each generation is stable, which no generation promises yet; The people of the repository on npm too, who works on the company's projects is the company's to keep; In the company's catalog of its people (libs/team), never published: an engine installed from npm could not name the packages it installs
+- Used by: [Trame's names](#NamesOfTrame)
+
+## Architecture decisions
+
+<a id="InTheProjectsModules"></a>
+
+### In the project's modules
+
+`InTheProjectsModules` · `src/registry.ts:261` · published
+
+The versions npm installs in a project are its exact dev dependencies, in its node_modules (libs/npm 0.2.0).
+
+Context: A project outside the repository runs the engine its graph pins, and npx runs the one its manifest names: placed apart from the project's modules, the engine would be installed twice, and npm could not check a library's peers against the language the project pins.
+
+Consequences: npm's source installs each version in the project's node_modules as an exact dev dependency (NpmOnTheMachine, as NpmPlacement says); npm keeps it there as the manifest says, and the engine's launcher is the project's command (npx trame). NpmPlace is repealed.
+
+| Rejected | Why |
+|---|---|
+| Under the project's directory of links, one directory per version | the engine installed twice, and no check of a library's peers |
+| Installed without saving it | npm takes away, at the next installation, what the manifest does not name |
+
+- Decided by: trame
+- Serves: [Reached from npm](product.md#ReachedFromNpm)
+- Applied by: [Where npm's versions go, now](#NpmPlacement), [npm on the machine](#NpmOnTheMachine), [Installed in the project's modules](#NpmPlaceRepealed)
 
 <a id="NpmAnOrigin"></a>
 
 ### npm, a source among the others
 
-`NpmAnOrigin` · `src/registry.ts:140` · status: **held** · published
+`NpmAnOrigin` · `src/registry.ts:245` · status: **held** · published
 
 A package of Trame reached from npm is one more origin of std's PackageSources: its source answers OriginSources as the path and the registry of the machine do, and asks npm through a port of its own.
 
@@ -90,13 +166,30 @@ Consequences: The source of the origin npm is an add-on of std's OriginSources (
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
 - Applied by: [Packages from npm](#NpmRegistry), [npm's command line](#NpmCli), [The names on npm](#NpmNames)
 
+## Repeal
+
+<a id="NpmPlaceRepealed"></a>
+
+### Installed in the project's modules
+
+`NpmPlaceRepealed` · `src/registry.ts:203` · published
+
+The versions from npm move into the project's node_modules, as its dev dependencies (libs/npm 0.2.0).
+
+**In force**
+
+- Decided by: trame
+- Reason: Saved as exact dev dependencies, the versions npm installs in a project stay there: the reason it rejected the project's node_modules no longer holds, and a project then pinned the engine twice (NpmPlacement)
+- Repeals: [Where npm's versions go](#NpmPlace)
+- Applies: [In the project's modules](#InTheProjectsModules)
+
 ## Ports
 
 <a id="NpmCli"></a>
 
 ### npm's command line
 
-`NpmCli` · `src/registry.ts:52`
+`NpmCli` · `src/registry.ts:108`
 
 What the library asks of npm: the versions its registry holds, a version installed, a version published. On a machine, npm itself, with the identity it is given there: a person's login, a workflow's for trusted publishing.
 
@@ -104,6 +197,7 @@ What the library asks of npm: the versions its registry holds, a version install
 |---|---|
 | `versions` | process |
 | `install` | process, read, write |
+| `installed` | read |
 | `publish` | process, read, write |
 
 | Environment | Answered by | Chosen by |
@@ -121,6 +215,10 @@ What the library asks of npm: the versions its registry holds, a version install
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [npm on the machine](#NpmOnTheMachine) | [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 
+Decides 1 branch of the code:
+
+- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:63`, Rule, `found === undefined || name === undefined`
+
 - Owner: trame
 - Effects: process, read, write
 - Applies: [npm, a source among the others](#NpmAnOrigin)
@@ -131,7 +229,7 @@ What the library asks of npm: the versions its registry holds, a version install
 
 ### The names on npm
 
-`NpmNames` · `src/registry.ts:35`
+`NpmNames` · `src/registry.ts:42`
 
 How the packages of Trame a project knows are called on npm, how a generation is numbered there, and the repository they come from: the project's own decision, answered by a function of its own.
 
@@ -148,19 +246,40 @@ How the packages of Trame a project knows are called on npm, how a generation is
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](taken.md#Browser) | none | — |
-| [Local](taken.md#Local) | [Our names on npm, here](taken.md#NamesOnNpmHere) | [The company's names on npm, chosen](taken.md#NamesChosen) |
+| [Local](taken.md#Local) | [Trame's names](#NamesOfTrame) | [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 
-Decides 4 branches of the code:
+Decides 8 branches of the code:
 
-- [Published on npm](publication.md#PublishOnNpm), `src/code/publish-on-npm.ts:19`, Rule, `names.names[name] === undefined`
-- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:15`, Rule, `found === undefined`
-- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:27`, Rule, `peerCalled === undefined`
-- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:36`, Rule, `names.names[name] === undefined`
+- [Published on npm](publication.md#PublishOnNpm), `src/code/publish-on-npm.ts:17`, Rule, `names.names[name] === undefined`
+- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:18`, Rule, `found === undefined`
+- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:22`, Rule, `name === names.language`
+- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:25`, Rule, `name === names.language && version.startsWith(before) && version.endsWith(after)`
+- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:30`, Rule, `onIt === undefined`
+- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:59`, Rule, `names.names[name] === undefined`
+- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:62`, Decided, `Object.entries(names.names).find(([, onIt]) => onIt === found?.name)`
+- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:63`, Rule, `found === undefined || name === undefined`
 
 - Owner: trame
 - Used by: [Published on npm](publication.md#PublishOnNpm), [Packages from npm](#NpmRegistry)
+- Implemented by: [Trame's names](#NamesOfTrame), [Names, as the scenarios decide them](scenarios.md#NamesOfTheScenarios)
 - Applies: [npm, a source among the others](#NpmAnOrigin)
-- Implemented by: [Names, as the scenarios decide them](scenarios.md#NamesOfTheScenarios), [Our names on npm, here](taken.md#NamesOnNpmHere)
+
+## Function
+
+<a id="NamesOfTrame"></a>
+
+### Trame's names
+
+`NamesOfTrame` · `src/registry.ts:76` · status: **unknown**
+
+The names of the packages of Trame on npm, as the library's catalog says: what a project that publishes Trame's packages, or installs them, calls them.
+
+- Owner: trame
+- Parameters: `names` ← [Trame on npm](#TrameOnNpm)
+- Body: inline, in the declaration
+- Serves: [Reached from npm](product.md#ReachedFromNpm)
+- Implements: [The names on npm](#NpmNames)
+- Chosen by: [Published on npm, from a machine](publication.md#PublishedFromAMachine), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
 
 ## Implementations
 
@@ -168,39 +287,41 @@ Decides 4 branches of the code:
 
 ### npm on the machine
 
-`NpmOnTheMachine` · `src/registry.ts:128`
+`NpmOnTheMachine` · `src/registry.ts:233`
 
-npm's command line, run by Node: what npm view gives read as JSON (nothing, for a package npm does not know); a version installed once, without its peers nor its scripts; a version published from a copy of its directory with its manifest, the copy removed after, npm writing on the terminal (it may ask the person a second factor).
+npm's command line, run by Node: what npm view gives read as JSON (nothing, for a package npm does not know); a version installed once in the project, an exact dev dependency, without its scripts; the manifest of a directory read as npm wrote it; a version published from a copy of its directory with its manifest, the copy removed after, npm writing on the terminal (it may ask the person a second factor).
 
-3 branches:
+4 branches:
 
-- Data: 2
+- Data: 3
 - Answer: 1
 
 - Owner: trame
-- Parameters: `words` ← [npm's command line and manifest](#NpmWords) · `place` ← [Where npm's versions go](#NpmPlace) · `node` ← [Node.js command line and child processes](../.trame/std/docs/system.md#NodeCli) · `encodings` ← [Node.js character encodings](../.trame/std/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../.trame/std/docs/text.md#JsonFormatting)
+- Parameters: `words` ← [npm's command line and manifest](#NpmWords) · `packaging` ← [npm's dev dependencies and Node's package fields](#NpmPackaging) · `place` ← [Where npm's versions go, now](#NpmPlacement) · `node` ← [Node.js command line and child processes](../.trame/std/docs/system.md#NodeCli) · `encodings` ← [Node.js character encodings](../.trame/std/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../.trame/std/docs/text.md#JsonFormatting)
 - Body: `./code/npm-on-the-machine.ts` (typescript)
 - Implements: [npm's command line](#NpmCli)
 - Chosen by: [Published on npm, from a machine](publication.md#PublishedFromAMachine), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
+- Applies: [In the project's modules](#InTheProjectsModules)
 
 <a id="NpmRegistry"></a>
 
 ### Packages from npm
 
-`NpmRegistry` · `src/registry.ts:115` · status: **held**
+`NpmRegistry` · `src/registry.ts:216` · status: **held**
 
-The source of the origin npm: the versions npm's registry holds of a package the project names there, a version installed under the project's directory of links with what it runs with, a version published with a manifest written from its graph: its name on npm, its sources, the packages it is read with from the least version its graph names.
+The source of the origin npm: the versions npm's registry holds of a package the library's names give, a version installed in the project's modules as an exact dev dependency, a version published with a manifest written from its graph: its name on npm, what it carries and offers by name, how its files' names resolve, the packages it is read with from the least version its graph names, those it runs with at theirs; and which package a directory npm placed is. The language's versions are its generations, numbered on npm as the names say.
 
-6 branches:
+14 branches:
 
-- Rule: 3
-- Data: 3
+- Rule: 6
+- Data: 7
+- Decided: 1
 
 - Owner: trame
-- Parameters: `cli` ← [npm's command line](#NpmCli) · `names` ← [The names on npm](#NpmNames) · `place` ← [Where npm's versions go](#NpmPlace) · `origins` ← [Where a package comes from](../.trame/std/docs/tooling.md#PackageOrigins) · `words` ← [npm's command line and manifest](#NpmWords) · `manifest` ← [npm's manifest](../.trame/std/docs/system.md#NpmManifest)
+- Parameters: `cli` ← [npm's command line](#NpmCli) · `names` ← [The names on npm](#NpmNames) · `origins` ← [Where a package comes from](../.trame/std/docs/tooling.md#PackageOrigins) · `words` ← [npm's command line and manifest](#NpmWords) · `packaging` ← [npm's dev dependencies and Node's package fields](#NpmPackaging) · `manifest` ← [npm's manifest](../.trame/std/docs/system.md#NpmManifest) · `specifiers` ← [Node.js module specifiers](../.trame/std/docs/system.md#NodeModuleSpecifiers) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Body: `./code/npm-registry.ts` (typescript)
 - Effects: process, read, write
 - Implements: [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources)
 - Chosen by: [Published on npm, from a machine](publication.md#PublishedFromAMachine), [npm's source, the one origin of the scenarios](scenarios.md#NpmSourceOfTheScenarios), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
 - Applies: [npm, a source among the others](#NpmAnOrigin)
-- Verified by: [npm's source answers for the project's names](scenarios.md#SourceAnswersForTheNames)
+- Verified by: [npm's source answers for the names](scenarios.md#SourceAnswersForTheNames)

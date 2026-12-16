@@ -164,16 +164,14 @@ flowchart TB
     n132["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
     n133["documents<br/><small>Package</small>"]:::neutral
     n134["Local<br/><small>Environment</small>"]:::neutral
-    n135["The company's names on npm, chosen<br/><small>Technical choice</small>"]:::unknown
-    n136["Our names on npm, here<br/><small>Function</small>"]:::unknown
-    n137["npm<br/><small>Package</small>"]:::neutral
-    n138["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n139["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::held
-    n140["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+    n135["npm<br/><small>Package</small>"]:::neutral
+    n136["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n137["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
+    n138["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   subgraph words["Access · Words"]
-    n141["What the admission says<br/><small>Message catalog</small>"]:::neutral
-    n142["The language of the library's words<br/><small>Decision</small>"]:::neutral
+    n139["What the admission says<br/><small>Message catalog</small>"]:::neutral
+    n140["The language of the library's words<br/><small>Decision</small>"]:::neutral
   end
   n0 -->|Serves| n45
   n2 -->|Serves| n45
@@ -223,7 +221,7 @@ flowchart TB
   n22 -->|Depends on| n28
   n22 -->|Depends on| n29
   n22 -->|Depends on| n36
-  n22 -->|Depends on| n141
+  n22 -->|Depends on| n139
   n23 -->|Serves| n45
   n23 -->|Applied by| n28
   n23 -->|Applied by| n22
@@ -289,7 +287,7 @@ flowchart TB
   n60 -->|Serves| n45
   n61 -->|Serves| n45
   n62 -->|Serves| n45
-  n63 -->|Written in| n142
+  n63 -->|Written in| n140
   n65 -->|Verifies| n2
   n65 -->|Verifies| n3
   n65 -->|Verifies| n37
@@ -499,18 +497,14 @@ flowchart TB
   n131 -->|Serves| n45
   n132 -->|In| n134
   n133 -->|Serves| n45
-  n135 -->|Chooses| n136
-  n135 -->|In| n134
-  n136 -->|Serves| n45
-  n137 -->|Serves| n45
-  n138 -->|In| n130
-  n139 -->|In| n134
-  n140 -->|Serves| n45
-  n140 -->|Applied by| n132
-  n140 -->|Applied by| n138
-  n140 -->|Applied by| n135
-  n140 -->|Applied by| n139
-  n141 -->|Written in| n142
+  n135 -->|Serves| n45
+  n136 -->|In| n130
+  n137 -->|In| n134
+  n138 -->|Serves| n45
+  n138 -->|Applied by| n132
+  n138 -->|Applied by| n136
+  n138 -->|Applied by| n137
+  n139 -->|Written in| n140
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

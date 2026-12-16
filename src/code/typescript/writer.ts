@@ -69,7 +69,7 @@ const body = (deps: Deps) => {
   const { assertion, optionalProperty, objectType, union, condition, differs, assignment, inline, block, environment } = deps
   const { empty } = deps.texts
   const { head } = deps.sequences
-  const { join, relative, sep, dirname } = deps.paths
+  const { join, relative, sep, dirname, basename } = deps.paths
   const { meta, refOf } = deps.prelude.internal
 
   /** The names the program itself declares or reads: no step may take them. */
@@ -91,6 +91,18 @@ const body = (deps: Deps) => {
     type N = Parameters<typeof refOf>[0]
     const title = (n: N) => g.view(n).title
     const rel = (to: string) => specifierOf(a.out, to)
+    // A module of a library, by the library's name (since g172): the program then reaches it as the project does, through
+    // its import map or the names its launcher leads, wherever the library lies (a version beside the generation, a
+    // package npm installed). Any other module, by its path from the program.
+    const { imports: mark, separator: slash, extension: ending } = a.leading.names
+    const module = (file: string) => {
+      const stem = join(dirname(file), basename(file, ending))
+      const [named] = Object.entries(a.leading.libraries).flatMap(([library, dir]) => {
+        const within = relative(dir, stem).split(sep).join(slash)
+        return within.startsWith(specifiers.parent) || !file.endsWith(ending) ? [] : [mark + library + slash + within]
+      })
+      return named ?? rel(file)
+    }
     const bodyImports: string[] = []
     const declarations = new Map<string, Set<string>>()
     const declare = (n: N): string => {
@@ -138,7 +150,7 @@ const body = (deps: Deps) => {
       let declared: string
       if (src.file !== undefined) {
         declared = names.bodyPrefix + step.name
-        const imported = defaultImport(declared, rel(src.file))
+        const imported = defaultImport(declared, module(src.file))
         if (!bodyImports.includes(imported)) bodyImports.push(imported)
       } else {
         declared = frozenCall(frozen.body, [declare(step.node)])
@@ -209,7 +221,7 @@ const body = (deps: Deps) => {
       comment(messages.notCompiledAtStartup(later.map((p) => dates.format(p.from)))),
       blankLine,
       namedImport([frozen.name], rel(a.prelude)),
-      ...[...declarations].sort(([x], [y]) => x.localeCompare(y)).map(([file, ids]) => namedImport([...ids].sort(), rel(file))),
+      ...[...declarations].sort(([x], [y]) => x.localeCompare(y)).map(([file, ids]) => namedImport([...ids].sort(), module(file))),
       ...bodyImports,
       blankLine,
       ...(frozenData.length ? [comment(messages.whatRulesRead(date)), ...frozenData, blankLine] : []),

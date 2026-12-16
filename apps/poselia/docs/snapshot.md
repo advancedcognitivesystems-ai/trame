@@ -951,10 +951,10 @@ Package · `People`
 
 - Owner: ghalaax
 - Name: team
-- Version: 0.3.0
+- Version: 0.4.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../libs/team/releases/0.3.0
+- Its path: ../../libs/team/releases/0.4.0
 - Serves: Practise yoga on one's own, guided
 
 ### The standard library
@@ -963,10 +963,10 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.52.0
+- Version: 0.53.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.52.0
+- Its path: ../../std/releases/0.53.0
 - Serves: Practise yoga on one's own, guided
 
 ## Poselia · Practice

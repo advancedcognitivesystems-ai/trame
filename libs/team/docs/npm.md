@@ -8,23 +8,37 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `not-connected-to-root` | Connected to no root (goal, architecture rule) | [Our names on npm](#OurNamesOnNpm) | to be assigned |  |
+| warning | `not-connected-to-root` | Connected to no root (goal, architecture rule) | [Trame's names, published with libs/npm](#NamesMovedToNpm) | to be assigned |  |
 
 ## Decision
 
 <a id="OurNamesOnNpm"></a>
 
-### Our names on npm
+### Our names on npm (repealed)
 
-`OurNamesOnNpm` · `src/npm.ts:15` · published
+`OurNamesOnNpm` · `src/npm.ts:16` · published
 
 The language and each library of Trame are published under the company's scope; a generation is numbered before 1.0 (0.171.0 for g171), each one able to break what used the one before; the repository they come from is the one npm checks their provenance against.
 
-| Case | Value |
-|---|---|
-| names | { trame: @acs/trame, std: @acs/trame-std, ci: @acs/trame-ci, judgment: @acs/trame-judgment, documents: @acs/trame-documents, commands: @acs/trame-commands, data: @acs/trame-data, access: @acs/trame-access, signatures: @acs/trame-signatures, machine: @acs/trame-machine, geometry: @acs/trame-geometry, npm: @acs/trame-npm } |
-| generations | { before: 0., after: .0 } |
-| repository | https://github.com/advancedcognitivesystems-ai/trame |
+**Repealed** by [Trame's names, published with libs/npm](#NamesMovedToNpm): this node is no longer in the graph in force, nor in the snapshot.
 
 - Decided by: ghalaax
+- Value: { names: { trame: @acs/trame, std: @acs/trame-std, ci: @acs/trame-ci, judgment: @acs/trame-judgment, documents: @acs/trame-documents, commands: @acs/trame-commands, data: @acs/trame-data, access: @acs/trame-access, signatures: @acs/trame-signatures, machine: @acs/trame-machine, geometry: @acs/trame-geometry, npm: @acs/trame-npm }, generations: { before: 0., after: .0 }, repository: https://github.com/advancedcognitivesystems-ai/trame }
 - Rejected: Each package under a scope of its own, @trame and its kin may be taken; the company's scope says who publishes; The generation as the major (171.0.0), it would say each generation is stable, which no generation promises yet; The people of the repository on npm too, who works on the company's projects is the company's to keep
+- Repealed by: [Trame's names, published with libs/npm](#NamesMovedToNpm)
+
+## Repeal
+
+<a id="NamesMovedToNpm"></a>
+
+### Trame's names, published with libs/npm
+
+`NamesMovedToNpm` · `src/npm.ts:43` · published
+
+The catalog moved to libs/npm (TrameOnNpm, 0.2.0), which is published: an engine installed from npm installs a project's packages by it, and could never read this library, which stays the company's.
+
+**In force**
+
+- Decided by: ghalaax
+- Reason: Never published, the catalog could not tell an engine installed from npm what Trame's packages are called: libs/npm's TrameOnNpm says it, published with it
+- Repeals: [Our names on npm](#OurNamesOnNpm)

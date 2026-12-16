@@ -811,3 +811,16 @@ export const R0_52_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.53.0
+ */
+export const R0_53_0 = release({
+  owner: "trame",
+  version: "0.53.0",
+  date: "2026-12-16",
+  what: "The package sources say what a version runs with, offers and holds, and which package an origin placed (Trame in public: the engine on npm)",
+  fingerprint: "cccf6d0e0495a202",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

@@ -2,34 +2,36 @@
 
 *The choices that shape the product without being values, in force on 16 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **6 architecture decisions, 3 held by the nodes that apply them**
+> **7 architecture decisions, 3 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
-| [Published from a machine, taken whole](publication.md#PublishedTakenWhole) | unknown | [Published on npm, from a machine](publication.md#PublishedFromAMachine) |
+| [Published from a machine, taken whole, under Trame's names](publication.md#PublishedUnderTrameNames) | unknown | [Published on npm, from a machine](publication.md#PublishedFromAMachine) |
 | [npm, a source among the others](registry.md#NpmAnOrigin) | **held** | [npm's command line](registry.md#NpmCli), [The names on npm](registry.md#NpmNames), [Packages from npm](registry.md#NpmRegistry) |
+| [In the project's modules](registry.md#InTheProjectsModules) | unknown | [npm on the machine](registry.md#NpmOnTheMachine), [Where npm's versions go, now](registry.md#NpmPlacement), [Installed in the project's modules](registry.md#NpmPlaceRepealed) |
 | [How the scenarios run](scenarios.md#HowTheScenariosRun) | **unknown** | [The command, on a real graph](scenarios.md#CompiledByTheEngine), [npm, in memory](scenarios.md#NpmOfTheScenarios), [npm's source, the one origin of the scenarios](scenarios.md#NpmSourceOfTheScenarios), [Played on the small project](scenarios.md#PlayedOnTheReleasedProject) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
-| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [The company's names on npm, chosen](taken.md#NamesChosen), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 | [The library judges its own build](taken.md#JudgedWhereItIsMade) | **held** | [Judged as the language says](taken.md#LanguageJudgment) |
 
 ## npm · Publication
 
-<a id="PublishedTakenWhole"></a>
+<a id="PublishedUnderTrameNames"></a>
 
-### Published from a machine, taken whole
+### Published from a machine, taken whole, under Trame's names
 
-`PublishedTakenWhole` · `src/publication.ts:100` · published
+`PublishedUnderTrameNames` · `src/publication.ts:148` · published
 
-A project takes the command with npm's source and npm's command line, as the library composes them.
+A project takes the command with npm's source, npm's command line, Trame's names on npm and a library's releases, as the library composes them (since 0.2.0).
 
-Context: Every project that publishes on npm chooses the same command and the same realizations for it: written in each, the list would be copied.
+Context: Every project of Trame that publishes on npm chooses the same command, the same realizations and the same names: written in each, the list would be copied, and the names kept where no engine installed from npm reads them.
 
-Consequences: A project takes PublishedFromAMachine by a choice of its own and adopts this decision; a project's names on npm stay its own.
+Consequences: A project takes PublishedFromAMachine by a choice of its own and adopts this decision: it publishes its releases under the names of libs/npm's catalog, TrameOnNpm.
 
 | Rejected | Why |
 |---|---|
 | The choices written by each project | the same list everywhere, copied, to keep in step with the library by hand |
+| Names of its own, answered by a function of its own | they came from the company's catalog of its people, never published: an engine installed from npm could not read them |
 
 - Decided by: trame
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
@@ -41,7 +43,7 @@ Consequences: A project takes PublishedFromAMachine by a choice of its own and a
 
 ### npm, a source among the others
 
-`NpmAnOrigin` · `src/registry.ts:140` · status: **held** · published
+`NpmAnOrigin` · `src/registry.ts:245` · status: **held** · published
 
 A package of Trame reached from npm is one more origin of std's PackageSources: its source answers OriginSources as the path and the registry of the machine do, and asks npm through a port of its own.
 
@@ -58,13 +60,34 @@ Consequences: The source of the origin npm is an add-on of std's OriginSources (
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
 - Applied by: [Packages from npm](registry.md#NpmRegistry), [npm's command line](registry.md#NpmCli), [The names on npm](registry.md#NpmNames)
 
+<a id="InTheProjectsModules"></a>
+
+### In the project's modules
+
+`InTheProjectsModules` · `src/registry.ts:261` · published
+
+The versions npm installs in a project are its exact dev dependencies, in its node_modules (libs/npm 0.2.0).
+
+Context: A project outside the repository runs the engine its graph pins, and npx runs the one its manifest names: placed apart from the project's modules, the engine would be installed twice, and npm could not check a library's peers against the language the project pins.
+
+Consequences: npm's source installs each version in the project's node_modules as an exact dev dependency (NpmOnTheMachine, as NpmPlacement says); npm keeps it there as the manifest says, and the engine's launcher is the project's command (npx trame). NpmPlace is repealed.
+
+| Rejected | Why |
+|---|---|
+| Under the project's directory of links, one directory per version | the engine installed twice, and no check of a library's peers |
+| Installed without saving it | npm takes away, at the next installation, what the manifest does not name |
+
+- Decided by: trame
+- Serves: [Reached from npm](product.md#ReachedFromNpm)
+- Applied by: [Where npm's versions go, now](registry.md#NpmPlacement), [npm on the machine](registry.md#NpmOnTheMachine), [Installed in the project's modules](registry.md#NpmPlaceRepealed)
+
 ## npm · Scenarios
 
 <a id="HowTheScenariosRun"></a>
 
 ### How the scenarios run
 
-`HowTheScenariosRun` · `src/scenarios.ts:153` · status: **unknown** · published
+`HowTheScenariosRun` · `src/scenarios.ts:161` · status: **unknown** · published
 
 npm in memory, its source as the library offers it, the command on a small project the engine compiles.
 
@@ -109,7 +132,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:76` · status: **unknown** · published
+`TakenFromTheLibraries` · `src/taken.ts:61` · status: **unknown** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 
@@ -119,14 +142,14 @@ Consequences: The project takes each composition whole in its environments; what
 
 - Decided by: trame
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
-- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [The company's names on npm, chosen](taken.md#NamesChosen), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
+- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
 - Adopts: [The commands, taken whole](../.trame/commands/docs/compositions.md#CommandsTakenWhole), [The documents' choices, taken whole](../.trame/documents/docs/compositions.md#DocumentsTakenWhole)
 
 <a id="JudgedWhereItIsMade"></a>
 
 ### The library judges its own build
 
-`JudgedWhereItIsMade` · `src/taken.ts:98` · status: **held** · published
+`JudgedWhereItIsMade` · `src/taken.ts:83` · status: **held** · published
 
 How the library judges itself is part of how it makes its versions, which a version leaves out.
 

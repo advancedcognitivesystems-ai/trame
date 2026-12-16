@@ -4,15 +4,15 @@
 
 > **1 point to watch**
 
-| Module | Goals | Decisions | Architecture decisions | Releases | Packages | Technical choices | Environments | Artefacts | Shipments | Obligations | Policies | Actors | Open issues |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [Team · On npm](npm.md) | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| [Team · Packages](packages.md) | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [Team · People](people.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 |
-| [Team · Product](product.md) | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [Team · Releases](releases.md) | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [Team · SDLC](sdlc.md) | 0 | 1 | 1 | 0 | 0 | 1 | 0 | 2 | 2 | 1 | 1 | 0 | 0 |
-| [Team · What it takes](taken.md) | 0 | 0 | 1 | 0 | 3 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Module | Goals | Decisions | Architecture decisions | Repeals | Releases | Packages | Technical choices | Environments | Artefacts | Shipments | Obligations | Policies | Actors | Open issues |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [Team · On npm](npm.md) | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| [Team · Packages](packages.md) | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [Team · People](people.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 |
+| [Team · Product](product.md) | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [Team · Releases](releases.md) | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [Team · SDLC](sdlc.md) | 0 | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 2 | 2 | 1 | 1 | 0 | 0 |
+| [Team · What it takes](taken.md) | 0 | 0 | 1 | 0 | 0 | 3 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Libraries
 
@@ -24,10 +24,10 @@ The libraries the project imports: their nodes take part in the graph, their doc
 | [commands 0.10.0](../.trame/commands/docs/index.md) | Commands · Commands, Commands · Compositions, Commands · Product, Commands · Scenarios | 57 | 3 points to watch |
 | [documents 0.9.0](../.trame/documents/docs/index.md) | Documents · Appearance, Documents · The page in a browser, Documents · Compositions, Documents · HTML, Documents · Language, Documents · Markdown, Documents · Documents in the page, Documents · Mermaid, Documents · The page, Documents · Product, Documents · Rendering, Documents · Samples, Documents · Scenarios, Documents · Terminal text | 207 | 3 points to watch |
 | [judgment 0.8.0](../.trame/judgment/docs/index.md) | Judgment · Effects, Judgment · Hardening, Judgment · Obligations, Judgment · Product, Judgment · Rules, Judgment · Scenarios | 59 | 1 error · 1 point to watch |
-| [std 0.52.0](../.trame/std/docs/index.md) | Standard library · Access, Standard library · Algebra, Standard library · Algorithms, Standard library · Commands, Standard library · ECMAScript, Standard library · The engine, Standard library · HTML and CSS, Standard library · Languages, Standard library · Measures, Standard library · Design patterns, Standard library · Platform, Standard library · Product, Standard library · Repositories on GitHub, Standard library · Running, Standard library · Scenarios, Standard library · System, Standard library · Text, Standard library · Tooling, Standard library · TypeScript, Standard library · Web | 297 | 3 points to watch |
+| [std 0.53.0](../.trame/std/docs/index.md) | Standard library · Access, Standard library · Algebra, Standard library · Algorithms, Standard library · Commands, Standard library · ECMAScript, Standard library · The engine, Standard library · HTML and CSS, Standard library · Languages, Standard library · Measures, Standard library · Design patterns, Standard library · Platform, Standard library · Product, Standard library · Repositories on GitHub, Standard library · Running, Standard library · Scenarios, Standard library · System, Standard library · Text, Standard library · Tooling, Standard library · TypeScript, Standard library · Web | 297 | 3 points to watch |
 
 ## Open issues
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `not-connected-to-root` | Connected to no root (goal, architecture rule) | [Our names on npm](npm.md#OurNamesOnNpm) | to be assigned |  |
+| warning | `not-connected-to-root` | Connected to no root (goal, architecture rule) | [Trame's names, published with libs/npm](npm.md#NamesMovedToNpm) | to be assigned |  |

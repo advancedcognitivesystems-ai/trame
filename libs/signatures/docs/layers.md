@@ -103,15 +103,13 @@ flowchart TB
     n79["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
     n80["The library's keys command<br/><small>Technical choice</small>"]:::held
     n81["Local<br/><small>Environment</small>"]:::neutral
-    n82["The company's names on npm, chosen<br/><small>Technical choice</small>"]:::unknown
-    n83["Our names on npm, here<br/><small>Function</small>"]:::unknown
-    n84["npm<br/><small>Package</small>"]:::neutral
-    n85["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n86["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::held
-    n87["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+    n82["npm<br/><small>Package</small>"]:::neutral
+    n83["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n84["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
+    n85["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   subgraph words["Signatures · Words"]
-    n88["The language of the library's words<br/><small>Decision</small>"]:::neutral
+    n86["The language of the library's words<br/><small>Decision</small>"]:::neutral
   end
   n1 -->|Verifies| n24
   n1 -->|Verifies| n7
@@ -121,7 +119,7 @@ flowchart TB
   n1 -->|Depends on| n8
   n1 -->|Depends on| n25
   n1 -->|Depends on| n2
-  n2 -->|Written in| n88
+  n2 -->|Written in| n86
   n3 -->|In| n45
   n3 -->|Serves| n18
   n4 -->|Verifies| n24
@@ -166,8 +164,8 @@ flowchart TB
   n24 -->|Part of| n27
   n24 -->|Depends on| n26
   n24 -->|Depends on| n25
-  n25 -->|Written in| n88
-  n25 -->|Depends on| n88
+  n25 -->|Written in| n86
+  n25 -->|Depends on| n86
   n28 -->|Implements| n26
   n28 -->|Depends on| n21
   n28 -->|Depends on| n76
@@ -204,7 +202,7 @@ flowchart TB
   n39 -->|Applied by| n33
   n39 -->|Applied by| n36
   n39 -->|Applied by| n35
-  n40 -->|Written in| n88
+  n40 -->|Written in| n86
   n41 -->|Chooses| n77
   n41 -->|Chooses| n62
   n41 -->|In| n45
@@ -293,18 +291,14 @@ flowchart TB
   n80 -->|Takes| n22
   n80 -->|In| n81
   n80 -->|Serves| n18
-  n82 -->|Chooses| n83
-  n82 -->|In| n81
-  n83 -->|Serves| n20
-  n84 -->|Serves| n20
-  n85 -->|In| n78
-  n86 -->|In| n81
-  n87 -->|Serves| n20
-  n87 -->|Applied by| n79
-  n87 -->|Applied by| n85
-  n87 -->|Applied by| n80
-  n87 -->|Applied by| n82
-  n87 -->|Applied by| n86
+  n82 -->|Serves| n20
+  n83 -->|In| n78
+  n84 -->|In| n81
+  n85 -->|Serves| n20
+  n85 -->|Applied by| n79
+  n85 -->|Applied by| n83
+  n85 -->|Applied by| n80
+  n85 -->|Applied by| n84
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

@@ -10,7 +10,7 @@
 
 ### The frozen API
 
-`FrozenApi` · `src/conventions.ts:116` · published
+`FrozenApi` · `src/conventions.ts:117` · published
 
 What an assembled program calls in the prelude (trame/internal.ts, frozen): the value of a node read from its declaration, the body of an inline node, a body as its amendments make it, the data a rule reads, the periods of a graph that changes at known dates and the entry points that answer by the day, the start of the component with its entry points; and what the start gives back.
 
@@ -44,7 +44,7 @@ Source: Trame, the prelude (trame/internal.ts: frozen)
 
 ### Trame's commands
 
-`TrameCommands` · `src/conventions.ts:161` · published
+`TrameCommands` · `src/conventions.ts:162` · published
 
 How a person calls Trame in a terminal: the program, its commands, its options, the formats a view is written in. A word that names no command goes to the fallback command (in Trame: the name of a view); with no command, or an option first, Trame builds.
 
@@ -114,7 +114,7 @@ Source: Trame, its command line (the entry points of commands, in the module com
 
 ### Trame's environment
 
-`TrameEnvironment` · `src/conventions.ts:244` · published
+`TrameEnvironment` · `src/conventions.ts:245` · published
 
 The variables of the environment Trame reads.
 
@@ -134,7 +134,7 @@ Source: Trame, the variables of the environment it reads
 
 ### How an amendment is named
 
-`AmendmentNaming` · `src/conventions.ts:145` · published
+`AmendmentNaming` · `src/conventions.ts:146` · published
 
 The name of the node it amends, then this word, then a number from the second one on: LateFeeAmendment, LateFeeAmendment2.
 
@@ -150,7 +150,7 @@ The name of the node it amends, then this word, then a number from the second on
 
 ### Default rank
 
-`DefaultRank` · `src/conventions.ts:264` · published
+`DefaultRank` · `src/conventions.ts:265` · published
 
 The place of a kind or a view that does not declare one, in documents and lists.
 
@@ -170,7 +170,7 @@ Decides 4 branches of the code:
 
 ### Documentation comment
 
-`DocComment` · `src/conventions.ts:271` · published
+`DocComment` · `src/conventions.ts:272` · published
 
 What the comment before a declaration says: its first lines are the node's title, the following ones its description. The lines of each are joined into one text, by a space.
 
@@ -191,7 +191,7 @@ Decides 1 branch of the code:
 
 ### The commands the engine keeps
 
-`KeptCommands` · `src/conventions.ts:230` · published
+`KeptCommands` · `src/conventions.ts:231` · published
 
 The commands that run before a graph exists or can be read, which the engine answers itself whatever the project says (E3, since g119): starting or repairing a project, asking the machine, saying what may be typed, writing the manifest that lets a graph load; and the measure, which begins counting before the project's code is read (since g158). Every other command is the project's to compose: one it has, chosen from a library or its own, replaces the engine's of the same name; a command named like one of these never runs.
 
@@ -215,7 +215,7 @@ Decides 1 branch of the code:
 
 ### The language's names
 
-`LanguageNames` · `src/conventions.ts:104` · published
+`LanguageNames` · `src/conventions.ts:105` · published
 
 How a project names the language it is written in, as a package (since g87): the prelude's public API and the kinds, each module by a name its import map leads to the generation it pins (#trame/kernel, #trame/kinds/decision). Only the language's own repository reaches them where they are: it is their home.
 
@@ -237,11 +237,11 @@ Decides 13 branches of the code:
 - [tsx loader](platform.md#TsxLoader), `src/code/platform/tsx-loader.ts:20`, Rule, `name.startsWith(before)`
 - [tsx loader](platform.md#TsxLoader), `src/code/platform/tsx-loader.ts:21`, Decided, `after === undefined`
 - [tsx loader](platform.md#TsxLoader), `src/code/platform/tsx-loader.ts:22`, Rule, `rest === undefined`
-- [tsx loader](platform.md#TsxLoader), `src/code/platform/tsx-loader.ts:42`, Rule, `specifier.startsWith(prefix)`
-- [tsx loader](platform.md#TsxLoader), `src/code/platform/tsx-loader.ts:47`, Rule, `file === undefined`
+- [tsx loader](platform.md#TsxLoader), `src/code/platform/tsx-loader.ts:47`, Rule, `specifier.startsWith(prefix)`
+- [tsx loader](platform.md#TsxLoader), `src/code/platform/tsx-loader.ts:52`, Rule, `file === undefined`
 
 - Decided by: trame
-- Used by: [The manifest written](command-scenarios.md#ManifestWritten), [A project started](command-scenarios.md#ProjectStarted), [The registry filled](command-scenarios.md#RegistryFilled), [Advance](commands.md#Advance), [Start a project](commands.md#Init), [Fill the registry](commands.md#Registry), [Write the manifest](commands.md#WriteManifest), [Assembly](engine.md#Assembly), [Laws](engine.md#Laws), [Project](engine.md#Project), [tsx loader](platform.md#TsxLoader)
+- Used by: [The manifest written](command-scenarios.md#ManifestWritten), [A project started](command-scenarios.md#ProjectStarted), [The registry filled](command-scenarios.md#RegistryFilled), [Advance](commands.md#Advance), [Start a project](commands.md#Init), [Fill the registry](commands.md#Registry), [Write the manifest](commands.md#WriteManifest), [Assembly](engine.md#Assembly), [Laws](engine.md#Laws), [Project](engine.md#Project), [tsx loader](platform.md#TsxLoader), [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage)
 
 <a id="Layout"></a>
 
@@ -283,8 +283,9 @@ Where a Trame project keeps its sources, its documents, its outputs; what its fi
 | readings | readings |
 | runExtension | .json |
 | launcher | trame.sh |
+| launcherScript | trame.mjs |
 
-Decides 75 branches of the code:
+Decides 79 branches of the code:
 
 - [An amendment prepared](commands.md#Amending), `src/code/commands/amending.ts:134`, Rule, `prepared.refused !== undefined || !prepared.record || a.dryRun`
 - [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:308`, Rule, `c.measured`
@@ -356,6 +357,10 @@ Decides 75 branches of the code:
 - [Runs kept on disk](platform.md#RunsOnDisk), `src/code/platform/runs-on-disk.ts:62`, Rule, `dir === undefined`
 - [Runs kept on disk](platform.md#RunsOnDisk), `src/code/platform/runs-on-disk.ts:67`, Rule, `file === undefined || !existsSync(file)`
 - [Runs kept on disk](platform.md#RunsOnDisk), `src/code/platform/runs-on-disk.ts:75`, Rule, `file === undefined || dir === undefined`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:52`, Rule, `record?.archive === undefined || engine.reaches === undefined`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:57`, Rule, `reading.existsSync(join(generation, file))`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:62`, Rule, `engine.libraries`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:65`, Rule, `made[library] === undefined`
 - [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:80`, Rule, `lib !== undefined && locked(lib.home)`
 - [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:101`, Rule, `generationLock !== undefined && generationLock !== repositoryLock`
 - [Syntax reader](syntax.md#SyntaxReader), `src/code/syntax/reader.ts:328`, Rule, `reading.existsSync(deps.paths.join(dir, deps.layout.configuration))`
@@ -363,13 +368,13 @@ Decides 75 branches of the code:
 - [Syntax reader](syntax.md#SyntaxReader), `src/code/syntax/reader.ts:346`, Rule, `known`
 
 - Decided by: trame
-- Used by: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [A component assembled](command-scenarios.md#ComponentAssembled), [Declarations published](command-scenarios.md#DeclarationsPublished), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [Advance](commands.md#Advance), [An amendment prepared](commands.md#Amending), [Audit the packages](commands.md#Audit), [Start a project](commands.md#Init), [Preparation](commands.md#Preparation), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [What a project takes, written](commands.md#Taking), [Write the manifest](commands.md#WriteManifest), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [Assembly](engine.md#Assembly), [Compilation API](engine.md#CompilationApi), [Compiler](engine.md#Compiler), [The fingerprint of an engine](engine.md#EngineFingerprint), [Graph](engine.md#GraphApi), [Laws](engine.md#Laws), [Lock](engine.md#Lock), [Payload](engine.md#PayloadBuilder), [Project](engine.md#Project), [Views](engine.md#Views), [Watching a project](engine.md#Watching), [Wiring](engine.md#Wiring), [One place for every engine](platform.md#AcrossEngines), [Packages from the local registry](platform.md#LocalRegistry), [No installer in test](platform.md#NoInstallsInTest), [Readings kept on disk](platform.md#ReadingsOnDisk), [Runs kept on disk](platform.md#RunsOnDisk), [The graph as before](scenarios.md#GraphLikeBefore), [Advance](sdlc.md#AdvanceAGeneration), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [Trame's history is read on GitHub](sdlc.md#OurHistoryLinked), [Where Trame is on GitHub](sdlc.md#OurPlaceOnGitHub), [How a version is carried across Trame's repository](sdlc.md#OurPropagation), [How Trame's pull requests are opened](sdlc.md#OurPullRequests), [How Trame's site is made](sdlc.md#OurSite), [A measure recorded](shipping.md#MeasureRecording), [Evidence of the SDLC](shipping.md#SdlcEvidence), [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), [Syntax reader](syntax.md#SyntaxReader), [Terraform writer](terraform.md#TerraformWriter)
+- Used by: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [A component assembled](command-scenarios.md#ComponentAssembled), [Declarations published](command-scenarios.md#DeclarationsPublished), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [Advance](commands.md#Advance), [An amendment prepared](commands.md#Amending), [Audit the packages](commands.md#Audit), [Start a project](commands.md#Init), [Preparation](commands.md#Preparation), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [What a project takes, written](commands.md#Taking), [Write the manifest](commands.md#WriteManifest), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [Assembly](engine.md#Assembly), [Compilation API](engine.md#CompilationApi), [Compiler](engine.md#Compiler), [The fingerprint of an engine](engine.md#EngineFingerprint), [Graph](engine.md#GraphApi), [Laws](engine.md#Laws), [Lock](engine.md#Lock), [Payload](engine.md#PayloadBuilder), [Project](engine.md#Project), [Views](engine.md#Views), [Watching a project](engine.md#Watching), [Wiring](engine.md#Wiring), [One place for every engine](platform.md#AcrossEngines), [Packages from the local registry](platform.md#LocalRegistry), [No installer in test](platform.md#NoInstallsInTest), [Readings kept on disk](platform.md#ReadingsOnDisk), [Runs kept on disk](platform.md#RunsOnDisk), [The graph as before](scenarios.md#GraphLikeBefore), [Advance](sdlc.md#AdvanceAGeneration), [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [Trame's history is read on GitHub](sdlc.md#OurHistoryLinked), [Where Trame is on GitHub](sdlc.md#OurPlaceOnGitHub), [How a version is carried across Trame's repository](sdlc.md#OurPropagation), [How Trame's pull requests are opened](sdlc.md#OurPullRequests), [How Trame's site is made](sdlc.md#OurSite), [A measure recorded](shipping.md#MeasureRecording), [Evidence of the SDLC](shipping.md#SdlcEvidence), [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), [Syntax reader](syntax.md#SyntaxReader), [Terraform writer](terraform.md#TerraformWriter)
 
 <a id="PreludeApi"></a>
 
 ### The prelude's public API
 
-`PreludeApi` · `src/conventions.ts:32` · published
+`PreludeApi` · `src/conventions.ts:33` · published
 
 How a body names the prelude's public API (trame/kernel), the only module it may import as a value: a module whose path ends this way, written from wherever the body is. Everything else a body needs, it receives as a parameter; and kinds and views, which may import the prelude, import nothing else in its directory.
 
@@ -391,7 +396,7 @@ Decides 2 branches of the code:
 
 ### How a project starts
 
-`ProjectStart` · `src/conventions.ts:44` · published
+`ProjectStart` · `src/conventions.ts:45` · published
 
 What trame init writes: the module that holds the goal the project serves (its name, the kind it declares, the field that names its owner) and the person who started it, an actor (C4: the node it is, the kind, the module of the language that holds what an actor is); the guides for agents it copies from the language's home (this guide, the skill), and the file that points an agent to the guide.
 
@@ -414,15 +419,20 @@ What trame init writes: the module that holds the goal the project serves (its n
 | pointer | CLAUDE.md |
 | pointerText | @AGENTS.md |
 
+Decides 2 branches of the code:
+
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:368`, Rule, `existsSync(join(root, file))`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:57`, Rule, `reading.existsSync(join(generation, file))`
+
 - Decided by: trame
 - Rejected: An empty project, nothing would say what the project is for, and the first build would have no goal to link anything to; A template project to copy, a second project to keep in step with the language; what init writes is in the graph
-- Used by: [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [Start a project](commands.md#Init), [What a project takes, written](commands.md#Taking), [How a version is carried across Trame's repository](sdlc.md#OurPropagation)
+- Used by: [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [Advance](commands.md#Advance), [Start a project](commands.md#Init), [What a project takes, written](commands.md#Taking), [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), [How a version is carried across Trame's repository](sdlc.md#OurPropagation)
 
 <a id="StepNames"></a>
 
 ### Names of steps
 
-`StepNames` · `src/conventions.ts:258` · published
+`StepNames` · `src/conventions.ts:259` · published
 
 When two steps of a wiring plan would take the same name, or a step a name that is taken, the second takes its module as a prefix, with this joint.
 
@@ -437,7 +447,7 @@ When two steps of a wiring plan would take the same name, or a step a name that 
 
 ### Order of the view groups
 
-`ViewGroupOrder` · `src/conventions.ts:278` · published
+`ViewGroupOrder` · `src/conventions.ts:279` · published
 
 Where the views of each group come in the list of documents: the documents of the modules first, then the other documents, the figures, the summary, and last the views of a node.
 
@@ -460,7 +470,7 @@ Decides 1 branch of the code:
 
 ### What a project takes
 
-`WhatAProjectTakes` · `src/conventions.ts:72` · published
+`WhatAProjectTakes` · `src/conventions.ts:73` · published
 
 The compositions every project takes from the libraries (since g139), which trame init writes in a module of its own when the project does not take them: in the environment where its commands run, the commands every project runs (libs/commands'); in its environment of a browser, its page (libs/documents'); with the decisions of the libraries it adopts. The environment is the project's own where it realizes the port named (its commands' exposure, a page's loading), or the one of that name, or a new one so named. The libraries what it takes is written with, which a project that lacks one gets as the language's home uses it. The module's name, the names of the nodes it declares, the kinds they are, each library's node by its reference in the graph that imports it.
 

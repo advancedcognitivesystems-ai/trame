@@ -63,21 +63,19 @@ flowchart TB
     n41["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
     n42["documents<br/><small>Package</small>"]:::neutral
     n43["Local<br/><small>Environment</small>"]:::neutral
-    n44["The company's names on npm, chosen<br/><small>Technical choice</small>"]:::unknown
-    n45["Our names on npm, here<br/><small>Function</small>"]:::unknown
-    n46["npm<br/><small>Package</small>"]:::neutral
-    n47["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n48["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::held
-    n49["std<br/><small>Package</small>"]:::neutral
-    n50["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+    n44["npm<br/><small>Package</small>"]:::neutral
+    n45["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n46["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
+    n47["std<br/><small>Package</small>"]:::neutral
+    n48["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   subgraph yaml["Continuous integration · YAML"]
-    n51["A YAML document<br/><small>Syntax element</small>"]:::held
+    n49["A YAML document<br/><small>Syntax element</small>"]:::held
   end
   n0 -->|Serves| n8
   n1 -->|Defined by| n0
   n1 -->|Depends on| n0
-  n1 -->|Depends on| n51
+  n1 -->|Depends on| n49
   n1 -->|Depends on| n4
   n1 -->|Depends on| n3
   n1 -->|Depends on| n2
@@ -120,7 +118,7 @@ flowchart TB
   n26 -->|Serves| n9
   n26 -->|Applied by| n31
   n27 -->|Ships| n36
-  n27 -->|Requires| n51
+  n27 -->|Requires| n49
   n27 -->|Requires| n38
   n27 -->|Requires| n1
   n27 -->|Follows the policy| n37
@@ -141,18 +139,14 @@ flowchart TB
   n40 -->|Serves| n9
   n41 -->|In| n43
   n42 -->|Serves| n9
-  n44 -->|Chooses| n45
-  n44 -->|In| n43
-  n45 -->|Serves| n9
-  n46 -->|Serves| n9
-  n47 -->|In| n39
-  n48 -->|In| n43
-  n49 -->|Serves| n9
-  n50 -->|Serves| n9
-  n50 -->|Applied by| n41
-  n50 -->|Applied by| n47
-  n50 -->|Applied by| n44
-  n50 -->|Applied by| n48
+  n44 -->|Serves| n9
+  n45 -->|In| n39
+  n46 -->|In| n43
+  n47 -->|Serves| n9
+  n48 -->|Serves| n9
+  n48 -->|Applied by| n41
+  n48 -->|Applied by| n45
+  n48 -->|Applied by| n46
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

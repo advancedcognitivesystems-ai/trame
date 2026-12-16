@@ -10,7 +10,7 @@
 
 ### Accept a candidate
 
-`AcceptCandidate` · `src/generations.ts:74` · status: **held** · published
+`AcceptCandidate` · `src/generations.ts:74` · status: **violated** · published
 
 A candidate becomes the next generation only if its second assembly builds Trame's graph as it did and reassembles itself character for character (the fixed point), the laws hold and the older generations still run (or can receive their language); and if it builds Trame's libraries, the example and Trame's graph as the generation in place, whose scenarios hold, unless the differences are declared wanted.
 
@@ -84,15 +84,15 @@ A project pins the generation it runs in its configuration (trame.json), under t
 
 Decides 10 branches of the code:
 
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:121`, Rule, `deps.values.isText(pinned)`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:184`, Rule, `built === undefined`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:191`, Rule, `ex0 === undefined`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:197`, Rule, `self0 === undefined`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:209`, Rule, `assembled === undefined`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:219`, Rule, `!(await compare(lib.root, join(tmp, saves.reference), join(tmp, saves.candidate)))`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:265`, Rule, `r.language === LanguageUse.shared && r.version !== inPlace`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:294`, Rule, `!deps.accept(report)`
-- [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:168`, Rule, `JSON.stringify(derived) !== JSON.stringify(configuration)`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:126`, Rule, `deps.values.isText(pinned)`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:189`, Rule, `built === undefined`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:196`, Rule, `ex0 === undefined`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:202`, Rule, `self0 === undefined`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:214`, Rule, `assembled === undefined`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:224`, Rule, `!(await compare(lib.root, join(tmp, saves.reference), join(tmp, saves.candidate)))`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:270`, Rule, `r.language === LanguageUse.shared && r.version !== inPlace`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:299`, Rule, `!deps.accept(report)`
+- [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:170`, Rule, `JSON.stringify(derived) !== JSON.stringify(configuration)`
 - [Project](engine.md#Project), `src/code/engine/project.ts:116`, Rule, `deps.values.isText(pinned)`
 
 - Decided by: trame
@@ -115,8 +115,8 @@ A generation reaches the repository's language (the prelude, the kinds, the view
 
 Decides 2 branches of the code:
 
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:267`, Rule, `!sample.length`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:271`, Rule, `ran.status === deps.exitStatus.success`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:272`, Rule, `!sample.length`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:276`, Rule, `ran.status === deps.exitStatus.success`
 
 - Decided by: trame
 - Rejected: A copy of the language in every generation, a generation could then compile only its own graph: it would share no registry with today's projects; Replaying every generation, a minute each, at every advance
@@ -156,8 +156,8 @@ The releases of the graph, read back from graph.json, and the module that declar
 - Data: 10
 
 - Owner: trame
-- Parameters: `releases` ← [Releases of the engine](#Releases) · `syntax` ← [The syntax of the programs written in TypeScript](../std/releases/0.52.0/docs/typescript.md#TypeScriptSyntax) · `references` ← [Trame references](../std/releases/0.52.0/docs/engine.md#ReferenceSyntax) · `positions` ← [Positions in a file](../std/releases/0.52.0/docs/text.md#GnuPositions) · `doc` ← [Documentation comment](../std/releases/0.52.0/docs/typescript.md#DocBlock) · `title` ← [Title of a module](../std/releases/0.52.0/docs/typescript.md#ModuleTitle) · `comment` ← [Comment](../std/releases/0.52.0/docs/typescript.md#LineComment) · `imports` ← [Import of names](../std/releases/0.52.0/docs/typescript.md#NamedImport) · `exported` ← [Export](../std/releases/0.52.0/docs/typescript.md#ExportDeclaration) · `constant` ← [Constant](../std/releases/0.52.0/docs/typescript.md#ConstDeclaration) · `call` ← [Call](../std/releases/0.52.0/docs/typescript.md#Call) · `object` ← [Object on several lines](../std/releases/0.52.0/docs/typescript.md#ObjectBlock) · `property` ← [Property](../std/releases/0.52.0/docs/typescript.md#Property) · `text` ← [Text](../std/releases/0.52.0/docs/typescript.md#StringLiteral) · `list` ← [List on one line](../std/releases/0.52.0/docs/typescript.md#InlineArray) · `texts` ← [Texts](../std/releases/0.52.0/docs/algebra.md#Texts) · `values` ← [Types of values](../std/releases/0.52.0/docs/algebra.md#ValueTypes)
+- Parameters: `releases` ← [Releases of the engine](#Releases) · `syntax` ← [The syntax of the programs written in TypeScript](../std/releases/0.53.0/docs/typescript.md#TypeScriptSyntax) · `references` ← [Trame references](../std/releases/0.53.0/docs/engine.md#ReferenceSyntax) · `positions` ← [Positions in a file](../std/releases/0.53.0/docs/text.md#GnuPositions) · `doc` ← [Documentation comment](../std/releases/0.53.0/docs/typescript.md#DocBlock) · `title` ← [Title of a module](../std/releases/0.53.0/docs/typescript.md#ModuleTitle) · `comment` ← [Comment](../std/releases/0.53.0/docs/typescript.md#LineComment) · `imports` ← [Import of names](../std/releases/0.53.0/docs/typescript.md#NamedImport) · `exported` ← [Export](../std/releases/0.53.0/docs/typescript.md#ExportDeclaration) · `constant` ← [Constant](../std/releases/0.53.0/docs/typescript.md#ConstDeclaration) · `call` ← [Call](../std/releases/0.53.0/docs/typescript.md#Call) · `object` ← [Object on several lines](../std/releases/0.53.0/docs/typescript.md#ObjectBlock) · `property` ← [Property](../std/releases/0.53.0/docs/typescript.md#Property) · `text` ← [Text](../std/releases/0.53.0/docs/typescript.md#StringLiteral) · `list` ← [List on one line](../std/releases/0.53.0/docs/typescript.md#InlineArray) · `texts` ← [Texts](../std/releases/0.53.0/docs/algebra.md#Texts) · `values` ← [Types of values](../std/releases/0.53.0/docs/algebra.md#ValueTypes)
 - Body: `./code/commands/releases.ts` (typescript)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Verified by: [A library released](command-scenarios.md#LibraryReleased)
-- Used by: [Advance](commands.md#Advance), [Release a version](commands.md#Release)
+- Used by: [Advance](commands.md#Advance), [Release a version](commands.md#Release), [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage)

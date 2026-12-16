@@ -16,7 +16,7 @@
 
 ### npm's lockfile
 
-`NpmLockfile` · `src/packages.ts:180` · published
+`NpmLockfile` · `src/packages.ts:178` · published
 
 What npm writes after it installed a project's packages: each package installed, the project's own under the empty key, with the dependencies it names. The manifest compares them with what it wrote (since g100).
 
@@ -37,7 +37,7 @@ Source: npm documentation: package-lock.json (lockfileVersion 3: packages, the r
 
 ### Audit of the packages
 
-`PackageAudit` · `src/packages.ts:111` · published
+`PackageAudit` · `src/packages.ts:109` · published
 
 trame audit asks the registry, for each package of the graph, its known vulnerabilities and its latest version, and writes the answers as dated evidence, which the packages read: a package is violated by a vulnerability of the severities counted; it is behind by the releases that break what uses it (majors, or minors under 1.0.0), up to the version it is held below. The value names the file of the evidence and the severities counted; the fields of a package the commands read (PackageField) and the reports (PackageReport) are words of the prelude, which the kind declares.
 
@@ -56,7 +56,7 @@ trame audit asks the registry, for each package of the graph, its known vulnerab
 
 ### Order of versions
 
-`VersionOrder` · `src/packages.ts:129` · status: **held**
+`VersionOrder` · `src/packages.ts:127` · status: **held**
 
 Two versions compared part by part, as numbers, from the major (a part one of them lacks counts as zero): a version is below another if it comes before it. The releases between two versions that break what uses the package are its majors, or its minors while its major is that of initial development. trame audit counts with it; the kind of a package checks with it that a package stays below the version it is held below.
 
@@ -65,7 +65,7 @@ Two versions compared part by part, as numbers, from the major (a part one of th
 - Data: 5
 
 - Owner: trame
-- Parameters: `semver` ← [Semantic versioning](../std/releases/0.52.0/docs/measures.md#SemanticVersioning) · `counts` ← [Counts](../std/releases/0.52.0/docs/algebra.md#Counts)
+- Parameters: `semver` ← [Semantic versioning](../std/releases/0.53.0/docs/measures.md#SemanticVersioning) · `counts` ← [Counts](../std/releases/0.53.0/docs/algebra.md#Counts)
 - Body: inline, in the declaration
 - Serves: [A single source of truth](product.md#SingleSource)
 - Used by: [Audit the packages](commands.md#Audit), [Upgrade](commands.md#Upgrade), [Graph](engine.md#GraphApi), [The documents write in the decided language](scenarios.md#DocumentWords)
@@ -77,7 +77,7 @@ Two versions compared part by part, as numbers, from the major (a part one of th
 
 ### Grammar of Bash
 
-`BashGrammar` · `src/packages.ts:79` · status: **held**
+`BashGrammar` · `src/packages.ts:77` · status: **held**
 
 The grammar the engine reads std's Bash with (since g144): the scripts ci's writers write are read back in it.
 
@@ -95,7 +95,7 @@ The grammar the engine reads std's Bash with (since g144): the scripts ci's writ
 
 ### The library of continuous integration
 
-`ContinuousIntegration` · `src/packages.ts:171`
+`ContinuousIntegration` · `src/packages.ts:169`
 
 The writers of the files that run a shipment elsewhere (GitHub Actions) and of the settings of a repository, at the version Trame pins: the workflow that checks each pull request, and the settings of the repository, are written from Trame's graph (D1).
 
@@ -116,7 +116,7 @@ The writers of the files that run a shipment elsewhere (GitHub Actions) and of t
 
 ### Grammar of CSS
 
-`CssGrammar` · `src/packages.ts:73` · status: **held**
+`CssGrammar` · `src/packages.ts:71` · status: **held**
 
 The grammar the engine reads std's CssStyleSheets with (since g129: the language is std's, its grammar the engine's).
 
@@ -134,7 +134,7 @@ The grammar the engine reads std's CssStyleSheets with (since g129: the language
 
 ### The renderers of documents
 
-`DocumentRenderers` · `src/packages.ts:226`
+`DocumentRenderers` · `src/packages.ts:224`
 
 The language the documents are written in, as a port Trame realizes with its Language, and what writes in it (dates, lists, punctuation, units); the renderers of files and of the terminal, which the engine's commands use, and the one renderer the page gives its syntax: at the version Trame uses, by its path in the repository.
 
@@ -155,7 +155,7 @@ The language the documents are written in, as a port Trame realizes with its Lan
 
 ### esbuild
 
-`EsbuildPackage` · `src/packages.ts:44` · status: **held**
+`EsbuildPackage` · `src/packages.ts:42` · status: **held**
 
 Bundles the page's program into one module.
 
@@ -173,7 +173,7 @@ Bundles the page's program into one module.
 
 ### The commands every project runs
 
-`GenericCommands` · `src/packages.ts:215`
+`GenericCommands` · `src/packages.ts:213`
 
 The commands written once on std's ports of the engine (plan, so far), which Trame runs in place of the engine's own, at the version it uses, by its path in the repository.
 
@@ -194,7 +194,7 @@ The commands written once on std's ports of the engine (plan, so far), which Tra
 
 ### Grammar of HCL
 
-`HclGrammar` · `src/packages.ts:91` · status: **held**
+`HclGrammar` · `src/packages.ts:89` · status: **held**
 
 The grammar Terraform's modules are read with.
 
@@ -212,7 +212,7 @@ The grammar Terraform's modules are read with.
 
 ### Grammar of HTML
 
-`HtmlGrammar` · `src/packages.ts:67` · status: **held**
+`HtmlGrammar` · `src/packages.ts:65` · status: **held**
 
 The grammar the engine reads std's HtmlMarkup with (since g129: the language is std's, its grammar the engine's).
 
@@ -230,7 +230,7 @@ The grammar the engine reads std's HtmlMarkup with (since g129: the language is 
 
 ### The judgment
 
-`Judgment` · `src/packages.ts:237`
+`Judgment` · `src/packages.ts:235`
 
 What judges a graph beside the language (P4): the families of obligations Trame's shipments derive, the rules of its architecture, the effects of its ports and the table of the platform the engine reads, the seal of its evidence; at the version Trame uses, by its path in the repository.
 
@@ -251,7 +251,7 @@ What judges a graph beside the language (P4): the families of obligations Trame'
 
 ### The questions of the machine
 
-`Machine` · `src/packages.ts:205`
+`Machine` · `src/packages.ts:203`
 
 What Trame asks of the machine it runs on besides the engine's own questions (the system, Node's version, Git), at the version it uses, by its path in the repository.
 
@@ -272,7 +272,7 @@ What Trame asks of the machine it runs on besides the engine's own questions (th
 
 ### Types of Node.js
 
-`NodeTypes` · `src/packages.ts:97` · status: **held**
+`NodeTypes` · `src/packages.ts:95` · status: **held**
 
 The declarations of Node's modules, which the compiler reads for the implementations that import them.
 
@@ -287,23 +287,44 @@ The declarations of Node's modules, which the compiler reads for the implementat
 - Owner: trame
 - Used by: [Checked by TypeScript 7](platform.md#CheckedByTypeScriptSeven), [TypeScript compiler](platform.md#RealTypeScript)
 
+<a id="NpmLibrary"></a>
+
+### npm
+
+`NpmLibrary` · `src/packages.ts:255`
+
+How Trame's packages reach npm and come back from it: the source of the origin npm and Trame's names there, by which the engine installs a project's packages from npm (since g172), at the version it uses, by its path in the repository.
+
+- Name: `npm`
+- Version: `0.2.0`
+- Installed: Not installed in the project: its lockfile lists no npm
+- Vulnerabilities: No report yet: trame audit asks the registry
+- Latest version: No report yet: trame audit asks the registry
+- What it may do: not said: an implementation that imports it cannot promise anything
+- How it joins the graph: `library`
+- Where it comes from: `path`
+- Its path: `libs/npm/releases/0.2.0`
+
+- Owner: trame
+- Serves: [A single source of truth](product.md#SingleSource)
+
 <a id="People"></a>
 
 ### The people of the repository
 
-`People` · `src/packages.ts:195`
+`People` · `src/packages.ts:193`
 
 Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
 
 - Name: `team`
-- Version: `0.3.0`
+- Version: `0.4.0`
 - Installed: Not installed in the project: its lockfile lists no team
 - Vulnerabilities: none known (2026-12-11)
 - Latest version: this one (2026-12-11)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `libs/team/releases/0.3.0`
+- Its path: `libs/team/releases/0.4.0`
 
 - Owner: trame
 - Serves: [A single source of truth](product.md#SingleSource)
@@ -312,7 +333,7 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 
 ### The signatures
 
-`SignaturesLibrary` · `src/packages.ts:247`
+`SignaturesLibrary` · `src/packages.ts:245`
 
 How the evidence Trame writes is sealed (C4): the ways of libs/signatures, which a project orders and the engine checks, every one; at the version Trame uses, by its path in the repository.
 
@@ -333,19 +354,19 @@ How the evidence Trame writes is sealed (C4): the ways of libs/signatures, which
 
 ### The standard library
 
-`StandardLibrary` · `src/packages.ts:161`
+`StandardLibrary` · `src/packages.ts:159`
 
 The structures, standards, patterns and ports Trame's graph and its engine build on, at the version Trame pins: std ships its versions apart, and Trame moves to a new one once it is released (E1). Reached by its path in this repository, at the version it froze.
 
 - Name: `std`
-- Version: `0.52.0`
+- Version: `0.53.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: none known (2026-12-11)
 - Latest version: this one (2026-12-11)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `std/releases/0.52.0`
+- Its path: `std/releases/0.53.0`
 
 - Owner: trame
 - Serves: [A single source of truth](product.md#SingleSource)
@@ -354,7 +375,7 @@ The structures, standards, patterns and ports Trame's graph and its engine build
 
 ### tsx
 
-`TsxPackage` · `src/packages.ts:50` · status: **held**
+`TsxPackage` · `src/packages.ts:48` · status: **held**
 
 Runs TypeScript as it is, without a build: the engines, the loader of the graph's modules.
 
@@ -372,7 +393,7 @@ Runs TypeScript as it is, without a build: the engines, the loader of the graph'
 
 ### Grammar of TypeScript
 
-`TypeScriptGrammar` · `src/packages.ts:61` · status: **held**
+`TypeScriptGrammar` · `src/packages.ts:59` · status: **held**
 
 - Name: `tree-sitter-typescript` https://www.npmjs.com/package/tree-sitter-typescript
 - Version: `0.23.2`
@@ -388,7 +409,7 @@ Runs TypeScript as it is, without a build: the engines, the loader of the graph'
 
 ### TypeScript
 
-`TypeScriptPackage` · `src/packages.ts:22` · status: **held**
+`TypeScriptPackage` · `src/packages.ts:20` · status: **held**
 
 The compiler: it reads the declarations of the graph, checks the bodies against their parameters, and transpiles.
 
@@ -407,7 +428,7 @@ The compiler: it reads the declarations of the graph, checks the bodies against 
 
 ### TypeScript 7
 
-`TypeScriptSevenPackage` · `src/packages.ts:35` · status: **held**
+`TypeScriptSevenPackage` · `src/packages.ts:33` · status: **held**
 
 The compiler rewritten in Go, at its release candidate, run in a process of its own through its synchronous API: it checks a project's types six times faster than TypeScript 6 (B3). Installed beside TypeScript 6, which still reads the declarations in the engine's process, under a name of its own.
 
@@ -428,7 +449,7 @@ The compiler rewritten in Go, at its release candidate, run in a process of its 
 
 ### web-tree-sitter
 
-`WebTreeSitterPackage` · `src/packages.ts:56` · status: **held**
+`WebTreeSitterPackage` · `src/packages.ts:54` · status: **held**
 
 tree-sitter in WebAssembly: the syntax trees of the bodies.
 
@@ -446,7 +467,7 @@ tree-sitter in WebAssembly: the syntax trees of the bodies.
 
 ### Grammar of YAML
 
-`YamlGrammar` · `src/packages.ts:85` · status: **held**
+`YamlGrammar` · `src/packages.ts:83` · status: **held**
 
 The grammar the engine reads std's YAML with (since g144): the workflows ci's writers write are read back in it.
 

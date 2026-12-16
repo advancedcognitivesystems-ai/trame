@@ -1969,10 +1969,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "joins": "library",
         "from": "path",
-        "at": "../libs/team/releases/0.3.0"
+        "at": "../libs/team/releases/0.4.0"
       },
       "diagnostics": []
     },
@@ -2352,8 +2352,7 @@
           "product.OneWriterPerPlace",
           "product.RunsElsewhere",
           "shell.ShellScript",
-          "yaml.YamlDocument",
-          "taken.NamesOnNpmHere"
+          "yaml.YamlDocument"
         ]
       },
       "diagnostics": []
@@ -2795,7 +2794,7 @@
       "id": "taken.Browser",
       "kind": "environment",
       "title": "Browser",
-      "source": "src/taken.ts:44",
+      "source": "src/taken.ts:41",
       "fields": {
         "owner": "trame"
       },
@@ -2805,7 +2804,7 @@
       "id": "taken.commandsLibrary",
       "kind": "package",
       "title": "commands",
-      "source": "src/taken.ts:20",
+      "source": "src/taken.ts:17",
       "fields": {
         "owner": "trame",
         "packageName": "commands",
@@ -2819,7 +2818,7 @@
       "id": "taken.CommandsTaken",
       "kind": "binding",
       "title": "What the libraries offer, taken: CommandsOnAMachine",
-      "source": "src/taken.ts:50",
+      "source": "src/taken.ts:47",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2831,7 +2830,7 @@
       "id": "taken.documentsLibrary",
       "kind": "package",
       "title": "documents",
-      "source": "src/taken.ts:26",
+      "source": "src/taken.ts:23",
       "fields": {
         "owner": "trame",
         "packageName": "documents",
@@ -2845,35 +2844,9 @@
       "id": "taken.Local",
       "kind": "environment",
       "title": "Local",
-      "source": "src/taken.ts:38",
+      "source": "src/taken.ts:35",
       "fields": {
         "owner": "trame"
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "taken.NamesChosen",
-      "kind": "binding",
-      "title": "The company's names on npm, chosen",
-      "source": "src/taken.ts:74",
-      "status": "unknown",
-      "fields": {
-        "owner": "trame"
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "taken.NamesOnNpmHere",
-      "kind": "function",
-      "title": "Our names on npm, here",
-      "source": "src/taken.ts:68",
-      "status": "unknown",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "names": "team/npm.OurNamesOnNpm"
-        },
-        "body": "(function)"
       },
       "diagnostics": []
     },
@@ -2881,13 +2854,13 @@
       "id": "taken.npmLibrary",
       "kind": "package",
       "title": "npm",
-      "source": "src/taken.ts:62",
+      "source": "src/taken.ts:59",
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.1.1",
+        "version": "0.2.0",
         "joins": "library",
-        "at": "../libs/npm/releases/0.1.1"
+        "at": "../libs/npm/releases/0.2.0"
       },
       "diagnostics": []
     },
@@ -2895,7 +2868,7 @@
       "id": "taken.PageTaken",
       "kind": "binding",
       "title": "What the libraries offer, taken: ThePageInABrowser",
-      "source": "src/taken.ts:56",
+      "source": "src/taken.ts:53",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2907,8 +2880,8 @@
       "id": "taken.PublishedTaken",
       "kind": "binding",
       "title": "What libs/npm offers, taken: PublishedFromAMachine",
-      "source": "src/taken.ts:80",
-      "status": "held",
+      "source": "src/taken.ts:65",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine."
@@ -2919,13 +2892,13 @@
       "id": "taken.stdLibrary",
       "kind": "package",
       "title": "std",
-      "source": "src/taken.ts:32",
+      "source": "src/taken.ts:29",
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.52.0",
+        "version": "0.53.0",
         "joins": "library",
-        "at": "../std/releases/0.52.0"
+        "at": "../std/releases/0.53.0"
       },
       "diagnostics": []
     },
@@ -2933,7 +2906,7 @@
       "id": "taken.TakenFromTheLibraries",
       "kind": "adr",
       "title": "Taken from the libraries",
-      "source": "src/taken.ts:86",
+      "source": "src/taken.ts:71",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -2941,9 +2914,11 @@
         "consequences": "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release."
       },
       "result": {
-        "adopted": "059c0ce1"
+        "adopted": "c74627d8"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: What it adopts has changed since it was adopted on 16 December 2026: to adopt again (trame evidence taken.TakenFromTheLibraries adopted --by trame), or to decide otherwise"
+      ]
     },
     {
       "id": "yaml.YamlDocument",
@@ -3835,36 +3810,6 @@
       "kind": "serves"
     },
     {
-      "from": "taken.NamesChosen",
-      "to": "taken.NamesOnNpmHere",
-      "kind": "chooses"
-    },
-    {
-      "from": "taken.NamesChosen",
-      "to": "taken.Local",
-      "kind": "environments"
-    },
-    {
-      "from": "taken.NamesChosen",
-      "to": "std/patterns.Strategy",
-      "kind": "follows"
-    },
-    {
-      "from": "taken.NamesOnNpmHere",
-      "to": "product.RunsElsewhere",
-      "kind": "serves"
-    },
-    {
-      "from": "taken.NamesOnNpmHere",
-      "to": "npm/registry.NpmNames",
-      "kind": "implements"
-    },
-    {
-      "from": "taken.NamesOnNpmHere",
-      "to": "team/npm.OurNamesOnNpm",
-      "kind": "deps"
-    },
-    {
       "from": "taken.npmLibrary",
       "to": "product.RunsElsewhere",
       "kind": "serves"
@@ -3936,6 +3881,16 @@
     },
     {
       "from": "taken.PublishedTaken",
+      "to": "npm/registry.NamesOfTrame",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "npm/publication.ReleasesOfALibrary",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PublishedTaken",
       "to": "npm/publication.PublishedFromAMachine",
       "kind": "takes"
     },
@@ -3966,11 +3921,6 @@
     },
     {
       "from": "taken.TakenFromTheLibraries",
-      "to": "taken.NamesChosen",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "taken.TakenFromTheLibraries",
       "to": "taken.PublishedTaken",
       "kind": "appliedBy"
     },
@@ -3986,7 +3936,7 @@
     },
     {
       "from": "taken.TakenFromTheLibraries",
-      "to": "npm/publication.PublishedTakenWhole",
+      "to": "npm/publication.PublishedUnderTrameNames",
       "kind": "adopts"
     },
     {

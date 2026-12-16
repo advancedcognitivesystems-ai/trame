@@ -252,7 +252,7 @@ The library as its people write it: what a version freezes, and what projects im
 - Path: `src`
 - Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
-Built 16 December 2026 by claude, fingerprint `9baeea8635b36fd9e7b30ef9b508460bf6169e15258c58670cb61521a9c558a1`.
+Built 16 December 2026 by claude, fingerprint `17d6b250842c966737c1ad5505801f942dfdc4233039ff7bf41776d1394c1f49`.
 
 Shipped by [The next version](#NextVersion) 10 November 2026, fingerprint `899a945c8e6cedd8f5b631d42814486280ce02f0b93c4e2b7dac85775c2c8c9d`.
 
@@ -350,6 +350,8 @@ Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `4b230
 
 Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `9baeea8635b36fd9e7b30ef9b508460bf6169e15258c58670cb61521a9c558a1`.
 
+Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `17d6b250842c966737c1ad5505801f942dfdc4233039ff7bf41776d1394c1f49`.
+
 - Owner: trame
 - A version of the project: true
 - Leaves out the modules: packages, releases, sdlc, taken
@@ -412,7 +414,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [Documents without a format](scenarios.md#NoFormatChosen) | **held** | [Its functions verified](#FunctionsVerified), for [A command's line, read](tooling.md#CommandLineRead) |
 | [Playwright](tooling.md#PlaywrightPackage) | **held** | [Its packages safe](#PackagesSafe), for [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) |
 
-Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-16-857472e3.json`.
+Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-16-70808606.json`.
 
 - Owner: trame
 - Ships: [The standard library](#TheLibrary)

@@ -46,10 +46,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "joins": "library",
         "from": "path",
-        "at": "../team/releases/0.3.0"
+        "at": "../team/releases/0.4.0"
       }
     },
     {
@@ -59,9 +59,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.52.0",
+        "version": "0.53.0",
         "joins": "library",
-        "at": "../../std/releases/0.52.0"
+        "at": "../../std/releases/0.53.0"
       }
     },
     {
@@ -70,6 +70,25 @@
       "title": "Reached from npm",
       "fields": {
         "owner": "trame"
+      }
+    },
+    {
+      "id": "publication.FrozenVersions",
+      "kind": "port",
+      "title": "The versions a project froze",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "frozen": [
+            "read",
+            "asynchronous"
+          ],
+          "published": [
+            "read",
+            "write",
+            "asynchronous"
+          ]
+        }
       }
     },
     {
@@ -100,22 +119,23 @@
       "fields": {
         "owner": "trame",
         "context": "Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.",
-        "consequences": "A project takes it where its commands run, beside libs/commands' CommandsOnAMachine (the engine's project, the commands in the engine's process), and chooses there a function of its own that names its packages on npm.",
+        "consequences": "A project takes it where its commands run, beside libs/commands' CommandsOnAMachine (the engine's project, the commands in the engine's process): a library publishes its releases under Trame's names on npm.",
         "rejected": {
           "The choices written by each project": "the same list everywhere, copied, to keep in step with the library by hand"
         }
       }
     },
     {
-      "id": "publication.PublishedTakenWhole",
+      "id": "publication.PublishedUnderTrameNames",
       "kind": "adr",
-      "title": "Published from a machine, taken whole",
+      "title": "Published from a machine, taken whole, under Trame's names",
       "fields": {
         "owner": "trame",
-        "context": "Every project that publishes on npm chooses the same command and the same realizations for it: written in each, the list would be copied.",
-        "consequences": "A project takes PublishedFromAMachine by a choice of its own and adopts this decision; a project's names on npm stay its own.",
+        "context": "Every project of Trame that publishes on npm chooses the same command, the same realizations and the same names: written in each, the list would be copied, and the names kept where no engine installed from npm reads them.",
+        "consequences": "A project takes PublishedFromAMachine by a choice of its own and adopts this decision: it publishes its releases under the names of libs/npm's catalog, TrameOnNpm.",
         "rejected": {
-          "The choices written by each project": "the same list everywhere, copied, to keep in step with the library by hand"
+          "The choices written by each project": "the same list everywhere, copied, to keep in step with the library by hand",
+          "Names of its own, answered by a function of its own": "they came from the company's catalog of its people, never published: an engine installed from npm could not read them"
         }
       }
     },
@@ -142,11 +162,11 @@
           "sources": "std/tooling.OriginSources",
           "origins": "std/tooling.PackageOrigins",
           "names": "registry.NpmNames",
+          "frozen": "publication.FrozenVersions",
           "say": "publication.PublicationWords",
           "exit": "std/system.ExitStatus",
           "posix": "std/system.Posix",
           "versions": "std/measures.SemanticVersioning",
-          "values": "std/algebra.ValueTypes",
           "counts": "std/algebra.Counts",
           "sequences": "std/algebra.Sequences",
           "texts": "std/algebra.Texts"
@@ -155,6 +175,52 @@
           "file": "./code/publish-on-npm.ts",
           "language": "typescript"
         }
+      }
+    },
+    {
+      "id": "publication.ReleasesOfALibrary",
+      "kind": "function",
+      "title": "A library's releases",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "project": "std/engine.TheProject",
+          "placement": "registry.NpmPlacement",
+          "posix": "std/system.Posix",
+          "values": "std/algebra.ValueTypes"
+        },
+        "body": {
+          "file": "./code/releases-of-a-library.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "registry.InTheProjectsModules",
+      "kind": "adr",
+      "title": "In the project's modules",
+      "fields": {
+        "owner": "trame",
+        "context": "A project outside the repository runs the engine its graph pins, and npx runs the one its manifest names: placed apart from the project's modules, the engine would be installed twice, and npm could not check a library's peers against the language the project pins.",
+        "consequences": "npm's source installs each version in the project's node_modules as an exact dev dependency (NpmOnTheMachine, as NpmPlacement says); npm keeps it there as the manifest says, and the engine's launcher is the project's command (npx trame). NpmPlace is repealed.",
+        "rejected": {
+          "Under the project's directory of links, one directory per version": "the engine installed twice, and no check of a library's peers",
+          "Installed without saving it": "npm takes away, at the next installation, what the manifest does not name"
+        }
+      }
+    },
+    {
+      "id": "registry.NamesOfTrame",
+      "kind": "function",
+      "title": "Trame's names",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "names": "registry.TrameOnNpm"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -187,6 +253,9 @@
             "read",
             "write"
           ],
+          "installed": [
+            "read"
+          ],
           "publish": [
             "process",
             "read",
@@ -212,7 +281,8 @@
         "owner": "trame",
         "deps": {
           "words": "registry.NpmWords",
-          "place": "registry.NpmPlace",
+          "packaging": "registry.NpmPackaging",
+          "place": "registry.NpmPlacement",
           "node": "std/system.NodeCli",
           "encodings": "std/system.NodeEncodings",
           "json": "std/text.JsonFormatting"
@@ -224,20 +294,52 @@
       }
     },
     {
-      "id": "registry.NpmPlace",
+      "id": "registry.NpmPackaging",
+      "kind": "standard",
+      "title": "npm's dev dependencies and Node's package fields",
+      "fields": {
+        "owner": "trame",
+        "source": "npm documentation: npm install (--save-dev, --save-exact); package.json (bin, devDependencies); Node.js documentation, Packages: \"exports\", \"imports\", subpath patterns",
+        "url": "https://nodejs.org/api/packages.html#subpath-patterns",
+        "constants": {
+          "saveDev": {
+            "value": "--save-dev",
+            "meaning": "Written in the manifest's devDependencies: what the project builds with, not what its product runs with"
+          },
+          "saveExact": {
+            "value": "--save-exact",
+            "meaning": "At the very version installed, not a range from it"
+          },
+          "exports": {
+            "value": "exports",
+            "meaning": "What the package offers by name: each subpath, opened by ./, and the file it leads to"
+          },
+          "bin": {
+            "value": "bin",
+            "meaning": "The programs the package gives a command to run: each name and its file"
+          }
+        }
+      }
+    },
+    {
+      "id": "registry.NpmPlacement",
       "kind": "decision",
-      "title": "Where npm's versions go",
+      "title": "Where npm's versions go, now",
       "fields": {
         "owner": "trame",
         "value": {
-          "directory": "npm",
           "staging": "trame-npm-",
-          "carries": [
-            "src"
-          ]
+          "library": {
+            "carries": [
+              "src"
+            ],
+            "offers": {
+              "*": "src/*.ts"
+            }
+          }
         },
         "rejected": {
-          "The project's node_modules": "npm owns it: installing the project's packages would take a version of Trame away",
+          "Under the project's directory of links, one directory per version": "the engine would be installed twice, once to run and once for npx, and npm could not check a library against the language the project pins",
           "Its documents too": "they name the people who decide what each node says, and the repository's site serves them"
         }
       }
@@ -252,10 +354,13 @@
         "deps": {
           "cli": "registry.NpmCli",
           "names": "registry.NpmNames",
-          "place": "registry.NpmPlace",
           "origins": "std/tooling.PackageOrigins",
           "words": "registry.NpmWords",
-          "manifest": "std/system.NpmManifest"
+          "packaging": "registry.NpmPackaging",
+          "manifest": "std/system.NpmManifest",
+          "specifiers": "std/system.NodeModuleSpecifiers",
+          "texts": "std/algebra.Texts",
+          "counts": "std/algebra.Counts"
         },
         "body": {
           "file": "./code/npm-registry.ts",
@@ -372,6 +477,42 @@
       }
     },
     {
+      "id": "registry.TrameOnNpm",
+      "kind": "decision",
+      "title": "Trame on npm",
+      "fields": {
+        "owner": "ghalaax",
+        "value": {
+          "names": {
+            "trame": "@acs/trame",
+            "std": "@acs/trame-std",
+            "ci": "@acs/trame-ci",
+            "judgment": "@acs/trame-judgment",
+            "documents": "@acs/trame-documents",
+            "commands": "@acs/trame-commands",
+            "data": "@acs/trame-data",
+            "access": "@acs/trame-access",
+            "signatures": "@acs/trame-signatures",
+            "machine": "@acs/trame-machine",
+            "geometry": "@acs/trame-geometry",
+            "npm": "@acs/trame-npm"
+          },
+          "language": "trame",
+          "generations": {
+            "before": "0.",
+            "after": ".0"
+          },
+          "repository": "https://github.com/advancedcognitivesystems-ai/trame"
+        },
+        "rejected": {
+          "Each package under a scope of its own": "@trame and its kin may be taken; the company's scope says who publishes",
+          "The generation as the major (172.0.0)": "it would say each generation is stable, which no generation promises yet",
+          "The people of the repository on npm too": "who works on the company's projects is the company's to keep",
+          "In the company's catalog of its people (libs/team)": "never published: an engine installed from npm could not name the packages it installs"
+        }
+      }
+    },
+    {
       "id": "releases.R0_1_0",
       "kind": "release",
       "title": "Version 0.1.0",
@@ -472,7 +613,8 @@
       "fields": {
         "owner": "trame",
         "deps": {
-          "words": "registry.NpmWords"
+          "words": "registry.NpmWords",
+          "posix": "std/system.Posix"
         },
         "body": "(function)"
       }
@@ -485,7 +627,8 @@
         "owner": "trame",
         "declaredEffects": {
           "holds": [],
-          "installed": [],
+          "lies": [],
+          "installs": [],
           "published": []
         }
       }
@@ -544,6 +687,7 @@
             "std": "@acme/trame-std",
             "released": "@acme/released"
           },
+          "language": "trame",
           "generations": {
             "before": "0.",
             "after": ".0"
@@ -561,28 +705,68 @@
         "value": {
           "project": "/projects/released",
           "under": ".trame",
-          "held": [
-            "0.1.0",
-            "0.2.0"
-          ],
-          "version": "0.2.0",
-          "from": "/projects/released/releases/0.2.0",
-          "generation": "0.171.0",
+          "library": {
+            "name": "released",
+            "held": [
+              "0.1.0",
+              "0.2.0"
+            ],
+            "version": "0.2.0",
+            "from": "/projects/released/releases/0.2.0",
+            "offers": {
+              "*": "src/*.ts"
+            },
+            "carries": [
+              "src"
+            ]
+          },
+          "reads": "std",
+          "language": {
+            "name": "trame",
+            "held": [
+              "0.171.0",
+              "0.172.0"
+            ],
+            "generations": [
+              "171",
+              "172"
+            ],
+            "version": "172",
+            "onNpm": "0.172.0",
+            "from": "/projects/trame/generations/g172",
+            "offers": {
+              "kernel": "trame/kernel.ts",
+              "kinds/*": "kinds/*.ts"
+            },
+            "commands": {
+              "trame": "trame.mjs"
+            }
+          },
+          "unnamed": "team",
+          "stranger": {
+            "at": "/projects/released/node_modules/left-pad",
+            "name": "left-pad",
+            "version": "1.3.0"
+          },
           "peers": {
-            "trame": "0.171.0",
+            "trame": "171",
             "std": "0.52.0",
             "team": "0.2.0"
           },
+          "runsWith": {
+            "std": "0.53.0"
+          },
           "dependencies": {
             "playwright": "1.63.0"
-          }
+          },
+          "generation": "0.171.0"
         }
       }
     },
     {
       "id": "scenarios.SourceAnswersForTheNames",
       "kind": "scenario",
-      "title": "npm's source answers for the project's names",
+      "title": "npm's source answers for the names",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -593,7 +777,10 @@
           "names": "scenarios.ScenarioNames",
           "packages": "scenarios.ScenarioPackages",
           "words": "registry.NpmWords",
+          "packaging": "registry.NpmPackaging",
           "manifest": "std/system.NpmManifest",
+          "specifiers": "std/system.NodeModuleSpecifiers",
+          "posix": "std/system.Posix",
           "counts": "std/algebra.Counts",
           "say": "scenarios.NpmChecks"
         },
@@ -640,6 +827,7 @@
         "values": [
           {
             "names": {},
+            "language": "trame",
             "generations": {
               "before": "0.",
               "after": ".0"
@@ -668,7 +856,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -716,7 +904,7 @@
       "id": "sdlc.OnNpm",
       "kind": "shipment",
       "title": "On npm",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -826,7 +1014,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The library of npm",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -922,28 +1110,6 @@
       }
     },
     {
-      "id": "taken.NamesChosen",
-      "kind": "binding",
-      "title": "The company's names on npm, chosen",
-      "status": "unknown",
-      "fields": {
-        "owner": "trame"
-      }
-    },
-    {
-      "id": "taken.NamesOnNpmHere",
-      "kind": "function",
-      "title": "Our names on npm, here",
-      "status": "unknown",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "names": "team/npm.OurNamesOnNpm"
-        },
-        "body": "(function)"
-      }
-    },
-    {
       "id": "taken.PageTaken",
       "kind": "binding",
       "title": "What the libraries offer, taken: ThePageInABrowser",
@@ -957,7 +1123,7 @@
       "id": "taken.PublishedTaken",
       "kind": "binding",
       "title": "What libs/npm offers, taken: PublishedFromAMachine",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine."
@@ -1034,16 +1200,26 @@
     },
     {
       "from": "publication.PublishedFromAMachine",
+      "to": "registry.NamesOfTrame",
+      "kind": "chooses"
+    },
+    {
+      "from": "publication.PublishedFromAMachine",
+      "to": "publication.ReleasesOfALibrary",
+      "kind": "chooses"
+    },
+    {
+      "from": "publication.PublishedFromAMachine",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
     },
     {
-      "from": "publication.PublishedTakenWhole",
+      "from": "publication.PublishedUnderTrameNames",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
     },
     {
-      "from": "publication.PublishedTakenWhole",
+      "from": "publication.PublishedUnderTrameNames",
       "to": "publication.PublishedFromAMachine",
       "kind": "appliedBy"
     },
@@ -1064,7 +1240,57 @@
     },
     {
       "from": "publication.PublishOnNpm",
+      "to": "publication.FrozenVersions",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.PublishOnNpm",
       "to": "publication.PublicationWords",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.ReleasesOfALibrary",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "publication.ReleasesOfALibrary",
+      "to": "publication.FrozenVersions",
+      "kind": "implements"
+    },
+    {
+      "from": "publication.ReleasesOfALibrary",
+      "to": "registry.NpmPlacement",
+      "kind": "deps"
+    },
+    {
+      "from": "registry.InTheProjectsModules",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "registry.InTheProjectsModules",
+      "to": "registry.NpmPlacement",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "registry.InTheProjectsModules",
+      "to": "registry.NpmOnTheMachine",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "registry.NamesOfTrame",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "registry.NamesOfTrame",
+      "to": "registry.NpmNames",
+      "kind": "implements"
+    },
+    {
+      "from": "registry.NamesOfTrame",
+      "to": "registry.TrameOnNpm",
       "kind": "deps"
     },
     {
@@ -1099,8 +1325,18 @@
     },
     {
       "from": "registry.NpmOnTheMachine",
-      "to": "registry.NpmPlace",
+      "to": "registry.NpmPackaging",
       "kind": "deps"
+    },
+    {
+      "from": "registry.NpmOnTheMachine",
+      "to": "registry.NpmPlacement",
+      "kind": "deps"
+    },
+    {
+      "from": "registry.NpmPackaging",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
     },
     {
       "from": "registry.NpmRegistry",
@@ -1114,12 +1350,12 @@
     },
     {
       "from": "registry.NpmRegistry",
-      "to": "registry.NpmPlace",
+      "to": "registry.NpmWords",
       "kind": "deps"
     },
     {
       "from": "registry.NpmRegistry",
-      "to": "registry.NpmWords",
+      "to": "registry.NpmPackaging",
       "kind": "deps"
     },
     {
@@ -1264,6 +1500,11 @@
     },
     {
       "from": "scenarios.NpmOfTheScenarios",
+      "to": "publication.ReleasesOfALibrary",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.NpmOfTheScenarios",
       "to": "scenarios.Test",
       "kind": "environments"
     },
@@ -1330,6 +1571,11 @@
     {
       "from": "scenarios.SourceAnswersForTheNames",
       "to": "registry.NpmWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SourceAnswersForTheNames",
+      "to": "registry.NpmPackaging",
       "kind": "deps"
     },
     {
@@ -1503,26 +1749,6 @@
       "kind": "serves"
     },
     {
-      "from": "taken.NamesChosen",
-      "to": "taken.NamesOnNpmHere",
-      "kind": "chooses"
-    },
-    {
-      "from": "taken.NamesChosen",
-      "to": "taken.Local",
-      "kind": "environments"
-    },
-    {
-      "from": "taken.NamesOnNpmHere",
-      "to": "product.ReachedFromNpm",
-      "kind": "serves"
-    },
-    {
-      "from": "taken.NamesOnNpmHere",
-      "to": "registry.NpmNames",
-      "kind": "implements"
-    },
-    {
       "from": "taken.PageTaken",
       "to": "taken.Browser",
       "kind": "environments"
@@ -1540,6 +1766,16 @@
     {
       "from": "taken.PublishedTaken",
       "to": "registry.NpmOnTheMachine",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "registry.NamesOfTrame",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "publication.ReleasesOfALibrary",
       "kind": "chooses"
     },
     {
@@ -1565,11 +1801,6 @@
     {
       "from": "taken.TakenFromTheLibraries",
       "to": "taken.PageTaken",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "taken.TakenFromTheLibraries",
-      "to": "taken.NamesChosen",
       "kind": "appliedBy"
     },
     {

@@ -158,6 +158,7 @@ export const Advance = entryPoint({
     counts: Counts, sequences: Sequences, texts: Texts, values: ValueTypes, messages: AdvanceMessages,
     pin: EnginePin, sharing: LanguageSharing, releases: Releases, records: ReleaseRecords, json: JsonFormatting,
     specifiers: NodeModuleSpecifiers, references: ReferenceSyntax, clock: Clock, project: Project, packages: PackageSources, names: LanguageNames,
+    drivers: Drivers, start: ProjectStart,
   },
   body: code.file<typeof import("./code/commands/advance").default>("./code/commands/advance.ts"),
 })
@@ -448,7 +449,7 @@ export const Init = entryPoint({
     property: Property, text: StringLiteral, imports: NamedImport, terminal: Terminal, messages: CommandMessages, currentProcess: Process,
     events: NodeEvents, line: TrameCommands, texts: Texts, references: ReferencesModule, names: LanguageNames, specifiers: NodeModuleSpecifiers,
     member: MemberAccess, list: InlineArray, addOns: AddOns, projectCommands: ProjectCommands, values: ValueTypes, counts: Counts, taking: Taking,
-    engines: EngineFingerprint,
+    engines: EngineFingerprint, packages: PackageSources,
   },
   body: code.file<typeof import("./code/commands/init").default>("./code/commands/init.ts"),
 })

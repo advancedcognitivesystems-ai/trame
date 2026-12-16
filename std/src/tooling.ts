@@ -544,6 +544,28 @@ export interface PackagePublished {
   peers?: Readonly<Record<string, string>>
   /** The packages its code runs with (Playwright, say), each at the version its graph names (std 0.52.0). */
   dependencies?: Readonly<Record<string, string>>
+  /**
+   * The packages of Trame its code runs with, by their names, each at the very version it was made with (std 0.53.0):
+   * an engine's libraries, which a registry that resolves packages installs with it.
+   */
+  runsWith?: Readonly<Record<string, string>>
+  /**
+   * Its modules by the names they are imported by, each the file in the directory that holds it (std 0.53.0): a
+   * library's sources under its name (`*`, its sources' path), the language's modules under theirs (kernel, kinds/*).
+   */
+  offers?: Readonly<Record<string, string>>
+  /** The programs it gives a command to run, each the file in the directory (std 0.53.0): the engine's launcher. */
+  commands?: Readonly<Record<string, string>>
+  /** What of the directory the version holds (std 0.53.0); the source's own choice when it says nothing. */
+  carries?: readonly string[]
+}
+
+/** A package an origin placed, as a reference names it (std 0.53.0): its name in the graph and its version. */
+export interface PackageHeld {
+  name: string
+  version: string
+  /** The origin that placed it, in the words of PackageOrigins; set by whoever asks the origins. */
+  from?: string
 }
 
 /** How a project reaches a package. */
@@ -557,6 +579,12 @@ export interface PackageSource {
    * beside the one a path reaches, those published in a registry; none for a package reached as it is.
    */
   versions(wanted: PackageWanted): readonly string[]
+  /**
+   * The package a directory is, when the origin placed it there (std 0.53.0): what a reference to it names, so that a
+   * project started by an engine reaches the language and its libraries where that engine came from. Nothing for a
+   * directory the origin did not place, and for one reached as it is.
+   */
+  holds(at: string): PackageHeld | undefined
 }
 
 /**
@@ -568,12 +596,14 @@ export interface PackageSource {
  */
 export const PackageSources = port<PackageSource>({
   owner: "trame",
-  declaredEffects: { place: ["read", "write", "process"], publish: ["read", "write", "process"], versions: ["read", "process"] },
+  declaredEffects: { place: ["read", "write", "process"], publish: ["read", "write", "process"], versions: ["read", "process"], holds: ["read"] },
 })
 
 /** A source of the packages of one origin: the word of PackageOrigins it answers for, and how it reaches them. */
-export interface SourceOfAnOrigin extends PackageSource {
+export interface SourceOfAnOrigin extends Omit<PackageSource, "holds"> {
   readonly origin: string
+  /** The package a directory is, when this origin placed it (std 0.53.0); a source that places nothing it can tell says nothing. */
+  holds?(at: string): PackageHeld | undefined
 }
 
 /**
@@ -585,7 +615,7 @@ export interface SourceOfAnOrigin extends PackageSource {
  */
 export const OriginSources = extensionPoint<SourceOfAnOrigin>({
   owner: "trame",
-  declaredEffects: { origin: [], place: ["read", "write", "process"], publish: ["read", "write", "process"], versions: ["read", "process"] },
+  declaredEffects: { origin: [], place: ["read", "write", "process"], publish: ["read", "write", "process"], versions: ["read", "process"], holds: ["read"] },
 })
 
 /**

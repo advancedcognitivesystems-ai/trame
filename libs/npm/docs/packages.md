@@ -77,14 +77,14 @@ The language the library is written in, at the generation the repository runs, b
 Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
 
 - Name: `team`
-- Version: `0.3.0`
+- Version: `0.4.0`
 - Installed: Not installed in the project: its lockfile lists no team
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../team/releases/0.3.0`
+- Its path: `../team/releases/0.4.0`
 
 - Owner: trame
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
@@ -98,13 +98,13 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The library the source of npm is written with: its extension point OriginSources, which it answers, the ports of the engine the command reads, and what it says of Node and npm.
 
 - Name: `std`
-- Version: `0.52.0`
+- Version: `0.53.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../std/releases/0.52.0`
+- Its path: `../../std/releases/0.53.0`
 
 - Owner: trame
 - Serves: [Reached from npm](product.md#ReachedFromNpm)

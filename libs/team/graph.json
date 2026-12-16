@@ -2,10 +2,24 @@
   "generated": "2026-12-16",
   "nodes": [
     {
+      "id": "npm.NamesMovedToNpm",
+      "kind": "repeal",
+      "title": "Trame's names, published with libs/npm",
+      "source": "src/npm.ts:43",
+      "fields": {
+        "owner": "ghalaax",
+        "why": "Never published, the catalog could not tell an engine installed from npm what Trame's packages are called: libs/npm's TrameOnNpm says it, published with it"
+      },
+      "active": true,
+      "diagnostics": [
+        "warning: Connected to no root (goal, architecture rule)"
+      ]
+    },
+    {
       "id": "npm.OurNamesOnNpm",
       "kind": "decision",
       "title": "Our names on npm",
-      "source": "src/npm.ts:15",
+      "source": "src/npm.ts:16",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -35,9 +49,8 @@
           "The people of the repository on npm too": "who works on the company's projects is the company's to keep"
         }
       },
-      "diagnostics": [
-        "warning: Connected to no root (goal, architecture rule)"
-      ]
+      "repealedBy": "npm.NamesMovedToNpm",
+      "diagnostics": []
     },
     {
       "id": "packages.ContinuousIntegration",
@@ -194,6 +207,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_4_0",
+      "kind": "release",
+      "title": "Version 0.4.0",
+      "source": "src/releases.ts:51",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.0",
+        "date": "2026-12-16",
+        "what": "Trame's names on npm moved to libs/npm, published with it: the catalog here is repealed, the people stay",
+        "fingerprint": "4c979f969661b67a",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
@@ -226,6 +254,7 @@
         "preceded": [],
         "reached": [
           "sdlc.TheLibrary",
+          "npm.NamesMovedToNpm",
           "npm.OurNamesOnNpm",
           "people.Claude",
           "people.Ghalaax",
@@ -369,7 +398,7 @@
       },
       "result": {
         "path": "src",
-        "code": "af18ce4d"
+        "code": "2563a5ea"
       },
       "diagnostics": []
     },
@@ -463,9 +492,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.52.0",
+        "version": "0.53.0",
         "joins": "library",
-        "at": "../../std/releases/0.52.0"
+        "at": "../../std/releases/0.53.0"
       },
       "diagnostics": []
     },
@@ -487,6 +516,11 @@
     }
   ],
   "edges": [
+    {
+      "from": "npm.NamesMovedToNpm",
+      "to": "npm.OurNamesOnNpm",
+      "kind": "repeals"
+    },
     {
       "from": "packages.ContinuousIntegration",
       "to": "product.DeclaredOnce",
@@ -544,6 +578,11 @@
     },
     {
       "from": "releases.R0_3_0",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
       "to": "product.DeclaredOnce",
       "kind": "serves"
     },
