@@ -1,0 +1,181 @@
+[
+  {
+    "node": "publication.PublishOnNpm",
+    "source": "measured",
+    "at": "2026-12-16",
+    "by": "claude",
+    "fingerprint": "b725f6be",
+    "scenarios": [
+      "scenarios.NewestPublishedOnce",
+      "scenarios.UnnamedProjectLeft"
+    ],
+    "value": 1,
+    "ran": [
+      {
+        "line": 11,
+        "column": 20,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 13,
+        "column": 15,
+        "run": "one-way",
+        "left": [
+          14
+        ]
+      },
+      {
+        "line": 15,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          16
+        ]
+      },
+      {
+        "line": 16,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 18,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          19
+        ]
+      },
+      {
+        "line": 24,
+        "column": 11,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 26,
+        "column": 44,
+        "run": "one-way",
+        "left": [
+          27
+        ]
+      },
+      {
+        "line": 28,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 29,
+        "column": 6,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "c3ce8b465947cc8468d9c68986cfaf3d9cb7f58dc87cf386ed26f29c9cfbee56"
+  },
+  {
+    "node": "registry.NpmRegistry",
+    "source": "measured",
+    "at": "2026-12-16",
+    "by": "claude",
+    "fingerprint": "c09b915d",
+    "scenarios": [
+      "scenarios.NewestPublishedOnce",
+      "scenarios.SourceAnswersForTheNames"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 17,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 21,
+        "column": 52,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 24,
+        "column": 4,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 27,
+        "column": 19,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 29,
+        "column": 13,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 36,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 42,
+        "column": 33,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 45,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 47,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 53,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 55,
+        "column": 39,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 58,
+        "column": 29,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 61,
+        "column": 21,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 62,
+        "column": 13,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "e8a35d51f22d3916cd86c835af89803e67612ead5c09b829c8f1816f3d46d6a2"
+  }
+]

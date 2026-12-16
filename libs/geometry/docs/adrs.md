@@ -2,11 +2,11 @@
 
 *The choices that shape the product without being values, in force on 16 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **2 architecture decisions, 2 held by the nodes that apply them**
+> **2 architecture decisions, 1 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
-| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 | [A vector is three numbers](vectors.md#VectorsAsTriples) | **held** | [Angle](angles.md#Angle), [Vectors](vectors.md#Vectors) |
 
 ## Geometry · What it takes
@@ -15,7 +15,7 @@
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:51` · status: **held** · published
+`TakenFromTheLibraries` · `src/taken.ts:66` · status: **unknown** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 
@@ -25,8 +25,8 @@ Consequences: The project takes each composition whole in its environments; what
 
 - Decided by: trame
 - Serves: [Geometry written once](product.md#GeometryWrittenOnce)
-- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
-- Adopts: [The commands, taken whole](../.trame/commands/docs/compositions.md#CommandsTakenWhole), [The documents' choices, taken whole](../.trame/documents/docs/compositions.md#DocumentsTakenWhole)
+- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
+- Adopts: [The commands, taken whole](../.trame/commands/docs/compositions.md#CommandsTakenWhole), [The documents' choices, taken whole](../.trame/documents/docs/compositions.md#DocumentsTakenWhole), [Published from a machine, taken whole, under Trame's names](../.trame/npm/docs/publication.md#PublishedUnderTrameNames)
 
 ## Geometry · Vectors
 

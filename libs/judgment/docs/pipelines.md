@@ -6,7 +6,7 @@
 
 ## The next version
 
-> **The next version ships: every obligation holds.**
+> **The next version does not ship yet: 23 of 24 obligations hold.**
 
 For the target version.
 
@@ -14,7 +14,7 @@ Run elsewhere by [The pull requests' workflow](sdlc.md#PullRequestWorkflow), wri
 
 ```mermaid
 flowchart TB
-  n0["The judgment<br/><small>Artefact</small>"]:::held
+  n0["The judgment<br/><small>Artefact</small>"]:::unknown
   n1["Commands are made for each effect<br/><small>Scenario</small>"]:::held
   n2["Judged as the language says<br/><small>Scenario</small>"]:::held
   n3["Judged strictly<br/><small>Scenario</small>"]:::held
@@ -37,7 +37,7 @@ flowchart TB
   n20["A node reaches what it must<br/><small>Requirement</small>"]:::held
   n21["Effects a node may not have<br/><small>Requirement</small>"]:::held
   n22["Words of a vocabulary<br/><small>Requirement</small>"]:::held
-  n23["The next version<br/><small>Shipment</small>"]:::held
+  n23["The next version<br/><small>Shipment</small>"]:::unknown
   n12 -->|Depends on| n10
   n5 -->|Applied by| n9
   n23 -->|Ships| n0
@@ -52,9 +52,9 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The judgment](sdlc.md#TheLibrary) · `src` | — | — | **held** | 16 December 2026 by claude  |
+| 1 | produce | [The judgment](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 16 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The judgment](sdlc.md#TheLibrary) | — | the shipment | **held** | 16 December 2026 by claude  |
+| 3 | prove | [The judgment](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 16 December 2026 by claude  |
 | 4 | prove | [Commands are made for each effect](scenarios.md#CommandsMade) | — | [Its code verified](sdlc.md#CodeVerified) via [Commands](effects.md#Commands) | **held** |  |
 | 5 | prove | [Judged as the language says](scenarios.md#JudgedAsTheLanguage) | — | [Its code verified](sdlc.md#CodeVerified) via [As the language says](hardening.md#AsTheLanguageSays) | **held** |  |
 | 6 | prove | [Judged strictly](scenarios.md#JudgedStrictly) | — | [Its code verified](sdlc.md#CodeVerified) via [Every warning an error](hardening.md#EveryWarning) | **held** |  |
@@ -77,7 +77,7 @@ flowchart TB
 | 23 | prove | [A node reaches what it must](rules.md#Reaches) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
 | 24 | prove | [Effects a node may not have](rules.md#WithoutEffects) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
 | 25 | prove | [Words of a vocabulary](rules.md#WordsOf) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
-| 26 | record | [The next version](sdlc.md#NextVersion) | — | — | **held** | 16 December 2026 by claude `evidence/shipments/NextVersion-2026-12-16-5ba031d3.json` |
+| 26 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 16 December 2026 by claude `evidence/shipments/NextVersion-2026-12-16-5ba031d3.json` |
 
 `trame ship NextVersion --by <name>`
 
@@ -85,7 +85,7 @@ flowchart TB
 
 ## On npm
 
-> **On npm ships: every obligation holds.**
+> **On npm does not ship yet: 1 of 2 obligations holds.**
 
 For the target npm; its programs are assembled for [Local](taken.md#Local).
 
@@ -93,9 +93,9 @@ Run elsewhere by [The npm workflow](sdlc.md#NpmWorkflow), written from this pipe
 
 ```mermaid
 flowchart TB
-  n0["The judgment<br/><small>Artefact</small>"]:::held
+  n0["The judgment<br/><small>Artefact</small>"]:::unknown
   n1["Published on npm<br/><small>Entry point</small>"]:::held
-  n2["On npm<br/><small>Shipment</small>"]:::held
+  n2["On npm<br/><small>Shipment</small>"]:::unknown
   n2 -->|Ships| n0
   n2 -->|Deployed by| n1
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
@@ -109,11 +109,11 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The judgment](sdlc.md#TheLibrary) · `src` | — | — | **held** | 16 December 2026 by claude  |
+| 1 | produce | [The judgment](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 16 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The judgment](sdlc.md#TheLibrary) | — | the shipment | **held** | 16 December 2026 by claude  |
+| 3 | prove | [The judgment](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 16 December 2026 by claude  |
 | 4 | deploy | [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm) | itself | — | **held** |  |
-| 5 | record | [On npm](sdlc.md#OnNpm) | — | — | **held** |  |
+| 5 | record | [On npm](sdlc.md#OnNpm) | — | — | **unknown** |  |
 
 `trame ship OnNpm --by <name>`
 
@@ -121,16 +121,16 @@ flowchart TB
 
 ## The files that run it elsewhere
 
-> **The files that run it elsewhere ships: every obligation holds.**
+> **The files that run it elsewhere does not ship yet: 1 of 3 obligations holds.**
 
 For the target repository.
 
 ```mermaid
 flowchart TB
-  n0["The npm workflow<br/><small>Artefact</small>"]:::held
+  n0["The npm workflow<br/><small>Artefact</small>"]:::unknown
   n1["A workflow of GitHub Actions<br/><small>Syntax element</small>"]:::held
-  n2["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-  n3["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+  n2["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+  n3["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
   n0 -->|Produced by| n1
   n2 -->|Produced by| n1
   n3 -->|Ships| n2
@@ -146,11 +146,11 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The npm workflow](sdlc.md#NpmWorkflow) · `../../.github/workflows/judgment-npm.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 16 December 2026 by claude  |
-| 2 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/judgment-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 16 December 2026 by claude  |
+| 1 | produce | [The npm workflow](sdlc.md#NpmWorkflow) · `../../.github/workflows/judgment-npm.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **unknown** | 16 December 2026 by claude  |
+| 2 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/judgment-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **unknown** | 16 December 2026 by claude  |
 | 3 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 4 | prove | [The npm workflow](sdlc.md#NpmWorkflow) | — | the shipment | **held** | 16 December 2026 by claude  |
-| 5 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 16 December 2026 by claude  |
-| 6 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 16 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-16-9c706820.json` |
+| 4 | prove | [The npm workflow](sdlc.md#NpmWorkflow) | — | the shipment | **unknown** | 16 December 2026 by claude  |
+| 5 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **unknown** | 16 December 2026 by claude  |
+| 6 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **unknown** | 16 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-16-9c706820.json` |
 
 `trame ship RunnersWritten --by <name>`

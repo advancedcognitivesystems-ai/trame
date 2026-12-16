@@ -27,10 +27,10 @@ flowchart TB
   end
   subgraph sdlc["Geometry · SDLC"]
     n13["Its decisions applied<br/><small>Obligation</small>"]:::neutral
-    n14["The next version<br/><small>Shipment</small>"]:::held
+    n14["The next version<br/><small>Shipment</small>"]:::unknown
     n15["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n16["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n17["The library of geometry<br/><small>Artefact</small>"]:::held
+    n17["The library of geometry<br/><small>Artefact</small>"]:::unknown
     n18["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Geometry · What it takes"]
@@ -39,14 +39,16 @@ flowchart TB
     n21["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
     n22["documents<br/><small>Package</small>"]:::neutral
     n23["Local<br/><small>Environment</small>"]:::neutral
-    n24["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n25["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n24["npm<br/><small>Package</small>"]:::neutral
+    n25["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n26["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
+    n27["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   subgraph vectors["Geometry · Vectors"]
-    n26["The axes<br/><small>Decision</small>"]:::neutral
-    n27["The tolerance<br/><small>Decision</small>"]:::neutral
-    n28["Vectors<br/><small>Algebraic structure</small>"]:::held
-    n29["A vector is three numbers<br/><small>Architecture decision</small>"]:::held
+    n28["The axes<br/><small>Decision</small>"]:::neutral
+    n29["The tolerance<br/><small>Decision</small>"]:::neutral
+    n30["Vectors<br/><small>Algebraic structure</small>"]:::held
+    n31["A vector is three numbers<br/><small>Architecture decision</small>"]:::held
   end
   n0 -->|Written with| n1
   n0 -->|Serves| n7
@@ -71,17 +73,20 @@ flowchart TB
   n20 -->|Serves| n7
   n21 -->|In| n23
   n22 -->|Serves| n7
-  n24 -->|In| n19
-  n25 -->|Serves| n7
-  n25 -->|Applied by| n21
-  n25 -->|Applied by| n24
-  n28 -->|Serves| n7
-  n28 -->|Depends on| n26
-  n28 -->|Depends on| n27
-  n28 -->|Depends on| n0
-  n29 -->|Serves| n7
-  n29 -->|Applied by| n28
-  n29 -->|Applied by| n0
+  n24 -->|Serves| n7
+  n25 -->|In| n19
+  n26 -->|In| n23
+  n27 -->|Serves| n7
+  n27 -->|Applied by| n21
+  n27 -->|Applied by| n25
+  n27 -->|Applied by| n26
+  n30 -->|Serves| n7
+  n30 -->|Depends on| n28
+  n30 -->|Depends on| n29
+  n30 -->|Depends on| n0
+  n31 -->|Serves| n7
+  n31 -->|Applied by| n30
+  n31 -->|Applied by| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

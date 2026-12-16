@@ -10,11 +10,11 @@ import { fn } from "#trame/kinds/function"
 import { port } from "#trame/kinds/port"
 import { PackageOrigins, OriginSources } from "#std/tooling"
 import { ProjectOfTheScenario, ProjectCompiledHere, type ProjectChosen } from "#std/engine"
-import { ExitStatus, NpmManifest } from "#std/system"
+import { ExitStatus, NpmManifest, NodeModuleSpecifiers, Posix } from "#std/system"
 import { Counts } from "#std/algebra"
 import { Strategy, Adapter, Plugin } from "#std/patterns"
-import { NpmCli, NpmNames, NpmRegistry, NpmWords, type NamesOnNpm } from "./registry"
-import { PublishOnNpm } from "./publication"
+import { NpmCli, NpmNames, NpmRegistry, NpmWords, NpmPackaging, type NamesOnNpm } from "./registry"
+import { PublishOnNpm, ReleasesOfALibrary } from "./publication"
 import { ReachedFromNpm } from "./product"
 import { WordsLanguage } from "./words"
 
@@ -33,33 +33,39 @@ export const Test = environment({ owner: "trame", evaluates: true })
 export interface NpmScript {
   /** npm's registry holds these versions of a package from now on. */
   holds(name: string, versions: readonly string[]): void
-  /** What was installed, in order: the package, its version, where. */
-  installed(): readonly { readonly name: string; readonly version: string; readonly under: string }[]
+  /** A package lies in a directory from now on, as if npm had placed it there. */
+  lies(at: string, name: string, version: string): void
+  /** What was installed, in order: the package, its version, the project. */
+  installs(): readonly { readonly name: string; readonly version: string; readonly project: string }[]
   /** What was published, in order: the directory, and the manifest beside it. */
   published(): readonly { readonly from: string; readonly manifest: Readonly<Record<string, unknown>> }[]
 }
 
 /** npm's command line, as a scenario keeps it. */
-export const NpmKept = port<NpmScript>({ owner: "trame", declaredEffects: { holds: [], installed: [], published: [] } })
+export const NpmKept = port<NpmScript>({ owner: "trame", declaredEffects: { holds: [], lies: [], installs: [], published: [] } })
 
 /**
  * npm in memory
- * npm's registry holds what a scenario says; a version installed lies where it is asked to, a version published is
- * held from then on, under the name its manifest gives.
+ * npm's registry holds what a scenario says; a version installed lies in the project's modules, a version published is
+ * held from then on, under the name its manifest gives; a directory holds the package placed there.
  */
 export const NpmInMemory = fn({
   owner: "trame", implements: [NpmCli, NpmKept], serves: [ReachedFromNpm],
-  deps: { words: NpmWords },
-  body: ({ words }) => {
+  deps: { words: NpmWords, posix: Posix },
+  body: ({ words, posix }) => {
     const held = new Map<string, readonly string[]>()
-    const installs: { name: string; version: string; under: string }[] = []
+    const lying = new Map<string, { name: string; version: string }>()
+    const installs: { name: string; version: string; project: string }[] = []
     const publications: { from: string; manifest: Readonly<Record<string, unknown>> }[] = []
     return {
       versions: (name: string) => held.get(name) ?? [],
-      install: (name: string, version: string, under: string) => {
-        installs.push({ name, version, under })
-        return under
+      install: (name: string, version: string, project: string) => {
+        const at = [project, words.modules, name].join(posix.slash)
+        installs.push({ name, version, project })
+        lying.set(at, { name, version })
+        return at
       },
+      installed: (at: string) => lying.get(at),
       publish: (from: string, manifest: Readonly<Record<string, unknown>>) => {
         publications.push({ from, manifest })
         const [called, version] = [String(manifest[words.name]), String(manifest[words.version])]
@@ -67,7 +73,8 @@ export const NpmInMemory = fn({
         return [called, version].join(words.at)
       },
       holds: (name: string, versions: readonly string[]) => void held.set(name, versions),
-      installed: () => installs,
+      lies: (at: string, name: string, version: string) => void lying.set(at, { name, version }),
+      installs: () => installs,
       published: () => publications,
     }
   },
@@ -81,6 +88,7 @@ export const ScenarioNames = decision<NamesOnNpm>({
   owner: "trame",
   value: {
     names: { trame: "@acme/trame", std: "@acme/trame-std", released: "@acme/released" },
+    language: "trame",
     generations: { before: "0.", after: ".0" },
     repository: "https://github.com/acme/trame",
   },
@@ -116,7 +124,7 @@ export const TheReleasedProject = fn({
  * npm answers only on the network, with an identity: the scenarios say what it holds and read what was published.
  */
 export const NpmOfTheScenarios = binding({
-  owner: "trame", chooses: [NpmInMemory, NamesOfTheScenarios], environments: [Test], follows: [Strategy], serves: [ReachedFromNpm],
+  owner: "trame", chooses: [NpmInMemory, NamesOfTheScenarios, ReleasesOfALibrary], environments: [Test], follows: [Strategy], serves: [ReachedFromNpm],
   context: "npm answers only on the network, with a person's or a workflow's identity, and what it holds changes with each publication.",
 })
 
@@ -164,13 +172,31 @@ export const HowTheScenariosRun = adr({
  * The packages, versions and places the scenarios play the source with.
  */
 export const ScenarioPackages = decision<{
-  project: string; under: string; held: readonly string[]; version: string; from: string; generation: string
-  peers: Readonly<Record<string, string>>; dependencies: Readonly<Record<string, string>>
+  project: string; under: string
+  library: { name: string; held: readonly string[]; version: string; from: string; offers: Readonly<Record<string, string>>; carries: readonly string[] }
+  reads: string
+  language: {
+    name: string; held: readonly string[]; generations: readonly string[]; version: string; onNpm: string; from: string
+    offers: Readonly<Record<string, string>>; commands: Readonly<Record<string, string>>
+  }
+  unnamed: string
+  stranger: { at: string; name: string; version: string }
+  peers: Readonly<Record<string, string>>; runsWith: Readonly<Record<string, string>>; dependencies: Readonly<Record<string, string>>
+  generation: string
 }>({
   owner: "trame",
   value: {
-    project: "/projects/released", under: ".trame", held: ["0.1.0", "0.2.0"], version: "0.2.0", from: "/projects/released/releases/0.2.0",
-    generation: "0.171.0", peers: { trame: "0.171.0", std: "0.52.0", team: "0.2.0" }, dependencies: { playwright: "1.63.0" },
+    project: "/projects/released", under: ".trame",
+    library: { name: "released", held: ["0.1.0", "0.2.0"], version: "0.2.0", from: "/projects/released/releases/0.2.0", offers: { "*": "src/*.ts" }, carries: ["src"] },
+    reads: "std",
+    language: {
+      name: "trame", held: ["0.171.0", "0.172.0"], generations: ["171", "172"], version: "172", onNpm: "0.172.0", from: "/projects/trame/generations/g172",
+      offers: { kernel: "trame/kernel.ts", "kinds/*": "kinds/*.ts" }, commands: { trame: "trame.mjs" },
+    },
+    unnamed: "team",
+    stranger: { at: "/projects/released/node_modules/left-pad", name: "left-pad", version: "1.3.0" },
+    peers: { trame: "171", std: "0.52.0", team: "0.2.0" }, runsWith: { std: "0.53.0" }, dependencies: { playwright: "1.63.0" },
+    generation: "0.171.0",
   },
 })
 
@@ -181,16 +207,21 @@ export const NpmChecks = catalog({
   owner: "trame",
   language: WordsLanguage,
   messages: () => ({
-    versionsNamed: () => "The versions npm holds of a package the project names there are read under its name on npm",
-    versionsUnnamed: () => "A package the project names nowhere on npm is not looked for there",
-    installedUnder: () => "A version is installed under the project's directory of links, in a directory of its package and version",
-    placedRelative: () => "Where it lies is given from the project's root",
+    versionsNamed: () => "The versions npm holds of a package the names give are read under its name on npm",
+    versionsUnnamed: () => "A package the names give nowhere on npm is not looked for there",
+    generationsRead: () => "The language's versions on npm are read back as its generations",
+    installedInModules: () => "A version is installed in the project, its modules, and where it lies is given from the project's root",
+    languageByGeneration: () => "The language is installed at its generation, as npm numbers it",
     placeWithoutVersion: () => "A package wanted at no version is not placed from npm",
-    manifestNamed: () => "A version is published under its name on npm, with its sources",
-    peersOnNpm: () => "What it is read with is the packages the project names on npm, each from the least version given",
+    heldNamed: () => "A directory npm placed holds the package the graph names, the language by its generation",
+    strangerNotHeld: () => "A directory holding no package, or one the names do not give, holds nothing the graph names",
+    manifestNamed: () => "A version is published under its name on npm, with what it carries",
+    peersOnNpm: () => "What it is read with is the packages the names give, each from the least version given, the language by its generation",
     dependenciesKept: () => "What its code runs with is kept at its versions",
-    nothingGiven: () => "A version published with nothing to be read with nor run with says nothing of either",
-    unnamedRefused: () => "A package the project names nowhere on npm is never published there",
+    namesResolve: () => "Its modules are offered by name, and the names its files import resolve to itself and to the packages it is read with",
+    nothingGiven: () => "A version published with nothing to be read with, run with nor offered says nothing of them",
+    unnamedRefused: () => "A package the names give nowhere on npm is never published there",
+    engineManifest: () => "An engine is published at its generation, offering the language by name, run with its libraries at their very versions, its launcher a command",
     firstLeft: () => "A package npm holds no version of is not published unless the line says it is the first",
     newestPublished: () => "The newest version the project froze is published, with the language by its generation and what its code runs with",
     heldLeft: () => "A version npm holds is not published again",
@@ -199,54 +230,79 @@ export const NpmChecks = catalog({
 })
 
 /**
- * npm's source answers for the project's names
- * The versions npm holds, read under the names the project gives; a version installed under the project's directory of
- * links; a version published with what it is read with (only what the project names on npm) and what it runs with.
+ * npm's source answers for the names
+ * The versions npm holds, read under the names given, the language's as generations; a version installed in the
+ * project's modules; the package a directory npm placed holds; a version published with what it is read with (only
+ * what the names give), runs with and offers by name; an engine with its libraries and its launcher.
  */
 export const SourceAnswersForTheNames = scenario({
   owner: "trame",
   verifies: [NpmRegistry],
   env: Test,
   deps: {
-    sources: OriginSources, origins: PackageOrigins, kept: NpmKept, names: ScenarioNames, packages: ScenarioPackages, words: NpmWords, manifest: NpmManifest,
-    counts: Counts, say: NpmChecks,
+    sources: OriginSources, origins: PackageOrigins, kept: NpmKept, names: ScenarioNames, packages: ScenarioPackages, words: NpmWords, packaging: NpmPackaging,
+    manifest: NpmManifest, specifiers: NodeModuleSpecifiers, posix: Posix, counts: Counts, say: NpmChecks,
   },
-  body: ({ sources, origins: [, , npm], kept, names, packages, words, manifest, counts, say }) => async (check) => {
+  body: ({ sources, origins: [, , npm], kept, names, packages, words, packaging, manifest, specifiers, posix, counts, say }) => async (check) => {
     const source = sources.find((s) => s.origin === npm)
-    const given = Object.keys(packages.peers)
-    const named = { name: String(given.find((p) => names.names[p] !== undefined)), called: String(given.map((p) => names.names[p]).find((c) => c !== undefined)) }
-    const unnamed = String(given.find((p) => names.names[p] === undefined))
-    kept.holds(named.called, packages.held)
-    check(say.versionsNamed(), source?.versions({ project: packages.project, under: packages.under, name: named.name }).join() === packages.held.join())
-    check(say.versionsUnnamed(), counts.isEmpty(source?.versions({ project: packages.project, under: packages.under, name: unnamed }) ?? []))
-    const placed = source?.place({ project: packages.project, under: packages.under, name: named.name, version: packages.version })
-    const [installed] = kept.installed()
-    check(say.installedUnder(), installed?.name === named.called && installed.under.startsWith(packages.project) && installed.under.endsWith(packages.version))
-    check(say.placedRelative(), placed !== undefined && !placed.startsWith(packages.project) && placed.endsWith(packages.version))
+    const { project, under, library, language, unnamed, stranger, reads } = packages
+    const [called, onNpm, read] = [String(names.names[library.name]), String(names.names[language.name]), String(names.names[reads])]
+    kept.holds(called, library.held)
+    kept.holds(onNpm, language.held)
+    check(say.versionsNamed(), source?.versions({ project, under, name: library.name }).join() === library.held.join())
+    check(say.versionsUnnamed(), counts.isEmpty(source?.versions({ project, under, name: unnamed }) ?? []))
+    check(say.generationsRead(), source?.versions({ project, under, name: language.name }).join() === language.generations.join())
+    const placed = source?.place({ project, under, name: library.name, version: library.version })
+    source?.place({ project, under, name: language.name, version: language.version })
+    const [installed, engine] = kept.installs()
+    check(say.installedInModules(), installed?.name === called && installed.project === project && placed !== undefined && !placed.startsWith(project) && placed.endsWith(called))
+    check(say.languageByGeneration(), engine?.name === onNpm && engine.version === language.onNpm)
     let refused = false
     try {
-      source?.place({ project: packages.project, under: packages.under, name: named.name })
+      source?.place({ project, under, name: library.name })
     } catch {
       refused = true
     }
     check(say.placeWithoutVersion(), refused)
-    source?.publish({ name: named.name, version: packages.version, from: packages.from, peers: packages.peers, dependencies: packages.dependencies })
-    source?.publish({ name: named.name, version: packages.version, from: packages.from })
-    const [full, bare] = kept.published()
-    const peersOf = (m: Readonly<Record<string, unknown>> | undefined) => (m?.[words.peerDependencies] ?? {}) as Readonly<Record<string, string>>
-    const runsWith = (m: Readonly<Record<string, unknown>> | undefined) => (m?.[manifest.dependencies] ?? {}) as Readonly<Record<string, string>>
-    check(say.manifestNamed(), full?.manifest[words.name] === named.called && full.from === packages.from)
-    check(say.peersOnNpm(), Object.keys(peersOf(full?.manifest)).length === given.filter((p) => names.names[p] !== undefined).length
-      && peersOf(full?.manifest)[named.called] === words.least + packages.peers[named.name])
-    check(say.dependenciesKept(), JSON.stringify(runsWith(full?.manifest)) === JSON.stringify(packages.dependencies))
-    check(say.nothingGiven(), counts.isEmpty(Object.keys(peersOf(bare?.manifest))) && counts.isEmpty(Object.keys(runsWith(bare?.manifest))))
+    const lying = (name: string) => [project, words.modules, name].join(posix.slash)
+    const [heldLibrary, heldLanguage] = [source?.holds?.(lying(called)), source?.holds?.(lying(onNpm))]
+    check(say.heldNamed(), heldLibrary?.name === library.name && heldLibrary.version === library.version && heldLanguage?.name === language.name && heldLanguage.version === language.version)
+    kept.lies(stranger.at, stranger.name, stranger.version)
+    check(say.strangerNotHeld(), source?.holds?.(stranger.at) === undefined && source?.holds?.(lying(unnamed)) === undefined)
+    source?.publish({ name: library.name, version: library.version, from: library.from, peers: packages.peers, dependencies: packages.dependencies, offers: library.offers, carries: library.carries })
+    source?.publish({ name: library.name, version: library.version, from: library.from })
+    source?.publish({ name: language.name, version: language.version, from: language.from, runsWith: packages.runsWith, offers: language.offers, commands: language.commands })
+    const [full, bare, published] = kept.published()
+    const record = (m: Readonly<Record<string, unknown>> | undefined, field: string) => (m?.[field] ?? {}) as Readonly<Record<string, string>>
+    const named = Object.keys(packages.peers).filter((p) => names.names[p] !== undefined)
+    const pattern = (prefix: string) => [prefix, specifiers.pattern].join(specifiers.separator)
+    check(say.manifestNamed(), full?.manifest[words.name] === called && full.from === library.from && JSON.stringify(full.manifest[words.files]) === JSON.stringify(library.carries))
+    check(say.peersOnNpm(), Object.keys(record(full?.manifest, words.peerDependencies)).length === named.length
+      && record(full?.manifest, words.peerDependencies)[onNpm] === words.least + packages.generation
+      && record(full?.manifest, words.peerDependencies)[read] === words.least + packages.peers[reads])
+    check(say.dependenciesKept(), JSON.stringify(record(full?.manifest, manifest.dependencies)) === JSON.stringify(packages.dependencies))
+    const [[offered, file]] = Object.entries(library.offers)
+    check(say.namesResolve(), record(full?.manifest, packaging.exports)[specifiers.current + offered] === specifiers.current + file
+      && record(full?.manifest, manifest.imports)[[specifiers.imports + library.name, offered].join(specifiers.separator)] === specifiers.current + file
+      && record(full?.manifest, manifest.imports)[specifiers.imports + pattern(language.name)] === pattern(onNpm))
+    check(say.nothingGiven(), counts.isEmpty(Object.keys(record(bare?.manifest, words.peerDependencies))) && counts.isEmpty(Object.keys(record(bare?.manifest, manifest.dependencies)))
+      && bare?.manifest[packaging.exports] === undefined && bare.manifest[words.files] === undefined && counts.isEmpty(Object.keys(record(bare.manifest, manifest.imports))))
     let unpublished = false
     try {
-      source?.publish({ name: unnamed, version: packages.version, from: packages.from })
+      source?.publish({ name: unnamed, version: library.version, from: library.from })
     } catch {
       unpublished = true
     }
     check(say.unnamedRefused(), unpublished)
+    const [[kernel, kernelFile]] = Object.entries(language.offers)
+    check(say.engineManifest(), published?.manifest[words.name] === onNpm
+      && published.manifest[words.version] === language.onNpm
+      && record(published.manifest, packaging.exports)[specifiers.current + kernel] === specifiers.current + kernelFile
+      && record(published.manifest, manifest.imports)[[specifiers.imports + language.name, kernel].join(specifiers.separator)] === specifiers.current + kernelFile
+      && record(published.manifest, manifest.imports)[specifiers.imports + pattern(reads)] === pattern(read)
+      && record(published.manifest, manifest.dependencies)[read] === packages.runsWith[reads]
+      && JSON.stringify(published.manifest[packaging.bin]) === JSON.stringify(language.commands)
+      && counts.isEmpty(Object.keys(record(published.manifest, words.peerDependencies))))
   },
 })
 
@@ -268,7 +324,7 @@ export const NewestPublishedOnce = scenario({
     const [published] = kept.published()
     const peers = (published?.manifest[words.peerDependencies] ?? {}) as Readonly<Record<string, string>>
     const language = Object.entries(names.names).find(([, called]) => peers[called] === words.least + packages.generation)
-    check(say.newestPublished(), first.status === exit.success && published?.manifest[words.version] === packages.version && language !== undefined
+    check(say.newestPublished(), first.status === exit.success && published?.manifest[words.version] === packages.library.version && language !== undefined
       && JSON.stringify(published.manifest[manifest.dependencies]) === JSON.stringify(packages.dependencies))
     const again = await publish({ params: {}, body: { args: [] } })
     check(say.heldLeft(), again.status === exit.success && kept.published().length === counts.one)
@@ -283,7 +339,7 @@ export const UnnamedProjectLeft = scenario({
   owner: "trame",
   verifies: [PublishOnNpm],
   env: Test,
-  given: [decides(ScenarioNames, { names: {}, generations: { before: "0.", after: ".0" }, repository: "https://github.com/acme/trame" })],
+  given: [decides(ScenarioNames, { names: {}, language: "trame", generations: { before: "0.", after: ".0" }, repository: "https://github.com/acme/trame" })],
   deps: { publish: PublishOnNpm, kept: NpmKept, exit: ExitStatus, counts: Counts, say: NpmChecks },
   body: ({ publish, kept, exit, counts, say }) => async (check) => {
     const run = await publish({ params: {}, body: { args: [] } })

@@ -99,14 +99,14 @@ The families of obligations the project's versions are judged by, its rules and 
 The language Poselia is written in, at the generation it pins: reached by its path in Trame's repository.
 
 - Name: `trame`
-- Version: `171`
+- Version: `172`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
 - Where it comes from: `path`
-- Its path: `../../generations/g171`
+- Its path: `../../generations/g172`
 
 - Owner: ghalaax
 - Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)
@@ -141,14 +141,14 @@ What trame doctor asks of the machine Poselia ships from, which belongs to no pr
 Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
 
 - Name: `team`
-- Version: `0.3.0`
+- Version: `0.4.0`
 - Installed: Not installed in the project: its lockfile lists no team
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../../libs/team/releases/0.3.0`
+- Its path: `../../libs/team/releases/0.4.0`
 
 - Owner: ghalaax
 - Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)
@@ -162,14 +162,14 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The structures, standards, ports of the device and of the SDLC Poselia builds on.
 
 - Name: `std`
-- Version: `0.52.0`
+- Version: `0.53.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../../std/releases/0.52.0`
+- Its path: `../../std/releases/0.53.0`
 
 - Owner: ghalaax
 - Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)

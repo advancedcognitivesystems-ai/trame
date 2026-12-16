@@ -55,7 +55,7 @@ The families of obligations the project's versions are judged by, its rules and 
 The language the library is written in, at the generation it pins: from the registry of this machine.
 
 - Name: `trame`
-- Version: `171`
+- Version: `172`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
@@ -75,7 +75,7 @@ The language the library is written in, at the generation it pins: from the regi
 Who works on Trame's repository, declared once as actors (C4): every owner of this library names one of them; from the registry of this machine.
 
 - Name: `team`
-- Version: `0.3.0`
+- Version: `0.4.0`
 - Installed: Not installed in the project: its lockfile lists no team
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
@@ -95,7 +95,7 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The quantities and the units it builds on (Ratio, the symbols of units), at the version it was released against: from the registry of this machine.
 
 - Name: `std`
-- Version: `0.52.0`
+- Version: `0.53.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry

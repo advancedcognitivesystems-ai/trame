@@ -57,14 +57,14 @@ The families of obligations std's own versions are judged by, and the way it jud
 The language the library is written in, at the generation it pins: reached by its path in Trame's repository. Its owner moves it when a version of the library needs a newer language.
 
 - Name: `trame`
-- Version: `171`
+- Version: `172`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
 - Where it comes from: `path`
-- Its path: `../generations/g171`
+- Its path: `../generations/g172`
 
 - Owner: trame
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
@@ -78,14 +78,14 @@ The language the library is written in, at the generation it pins: reached by it
 Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
 
 - Name: `team`
-- Version: `0.3.0`
+- Version: `0.4.0`
 - Installed: Not installed in the project: its lockfile lists no team
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../libs/team/releases/0.3.0`
+- Its path: `../libs/team/releases/0.4.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)

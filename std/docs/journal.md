@@ -2,7 +2,7 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (16 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **33 days · 62 versions released · 276 pieces of evidence**
+> **33 days · 63 versions released · 280 pieces of evidence**
 
 ## 16 December 2026
 
@@ -12,6 +12,8 @@
 | Released as 0.50.0 | [Version 0.50.0](releases.md#R0_50_0) | trame |
 | Released as 0.51.0 | [Version 0.51.0](releases.md#R0_51_0) | trame |
 | Released as 0.52.0 | [Version 0.52.0](releases.md#R0_52_0) | trame |
+| Released as 0.53.0 | [Version 0.53.0](releases.md#R0_53_0) | trame |
+| Shipped | [The next version](sdlc.md#NextVersion) | claude |
 | Shipped | [The next version](sdlc.md#NextVersion) | claude |
 | Shipped | [The next version](sdlc.md#NextVersion) | claude |
 | Shipped | [The next version](sdlc.md#NextVersion) | claude |
@@ -34,6 +36,9 @@
 | Shipped | [The standard library](sdlc.md#TheLibrary) | claude |
 | Built | [The standard library](sdlc.md#TheLibrary) | claude |
 | Shipped | [The standard library](sdlc.md#TheLibrary) | claude |
+| Built | [The standard library](sdlc.md#TheLibrary) | claude |
+| Shipped | [The standard library](sdlc.md#TheLibrary) | claude |
+| Evidence given | [Taken from the libraries](taken.md#TakenFromTheLibraries) | claude |
 | Evidence given | [Taken from the libraries](taken.md#TakenFromTheLibraries) | claude |
 
 ## 12 December 2026

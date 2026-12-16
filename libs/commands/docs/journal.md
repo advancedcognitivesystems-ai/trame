@@ -2,13 +2,14 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (16 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **16 days · 15 versions released · 147 pieces of evidence**
+> **16 days · 15 versions released · 149 pieces of evidence**
 
 ## 16 December 2026
 
 | What | Node | By |
 |---|---|---|
 | Released as 0.10.0 | [Version 0.10.0](releases.md#R0_10_0) | trame |
+| Evidence given | [A command is played on a real graph](scenarios.md#PlayedOnARealGraph) | claude |
 | Shipped | [The next version](sdlc.md#NextVersion) | claude |
 | Built | [The npm workflow](sdlc.md#NpmWorkflow) | claude |
 | Shipped | [The npm workflow](sdlc.md#NpmWorkflow) | claude |
@@ -22,6 +23,7 @@
 | Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
 | Built | [The commands of every project](sdlc.md#TheLibrary) | claude |
 | Shipped | [The commands of every project](sdlc.md#TheLibrary) | claude |
+| Evidence given | [Taken from the libraries](taken.md#TakenFromTheLibraries) | claude |
 | Evidence given | [Taken from the libraries](taken.md#TakenFromTheLibraries) | claude |
 
 ## 12 December 2026

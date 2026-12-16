@@ -899,10 +899,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 171
+- Version: 172
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g171
+- Its path: ../generations/g172
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -911,10 +911,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.3.0
+- Version: 0.4.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../libs/team/releases/0.3.0
+- Its path: ../libs/team/releases/0.4.0
 - Serves: Versions that hold
 
 ## Standard library · Design patterns
@@ -1897,6 +1897,18 @@ Release · `R0_52_0`
 - Released on: 2026-12-16
 - What changes: A published package says the packages of Trame it is read with and those its code runs with; a source of packages may run a program (npm's)
 - Fingerprint: cd1f6f9db3856b2a
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
+### Version 0.53.0
+
+Release · `R0_53_0`
+
+- Released by: trame
+- Version: 0.53.0
+- Released on: 2026-12-16
+- What changes: The package sources say what a version runs with, offers and holds, and which package an origin placed (Trame in public: the engine on npm)
+- Fingerprint: cccf6d0e0495a202
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
@@ -2905,7 +2917,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **held**
+Artefact · `NpmWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../.github/workflows/std-npm.yml
@@ -2915,7 +2927,7 @@ Artefact · `NpmWorkflow` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../.github/workflows/std-pull-request.yml
@@ -2925,7 +2937,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The standard library
 
-Artefact · `TheLibrary` · **held**
+Artefact · `TheLibrary` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -2934,7 +2946,7 @@ Artefact · `TheLibrary` · **held**
 
 ### The next version
 
-Shipment · `NextVersion` · **held**
+Shipment · `NextVersion` · **unknown**
 
 - Owner: trame
 - Target: version
@@ -2943,7 +2955,7 @@ Shipment · `NextVersion` · **held**
 
 ### On npm
 
-Shipment · `OnNpm` · **held**
+Shipment · `OnNpm` · **unknown**
 
 - Owner: trame
 - Target: npm
@@ -2952,7 +2964,7 @@ Shipment · `OnNpm` · **held**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository
@@ -3148,15 +3160,7 @@ Architecture decision · `TakenFromTheLibraries` · **unknown**
 - Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
 - Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
 - Serves: Ports of the platform, realized once
-- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser, The company's names on npm, chosen, What libs/npm offers, taken: PublishedFromAMachine
-
-### Our names on npm, here
-
-Function · `NamesOnNpmHere` · **unknown**
-
-- Owner: trame
-- Parameters: { names: team/npm.OurNamesOnNpm }
-- Serves: Ports of the platform, realized once
+- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser, What libs/npm offers, taken: PublishedFromAMachine
 
 ### commands
 
@@ -3186,9 +3190,9 @@ Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.1.1
+- Version: 0.2.0
 - How it joins the graph: library
-- Its path: ../libs/npm/releases/0.1.1
+- Its path: ../libs/npm/releases/0.2.0
 - Serves: Ports of the platform, realized once
 
 ### What the libraries offer, taken: CommandsOnAMachine
@@ -3210,15 +3214,6 @@ Technical choice · `LanguageJudgment` · **held**
 - Follows: Strategy
 - Serves: Ports of the platform, realized once
 
-### The company's names on npm, chosen
-
-Technical choice · `NamesChosen` · **unknown**
-
-- Decided by: trame
-- Chooses: Our names on npm, here
-- In: Local
-- Follows: Strategy
-
 ### What the libraries offer, taken: ThePageInABrowser
 
 Technical choice · `PageTaken` · **held**
@@ -3230,7 +3225,7 @@ Technical choice · `PageTaken` · **held**
 
 ### What libs/npm offers, taken: PublishedFromAMachine
 
-Technical choice · `PublishedTaken` · **held**
+Technical choice · `PublishedTaken` · **unknown**
 
 - Decided by: trame
 - Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
@@ -3418,7 +3413,7 @@ Port · `MachineNeeds`
 Port · `OriginSources`
 
 - Owner: trame
-- Declared effects: { origin: , place: read, write, process, publish: read, write, process, versions: read, process }
+- Declared effects: { origin: , place: read, write, process, publish: read, write, process, versions: read, process, holds: read }
 - Extension point: true
 
 ### Where a package comes from
@@ -3426,7 +3421,7 @@ Port · `OriginSources`
 Port · `PackageSources`
 
 - Owner: trame
-- Declared effects: { place: read, write, process, publish: read, write, process, versions: read, process }
+- Declared effects: { place: read, write, process, publish: read, write, process, versions: read, process, holds: read }
 
 ### Commands of a program
 

@@ -35,7 +35,7 @@
         "../../std/src/*"
       ],
       "#team/*": [
-        "../../libs/team/releases/0.3.0/src/*"
+        "../../libs/team/releases/0.4.0/src/*"
       ],
       "#reservations/*": [
         "./src/*"

@@ -61,6 +61,8 @@ export interface Layout {
   runExtension: string
   /** At the root of Trame's repository, the script that runs the generation a project pins. */
   launcher: string
+  /** The launcher's program, which the launcher runs and each generation is frozen with: a package's command (since g172). */
+  launcherScript: string
 }
 
 /** The prelude: the part of the language that kinds, views and the engine share (the registry of nodes and kinds). */

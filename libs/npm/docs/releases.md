@@ -37,3 +37,19 @@ A package npm holds no version of is published only with --first: a person publi
 
 - Released by: trame
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
+
+<a id="R0_2_0"></a>
+
+### Version 0.2.0
+
+`R0_2_0` · `src/releases.ts:38`
+
+Trame's names on npm, published with the library; versions installed as exact dev dependencies; manifests Node resolves by name; which versions a project froze and what each publishes, a strategy
+
+- Version: `0.2.0`
+- Released on: 16 December 2026
+- Fingerprint: `d8debc1d902a9ea1`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Reached from npm](product.md#ReachedFromNpm)

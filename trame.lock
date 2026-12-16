@@ -350,6 +350,12 @@
       "consequences": "21fbb022",
       "rejected": "4a8a6684"
     },
+    "platform.ProjectsFromNpm": {
+      "statement": "c4892214",
+      "context": "5ebeef97",
+      "consequences": "29522aba",
+      "rejected": "e145b831"
+    },
     "platform.TestDay": {
       "statement": "62b73d7b",
       "rejected": "6a09e667"
@@ -788,6 +794,10 @@
       "consequences": "7100bb90",
       "rejected": "b7f95ecd"
     },
+    "sdlc.NpmSettings": {
+      "statement": "8c2511c2",
+      "rejected": "2c192b60"
+    },
     "sdlc.OneSiteFromTheGraphs": {
       "statement": "04e1421a",
       "context": "5d62486d",
@@ -868,6 +878,12 @@
     "sdlc.SiteParts": {
       "statement": "3f001f0b",
       "rejected": "39d4b46e"
+    },
+    "sdlc.TheEngineOnNpm": {
+      "statement": "95653947",
+      "context": "93af9694",
+      "consequences": "8f7e40f5",
+      "rejected": "c88810a7"
     },
     "sdlc.TheRepository": {
       "statement": "c8fe6d7e",

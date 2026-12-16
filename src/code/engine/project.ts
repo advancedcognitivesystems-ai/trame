@@ -133,7 +133,18 @@ const body = (deps: Deps) => {
     return paths
   }
 
-  return { projectDirs, isHome, languageModule, typeScriptPaths }
+  /**
+   * Whether a file or a directory is the engine's own, not the project's (since g172): under the engine that reads it,
+   * installed inside the project (npm's modules), unless the project lies within the engine, as in the language's home.
+   */
+  function ofTheEngine(root: string, path: string): boolean {
+    const real = (p: string) => (existsSync(p) ? deps.reading.realpathSync(p) : p)
+    const engine = real(deps.prelude.root)
+    const under = (p: string) => p === engine || p.startsWith(engine + sep)
+    return under(real(path)) && !under(real(root))
+  }
+
+  return { projectDirs, isHome, languageModule, typeScriptPaths, ofTheEngine }
 }
 
 export type Api = ReturnType<typeof body>

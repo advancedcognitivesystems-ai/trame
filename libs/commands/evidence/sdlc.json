@@ -1360,6 +1360,16 @@
     "seal": "d082013173d74e6c84a384b2ae27746ac2bf14fa6bee6101f18185b16ffea5c7"
   },
   {
+    "node": "scenarios.PlayedOnARealGraph",
+    "source": "adopted",
+    "fingerprint": "49d3d0ac",
+    "at": "2026-12-16",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "147987a7705f47aae313b5821fa562b0ffa16319cb76d4a97e790f3a435688df"
+  },
+  {
     "node": "sdlc.NextVersion",
     "at": "2026-12-16",
     "source": "shipped",
@@ -1515,5 +1525,15 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "f30ef85f559d915cfa59a7bc9c07a0defe5d63b75f41ef0a8caf3ae585ae554a"
+  },
+  {
+    "node": "taken.TakenFromTheLibraries",
+    "source": "adopted",
+    "fingerprint": "b2207434",
+    "at": "2026-12-16",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "a1e1361cd08098115734d5d269296fa9ff3b32eedbfec0776f53412ff77c41d7"
   }
 ]

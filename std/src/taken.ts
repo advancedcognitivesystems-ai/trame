@@ -10,10 +10,7 @@ import { Strategy } from "./patterns"
 import { AsTheLanguageSays } from "#judgment/hardening"
 import { CommandsOnAMachine, CommandsTakenWhole } from "#commands/compositions"
 import { ThePageInABrowser, DocumentsTakenWhole } from "#documents/compositions"
-import { fn } from "#trame/kinds/function"
-import { PublishedFromAMachine, PublishedTakenWhole } from "#npm/publication"
-import { NpmNames } from "#npm/registry"
-import { OurNamesOnNpm } from "#team/npm"
+import { PublishedFromAMachine, PublishedUnderTrameNames } from "#npm/publication"
 
 /**
  * commands
@@ -55,19 +52,7 @@ export const PageTaken = binding({ owner: "trame", takes: [ThePageInABrowser], e
  * npm
  * The library that publishes the project's versions on npm, at the version the language's home uses.
  */
-export const npmLibrary = pkg({ owner: "trame", packageName: "npm", version: "0.1.1", joins: "library", at: "../libs/npm/releases/0.1.1", serves: [RealizedOnce] })
-
-/**
- * Our names on npm, here
- * How the company calls its packages on npm, as its catalog decides (libs/team): what it names nowhere stays its own.
- */
-export const NamesOnNpmHere = fn({ owner: "trame", implements: [NpmNames], deps: { names: OurNamesOnNpm }, body: ({ names }) => names, serves: [RealizedOnce] })
-
-/**
- * The company's names on npm, chosen
- * Where the project's commands run, its packages are called on npm as the company decides.
- */
-export const NamesChosen = binding({ owner: "trame", chooses: [NamesOnNpmHere], environments: [Local], follows: [Strategy] })
+export const npmLibrary = pkg({ owner: "trame", packageName: "npm", version: "0.2.0", joins: "library", at: "../libs/npm/releases/0.2.0", serves: [RealizedOnce] })
 
 /**
  * What libs/npm offers, taken: PublishedFromAMachine
@@ -84,8 +69,8 @@ export const TakenFromTheLibraries = adr({
   context: "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
   consequences: "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.",
   serves: [RealizedOnce],
-  adopts: [CommandsTakenWhole, DocumentsTakenWhole, PublishedTakenWhole],
-  appliedBy: [CommandsTaken, PageTaken, NamesChosen, PublishedTaken],
+  adopts: [CommandsTakenWhole, DocumentsTakenWhole, PublishedUnderTrameNames],
+  appliedBy: [CommandsTaken, PageTaken, PublishedTaken],
 })
 
 /**

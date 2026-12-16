@@ -202,9 +202,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "171",
+        "version": "172",
         "joins": "language",
-        "at": "../../generations/g171"
+        "at": "../../generations/g172"
       }
     },
     {
@@ -214,10 +214,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "joins": "library",
         "from": "path",
-        "at": "../team/releases/0.3.0"
+        "at": "../team/releases/0.4.0"
       }
     },
     {
@@ -227,9 +227,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.52.0",
+        "version": "0.53.0",
         "joins": "library",
-        "at": "../../std/releases/0.52.0"
+        "at": "../../std/releases/0.53.0"
       }
     },
     {
@@ -657,7 +657,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -694,7 +694,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/signatures-npm.yml",
@@ -705,7 +705,7 @@
       "id": "sdlc.OnNpm",
       "kind": "shipment",
       "title": "On npm",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -761,7 +761,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/signatures-pull-request.yml",
@@ -780,7 +780,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -823,7 +823,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The library of signatures",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1222,37 +1222,15 @@
       }
     },
     {
-      "id": "taken.NamesChosen",
-      "kind": "binding",
-      "title": "The company's names on npm, chosen",
-      "status": "unknown",
-      "fields": {
-        "owner": "trame"
-      }
-    },
-    {
-      "id": "taken.NamesOnNpmHere",
-      "kind": "function",
-      "title": "Our names on npm, here",
-      "status": "unknown",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "names": "team/npm.OurNamesOnNpm"
-        },
-        "body": "(function)"
-      }
-    },
-    {
       "id": "taken.npmLibrary",
       "kind": "package",
       "title": "npm",
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.1.1",
+        "version": "0.2.0",
         "joins": "library",
-        "at": "../npm/releases/0.1.1"
+        "at": "../npm/releases/0.2.0"
       }
     },
     {
@@ -1269,7 +1247,7 @@
       "id": "taken.PublishedTaken",
       "kind": "binding",
       "title": "What libs/npm offers, taken: PublishedFromAMachine",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine."
@@ -2200,21 +2178,6 @@
       "kind": "serves"
     },
     {
-      "from": "taken.NamesChosen",
-      "to": "taken.NamesOnNpmHere",
-      "kind": "chooses"
-    },
-    {
-      "from": "taken.NamesChosen",
-      "to": "taken.Local",
-      "kind": "environments"
-    },
-    {
-      "from": "taken.NamesOnNpmHere",
-      "to": "product.VersionsThatHold",
-      "kind": "serves"
-    },
-    {
       "from": "taken.npmLibrary",
       "to": "product.VersionsThatHold",
       "kind": "serves"
@@ -2247,11 +2210,6 @@
     {
       "from": "taken.TakenFromTheLibraries",
       "to": "taken.KeysCheckedHere",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "taken.TakenFromTheLibraries",
-      "to": "taken.NamesChosen",
       "kind": "appliedBy"
     },
     {

@@ -29,8 +29,10 @@ A module of a library joins the graph that imports it under the library's name, 
 
 - Data: 1
 
+The scenarios run 1 of the 1 branch they measure each way.
+
 - Owner: trame
-- Parameters: `counts` ← [Counts](../std/releases/0.52.0/docs/algebra.md#Counts)
+- Parameters: `counts` ← [Counts](../std/releases/0.53.0/docs/algebra.md#Counts)
 - Refines: [What is generic is written once](product.md#WrittenOnce)
 - Used by: [References](engine.md#References)
 - Applies: [A library is a Trame project, imported by path](principles.md#LibrariesAreProjects)
@@ -65,8 +67,10 @@ A version freezes what a library says: nothing in it may be left to decide, nor 
 
 - Data: 1
 
+The scenarios run 1 of the 1 branch they measure each way.
+
 - Owner: trame
-- Parameters: `counts` ← [Counts](../std/releases/0.52.0/docs/algebra.md#Counts)
+- Parameters: `counts` ← [Counts](../std/releases/0.53.0/docs/algebra.md#Counts)
 - Refines: [What is generic is written once](product.md#WrittenOnce)
 - Used by: [Release a version](commands.md#Release)
 - Applies: [A library is imported by its name](principles.md#LibrariesByName)

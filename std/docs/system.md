@@ -130,6 +130,7 @@ Source: Node.js documentation, ECMAScript modules: Terminology (relative, bare a
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
+- Used by: [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry), [npm's source answers for the names](../.trame/npm/docs/scenarios.md#SourceAnswersForTheNames)
 
 <a id="NodeProcessApi"></a>
 
@@ -195,7 +196,7 @@ Source: npm documentation: package.json (dependencies); Node.js documentation, P
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry), [The newest version, published once](../.trame/npm/docs/scenarios.md#NewestPublishedOnce), [npm's source answers for the project's names](../.trame/npm/docs/scenarios.md#SourceAnswersForTheNames)
+- Used by: [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry), [The newest version, published once](../.trame/npm/docs/scenarios.md#NewestPublishedOnce), [npm's source answers for the names](../.trame/npm/docs/scenarios.md#SourceAnswersForTheNames)
 
 <a id="Posix"></a>
 
@@ -218,4 +219,4 @@ Source: POSIX.1-2017, Base Definitions: <signal.h> (SIGINT, SIGTERM), <errno.h> 
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [Bring a run back](commands.md#BringBack), [Make the repository's site](commands.md#MakeSite), [Merge a pull request](commands.md#MergePullRequest), [Open a pull request](commands.md#OpenPullRequest), [Propagate](commands.md#Propagate), [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested), [Programs run by Node](tooling.md#NodeProgramRuns)
+- Used by: [Bring a run back](commands.md#BringBack), [Make the repository's site](commands.md#MakeSite), [Merge a pull request](commands.md#MergePullRequest), [Open a pull request](commands.md#OpenPullRequest), [Propagate](commands.md#Propagate), [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary), [npm in memory](../.trame/npm/docs/scenarios.md#NpmInMemory), [npm's source answers for the names](../.trame/npm/docs/scenarios.md#SourceAnswersForTheNames), [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested), [Programs run by Node](tooling.md#NodeProgramRuns)

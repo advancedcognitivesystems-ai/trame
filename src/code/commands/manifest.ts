@@ -110,7 +110,8 @@ const body = (deps: Deps): Handler => async (req) => {
     const r = asSpecifier(relative(o.root, path))
     return r.startsWith(specifiers.parent) ? r : specifiers.current + r
   }
-  const within = (path: string) => !relative(o.root, path).startsWith(specifiers.parent)
+  // Within the project, and not the engine's own, installed inside it (since g172).
+  const within = (path: string) => !relative(o.root, path).startsWith(specifiers.parent) && !deps.project.ofTheEngine(o.root, path)
   const leads = deps.project.typeScriptPaths(o.root, dirs)
   const carried = [...dirs.kinds, ...dirs.views, ...(deps.project.isHome(o.root) ? [deps.paths.dirname(deps.prelude.path)] : [])].filter(within).map((d) => asSpecifier(relative(o.root, d)))
   const configured = JSON.stringify({
@@ -153,7 +154,9 @@ const body = (deps: Deps): Handler => async (req) => {
     const configuration = JSON.parse(deps.reading.readFileSync(file, deps.encodings.utf8)) as Record<string, unknown>
     const libraries: Record<string, { at: string; version?: string }> = {}
     let engine: string | undefined
-    for (const v of references) {
+    // The language first (since g172): a library an origin resolves with what it is read with (npm's peers) finds it.
+    const isLanguage = (v: (typeof references)[number]) => text(v, PackageField.joins) === PackageJoins.language
+    for (const v of [...references.filter(isLanguage), ...references.filter((v) => !isLanguage(v))]) {
       const atPath = text(v, PackageField.at)
       const name = String(v.field(PackageField.name))
       const version = text(v, PackageField.version)

@@ -1,10 +1,11 @@
 /** Team · On npm */
 
 import { decision } from "#trame/kinds/decision"
+import { repeal } from "#trame/kinds/repeal"
 
-// How the company calls its packages on npm (Trame in public): a catalog, read by each project of the repository through
-// a function of its own that answers libs/npm's NpmNames. The people of the repository (this library) are named
-// nowhere there: they stay the company's.
+// How the company called its packages on npm (Trame in public), until the catalog moved to libs/npm (0.2.0), which is
+// published with them: an engine installed from npm reads it there. The people of the repository (this library) are
+// named nowhere there: they stay the company's.
 
 /**
  * Our names on npm
@@ -32,4 +33,14 @@ export const OurNamesOnNpm = decision<{
     "The generation as the major (171.0.0)": "it would say each generation is stable, which no generation promises yet",
     "The people of the repository on npm too": "who works on the company's projects is the company's to keep",
   },
+})
+
+/**
+ * Trame's names, published with libs/npm
+ * The catalog moved to libs/npm (TrameOnNpm, 0.2.0), which is published: an engine installed from npm installs a
+ * project's packages by it, and could never read this library, which stays the company's.
+ */
+export const NamesMovedToNpm = repeal(OurNamesOnNpm, {
+  owner: "ghalaax",
+  why: "Never published, the catalog could not tell an engine installed from npm what Trame's packages are called: libs/npm's TrameOnNpm says it, published with it",
 })

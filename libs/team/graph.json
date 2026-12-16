@@ -2,10 +2,24 @@
   "generated": "2026-12-16",
   "nodes": [
     {
+      "id": "npm.NamesMovedToNpm",
+      "kind": "repeal",
+      "title": "Trame's names, published with libs/npm",
+      "source": "src/npm.ts:43",
+      "fields": {
+        "owner": "ghalaax",
+        "why": "Never published, the catalog could not tell an engine installed from npm what Trame's packages are called: libs/npm's TrameOnNpm says it, published with it"
+      },
+      "active": true,
+      "diagnostics": [
+        "warning: Connected to no root (goal, architecture rule)"
+      ]
+    },
+    {
       "id": "npm.OurNamesOnNpm",
       "kind": "decision",
       "title": "Our names on npm",
-      "source": "src/npm.ts:15",
+      "source": "src/npm.ts:16",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -35,9 +49,8 @@
           "The people of the repository on npm too": "who works on the company's projects is the company's to keep"
         }
       },
-      "diagnostics": [
-        "warning: Connected to no root (goal, architecture rule)"
-      ]
+      "repealedBy": "npm.NamesMovedToNpm",
+      "diagnostics": []
     },
     {
       "id": "packages.ContinuousIntegration",
@@ -77,10 +90,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "171",
+        "version": "172",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g171"
+        "at": "../../generations/g172"
       },
       "diagnostics": []
     },
@@ -194,6 +207,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_4_0",
+      "kind": "release",
+      "title": "Version 0.4.0",
+      "source": "src/releases.ts:51",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.0",
+        "date": "2026-12-16",
+        "what": "Trame's names on npm moved to libs/npm, published with it: the catalog here is repealed, the people stay",
+        "fingerprint": "4c979f969661b67a",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
@@ -215,7 +243,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:50",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -226,6 +254,7 @@
         "preceded": [],
         "reached": [
           "sdlc.TheLibrary",
+          "npm.NamesMovedToNpm",
           "npm.OurNamesOnNpm",
           "people.Claude",
           "people.Ghalaax",
@@ -234,7 +263,9 @@
           "product.DeclaredOnce"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The people of the repository is unknown"
+      ]
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -283,7 +314,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:99",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/team-pull-request.yml",
@@ -293,14 +324,16 @@
         "path": "../../.github/workflows/team-pull-request.yml",
         "code": "f5097f6b"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:113",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -313,7 +346,9 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The pull requests' workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.StatementsPublished",
@@ -355,7 +390,7 @@
       "kind": "artifact",
       "title": "The people of the repository",
       "source": "src/sdlc.ts:27",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -369,9 +404,11 @@
       },
       "result": {
         "path": "src",
-        "code": "af18ce4d"
+        "code": "2563a5ea"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",
@@ -463,9 +500,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.52.0",
+        "version": "0.53.0",
         "joins": "library",
-        "at": "../../std/releases/0.52.0"
+        "at": "../../std/releases/0.53.0"
       },
       "diagnostics": []
     },
@@ -487,6 +524,11 @@
     }
   ],
   "edges": [
+    {
+      "from": "npm.NamesMovedToNpm",
+      "to": "npm.OurNamesOnNpm",
+      "kind": "repeals"
+    },
     {
       "from": "packages.ContinuousIntegration",
       "to": "product.DeclaredOnce",
@@ -544,6 +586,11 @@
     },
     {
       "from": "releases.R0_3_0",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
       "to": "product.DeclaredOnce",
       "kind": "serves"
     },

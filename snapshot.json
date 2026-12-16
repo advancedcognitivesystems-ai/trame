@@ -1984,7 +1984,9 @@
           "clock": "architecture.Clock",
           "project": "engine.Project",
           "packages": "std/tooling.PackageSources",
-          "names": "conventions.LanguageNames"
+          "names": "conventions.LanguageNames",
+          "drivers": "languages.Drivers",
+          "start": "conventions.ProjectStart"
         },
         "body": {
           "file": "./code/commands/advance.ts",
@@ -2428,7 +2430,8 @@
           "values": "std/algebra.ValueTypes",
           "counts": "std/algebra.Counts",
           "taking": "commands.Taking",
-          "engines": "engine.EngineFingerprint"
+          "engines": "engine.EngineFingerprint",
+          "packages": "std/tooling.PackageSources"
         },
         "body": {
           "file": "./code/commands/init.ts",
@@ -3198,7 +3201,8 @@
           "runs": "runs",
           "readings": "readings",
           "runExtension": ".json",
-          "launcher": "trame.sh"
+          "launcher": "trame.sh",
+          "launcherScript": "trame.mjs"
         }
       }
     },
@@ -5482,6 +5486,19 @@
       }
     },
     {
+      "id": "packages.NpmLibrary",
+      "kind": "package",
+      "title": "npm",
+      "fields": {
+        "owner": "trame",
+        "packageName": "npm",
+        "version": "0.2.0",
+        "joins": "library",
+        "from": "path",
+        "at": "libs/npm/releases/0.2.0"
+      }
+    },
+    {
       "id": "packages.NpmLockfile",
       "kind": "standard",
       "title": "npm's lockfile",
@@ -5528,10 +5545,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/team/releases/0.3.0"
+        "at": "libs/team/releases/0.4.0"
       }
     },
     {
@@ -5554,10 +5571,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.52.0",
+        "version": "0.53.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.52.0"
+        "at": "std/releases/0.53.0"
       }
     },
     {
@@ -5801,7 +5818,7 @@
       "id": "platform.DiskReading",
       "kind": "implementation",
       "title": "System files, for reading",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": {
@@ -5814,7 +5831,7 @@
       "id": "platform.DiskTrees",
       "kind": "implementation",
       "title": "Trees on disk",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5832,7 +5849,7 @@
       "id": "platform.DiskWriting",
       "kind": "implementation",
       "title": "System files, for writing",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": {
@@ -6178,7 +6195,7 @@
       "id": "platform.NodeMachine",
       "kind": "binding",
       "title": "On a machine, Node.js reads, writes and runs",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.",
@@ -6219,7 +6236,7 @@
       "id": "platform.NodeProcess",
       "kind": "implementation",
       "title": "Node process",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6240,7 +6257,7 @@
       "id": "platform.NodePrograms",
       "kind": "implementation",
       "title": "Node programs",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6258,7 +6275,7 @@
       "id": "platform.NodeTerminal",
       "kind": "implementation",
       "title": "Node terminal",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6305,7 +6322,7 @@
       "id": "platform.NpmInstall",
       "kind": "implementation",
       "title": "npm installs",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6321,10 +6338,19 @@
       }
     },
     {
+      "id": "platform.NpmOnThisMachine",
+      "kind": "binding",
+      "title": "npm on this machine",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
       "id": "platform.NpmReports",
       "kind": "implementation",
       "title": "npm's reports",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6352,6 +6378,15 @@
           "Strategies named by the dispatch": "the dispatch chose them where no choice of the graph sees it",
           "One port per origin": "every user of the packages would have to know the origins"
         }
+      }
+    },
+    {
+      "id": "platform.OriginsOfTheScenarios",
+      "kind": "binding",
+      "title": "The origins of the scenarios",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
       }
     },
     {
@@ -6383,6 +6418,21 @@
         "rejected": {
           "One origin for every package of a project": "a library developed beside the project and a version published elsewhere are both real cases",
           "A link under node_modules": "the TypeScript compiler refuses a module of TypeScript found there"
+        }
+      }
+    },
+    {
+      "id": "platform.ProjectsFromNpm",
+      "kind": "adr",
+      "title": "A project reaches Trame from npm",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "context": "A project outside Trame's repository has none of its paths and no registry of a machine where Trame was published: it reaches the language and the libraries from npm, where each version is published, and an engine installed from npm starts it.",
+        "consequences": "The engine chooses libs/npm's source of the origin npm beside the path and the local registry (EachOriginItsSource), npm's command line on the machine (NpmOnThisMachine) and Trame's names there (TrameNamesOnNpm); trame init references the language and the libraries from the origin that holds the engine, trame manifest installs them in the project's node_modules. The scenarios keep the path and the registry: npm answers only on the network.",
+        "rejected": {
+          "A source of npm in the engine's own graph": "libs/npm offers it to every project that publishes there, and keeps it with the names it publishes under",
+          "Trame's names on npm in the engine": "the libraries that publish themselves could not read them: libs/npm's catalog is read by both"
         }
       }
     },
@@ -6491,7 +6541,7 @@
       "id": "platform.RunsKeptOnDisk",
       "kind": "binding",
       "title": "On a machine, runs are kept on disk",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.",
@@ -6505,7 +6555,7 @@
       "id": "platform.RunsOnDisk",
       "kind": "implementation",
       "title": "Runs kept on disk",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6543,7 +6593,7 @@
       "id": "platform.SystemClock",
       "kind": "implementation",
       "title": "System clock",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6573,6 +6623,15 @@
       "fields": {
         "owner": "trame",
         "value": "08:00:00.000Z"
+      }
+    },
+    {
+      "id": "platform.TrameNamesOnNpm",
+      "kind": "binding",
+      "title": "Trame's names on npm",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame"
       }
     },
     {
@@ -7147,7 +7206,7 @@
       "id": "principles.RunsKept",
       "kind": "adr",
       "title": "A run is kept while what it reads is as it was",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).",
@@ -7192,7 +7251,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -8640,6 +8699,20 @@
         "fingerprint": "3673527746d0f5fc",
         "language": "shared",
         "archive": "1ea4bccc8169eba4"
+      }
+    },
+    {
+      "id": "releases.G172",
+      "kind": "release",
+      "title": "Generation 172",
+      "fields": {
+        "owner": "trame",
+        "version": "g172",
+        "date": "2026-12-16",
+        "what": "The engine on npm: a generation records what its program reaches, is frozen with its launcher in JavaScript (npx trame) and the guides; programs name a library's modules by its name; the engine installs a project's packages from npm, keeps its own files apart from the project's, and starts one from the origin it came from",
+        "fingerprint": "c6549879ef4c6c88",
+        "language": "shared",
+        "archive": "65b7699c17b5b8d9"
       }
     },
     {
@@ -10883,7 +10956,7 @@
       "id": "sdlc.CandidateKeepsTheLaws",
       "kind": "check",
       "title": "The candidate plays the laws",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -10892,7 +10965,7 @@
       "id": "sdlc.CandidateRunsOnTheMachine",
       "kind": "check",
       "title": "The candidate runs on the machine",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -10943,7 +11016,7 @@
       "id": "sdlc.EngineCandidate",
       "kind": "artifact",
       "title": "The candidate engine",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "out/local/trame-cli.ts"
@@ -10976,6 +11049,40 @@
       "id": "sdlc.GenerationMode",
       "kind": "policy",
       "title": "How a generation is made",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "sdlc.GenerationsOfTheLanguage",
+      "kind": "implementation",
+      "title": "The language's generations, on npm",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "project": "std/engine.TheProject",
+          "records": "generations.ReleaseRecords",
+          "reading": "architecture.FileReading",
+          "trees": "architecture.FileTrees",
+          "paths": "architecture.Paths",
+          "layout": "conventions.Layout",
+          "names": "conventions.LanguageNames",
+          "start": "conventions.ProjectStart",
+          "specifiers": "std/system.NodeModuleSpecifiers",
+          "encodings": "std/system.NodeEncodings"
+        },
+        "body": {
+          "file": "./code/sdlc/generations-on-npm.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "sdlc.GenerationsPublished",
+      "kind": "binding",
+      "title": "Trame's generations published from a machine",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -11187,10 +11294,51 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "generation"
+      }
+    },
+    {
+      "id": "sdlc.NpmSettings",
+      "kind": "decision",
+      "title": "How a generation is published on npm",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "on": {
+            "branches": [
+              "main"
+            ]
+          },
+          "job": "trame-npm",
+          "alsoInstalls": [
+            "apps/poselia"
+          ],
+          "runsOn": "ubuntu-24.04",
+          "node": 24,
+          "artefacts": {
+            "days": 1
+          },
+          "runner": "github-actions",
+          "packages": true
+        },
+        "rejected": {
+          "Published from a person's machine at each generation": "a token would live on a machine, and nothing would say which workflow published",
+          "Published by the advance that promotes it": "the promotion runs on a person's machine, before the pull request that brings it into main is reviewed"
+        }
+      }
+    },
+    {
+      "id": "sdlc.NpmWorkflow",
+      "kind": "artifact",
+      "title": "The npm workflow",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "path": ".github/workflows/trame-npm.yml",
+        "media": "application/yaml"
       }
     },
     {
@@ -11206,6 +11354,16 @@
           "A branch the site is pushed to": "every deployment would be a commit of what a build makes",
           "The artefacts of the last runs, gathered": "what GitHub keeps for thirty days would vanish from the site, and nothing would prove it is the approved file"
         }
+      }
+    },
+    {
+      "id": "sdlc.OnNpm",
+      "kind": "shipment",
+      "title": "On npm",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "target": "npm"
       }
     },
     {
@@ -11500,7 +11658,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -11682,7 +11840,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -11858,7 +12016,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
@@ -11907,6 +12065,21 @@
         "owner": "trame",
         "path": "src",
         "version": true
+      }
+    },
+    {
+      "id": "sdlc.TheEngineOnNpm",
+      "kind": "adr",
+      "title": "The engine on npm",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "context": "A project outside Trame's repository installs the engine from npm: npm must hold each generation with its language and its launcher, and the libraries it runs with, without how Trame makes its versions nor the people who make them.",
+        "consequences": "A generation records what its program reaches (engine.json, since g172); libs/npm's npm-publish publishes the newest one through GenerationsOfTheLanguage: its program, the sources it reaches, the language it was frozen with, its launcher as the package's command (npx trame), its libraries as dependencies at their very versions; from GitHub Actions at each push on main (OnNpm, NpmWorkflow).",
+        "rejected": {
+          "One file, bundled with its libraries": "the libraries copied into it, never shared with a project that reads the same version, and nothing npm could check",
+          "The whole generation as it is frozen": "Trame's making and its people would leave with it"
+        }
       }
     },
     {
@@ -15984,6 +16157,16 @@
       "kind": "deps"
     },
     {
+      "from": "commands.Advance",
+      "to": "languages.Drivers",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Advance",
+      "to": "conventions.ProjectStart",
+      "kind": "deps"
+    },
+    {
       "from": "commands.Amend",
       "to": "product.SingleSource",
       "kind": "serves"
@@ -19334,6 +19517,11 @@
       "kind": "serves"
     },
     {
+      "from": "packages.NpmLibrary",
+      "to": "product.SingleSource",
+      "kind": "serves"
+    },
+    {
       "from": "packages.NpmLockfile",
       "to": "product.SingleSource",
       "kind": "serves"
@@ -19496,11 +19684,6 @@
     {
       "from": "platform.EachOriginItsSource",
       "to": "architecture.Local",
-      "kind": "environments"
-    },
-    {
-      "from": "platform.EachOriginItsSource",
-      "to": "architecture.Test",
       "kind": "environments"
     },
     {
@@ -19984,6 +20167,11 @@
       "kind": "implements"
     },
     {
+      "from": "platform.NpmOnThisMachine",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
       "from": "platform.NpmReports",
       "to": "architecture.PackageReports",
       "kind": "implements"
@@ -20000,8 +20188,28 @@
     },
     {
       "from": "platform.OriginsChosen",
+      "to": "platform.OriginsOfTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "platform.OriginsChosen",
       "to": "platform.PackagesByOrigin",
       "kind": "appliedBy"
+    },
+    {
+      "from": "platform.OriginsOfTheScenarios",
+      "to": "platform.LocalPaths",
+      "kind": "chooses"
+    },
+    {
+      "from": "platform.OriginsOfTheScenarios",
+      "to": "platform.LocalRegistry",
+      "kind": "chooses"
+    },
+    {
+      "from": "platform.OriginsOfTheScenarios",
+      "to": "architecture.Test",
+      "kind": "environments"
     },
     {
       "from": "platform.PackagesByTheirOrigin",
@@ -20022,6 +20230,26 @@
       "from": "platform.PackagesByTheirOrigin",
       "to": "product.ReplaceableTechnology",
       "kind": "serves"
+    },
+    {
+      "from": "platform.ProjectsFromNpm",
+      "to": "product.ReplaceableTechnology",
+      "kind": "serves"
+    },
+    {
+      "from": "platform.ProjectsFromNpm",
+      "to": "platform.EachOriginItsSource",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "platform.ProjectsFromNpm",
+      "to": "platform.NpmOnThisMachine",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "platform.ProjectsFromNpm",
+      "to": "platform.TrameNamesOnNpm",
+      "kind": "appliedBy"
     },
     {
       "from": "platform.ReadingsKeptOnDisk",
@@ -20192,6 +20420,11 @@
       "from": "platform.SystemClock",
       "to": "conventions.TrameEnvironment",
       "kind": "deps"
+    },
+    {
+      "from": "platform.TrameNamesOnNpm",
+      "to": "architecture.Local",
+      "kind": "environments"
     },
     {
       "from": "platform.TramePrelude",
@@ -22121,6 +22354,16 @@
     {
       "from": "releases.G171",
       "to": "releases.G170",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G172",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G172",
+      "to": "releases.G171",
       "kind": "assembledBy"
     },
     {
@@ -24174,6 +24417,56 @@
       "kind": "obligations"
     },
     {
+      "from": "sdlc.GenerationsOfTheLanguage",
+      "to": "generations.ReleaseRecords",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GenerationsOfTheLanguage",
+      "to": "architecture.FileReading",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GenerationsOfTheLanguage",
+      "to": "architecture.FileTrees",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GenerationsOfTheLanguage",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GenerationsOfTheLanguage",
+      "to": "conventions.Layout",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GenerationsOfTheLanguage",
+      "to": "conventions.LanguageNames",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GenerationsOfTheLanguage",
+      "to": "conventions.ProjectStart",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GenerationsPublished",
+      "to": "sdlc.GenerationsOfTheLanguage",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.GenerationsPublished",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.GenerationsPublished",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
       "from": "sdlc.GraphPageOpens",
       "to": "sdlc.GraphPage",
       "kind": "on"
@@ -24299,6 +24592,16 @@
       "kind": "policy"
     },
     {
+      "from": "sdlc.NpmWorkflow",
+      "to": "sdlc.OnNpm",
+      "kind": "runs"
+    },
+    {
+      "from": "sdlc.NpmWorkflow",
+      "to": "sdlc.NpmSettings",
+      "kind": "settings"
+    },
+    {
       "from": "sdlc.OneSiteFromTheGraphs",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -24322,6 +24625,16 @@
       "from": "sdlc.OneSiteFromTheGraphs",
       "to": "sdlc.SiteWorkflow",
       "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.OnNpm",
+      "to": "sdlc.TheEngine",
+      "kind": "ships"
+    },
+    {
+      "from": "sdlc.OnNpm",
+      "to": "architecture.Local",
+      "kind": "environment"
     },
     {
       "from": "sdlc.OpeningTheGraphPage",
@@ -24784,6 +25097,11 @@
       "kind": "ships"
     },
     {
+      "from": "sdlc.RunnersWritten",
+      "to": "sdlc.NpmWorkflow",
+      "kind": "ships"
+    },
+    {
       "from": "sdlc.SdlcInMemory",
       "to": "architecture.Test",
       "kind": "environments"
@@ -24922,6 +25240,26 @@
       "from": "sdlc.StatementsPublished",
       "to": "product.SingleSource",
       "kind": "serves"
+    },
+    {
+      "from": "sdlc.TheEngineOnNpm",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.TheEngineOnNpm",
+      "to": "sdlc.GenerationsOfTheLanguage",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.TheEngineOnNpm",
+      "to": "sdlc.GenerationsPublished",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.TheEngineOnNpm",
+      "to": "sdlc.NpmSettings",
+      "kind": "appliedBy"
     },
     {
       "from": "sdlc.TrameSdlc",

@@ -2747,10 +2747,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "171",
+        "version": "172",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g171"
+        "at": "../generations/g172"
       }
     },
     {
@@ -2760,10 +2760,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "joins": "library",
         "from": "path",
-        "at": "../libs/team/releases/0.3.0"
+        "at": "../libs/team/releases/0.4.0"
       }
     },
     {
@@ -3929,6 +3929,19 @@
         "date": "2026-12-16",
         "what": "A published package says the packages of Trame it is read with and those its code runs with; a source of packages may run a program (npm's)",
         "fingerprint": "cd1f6f9db3856b2a",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_53_0",
+      "kind": "release",
+      "title": "Version 0.53.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.53.0",
+        "date": "2026-12-16",
+        "what": "The package sources say what a version runs with, offers and holds, and which package an origin placed (Trame in public: the engine on npm)",
+        "fingerprint": "cccf6d0e0495a202",
         "language": "shared"
       }
     },
@@ -6491,7 +6504,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -6528,7 +6541,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-npm.yml",
@@ -6539,7 +6552,7 @@
       "id": "sdlc.OnNpm",
       "kind": "shipment",
       "title": "On npm",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -6595,7 +6608,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-pull-request.yml",
@@ -6622,7 +6635,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -6665,7 +6678,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The standard library",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -7070,37 +7083,15 @@
       }
     },
     {
-      "id": "taken.NamesChosen",
-      "kind": "binding",
-      "title": "The company's names on npm, chosen",
-      "status": "unknown",
-      "fields": {
-        "owner": "trame"
-      }
-    },
-    {
-      "id": "taken.NamesOnNpmHere",
-      "kind": "function",
-      "title": "Our names on npm, here",
-      "status": "unknown",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "names": "team/npm.OurNamesOnNpm"
-        },
-        "body": "(function)"
-      }
-    },
-    {
       "id": "taken.npmLibrary",
       "kind": "package",
       "title": "npm",
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.1.1",
+        "version": "0.2.0",
         "joins": "library",
-        "at": "../libs/npm/releases/0.1.1"
+        "at": "../libs/npm/releases/0.2.0"
       }
     },
     {
@@ -7117,7 +7108,7 @@
       "id": "taken.PublishedTaken",
       "kind": "binding",
       "title": "What libs/npm offers, taken: PublishedFromAMachine",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine."
@@ -7606,6 +7597,9 @@
           "versions": [
             "read",
             "process"
+          ],
+          "holds": [
+            "read"
           ]
         },
         "extension": true
@@ -7644,6 +7638,9 @@
           "versions": [
             "read",
             "process"
+          ],
+          "holds": [
+            "read"
           ]
         }
       }
@@ -12179,6 +12176,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_53_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_53_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_53_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_53_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_53_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_53_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_53_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_53_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_6_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -14644,26 +14681,6 @@
       "kind": "serves"
     },
     {
-      "from": "taken.NamesChosen",
-      "to": "taken.NamesOnNpmHere",
-      "kind": "chooses"
-    },
-    {
-      "from": "taken.NamesChosen",
-      "to": "taken.Local",
-      "kind": "environments"
-    },
-    {
-      "from": "taken.NamesChosen",
-      "to": "patterns.Strategy",
-      "kind": "follows"
-    },
-    {
-      "from": "taken.NamesOnNpmHere",
-      "to": "product.RealizedOnce",
-      "kind": "serves"
-    },
-    {
       "from": "taken.npmLibrary",
       "to": "product.RealizedOnce",
       "kind": "serves"
@@ -14696,11 +14713,6 @@
     {
       "from": "taken.TakenFromTheLibraries",
       "to": "taken.PageTaken",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "taken.TakenFromTheLibraries",
-      "to": "taken.NamesChosen",
       "kind": "appliedBy"
     },
     {

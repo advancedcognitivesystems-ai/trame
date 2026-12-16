@@ -81,18 +81,18 @@ flowchart TB
     n57["Its decisions applied<br/><small>Obligation</small>"]:::neutral
     n58["Its functions verified<br/><small>Obligation</small>"]:::neutral
     n59["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n60["The next version<br/><small>Shipment</small>"]:::held
+    n60["The next version<br/><small>Shipment</small>"]:::unknown
     n61["How a version is published on npm<br/><small>Decision</small>"]:::neutral
-    n62["The npm workflow<br/><small>Artefact</small>"]:::held
-    n63["On npm<br/><small>Shipment</small>"]:::held
+    n62["The npm workflow<br/><small>Artefact</small>"]:::unknown
+    n63["On npm<br/><small>Shipment</small>"]:::unknown
     n64["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n65["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n66["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n67["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n67["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
     n68["Its requirements held<br/><small>Obligation</small>"]:::neutral
-    n69["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n69["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
     n70["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n71["The library of data<br/><small>Artefact</small>"]:::held
+    n71["The library of data<br/><small>Artefact</small>"]:::unknown
     n72["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph shelves["Data · Shelves"]
@@ -130,15 +130,13 @@ flowchart TB
     n100["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
     n101["documents<br/><small>Package</small>"]:::neutral
     n102["Local<br/><small>Environment</small>"]:::neutral
-    n103["The company's names on npm, chosen<br/><small>Technical choice</small>"]:::unknown
-    n104["Our names on npm, here<br/><small>Function</small>"]:::unknown
-    n105["npm<br/><small>Package</small>"]:::neutral
-    n106["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n107["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::held
-    n108["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+    n103["npm<br/><small>Package</small>"]:::neutral
+    n104["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n105["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
+    n106["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   subgraph words["Data · Words"]
-    n109["Words of the kinds of data<br/><small>Message catalog</small>"]:::neutral
+    n107["Words of the kinds of data<br/><small>Message catalog</small>"]:::neutral
   end
   n0 -->|Serves| n15
   n3 -->|Serves| n15
@@ -390,17 +388,13 @@ flowchart TB
   n99 -->|Serves| n15
   n100 -->|In| n102
   n101 -->|Serves| n15
-  n103 -->|Chooses| n104
-  n103 -->|In| n102
-  n104 -->|Serves| n15
-  n105 -->|Serves| n15
-  n106 -->|In| n98
-  n107 -->|In| n102
-  n108 -->|Serves| n15
-  n108 -->|Applied by| n100
-  n108 -->|Applied by| n106
-  n108 -->|Applied by| n103
-  n108 -->|Applied by| n107
+  n103 -->|Serves| n15
+  n104 -->|In| n98
+  n105 -->|In| n102
+  n106 -->|Serves| n15
+  n106 -->|Applied by| n100
+  n106 -->|Applied by| n104
+  n106 -->|Applied by| n105
   n73 -.->|Depends on| n76
   n74 -.->|Depends on| n73
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a

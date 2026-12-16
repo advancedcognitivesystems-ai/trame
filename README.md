@@ -284,8 +284,10 @@ names only those the project carries besides (a library that brings kinds). Tram
 home: it reaches `kinds/` and `trame/` where they are. Where a package comes from is a port of std, `PackageSources`,
 with its strategies, each an add-on of std's `OriginSources` (std 0.50.0): a local path (`LocalPaths`: the package where
 it is, or a link under `.trame/` when it lies outside the project), the registry of the machine, npm's (libs/npm's
-`NpmRegistry`: each library's newest version is published there under the company's names, from GitHub Actions by
-trusted publishing once a person published its first, `trame npm-publish --first`); moving a package out of this repository changes only where it comes from. Since
+`NpmRegistry`: each library's newest version and Trame's newest generation are published there under the names libs/npm
+publishes with it, from GitHub Actions by trusted publishing once a person published its first, `trame npm-publish
+--first`; since g172 the engine installs a project's packages from there, in its `node_modules`, and `npx @acs/trame init`
+starts a project outside this repository); moving a package out of this repository changes only where it comes from. Since
 g89 a relative import that leaves its package refuses the build, and says which name to write. Since g91 a project's graph references the packages of Trame it uses, each a `package` node that says how it joins
 the graph (`joins`: the language, a library), where it comes from (`from`: a word of std's `PackageOrigins`, by its
 path or from the registry of this machine) and its path (`at`); `trame manifest` places each one by its origin and

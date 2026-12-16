@@ -1,5 +1,9 @@
 /** Trame · SDLC */
 
+// The people of the repository, who own this project's nodes: loaded so that the graph declares them (C4). Here, with
+// how Trame makes its versions, since g172: the engine's program reaches none of this module, so that the engine
+// published on npm carries no one's identity.
+import "#team/people"
 import { artifact } from "../kinds/artifact"
 import { check } from "../kinds/check"
 import { role } from "../kinds/role"
@@ -22,23 +26,26 @@ import {
 import { Adapter, Strategy, Command, Plugin } from "#std/patterns"
 import { SystemSupported, NodeRecentEnough, GitInstalled, WhatTheMachineRuns, type MachineRequired } from "#machine/machine"
 import { OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, MakeSite, SiteSettings } from "#std/commands"
-import { ProjectInTheEngine } from "#std/engine"
+import { ProjectInTheEngine, TheProject } from "#std/engine"
+import { PublishOnNpm, FrozenVersions } from "#npm/publication"
+import { implementation } from "../kinds/implementation"
+import { ReleaseRecords } from "./generations"
 import { Plan as PlanWrittenOnce, Export as ExportWrittenOnce, Coverage as CoverageWrittenOnce } from "#commands/commands"
 import { CommandsOnAMachine } from "#commands/compositions"
 import { KeysOfTheActors, SigningKeysOnGitHub } from "#signatures/published"
 import { GitCliBranches, GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession, MergedUnlessDecided } from "#std/repository"
 import { HistoryOnGitHub, PlaceOnGitHubSettings, HistoryWhereTheRepositoryKeepsIt } from "#std/repository"
 import { EarlierVersions } from "#std/tooling"
-import { Layout, TrameCommands, TrameEnvironment, ProjectStart } from "./conventions"
+import { Layout, TrameCommands, TrameEnvironment, ProjectStart, LanguageNames } from "./conventions"
 import { TypeScript } from "#std/languages"
-import { Posix, NodeEvents } from "#std/system"
+import { Posix, NodeEvents, NodeEncodings, NodeModuleSpecifiers } from "#std/system"
 import { Texts, Sequences } from "#std/algebra"
 import { TestDay } from "./platform"
 import { Html, Css, Svg } from "#std/html"
 import { ExitStatus } from "#std/system"
 import { BrowserLoading } from "#std/platform"
 import { Counts } from "#std/algebra"
-import { Test, Browser } from "./architecture"
+import { Test, Browser, FileReading, FileTrees, Paths } from "./architecture"
 import { PageRegions } from "#documents/page"
 import { DocumentMarkup } from "#documents/markup"
 import { AttributeSelector } from "#documents/html"
@@ -815,14 +822,97 @@ export const OneSiteFromTheGraphs = adr({
 })
 
 /**
+ * The language's generations, on npm
+ * The versions the language's home froze are its generations, by their number; one publishes its program and what its
+ * program reaches of the engine's sources, as its record says, with the language it was frozen with, its launcher as
+ * the package's command and the guides a project receives; it offers the language's modules by their names, and runs
+ * with the libraries its program reaches, at the very versions it was made with (since g172).
+ */
+export const GenerationsOfTheLanguage = implementation({
+  owner: "trame",
+  implements: [FrozenVersions],
+  deps: {
+    project: TheProject, records: ReleaseRecords, reading: FileReading, trees: FileTrees, paths: Paths, layout: Layout, names: LanguageNames,
+    start: ProjectStart, specifiers: NodeModuleSpecifiers, encodings: NodeEncodings,
+  },
+  body: code.file("./code/sdlc/generations-on-npm.ts"),
+})
+
+/**
+ * Trame's generations published from a machine
+ * libs/npm's command, where Trame's commands run, publishing the newest generation: npm's source, its command line and
+ * Trame's names there are the engine's own choices (ProjectsFromNpm).
+ */
+export const GenerationsPublished = binding({
+  owner: "trame",
+  chooses: [PublishOnNpm, GenerationsOfTheLanguage],
+  environments: [Local],
+  follows: [Command],
+  serves: [ExecutableSpecification],
+})
+
+/**
+ * On npm
+ * The newest generation, published on npm as @acs/trame unless npm holds it: by GitHub Actions at each push on main, by
+ * trusted publishing, once a person published its first version from a machine. It proves the foundations: the
+ * generation itself was proved by the shipment that froze it.
+ */
+export const OnNpm = shipment({ owner: "trame", target: "npm", ships: [TheEngine], deploys: [PublishOnNpm], environment: Local })
+
+/**
+ * How a generation is published on npm
+ * At each push on main, on GitHub's Ubuntu 24.04 machine with Node.js 24, whose npm publishes by trusted publishing: its
+ * job, named trame-npm, proves to npm with the workflow's identity which repository and which workflow publish. It
+ * installs Poselia's packages too: the build it ships after plays the scenarios, which enter Poselia.
+ */
+export const NpmSettings = decision<WorkflowSettings>({
+  owner: "trame",
+  value: { on: { branches: ["main"] }, job: "trame-npm", alsoInstalls: ["apps/poselia"], runsOn: "ubuntu-24.04", node: 24, artefacts: { days: 1 }, runner: "github-actions", packages: true },
+  rejected: {
+    "Published from a person's machine at each generation": "a token would live on a machine, and nothing would say which workflow published",
+    "Published by the advance that promotes it": "the promotion runs on a person's machine, before the pull request that brings it into main is reviewed",
+  },
+})
+
+/**
+ * The npm workflow
+ * The workflow that publishes the newest generation on npm, written from the pipeline of the shipment it runs.
+ */
+export const NpmWorkflow = artifact({
+  owner: "trame",
+  path: ".github/workflows/trame-npm.yml",
+  media: "application/yaml",
+  producedBy: GitHubWorkflow,
+  runs: OnNpm,
+  settings: NpmSettings,
+})
+
+/**
+ * The engine on npm
+ * Each generation is published on npm: its program, what the program reaches and the language, with the libraries as
+ * packages of their own (since g172).
+ */
+export const TheEngineOnNpm = adr({
+  owner: "trame",
+  context: "A project outside Trame's repository installs the engine from npm: npm must hold each generation with its language and its launcher, and the libraries it runs with, without how Trame makes its versions nor the people who make them.",
+  consequences: "A generation records what its program reaches (engine.json, since g172); libs/npm's npm-publish publishes the newest one through GenerationsOfTheLanguage: its program, the sources it reaches, the language it was frozen with, its launcher as the package's command (npx trame), its libraries as dependencies at their very versions; from GitHub Actions at each push on main (OnNpm, NpmWorkflow).",
+  rejected: {
+    "One file, bundled with its libraries": "the libraries copied into it, never shared with a project that reads the same version, and nothing npm could check",
+    "The whole generation as it is frozen": "Trame's making and its people would leave with it",
+  },
+  serves: [ExecutableSpecification],
+  appliedBy: [GenerationsOfTheLanguage, GenerationsPublished, NpmSettings],
+})
+
+/**
  * The files that run it elsewhere
- * The workflows that check each pull request and make the site, written by trame ship from the graph and kept in the
- * repository where GitHub finds them.
+ * The workflows that check each pull request, make the site and publish the newest generation on npm, written by trame
+ * ship from the graph and kept in the repository where GitHub finds them.
  */
 export const RunnersWritten = shipment({
   owner: "trame",
   target: "repository",
-  ships: [PullRequestWorkflow, SiteWorkflow],
+  ships: [PullRequestWorkflow, SiteWorkflow, NpmWorkflow],
 })
 
 /**

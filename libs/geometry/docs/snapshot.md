@@ -51,7 +51,7 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 171
+- Version: 172
 - How it joins the graph: language
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -62,7 +62,7 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.3.0
+- Version: 0.4.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -73,7 +73,7 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.52.0
+- Version: 0.53.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -152,7 +152,7 @@ Release · `R0_4_0`
 
 ### The library of geometry
 
-Artefact · `TheLibrary` · **held**
+Artefact · `TheLibrary` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -161,7 +161,7 @@ Artefact · `TheLibrary` · **held**
 
 ### The next version
 
-Shipment · `NextVersion` · **held**
+Shipment · `NextVersion` · **unknown**
 
 - Owner: trame
 - Target: version
@@ -201,13 +201,13 @@ Policy · `VersionMode`
 
 ### Taken from the libraries
 
-Architecture decision · `TakenFromTheLibraries` · **held**
+Architecture decision · `TakenFromTheLibraries` · **unknown**
 
 - Decided by: trame
 - Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
 - Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
 - Serves: Geometry written once
-- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser
+- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser, What libs/npm offers, taken: PublishedFromAMachine
 
 ### commands
 
@@ -231,6 +231,17 @@ Package · `documentsLibrary`
 - Where it comes from: registry
 - Serves: Geometry written once
 
+### npm
+
+Package · `npmLibrary`
+
+- Owner: trame
+- Name: npm
+- Version: 0.2.0
+- How it joins the graph: library
+- Where it comes from: registry
+- Serves: Geometry written once
+
 ### What the libraries offer, taken: CommandsOnAMachine
 
 Technical choice · `CommandsTaken` · **held**
@@ -246,6 +257,14 @@ Technical choice · `PageTaken` · **held**
 - Decided by: trame
 - Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
 - In: Browser
+
+### What libs/npm offers, taken: PublishedFromAMachine
+
+Technical choice · `PublishedTaken` · **unknown**
+
+- Decided by: trame
+- Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
+- In: Local
 
 ### Browser
 

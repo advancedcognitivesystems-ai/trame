@@ -1,0 +1,99 @@
+{
+  "shipment": "sdlc.RunnersWritten",
+  "title": "The files that run it elsewhere",
+  "target": "repository",
+  "at": "2026-12-05",
+  "by": "claude",
+  "signature": "attribution",
+  "artifacts": [
+    {
+      "node": "sdlc.PullRequestWorkflow",
+      "path": "../../.github/workflows/reservations-pull-request.yml",
+      "fingerprint": "13feeef295771e05bf3deaff93da1ae50c6a2a8e2d3e82b0c986c6a09f7eb768"
+    }
+  ],
+  "foundations": {
+    "problems": 0
+  },
+  "obligations": [
+    {
+      "node": "sdlc.PullRequestWorkflow",
+      "kind": "artifact",
+      "status": "held",
+      "owner": "karim",
+      "evidence": [
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-11-19",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "169f440e75c1b9d7477914499a0f58ab668fadef40e8561721011d5457b541e8",
+          "code": "589afa4b",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "987e2ef986dc7b6b",
+          "seal": "6c4525f8d24b9c2c23c16176dc6f24d143c38098433c66d4d1b5b7c377391ca2"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-11-19",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "169f440e75c1b9d7477914499a0f58ab668fadef40e8561721011d5457b541e8",
+          "code": "ab79d3db",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "987e2ef986dc7b6b",
+          "seal": "d33e081ae4385c309bceeb72873741b962d101137c7b08f396c038b5959426eb"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-11-19",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "169f440e75c1b9d7477914499a0f58ab668fadef40e8561721011d5457b541e8",
+          "subject": "sdlc.RunnersWritten",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "edfbae4aa42ef7cd9759ce5708387b47d811677a6a7c95d6d11fba3bf26c1558"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-11-19",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "068363e082adcd4d85f21681e625589c0ca723e62a7bab628719d806bc5fc7b7",
+          "code": "ef2dd9f3",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "840e576a3cb8b6d4",
+          "seal": "91978dc115f48b0accbe23328d2b309f42e743802fcb28c82e36a8ed432cf371"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-11-19",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "068363e082adcd4d85f21681e625589c0ca723e62a7bab628719d806bc5fc7b7",
+          "subject": "sdlc.RunnersWritten",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "e5ab4d61f1edd6c8bcafd1d44f70a0acf03a86af4deef117377563b4822b5de9"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-05",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "13feeef295771e05bf3deaff93da1ae50c6a2a8e2d3e82b0c986c6a09f7eb768",
+          "code": "7a488e45",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "5fa6810d9b275d36",
+          "seal": "86e342f61bda8a9d1be3bd60797e9b72d9f7a4f5efe2192b831e4abc1a7b4ebc"
+        }
+      ]
+    }
+  ],
+  "deployed": []
+}

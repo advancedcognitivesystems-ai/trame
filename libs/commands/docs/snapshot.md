@@ -253,9 +253,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 171
+- Version: 172
 - How it joins the graph: language
-- Its path: ../../generations/g171
+- Its path: ../../generations/g172
 - Serves: Commands every project runs, written once
 
 ### The people of the repository
@@ -264,10 +264,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.3.0
+- Version: 0.4.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../team/releases/0.3.0
+- Its path: ../team/releases/0.4.0
 - Serves: Commands every project runs, written once
 
 ### std
@@ -276,9 +276,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.52.0
+- Version: 0.53.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.52.0
+- Its path: ../../std/releases/0.53.0
 - Serves: Commands every project runs, written once
 
 ## Commands · Product
@@ -825,7 +825,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **held**
+Artefact · `NpmWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../../.github/workflows/commands-npm.yml
@@ -835,7 +835,7 @@ Artefact · `NpmWorkflow` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../../.github/workflows/commands-pull-request.yml
@@ -845,7 +845,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The commands of every project
 
-Artefact · `TheLibrary` · **held**
+Artefact · `TheLibrary` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -854,7 +854,7 @@ Artefact · `TheLibrary` · **held**
 
 ### The next version
 
-Shipment · `NextVersion` · **held**
+Shipment · `NextVersion` · **unknown**
 
 - Owner: trame
 - Target: version
@@ -863,7 +863,7 @@ Shipment · `NextVersion` · **held**
 
 ### On npm
 
-Shipment · `OnNpm` · **held**
+Shipment · `OnNpm` · **unknown**
 
 - Owner: trame
 - Target: npm
@@ -872,7 +872,7 @@ Shipment · `OnNpm` · **held**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository
@@ -940,15 +940,7 @@ Architecture decision · `TakenFromTheLibraries` · **unknown**
 - Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
 - Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
 - Serves: Commands every project runs, written once
-- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser, The company's names on npm, chosen, What libs/npm offers, taken: PublishedFromAMachine
-
-### Our names on npm, here
-
-Function · `NamesOnNpmHere` · **unknown**
-
-- Owner: trame
-- Parameters: { names: team/npm.OurNamesOnNpm }
-- Serves: Commands every project runs, written once
+- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser, What libs/npm offers, taken: PublishedFromAMachine
 
 ### npm
 
@@ -956,9 +948,9 @@ Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.1.1
+- Version: 0.2.0
 - How it joins the graph: library
-- Its path: ../npm/releases/0.1.1
+- Its path: ../npm/releases/0.2.0
 - Serves: Commands every project runs, written once
 
 ### What the libraries offer, taken: CommandsOnAMachine
@@ -971,14 +963,6 @@ Technical choice · `CommandsTaken` · **held**
 - Takes: The commands on a machine
 - In: Local
 
-### The company's names on npm, chosen
-
-Technical choice · `NamesChosen` · **unknown**
-
-- Decided by: trame
-- Chooses: Our names on npm, here
-- In: Local
-
 ### What the libraries offer, taken: ThePageInABrowser
 
 Technical choice · `PageTaken` · **held**
@@ -989,7 +973,7 @@ Technical choice · `PageTaken` · **held**
 
 ### What libs/npm offers, taken: PublishedFromAMachine
 
-Technical choice · `PublishedTaken` · **held**
+Technical choice · `PublishedTaken` · **unknown**
 
 - Decided by: trame
 - Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.

@@ -10,7 +10,7 @@
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:51` · status: **held** · published
+`TakenFromTheLibraries` · `src/taken.ts:66` · status: **unknown** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 
@@ -20,8 +20,8 @@ Consequences: The project takes each composition whole in its environments; what
 
 - Decided by: trame
 - Serves: [Geometry written once](product.md#GeometryWrittenOnce)
-- Applied by: [What the libraries offer, taken: CommandsOnAMachine](#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](#PageTaken)
-- Adopts: [The commands, taken whole](../.trame/commands/docs/compositions.md#CommandsTakenWhole), [The documents' choices, taken whole](../.trame/documents/docs/compositions.md#DocumentsTakenWhole)
+- Applied by: [What the libraries offer, taken: CommandsOnAMachine](#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](#PublishedTaken)
+- Adopts: [The commands, taken whole](../.trame/commands/docs/compositions.md#CommandsTakenWhole), [The documents' choices, taken whole](../.trame/documents/docs/compositions.md#DocumentsTakenWhole), [Published from a machine, taken whole, under Trame's names](../.trame/npm/docs/publication.md#PublishedUnderTrameNames)
 
 ## Packages
 
@@ -29,7 +29,7 @@ Consequences: The project takes each composition whole in its environments; what
 
 ### commands
 
-`commandsLibrary` · `src/taken.ts:15`
+`commandsLibrary` · `src/taken.ts:16`
 
 A library the project builds on, at the version the language's home uses, from the registry of this machine.
 
@@ -49,7 +49,7 @@ A library the project builds on, at the version the language's home uses, from t
 
 ### documents
 
-`documentsLibrary` · `src/taken.ts:21`
+`documentsLibrary` · `src/taken.ts:22`
 
 A library the project builds on, at the version the language's home uses, from the registry of this machine.
 
@@ -65,13 +65,33 @@ A library the project builds on, at the version the language's home uses, from t
 - Owner: trame
 - Serves: [Geometry written once](product.md#GeometryWrittenOnce)
 
+<a id="npmLibrary"></a>
+
+### npm
+
+`npmLibrary` · `src/taken.ts:29`
+
+The library that publishes the project's versions on npm, at the version the language's home uses, from the registry of this machine.
+
+- Name: `npm`
+- Version: `0.2.0`
+- Installed: Not installed in the project: its lockfile lists no npm
+- Vulnerabilities: No report yet: trame audit asks the registry
+- Latest version: No report yet: trame audit asks the registry
+- What it may do: not said: an implementation that imports it cannot promise anything
+- How it joins the graph: `library`
+- Where it comes from: `registry`
+
+- Owner: trame
+- Serves: [Geometry written once](product.md#GeometryWrittenOnce)
+
 ## Technical choices
 
 <a id="CommandsTaken"></a>
 
 ### What the libraries offer, taken: CommandsOnAMachine
 
-`CommandsTaken` · `src/taken.ts:39` · status: **held**
+`CommandsTaken` · `src/taken.ts:47` · status: **held**
 
 Taken whole in Local, written by trame init.
 
@@ -122,7 +142,7 @@ Context: Every project runs the same commands on its own graph: the engine's own
 
 ### What the libraries offer, taken: ThePageInABrowser
 
-`PageTaken` · `src/taken.ts:45` · status: **held**
+`PageTaken` · `src/taken.ts:53` · status: **held**
 
 Taken whole in Browser, written by trame init.
 
@@ -149,13 +169,41 @@ Context: A project assembles the library's page for its own environment of a bro
 - In: [Browser](#Browser)
 - Applies: [Taken from the libraries](#TakenFromTheLibraries)
 
+<a id="PublishedTaken"></a>
+
+### What libs/npm offers, taken: PublishedFromAMachine
+
+`PublishedTaken` · `src/taken.ts:60` · status: **unknown**
+
+Taken whole where the commands run: trame npm-publish publishes the newest version the project froze, from a machine (the project runs from the registry of a machine: no runner of GitHub has it).
+
+In [Local](#Local):
+
+Takes [Published on npm, from a machine](../.trame/npm/docs/publication.md#PublishedFromAMachine), and what it chooses:
+
+| Port | Answered by | Which is |
+|---|---|---|
+| the command npm-publish | [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm) | a command of a library |
+| [The versions a project froze](../.trame/npm/docs/publication.md#FrozenVersions) | [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary) | a function |
+| [The names on npm](../.trame/npm/docs/registry.md#NpmNames) | [Trame's names](../.trame/npm/docs/registry.md#NamesOfTrame) | a function |
+| [npm's command line](../.trame/npm/docs/registry.md#NpmCli) | [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine) | an implementation |
+| [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) | [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry) | an implementation |
+
+Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
+
+- Decided by: trame
+- Chooses: [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry), [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine), [Trame's names](../.trame/npm/docs/registry.md#NamesOfTrame), [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary)
+- Takes: [Published on npm, from a machine](../.trame/npm/docs/publication.md#PublishedFromAMachine)
+- In: [Local](#Local)
+- Applies: [Taken from the libraries](#TakenFromTheLibraries)
+
 ## Environments
 
 <a id="Browser"></a>
 
 ### Browser
 
-`Browser` · `src/taken.ts:33`
+`Browser` · `src/taken.ts:41`
 
 Where the project runs what it takes from the libraries, written by trame init.
 
@@ -166,9 +214,9 @@ Where the project runs what it takes from the libraries, written by trame init.
 
 ### Local
 
-`Local` · `src/taken.ts:27`
+`Local` · `src/taken.ts:35`
 
 Where the project runs what it takes from the libraries, written by trame init.
 
 - Owner: trame
-- Technical choices: [What the libraries offer, taken: CommandsOnAMachine](#CommandsTaken)
+- Technical choices: [What the libraries offer, taken: CommandsOnAMachine](#CommandsTaken), [What libs/npm offers, taken: PublishedFromAMachine](#PublishedTaken)

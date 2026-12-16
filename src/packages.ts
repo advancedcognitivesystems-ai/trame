@@ -1,7 +1,5 @@
 /** Trame · Packages */
 
-// The people of the repository, who own this project's nodes: loaded so that the graph declares them (C4).
-import "#team/people"
 import { pkg } from "../kinds/package"
 import { decision } from "../kinds/decision"
 import { fn } from "../kinds/function"
@@ -159,7 +157,7 @@ export const VersionOrder = fn({
  * repository, at the version it froze.
  */
 export const StandardLibrary = pkg({
-  owner: "trame", packageName: "std", version: "0.52.0", joins: "library", from: "path", at: "std/releases/0.52.0", serves: [SingleSource],
+  owner: "trame", packageName: "std", version: "0.53.0", joins: "library", from: "path", at: "std/releases/0.53.0", serves: [SingleSource],
 })
 
 /**
@@ -193,7 +191,7 @@ export const NpmLockfile = standard({
  * Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.3.0", joins: "library", from: "path", at: "libs/team/releases/0.3.0",
+  owner: "trame", packageName: "team", version: "0.4.0", joins: "library", from: "path", at: "libs/team/releases/0.4.0",
   serves: [SingleSource],
 })
 
@@ -246,5 +244,15 @@ export const Judgment = pkg({
  */
 export const SignaturesLibrary = pkg({
   owner: "trame", packageName: "signatures", version: "0.3.0", joins: "library", from: "path", at: "libs/signatures/releases/0.3.0",
+  serves: [SingleSource],
+})
+
+/**
+ * npm
+ * How Trame's packages reach npm and come back from it: the source of the origin npm and Trame's names there, by which
+ * the engine installs a project's packages from npm (since g172), at the version it uses, by its path in the repository.
+ */
+export const NpmLibrary = pkg({
+  owner: "trame", packageName: "npm", version: "0.2.0", joins: "library", from: "path", at: "libs/npm/releases/0.2.0",
   serves: [SingleSource],
 })

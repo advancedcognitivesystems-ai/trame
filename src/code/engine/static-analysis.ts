@@ -280,8 +280,11 @@ const body = (deps: Deps) => {
     const reading = keptReading ?? readProgram(program, modules, root)
     if (!keptReading) keep(root, readKey, digestsOf(files), reading, writtenReading(reading))
     // The errors of the program, as the strategy the graph chooses finds them (B3, since g162).
+    // A file of the graph is the graph's, even where npm installed it (since g172: a library from npm); any other file
+    // under the packages' directory is a package's.
+    const given = new Set([...files, ...extra])
     const typeErrors = keptCheck?.typeErrors ?? deps.check.errors({ root, files: [...files, ...extra], options: compilerOptions })
-      .filter((e) => !e.file || !e.file.includes(specifiers.packages))
+      .filter((e) => !e.file || !e.file.includes(specifiers.packages) || given.has(e.file))
       .map((e) => messages.typeError(e.message, e.file && e.line !== undefined ? reference(relative(root, e.file), e.line) : undefined))
     const quantityErrors = keptCheck?.quantityErrors ?? mixedQuantities(program, modules, root, reading.infos)
     const { uses, referenced } = keptCheck?.uses && keptCheck.referenced ? keptCheck : usesOf(program, exportedOf(program, modules))
@@ -450,10 +453,18 @@ const body = (deps: Deps) => {
    * libraries of types is a global, ECMAScript's (only a member read, or made with no argument, may do something) or a
    * host's. A relative module, or the prelude's API, is the graph's own code.
    */
+  /** A file a package brought (since g172): under the packages' directory, and not one the program was given, a file of the graph. */
+  const givenFiles = new WeakMap<ts.Program, ReadonlySet<string>>()
+  const packaged = (program: ts.Program, sf: ts.SourceFile) => {
+    const given = givenFiles.get(program) ?? new Set(program.getRootFileNames())
+    givenFiles.set(program, given)
+    return sf.fileName.includes(specifiers.packages) && !given.has(sf.fileName)
+  }
+
   function reachesOf(program: ts.Program, exported: ReadonlyMap<ts.Node, string>, root: string): Checked["reaches"] {
     const checker = program.getTypeChecker()
     const out: Checked["reaches"] = []
-    const libraryFile = (sf: ts.SourceFile) => program.isSourceFileDefaultLibrary(sf) || sf.fileName.includes(specifiers.packages)
+    const libraryFile = (sf: ts.SourceFile) => program.isSourceFileDefaultLibrary(sf) || packaged(program, sf)
     const ecmaScriptFile = (sf: ts.SourceFile) => program.isSourceFileDefaultLibrary(sf) && sf.fileName.split(sep).some((part) => part.startsWith(deps.libraries.ecmaScript))
     const own = (module: string) =>
       module.startsWith(specifiers.current) || module.startsWith(specifiers.parent) || deps.prelude.endings.some((ending) => module.endsWith(ending))
@@ -746,7 +757,7 @@ const body = (deps: Deps) => {
       })
     }
     for (const sf of program.getSourceFiles()) {
-      if (sf.isDeclarationFile || program.isSourceFileDefaultLibrary(sf) || sf.fileName.includes(specifiers.packages)) continue
+      if (sf.isDeclarationFile || program.isSourceFileDefaultLibrary(sf) || packaged(program, sf)) continue
       const visit = (n: ts.Node): void => {
         if (ts.isAsExpression(n) || ts.isTypeAssertionExpression(n)) {
           const declaredIn = markedIn(checker.getTypeFromTypeNode(n.type), n)
@@ -774,7 +785,7 @@ const body = (deps: Deps) => {
       return declared.length && declared.every((d) => d.getSourceFile().isDeclarationFile)
     }
     for (const sf of program.getSourceFiles()) {
-      if (sf.isDeclarationFile || program.isSourceFileDefaultLibrary(sf) || sf.fileName.includes(specifiers.packages)) continue
+      if (sf.isDeclarationFile || program.isSourceFileDefaultLibrary(sf) || packaged(program, sf)) continue
       const visit = (n: ts.Node): void => {
         const member = ts.isPropertyAccessExpression(n) && names.has(n.name.text)
         const named = ts.isIdentifier(n) && names.has(n.text) && !(ts.isPropertyAccessExpression(n.parent) && n.parent.name === n) && global(n)
@@ -869,7 +880,7 @@ const body = (deps: Deps) => {
     const titleOf = (q: string) => infos.get(q)?.title ?? q
     const found: string[] = []
     for (const sf of program.getSourceFiles()) {
-      if (sf.isDeclarationFile || sf.fileName.includes(specifiers.packages)) continue
+      if (sf.isDeclarationFile || packaged(program, sf)) continue
       const visit = (n: ts.Node): void => {
         if (ts.isBinaryExpression(n)) {
           const op = n.operatorToken.kind

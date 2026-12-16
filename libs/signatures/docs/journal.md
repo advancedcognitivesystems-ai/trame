@@ -2,7 +2,7 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (16 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **4 days · 4 versions released · 42 pieces of evidence**
+> **4 days · 4 versions released · 43 pieces of evidence**
 
 ## 16 December 2026
 
@@ -22,6 +22,7 @@
 | Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
 | Built | [The library of signatures](sdlc.md#TheLibrary) | claude |
 | Shipped | [The library of signatures](sdlc.md#TheLibrary) | claude |
+| Evidence given | [Taken from the libraries](taken.md#TakenFromTheLibraries) | claude |
 | Evidence given | [Taken from the libraries](taken.md#TakenFromTheLibraries) | claude |
 
 ## 12 December 2026

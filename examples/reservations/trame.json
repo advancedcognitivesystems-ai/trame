@@ -9,7 +9,7 @@
     },
     "team": {
       "path": "../../libs/team",
-      "version": "0.3.0"
+      "version": "0.4.0"
     },
     "commands": "../../libs/commands",
     "documents": "../../libs/documents",
@@ -17,5 +17,5 @@
     "access": "../../libs/access",
     "npm": "../../libs/npm"
   },
-  "engine": "../../generations/g171"
+  "engine": "../../generations/g172"
 }

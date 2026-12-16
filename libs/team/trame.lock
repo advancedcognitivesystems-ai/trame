@@ -1,5 +1,12 @@
 {
   "published": {
+    "npm.NamesMovedToNpm": {
+      "statement": "afd7498c",
+      "owner": "8af7c0dd",
+      "why": "f2bcac1a",
+      "from": "6a09e667",
+      "repeals": "9d6281b4"
+    },
     "npm.OurNamesOnNpm": {
       "statement": "2594c4dd",
       "rejected": "e10a3196"

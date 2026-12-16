@@ -31,3 +31,16 @@ export const R0_1_1 = release({
   language: "shared",
   serves: [ReachedFromNpm],
 })
+
+/**
+ * Version 0.2.0
+ */
+export const R0_2_0 = release({
+  owner: "trame",
+  version: "0.2.0",
+  date: "2026-12-16",
+  what: "Trame's names on npm, published with the library; versions installed as exact dev dependencies; manifests Node resolves by name; which versions a project froze and what each publishes, a strategy",
+  fingerprint: "d8debc1d902a9ea1",
+  language: "shared",
+  serves: [ReachedFromNpm],
+})

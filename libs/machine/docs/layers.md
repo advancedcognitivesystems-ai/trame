@@ -30,17 +30,17 @@ flowchart TB
   end
   subgraph sdlc["Machine · SDLC"]
     n16["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n17["The next version<br/><small>Shipment</small>"]:::held
+    n17["The next version<br/><small>Shipment</small>"]:::unknown
     n18["How a version is published on npm<br/><small>Decision</small>"]:::neutral
-    n19["The npm workflow<br/><small>Artefact</small>"]:::held
-    n20["On npm<br/><small>Shipment</small>"]:::held
+    n19["The npm workflow<br/><small>Artefact</small>"]:::unknown
+    n20["On npm<br/><small>Shipment</small>"]:::unknown
     n21["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n22["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n23["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n24["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n25["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n24["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n25["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
     n26["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n27["The questions of the machine<br/><small>Artefact</small>"]:::held
+    n27["The questions of the machine<br/><small>Artefact</small>"]:::unknown
     n28["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Machine · What it takes"]
@@ -49,12 +49,10 @@ flowchart TB
     n31["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
     n32["documents<br/><small>Package</small>"]:::neutral
     n33["Local<br/><small>Environment</small>"]:::neutral
-    n34["The company's names on npm, chosen<br/><small>Technical choice</small>"]:::unknown
-    n35["Our names on npm, here<br/><small>Function</small>"]:::unknown
-    n36["npm<br/><small>Package</small>"]:::neutral
-    n37["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n38["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::held
-    n39["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+    n34["npm<br/><small>Package</small>"]:::neutral
+    n35["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n36["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
+    n37["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   n0 -->|Depends on| n2
   n2 -->|Written in| n1
@@ -91,17 +89,13 @@ flowchart TB
   n30 -->|Serves| n12
   n31 -->|In| n33
   n32 -->|Serves| n12
-  n34 -->|Chooses| n35
-  n34 -->|In| n33
-  n35 -->|Serves| n12
-  n36 -->|Serves| n12
-  n37 -->|In| n29
-  n38 -->|In| n33
-  n39 -->|Serves| n12
-  n39 -->|Applied by| n31
-  n39 -->|Applied by| n37
-  n39 -->|Applied by| n34
-  n39 -->|Applied by| n38
+  n34 -->|Serves| n12
+  n35 -->|In| n29
+  n36 -->|In| n33
+  n37 -->|Serves| n12
+  n37 -->|Applied by| n31
+  n37 -->|Applied by| n35
+  n37 -->|Applied by| n36
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

@@ -44,3 +44,16 @@ export const R0_3_0 = release({
   language: "shared",
   serves: [DeclaredOnce],
 })
+
+/**
+ * Version 0.4.0
+ */
+export const R0_4_0 = release({
+  owner: "trame",
+  version: "0.4.0",
+  date: "2026-12-16",
+  what: "Trame's names on npm moved to libs/npm, published with it: the catalog here is repealed, the people stay",
+  fingerprint: "4c979f969661b67a",
+  language: "shared",
+  serves: [DeclaredOnce],
+})

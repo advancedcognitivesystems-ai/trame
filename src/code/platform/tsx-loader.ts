@@ -27,17 +27,22 @@ const body: BodyOf<typeof TsxLoader> = ({ prelude, names, specifiers, language }
   // The libraries of the project being read, and the directories whose files they are led for.
   let libraries: Readonly<Record<string, string>> = {}
   let within: readonly string[] = []
+  /** A file by its real path: through a link (a generation's language), it would be a second module (since g96). */
+  const real = (file: string | undefined) => (file !== undefined && existsSync(file) ? realpathSync(file) : file)
+  const under = (file: string, dir: string) => file === dir || file.startsWith(dir + sep)
+  // The engine's own files reach the libraries it was made with, even installed inside the project it reads (npm's
+  // modules, since g172); unless the project lies within the engine, as in the language's home.
+  const engine = real(prelude.root) ?? prelude.root
+  const engineOwn = (file: string) => under(file, engine) && !within.some((d) => under(d, engine))
   /** A library's name, for a file of the project or of its libraries: the library's sources. */
   const library = (specifier: string, from: () => string | undefined): string | undefined => {
     if (!specifier.startsWith(specifiers.imports)) return undefined
     const [name, ...rest] = specifier.slice(specifiers.imports.length).split(specifiers.separator)
     const sources = libraries[name]
     const dir = sources === undefined ? undefined : from()
-    if (sources === undefined || dir === undefined || !within.some((d) => dir === d || dir.startsWith(d + sep))) return undefined
+    if (sources === undefined || dir === undefined || !within.some((d) => under(dir, d)) || engineOwn(dir)) return undefined
     return join(sources, ...rest) + extension
   }
-  /** A file by its real path: through a link (a generation's language), it would be a second module (since g96). */
-  const real = (file: string | undefined) => (file !== undefined && existsSync(file) ? realpathSync(file) : file)
   const resolve = (specifier: string, from: () => string | undefined) =>
     real(specifier.startsWith(prefix) ? target(specifier.slice(prefix.length)) : library(specifier, from))
   registerHooks({

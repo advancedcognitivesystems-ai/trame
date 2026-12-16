@@ -7,7 +7,9 @@
 // chooses for it (std's ProjectRepairs) repair the rest; run twice, it writes nothing. A fresh engine then writes the
 // manifest: where the language's names and the libraries' lead. What the project takes from the libraries (since g139):
 // the commands every project runs and its page, in its environments, unless it takes them already. Refused without a
-// title (the configuration gives it in a project) or an owner.
+// title (the configuration gives it in a project) or an owner. An engine an origin placed (npm, the registry of the
+// machine) starts a project from that origin (since g172): the language at its version and each library it was made
+// with that the origin holds, placed there before the manifest reads them.
 import { ActorField, ActorSort, EdgeName, KindName, KeptCommandPoints, PackageJoins, type ProjectRepair, type ProvidedBy } from "../../../trame/kernel"
 import type { Api as ReferencesApi } from "./references"
 import type { LanguageNames } from "../../conventions"
@@ -30,6 +32,7 @@ import type { Api as TakingApi } from "./taking"
 import type { Api as EnginesApi } from "../engine/engine-fingerprint"
 import type { Library } from "../engine/project"
 import type { Counts, ValueTypes } from "#std/algebra"
+import type { PackageSource } from "#std/tooling"
 
 export interface Deps {
   /** The status the command returns to the system (POSIX). */
@@ -81,6 +84,8 @@ export interface Deps {
   taking: TakingApi
   /** The libraries the generation that runs was made with, which it records (since g141). */
   engines: Pick<EnginesApi, "libraries">
+  /** Where packages come from: which origin placed the engine that runs, and the project's packages placed from it (since g172). */
+  packages: PackageSource
 }
 
 const body = (deps: Deps): Handler => async (req) => {
@@ -107,11 +112,26 @@ const body = (deps: Deps): Handler => async (req) => {
   }
   // The project as it is, when its graph can be read: what it already says.
   const ctx = configured ? await deps.preparation.attempt(o) : undefined
+  // Where the engine that runs comes from (since g172): an origin that placed it (npm, the registry of the machine), or
+  // its path (the language's home, a generation beside it).
+  const held = configured ? undefined : deps.packages.holds(deps.prelude.engine)
+  const under = layout.libraryLinks
+  // The engine the project pins: the one that runs, by its path, or as its origin places it for the project, first, so
+  // that the libraries placed after it are read with it.
+  const engine = held?.from === undefined ? deps.prelude.engine : join(o.root, deps.packages.place({ project: o.root, under, name: held.name, version: held.version, from: held.from }))
   // The configuration: the generation that runs, the libraries the language's home uses, as it uses them; where the
-  // home says none (a generation run from the registry), those the generation was made with, beside it (since g141).
+  // home says none, those the generation was made with (since g141): from the origin that placed the engine, those it
+  // holds, placed by it (since g172), beside it otherwise.
   const home = deps.prelude.root
   const listed = deps.project.projectDirs(home).libraries
-  const libraries: readonly Library[] = deps.counts.any(listed) ? listed : Object.entries(deps.engines.libraries(deps.prelude.engine)).map(([name, version]) => {
+  const made = Object.entries(deps.engines.libraries(deps.prelude.engine))
+  const fromOrigin = (from: string): readonly Library[] => made
+    .filter(([name, version]) => deps.packages.versions({ project: o.root, under, name, from }).includes(version))
+    .map(([name, version]) => {
+      const root = join(o.root, deps.packages.place({ project: o.root, under, name, version, from }))
+      return { name, version, root, home: root }
+    })
+  const libraries: readonly Library[] = deps.counts.any(listed) ? listed : held?.from !== undefined ? fromOrigin(held.from) : made.map(([name, version]) => {
     const root = join(dirname(dirname(deps.prelude.engine)), name, version)
     return { name, version, root, home: root }
   })
@@ -124,21 +144,23 @@ const body = (deps: Deps): Handler => async (req) => {
       const path = relative(o.root, lib.home)
       return [lib.name, lib.version === undefined || lib.home === lib.root ? { at: relative(o.root, lib.root), ...(lib.version === undefined ? {} : { version: lib.version }) } : { path, version: lib.version }]
     }))
-    const written = { title, libraries: configured, [deps.pin.key]: relative(o.root, deps.prelude.engine) }
+    const written = { title, libraries: configured, [deps.pin.key]: relative(o.root, engine) }
     write(layout.configuration, JSON.stringify(written, undefined, deps.json.indentation) + deps.file.endOfLine)
-    // The references, in the graph: the language at the generation that runs, each library as the home uses it. The
-    // configuration written above is what the manifest derives from them, so that the engine starts.
+    // The references, in the graph: the language at the generation that runs, each library as the home uses it, or as
+    // the origin that placed the engine holds them. The configuration written above is what the manifest derives from
+    // them, so that the engine starts.
+    const where = (path: string) => (held?.from === undefined ? { at: relative(o.root, path) } : { from: held.from })
     const references = deps.references.module(messages.initReferencesTitle(title), {
       from: deps.project.languageModule(o.root, sources, start.packageKind), facade: start.packageFacade,
     }, [
       {
         node: start.language, doc: [messages.initLanguage(), messages.initLanguageDoc()], owner, name: deps.names.name,
-        version: generation.startsWith(layout.generation) ? generation.slice(layout.generation.length) : generation,
-        joins: PackageJoins.language, at: relative(o.root, deps.prelude.engine),
+        version: held?.version ?? (generation.startsWith(layout.generation) ? generation.slice(layout.generation.length) : generation),
+        joins: PackageJoins.language, ...where(deps.prelude.engine),
       },
       ...libraries.map((lib) => ({
         node: lib.name + start.library, doc: [messages.initLibrary(lib.name), messages.initLibraryDoc()], owner, name: lib.name,
-        version: lib.version ?? texts.empty, joins: PackageJoins.library, at: relative(o.root, lib.root),
+        version: lib.version ?? texts.empty, joins: PackageJoins.library, ...where(lib.root),
       })),
     ], { goal: start.goal, from: specifiers.current + start.module })
     write(join(layout.sources, start.references + extension), references)
@@ -192,7 +214,7 @@ const body = (deps: Deps): Handler => async (req) => {
     repairsFailed = refused !== undefined || deps.counts.any(failed)
   }
   deps.terminal.write(!configured
-    ? messages.initWritten(title, relative(o.root, deps.prelude.engine))
+    ? messages.initWritten(title, relative(o.root, engine))
     : deps.counts.any(wrote) ? messages.initRepaired(title, found, wrote) : messages.initNothingLacked(title, found))
   // Then the manifest, by an engine that reads the configuration just written.
   const status = await new Promise<number>((done) => {

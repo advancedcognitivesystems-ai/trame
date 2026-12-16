@@ -2,40 +2,6 @@
   "at": "2026-12-16",
   "nodes": [
     {
-      "id": "npm.OurNamesOnNpm",
-      "kind": "decision",
-      "title": "Our names on npm",
-      "fields": {
-        "owner": "ghalaax",
-        "value": {
-          "names": {
-            "trame": "@acs/trame",
-            "std": "@acs/trame-std",
-            "ci": "@acs/trame-ci",
-            "judgment": "@acs/trame-judgment",
-            "documents": "@acs/trame-documents",
-            "commands": "@acs/trame-commands",
-            "data": "@acs/trame-data",
-            "access": "@acs/trame-access",
-            "signatures": "@acs/trame-signatures",
-            "machine": "@acs/trame-machine",
-            "geometry": "@acs/trame-geometry",
-            "npm": "@acs/trame-npm"
-          },
-          "generations": {
-            "before": "0.",
-            "after": ".0"
-          },
-          "repository": "https://github.com/advancedcognitivesystems-ai/trame"
-        },
-        "rejected": {
-          "Each package under a scope of its own": "@trame and its kin may be taken; the company's scope says who publishes",
-          "The generation as the major (171.0.0)": "it would say each generation is stable, which no generation promises yet",
-          "The people of the repository on npm too": "who works on the company's projects is the company's to keep"
-        }
-      }
-    },
-    {
       "id": "packages.ContinuousIntegration",
       "kind": "package",
       "title": "The library of continuous integration",
@@ -68,10 +34,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "171",
+        "version": "172",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g171"
+        "at": "../../generations/g172"
       }
     },
     {
@@ -168,6 +134,19 @@
       }
     },
     {
+      "id": "releases.R0_4_0",
+      "kind": "release",
+      "title": "Version 0.4.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.0",
+        "date": "2026-12-16",
+        "what": "Trame's names on npm moved to libs/npm, published with it: the catalog here is repealed, the people stay",
+        "fingerprint": "4c979f969661b67a",
+        "language": "shared"
+      }
+    },
+    {
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
@@ -186,7 +165,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -234,7 +213,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/team-pull-request.yml",
@@ -245,7 +224,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -288,7 +267,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The people of the repository",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -376,9 +355,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.52.0",
+        "version": "0.53.0",
         "joins": "library",
-        "at": "../../std/releases/0.52.0"
+        "at": "../../std/releases/0.53.0"
       }
     },
     {
@@ -451,6 +430,11 @@
     },
     {
       "from": "releases.R0_3_0",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
       "to": "product.DeclaredOnce",
       "kind": "serves"
     },

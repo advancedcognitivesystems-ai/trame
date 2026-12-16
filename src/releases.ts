@@ -2558,3 +2558,18 @@ export const G171 = release({
   archive: "1ea4bccc8169eba4",
   assembledBy: G170,
 })
+
+/**
+ * Generation 172
+ */
+export const G172 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g172",
+  date: "2026-12-16",
+  what: "The engine on npm: a generation records what its program reaches, is frozen with its launcher in JavaScript (npx trame) and the guides; programs name a library's modules by its name; the engine installs a project's packages from npm, keeps its own files apart from the project's, and starts one from the origin it came from",
+  fingerprint: "c6549879ef4c6c88",
+  language: "shared",
+  archive: "65b7699c17b5b8d9",
+  assembledBy: G171,
+})

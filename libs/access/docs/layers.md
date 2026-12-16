@@ -144,18 +144,18 @@ flowchart TB
     n114["Its decisions applied<br/><small>Obligation</small>"]:::neutral
     n115["Its functions verified<br/><small>Obligation</small>"]:::neutral
     n116["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n117["The next version<br/><small>Shipment</small>"]:::held
+    n117["The next version<br/><small>Shipment</small>"]:::unknown
     n118["How a version is published on npm<br/><small>Decision</small>"]:::neutral
-    n119["The npm workflow<br/><small>Artefact</small>"]:::held
-    n120["On npm<br/><small>Shipment</small>"]:::held
+    n119["The npm workflow<br/><small>Artefact</small>"]:::unknown
+    n120["On npm<br/><small>Shipment</small>"]:::unknown
     n121["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n122["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n123["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n124["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n124["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
     n125["Its requirements held<br/><small>Obligation</small>"]:::neutral
-    n126["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n126["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
     n127["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n128["The library of access<br/><small>Artefact</small>"]:::held
+    n128["The library of access<br/><small>Artefact</small>"]:::unknown
     n129["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Access · What it takes"]
@@ -164,16 +164,14 @@ flowchart TB
     n132["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
     n133["documents<br/><small>Package</small>"]:::neutral
     n134["Local<br/><small>Environment</small>"]:::neutral
-    n135["The company's names on npm, chosen<br/><small>Technical choice</small>"]:::unknown
-    n136["Our names on npm, here<br/><small>Function</small>"]:::unknown
-    n137["npm<br/><small>Package</small>"]:::neutral
-    n138["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n139["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::held
-    n140["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+    n135["npm<br/><small>Package</small>"]:::neutral
+    n136["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n137["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
+    n138["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   subgraph words["Access · Words"]
-    n141["What the admission says<br/><small>Message catalog</small>"]:::neutral
-    n142["The language of the library's words<br/><small>Decision</small>"]:::neutral
+    n139["What the admission says<br/><small>Message catalog</small>"]:::neutral
+    n140["The language of the library's words<br/><small>Decision</small>"]:::neutral
   end
   n0 -->|Serves| n45
   n2 -->|Serves| n45
@@ -223,7 +221,7 @@ flowchart TB
   n22 -->|Depends on| n28
   n22 -->|Depends on| n29
   n22 -->|Depends on| n36
-  n22 -->|Depends on| n141
+  n22 -->|Depends on| n139
   n23 -->|Serves| n45
   n23 -->|Applied by| n28
   n23 -->|Applied by| n22
@@ -289,7 +287,7 @@ flowchart TB
   n60 -->|Serves| n45
   n61 -->|Serves| n45
   n62 -->|Serves| n45
-  n63 -->|Written in| n142
+  n63 -->|Written in| n140
   n65 -->|Verifies| n2
   n65 -->|Verifies| n3
   n65 -->|Verifies| n37
@@ -499,18 +497,14 @@ flowchart TB
   n131 -->|Serves| n45
   n132 -->|In| n134
   n133 -->|Serves| n45
-  n135 -->|Chooses| n136
-  n135 -->|In| n134
-  n136 -->|Serves| n45
-  n137 -->|Serves| n45
-  n138 -->|In| n130
-  n139 -->|In| n134
-  n140 -->|Serves| n45
-  n140 -->|Applied by| n132
-  n140 -->|Applied by| n138
-  n140 -->|Applied by| n135
-  n140 -->|Applied by| n139
-  n141 -->|Written in| n142
+  n135 -->|Serves| n45
+  n136 -->|In| n130
+  n137 -->|In| n134
+  n138 -->|Serves| n45
+  n138 -->|Applied by| n132
+  n138 -->|Applied by| n136
+  n138 -->|Applied by| n137
+  n139 -->|Written in| n140
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

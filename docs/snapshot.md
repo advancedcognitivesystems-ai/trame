@@ -1004,10 +1004,10 @@ Entry point · `Advance` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: promote }
-- Parameters: { exitStatus: std/system.ExitStatus, preparation: commands.Preparation, engines: engine.EngineFingerprint, line: conventions.TrameCommands, layout: conventions.Layout, advancement: generations.Advancement, accept: (rule), example: platform.ExampleRoot, day: platform.TestDay, environment: conventions.TrameEnvironment, language: std/languages.TypeScript, programs: architecture.Programs, trees: architecture.FileTrees, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, fingerprint: engine.Fingerprint, encodings: std/system.NodeEncodings, diff: std/text.UnifiedDiff, file: std/text.TextFile, terminal: architecture.Terminal, table: documents/text.Columns, columns: documents/text.TerminalText, laws: messages.CommandMessages, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, values: std/algebra.ValueTypes, messages: messages.AdvanceMessages, pin: generations.EnginePin, sharing: generations.LanguageSharing, releases: generations.Releases, records: generations.ReleaseRecords, json: std/text.JsonFormatting, specifiers: std/system.NodeModuleSpecifiers, references: std/engine.ReferenceSyntax, clock: architecture.Clock, project: engine.Project, packages: std/tooling.PackageSources, names: conventions.LanguageNames }
+- Parameters: { exitStatus: std/system.ExitStatus, preparation: commands.Preparation, engines: engine.EngineFingerprint, line: conventions.TrameCommands, layout: conventions.Layout, advancement: generations.Advancement, accept: (rule), example: platform.ExampleRoot, day: platform.TestDay, environment: conventions.TrameEnvironment, language: std/languages.TypeScript, programs: architecture.Programs, trees: architecture.FileTrees, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, fingerprint: engine.Fingerprint, encodings: std/system.NodeEncodings, diff: std/text.UnifiedDiff, file: std/text.TextFile, terminal: architecture.Terminal, table: documents/text.Columns, columns: documents/text.TerminalText, laws: messages.CommandMessages, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, values: std/algebra.ValueTypes, messages: messages.AdvanceMessages, pin: generations.EnginePin, sharing: generations.LanguageSharing, releases: generations.Releases, records: generations.ReleaseRecords, json: std/text.JsonFormatting, specifiers: std/system.NodeModuleSpecifiers, references: std/engine.ReferenceSyntax, clock: architecture.Clock, project: engine.Project, packages: std/tooling.PackageSources, names: conventions.LanguageNames, drivers: languages.Drivers, start: conventions.ProjectStart }
 - Serves: A specification that runs
 - Part of: Trame on the command line
-- Depends on: Preparation, The fingerprint of an engine, Trame's commands, Project layout, What an advance assembles, Accept a candidate, Example project, Day of the scenarios, Trame's environment, Programs, File trees, File reading, File writing, Paths, Hashing, Length of a fingerprint, Terminal, Messages of the commands, Messages of an advance, The engine a project runs, Generations that share the language, Releases of the engine, Records of the releases, Clock, Project, The language's names
+- Depends on: Preparation, The fingerprint of an engine, Trame's commands, Project layout, What an advance assembles, Accept a candidate, Example project, Day of the scenarios, Trame's environment, Programs, File trees, File reading, File writing, Paths, Hashing, Length of a fingerprint, Terminal, Messages of the commands, Messages of an advance, The engine a project runs, Generations that share the language, Releases of the engine, Records of the releases, Clock, Project, The language's names, Drivers, How a project starts
 
 ### Amend
 
@@ -1103,7 +1103,7 @@ Entry point · `Init` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: init }
-- Parameters: { exitStatus: std/system.ExitStatus, preparation: commands.Preparation, layout: conventions.Layout, project: engine.Project, prelude: architecture.Prelude, start: conventions.ProjectStart, pin: generations.EnginePin, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, file: std/text.TextFile, json: std/text.JsonFormatting, language: std/languages.TypeScript, syntax: std/typescript.TypeScriptSyntax, title: std/typescript.ModuleTitle, doc: std/typescript.DocBlock, exported: std/typescript.ExportDeclaration, constant: std/typescript.ConstDeclaration, call: std/typescript.Call, object: std/typescript.ObjectLiteral, property: std/typescript.Property, text: std/typescript.StringLiteral, imports: std/typescript.NamedImport, terminal: architecture.Terminal, messages: messages.CommandMessages, currentProcess: architecture.Process, events: std/system.NodeEvents, line: conventions.TrameCommands, texts: std/algebra.Texts, references: commands.ReferencesModule, names: conventions.LanguageNames, specifiers: std/system.NodeModuleSpecifiers, member: std/typescript.MemberAccess, list: std/typescript.InlineArray, addOns: commands.AddOns, projectCommands: commands.ProjectCommands, values: std/algebra.ValueTypes, counts: std/algebra.Counts, taking: commands.Taking, engines: engine.EngineFingerprint }
+- Parameters: { exitStatus: std/system.ExitStatus, preparation: commands.Preparation, layout: conventions.Layout, project: engine.Project, prelude: architecture.Prelude, start: conventions.ProjectStart, pin: generations.EnginePin, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, file: std/text.TextFile, json: std/text.JsonFormatting, language: std/languages.TypeScript, syntax: std/typescript.TypeScriptSyntax, title: std/typescript.ModuleTitle, doc: std/typescript.DocBlock, exported: std/typescript.ExportDeclaration, constant: std/typescript.ConstDeclaration, call: std/typescript.Call, object: std/typescript.ObjectLiteral, property: std/typescript.Property, text: std/typescript.StringLiteral, imports: std/typescript.NamedImport, terminal: architecture.Terminal, messages: messages.CommandMessages, currentProcess: architecture.Process, events: std/system.NodeEvents, line: conventions.TrameCommands, texts: std/algebra.Texts, references: commands.ReferencesModule, names: conventions.LanguageNames, specifiers: std/system.NodeModuleSpecifiers, member: std/typescript.MemberAccess, list: std/typescript.InlineArray, addOns: commands.AddOns, projectCommands: commands.ProjectCommands, values: std/algebra.ValueTypes, counts: std/algebra.Counts, taking: commands.Taking, engines: engine.EngineFingerprint, packages: std/tooling.PackageSources }
 - Serves: A single source of truth
 - Part of: Trame on the command line
 - Depends on: Preparation, Project layout, Project, Prelude, How a project starts, The engine a project runs, File reading, File writing, Paths, Terminal, Messages of the commands, Process, Trame's commands, A module of references, The language's names, The add-ons of a command the engine keeps, The project's commands, What a project takes, written, The fingerprint of an engine
@@ -1285,7 +1285,7 @@ Decision · `LanguageNames`
 Decision · `Layout`
 
 - Decided by: trame
-- Value: { sources: src, documents: docs, documentExtension: .md, output: out, provision: provision, evidence: evidence, evidenceExtension: .json, wordJoint: -, kinds: kinds, views: views, configuration: trame.json, lock: trame.lock, graph: graph.json, snapshot: snapshot.json, page: trame-page.html, prelude: trame, generations: generations, generation: g, origin: ORIGIN.md, engine: engine.json, differences: differences.diff, languages: languages, manifest: package.json, lockfile: package-lock.json, releases: releases, libraryLinks: .trame, runs: runs, readings: readings, runExtension: .json, launcher: trame.sh }
+- Value: { sources: src, documents: docs, documentExtension: .md, output: out, provision: provision, evidence: evidence, evidenceExtension: .json, wordJoint: -, kinds: kinds, views: views, configuration: trame.json, lock: trame.lock, graph: graph.json, snapshot: snapshot.json, page: trame-page.html, prelude: trame, generations: generations, generation: g, origin: ORIGIN.md, engine: engine.json, differences: differences.diff, languages: languages, manifest: package.json, lockfile: package-lock.json, releases: releases, libraryLinks: .trame, runs: runs, readings: readings, runExtension: .json, launcher: trame.sh, launcherScript: trame.mjs }
 
 ### The prelude's public API
 
@@ -2330,16 +2330,28 @@ Package · `NodeTypes` · **held**
 - Because: the declarations follow the Node.js that runs the engine, version 22: those of a later Node would let the code use what this one does not have
 - What it may do: 
 
+### npm
+
+Package · `NpmLibrary`
+
+- Owner: trame
+- Name: npm
+- Version: 0.2.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: libs/npm/releases/0.2.0
+- Serves: A single source of truth
+
 ### The people of the repository
 
 Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.3.0
+- Version: 0.4.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/team/releases/0.3.0
+- Its path: libs/team/releases/0.4.0
 - Serves: A single source of truth
 
 ### The signatures
@@ -2360,10 +2372,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.52.0
+- Version: 0.53.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.52.0
+- Its path: std/releases/0.53.0
 - Serves: A single source of truth
 
 ### tsx
@@ -2544,7 +2556,18 @@ Architecture decision · `OriginsChosen` · **held**
 - Consequences: Each strategy answers for its origin (a word of std's PackageOrigins) as an add-on of the extension point OriginSources; a choice takes them all (EachOriginItsSource, pattern Plugin), and PackagesByOrigin asks the one whose origin a reference names. npm will be one more add-on, chosen the same way (since g155).
 - Rejected: Strategies named by the dispatch, the dispatch chose them where no choice of the graph sees it; One port per origin, every user of the packages would have to know the origins
 - Serves: A technology is changed in one node
-- Applied by: Each origin its source, Packages by their origin
+- Applied by: Each origin its source, The origins of the scenarios, Packages by their origin
+
+### A project reaches Trame from npm
+
+Architecture decision · `ProjectsFromNpm` · **unknown**
+
+- Decided by: trame
+- Context: A project outside Trame's repository has none of its paths and no registry of a machine where Trame was published: it reaches the language and the libraries from npm, where each version is published, and an engine installed from npm starts it.
+- Consequences: The engine chooses libs/npm's source of the origin npm beside the path and the local registry (EachOriginItsSource), npm's command line on the machine (NpmOnThisMachine) and Trame's names there (TrameNamesOnNpm); trame init references the language and the libraries from the origin that holds the engine, trame manifest installs them in the project's node_modules. The scenarios keep the path and the registry: npm answers only on the network.
+- Rejected: A source of npm in the engine's own graph, libs/npm offers it to every project that publishes there, and keeps it with the names it publishes under; Trame's names on npm in the engine, the libraries that publish themselves could not read them: libs/npm's catalog is read by both
+- Serves: A technology is changed in one node
+- Applied by: Each origin its source, npm on this machine, Trame's names on npm
 
 ### One place for every engine
 
@@ -2609,14 +2632,14 @@ Implementation · `CheckedByTypeScriptSix`
 
 ### System files, for reading
 
-Implementation · `DiskReading` · **unknown**
+Implementation · `DiskReading` · **held**
 
 - Owner: trame
 - Implements: File reading
 
 ### Trees on disk
 
-Implementation · `DiskTrees` · **unknown**
+Implementation · `DiskTrees` · **held**
 
 - Owner: trame
 - Parameters: { diff: std/text.UnifiedDiff, node: std/system.NodeCli, events: std/system.NodeEvents }
@@ -2624,7 +2647,7 @@ Implementation · `DiskTrees` · **unknown**
 
 ### System files, for writing
 
-Implementation · `DiskWriting` · **unknown**
+Implementation · `DiskWriting` · **held**
 
 - Owner: trame
 - Implements: File writing
@@ -2696,7 +2719,7 @@ Implementation · `NodePaths` · **held**
 
 ### Node process
 
-Implementation · `NodeProcess` · **unknown**
+Implementation · `NodeProcess` · **held**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, node: std/system.NodeCli, runner: platform.TypeScriptRunner, variables: conventions.TrameEnvironment, exit: std/system.ExitStatus, values: std/algebra.ValueTypes }
@@ -2705,7 +2728,7 @@ Implementation · `NodeProcess` · **unknown**
 
 ### Node programs
 
-Implementation · `NodePrograms` · **unknown**
+Implementation · `NodePrograms` · **held**
 
 - Owner: trame
 - Parameters: { node: std/system.NodeCli, runner: platform.TypeScriptRunner, events: std/system.NodeEvents }
@@ -2714,7 +2737,7 @@ Implementation · `NodePrograms` · **unknown**
 
 ### Node terminal
 
-Implementation · `NodeTerminal` · **unknown**
+Implementation · `NodeTerminal` · **held**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, exitStatus: std/system.ExitStatus, events: std/system.NodeEvents, posix: std/system.Posix, messages: messages.PlatformMessages }
@@ -2732,7 +2755,7 @@ Implementation · `NoInstallsInTest` · **held**
 
 ### npm installs
 
-Implementation · `NpmInstall` · **unknown**
+Implementation · `NpmInstall` · **held**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, node: std/system.NodeCli, events: std/system.NodeEvents, exitStatus: std/system.ExitStatus }
@@ -2740,7 +2763,7 @@ Implementation · `NpmInstall` · **unknown**
 
 ### npm's reports
 
-Implementation · `NpmReports` · **unknown**
+Implementation · `NpmReports` · **held**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, values: std/algebra.ValueTypes, counts: std/algebra.Counts, punctuation: documents/language.Punctuation }
@@ -2786,7 +2809,7 @@ Implementation · `RunsInTheProcess` · **held**
 
 ### Runs kept on disk
 
-Implementation · `RunsOnDisk` · **unknown**
+Implementation · `RunsOnDisk` · **held**
 
 - Owner: trame
 - Parameters: { layout: conventions.Layout, files: platform.EngineFiles, partition: engine.EngineFingerprint, scope: engine.KeptRunsScope, encodings: std/system.NodeEncodings }
@@ -2795,7 +2818,7 @@ Implementation · `RunsOnDisk` · **unknown**
 
 ### System clock
 
-Implementation · `SystemClock` · **unknown**
+Implementation · `SystemClock` · **held**
 
 - Owner: trame
 - Parameters: { iso: std/measures.Iso8601, environment: conventions.TrameEnvironment, sequences: std/algebra.Sequences }
@@ -2869,7 +2892,7 @@ Technical choice · `EachOriginItsSource` · **held**
 
 - Decided by: trame
 - Chooses: Packages by their local path, Packages from the local registry
-- In: Local, Test
+- In: Local
 
 ### The engine's own files sit beside its code
 
@@ -2927,7 +2950,7 @@ Technical choice · `MeasuredByV8` · **held**
 
 ### On a machine, Node.js reads, writes and runs
 
-Technical choice · `NodeMachine` · **unknown**
+Technical choice · `NodeMachine` · **held**
 
 - Decided by: trame
 - Context: What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.
@@ -2948,6 +2971,21 @@ Technical choice · `NodePlatform` · **held**
 - Chooses: Node paths, SHA-256 hashes, Command line, Results kept in the process
 - In: Local, Test
 - Serves: A technology is changed in one node
+
+### npm on this machine
+
+Technical choice · `NpmOnThisMachine` · **unknown**
+
+- Decided by: trame
+- In: Local
+
+### The origins of the scenarios
+
+Technical choice · `OriginsOfTheScenarios` · **held**
+
+- Decided by: trame
+- Chooses: Packages by their local path, Packages from the local registry
+- In: Test
 
 ### Each package comes from where its reference says
 
@@ -2999,7 +3037,7 @@ Technical choice · `RunsKeptInTheProcess` · **held**
 
 ### On a machine, runs are kept on disk
 
-Technical choice · `RunsKeptOnDisk` · **unknown**
+Technical choice · `RunsKeptOnDisk` · **held**
 
 - Decided by: trame
 - Context: The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.
@@ -3008,6 +3046,13 @@ Technical choice · `RunsKeptOnDisk` · **unknown**
 - Chooses: Runs kept on disk
 - In: Local
 - Serves: A technology is changed in one node
+
+### Trame's names on npm
+
+Technical choice · `TrameNamesOnNpm` · **unknown**
+
+- Decided by: trame
+- In: Local
 
 ### tree-sitter reads the bodies
 
@@ -3381,7 +3426,7 @@ Architecture decision · `RulesCasesMeasured` · **held**
 
 ### A run is kept while what it reads is as it was
 
-Architecture decision · `RunsKept` · **unknown**
+Architecture decision · `RunsKept` · **held**
 
 - Decided by: trame
 - Context: A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).
@@ -3414,7 +3459,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **unknown**
+Architecture decision · `ShippedThroughTheGraph` · **held**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -4725,6 +4770,20 @@ Release · `G171`
 - Language archived: 1ea4bccc8169eba4
 - Releases: Trame on the command line
 - Assembled by: Generation 170
+
+### Generation 172
+
+Release · `G172`
+
+- Released by: trame
+- Version: g172
+- Released on: 2026-12-16
+- What changes: The engine on npm: a generation records what its program reaches, is frozen with its launcher in JavaScript (npx trame) and the guides; programs name a library's modules by its name; the engine installs a project's packages from npm, keeps its own files apart from the project's, and starts one from the origin it came from
+- Fingerprint: c6549879ef4c6c88
+- Language: shared
+- Language archived: 65b7699c17b5b8d9
+- Releases: Trame on the command line
+- Assembled by: Generation 171
 
 ### Generation 18
 
@@ -6354,6 +6413,14 @@ Decision · `MainBranch`
 - Value: { branch: main, checks: trame, std, ci, data, team, machine, commands, documents, judgment, access, signatures, reservations, poselia, upToDate: false, approvals: 0, method: merge, autoMerge: true, deletesMerged: true, pages: true }
 - Rejected: Squashed, a branch would merge as one commit, and the generations it advances are each a commit; An approval required, the person who opens a pull request with their own account cannot approve it; Up to date with main first, each pull request would merge main into itself again, and run its checks again, whenever another one merged; The check of geometry, geometry runs from the registry of a machine, which a runner of GitHub does not have yet; Pages now, the site that gathers Trame's graph and Poselia's preview is still to be decided
 
+### How a generation is published on npm
+
+Decision · `NpmSettings`
+
+- Decided by: trame
+- Value: { on: { branches: main }, job: trame-npm, alsoInstalls: apps/poselia, runsOn: ubuntu-24.04, node: 24, artefacts: { days: 1 }, runner: github-actions, packages: true }
+- Rejected: Published from a person's machine at each generation, a token would live on a machine, and nothing would say which workflow published; Published by the advance that promotes it, the promotion runs on a person's machine, before the pull request that brings it into main is reviewed
+
 ### The machines Trame runs on
 
 Decision · `OurMachines`
@@ -6440,6 +6507,17 @@ Architecture decision · `OurPageLinksItsHistory` · **held**
 - Rejected: Every date in the page, the page grows with the history, and a host refuses it past 16 MB; Its history on Trame's site, the site would keep a copy of each day the repository keeps already
 - Serves: A specification that runs
 - Applied by: Trame's history, on GitHub, Where Trame is, on the machine
+
+### The engine on npm
+
+Architecture decision · `TheEngineOnNpm` · **unknown**
+
+- Decided by: trame
+- Context: A project outside Trame's repository installs the engine from npm: npm must hold each generation with its language and its launcher, and the libraries it runs with, without how Trame makes its versions nor the people who make them.
+- Consequences: A generation records what its program reaches (engine.json, since g172); libs/npm's npm-publish publishes the newest one through GenerationsOfTheLanguage: its program, the sources it reaches, the language it was frozen with, its launcher as the package's command (npx trame), its libraries as dependencies at their very versions; from GitHub Actions at each push on main (OnNpm, NpmWorkflow).
+- Rejected: One file, bundled with its libraries, the libraries copied into it, never shared with a project that reads the same version, and nothing npm could check; The whole generation as it is frozen, Trame's making and its people would leave with it
+- Serves: A specification that runs
+- Applied by: The language's generations, on npm, Trame's generations published from a machine, How a generation is published on npm
 
 ### Trame's SDLC
 
@@ -6553,6 +6631,14 @@ Message catalog · `SdlcWords`
 - Owner: trame
 - Written in: Language
 
+### The language's generations, on npm
+
+Implementation · `GenerationsOfTheLanguage` · **unknown**
+
+- Owner: trame
+- Parameters: { project: std/engine.TheProject, records: generations.ReleaseRecords, reading: architecture.FileReading, trees: architecture.FileTrees, paths: architecture.Paths, layout: conventions.Layout, names: conventions.LanguageNames, start: conventions.ProjectStart, specifiers: std/system.NodeModuleSpecifiers, encodings: std/system.NodeEncodings }
+- Depends on: Records of the releases, File reading, File trees, Paths, Project layout, The language's names, How a project starts
+
 ### GitHub merges once it holds, asked in a session
 
 Technical choice · `AutoMergeInASession` · **unknown**
@@ -6587,6 +6673,15 @@ Technical choice · `CommandsWrittenOnce` · **unknown**
 - Decided by: trame
 - Context: The engine's commands reached its modules directly: a project could neither choose them nor specialize them, and a command of its own could not compute what they computed.
 - Consequences: Chosen for Local only: the dispatch asks for no environment. The engine's own commands stay until the generation that removes them.
+- In: Local
+- Serves: A specification that runs
+
+### Trame's generations published from a machine
+
+Technical choice · `GenerationsPublished` · **unknown**
+
+- Decided by: trame
+- Chooses: The language's generations, on npm
 - In: Local
 - Serves: A specification that runs
 
@@ -6727,7 +6822,7 @@ Role · `Maintainers`
 
 ### The candidate engine
 
-Artefact · `EngineCandidate` · **unknown**
+Artefact · `EngineCandidate` · **held**
 
 - Owner: trame
 - Path: out/local/trame-cli.ts
@@ -6741,9 +6836,19 @@ Artefact · `GraphPage` · **held**
 - Path: trame-page.html
 - Media type: text/html; charset=utf-8
 
+### The npm workflow
+
+Artefact · `NpmWorkflow` · **unknown**
+
+- Owner: trame
+- Path: .github/workflows/trame-npm.yml
+- Media type: application/yaml
+- Runs elsewhere: On npm
+- Its writer's settings: How a generation is published on npm
+
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -6760,7 +6865,7 @@ Artefact · `SiteFiles` · **unknown**
 
 ### The site's workflow
 
-Artefact · `SiteWorkflow` · **held**
+Artefact · `SiteWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-site.yml
@@ -6779,7 +6884,7 @@ Artefact · `TheEngine` · **unknown**
 
 ### The candidate plays the laws
 
-Check · `CandidateKeepsTheLaws` · **unknown**
+Check · `CandidateKeepsTheLaws` · **held**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -6788,7 +6893,7 @@ Check · `CandidateKeepsTheLaws` · **unknown**
 
 ### The candidate runs on the machine
 
-Check · `CandidateRunsOnTheMachine` · **unknown**
+Check · `CandidateRunsOnTheMachine` · **held**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -6856,7 +6961,7 @@ Shipment · `IntoMain` · **unknown**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **unknown**
+Shipment · `NextGeneration` · **held**
 
 - Owner: trame
 - Target: generation
@@ -6865,6 +6970,15 @@ Shipment · `NextGeneration` · **unknown**
 - Deployed by: Advance
 - Programs assembled for: Local
 - Follows the policy: How a generation is made
+
+### On npm
+
+Shipment · `OnNpm` · **unknown**
+
+- Owner: trame
+- Target: npm
+- Ships: The engine
+- Programs assembled for: Local
 
 ### The repository as decided
 
@@ -6879,11 +6993,11 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository
-- Ships: The pull requests' workflow, The site's workflow
+- Ships: The pull requests' workflow, The site's workflow, The npm workflow
 
 ### The site on GitHub Pages
 

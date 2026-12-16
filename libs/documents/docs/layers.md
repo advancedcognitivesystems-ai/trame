@@ -254,18 +254,18 @@ flowchart TB
     n216["Its code verified<br/><small>Obligation</small>"]:::neutral
     n217["Its decisions applied<br/><small>Obligation</small>"]:::neutral
     n218["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n219["The next version<br/><small>Shipment</small>"]:::held
+    n219["The next version<br/><small>Shipment</small>"]:::unknown
     n220["How a version is published on npm<br/><small>Decision</small>"]:::neutral
-    n221["The npm workflow<br/><small>Artefact</small>"]:::held
-    n222["On npm<br/><small>Shipment</small>"]:::held
+    n221["The npm workflow<br/><small>Artefact</small>"]:::unknown
+    n222["On npm<br/><small>Shipment</small>"]:::unknown
     n223["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n224["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n225["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n226["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n226["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
     n227["Its requirements held<br/><small>Obligation</small>"]:::neutral
-    n228["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n228["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
     n229["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n230["The renderers of documents<br/><small>Artefact</small>"]:::held
+    n230["The renderers of documents<br/><small>Artefact</small>"]:::unknown
     n231["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Documents · What it takes"]
@@ -273,24 +273,22 @@ flowchart TB
     n233["commands<br/><small>Package</small>"]:::neutral
     n234["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
     n235["Local<br/><small>Environment</small>"]:::neutral
-    n236["The company's names on npm, chosen<br/><small>Technical choice</small>"]:::unknown
-    n237["Our names on npm, here<br/><small>Function</small>"]:::unknown
-    n238["npm<br/><small>Package</small>"]:::neutral
-    n239["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n240["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::held
-    n241["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+    n236["npm<br/><small>Package</small>"]:::neutral
+    n237["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n238["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
+    n239["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   subgraph text["Documents · Terminal text"]
-    n242["Box drawing<br/><small>Standard</small>"]:::neutral
-    n243["Code lines<br/><small>Syntax element</small>"]:::held
-    n244["Columns<br/><small>Syntax element</small>"]:::held
-    n245["Item line<br/><small>Syntax element</small>"]:::held
-    n246["Padded cell<br/><small>Syntax element</small>"]:::held
-    n247["Path step<br/><small>Syntax element</small>"]:::held
-    n248["Columns in the terminal<br/><small>Decision</small>"]:::neutral
-    n249["Lines of the terminal<br/><small>Syntax element</small>"]:::held
-    n250["Terminal text<br/><small>Decision</small>"]:::neutral
-    n251["Tree branch<br/><small>Syntax element</small>"]:::held
+    n240["Box drawing<br/><small>Standard</small>"]:::neutral
+    n241["Code lines<br/><small>Syntax element</small>"]:::held
+    n242["Columns<br/><small>Syntax element</small>"]:::held
+    n243["Item line<br/><small>Syntax element</small>"]:::held
+    n244["Padded cell<br/><small>Syntax element</small>"]:::held
+    n245["Path step<br/><small>Syntax element</small>"]:::held
+    n246["Columns in the terminal<br/><small>Decision</small>"]:::neutral
+    n247["Lines of the terminal<br/><small>Syntax element</small>"]:::held
+    n248["Terminal text<br/><small>Decision</small>"]:::neutral
+    n249["Tree branch<br/><small>Syntax element</small>"]:::held
   end
   n14 -->|Implements| n23
   n14 -->|Depends on| n148
@@ -754,14 +752,14 @@ flowchart TB
   n180 -->|Serves| n149
   n180 -->|Implements| n187
   n180 -->|Depends on| n185
-  n180 -->|Depends on| n250
   n180 -->|Depends on| n248
-  n180 -->|Depends on| n65
   n180 -->|Depends on| n246
+  n180 -->|Depends on| n65
   n180 -->|Depends on| n244
-  n180 -->|Depends on| n245
+  n180 -->|Depends on| n242
   n180 -->|Depends on| n243
-  n180 -->|Depends on| n249
+  n180 -->|Depends on| n241
+  n180 -->|Depends on| n247
   n180 -->|Depends on| n182
   n181 -->|Serves| n149
   n181 -->|Depends on| n167
@@ -791,12 +789,12 @@ flowchart TB
   n188 -->|Serves| n149
   n188 -->|Implements| n185
   n188 -->|Depends on| n167
-  n188 -->|Depends on| n248
-  n188 -->|Depends on| n65
   n188 -->|Depends on| n246
+  n188 -->|Depends on| n65
   n188 -->|Depends on| n244
-  n188 -->|Depends on| n251
-  n188 -->|Depends on| n247
+  n188 -->|Depends on| n242
+  n188 -->|Depends on| n249
+  n188 -->|Depends on| n245
   n188 -->|Depends on| n59
   n188 -->|Depends on| n182
   n192 -->|Verifies| n165
@@ -961,44 +959,40 @@ flowchart TB
   n234 -->|Chooses| n141
   n234 -->|Chooses| n123
   n234 -->|In| n235
-  n236 -->|Chooses| n237
-  n236 -->|In| n235
-  n237 -->|Serves| n149
-  n238 -->|Serves| n149
-  n239 -->|Chooses| n62
-  n239 -->|Chooses| n19
-  n239 -->|Chooses| n18
-  n239 -->|Chooses| n17
-  n239 -->|Chooses| n14
-  n239 -->|Chooses| n16
-  n239 -->|Chooses| n15
-  n239 -->|Takes| n34
-  n239 -->|In| n232
-  n240 -->|In| n235
-  n241 -->|Serves| n149
-  n241 -->|Applied by| n234
-  n241 -->|Applied by| n239
-  n241 -->|Applied by| n236
-  n241 -->|Applied by| n240
-  n243 -->|Defined by| n250
-  n243 -->|Depends on| n250
-  n244 -->|Defined by| n250
-  n244 -->|Depends on| n250
-  n244 -->|Depends on| n246
+  n236 -->|Serves| n149
+  n237 -->|Chooses| n62
+  n237 -->|Chooses| n19
+  n237 -->|Chooses| n18
+  n237 -->|Chooses| n17
+  n237 -->|Chooses| n14
+  n237 -->|Chooses| n16
+  n237 -->|Chooses| n15
+  n237 -->|Takes| n34
+  n237 -->|In| n232
+  n238 -->|In| n235
+  n239 -->|Serves| n149
+  n239 -->|Applied by| n234
+  n239 -->|Applied by| n237
+  n239 -->|Applied by| n238
+  n241 -->|Defined by| n248
+  n241 -->|Depends on| n248
+  n242 -->|Defined by| n248
+  n242 -->|Depends on| n248
+  n242 -->|Depends on| n244
+  n242 -->|Depends on| n246
+  n243 -->|Defined by| n248
+  n243 -->|Depends on| n248
+  n244 -->|Defined by| n248
   n244 -->|Depends on| n248
-  n245 -->|Defined by| n250
-  n245 -->|Depends on| n250
-  n246 -->|Defined by| n250
-  n246 -->|Depends on| n250
-  n246 -->|Depends on| n248
-  n247 -->|Defined by| n250
-  n247 -->|Depends on| n250
-  n247 -->|Depends on| n242
-  n249 -->|Defined by| n250
-  n249 -->|Depends on| n250
-  n251 -->|Defined by| n250
-  n251 -->|Depends on| n250
-  n251 -->|Depends on| n242
+  n244 -->|Depends on| n246
+  n245 -->|Defined by| n248
+  n245 -->|Depends on| n248
+  n245 -->|Depends on| n240
+  n247 -->|Defined by| n248
+  n247 -->|Depends on| n248
+  n249 -->|Defined by| n248
+  n249 -->|Depends on| n248
+  n249 -->|Depends on| n240
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
