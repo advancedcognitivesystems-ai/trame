@@ -332,7 +332,7 @@ What trame init writes into a project that does not take the libraries' composit
 
 ### Advance
 
-`Advance` · `src/commands.ts:149` · status: **violated**
+`Advance` · `src/commands.ts:149` · status: **held**
 
 The generation in place builds Trame's libraries, the example and Trame's graph, assembles the candidate; the candidate builds them all as it did, reassembles itself to a fixed point, and the laws hold. The requirement "Accept a candidate" decides; with --promote, the candidate becomes the next generation, with a copy of the graph it was assembled from and of its libraries'.
 
@@ -810,10 +810,10 @@ The packages of the graph, at the versions their nodes declare, written as the d
 
 Triggered by `command manifest`
 
-24 branches:
+25 branches:
 
 - Rule: 2
-- Data: 18
+- Data: 19
 - Answer: 4
 
 - Owner: trame

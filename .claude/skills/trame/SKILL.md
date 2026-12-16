@@ -326,5 +326,7 @@ kinds: a change of a kind's form keeps the old form readable (with a warning) un
 library's new nodes reach a project that pins a version only after `trame release <version> "what" --by <name>` in the library (it ships the library's `NextVersion`
 first, an artefact `version: true` that holds all its code but the modules it `leaves`, its making, since g171, and
 freezes nothing while it does not hold; libs/npm's `trame npm-publish` then publishes it on npm, from GitHub Actions at
-each push on main, once a person published the package's first version with `--first`) and the new
+each push on main, once a person published the package's first version with `--first`; Trame publishes its newest
+generation the same way, `@acs/trame`, its program, the sources it reaches and the language, with `npx trame` as its
+command, since g172) and the new
 version in the project's `trame.json`, then `trame manifest`.

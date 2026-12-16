@@ -164,23 +164,23 @@ A piece of work (a scenario played) run alone and measured: how many times the c
 
 Decides 17 branches of the code:
 
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1053`, Rule, `!ownCode(n)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1310`, Rule, `driver.asked?.({ key: file, file })`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1311`, Rule, `any(asked)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1350`, Rule, `values.isObject(raw)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1351`, Rule, `values.isNumber(factor)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1356`, Rule, `catalog`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1433`, Rule, `g.from(v).in(EdgeName.verifies).where((s) => s.kind === KindName.scenario).exists() || g.from(v).in(EdgeName.accepts).exists() || g.from(v).in(EdgeName.constrains).where((c) => c.kind === KindName.requirement).exists() || (v.kind === KindName.requirement && g.from(v).out(EdgeName.constrains).exists())`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1439`, Rule, `!ownCode(n) || !runToCheck(g.view(n))`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1545`, Rule, `x.on`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1546`, Rule, `x.owner ?? ownerOf(on)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1562`, Rule, `deps.counts.isEmpty(handles)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1567`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1578`, Rule, `e.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1581`, Rule, `evaluating`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1582`, Rule, `b.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1589`, Rule, `evaluating && strategy`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1597`, Rule, `judge`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1054`, Rule, `!ownCode(n)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1311`, Rule, `driver.asked?.({ key: file, file })`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1312`, Rule, `any(asked)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1351`, Rule, `values.isObject(raw)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1352`, Rule, `values.isNumber(factor)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1357`, Rule, `catalog`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1434`, Rule, `g.from(v).in(EdgeName.verifies).where((s) => s.kind === KindName.scenario).exists() || g.from(v).in(EdgeName.accepts).exists() || g.from(v).in(EdgeName.constrains).where((c) => c.kind === KindName.requirement).exists() || (v.kind === KindName.requirement && g.from(v).out(EdgeName.constrains).exists())`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1440`, Rule, `!ownCode(n) || !runToCheck(g.view(n))`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1546`, Rule, `x.on`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1547`, Rule, `x.owner ?? ownerOf(on)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1563`, Rule, `deps.counts.isEmpty(handles)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1568`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1579`, Rule, `e.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1582`, Rule, `evaluating`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1583`, Rule, `b.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1590`, Rule, `evaluating && strategy`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1598`, Rule, `judge`
 
 - Owner: trame
 - Effects: asynchronous, execution
@@ -244,7 +244,7 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 | [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
 | [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
-Decides 60 branches of the code:
+Decides 62 branches of the code:
 
 - [Advance](commands.md#Advance), `src/code/commands/advance.ts:126`, Rule, `deps.values.isText(pinned)`
 - [Advance](commands.md#Advance), `src/code/commands/advance.ts:189`, Rule, `built === undefined`
@@ -256,12 +256,12 @@ Decides 60 branches of the code:
 - [Advance](commands.md#Advance), `src/code/commands/advance.ts:272`, Rule, `!sample.length`
 - [Advance](commands.md#Advance), `src/code/commands/advance.ts:276`, Rule, `ran.status === deps.exitStatus.success`
 - [Advance](commands.md#Advance), `src/code/commands/advance.ts:299`, Rule, `!deps.accept(report)`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:368`, Rule, `existsSync(join(root, file))`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:367`, Rule, `existsSync(join(root, file))`
 - [Advance](commands.md#Advance), `src/code/commands/advance.ts:376`, Rule, `!existsSync(archived)`
 - [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:429`, Rule, `!deps.reading.existsSync(deps.paths.join(at, configuration))`
 - [Ship](commands.md#Ship), `src/code/commands/ship.ts:256`, Rule, `fingerprint === undefined`
-- [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:121`, Rule, `!deps.reading.existsSync(tsconfig) || deps.reading.readFileSync(tsconfig, deps.encodings.utf8) !== configured`
-- [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:170`, Rule, `JSON.stringify(derived) !== JSON.stringify(configuration)`
+- [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:122`, Rule, `!deps.reading.existsSync(tsconfig) || deps.reading.readFileSync(tsconfig, deps.encodings.utf8) !== configured`
+- [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:171`, Rule, `JSON.stringify(derived) !== JSON.stringify(configuration)`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:318`, Rule, `!existsSync(file)`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:321`, Rule, `lock.packages`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:322`, Rule, `path.startsWith(under)`
@@ -277,7 +277,7 @@ Decides 60 branches of the code:
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:449`, Rule, `named_`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:451`, Rule, `r`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:453`, Rule, `b`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:607`, Rule, `!existsSync(file)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:608`, Rule, `!existsSync(file)`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:356`, Rule, `byPath`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:359`, Rule, `leaves`
 - [Lock](engine.md#Lock), `src/code/engine/lock.ts:52`, Rule, `!exists(root)`
@@ -302,8 +302,10 @@ Decides 60 branches of the code:
 - [Packages from the local registry](platform.md#LocalRegistry), `src/code/platform/local-registry.ts:40`, Rule, `reading.existsSync(dir)`
 - [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:52`, Rule, `record?.archive === undefined || engine.reaches === undefined`
 - [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:57`, Rule, `reading.existsSync(join(generation, file))`
-- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:62`, Rule, `engine.libraries`
-- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:65`, Rule, `made[library] === undefined`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:66`, Rule, `imports`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:66`, Rule, `as.startsWith(own)`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:67`, Rule, `engine.libraries`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:70`, Rule, `made[library] === undefined`
 - [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:80`, Rule, `lib !== undefined && locked(lib.home)`
 - [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:101`, Rule, `generationLock !== undefined && generationLock !== repositoryLock`
 
@@ -488,22 +490,22 @@ What a run found (a scenario played), kept under the fingerprint of what it ran:
 Decides 17 branches of the code:
 
 - [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), `src/doctor.ts:136`, Rule, `kept`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1310`, Rule, `driver.asked?.({ key: file, file })`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1311`, Rule, `any(asked)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1350`, Rule, `values.isObject(raw)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1351`, Rule, `values.isNumber(factor)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1356`, Rule, `catalog`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1433`, Rule, `g.from(v).in(EdgeName.verifies).where((s) => s.kind === KindName.scenario).exists() || g.from(v).in(EdgeName.accepts).exists() || g.from(v).in(EdgeName.constrains).where((c) => c.kind === KindName.requirement).exists() || (v.kind === KindName.requirement && g.from(v).out(EdgeName.constrains).exists())`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1439`, Rule, `!ownCode(n) || !runToCheck(g.view(n))`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1545`, Rule, `x.on`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1546`, Rule, `x.owner ?? ownerOf(on)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1562`, Rule, `deps.counts.isEmpty(handles)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1567`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1578`, Rule, `e.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1581`, Rule, `evaluating`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1582`, Rule, `b.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1589`, Rule, `evaluating && strategy`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1597`, Rule, `judge`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1311`, Rule, `driver.asked?.({ key: file, file })`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1312`, Rule, `any(asked)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1351`, Rule, `values.isObject(raw)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1352`, Rule, `values.isNumber(factor)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1357`, Rule, `catalog`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1434`, Rule, `g.from(v).in(EdgeName.verifies).where((s) => s.kind === KindName.scenario).exists() || g.from(v).in(EdgeName.accepts).exists() || g.from(v).in(EdgeName.constrains).where((c) => c.kind === KindName.requirement).exists() || (v.kind === KindName.requirement && g.from(v).out(EdgeName.constrains).exists())`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1440`, Rule, `!ownCode(n) || !runToCheck(g.view(n))`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1546`, Rule, `x.on`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1547`, Rule, `x.owner ?? ownerOf(on)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1563`, Rule, `deps.counts.isEmpty(handles)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1568`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1579`, Rule, `e.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1582`, Rule, `evaluating`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1583`, Rule, `b.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1590`, Rule, `evaluating && strategy`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1598`, Rule, `judge`
 
 - Owner: trame
 - Effects: keeps, read
@@ -639,7 +641,7 @@ Computations on file paths, without touching the files.
 | [Merged when it holds](../std/releases/0.53.0/docs/scenarios.md#WhenItHolds) | none | — |
 | [Without formats](../std/releases/0.53.0/docs/scenarios.md#WithoutFormats) | none | — |
 
-Decides 80 branches of the code:
+Decides 82 branches of the code:
 
 - [Advance](commands.md#Advance), `src/code/commands/advance.ts:126`, Rule, `deps.values.isText(pinned)`
 - [Advance](commands.md#Advance), `src/code/commands/advance.ts:189`, Rule, `built === undefined`
@@ -658,14 +660,14 @@ Decides 80 branches of the code:
 - [Advance](commands.md#Advance), `src/code/commands/advance.ts:272`, Rule, `!sample.length`
 - [Advance](commands.md#Advance), `src/code/commands/advance.ts:276`, Rule, `ran.status === deps.exitStatus.success`
 - [Advance](commands.md#Advance), `src/code/commands/advance.ts:299`, Rule, `!deps.accept(report)`
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:368`, Rule, `existsSync(join(root, file))`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:367`, Rule, `existsSync(join(root, file))`
 - [Advance](commands.md#Advance), `src/code/commands/advance.ts:376`, Rule, `!existsSync(archived)`
 - [Advance](commands.md#Advance), `src/code/commands/advance.ts:443`, Rule, `!deps.project.isHome(project)`
 - [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:429`, Rule, `!deps.reading.existsSync(deps.paths.join(at, configuration))`
 - [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:432`, Rule, `!read`
 - [Ship](commands.md#Ship), `src/code/commands/ship.ts:256`, Rule, `fingerprint === undefined`
-- [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:121`, Rule, `!deps.reading.existsSync(tsconfig) || deps.reading.readFileSync(tsconfig, deps.encodings.utf8) !== configured`
-- [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:170`, Rule, `JSON.stringify(derived) !== JSON.stringify(configuration)`
+- [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:122`, Rule, `!deps.reading.existsSync(tsconfig) || deps.reading.readFileSync(tsconfig, deps.encodings.utf8) !== configured`
+- [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:171`, Rule, `JSON.stringify(derived) !== JSON.stringify(configuration)`
 - [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), `src/doctor.ts:116`, Rule, `ran.status === exitStatus.success`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:318`, Rule, `!existsSync(file)`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:321`, Rule, `lock.packages`
@@ -682,7 +684,7 @@ Decides 80 branches of the code:
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:449`, Rule, `named_`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:451`, Rule, `r`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:453`, Rule, `b`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:607`, Rule, `!existsSync(file)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:608`, Rule, `!existsSync(file)`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:332`, Rule, `prefix !== undefined && inside.startsWith(prefix)`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:332`, Rule, `inside === module`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:333`, Rule, `rest !== undefined`
@@ -713,8 +715,10 @@ Decides 80 branches of the code:
 - [Files in memory, over the disk](platform.md#MemoryFiles), `src/code/platform/memory-files.ts:67`, Rule, `sequences.head(relative(dir, f).split(sep))`
 - [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:52`, Rule, `record?.archive === undefined || engine.reaches === undefined`
 - [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:57`, Rule, `reading.existsSync(join(generation, file))`
-- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:62`, Rule, `engine.libraries`
-- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:65`, Rule, `made[library] === undefined`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:66`, Rule, `imports`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:66`, Rule, `as.startsWith(own)`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:67`, Rule, `engine.libraries`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:70`, Rule, `made[library] === undefined`
 - [A measure recorded](shipping.md#MeasureRecording), `src/code/commands/measure-records.ts:48`, Rule, `reading.existsSync(file)`
 - [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:80`, Rule, `lib !== undefined && locked(lib.home)`
 - [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:101`, Rule, `generationLock !== undefined && generationLock !== repositoryLock`
@@ -756,7 +760,7 @@ The registry of nodes and kinds, and the tooling of frozen programs: what the la
 Decides 53 branches of the code:
 
 - [An amendment prepared](commands.md#Amending), `src/code/commands/amending.ts:134`, Rule, `prepared.refused !== undefined || !prepared.record || a.dryRun`
-- [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:121`, Rule, `!deps.reading.existsSync(tsconfig) || deps.reading.readFileSync(tsconfig, deps.encodings.utf8) !== configured`
+- [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:122`, Rule, `!deps.reading.existsSync(tsconfig) || deps.reading.readFileSync(tsconfig, deps.encodings.utf8) !== configured`
 - [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:371`, Rule, `v.kind === k.name`
 - [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:372`, Rule, `!k.summary || !mine.length`
 - [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:374`, Rule, `s`
@@ -768,28 +772,28 @@ Decides 53 branches of the code:
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:449`, Rule, `named_`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:451`, Rule, `r`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:453`, Rule, `b`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1053`, Rule, `!ownCode(n)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1209`, Rule, `captured === undefined || isEmpty(needed) || needed.some((name) => captured.has(name))`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1211`, Rule, `deps.analyses[description.tag]?.includes(check as BodyCheck)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1218`, Rule, `why === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1237`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1268`, Rule, `named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1310`, Rule, `driver.asked?.({ key: file, file })`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1311`, Rule, `any(asked)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1350`, Rule, `values.isObject(raw)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1351`, Rule, `values.isNumber(factor)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1356`, Rule, `catalog`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1433`, Rule, `g.from(v).in(EdgeName.verifies).where((s) => s.kind === KindName.scenario).exists() || g.from(v).in(EdgeName.accepts).exists() || g.from(v).in(EdgeName.constrains).where((c) => c.kind === KindName.requirement).exists() || (v.kind === KindName.requirement && g.from(v).out(EdgeName.constrains).exists())`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1439`, Rule, `!ownCode(n) || !runToCheck(g.view(n))`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1545`, Rule, `x.on`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1546`, Rule, `x.owner ?? ownerOf(on)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1562`, Rule, `deps.counts.isEmpty(handles)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1567`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1578`, Rule, `e.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1581`, Rule, `evaluating`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1582`, Rule, `b.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1589`, Rule, `evaluating && strategy`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1597`, Rule, `judge`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1054`, Rule, `!ownCode(n)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1210`, Rule, `captured === undefined || isEmpty(needed) || needed.some((name) => captured.has(name))`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1212`, Rule, `deps.analyses[description.tag]?.includes(check as BodyCheck)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1219`, Rule, `why === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1238`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1269`, Rule, `named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1311`, Rule, `driver.asked?.({ key: file, file })`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1312`, Rule, `any(asked)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1351`, Rule, `values.isObject(raw)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1352`, Rule, `values.isNumber(factor)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1357`, Rule, `catalog`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1434`, Rule, `g.from(v).in(EdgeName.verifies).where((s) => s.kind === KindName.scenario).exists() || g.from(v).in(EdgeName.accepts).exists() || g.from(v).in(EdgeName.constrains).where((c) => c.kind === KindName.requirement).exists() || (v.kind === KindName.requirement && g.from(v).out(EdgeName.constrains).exists())`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1440`, Rule, `!ownCode(n) || !runToCheck(g.view(n))`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1546`, Rule, `x.on`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1547`, Rule, `x.owner ?? ownerOf(on)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1563`, Rule, `deps.counts.isEmpty(handles)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1568`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1579`, Rule, `e.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1582`, Rule, `evaluating`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1583`, Rule, `b.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1590`, Rule, `evaluating && strategy`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1598`, Rule, `judge`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:218`, Rule, `known && known.kinds.length === kinds.length && known.kinds.every((k, i) => k === kinds[i])`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:255`, Rule, `r instanceof Promise`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:268`, Rule, `!same([JSON.stringify(a), JSON.stringify(b)])`
@@ -1171,8 +1175,8 @@ Reads the code of the graph and checks it.
 
 Decides 2 branches of the code:
 
-- [Static reading](engine.md#StaticAnalysis), `src/code/engine/static-analysis.ts:496`, Rule, `typeOnly || own(module)`
-- [Static reading](engine.md#StaticAnalysis), `src/code/engine/static-analysis.ts:949`, Rule, `lines.slice(titleLines).join(joint)`
+- [Static reading](engine.md#StaticAnalysis), `src/code/engine/static-analysis.ts:507`, Rule, `typeOnly || own(module)`
+- [Static reading](engine.md#StaticAnalysis), `src/code/engine/static-analysis.ts:960`, Rule, `lines.slice(titleLines).join(joint)`
 
 - Owner: trame
 - Effects: read

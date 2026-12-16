@@ -2,7 +2,7 @@
 
 *The values written in code bodies, found by the syntax reader with the queries of each language, on 16 December 2026.*
 
-> **1 literal to declare in 1 body, 0 of them already declared by a constant · 2094 declared by a catalog**
+> **0 literals to declare in 0 bodies, 0 of them already declared by a constant · 2094 declared by a catalog**
 
 A literal written in a body is an error of its node: its value belongs in the graph, with its meaning (a standard, a decision, a structure, a catalog), and the body receives it as a parameter. The text of a message catalog is what the catalog declares.
 
@@ -10,7 +10,6 @@ A literal written in a body is an error of its node: its value belongs in the gr
 
 | Category | To declare | Examples |
 |---|---|---|
-| number | 1 | `0` |
 
 ## By role
 
@@ -18,7 +17,6 @@ What each literal does, from its place in the code. The same 0 can be an index, 
 
 | Role | To declare | Most frequent values |
 |---|---|---|
-| argument | 1 | `0` |
 
 ## Repeated values
 
@@ -56,16 +54,6 @@ The text written in a message catalog is what the catalog declares: words said t
 | [Messages of the platform](messages.md#PlatformMessages) | 8 | `` `Unknown command: ${…}` `` `` `warning: a promise was rejected without being awaited (${…})` `` `` `In test, ${…} was started, and the scenario did not say what it an… `` |
 
 ## By body
-
-<details><summary>src/code/typescript/writer.ts · 1 literal</summary>
-
-Body of [TypeScript writer](typescript.md#TypeScriptWriter).
-
-| Line | Value | Role | Category | Context |
-|---|---|---|---|---|
-| 102 | `0` | argument of slice | number | `? [] : [mark + library + slash + within.slice(0, within.length - ending.length)]` |
-
-</details>
 
 ## In the language
 

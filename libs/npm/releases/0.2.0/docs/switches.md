@@ -2,13 +2,13 @@
 
 *Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 16 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **30 branches in 5 bodies; 0 strategies hidden**
+> **31 branches in 5 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
 | Rule | A decided value against what the body receives or is answered: a rule of the product | 7 |
-| Data | What the body receives, or what a port answers with it: the product's data | 15 |
+| Data | What the body receives, or what a port answers with it: the product's data | 16 |
 | Decided | A decided value alone: a flag, a threshold | 1 |
 | Answer | What a port answers alone, or a failure caught | 7 |
 | Own workings | Nothing the graph passes: the body's constants and its own values | 0 |
@@ -38,7 +38,7 @@ What the body receives, or what a port answers with it: the product's data
 | Node | Branches | Run both ways |
 |---|---|---|
 | [Published on npm](publication.md#PublishOnNpm) | 3 | 2 |
-| [npm on the machine](registry.md#NpmOnTheMachine) | 3 | 0 |
+| [npm on the machine](registry.md#NpmOnTheMachine) | 4 | 0 |
 | [Packages from npm](registry.md#NpmRegistry) | 7 | 7 |
 | [npm in memory](scenarios.md#NpmInMemory) | 2 | 0 |
 

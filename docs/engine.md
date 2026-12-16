@@ -105,7 +105,7 @@ What the TypeScript compiler reads and checks a project with, as a tsconfig.json
 
 Decides 1 branch of the code:
 
-- [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:121`, Rule, `!deps.reading.existsSync(tsconfig) || deps.reading.readFileSync(tsconfig, deps.encodings.utf8) !== configured`
+- [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:122`, Rule, `!deps.reading.existsSync(tsconfig) || deps.reading.readFileSync(tsconfig, deps.encodings.utf8) !== configured`
 
 - Decided by: trame
 - Rejected: Each project's own tsconfig.json, the engine would read a project otherwise than its editor, and a project could loosen what the engine checks; esModuleInterop, nothing the engine reads imports a module of CommonJS by default
@@ -212,10 +212,10 @@ What a view receives: the graph, plus the holes, the claims, the overlaps, the c
 
 Loads the project once (the code of each node fingerprinted), then compiles it at a date: frozen graph, claims, resolution, consolidated graph, evaluation, statuses, holes.
 
-335 branches:
+336 branches:
 
 - Rule: 39
-- Data: 229
+- Data: 230
 - Answer: 33
 - Own workings: 34
 
@@ -274,7 +274,7 @@ The scenarios run 0 of the 5 branches they measure each way.
 
 ### The fingerprint of an engine
 
-`EngineFingerprint` · `src/engine.ts:257` · status: **violated**
+`EngineFingerprint` · `src/engine.ts:257` · status: **held**
 
 Each file with its SHA-256, as a generation keeps them: what its origin says (its programs, its graph and its code), and the engine itself, as evidence names it (its graph and its code, and its libraries': its programs say the day of their graph). The advance records the second beside a generation it freezes (engine.json); the engine that runs knows its own from where its program is (its generation's record, or its repository's files for a candidate). Evidence a program of the engine records carries it: it holds while the project pins that engine.
 
@@ -508,10 +508,10 @@ Designates a place in a file as messages do ("file:line"), from what the TypeScr
 
 Where the kinds and the views of a project are, and the libraries it imports (trame.json): the language's, from the engine that reads it (since g87), and those the project names besides; whether it names the language as a package.
 
-13 branches:
+16 branches:
 
 - Rule: 9
-- Data: 4
+- Data: 7
 
 - Owner: trame
 - Parameters: `encodings` ← [Node.js character encodings](../std/releases/0.53.0/docs/system.md#NodeEncodings) · `values` ← [Types of values](../std/releases/0.53.0/docs/algebra.md#ValueTypes) · `layout` ← [Project layout](conventions.md#Layout) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `pin` ← [The engine a project runs](generations.md#EnginePin) · `prelude` ← [Prelude](architecture.md#Prelude) · `names` ← [The language's names](conventions.md#LanguageNames) · `specifiers` ← [Node.js module specifiers](../std/releases/0.53.0/docs/system.md#NodeModuleSpecifiers) · `language` ← [TypeScript](../std/releases/0.53.0/docs/languages.md#TypeScript)
@@ -607,10 +607,10 @@ The steps trame ship runs for a shipment, computed once, which the views show: e
 
 The TypeScript compiler reads the sources without running them: titles, lines, properties, references, type errors. A program read again, every file the compiler read as it was, gives the reading kept: in the process, and beside the project under its own code, for any process, build or engine that reads with the same code (since g170).
 
-243 branches:
+245 branches:
 
 - Rule: 2
-- Data: 235
+- Data: 237
 - Answer: 1
 - Own workings: 5
 

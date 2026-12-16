@@ -488,7 +488,8 @@ const body = (deps: Deps) => {
   /** The files of the kinds and views a project writes itself: inside its root (a project that takes Trame's does not). */
   function ownLanguage(root: string): string[] {
     const dirs = projectDirs(root)
-    const inside = (dir: string) => !relative(root, dir).startsWith(deps.specifiers.parent)
+    // Inside the project, and not the engine's own, installed inside it (since g172).
+    const inside = (dir: string) => !relative(root, dir).startsWith(deps.specifiers.parent) && !deps.project.ofTheEngine(root, dir)
     return [...dirs.kinds, ...dirs.views].filter(inside).flatMap((d) => [...tsFiles(d), ...bodyFiles(d)])
   }
 

@@ -1,6 +1,6 @@
 // npm's command line on the machine: what npm view gives, read as JSON (one version is given alone, several as a list;
 // a package npm does not know, nothing); a version installed in a project, an exact dev dependency of its manifest,
-// without its scripts, unless the project holds that version already (since 0.2.0); the manifest of a directory, read
+// without its scripts, unless its manifest names that version already and the project holds it (since 0.2.0); the manifest of a directory, read
 // as npm wrote it; a version published from a copy of its directory with its manifest beside it, npm writing on the
 // terminal (it may ask the person a second factor), the copy removed after.
 
@@ -29,7 +29,11 @@ const body: BodyOf<typeof NpmOnTheMachine> = ({ words, packaging, place, node, e
     },
     install: (name, version, project) => {
       const at = join(project, words.modules, name)
-      if (installed(at)?.version !== version) {
+      // Installed and named by the project's manifest at that version: nothing to do. Installed as what another package
+      // is read with (npm's peers), it is installed again, so that the manifest names it.
+      const manifest = join(project, words.manifest)
+      const named = existsSync(manifest) ? (JSON.parse(readFileSync(manifest, encodings.utf8 as BufferEncoding)) as Record<string, Record<string, string> | undefined>)[packaging.devDependencies]?.[name] : undefined
+      if (installed(at)?.version !== version || named !== version) {
         execFileSync(words.program, [words.install, words.prefix, project, packaging.saveDev, packaging.saveExact, words.scripts, [name, version].join(words.at)], { stdio: node.inherit as "inherit" })
       }
       return at

@@ -310,6 +310,10 @@
             "value": "--save-exact",
             "meaning": "At the very version installed, not a range from it"
           },
+          "devDependencies": {
+            "value": "devDependencies",
+            "meaning": "In a project's manifest: what it builds with, by name, each at its version"
+          },
           "exports": {
             "value": "exports",
             "meaning": "What the package offers by name: each subpath, opened by ./, and the file it leads to"

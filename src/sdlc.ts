@@ -38,7 +38,7 @@ import { HistoryOnGitHub, PlaceOnGitHubSettings, HistoryWhereTheRepositoryKeepsI
 import { EarlierVersions } from "#std/tooling"
 import { Layout, TrameCommands, TrameEnvironment, ProjectStart, LanguageNames } from "./conventions"
 import { TypeScript } from "#std/languages"
-import { Posix, NodeEvents, NodeEncodings } from "#std/system"
+import { Posix, NodeEvents, NodeEncodings, NodeModuleSpecifiers } from "#std/system"
 import { Texts, Sequences } from "#std/algebra"
 import { TestDay } from "./platform"
 import { Html, Css, Svg } from "#std/html"
@@ -833,7 +833,7 @@ export const GenerationsOfTheLanguage = implementation({
   implements: [FrozenVersions],
   deps: {
     project: TheProject, records: ReleaseRecords, reading: FileReading, trees: FileTrees, paths: Paths, layout: Layout, names: LanguageNames,
-    start: ProjectStart, typescript: TypeScript, encodings: NodeEncodings,
+    start: ProjectStart, specifiers: NodeModuleSpecifiers, encodings: NodeEncodings,
   },
   body: code.file("./code/sdlc/generations-on-npm.ts"),
 })

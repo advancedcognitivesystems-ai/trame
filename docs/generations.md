@@ -10,7 +10,7 @@
 
 ### Accept a candidate
 
-`AcceptCandidate` · `src/generations.ts:74` · status: **violated** · published
+`AcceptCandidate` · `src/generations.ts:74` · status: **held** · published
 
 A candidate becomes the next generation only if its second assembly builds Trame's graph as it did and reassembles itself character for character (the fixed point), the laws hold and the older generations still run (or can receive their language); and if it builds Trame's libraries, the example and Trame's graph as the generation in place, whose scenarios hold, unless the differences are declared wanted.
 
@@ -92,7 +92,7 @@ Decides 10 branches of the code:
 - [Advance](commands.md#Advance), `src/code/commands/advance.ts:224`, Rule, `!(await compare(lib.root, join(tmp, saves.reference), join(tmp, saves.candidate)))`
 - [Advance](commands.md#Advance), `src/code/commands/advance.ts:270`, Rule, `r.language === LanguageUse.shared && r.version !== inPlace`
 - [Advance](commands.md#Advance), `src/code/commands/advance.ts:299`, Rule, `!deps.accept(report)`
-- [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:170`, Rule, `JSON.stringify(derived) !== JSON.stringify(configuration)`
+- [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:171`, Rule, `JSON.stringify(derived) !== JSON.stringify(configuration)`
 - [Project](engine.md#Project), `src/code/engine/project.ts:116`, Rule, `deps.values.isText(pinned)`
 
 - Decided by: trame

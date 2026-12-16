@@ -243,7 +243,7 @@ Consequences: A record that no longer holds its seal, or holds a key its signer 
 
 ### Generations: frozen engines
 
-`GenerationLayer` · `src/principles.ts:383` · status: **violated** · published
+`GenerationLayer` · `src/principles.ts:383` · status: **held** · published
 
 generations/ holds the engines that were accepted: each one assembled by the one before from the graph of its time, with a copy of that graph, never edited. Only g0 was written by hand.
 
@@ -336,7 +336,7 @@ Consequences: A record that needs a part carries it (an overlap carries its targ
 
 ### A library is a Trame project, imported by path
 
-`LibrariesAreProjects` · `src/principles.ts:396` · status: **violated** · published
+`LibrariesAreProjects` · `src/principles.ts:396` · status: **held** · published
 
 What is generic (structures, standards, design patterns, ports of the platform) lives in libraries: Trame projects with their own graph, documents and laws, which other projects import by name and path.
 
@@ -501,7 +501,7 @@ Consequences: Two moments of the graph: the frozen one, where reading a value be
 
 ### A package is used by its name
 
-`PackagesByName` · `src/principles.ts:435` · status: **violated** · published
+`PackagesByName` · `src/principles.ts:435` · status: **held** · published
 
 Every package names what it uses, the language included: #trame/kernel and #trame/kinds/… as #std/…; where each name leads is the project's import map, and where the package comes from is a port with its strategies.
 
@@ -714,7 +714,7 @@ Consequences: A session of Claude Code merges through its proxy (AutoMergeInASes
 
 ### A version ships through the graph
 
-`ShippedThroughTheGraph` · `src/principles.ts:492` · status: **violated** · published
+`ShippedThroughTheGraph` · `src/principles.ts:492` · status: **unknown** · published
 
 What makes a version available is declared in the project's graph: the artefacts it produces and what produces them (kind artifact), the checks a scenario in memory cannot make, run by a program of the SDLC or made by hand and signed by a role (kind check), the reviews and the role that gives them (kinds review and role), and the shipment that requires them and the programs that deploy it (kind shipment). trame ship and trame evidence record what was found, attributed to a person and tied to the fingerprint of what was seen; the next build reads it.
 
@@ -758,7 +758,7 @@ Consequences: A binding chooses the realizations of one or more ports in some en
 
 ### Trame builds Trame
 
-`TrameBuildsTrame` · `src/principles.ts:295` · status: **violated** · published
+`TrameBuildsTrame` · `src/principles.ts:295` · status: **held** · published
 
 The engine is a graph like any product's, and only a frozen generation compiled from that graph assembles the next one.
 

@@ -4,7 +4,7 @@
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "68555676",
+    "fingerprint": "b725f6be",
     "scenarios": [
       "scenarios.NewestPublishedOnce",
       "scenarios.UnnamedProjectLeft"
@@ -76,14 +76,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5a773de858845303daf4681a72e4247ce84706744fcbc71adc829aee60ecdfc4"
+    "seal": "c3ce8b465947cc8468d9c68986cfaf3d9cb7f58dc87cf386ed26f29c9cfbee56"
   },
   {
     "node": "registry.NpmRegistry",
     "source": "measured",
     "at": "2026-12-16",
     "by": "claude",
-    "fingerprint": "ea22c470",
+    "fingerprint": "c09b915d",
     "scenarios": [
       "scenarios.NewestPublishedOnce",
       "scenarios.SourceAnswersForTheNames"
@@ -176,6 +176,6 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b5ebcaa83407b697a16082e1ad8af806937ae6a568860d241e916f34463c37ee"
+    "seal": "e8a35d51f22d3916cd86c835af89803e67612ead5c09b829c8f1816f3d46d6a2"
   }
 ]

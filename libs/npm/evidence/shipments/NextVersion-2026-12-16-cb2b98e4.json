@@ -8,7 +8,7 @@
     {
       "node": "sdlc.TheLibrary",
       "path": "src",
-      "fingerprint": "db52b3fb48a1ef931636383606c2a60e22d9b94800db0498f26203f1c113ebbe"
+      "fingerprint": "bb06abfb6e05a4da271f9d8544fb9fce79697ddac2978b4a7260b38b190e17dd"
     }
   ],
   "foundations": {
@@ -72,12 +72,12 @@
           "at": "2026-12-16",
           "source": "built",
           "value": 1,
-          "fingerprint": "db52b3fb48a1ef931636383606c2a60e22d9b94800db0498f26203f1c113ebbe",
-          "code": "9230b2cb",
+          "fingerprint": "bb06abfb6e05a4da271f9d8544fb9fce79697ddac2978b4a7260b38b190e17dd",
+          "code": "9efc1597",
           "by": "claude",
           "engine": "efdf3c506eb0a078",
           "signature": "attribution",
-          "seal": "7c3dbb2c2575a57f0de5dd8b43b6d7889b9fb9e23c64b0bf1f68bc71acd3d1d6"
+          "seal": "1ad1784368d358b955e71a7e7ef319de1f3b0fb21796d5e1f50e0264f7dfdef6"
         }
       ]
     }

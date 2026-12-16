@@ -181,7 +181,7 @@ What the comment before a declaration says: its first lines are the node's title
 
 Decides 1 branch of the code:
 
-- [Static reading](engine.md#StaticAnalysis), `src/code/engine/static-analysis.ts:949`, Rule, `lines.slice(titleLines).join(joint)`
+- [Static reading](engine.md#StaticAnalysis), `src/code/engine/static-analysis.ts:960`, Rule, `lines.slice(titleLines).join(joint)`
 
 - Decided by: trame
 - Used by: [Static reading](engine.md#StaticAnalysis)
@@ -224,7 +224,7 @@ How a project names the language it is written in, as a package (since g87): the
 | name | trame |
 | modules | { kernel: trame/kernel, kinds/*: kinds/* } |
 
-Decides 13 branches of the code:
+Decides 14 branches of the code:
 
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:331`, Decided, `module.endsWith(specifiers.pattern)`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:332`, Rule, `prefix !== undefined && inside.startsWith(prefix)`
@@ -239,6 +239,7 @@ Decides 13 branches of the code:
 - [tsx loader](platform.md#TsxLoader), `src/code/platform/tsx-loader.ts:22`, Rule, `rest === undefined`
 - [tsx loader](platform.md#TsxLoader), `src/code/platform/tsx-loader.ts:47`, Rule, `specifier.startsWith(prefix)`
 - [tsx loader](platform.md#TsxLoader), `src/code/platform/tsx-loader.ts:52`, Rule, `file === undefined`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:66`, Rule, `as.startsWith(own)`
 
 - Decided by: trame
 - Used by: [The manifest written](command-scenarios.md#ManifestWritten), [A project started](command-scenarios.md#ProjectStarted), [The registry filled](command-scenarios.md#RegistryFilled), [Advance](commands.md#Advance), [Start a project](commands.md#Init), [Fill the registry](commands.md#Registry), [Write the manifest](commands.md#WriteManifest), [Assembly](engine.md#Assembly), [Laws](engine.md#Laws), [Project](engine.md#Project), [tsx loader](platform.md#TsxLoader), [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage)
@@ -285,7 +286,7 @@ Where a Trame project keeps its sources, its documents, its outputs; what its fi
 | launcher | trame.sh |
 | launcherScript | trame.mjs |
 
-Decides 79 branches of the code:
+Decides 81 branches of the code:
 
 - [An amendment prepared](commands.md#Amending), `src/code/commands/amending.ts:134`, Rule, `prepared.refused !== undefined || !prepared.record || a.dryRun`
 - [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:308`, Rule, `c.measured`
@@ -307,23 +308,23 @@ Decides 79 branches of the code:
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:449`, Rule, `named_`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:451`, Rule, `r`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:453`, Rule, `b`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:607`, Rule, `!existsSync(file)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1310`, Rule, `driver.asked?.({ key: file, file })`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1311`, Rule, `any(asked)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1350`, Rule, `values.isObject(raw)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1351`, Rule, `values.isNumber(factor)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1356`, Rule, `catalog`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1433`, Rule, `g.from(v).in(EdgeName.verifies).where((s) => s.kind === KindName.scenario).exists() || g.from(v).in(EdgeName.accepts).exists() || g.from(v).in(EdgeName.constrains).where((c) => c.kind === KindName.requirement).exists() || (v.kind === KindName.requirement && g.from(v).out(EdgeName.constrains).exists())`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1439`, Rule, `!ownCode(n) || !runToCheck(g.view(n))`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1545`, Rule, `x.on`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1546`, Rule, `x.owner ?? ownerOf(on)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1562`, Rule, `deps.counts.isEmpty(handles)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1567`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1578`, Rule, `e.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1581`, Rule, `evaluating`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1582`, Rule, `b.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1589`, Rule, `evaluating && strategy`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1597`, Rule, `judge`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:608`, Rule, `!existsSync(file)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1311`, Rule, `driver.asked?.({ key: file, file })`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1312`, Rule, `any(asked)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1351`, Rule, `values.isObject(raw)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1352`, Rule, `values.isNumber(factor)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1357`, Rule, `catalog`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1434`, Rule, `g.from(v).in(EdgeName.verifies).where((s) => s.kind === KindName.scenario).exists() || g.from(v).in(EdgeName.accepts).exists() || g.from(v).in(EdgeName.constrains).where((c) => c.kind === KindName.requirement).exists() || (v.kind === KindName.requirement && g.from(v).out(EdgeName.constrains).exists())`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1440`, Rule, `!ownCode(n) || !runToCheck(g.view(n))`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1546`, Rule, `x.on`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1547`, Rule, `x.owner ?? ownerOf(on)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1563`, Rule, `deps.counts.isEmpty(handles)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1568`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1579`, Rule, `e.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1582`, Rule, `evaluating`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1583`, Rule, `b.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1590`, Rule, `evaluating && strategy`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1598`, Rule, `judge`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:356`, Rule, `byPath`
 - [Lock](engine.md#Lock), `src/code/engine/lock.ts:52`, Rule, `!exists(root)`
 - [Lock](engine.md#Lock), `src/code/engine/lock.ts:74`, Rule, `lock.published[refOf(node)] === undefined`
@@ -359,8 +360,10 @@ Decides 79 branches of the code:
 - [Runs kept on disk](platform.md#RunsOnDisk), `src/code/platform/runs-on-disk.ts:75`, Rule, `file === undefined || dir === undefined`
 - [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:52`, Rule, `record?.archive === undefined || engine.reaches === undefined`
 - [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:57`, Rule, `reading.existsSync(join(generation, file))`
-- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:62`, Rule, `engine.libraries`
-- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:65`, Rule, `made[library] === undefined`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:66`, Rule, `imports`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:66`, Rule, `as.startsWith(own)`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:67`, Rule, `engine.libraries`
+- [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:70`, Rule, `made[library] === undefined`
 - [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:80`, Rule, `lib !== undefined && locked(lib.home)`
 - [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:101`, Rule, `generationLock !== undefined && generationLock !== repositoryLock`
 - [Syntax reader](syntax.md#SyntaxReader), `src/code/syntax/reader.ts:328`, Rule, `reading.existsSync(deps.paths.join(dir, deps.layout.configuration))`
@@ -385,7 +388,7 @@ How a body names the prelude's public API (trame/kernel), the only module it may
 
 Decides 2 branches of the code:
 
-- [Static reading](engine.md#StaticAnalysis), `src/code/engine/static-analysis.ts:496`, Rule, `typeOnly || own(module)`
+- [Static reading](engine.md#StaticAnalysis), `src/code/engine/static-analysis.ts:507`, Rule, `typeOnly || own(module)`
 - [Checks of a body](syntax.md#BodyChecks), `src/code/syntax/checks.ts:48`, Rule, `i.typeOnly || isPrelude(i.module)`
 
 - Decided by: trame
@@ -421,7 +424,7 @@ What trame init writes: the module that holds the goal the project serves (its n
 
 Decides 2 branches of the code:
 
-- [Advance](commands.md#Advance), `src/code/commands/advance.ts:368`, Rule, `existsSync(join(root, file))`
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:367`, Rule, `existsSync(join(root, file))`
 - [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), `src/code/sdlc/generations-on-npm.ts:57`, Rule, `reading.existsSync(join(generation, file))`
 
 - Decided by: trame

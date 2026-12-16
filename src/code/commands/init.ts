@@ -214,7 +214,7 @@ const body = (deps: Deps): Handler => async (req) => {
     repairsFailed = refused !== undefined || deps.counts.any(failed)
   }
   deps.terminal.write(!configured
-    ? messages.initWritten(title, relative(o.root, deps.prelude.engine))
+    ? messages.initWritten(title, relative(o.root, engine))
     : deps.counts.any(wrote) ? messages.initRepaired(title, found, wrote) : messages.initNothingLacked(title, found))
   // Then the manifest, by an engine that reads the configuration just written.
   const status = await new Promise<number>((done) => {

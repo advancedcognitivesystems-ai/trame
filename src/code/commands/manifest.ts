@@ -110,7 +110,8 @@ const body = (deps: Deps): Handler => async (req) => {
     const r = asSpecifier(relative(o.root, path))
     return r.startsWith(specifiers.parent) ? r : specifiers.current + r
   }
-  const within = (path: string) => !relative(o.root, path).startsWith(specifiers.parent)
+  // Within the project, and not the engine's own, installed inside it (since g172).
+  const within = (path: string) => !relative(o.root, path).startsWith(specifiers.parent) && !deps.project.ofTheEngine(o.root, path)
   const leads = deps.project.typeScriptPaths(o.root, dirs)
   const carried = [...dirs.kinds, ...dirs.views, ...(deps.project.isHome(o.root) ? [deps.paths.dirname(deps.prelude.path)] : [])].filter(within).map((d) => asSpecifier(relative(o.root, d)))
   const configured = JSON.stringify({

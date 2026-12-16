@@ -160,6 +160,7 @@ export const NpmPackaging = standard({
   constants: {
     saveDev: { value: "--save-dev", meaning: "Written in the manifest's devDependencies: what the project builds with, not what its product runs with" },
     saveExact: { value: "--save-exact", meaning: "At the very version installed, not a range from it" },
+    devDependencies: { value: "devDependencies", meaning: "In a project's manifest: what it builds with, by name, each at its version" },
     exports: { value: "exports", meaning: "What the package offers by name: each subpath, opened by ./, and the file it leads to" },
     bin: { value: "bin", meaning: "The programs the package gives a command to run: each name and its file" },
   },
@@ -226,8 +227,8 @@ export const NpmRegistry = implementation({
 /**
  * npm on the machine
  * npm's command line, run by Node: what npm view gives read as JSON (nothing, for a package npm does not know); a
- * version installed once in the project, an exact dev dependency, without its scripts; the manifest of a directory read
- * as npm wrote it; a version published from a copy of its directory with its manifest, the copy removed after, npm
+ * version installed in the project, an exact dev dependency, without its scripts, unless its manifest names that version
+ * already and the project holds it; the manifest of a directory read as npm wrote it; a version published from a copy of its directory with its manifest, the copy removed after, npm
  * writing on the terminal (it may ask the person a second factor).
  */
 export const NpmOnTheMachine = implementation({

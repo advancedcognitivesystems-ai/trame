@@ -40,7 +40,7 @@ export const R0_2_0 = release({
   version: "0.2.0",
   date: "2026-12-16",
   what: "Trame's names on npm, published with the library; versions installed as exact dev dependencies; manifests Node resolves by name; which versions a project froze and what each publishes, a strategy",
-  fingerprint: "236e59773f9173e6",
+  fingerprint: "d8debc1d902a9ea1",
   language: "shared",
   serves: [ReachedFromNpm],
 })

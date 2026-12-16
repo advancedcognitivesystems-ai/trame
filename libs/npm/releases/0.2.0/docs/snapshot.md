@@ -146,7 +146,7 @@ Standard · `NpmPackaging`
 - Maintained by: trame
 - Source: npm documentation: npm install (--save-dev, --save-exact); package.json (bin, devDependencies); Node.js documentation, Packages: "exports", "imports", subpath patterns
 - Address: https://nodejs.org/api/packages.html#subpath-patterns
-- Constants: { saveDev: { value: --save-dev, meaning: Written in the manifest's devDependencies: what the project builds with, not what its product runs with }, saveExact: { value: --save-exact, meaning: At the very version installed, not a range from it }, exports: { value: exports, meaning: What the package offers by name: each subpath, opened by ./, and the file it leads to }, bin: { value: bin, meaning: The programs the package gives a command to run: each name and its file } }
+- Constants: { saveDev: { value: --save-dev, meaning: Written in the manifest's devDependencies: what the project builds with, not what its product runs with }, saveExact: { value: --save-exact, meaning: At the very version installed, not a range from it }, devDependencies: { value: devDependencies, meaning: In a project's manifest: what it builds with, by name, each at its version }, exports: { value: exports, meaning: What the package offers by name: each subpath, opened by ./, and the file it leads to }, bin: { value: bin, meaning: The programs the package gives a command to run: each name and its file } }
 - Serves: Reached from npm
 
 ### npm's command line and manifest

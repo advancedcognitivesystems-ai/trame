@@ -512,7 +512,7 @@ Scenario · `AdoptionRecorded` · **held**
 
 ### An advance, in memory
 
-Scenario · `AdvanceInMemory` · **violated**
+Scenario · `AdvanceInMemory` · **held**
 
 - Owner: trame
 - Parameters: { advance: commands.Advance, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, terminalLog: architecture.TerminalLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, reading: architecture.FileReading, writing: architecture.FileWriting, encodings: std/system.NodeEncodings, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, advancing: messages.AdvanceMessages, data: command-scenarios.AdvanceSamples, texts: std/algebra.Texts, counts: std/algebra.Counts, sequences: std/algebra.Sequences, values: std/algebra.ValueTypes, messages: messages.ScenarioMessages }
@@ -1000,7 +1000,7 @@ Function · `Taking` · **held**
 
 ### Advance
 
-Entry point · `Advance` · **violated**
+Entry point · `Advance` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: promote }
@@ -1616,7 +1616,7 @@ Function · `DateBundle` · **held**
 
 ### The fingerprint of an engine
 
-Function · `EngineFingerprint` · **violated**
+Function · `EngineFingerprint` · **held**
 
 - Owner: trame
 - Parameters: { layout: conventions.Layout, advancement: generations.Advancement, language: std/languages.TypeScript, project: engine.Project, reading: architecture.FileReading, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, fingerprint: engine.Fingerprint, json: std/text.JsonFormatting, sequences: std/algebra.Sequences, texts: std/algebra.Texts, values: std/algebra.ValueTypes }
@@ -1799,7 +1799,7 @@ Function · `Wiring` · **held**
 
 ### Accept a candidate
 
-Requirement · `AcceptCandidate` · **violated**
+Requirement · `AcceptCandidate` · **held**
 
 - Owner: trame
 - Refines: A specification that runs
@@ -3209,7 +3209,7 @@ Architecture decision · `EvidenceSealed` · **unknown**
 
 ### Generations: frozen engines
 
-Architecture decision · `GenerationLayer` · **violated**
+Architecture decision · `GenerationLayer` · **held**
 
 - Decided by: trame
 - Context: A described engine needs an engine to build it; the one that builds it must not change while it does.
@@ -3262,7 +3262,7 @@ Architecture decision · `KeysOfParts` · **held**
 
 ### A library is a Trame project, imported by path
 
-Architecture decision · `LibrariesAreProjects` · **violated**
+Architecture decision · `LibrariesAreProjects` · **held**
 
 - Decided by: trame
 - Context: Trame's graph held generic nodes every product needs (the structures bodies share, published standards, design patterns); the example copied some of them, and the next product would have copied them again: copies drift, and their issues are counted twice.
@@ -3349,7 +3349,7 @@ Architecture decision · `OneWayToRead` · **held**
 
 ### A package is used by its name
 
-Architecture decision · `PackagesByName` · **violated**
+Architecture decision · `PackagesByName` · **held**
 
 - Decided by: trame
 - Context: Projects lived inside Trame's repository and reached its language by relative paths (../../kinds, ../../../trame/kernel): none could move out, a release had to write its imports again, and nothing in a project said which generation's language it was written in.
@@ -3459,7 +3459,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **violated**
+Architecture decision · `ShippedThroughTheGraph` · **unknown**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -3481,7 +3481,7 @@ Architecture decision · `TechnologyInOneNode` · **unknown**
 
 ### Trame builds Trame
 
-Architecture decision · `TrameBuildsTrame` · **violated**
+Architecture decision · `TrameBuildsTrame` · **held**
 
 - Decided by: trame
 - Context: An engine that describes products must show that its description is enough to build a product, starting with itself.
@@ -6622,7 +6622,7 @@ Message catalog · `SdlcWords`
 Implementation · `GenerationsOfTheLanguage` · **unknown**
 
 - Owner: trame
-- Parameters: { project: std/engine.TheProject, records: generations.ReleaseRecords, reading: architecture.FileReading, trees: architecture.FileTrees, paths: architecture.Paths, layout: conventions.Layout, names: conventions.LanguageNames, start: conventions.ProjectStart, typescript: std/languages.TypeScript, encodings: std/system.NodeEncodings }
+- Parameters: { project: std/engine.TheProject, records: generations.ReleaseRecords, reading: architecture.FileReading, trees: architecture.FileTrees, paths: architecture.Paths, layout: conventions.Layout, names: conventions.LanguageNames, start: conventions.ProjectStart, specifiers: std/system.NodeModuleSpecifiers, encodings: std/system.NodeEncodings }
 - Depends on: Records of the releases, File reading, File trees, Paths, Project layout, The language's names, How a project starts
 
 ### GitHub merges once it holds, asked in a session
@@ -6936,7 +6936,7 @@ Check · `RepositoryRead` · **unknown**
 
 ### Into the main branch
 
-Shipment · `IntoMain` · **violated**
+Shipment · `IntoMain` · **unknown**
 
 - Owner: trame
 - Target: main
@@ -6947,7 +6947,7 @@ Shipment · `IntoMain` · **violated**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **violated**
+Shipment · `NextGeneration` · **unknown**
 
 - Owner: trame
 - Target: generation

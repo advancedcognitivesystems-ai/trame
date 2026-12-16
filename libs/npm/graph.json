@@ -254,7 +254,7 @@
       "id": "registry.InTheProjectsModules",
       "kind": "adr",
       "title": "In the project's modules",
-      "source": "src/registry.ts:261",
+      "source": "src/registry.ts:262",
       "fields": {
         "owner": "trame",
         "context": "A project outside the repository runs the engine its graph pins, and npx runs the one its manifest names: placed apart from the project's modules, the engine would be installed twice, and npm could not check a library's peers against the language the project pins.",
@@ -285,7 +285,7 @@
       "id": "registry.NpmAnOrigin",
       "kind": "adr",
       "title": "npm, a source among the others",
-      "source": "src/registry.ts:245",
+      "source": "src/registry.ts:246",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -341,7 +341,7 @@
       "id": "registry.NpmOnTheMachine",
       "kind": "implementation",
       "title": "npm on the machine",
-      "source": "src/registry.ts:233",
+      "source": "src/registry.ts:234",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -377,6 +377,10 @@
             "value": "--save-exact",
             "meaning": "At the very version installed, not a range from it"
           },
+          "devDependencies": {
+            "value": "devDependencies",
+            "meaning": "In a project's manifest: what it builds with, by name, each at its version"
+          },
           "exports": {
             "value": "exports",
             "meaning": "What the package offers by name: each subpath, opened by ./, and the file it leads to"
@@ -393,7 +397,7 @@
       "id": "registry.NpmPlace",
       "kind": "decision",
       "title": "Where npm's versions go",
-      "source": "src/registry.ts:174",
+      "source": "src/registry.ts:175",
       "fields": {
         "owner": "trame",
         "value": {
@@ -415,7 +419,7 @@
       "id": "registry.NpmPlacement",
       "kind": "decision",
       "title": "Where npm's versions go, now",
-      "source": "src/registry.ts:190",
+      "source": "src/registry.ts:191",
       "fields": {
         "owner": "trame",
         "value": {
@@ -440,7 +444,7 @@
       "id": "registry.NpmPlaceRepealed",
       "kind": "repeal",
       "title": "Installed in the project's modules",
-      "source": "src/registry.ts:203",
+      "source": "src/registry.ts:204",
       "fields": {
         "owner": "trame",
         "why": "Saved as exact dev dependencies, the versions npm installs in a project stay there: the reason it rejected the project's node_modules no longer holds, and a project then pinned the engine twice (NpmPlacement)"
@@ -452,7 +456,7 @@
       "id": "registry.NpmRegistry",
       "kind": "implementation",
       "title": "Packages from npm",
-      "source": "src/registry.ts:216",
+      "source": "src/registry.ts:217",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1400,7 +1404,7 @@
       },
       "result": {
         "path": "src",
-        "code": "9230b2cb"
+        "code": "9efc1597"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

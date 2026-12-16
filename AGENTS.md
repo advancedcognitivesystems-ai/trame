@@ -42,7 +42,8 @@ Never edit `docs/`, `graph.json`, `snapshot.json`, `generations/` or `src/releas
 
 ## 2. Commands
 
-Run from the project's directory, through the pinned generation:
+Run from the project's directory, through the pinned generation (`trame.sh` runs `trame.mjs`, the launcher, since g172; outside
+the repository, `npx trame` runs the same launcher, installed from npm):
 
 ```
 ./trame.sh build                       # compile, check, write docs/ (the summary lists the open issues; libs/commands', in every project since g140)
@@ -68,7 +69,8 @@ Run from the project's directory, through the pinned generation:
 ./trame.sh upgrade [package…]          # each package of Trame the project references to the newest version its origin holds, then the manifest (g100)
 ../trame.sh init "Title" --by <owner>  # in an empty directory: starts a project (trame.json, src/product.ts, the guide, the skill, package.json); in a project, repairs what it lacks, never over a file (g120); in both, what it takes from the libraries (src/taken.ts, g139)
 ./trame.sh release <version> "what" --by <name>   # in a library: ships its version, then freezes it, with its documents (g101)
-./trame.sh npm-publish [--first]       # libs/npm's, in each library: the newest version it froze, on npm unless npm holds it; --first, a person's, from a machine
+./trame.sh npm-publish [--first]       # libs/npm's, in each library and in Trame: the newest version (or generation) it froze, on npm unless npm holds it; --first, a person's, from a machine
+npx @acs/trame init "Title" --by <owner>   # outside the repository: starts a project from npm (g172); then npx trame <command>
 ./trame.sh publish [--migrate "why"]   # freezes, part by part, what people decided in trame.lock (--migrate: a form changed, never a value; g108)
 ./trame.sh deliver [delivery]          # writes the deliveries: a page a browser opens as it is
 ./trame.sh ship <shipment> --by <name> [--dry-run] [--promote "what"]   # builds, checks, refuses or deploys (section 4b)
@@ -579,7 +581,7 @@ advance moves with the pin; `#std/*` to the library or its frozen version) and `
 that leaves its package refuses the build and says the name to write. Trame's repository is the language's home: its
 own files reach `kinds/` and `trame/` where they are. Where a package comes from is std's port `PackageSources`, each
 origin an add-on of std's extension point `OriginSources` (std 0.50.0): a local path (`LocalPaths`), the registry of
-the machine (`LocalRegistry`), npm's next ("Trame in public"). `./trame.sh init "Title" --by <owner>`, run in an empty directory,
+the machine (`LocalRegistry`), npm's (libs/npm's `NpmRegistry`, since g172). `./trame.sh init "Title" --by <owner>`, run in an empty directory,
 starts a project: its `trame.json` (the generation that runs, the libraries the language's home uses), a first module
 with its goal, this guide and the skill, then its manifest. Since g91 a project's graph references the packages of Trame it uses, each a `package` node that says how it joins
 the graph (`joins`: the language, a library), where it comes from (`from`: a word of std's `PackageOrigins`, by its
@@ -597,7 +599,8 @@ versions frozen beside the one a path reaches, those in the registry): a referen
 registry of this machine (`~/.trame/registry/<name>/<version>`, the decision `LocalRegistryPlace`): by `trame release`
 in a library (run on a version already frozen, it publishes it), and by the promotion of a generation, with its
 language copied for real, so a project that runs it from there keeps the language it was frozen with. `trame.sh`
-installs a published engine's packages the first time it runs it. `libs/geometry` runs entirely from the registry
+runs `trame.mjs` beside it (since g172: the launcher in JavaScript, which each generation is frozen with and a generation
+installed from npm gives as its command), which installs a published engine's packages the first time it runs it. `libs/geometry` runs entirely from the registry
 (g102, std 0.16.0 since 4 November). The example and std keep a written pin, which an advance moves.
 
 A library is a Trame project another project imports (ADR "A library is a Trame project, imported by path"). The
@@ -620,21 +623,34 @@ where a reference moved, its documents built (the example at `TestDay`); it stop
 to the library's, its issues are counted apart (the index, the build summary) and its lock leaves them out. A library
 builds its own documents (`cd std && ../trame.sh build`).
 
-**Trame in public: npm** (libs/npm 0.1, std 0.52.0, ci 0.16.0, team 0.3.0). Each library's newest version is published
-on npm under the company's names (team's catalog `OurNamesOnNpm`: `@acs/trame` for the language, `@acs/trame-<name>`
-for each library, a generation numbered `0.<n>.0`; libs/team, the people, is named nowhere and stays the company's). The
-source of the origin `npm` is libs/npm's `NpmRegistry`, an add-on of std's `OriginSources` over npm's command line
-(`NpmCli`, `NpmOnTheMachine`); its manifest is written from the graph: the version's sources (`src`, never its
-documents), the packages of Trame it is read with (`peerDependencies`, each from the least version its graph names, only
-those the company names on npm) and those its code runs with. Each library takes libs/npm's `PublishedFromAMachine` with
-a function answering `NpmNames` from team's catalog (`NamesOnNpmHere`), and ships `OnNpm` from its workflow
-`<name>-npm.yml` at each push on main, on Node 24, by npm's trusted publishing (ci's `packages: true`: the workflow's
-identity proves who publishes). npm attaches a publisher of trust only to a package it holds: a person publishes each
-package's first version from a machine with their login (`./trame.sh npm-publish --first`, in the library), then
-attaches the workflow (`npm trust github @acs/trame-<name> --file <name>-npm.yml --allow-publish`, with a second factor);
-until then the workflow says so and publishes nothing. Never run `npm-publish` for someone: it publishes in the name of
-whoever is logged in to npm. geometry waits for the next generation: run from the registry of the machine, its
-language lacks what libs/npm reads (`ProjectLayout.releases`).
+**Trame in public: npm** (libs/npm 0.2.0, std 0.53.0, ci 0.16.0, team 0.4.0, g172). Each library's newest version and
+Trame's newest generation are published on npm under the names of libs/npm's catalog `TrameOnNpm` (`@acs/trame` for the
+language, a generation numbered `0.<n>.0`; `@acs/trame-<name>` for each library): published with libs/npm, so that an
+engine installed from npm reads it; libs/team, the people, is named nowhere and stays the company's (its catalog of
+names is repealed). The source of the origin `npm` is libs/npm's `NpmRegistry`, an add-on of std's `OriginSources` over
+npm's command line (`NpmCli`, `NpmOnTheMachine`), which the engine takes too (g172, Trame's ADR `ProjectsFromNpm`): a
+version is installed in the project's `node_modules`, an exact dev dependency (`InTheProjectsModules`), the language
+first; a manifest says how Node.js resolves the names a package's files import (`imports`: its own, and each package of
+Trame it reads, by its name on npm; `exports`: what it offers by name), the packages of Trame it is read with
+(`peerDependencies`, from the least version its graph names) and those it runs with. Which versions a project froze and
+what each publishes is a strategy of libs/npm's port `FrozenVersions`: `ReleasesOfALibrary` (a library's releases, its
+sources), which each library takes with the command in libs/npm's `PublishedFromAMachine` (adopting
+`PublishedUnderTrameNames`), and Trame's `GenerationsOfTheLanguage`: a generation's program, the engine's sources it
+reaches (its `engine.json` records them since g172, `reaches`, never Trame's making nor its people), the language
+archived with it, its launcher `trame.mjs` as the package's command (`npx trame`) and the guides, its libraries as
+dependencies at their very versions (Trame's ADR `TheEngineOnNpm`). Since g172 a program names a library's modules by
+the library's name (`#std/tooling`), so the engine reaches its libraries through its manifest wherever they lie; the
+engine's own files keep the libraries it was made with, even installed inside the project it reads. Each library ships
+`OnNpm` from its workflow `<name>-npm.yml`, Trame from `trame-npm.yml`, at each push on main, on Node 24, by npm's
+trusted publishing (ci's `packages: true`: the workflow's identity proves who publishes). npm attaches a publisher of
+trust only to a package it holds: a person publishes each package's first version from a machine with their login
+(`./trame.sh npm-publish --first`, in the library, or in Trame for the language), then attaches the workflow (`npm trust
+github @acs/trame-<name> --file <name>-npm.yml --allow-publish`, with a second factor); until then the workflow says so
+and publishes nothing. Never run `npm-publish` for someone: it publishes in the name of whoever is logged in to npm.
+Outside the repository, `npx @acs/trame init "Title" --by <owner>` in an empty directory starts a project from npm (init
+asks the origins which one placed the engine that runs, std's `holds`, and references the language and the libraries
+the engine was made with from there, those the origin holds, placed before the manifest), then `npx trame build`.
+geometry, run from the registry of a machine, has no runner on GitHub: it publishes from a machine only.
 
 Before writing a structure, a standard or a pattern, look in `std/` (its `README.md` lists its modules): a generic
 node goes there, with `serves` naming the library's goal; what only one product needs stays in that product.

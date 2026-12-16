@@ -20,6 +20,7 @@ Source: npm documentation: npm install (--save-dev, --save-exact); package.json 
 |---|---|---|
 | `saveDev` | `--save-dev` | Written in the manifest's devDependencies: what the project builds with, not what its product runs with |
 | `saveExact` | `--save-exact` | At the very version installed, not a range from it |
+| `devDependencies` | `devDependencies` | In a project's manifest: what it builds with, by name, each at its version |
 | `exports` | `exports` | What the package offers by name: each subpath, opened by ./, and the file it leads to |
 | `bin` | `bin` | The programs the package gives a command to run: each name and its file |
 
@@ -74,7 +75,7 @@ Source: npm documentation: npm view, npm install (--prefix, --no-save, --legacy-
 
 ### Where npm's versions go (repealed)
 
-`NpmPlace` · `src/registry.ts:174` · published
+`NpmPlace` · `src/registry.ts:175` · published
 
 A version installed lies under the project's directory of links, as the other origins place theirs, one directory per package and version; a version published leaves from a directory made for it and removed after. What a package holds is its sources: its documents name who decides, and the repository's site serves them.
 
@@ -89,7 +90,7 @@ A version installed lies under the project's directory of links, as the other or
 
 ### Where npm's versions go, now
 
-`NpmPlacement` · `src/registry.ts:190` · published
+`NpmPlacement` · `src/registry.ts:191` · published
 
 A version installed is an exact dev dependency of the project, in its node_modules: npm keeps it as the manifest says, checks it against the language the project pins (its peers), and gives the engine's launcher its command (npx trame). A version published leaves from a directory made for it and removed after; a library holds its sources and offers each of its modules by its path under them.
 
@@ -128,7 +129,7 @@ The language and each library of Trame are published under the company's scope; 
 
 ### In the project's modules
 
-`InTheProjectsModules` · `src/registry.ts:261` · published
+`InTheProjectsModules` · `src/registry.ts:262` · published
 
 The versions npm installs in a project are its exact dev dependencies, in its node_modules (libs/npm 0.2.0).
 
@@ -149,7 +150,7 @@ Consequences: npm's source installs each version in the project's node_modules a
 
 ### npm, a source among the others
 
-`NpmAnOrigin` · `src/registry.ts:245` · status: **held** · published
+`NpmAnOrigin` · `src/registry.ts:246` · status: **held** · published
 
 A package of Trame reached from npm is one more origin of std's PackageSources: its source answers OriginSources as the path and the registry of the machine do, and asks npm through a port of its own.
 
@@ -172,7 +173,7 @@ Consequences: The source of the origin npm is an add-on of std's OriginSources (
 
 ### Installed in the project's modules
 
-`NpmPlaceRepealed` · `src/registry.ts:203` · published
+`NpmPlaceRepealed` · `src/registry.ts:204` · published
 
 The versions from npm move into the project's node_modules, as its dev dependencies (libs/npm 0.2.0).
 
@@ -287,13 +288,13 @@ The names of the packages of Trame on npm, as the library's catalog says: what a
 
 ### npm on the machine
 
-`NpmOnTheMachine` · `src/registry.ts:233`
+`NpmOnTheMachine` · `src/registry.ts:234`
 
-npm's command line, run by Node: what npm view gives read as JSON (nothing, for a package npm does not know); a version installed once in the project, an exact dev dependency, without its scripts; the manifest of a directory read as npm wrote it; a version published from a copy of its directory with its manifest, the copy removed after, npm writing on the terminal (it may ask the person a second factor).
+npm's command line, run by Node: what npm view gives read as JSON (nothing, for a package npm does not know); a version installed in the project, an exact dev dependency, without its scripts, unless its manifest names that version already and the project holds it; the manifest of a directory read as npm wrote it; a version published from a copy of its directory with its manifest, the copy removed after, npm writing on the terminal (it may ask the person a second factor).
 
-4 branches:
+5 branches:
 
-- Data: 3
+- Data: 4
 - Answer: 1
 
 - Owner: trame
@@ -307,7 +308,7 @@ npm's command line, run by Node: what npm view gives read as JSON (nothing, for 
 
 ### Packages from npm
 
-`NpmRegistry` · `src/registry.ts:216` · status: **held**
+`NpmRegistry` · `src/registry.ts:217` · status: **held**
 
 The source of the origin npm: the versions npm's registry holds of a package the library's names give, a version installed in the project's modules as an exact dev dependency, a version published with a manifest written from its graph: its name on npm, what it carries and offers by name, how its files' names resolve, the packages it is read with from the least version its graph names, those it runs with at theirs; and which package a directory npm placed is. The language's versions are its generations, numbered on npm as the names say.
 
