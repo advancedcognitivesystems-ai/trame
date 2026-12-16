@@ -109,3 +109,16 @@ export const R0_6_2 = release({
   language: "shared",
   serves: [EffectsSaidOnce, EvidenceHolds, JudgedAsAProjectWants, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.7.0
+ */
+export const R0_7_0 = release({
+  owner: "trame",
+  version: "0.7.0",
+  date: "2026-12-16",
+  what: "The decision that an entry point says who may call it, stated beside the family Identified that proves it",
+  fingerprint: "39d17777ff30a89d",
+  language: "shared",
+  serves: [EffectsSaidOnce, EvidenceHolds, JudgedAsAProjectWants, SharedRules, VersionsThatHold],
+})

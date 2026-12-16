@@ -1,6 +1,6 @@
 # Switches
 
-*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 12 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
+*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 16 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
 > **30 branches in 12 bodies; 0 strategies hidden**
 
@@ -21,13 +21,13 @@ What the body receives, or what a port answers with it: the product's data
 
 | Node | Branches | Run both ways |
 |---|---|---|
-| [The artefacts a shipment ships are checked](obligations.md#Checked) | 1 | 1 |
-| [Who calls a shipment's programs is identified](obligations.md#Identified) | 3 | 3 |
-| [Whether a project publishes a part](obligations.md#PartPublished) | 2 | 2 |
-| [What people decided is published](obligations.md#Published) | 2 | 2 |
-| [The project's rules hold](obligations.md#Ruled) | 1 | 1 |
-| [The product a shipment serves holds](obligations.md#Served) | 2 | 2 |
-| [The code a shipment ships is verified](obligations.md#Verified) | 1 | 1 |
+| [The artefacts a shipment ships are checked](obligations.md#Checked) | 1 | 0 |
+| [Who calls a shipment's programs is identified](obligations.md#Identified) | 3 | 0 |
+| [Whether a project publishes a part](obligations.md#PartPublished) | 2 | 0 |
+| [What people decided is published](obligations.md#Published) | 2 | 0 |
+| [The project's rules hold](obligations.md#Ruled) | 1 | 0 |
+| [The product a shipment serves holds](obligations.md#Served) | 2 | 0 |
+| [The code a shipment ships is verified](obligations.md#Verified) | 1 | 0 |
 | [As many links as asked](rules.md#Linked) | 6 | 6 |
 | [A node never reaches what it must not](rules.md#NeverReaches) | 2 | 2 |
 | [A node reaches what it must](rules.md#Reaches) | 1 | 1 |

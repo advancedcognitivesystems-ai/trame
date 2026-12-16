@@ -17,8 +17,8 @@
       "version": "0.9.0"
     },
     "judgment": {
-      "at": "libs/judgment/releases/0.6.2",
-      "version": "0.6.2"
+      "at": "libs/judgment/releases/0.7.0",
+      "version": "0.7.0"
     },
     "machine": {
       "at": "libs/machine/releases/0.1.1",
@@ -33,8 +33,8 @@
       "version": "0.2.0"
     },
     "std": {
-      "at": "std/releases/0.48.0",
-      "version": "0.48.0"
+      "at": "std/releases/0.49.0",
+      "version": "0.49.0"
     }
   },
   "engine": "generations/g170"

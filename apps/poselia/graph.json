@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12",
+  "generated": "2026-12-16",
   "nodes": [
     {
       "id": "app.BrowserScreen",
@@ -679,9 +679,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: at (src/body.ts:404, never the way at line 404)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "body.KeyOfCriteria",
@@ -4555,10 +4553,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "geometry",
-        "version": "0.2.1",
+        "version": "0.3.0",
         "joins": "library",
         "from": "path",
-        "at": "../../libs/geometry/releases/0.2.1"
+        "at": "../../libs/geometry/releases/0.3.0"
       },
       "diagnostics": []
     },
@@ -4570,10 +4568,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
         "from": "path",
-        "at": "../../libs/judgment/releases/0.6.2"
+        "at": "../../libs/judgment/releases/0.7.0"
       },
       "diagnostics": []
     },
@@ -4630,10 +4628,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.48.0",
+        "version": "0.49.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.48.0"
+        "at": "../../std/releases/0.49.0"
       },
       "diagnostics": []
     },
@@ -4748,9 +4746,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: order.at(k) (src/practice.ts:141, never the way at line 141)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "practice.HoldPhasesCriteria",
@@ -7026,7 +7022,7 @@
       },
       "result": {
         "path": "dist/poselia.html",
-        "code": "80ad3037"
+        "code": "ec453878"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -8430,7 +8426,7 @@
       },
       "result": {
         "path": "src",
-        "code": "163c24d6"
+        "code": "c97574c9"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -8924,7 +8920,9 @@
         }
       },
       "active": true,
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Awaits the approval of trame, who answers for “The axes”"
+      ]
     },
     {
       "id": "stage.BrowserStage",
@@ -14239,5 +14237,11 @@
     }
   ],
   "resolutions": [],
-  "diagnostics": []
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "where": "evidence",
+      "what": "37 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
+    }
+  ]
 }

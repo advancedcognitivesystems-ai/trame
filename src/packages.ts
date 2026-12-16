@@ -159,7 +159,7 @@ export const VersionOrder = fn({
  * repository, at the version it froze.
  */
 export const StandardLibrary = pkg({
-  owner: "trame", packageName: "std", version: "0.48.0", joins: "library", from: "path", at: "std/releases/0.48.0", serves: [SingleSource],
+  owner: "trame", packageName: "std", version: "0.49.0", joins: "library", from: "path", at: "std/releases/0.49.0", serves: [SingleSource],
 })
 
 /**
@@ -235,7 +235,7 @@ export const DocumentRenderers = pkg({
  * the version Trame uses, by its path in the repository.
  */
 export const Judgment = pkg({
-  owner: "trame", packageName: "judgment", version: "0.6.2", joins: "library", from: "path", at: "libs/judgment/releases/0.6.2",
+  owner: "trame", packageName: "judgment", version: "0.7.0", joins: "library", from: "path", at: "libs/judgment/releases/0.7.0",
   serves: [SingleSource],
 })
 

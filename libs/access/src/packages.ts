@@ -17,7 +17,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "17
  * The standard library: the caller of a request and its scope (std 0.42.0's access), HTTP's statuses and headers, the
  * clock, the measures, the patterns.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.48.0", joins: "library", from: "path", at: "../../std/releases/0.48.0", serves: [CallersKnown] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.49.0", joins: "library", from: "path", at: "../../std/releases/0.49.0", serves: [CallersKnown] })
 
 /**
  * The library of data
@@ -49,4 +49,4 @@ export const People = pkg({
  * The judgment
  * The families of obligations the project's versions are judged by, its rules and its ways of judging.
  */
-export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.6.2", joins: "library", from: "path", at: "../judgment/releases/0.6.2", serves: [CallersKnown] })
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.7.0", joins: "library", from: "path", at: "../judgment/releases/0.7.0", serves: [CallersKnown] })

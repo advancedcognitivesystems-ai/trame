@@ -37,6 +37,12 @@
     "obligations.Safe": {
       "statement": "f3b25b11"
     },
+    "obligations.SaysItsAudience": {
+      "statement": "47be1d4a",
+      "context": "b29027fc",
+      "consequences": "ec0d24bc",
+      "rejected": "bab0438b"
+    },
     "obligations.Served": {
       "statement": "fb4c1862"
     },

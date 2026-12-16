@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12",
+  "generated": "2026-12-16",
   "nodes": [
     {
       "id": "keys.KeyedProject",
@@ -234,10 +234,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
         "from": "path",
-        "at": "../judgment/releases/0.6.2"
+        "at": "../judgment/releases/0.7.0"
       },
       "diagnostics": []
     },
@@ -278,9 +278,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.48.0",
+        "version": "0.49.0",
         "joins": "library",
-        "at": "../../std/releases/0.48.0"
+        "at": "../../std/releases/0.49.0"
       },
       "diagnostics": []
     },
@@ -1100,7 +1100,7 @@
       },
       "result": {
         "path": "src",
-        "code": "33a7b154"
+        "code": "288f0123"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

@@ -11,7 +11,7 @@
     },
     "judgment": {
       "at": ".trame/judgment",
-      "version": "0.6.2"
+      "version": "0.7.0"
     },
     "team": {
       "at": ".trame/team",
@@ -19,7 +19,7 @@
     },
     "std": {
       "at": ".trame/std",
-      "version": "0.48.0"
+      "version": "0.49.0"
     }
   },
   "engine": ".trame/trame"

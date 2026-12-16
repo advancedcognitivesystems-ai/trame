@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 12 December 2026, and what they own.*
+*What each person must decide, settle or watch on 16 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 4 | 90 |
+| trame | 0 | 0 | 4 | 92 |
 
 <a id="trame"></a>
 
@@ -48,6 +48,7 @@
 | [Criteria of the rules held](obligations.md#RuledCriteria) | Acceptance criteria | **held** |
 | [The packages a shipment uses are safe](obligations.md#Safe) | Requirement | **held** |
 | [Criteria of the packages safe](obligations.md#SafeCriteria) | Acceptance criteria | **held** |
+| [An entry point says who may call it](obligations.md#SaysItsAudience) | Architecture decision | **held** |
 | [The product a shipment serves holds](obligations.md#Served) | Requirement | **held** |
 | [Criteria of the product served](obligations.md#ServedCriteria) | Acceptance criteria | **held** |
 | [The code a shipment ships is verified](obligations.md#Verified) | Requirement | **held** |
@@ -71,6 +72,7 @@
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.6.1](releases.md#R0_6_1) | Release |  |
 | [Version 0.6.2](releases.md#R0_6_2) | Release |  |
+| [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [Directions](rules.md#Directions) | Vocabulary |  |
 | [As many links as asked](rules.md#Linked) | Requirement | **held** |
 | [Criteria of as many links as asked](rules.md#LinkedCriteria) | Acceptance criteria | **held** |

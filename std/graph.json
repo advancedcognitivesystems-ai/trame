@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12",
+  "generated": "2026-12-16",
   "nodes": [
     {
       "id": "access.Anyone",
@@ -12,10 +12,22 @@
       "diagnostics": []
     },
     {
+      "id": "access.AudienceDecisionWithItsProof",
+      "kind": "repeal",
+      "title": "The decision that an entry point says who may call it, with the family that proves it",
+      "source": "src/access.ts:60",
+      "fields": {
+        "owner": "trame",
+        "why": "The decision is proven by judgment's family Identified, which imports std: stated in judgment beside it, std's content imports no library"
+      },
+      "active": true,
+      "diagnostics": []
+    },
+    {
       "id": "access.CallerInMemory",
       "kind": "function",
       "title": "The caller kept in memory",
-      "source": "src/access.ts:94",
+      "source": "src/access.ts:103",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -27,7 +39,7 @@
       "id": "access.CallerOfTheRequest",
       "kind": "implementation",
       "title": "The caller of the request",
-      "source": "src/access.ts:85",
+      "source": "src/access.ts:94",
       "fields": {
         "owner": "trame",
         "body": {
@@ -41,7 +53,7 @@
       "id": "access.KeptToTheirOwn",
       "kind": "adr",
       "title": "Each caller is kept to their own records",
-      "source": "src/access.ts:118",
+      "source": "src/access.ts:127",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -59,7 +71,6 @@
       "kind": "adr",
       "title": "An entry point says who may call it",
       "source": "src/access.ts:43",
-      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Who may call an entry point decides whose records it may touch. Left unsaid, an entry point is open to whoever reaches it, and nothing tells a reader or a review that it is.",
@@ -70,13 +81,14 @@
           "A word of a vocabulary": "a word cannot say what its callers carry, nor be read against what an entry point reaches"
         }
       },
+      "repealedBy": "access.AudienceDecisionWithItsProof",
       "diagnostics": []
     },
     {
       "id": "access.TheCaller",
       "kind": "port",
       "title": "Who calls",
-      "source": "src/access.ts:78",
+      "source": "src/access.ts:87",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -3697,10 +3709,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
         "from": "path",
-        "at": "../libs/judgment/releases/0.6.2"
+        "at": "../libs/judgment/releases/0.7.0"
       },
       "diagnostics": []
     },
@@ -5009,6 +5021,21 @@
         "date": "2026-12-11",
         "what": "Doubles that refuse: git, GitHub's pull requests and repository refuse as a scenario says; programs that fail on a word; every branch run both ways",
         "fingerprint": "4e55700db44421c9",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_49_0",
+      "kind": "release",
+      "title": "Version 0.49.0",
+      "source": "src/releases.ts:766",
+      "fields": {
+        "owner": "trame",
+        "version": "0.49.0",
+        "date": "2026-12-16",
+        "what": "Its content imports no library: the decision that an entry point says who may call it is judgment's now, repealed here",
+        "fingerprint": "b3b69ecf9db939f2",
         "language": "shared"
       },
       "diagnostics": []
@@ -8443,6 +8470,7 @@
         "reached": [
           "sdlc.TheLibrary",
           "access.Anyone",
+          "access.AudienceDecisionWithItsProof",
           "access.CallerInMemory",
           "access.CallerOfTheRequest",
           "access.KeptToTheirOwn",
@@ -8927,7 +8955,7 @@
       },
       "result": {
         "path": "src",
-        "code": "58bb51ef"
+        "code": "dc7d3315"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -11942,6 +11970,11 @@
       "kind": "serves"
     },
     {
+      "from": "access.AudienceDecisionWithItsProof",
+      "to": "access.SaysItsAudience",
+      "kind": "repeals"
+    },
+    {
       "from": "access.CallerInMemory",
       "to": "product.CallersNamed",
       "kind": "serves"
@@ -11980,11 +12013,6 @@
       "from": "access.SaysItsAudience",
       "to": "product.CallersNamed",
       "kind": "serves"
-    },
-    {
-      "from": "access.SaysItsAudience",
-      "to": "judgment/obligations.Identified",
-      "kind": "appliedBy"
     },
     {
       "from": "access.TheOperators",
@@ -14768,6 +14796,46 @@
     },
     {
       "from": "releases.R0_48_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_49_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_49_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_49_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_49_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_49_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_49_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_49_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_49_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

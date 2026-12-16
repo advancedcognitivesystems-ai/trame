@@ -16,13 +16,13 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "17
  * The library the signatures are written with: the operations their bodies share, the patterns their choices follow,
  * the standards they cite.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.48.0", joins: "library", at: "../../std/releases/0.48.0", serves: [VersionsThatHold] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.49.0", joins: "library", at: "../../std/releases/0.49.0", serves: [VersionsThatHold] })
 
 /**
  * The judgment
  * The families of obligations a version of the library proves.
  */
-export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.6.2", joins: "library", from: "path", at: "../judgment/releases/0.6.2", serves: [VersionsThatHold] })
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.7.0", joins: "library", from: "path", at: "../judgment/releases/0.7.0", serves: [VersionsThatHold] })
 
 /**
  * The library of continuous integration

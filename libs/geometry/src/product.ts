@@ -7,4 +7,4 @@ import { goal } from "#trame/kinds/goal"
  * The vectors and the angles a product computes with (a body that moves, a figure drawn) are written once, with their
  * laws, rather than by each product as helpers of its own.
  */
-export const GeometryWrittenOnce = goal({ owner: "ghalaax" })
+export const GeometryWrittenOnce = goal({ owner: "trame" })

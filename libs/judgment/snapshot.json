@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-12",
+  "at": "2026-12-16",
   "nodes": [
     {
       "id": "effects.Commands",
@@ -719,6 +719,22 @@
       }
     },
     {
+      "id": "obligations.SaysItsAudience",
+      "kind": "adr",
+      "title": "An entry point says who may call it",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Who may call an entry point decides whose records it may touch. Left unsaid, an entry point is open to whoever reaches it, and nothing tells a reader or a review that it is.",
+        "consequences": "Every entry point names its audience (an error otherwise); an audience nobody calls is for no trigger a person calls; an entry point that reaches records owned by a person or a tenant has an audience that carries one, or that reaches every owner's. A shipment whose policy applies Identified proves that each audience carrying an identity is identified where it runs (C7).",
+        "rejected": {
+          "Anyone by default": "whatever is forgotten would be open, the classic hole",
+          "A role, as the SDLC's": "a role names the people who sign evidence; an audience is a kind of caller, its members known only at run time",
+          "A word of a vocabulary": "a word cannot say what its callers carry, nor be read against what an entry point reaches"
+        }
+      }
+    },
+    {
       "id": "obligations.Served",
       "kind": "requirement",
       "title": "The product a shipment serves holds",
@@ -830,9 +846,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.48.0",
+        "version": "0.49.0",
         "joins": "library",
-        "at": "../../std/releases/0.48.0"
+        "at": "../../std/releases/0.49.0"
       }
     },
     {
@@ -976,6 +992,19 @@
         "date": "2026-12-12",
         "what": "The sketch a family of obligations reads is indexed once: its nodes by reference, its edges by where they leave and arrive",
         "fingerprint": "2561cbe4cd6dbc29",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_7_0",
+      "kind": "release",
+      "title": "Version 0.7.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.7.0",
+        "date": "2026-12-16",
+        "what": "The decision that an entry point says who may call it, stated beside the family Identified that proves it",
+        "fingerprint": "39d17777ff30a89d",
         "language": "shared"
       }
     },
@@ -1632,6 +1661,11 @@
       "kind": "accepts"
     },
     {
+      "from": "obligations.SaysItsAudience",
+      "to": "obligations.Identified",
+      "kind": "appliedBy"
+    },
+    {
       "from": "obligations.Served",
       "to": "product.SharedRules",
       "kind": "refines"
@@ -1878,6 +1912,31 @@
     },
     {
       "from": "releases.R0_6_2",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.EffectsSaidOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.EvidenceHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

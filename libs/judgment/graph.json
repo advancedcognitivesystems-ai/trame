@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12",
+  "generated": "2026-12-16",
   "nodes": [
     {
       "id": "effects.Commands",
@@ -555,7 +555,7 @@
       "id": "obligations.Applied",
       "kind": "requirement",
       "title": "The decisions a shipment applies hold",
-      "source": "src/obligations.ts:107",
+      "source": "src/obligations.ts:109",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -567,7 +567,7 @@
       "id": "obligations.AppliedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the decisions applied",
-      "source": "src/obligations.ts:456",
+      "source": "src/obligations.ts:477",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -585,7 +585,7 @@
       "id": "obligations.Checked",
       "kind": "requirement",
       "title": "The artefacts a shipment ships are checked",
-      "source": "src/obligations.ts:153",
+      "source": "src/obligations.ts:155",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -606,7 +606,7 @@
       "id": "obligations.CheckedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the artefacts checked",
-      "source": "src/obligations.ts:475",
+      "source": "src/obligations.ts:496",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -632,7 +632,7 @@
       "id": "obligations.CheckWays",
       "kind": "vocabulary",
       "title": "Ways of checking",
-      "source": "src/obligations.ts:137",
+      "source": "src/obligations.ts:139",
       "fields": {
         "owner": "trame",
         "words": {
@@ -646,7 +646,7 @@
       "id": "obligations.Identified",
       "kind": "requirement",
       "title": "Who calls a shipment's programs is identified",
-      "source": "src/obligations.ts:199",
+      "source": "src/obligations.ts:201",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -658,7 +658,7 @@
       "id": "obligations.IdentifiedCriteria",
       "kind": "acceptance",
       "title": "Criteria of who calls",
-      "source": "src/obligations.ts:338",
+      "source": "src/obligations.ts:359",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -692,7 +692,7 @@
       "id": "obligations.PartPublished",
       "kind": "requirement",
       "title": "Whether a project publishes a part",
-      "source": "src/obligations.ts:246",
+      "source": "src/obligations.ts:248",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -704,7 +704,7 @@
       "id": "obligations.PartPublishedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the parts a project publishes",
-      "source": "src/obligations.ts:385",
+      "source": "src/obligations.ts:406",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -738,7 +738,7 @@
       "id": "obligations.Preceded",
       "kind": "requirement",
       "title": "The artefacts a shipment ships were shipped first by those that precede it",
-      "source": "src/obligations.ts:284",
+      "source": "src/obligations.ts:286",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -750,7 +750,7 @@
       "id": "obligations.PrecededCriteria",
       "kind": "acceptance",
       "title": "Criteria of the stages",
-      "source": "src/obligations.ts:402",
+      "source": "src/obligations.ts:423",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -776,7 +776,7 @@
       "id": "obligations.Published",
       "kind": "requirement",
       "title": "What people decided is published",
-      "source": "src/obligations.ts:264",
+      "source": "src/obligations.ts:266",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -791,7 +791,7 @@
       "id": "obligations.PublishedCriteria",
       "kind": "acceptance",
       "title": "Criteria of what is published",
-      "source": "src/obligations.ts:364",
+      "source": "src/obligations.ts:385",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -833,7 +833,7 @@
       "id": "obligations.Reviewed",
       "kind": "requirement",
       "title": "The data a shipment carries is reviewed",
-      "source": "src/obligations.ts:120",
+      "source": "src/obligations.ts:122",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -848,7 +848,7 @@
       "id": "obligations.ReviewedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the data reviewed",
-      "source": "src/obligations.ts:465",
+      "source": "src/obligations.ts:486",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -870,7 +870,7 @@
       "id": "obligations.Ruled",
       "kind": "requirement",
       "title": "The project's rules hold",
-      "source": "src/obligations.ts:170",
+      "source": "src/obligations.ts:172",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -882,7 +882,7 @@
       "id": "obligations.RuledCriteria",
       "kind": "acceptance",
       "title": "Criteria of the rules held",
-      "source": "src/obligations.ts:489",
+      "source": "src/obligations.ts:510",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -900,7 +900,7 @@
       "id": "obligations.Safe",
       "kind": "requirement",
       "title": "The packages a shipment uses are safe",
-      "source": "src/obligations.ts:183",
+      "source": "src/obligations.ts:185",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -912,7 +912,7 @@
       "id": "obligations.SafeCriteria",
       "kind": "acceptance",
       "title": "Criteria of the packages safe",
-      "source": "src/obligations.ts:498",
+      "source": "src/obligations.ts:519",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -927,10 +927,28 @@
       "diagnostics": []
     },
     {
+      "id": "obligations.SaysItsAudience",
+      "kind": "adr",
+      "title": "An entry point says who may call it",
+      "source": "src/obligations.ts:345",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Who may call an entry point decides whose records it may touch. Left unsaid, an entry point is open to whoever reaches it, and nothing tells a reader or a review that it is.",
+        "consequences": "Every entry point names its audience (an error otherwise); an audience nobody calls is for no trigger a person calls; an entry point that reaches records owned by a person or a tenant has an audience that carries one, or that reaches every owner's. A shipment whose policy applies Identified proves that each audience carrying an identity is identified where it runs (C7).",
+        "rejected": {
+          "Anyone by default": "whatever is forgotten would be open, the classic hole",
+          "A role, as the SDLC's": "a role names the people who sign evidence; an audience is a kind of caller, its members known only at run time",
+          "A word of a vocabulary": "a word cannot say what its callers carry, nor be read against what an entry point reaches"
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "obligations.Served",
       "kind": "requirement",
       "title": "The product a shipment serves holds",
-      "source": "src/obligations.ts:71",
+      "source": "src/obligations.ts:73",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -942,7 +960,7 @@
       "id": "obligations.ServedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the product served",
-      "source": "src/obligations.ts:441",
+      "source": "src/obligations.ts:462",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -968,7 +986,7 @@
       "id": "obligations.Verified",
       "kind": "requirement",
       "title": "The code a shipment ships is verified",
-      "source": "src/obligations.ts:56",
+      "source": "src/obligations.ts:58",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -983,7 +1001,7 @@
       "id": "obligations.VerifiedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the code verified",
-      "source": "src/obligations.ts:416",
+      "source": "src/obligations.ts:437",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1093,9 +1111,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.48.0",
+        "version": "0.49.0",
         "joins": "library",
-        "at": "../../std/releases/0.48.0"
+        "at": "../../std/releases/0.49.0"
       },
       "diagnostics": []
     },
@@ -1265,6 +1283,21 @@
         "date": "2026-12-12",
         "what": "The sketch a family of obligations reads is indexed once: its nodes by reference, its edges by where they leave and arrive",
         "fingerprint": "2561cbe4cd6dbc29",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_7_0",
+      "kind": "release",
+      "title": "Version 0.7.0",
+      "source": "src/releases.ts:116",
+      "fields": {
+        "owner": "trame",
+        "version": "0.7.0",
+        "date": "2026-12-16",
+        "what": "The decision that an entry point says who may call it, stated beside the family Identified that proves it",
+        "fingerprint": "39d17777ff30a89d",
         "language": "shared"
       },
       "diagnostics": []
@@ -1723,7 +1756,7 @@
             "obligation": "sdlc.DecisionsApplied"
           },
           {
-            "node": "std/access.SaysItsAudience",
+            "node": "obligations.SaysItsAudience",
             "via": "obligations.Identified",
             "obligation": "sdlc.DecisionsApplied"
           },
@@ -1854,6 +1887,7 @@
           "obligations.RuledCriteria",
           "obligations.Safe",
           "obligations.SafeCriteria",
+          "obligations.SaysItsAudience",
           "obligations.Served",
           "obligations.ServedCriteria",
           "obligations.Verified",
@@ -2061,7 +2095,7 @@
       },
       "result": {
         "path": "src",
-        "code": "83b78c6e"
+        "code": "3bbf2f2f"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -2325,6 +2359,16 @@
       "kind": "accepts"
     },
     {
+      "from": "obligations.SaysItsAudience",
+      "to": "std/product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "obligations.SaysItsAudience",
+      "to": "obligations.Identified",
+      "kind": "appliedBy"
+    },
+    {
       "from": "obligations.Served",
       "to": "product.SharedRules",
       "kind": "refines"
@@ -2576,6 +2620,31 @@
     },
     {
       "from": "releases.R0_6_2",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.EffectsSaidOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.EvidenceHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

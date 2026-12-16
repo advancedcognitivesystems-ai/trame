@@ -7,6 +7,8 @@ import { KindName, EdgeName, CheckEdge, CheckField, ReviewEdge, ShipmentEdge, En
 import type { GraphSketch, SketchNode, ObligationReach, ObligationFinding } from "#trame/kernel"
 import { Counts } from "#std/algebra"
 import { SharedRules } from "./product"
+import { adr } from "#trame/kinds/adr"
+import { CallersNamed } from "#std/product"
 
 // What a shipment must prove, derived from what it reaches instead of listed by hand. A shipment reaches the artefacts it
 // ships, what produces them, and what its programs wire in their environments; each family below reads that reach on the
@@ -333,6 +335,25 @@ const callers: GraphSketch = {
     ["Ping", "in", "Bare"]]
     .map(([from, name, to]) => ({ from, to, name })),
 }
+
+/**
+ * An entry point says who may call it
+ * Each entry point names its audience, and the graph checks it against what the entry point reaches: records that
+ * belong to someone (a person, a tenant) ask an audience that carries that identity. Stated in std until std 0.49.0,
+ * here since judgment 0.7.0, beside the family that proves it.
+ */
+export const SaysItsAudience = adr({
+  owner: "trame",
+  context: "Who may call an entry point decides whose records it may touch. Left unsaid, an entry point is open to whoever reaches it, and nothing tells a reader or a review that it is.",
+  consequences: "Every entry point names its audience (an error otherwise); an audience nobody calls is for no trigger a person calls; an entry point that reaches records owned by a person or a tenant has an audience that carries one, or that reaches every owner's. A shipment whose policy applies Identified proves that each audience carrying an identity is identified where it runs (C7).",
+  rejected: {
+    "Anyone by default": "whatever is forgotten would be open, the classic hole",
+    "A role, as the SDLC's": "a role names the people who sign evidence; an audience is a kind of caller, its members known only at run time",
+    "A word of a vocabulary": "a word cannot say what its callers carry, nor be read against what an entry point reaches",
+  },
+  serves: [CallersNamed],
+  appliedBy: [Identified],
+})
 
 /** Criteria of who calls */
 export const IdentifiedCriteria = acceptance({

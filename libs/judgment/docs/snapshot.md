@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 12 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 16 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Judgment · Effects
 
@@ -169,6 +169,16 @@ Vocabulary · `CheckWays`
 - Words: { programs: The checks a program of the SDLC runs: what a machine proves alone, all: Every check of the artefacts, those made by hand and signed by a role too }
 - Serves: Rules applied, not written again
 
+### An entry point says who may call it
+
+Architecture decision · `SaysItsAudience` · **held**
+
+- Decided by: trame
+- Context: Who may call an entry point decides whose records it may touch. Left unsaid, an entry point is open to whoever reaches it, and nothing tells a reader or a review that it is.
+- Consequences: Every entry point names its audience (an error otherwise); an audience nobody calls is for no trigger a person calls; an entry point that reaches records owned by a person or a tenant has an audience that carries one, or that reaches every owner's. A shipment whose policy applies Identified proves that each audience carrying an identity is identified where it runs (C7).
+- Rejected: Anyone by default, whatever is forgotten would be open, the classic hole; A role, as the SDLC's, a role names the people who sign evidence; an audience is a kind of caller, its members known only at run time; A word of a vocabulary, a word cannot say what its callers carry, nor be read against what an entry point reaches
+- Applied by: Who calls a shipment's programs is identified
+
 ### Criteria of the decisions applied
 
 Acceptance criteria · `AppliedCriteria` · **held**
@@ -311,9 +321,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.48.0
+- Version: 0.49.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.48.0
+- Its path: ../../std/releases/0.49.0
 - Serves: Versions that hold
 
 ## Judgment · Product
@@ -443,6 +453,18 @@ Release · `R0_6_2`
 - Released on: 2026-12-12
 - What changes: The sketch a family of obligations reads is indexed once: its nodes by reference, its edges by where they leave and arrive
 - Fingerprint: 2561cbe4cd6dbc29
+- Language: shared
+- Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
+
+### Version 0.7.0
+
+Release · `R0_7_0`
+
+- Released by: trame
+- Version: 0.7.0
+- Released on: 2026-12-16
+- What changes: The decision that an entry point says who may call it, stated beside the family Identified that proves it
+- Fingerprint: 39d17777ff30a89d
 - Language: shared
 - Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
 
