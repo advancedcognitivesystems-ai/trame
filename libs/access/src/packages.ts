@@ -17,7 +17,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "17
  * The standard library: the caller of a request and its scope (std 0.42.0's access), HTTP's statuses and headers, the
  * clock, the measures, the patterns.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.51.0", joins: "library", from: "path", at: "../../std/releases/0.51.0", serves: [CallersKnown] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.52.0", joins: "library", from: "path", at: "../../std/releases/0.52.0", serves: [CallersKnown] })
 
 /**
  * The library of data
@@ -32,7 +32,7 @@ export const Data = pkg({ owner: "trame", packageName: "data", version: "0.9.0",
  * in Trame's repository: the workflow that checks each pull request is written from the graph.
  */
 export const ContinuousIntegration = pkg({
-  owner: "trame", packageName: "ci", version: "0.15.0", joins: "library", from: "path", at: "../../ci/releases/0.15.0",
+  owner: "trame", packageName: "ci", version: "0.16.0", joins: "library", from: "path", at: "../../ci/releases/0.16.0",
   serves: [CallersKnown],
 })
 
@@ -41,7 +41,7 @@ export const ContinuousIntegration = pkg({
  * Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.2.0", joins: "library", from: "path", at: "../team/releases/0.2.0",
+  owner: "trame", packageName: "team", version: "0.3.0", joins: "library", from: "path", at: "../team/releases/0.3.0",
   serves: [CallersKnown],
 })
 

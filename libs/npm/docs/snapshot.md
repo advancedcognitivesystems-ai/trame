@@ -10,10 +10,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.15.0
+- Version: 0.16.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.15.0
+- Its path: ../../ci/releases/0.16.0
 - Serves: Reached from npm
 
 ### The judgment
@@ -45,10 +45,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.2.0
+- Version: 0.3.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../team/releases/0.2.0
+- Its path: ../team/releases/0.3.0
 - Serves: Reached from npm
 
 ### std
@@ -366,7 +366,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: ../../.github/workflows/npm-pull-request.yml
@@ -394,7 +394,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository

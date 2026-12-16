@@ -579,7 +579,7 @@ Once the checks a repository requires hold, by a person, or by GitHub once someo
 
 Decides 1 branch of the code:
 
-- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:269`, Rule, `keep.length`
+- [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), `.trame/ci/src/github.ts:275`, Rule, `keep.length`
 
 - Owner: trame
 - Used by: [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), [Open a pull request](commands.md#OpenPullRequest), [Merged by a person, played](scenarios.md#MergedByAPersonPlayed), [Merged unless people decided, played](scenarios.md#MergedUnlessDecidedPlayed), [Merged when it holds, played](scenarios.md#MergedWhenItHoldsPlayed)

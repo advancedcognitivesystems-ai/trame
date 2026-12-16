@@ -35,14 +35,14 @@ The commands every project runs, which the library takes.
 The writers of the files that run a shipment elsewhere (GitHub Actions), at the version the project uses, by its path in Trame's repository: the workflow that checks each pull request is written from the graph.
 
 - Name: `ci`
-- Version: `0.15.0`
+- Version: `0.16.0`
 - Installed: Not installed in the project: its lockfile lists no ci
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../../ci/releases/0.15.0`
+- Its path: `../../ci/releases/0.16.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
@@ -96,14 +96,14 @@ The language the library is written in, at the generation the repository runs, b
 Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
 
 - Name: `team`
-- Version: `0.2.0`
+- Version: `0.3.0`
 - Installed: Not installed in the project: its lockfile lists no team
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../team/releases/0.2.0`
+- Its path: `../team/releases/0.3.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
@@ -117,13 +117,13 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The library the judgment is written with: the operations its bodies share, the patterns its choices follow, the standards it cites.
 
 - Name: `std`
-- Version: `0.51.0`
+- Version: `0.52.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../std/releases/0.51.0`
+- Its path: `../../std/releases/0.52.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)

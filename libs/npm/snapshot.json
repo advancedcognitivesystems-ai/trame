@@ -8,10 +8,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.15.0",
+        "version": "0.16.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.15.0"
+        "at": "../../ci/releases/0.16.0"
       }
     },
     {
@@ -46,10 +46,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "joins": "library",
         "from": "path",
-        "at": "../team/releases/0.2.0"
+        "at": "../team/releases/0.3.0"
       }
     },
     {
@@ -692,7 +692,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/npm-pull-request.yml",
@@ -703,7 +703,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"

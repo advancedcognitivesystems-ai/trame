@@ -3,7 +3,7 @@
   "libraries": {
     "ci": {
       "at": ".trame/ci",
-      "version": "0.15.0"
+      "version": "0.16.0"
     },
     "judgment": {
       "at": ".trame/judgment",
@@ -11,7 +11,7 @@
     },
     "team": {
       "at": ".trame/team",
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     "std": {
       "at": ".trame/std",

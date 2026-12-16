@@ -875,10 +875,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.15.0
+- Version: 0.16.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../ci/releases/0.15.0
+- Its path: ../ci/releases/0.16.0
 - Serves: Versions that hold
 
 ### The judgment
@@ -911,10 +911,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.2.0
+- Version: 0.3.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../libs/team/releases/0.2.0
+- Its path: ../libs/team/releases/0.3.0
 - Serves: Versions that hold
 
 ## Standard library · Design patterns
@@ -1885,6 +1885,18 @@ Release · `R0_51_0`
 - Released on: 2026-12-16
 - What changes: Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
 - Fingerprint: 7a0f2756fd0cce6c
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
+### Version 0.52.0
+
+Release · `R0_52_0`
+
+- Released by: trame
+- Version: 0.52.0
+- Released on: 2026-12-16
+- What changes: A published package says the packages of Trame it is read with and those its code runs with; a source of packages may run a program (npm's)
+- Fingerprint: cd1f6f9db3856b2a
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
@@ -2895,7 +2907,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The standard library
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -2904,7 +2916,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

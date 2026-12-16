@@ -28,8 +28,6 @@ A candidate becomes the next generation only if its second assembly builds Trame
 
 - Data: 1
 
-The scenarios run 1 of the 1 branch they measure each way.
-
 - Owner: trame
 - Refines: [A specification that runs](product.md#ExecutableSpecification)
 - Used by: [Advance](commands.md#Advance)
@@ -158,7 +156,7 @@ The releases of the graph, read back from graph.json, and the module that declar
 - Data: 10
 
 - Owner: trame
-- Parameters: `releases` ← [Releases of the engine](#Releases) · `syntax` ← [The syntax of the programs written in TypeScript](../std/releases/0.51.0/docs/typescript.md#TypeScriptSyntax) · `references` ← [Trame references](../std/releases/0.51.0/docs/engine.md#ReferenceSyntax) · `positions` ← [Positions in a file](../std/releases/0.51.0/docs/text.md#GnuPositions) · `doc` ← [Documentation comment](../std/releases/0.51.0/docs/typescript.md#DocBlock) · `title` ← [Title of a module](../std/releases/0.51.0/docs/typescript.md#ModuleTitle) · `comment` ← [Comment](../std/releases/0.51.0/docs/typescript.md#LineComment) · `imports` ← [Import of names](../std/releases/0.51.0/docs/typescript.md#NamedImport) · `exported` ← [Export](../std/releases/0.51.0/docs/typescript.md#ExportDeclaration) · `constant` ← [Constant](../std/releases/0.51.0/docs/typescript.md#ConstDeclaration) · `call` ← [Call](../std/releases/0.51.0/docs/typescript.md#Call) · `object` ← [Object on several lines](../std/releases/0.51.0/docs/typescript.md#ObjectBlock) · `property` ← [Property](../std/releases/0.51.0/docs/typescript.md#Property) · `text` ← [Text](../std/releases/0.51.0/docs/typescript.md#StringLiteral) · `list` ← [List on one line](../std/releases/0.51.0/docs/typescript.md#InlineArray) · `texts` ← [Texts](../std/releases/0.51.0/docs/algebra.md#Texts) · `values` ← [Types of values](../std/releases/0.51.0/docs/algebra.md#ValueTypes)
+- Parameters: `releases` ← [Releases of the engine](#Releases) · `syntax` ← [The syntax of the programs written in TypeScript](../std/releases/0.52.0/docs/typescript.md#TypeScriptSyntax) · `references` ← [Trame references](../std/releases/0.52.0/docs/engine.md#ReferenceSyntax) · `positions` ← [Positions in a file](../std/releases/0.52.0/docs/text.md#GnuPositions) · `doc` ← [Documentation comment](../std/releases/0.52.0/docs/typescript.md#DocBlock) · `title` ← [Title of a module](../std/releases/0.52.0/docs/typescript.md#ModuleTitle) · `comment` ← [Comment](../std/releases/0.52.0/docs/typescript.md#LineComment) · `imports` ← [Import of names](../std/releases/0.52.0/docs/typescript.md#NamedImport) · `exported` ← [Export](../std/releases/0.52.0/docs/typescript.md#ExportDeclaration) · `constant` ← [Constant](../std/releases/0.52.0/docs/typescript.md#ConstDeclaration) · `call` ← [Call](../std/releases/0.52.0/docs/typescript.md#Call) · `object` ← [Object on several lines](../std/releases/0.52.0/docs/typescript.md#ObjectBlock) · `property` ← [Property](../std/releases/0.52.0/docs/typescript.md#Property) · `text` ← [Text](../std/releases/0.52.0/docs/typescript.md#StringLiteral) · `list` ← [List on one line](../std/releases/0.52.0/docs/typescript.md#InlineArray) · `texts` ← [Texts](../std/releases/0.52.0/docs/algebra.md#Texts) · `values` ← [Types of values](../std/releases/0.52.0/docs/algebra.md#ValueTypes)
 - Body: `./code/commands/releases.ts` (typescript)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Verified by: [A library released](command-scenarios.md#LibraryReleased)

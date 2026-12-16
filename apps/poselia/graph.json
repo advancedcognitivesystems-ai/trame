@@ -4523,10 +4523,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "ci",
-        "version": "0.15.0",
+        "version": "0.16.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.15.0"
+        "at": "../../ci/releases/0.16.0"
       },
       "diagnostics": []
     },
@@ -4613,10 +4613,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "team",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "joins": "library",
         "from": "path",
-        "at": "../../libs/team/releases/0.2.0"
+        "at": "../../libs/team/releases/0.3.0"
       },
       "diagnostics": []
     },
@@ -4628,10 +4628,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.51.0",
+        "version": "0.52.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.51.0"
+        "at": "../../std/releases/0.52.0"
       },
       "diagnostics": []
     },
@@ -7512,7 +7512,7 @@
       "kind": "artifact",
       "title": "The preview's workflow",
       "source": "src/sdlc.ts:642",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "path": "../../.github/workflows/poselia-preview.yml",
@@ -7520,9 +7520,11 @@
       },
       "result": {
         "path": "../../.github/workflows/poselia-preview.yml",
-        "code": "f95d422a"
+        "code": "1c1044b6"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.ProductServed",
@@ -8130,7 +8132,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:739",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "path": "../../.github/workflows/poselia-pull-request.yml",
@@ -8138,9 +8140,11 @@
       },
       "result": {
         "path": "../../.github/workflows/poselia-pull-request.yml",
-        "code": "a3fa0d6d"
+        "code": "900b8991"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.ReadThePublicEnvironment",
@@ -8181,7 +8185,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:754",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "target": "repository"
@@ -8196,7 +8200,10 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The preview's workflow is unknown",
+        "warning: To ship: The pull requests' workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.RunsComeBack",
@@ -8426,7 +8433,7 @@
       },
       "result": {
         "path": "src",
-        "code": "d248562d"
+        "code": "46aa4f1f"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

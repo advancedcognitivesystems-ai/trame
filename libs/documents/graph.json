@@ -4765,10 +4765,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.15.0",
+        "version": "0.16.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.15.0"
+        "at": "../../ci/releases/0.16.0"
       },
       "diagnostics": []
     },
@@ -4809,10 +4809,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "joins": "library",
         "from": "path",
-        "at": "../team/releases/0.2.0"
+        "at": "../team/releases/0.3.0"
       },
       "diagnostics": []
     },
@@ -4824,9 +4824,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.51.0",
+        "version": "0.52.0",
         "joins": "library",
-        "at": "../../std/releases/0.51.0"
+        "at": "../../std/releases/0.52.0"
       },
       "diagnostics": []
     },
@@ -9966,7 +9966,7 @@
       },
       "result": {
         "path": "../../.github/workflows/documents-pull-request.yml",
-        "code": "e858ca0e"
+        "code": "8cdd84b2"
       },
       "diagnostics": []
     },

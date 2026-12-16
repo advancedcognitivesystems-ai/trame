@@ -36,7 +36,6 @@
         }
       },
       "diagnostics": [
-        "error: Our names on npm ships, and nothing proves it (What it states, published)",
         "warning: Connected to no root (goal, architecture rule)"
       ]
     },
@@ -48,14 +47,12 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.15.0",
+        "version": "0.16.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.15.0"
+        "at": "../../ci/releases/0.16.0"
       },
-      "diagnostics": [
-        "warning: ci 0.16.0 is out, the reference names 0.15.0: trame upgrade ci moves it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "packages.Judgment",
@@ -182,6 +179,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_3_0",
+      "kind": "release",
+      "title": "Version 0.3.0",
+      "source": "src/releases.ts:38",
+      "fields": {
+        "owner": "trame",
+        "version": "0.3.0",
+        "date": "2026-12-16",
+        "what": "How the company calls its packages on npm: a catalog the projects read",
+        "fingerprint": "ecffbf6f84ccd58f",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
@@ -203,20 +215,14 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:50",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
       },
       "result": {
         "derived": [],
-        "gaps": [
-          {
-            "node": "npm.OurNamesOnNpm",
-            "obligation": "sdlc.StatementsPublished",
-            "weight": "error"
-          }
-        ],
+        "gaps": [],
         "preceded": [],
         "reached": [
           "sdlc.TheLibrary",
@@ -228,9 +234,7 @@
           "product.DeclaredOnce"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The people of the repository is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -287,7 +291,7 @@
       },
       "result": {
         "path": "../../.github/workflows/team-pull-request.yml",
-        "code": "31bccfb7"
+        "code": "f5097f6b"
       },
       "diagnostics": []
     },
@@ -351,7 +355,7 @@
       "kind": "artifact",
       "title": "The people of the repository",
       "source": "src/sdlc.ts:27",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -367,9 +371,7 @@
         "path": "src",
         "code": "af18ce4d"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -461,13 +463,11 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.51.0",
+        "version": "0.52.0",
         "joins": "library",
-        "at": "../../std/releases/0.51.0"
+        "at": "../../std/releases/0.52.0"
       },
-      "diagnostics": [
-        "warning: std 0.52.0 is out, the reference names 0.51.0: trame upgrade std moves it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "taken.TakenFromTheLibraries",
@@ -539,6 +539,11 @@
     },
     {
       "from": "releases.R0_2_0",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_3_0",
       "to": "product.DeclaredOnce",
       "kind": "serves"
     },

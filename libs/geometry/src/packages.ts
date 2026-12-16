@@ -20,7 +20,7 @@ export const Language = pkg({
  * from the registry of this machine.
  */
 export const StandardLibrary = pkg({
-  owner: "trame", packageName: "std", version: "0.51.0", joins: "library", from: "registry",
+  owner: "trame", packageName: "std", version: "0.52.0", joins: "library", from: "registry",
   serves: [GeometryWrittenOnce],
 })
 
@@ -30,7 +30,7 @@ export const StandardLibrary = pkg({
  * this machine.
  */
 export const ContinuousIntegration = pkg({
-  owner: "trame", packageName: "ci", version: "0.15.0", joins: "library", from: "registry",
+  owner: "trame", packageName: "ci", version: "0.16.0", joins: "library", from: "registry",
   serves: [GeometryWrittenOnce],
 })
 
@@ -40,7 +40,7 @@ export const ContinuousIntegration = pkg({
  * the registry of this machine.
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.2.0", joins: "library", from: "registry",
+  owner: "trame", packageName: "team", version: "0.3.0", joins: "library", from: "registry",
   serves: [GeometryWrittenOnce],
 })
 

@@ -508,10 +508,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.2.0
+- Version: 0.3.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../libs/team/releases/0.2.0
+- Its path: ../libs/team/releases/0.3.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ## Continuous integration · Product
@@ -611,6 +611,18 @@ Release · `R0_15_0`
 - Released on: 2026-12-16
 - What changes: Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
 - Fingerprint: 5ad0434f8cac7525
+- Language: shared
+- Serves: Each place is a writer, A shipment runs elsewhere as it runs here
+
+### Version 0.16.0
+
+Release · `R0_16_0`
+
+- Released by: trame
+- Version: 0.16.0
+- Released on: 2026-12-16
+- What changes: A workflow may publish packages on npm by trusted publishing: the workflow's identity proves who publishes
+- Fingerprint: 1489397b176412d2
 - Language: shared
 - Serves: Each place is a writer, A shipment runs elsewhere as it runs here
 
@@ -740,7 +752,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: ../.github/workflows/ci-pull-request.yml
@@ -751,7 +763,7 @@ Artefact · `PullRequestWorkflow` · **unknown**
 
 ### The library of writers
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -760,7 +772,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -770,7 +782,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository
@@ -869,9 +881,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.51.0
+- Version: 0.52.0
 - How it joins the graph: library
-- Its path: ../std/releases/0.51.0
+- Its path: ../std/releases/0.52.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### What the libraries offer, taken: CommandsOnAMachine

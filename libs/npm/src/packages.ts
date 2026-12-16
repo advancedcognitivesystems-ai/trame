@@ -24,7 +24,7 @@ export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version
  * in Trame's repository: the workflow that checks each pull request is written from the graph.
  */
 export const ContinuousIntegration = pkg({
-  owner: "trame", packageName: "ci", version: "0.15.0", joins: "library", from: "path", at: "../../ci/releases/0.15.0",
+  owner: "trame", packageName: "ci", version: "0.16.0", joins: "library", from: "path", at: "../../ci/releases/0.16.0",
   serves: [ReachedFromNpm],
 })
 
@@ -33,7 +33,7 @@ export const ContinuousIntegration = pkg({
  * Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.2.0", joins: "library", from: "path", at: "../team/releases/0.2.0",
+  owner: "trame", packageName: "team", version: "0.3.0", joins: "library", from: "path", at: "../team/releases/0.3.0",
   serves: [ReachedFromNpm],
 })
 

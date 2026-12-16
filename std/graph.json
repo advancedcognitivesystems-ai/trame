@@ -3694,10 +3694,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.15.0",
+        "version": "0.16.0",
         "joins": "library",
         "from": "path",
-        "at": "../ci/releases/0.15.0"
+        "at": "../ci/releases/0.16.0"
       },
       "diagnostics": []
     },
@@ -3739,10 +3739,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "joins": "library",
         "from": "path",
-        "at": "../libs/team/releases/0.2.0"
+        "at": "../libs/team/releases/0.3.0"
       },
       "diagnostics": []
     },
@@ -5081,6 +5081,21 @@
         "date": "2026-12-16",
         "what": "Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes",
         "fingerprint": "7a0f2756fd0cce6c",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_52_0",
+      "kind": "release",
+      "title": "Version 0.52.0",
+      "source": "src/releases.ts:805",
+      "fields": {
+        "owner": "trame",
+        "version": "0.52.0",
+        "date": "2026-12-16",
+        "what": "A published package says the packages of Trame it is read with and those its code runs with; a source of packages may run a program (npm's)",
+        "fingerprint": "cd1f6f9db3856b2a",
         "language": "shared"
       },
       "diagnostics": []
@@ -8255,7 +8270,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:103",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -8776,9 +8791,7 @@
           "web.WebSpeechApi"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The standard library is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -8845,7 +8858,7 @@
       },
       "result": {
         "path": "../.github/workflows/std-pull-request.yml",
-        "code": "89ed2851"
+        "code": "e4cd9852"
       },
       "diagnostics": []
     },
@@ -8929,7 +8942,7 @@
       "kind": "artifact",
       "title": "The standard library",
       "source": "src/sdlc.ts:28",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -8945,9 +8958,7 @@
         "path": "src",
         "code": "ef8d70cd"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -14987,6 +14998,46 @@
     },
     {
       "from": "releases.R0_51_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_52_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_52_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_52_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_52_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_52_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_52_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_52_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_52_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

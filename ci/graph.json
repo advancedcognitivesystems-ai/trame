@@ -1969,10 +1969,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "joins": "library",
         "from": "path",
-        "at": "../libs/team/releases/0.2.0"
+        "at": "../libs/team/releases/0.3.0"
       },
       "diagnostics": []
     },
@@ -2097,6 +2097,21 @@
         "date": "2026-12-16",
         "what": "Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes",
         "fingerprint": "5ad0434f8cac7525",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_16_0",
+      "kind": "release",
+      "title": "Version 0.16.0",
+      "source": "src/releases.ts:207",
+      "fields": {
+        "owner": "trame",
+        "version": "0.16.0",
+        "date": "2026-12-16",
+        "what": "A workflow may publish packages on npm by trusted publishing: the workflow's identity proves who publishes",
+        "fingerprint": "1489397b176412d2",
         "language": "shared"
       },
       "diagnostics": []
@@ -2243,7 +2258,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:53",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -2265,9 +2280,7 @@
           "yaml.YamlDocument"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The library of writers is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -2316,7 +2329,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:105",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/ci-pull-request.yml",
@@ -2326,16 +2339,14 @@
         "path": "../.github/workflows/ci-pull-request.yml",
         "code": "ea8ed27e"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:119",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -2349,9 +2360,7 @@
           "github.GitHubWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The pull requests' workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.StatementsPublished",
@@ -2393,7 +2402,7 @@
       "kind": "artifact",
       "title": "The library of writers",
       "source": "src/sdlc.ts:30",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -2409,9 +2418,7 @@
         "path": "src",
         "code": "0cd42a1c"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -2787,13 +2794,11 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.51.0",
+        "version": "0.52.0",
         "joins": "library",
-        "at": "../std/releases/0.51.0"
+        "at": "../std/releases/0.52.0"
       },
-      "diagnostics": [
-        "warning: std 0.52.0 is out, the reference names 0.51.0: trame upgrade std moves it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "taken.TakenFromTheLibraries",
@@ -3307,6 +3312,16 @@
     },
     {
       "from": "releases.R0_15_0",
+      "to": "product.RunsElsewhere",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_16_0",
+      "to": "product.OneWriterPerPlace",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_16_0",
       "to": "product.RunsElsewhere",
       "kind": "serves"
     },

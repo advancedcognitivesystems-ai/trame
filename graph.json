@@ -2718,9 +2718,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 22 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: existsSync(programIn(base)) (src/code/commands/advance.ts:105, never the way at line 105), existsSync(file) (src/code/commands/advance.ts:110, never the way at line 110), existsSync(generations) (src/code/commands/advance.ts:114, never the way at line 114), n === undefined (src/code/commands/advance.ts:116, never the way at line 117), outside (src/code/commands/advance.ts:131, never the way at line 132), existsSync(join(project, file)) (src/code/commands/advance.ts:157, never the way not written), l.startsWith(diff.header) (src/code/commands/advance.ts:172, never the way not written), second === first (src/code/commands/advance.ts:239, never the way at line 239), fixedPoint (src/code/commands/advance.ts:255, never the way at line 255), !sample.length (src/code/commands/advance.ts:267, never the way at line 267), !failing.includes(r) (src/code/commands/advance.ts:280, never the way at line 280), inPlaceRelease?.archive !== undefined (src/code/commands/advance.ts:283, never the way at line 283), failing.length && !canGive (src/code/commands/advance.ts:285, never the way at line 285), existsSync(dest) (src/code/commands/advance.ts:303, never the way at line 304), deps.engines.of(dest, libraries.map((lib) => lib.path)) (src/code/commands/advance.ts:319, never the way at line 319), lib.version === undefined (src/code/commands/advance.ts:321, never the way at line 321), existsSync(join(root, file)) (src/code/commands/advance.ts:324, never the way not written), !existsSync(archived) (src/code/commands/advance.ts:332, never the way not written), existsSync(join(given!, lib.path)) (src/code/commands/advance.ts:361, never run), !existsSync(join(gen, layout.manifest)) (src/code/commands/advance.ts:365, never run), switched.has(r.id) (src/code/commands/advance.ts:387, never the way at line 387), component?.id (src/code/commands/advance.ts:388, never the way at line 388)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Amend",
@@ -2869,9 +2867,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 11 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: deps.values.isText(ceiling) (src/code/commands/audit.ts:49, never the way at line 49), ceiling !== undefined && reaches(latest, ceiling) (src/code/commands/audit.ts:57, never run), v (src/code/commands/audit.ts:62, never the way at line 62), v (src/code/commands/audit.ts:62, never the way at line 62), l (src/code/commands/audit.ts:63, never the way at line 63), l (src/code/commands/audit.ts:64, never the way at line 64), p.ceiling !== undefined && reaches(l.latest, p.ceiling) (src/code/commands/audit.ts:64, never run), deps.reading.existsSync(file) (src/code/commands/audit.ts:71, never the way at line 71), !l (src/code/commands/audit.ts:78, never the way at line 78), p.ceiling !== undefined && reaches(l.latest, p.ceiling) (src/code/commands/audit.ts:78, never run), v (src/code/commands/audit.ts:79, never the way at line 79)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.CommandOrView",
@@ -2980,9 +2976,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: ctx (src/code/commands/doctor.ts:48, never the way not written), refused (src/code/commands/doctor.ts:50, never the way at line 51)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.EvidenceBringing",
@@ -3109,9 +3103,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 8 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: v.result<Judged[]>() (src/code/commands/examples.ts:44, never run), r.held (src/code/commands/examples.ts:44, never run), counts.isEmpty(unmet) (src/code/commands/examples.ts:45, never the way not written), r.error (src/code/commands/examples.ts:50, never run), !o.accept (src/code/commands/examples.ts:52, never run), r.error !== undefined || !v.decl (src/code/commands/examples.ts:60, never run), texts.get(file) (src/code/commands/examples.ts:62, never run), again === undefined (src/code/commands/examples.ts:63, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Help",
@@ -3204,9 +3196,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 6 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: deps.values.isText(configuration.title) (src/code/commands/init.ts:98, never the way at line 98), !title || !owner (src/code/commands/init.ts:100, never the way at line 100), refused (src/code/commands/init.ts:186, never the way at line 186), refused !== undefined (src/code/commands/init.ts:192, never the way not written), code (src/code/commands/init.ts:205, never the way at line 205), repairsFailed (src/code/commands/init.ts:208, never the way at line 208)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Measure",
@@ -3377,9 +3367,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 6 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: ctx.comp.node(program.component).first() !== undefined (src/code/page/project-page.ts:41, never the way at line 43), ctx.comp.all(KindName.component).nodes().find((c) => c.library === undefined && program.component.endsWith(deps.references.library + c.ref))?.ref (src/code/page/project-page.ts:43, never run), c.library === undefined (src/code/page/project-page.ts:43, never run), errors.length (src/code/page/project-page.ts:49, never the way at line 49), files.find((f) => !f.launches) (src/code/page/project-page.ts:53, never the way at line 53), found.errors.length (src/code/page/project-page.ts:65, never the way at line 65)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Publish",
@@ -3410,9 +3398,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: file && text !== undefined (src/code/commands/publish.ts:40, never the way not written), migrated.length (src/code/commands/publish.ts:41, never the way at line 41)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.RecordEvidence",
@@ -3472,9 +3458,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 4 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: r.from === undefined (src/code/commands/references.ts:46, never the way at line 46), r.at === undefined (src/code/commands/references.ts:47, never the way at line 47), served === undefined (src/code/commands/references.ts:48, never the way at line 48), served === undefined (src/code/commands/references.ts:61, never the way at line 61)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Registry",
@@ -3506,9 +3490,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 4 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !o.args.length (src/code/commands/registry.ts:35, never the way not written), own?.isSymbolicLink() (src/code/commands/registry.ts:44, never the way at line 44), !existsSync(source) (src/code/commands/registry.ts:45, never the way at line 45), o.args.length || !existsSync(releases) (src/code/commands/registry.ts:53, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Release",
@@ -3610,9 +3592,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: c (src/code/commands/run.ts:21, never the way at line 21)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Ship",
@@ -3711,9 +3691,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 21 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: v.library === undefined (src/code/commands/taking.ts:85, never run), g (src/code/commands/taking.ts:86, never the way at line 86), g (src/code/commands/taking.ts:87, never the way at line 87), g (src/code/commands/taking.ts:88, never the way at line 88), g (src/code/commands/taking.ts:96, never the way at line 96), g (src/code/commands/taking.ts:115, never the way at line 115), what.libraries.includes(lib.name) && !referenced.has(lib.name) (src/code/commands/taking.ts:120, never the way at line 120), counts.any(packages) (src/code/commands/taking.ts:121, never the way at line 121), g (src/code/commands/taking.ts:125, never the way at line 125), language (src/code/commands/taking.ts:125, never run), language === undefined (src/code/commands/taking.ts:127, never the way at line 127), goal === undefined (src/code/commands/taking.ts:128, never the way at line 128), c.found?.id (src/code/commands/taking.ts:144, never the way not written), counts.any(declared) (src/code/commands/taking.ts:150, never the way at line 150), served !== undefined (src/code/commands/taking.ts:151, never the way at line 151), lib.version (src/code/commands/taking.ts:156, never run), deps.values.isText(origin) (src/code/commands/taking.ts:158, never run), placed (src/code/commands/taking.ts:158, never run), served === undefined (src/code/commands/taking.ts:175, never the way at line 175), counts.any(missing) && deps.reading.existsSync(configuration) (src/code/commands/taking.ts:186, never the way at line 187), config.libraries (src/code/commands/taking.ts:188, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.TestKinds",
@@ -3744,9 +3722,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: failed.length || imports.length (src/code/commands/test-kinds.ts:43, never the way at line 43), mine.length (src/code/commands/test-kinds.ts:51, never the way at line 51), viewFailures.length (src/code/commands/test-kinds.ts:53, never the way at line 53)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Upgrade",
@@ -3785,9 +3761,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 10 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !o.args.length (src/code/commands/upgrade.ts:52, never the way at line 52), current === undefined || !decl (src/code/commands/upgrade.ts:59, never the way at line 59), c.graph.packageVersions?.(v.ref) (src/code/commands/upgrade.ts:60, never the way at line 60), newest === undefined (src/code/commands/upgrade.ts:63, never the way not written), at === undefined (src/code/commands/upgrade.ts:66, never run), edits.get(file) (src/code/commands/upgrade.ts:68, never the way at line 68), at !== undefined && before !== undefined (src/code/commands/upgrade.ts:70, never the way at line 70), v.decl && join(o.root, v.decl.file) === file (src/code/commands/upgrade.ts:84, never run), starts.find((l) => l > e.line) (src/code/commands/upgrade.ts:87, never run), code (src/code/commands/upgrade.ts:102, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.WriteManifest",
@@ -3837,9 +3811,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 14 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: deps.reading.existsSync(file) (src/code/commands/manifest.ts:74, never the way at line 74), dirs.name !== undefined (src/code/commands/manifest.ts:94, never the way not written), deps.project.isHome(o.root) (src/code/commands/manifest.ts:100, never the way at line 100), dirs.engine (src/code/commands/manifest.ts:100, never the way at line 100), deps.project.isHome(o.root) (src/code/commands/manifest.ts:115, never the way at line 115), code (src/code/commands/manifest.ts:137, never the way at line 137), deps.counts.any(references) (src/code/commands/manifest.ts:151, never the way not written), atPath === undefined (src/code/commands/manifest.ts:162, never the way at line 162), engine === undefined (src/code/commands/manifest.ts:167, never the way at line 167), as === undefined (src/code/commands/manifest.ts:184, never the way at line 184), deps.reading.existsSync(lockfile) (src/code/commands/manifest.ts:193, never the way at line 195), locked (src/code/commands/manifest.ts:197, never the way at line 197), installed !== deps.exitStatus.success (src/code/commands/manifest.ts:200, never run), installed === deps.exitStatus.success (src/code/commands/manifest.ts:201, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "conventions.AmendmentNaming",
@@ -4733,9 +4705,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: kept (src/doctor.ts:136, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "doctor.ServerAnswers",
@@ -4794,9 +4764,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: trees.files(copy).includes(probe.file) (src/doctor.ts:97, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "documents.DocumentsInOurLanguage",
@@ -5692,9 +5660,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !deps.leftovers.endings.some((ending) => path.endsWith(ending)) (src/code/engine/watching.ts:27, never run), !existsSync(abs) (src/code/engine/watching.ts:34, never the way at line 34), existsSync(join(root, layout.lock)) (src/code/engine/watching.ts:38, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.Wiring",
@@ -5998,9 +5964,7 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: hole.owner (src/laws.ts:142, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "laws.BlockingHoleHasOwnerCriteria",
@@ -6669,10 +6633,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.15.0",
+        "version": "0.16.0",
         "joins": "library",
         "from": "path",
-        "at": "ci/releases/0.15.0"
+        "at": "ci/releases/0.16.0"
       },
       "diagnostics": []
     },
@@ -6869,10 +6833,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/team/releases/0.2.0"
+        "at": "libs/team/releases/0.3.0"
       },
       "diagnostics": []
     },
@@ -6899,10 +6863,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.51.0",
+        "version": "0.52.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.51.0"
+        "at": "std/releases/0.52.0"
       },
       "diagnostics": []
     },
@@ -7141,9 +7105,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: name === project (src/code/platform/checked-by-typescript-seven.ts:21, never the way at line 21), !program (src/code/platform/checked-by-typescript-seven.ts:27, never the way at line 27)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.CheckedByTypeScriptSix",
@@ -13227,7 +13189,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "e3dfd968"
+        "code": "7e4fdca8"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -13243,7 +13205,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "181f3b71"
+        "code": "a51c5291"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -13314,7 +13276,7 @@
       },
       "result": {
         "path": "out/local/trame-cli.ts",
-        "code": "bc511a0a"
+        "code": "f796b4ea"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -13764,7 +13726,13 @@
             "obligation": "sdlc.EngineVerified"
           }
         ],
-        "gaps": [],
+        "gaps": [
+          {
+            "node": "sdlc.RepositoryProjectsAmendment3",
+            "obligation": "sdlc.StatementsPublished",
+            "weight": "error"
+          }
+        ],
         "preceded": [],
         "reached": [
           "sdlc.TheEngine",
@@ -14259,6 +14227,7 @@
           "sdlc.RepositoryProjects",
           "sdlc.RepositoryProjectsAmendment",
           "sdlc.RepositoryProjectsAmendment2",
+          "sdlc.RepositoryProjectsAmendment3",
           "sdlc.RepositoryRead",
           "sdlc.RepositoryScenarioData",
           "sdlc.RepositorySet",
@@ -15851,7 +15820,7 @@
       },
       "result": {
         "path": ".github/workflows/trame-pull-request.yml",
-        "code": "69fa8e3a"
+        "code": "4b1fe7c6"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -15944,6 +15913,11 @@
             "runners": "RunnersWritten"
           },
           {
+            "name": "npm",
+            "dir": "libs/npm",
+            "runners": "RunnersWritten"
+          },
+          {
             "name": "access",
             "dir": "libs/access",
             "runners": "RunnersWritten"
@@ -15976,7 +15950,7 @@
       },
       "amendedBy": [
         {
-          "by": "sdlc.RepositoryProjectsAmendment2",
+          "by": "sdlc.RepositoryProjectsAmendment3",
           "paths": [
             "value"
           ]
@@ -16160,6 +16134,104 @@
       },
       "active": true,
       "diagnostics": [
+        "warning: Awaits the approval of trame, who answers for “The repository's projects”"
+      ]
+    },
+    {
+      "id": "sdlc.RepositoryProjectsAmendment3",
+      "kind": "amendment",
+      "title": "Trame in public: libs/npm is a project of the repository, carried after the libraries it imports",
+      "source": "src/sdlc.ts:1161",
+      "fields": {
+        "owner": "claude",
+        "why": "Trame in public: libs/npm is a project of the repository, carried after the libraries it imports",
+        "from": "2026-12-16",
+        "patch": {
+          "value": [
+            {
+              "name": "trame",
+              "dir": ".",
+              "runners": "RunnersWritten",
+              "reads": [
+                "reservations"
+              ]
+            },
+            {
+              "name": "std",
+              "dir": "std",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "ci",
+              "dir": "ci",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "team",
+              "dir": "libs/team",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "data",
+              "dir": "libs/data",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "machine",
+              "dir": "libs/machine",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "judgment",
+              "dir": "libs/judgment",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "commands",
+              "dir": "libs/commands",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "documents",
+              "dir": "libs/documents",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "npm",
+              "dir": "libs/npm",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "access",
+              "dir": "libs/access",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "signatures",
+              "dir": "libs/signatures",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "geometry",
+              "dir": "libs/geometry"
+            },
+            {
+              "name": "reservations",
+              "dir": "examples/reservations",
+              "runners": "RunnersWritten",
+              "scenarios": true
+            },
+            {
+              "name": "poselia",
+              "dir": "apps/poselia",
+              "runners": "RunnersWritten"
+            }
+          ]
+        }
+      },
+      "active": true,
+      "diagnostics": [
+        "error: Trame in public: libs/npm is a project of the repository, carried after the libraries it imports ships, and nothing proves it (What it states, published)",
         "warning: Awaits the approval of trame, who answers for “The repository's projects”"
       ]
     },
@@ -16651,7 +16723,7 @@
       },
       "result": {
         "path": ".github/workflows/trame-site.yml",
-        "code": "1e9c2628"
+        "code": "9de069f4"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -16705,7 +16777,7 @@
       },
       "result": {
         "path": "src",
-        "code": "d2b45a68"
+        "code": "6cb865f0"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -18545,9 +18617,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: path.startsWith(specifiers.current) || path.startsWith(specifiers.parent) (src/code/terraform/writer.ts:40, never the way at line 40), meta(p.node).id (src/code/terraform/writer.ts:56, never the way at line 56), sequences.isFirst(i) (src/code/terraform/writer.ts:68, never the way at line 68)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "typescript.ProgramNames",
@@ -33882,6 +33952,16 @@
       "kind": "replaces"
     },
     {
+      "from": "sdlc.RepositoryProjectsAmendment3",
+      "to": "sdlc.RepositoryProjects",
+      "kind": "amends"
+    },
+    {
+      "from": "sdlc.RepositoryProjectsAmendment3",
+      "to": "sdlc.RepositoryProjectsAmendment2",
+      "kind": "replaces"
+    },
+    {
       "from": "sdlc.RepositoryRead",
       "to": "sdlc.ReadTheRepositorySettings",
       "kind": "runs"
@@ -35309,6 +35389,18 @@
       "derived": true
     },
     {
+      "from": "sdlc.RepositoryProjectsAmendment",
+      "to": "sdlc.RepositoryProjectsAmendment3",
+      "kind": "overlaps",
+      "derived": true
+    },
+    {
+      "from": "sdlc.RepositoryProjectsAmendment2",
+      "to": "sdlc.RepositoryProjectsAmendment3",
+      "kind": "overlaps",
+      "derived": true
+    },
+    {
       "from": "sdlc.SiteOnGitHubAmendment",
       "to": "sdlc.SiteOnGitHubAmendment2",
       "kind": "overlaps",
@@ -35344,19 +35436,24 @@
       ],
       "claimants": [
         "sdlc.RepositoryProjectsAmendment",
-        "sdlc.RepositoryProjectsAmendment2"
+        "sdlc.RepositoryProjectsAmendment2",
+        "sdlc.RepositoryProjectsAmendment3"
       ],
       "outcome": "applied",
       "applied": [
-        "sdlc.RepositoryProjectsAmendment2"
+        "sdlc.RepositoryProjectsAmendment3"
       ],
       "replaced": [
         {
           "by": "sdlc.RepositoryProjectsAmendment2",
           "replaced": "sdlc.RepositoryProjectsAmendment"
+        },
+        {
+          "by": "sdlc.RepositoryProjectsAmendment3",
+          "replaced": "sdlc.RepositoryProjectsAmendment2"
         }
       ],
-      "reason": "\"C4: libs/signatures is a project of the repository, carried after the libraries it imports\" replaces \"C7: libs/access is a project of the repository, carried after the libraries it imports\""
+      "reason": "\"C4: libs/signatures is a project of the repository, carried after the libraries it imports\" replaces \"C7: libs/access is a project of the repository, carried after the libraries it imports\"; \"Trame in public: libs/npm is a project of the repository, carried after the libraries it imports\" replaces \"C4: libs/signatures is a project of the repository, carried after the libraries it imports\""
     },
     {
       "target": "sdlc.SiteOnGitHub",
@@ -35384,7 +35481,7 @@
     {
       "severity": "warning",
       "where": "evidence",
-      "what": "66 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
+      "what": "93 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
     }
   ]
 }

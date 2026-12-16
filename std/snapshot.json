@@ -2721,10 +2721,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.15.0",
+        "version": "0.16.0",
         "joins": "library",
         "from": "path",
-        "at": "../ci/releases/0.15.0"
+        "at": "../ci/releases/0.16.0"
       }
     },
     {
@@ -2760,10 +2760,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "joins": "library",
         "from": "path",
-        "at": "../libs/team/releases/0.2.0"
+        "at": "../libs/team/releases/0.3.0"
       }
     },
     {
@@ -3916,6 +3916,19 @@
         "date": "2026-12-16",
         "what": "Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes",
         "fingerprint": "7a0f2756fd0cce6c",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_52_0",
+      "kind": "release",
+      "title": "Version 0.52.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.52.0",
+        "date": "2026-12-16",
+        "what": "A published package says the packages of Trame it is read with and those its code runs with; a source of packages may run a program (npm's)",
+        "fingerprint": "cd1f6f9db3856b2a",
         "language": "shared"
       }
     },
@@ -6478,7 +6491,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -6604,7 +6617,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The standard library",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -12030,6 +12043,46 @@
     },
     {
       "from": "releases.R0_51_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_52_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_52_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_52_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_52_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_52_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_52_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_52_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_52_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

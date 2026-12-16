@@ -37,3 +37,19 @@ Its version leaves how it is made out: where its packages come from, its release
 
 - Released by: trame
 - Serves: [Who acts is declared once](product.md#DeclaredOnce)
+
+<a id="R0_3_0"></a>
+
+### Version 0.3.0
+
+`R0_3_0` · `src/releases.ts:38`
+
+How the company calls its packages on npm: a catalog the projects read
+
+- Version: `0.3.0`
+- Released on: 16 December 2026
+- Fingerprint: `ecffbf6f84ccd58f`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who acts is declared once](product.md#DeclaredOnce)

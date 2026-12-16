@@ -24,27 +24,28 @@ flowchart TB
   subgraph releases["Team · Releases"]
     n9["Version 0.1.0<br/><small>Release</small>"]:::neutral
     n10["Version 0.2.0<br/><small>Release</small>"]:::neutral
+    n11["Version 0.3.0<br/><small>Release</small>"]:::neutral
   end
   subgraph sdlc["Team · SDLC"]
-    n11["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n12["The next version<br/><small>Shipment</small>"]:::unknown
-    n13["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
-    n14["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n15["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n16["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n17["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n18["The people of the repository<br/><small>Artefact</small>"]:::unknown
-    n19["How a version is made<br/><small>Policy</small>"]:::neutral
+    n12["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
+    n13["The next version<br/><small>Shipment</small>"]:::held
+    n14["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
+    n15["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n16["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n17["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n18["What it states, published<br/><small>Obligation</small>"]:::neutral
+    n19["The people of the repository<br/><small>Artefact</small>"]:::held
+    n20["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Team · What it takes"]
-    n20["Browser<br/><small>Environment</small>"]:::neutral
-    n21["commands<br/><small>Package</small>"]:::neutral
-    n22["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n23["documents<br/><small>Package</small>"]:::neutral
-    n24["Local<br/><small>Environment</small>"]:::neutral
-    n25["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n26["std<br/><small>Package</small>"]:::neutral
-    n27["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n21["Browser<br/><small>Environment</small>"]:::neutral
+    n22["commands<br/><small>Package</small>"]:::neutral
+    n23["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n24["documents<br/><small>Package</small>"]:::neutral
+    n25["Local<br/><small>Environment</small>"]:::neutral
+    n26["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n27["std<br/><small>Package</small>"]:::neutral
+    n28["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   end
   n1 -->|Serves| n8
   n2 -->|Serves| n8
@@ -58,23 +59,24 @@ flowchart TB
   n9 -->|Serves| n8
   n10 -->|Serves| n8
   n11 -->|Serves| n8
-  n11 -->|Applied by| n13
-  n12 -->|Ships| n18
-  n12 -->|Follows the policy| n19
-  n13 -->|In| n24
-  n15 -->|Runs elsewhere| n12
-  n15 -->|Its writer's settings| n14
-  n16 -->|Ships| n15
-  n17 -->|Serves| n8
-  n19 -->|Its obligations| n17
-  n21 -->|Serves| n8
-  n22 -->|In| n24
-  n23 -->|Serves| n8
-  n25 -->|In| n20
-  n26 -->|Serves| n8
+  n12 -->|Serves| n8
+  n12 -->|Applied by| n14
+  n13 -->|Ships| n19
+  n13 -->|Follows the policy| n20
+  n14 -->|In| n25
+  n16 -->|Runs elsewhere| n13
+  n16 -->|Its writer's settings| n15
+  n17 -->|Ships| n16
+  n18 -->|Serves| n8
+  n20 -->|Its obligations| n18
+  n22 -->|Serves| n8
+  n23 -->|In| n25
+  n24 -->|Serves| n8
+  n26 -->|In| n21
   n27 -->|Serves| n8
-  n27 -->|Applied by| n22
-  n27 -->|Applied by| n25
+  n28 -->|Serves| n8
+  n28 -->|Applied by| n23
+  n28 -->|Applied by| n26
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

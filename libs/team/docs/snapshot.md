@@ -20,10 +20,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.15.0
+- Version: 0.16.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.15.0
+- Its path: ../../ci/releases/0.16.0
 - Serves: Who acts is declared once
 
 ### The judgment
@@ -125,6 +125,18 @@ Release · `R0_2_0`
 - Language: shared
 - Serves: Who acts is declared once
 
+### Version 0.3.0
+
+Release · `R0_3_0`
+
+- Released by: trame
+- Version: 0.3.0
+- Released on: 2026-12-16
+- What changes: How the company calls its packages on npm: a catalog the projects read
+- Fingerprint: ecffbf6f84ccd58f
+- Language: shared
+- Serves: Who acts is declared once
+
 ## Team · SDLC
 
 ### How a pull request is checked on GitHub
@@ -165,7 +177,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The people of the repository
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -174,7 +186,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -244,9 +256,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.51.0
+- Version: 0.52.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.51.0
+- Its path: ../../std/releases/0.52.0
 - Serves: Who acts is declared once
 
 ### What the libraries offer, taken: CommandsOnAMachine

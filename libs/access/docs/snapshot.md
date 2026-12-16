@@ -365,10 +365,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.15.0
+- Version: 0.16.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.15.0
+- Its path: ../../ci/releases/0.16.0
 - Serves: Callers known
 
 ### The library of data
@@ -412,10 +412,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.2.0
+- Version: 0.3.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../team/releases/0.2.0
+- Its path: ../team/releases/0.3.0
 - Serves: Callers known
 
 ### std
@@ -424,10 +424,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.51.0
+- Version: 0.52.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.51.0
+- Its path: ../../std/releases/0.52.0
 - Serves: Callers known
 
 ## Access · Product

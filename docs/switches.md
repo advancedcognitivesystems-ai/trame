@@ -25,26 +25,26 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [How a branch is classed](branches.md#BranchClassing) | `src/code/engine/branch-classes.ts:82` | a truth | `refused.classes.includes(c)` | [Which branches are refused](branches.md#BranchesRefused) | not measured |
 | [How a branch is classed](branches.md#BranchClassing) | `src/code/engine/branch-classes.ts:101` | a truth | `tested.classes.includes(c)` | [Which branches the scenarios run both ways](branches.md#BranchesTested) | not measured |
 | [A sample of two ways](branches.md#TwoWays) | `src/code/samples/two-ways.ts:8` | a threshold | `x > limit` | [The limit of the sample of two ways](branches.md#TwoWaysLimit) | both ways |
-| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:121` | a truth | `deps.values.isText(pinned)` | [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | both ways |
-| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:141` | an equality | `r.status !== deps.exitStatus.success` | [Day of the scenarios](platform.md#TestDay) | both ways |
-| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:184` | a presence | `built === undefined` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | both ways |
-| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:191` | a presence | `ex0 === undefined` | [Day of the scenarios](platform.md#TestDay), [Example project](platform.md#ExampleRoot), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | both ways |
-| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:197` | a presence | `self0 === undefined` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | both ways |
-| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:209` | a presence | `assembled === undefined` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | both ways |
-| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:217` | a presence | `built === undefined` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths) | both ways |
-| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:219` | a truth | `!(await compare(lib.root, join(tmp, saves.reference), join(tmp, saves.candidate)))` | [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | both ways |
-| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:224` | a presence | `ex1 === undefined` | [Day of the scenarios](platform.md#TestDay), [Example project](platform.md#ExampleRoot), [Paths](architecture.md#Paths) | both ways |
-| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:230` | a presence | `self1 === undefined` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths) | both ways |
-| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:236` | a presence | `reassembled === undefined` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths) | both ways |
-| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:243` | a presence | `self2 === undefined` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths) | both ways |
-| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:253` | a presence | `again === undefined` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths) | both ways |
-| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:259` | a truth | `x.trim()` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths) | both ways |
-| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:265` | an equality | `r.language === LanguageUse.shared && r.version !== inPlace` | [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | both ways |
-| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:267` | a truth | `!sample.length` | [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading), [Generations that share the language](generations.md#LanguageSharing) | one way |
-| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:271` | an equality | `ran.status === deps.exitStatus.success` | [Day of the scenarios](platform.md#TestDay), [Example project](platform.md#ExampleRoot), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading), [Generations that share the language](generations.md#LanguageSharing) | both ways |
-| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:294` | a truth | `!deps.accept(report)` | [Day of the scenarios](platform.md#TestDay), [Example project](platform.md#ExampleRoot), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | both ways |
-| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:332` | a truth | `!existsSync(archived)` | [Length of a fingerprint](engine.md#Fingerprint), [Hashing](architecture.md#Hashing), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | one way |
-| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:399` | a truth | `!deps.project.isHome(project)` | [Example project](platform.md#ExampleRoot), [Paths](architecture.md#Paths) | both ways |
+| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:121` | a truth | `deps.values.isText(pinned)` | [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | not measured |
+| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:141` | an equality | `r.status !== deps.exitStatus.success` | [Day of the scenarios](platform.md#TestDay) | not measured |
+| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:184` | a presence | `built === undefined` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | not measured |
+| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:191` | a presence | `ex0 === undefined` | [Day of the scenarios](platform.md#TestDay), [Example project](platform.md#ExampleRoot), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | not measured |
+| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:197` | a presence | `self0 === undefined` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | not measured |
+| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:209` | a presence | `assembled === undefined` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | not measured |
+| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:217` | a presence | `built === undefined` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths) | not measured |
+| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:219` | a truth | `!(await compare(lib.root, join(tmp, saves.reference), join(tmp, saves.candidate)))` | [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | not measured |
+| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:224` | a presence | `ex1 === undefined` | [Day of the scenarios](platform.md#TestDay), [Example project](platform.md#ExampleRoot), [Paths](architecture.md#Paths) | not measured |
+| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:230` | a presence | `self1 === undefined` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths) | not measured |
+| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:236` | a presence | `reassembled === undefined` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths) | not measured |
+| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:243` | a presence | `self2 === undefined` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths) | not measured |
+| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:253` | a presence | `again === undefined` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths) | not measured |
+| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:259` | a truth | `x.trim()` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths) | not measured |
+| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:265` | an equality | `r.language === LanguageUse.shared && r.version !== inPlace` | [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | not measured |
+| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:267` | a truth | `!sample.length` | [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading), [Generations that share the language](generations.md#LanguageSharing) | not measured |
+| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:271` | an equality | `ran.status === deps.exitStatus.success` | [Day of the scenarios](platform.md#TestDay), [Example project](platform.md#ExampleRoot), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading), [Generations that share the language](generations.md#LanguageSharing) | not measured |
+| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:294` | a truth | `!deps.accept(report)` | [Day of the scenarios](platform.md#TestDay), [Example project](platform.md#ExampleRoot), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | not measured |
+| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:332` | a truth | `!existsSync(archived)` | [Length of a fingerprint](engine.md#Fingerprint), [Hashing](architecture.md#Hashing), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | not measured |
+| [Advance](commands.md#Advance) | `src/code/commands/advance.ts:399` | a truth | `!deps.project.isHome(project)` | [Example project](platform.md#ExampleRoot), [Paths](architecture.md#Paths) | not measured |
 | [An amendment prepared](commands.md#Amending) | `src/code/commands/amending.ts:134` | a presence | `prepared.refused !== undefined \|\| !prepared.record \|\| a.dryRun` | [Project layout](conventions.md#Layout), [Prelude](architecture.md#Prelude) | not measured |
 | [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:247` | a truth | `imports.length \|\| kindsRefused.length \|\| viewsRefused.length` | [Columns in the terminal](../libs/documents/releases/0.9.0/docs/text.md#TerminalColumns), [Terminal text](../libs/documents/releases/0.9.0/docs/text.md#TerminalText) | not measured |
 | [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:253` | a truth | `kindsRefused.length` | [Columns in the terminal](../libs/documents/releases/0.9.0/docs/text.md#TerminalColumns), [Terminal text](../libs/documents/releases/0.9.0/docs/text.md#TerminalText) | not measured |
@@ -56,11 +56,11 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:432` | a truth | `!read` | [Columns in the terminal](../libs/documents/releases/0.9.0/docs/text.md#TerminalColumns), [Process](architecture.md#Process), [Terminal text](../libs/documents/releases/0.9.0/docs/text.md#TerminalText), [Paths](architecture.md#Paths), [Project layout](conventions.md#Layout) | not measured |
 | [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:467` | a presence | `c.published` | [Columns in the terminal](../libs/documents/releases/0.9.0/docs/text.md#TerminalColumns), [Terminal text](../libs/documents/releases/0.9.0/docs/text.md#TerminalText), [Project layout](conventions.md#Layout) | not measured |
 | [Ship](commands.md#Ship) | `src/code/commands/ship.ts:256` | a presence | `fingerprint === undefined` | [Bundler](architecture.md#Bundler), [Paths](architecture.md#Paths), [The fingerprint of a program](shipping.md#ProgramBundle), [File reading](architecture.md#FileReading) | not measured |
-| [Write the manifest](commands.md#WriteManifest) | `src/code/commands/manifest.ts:121` | an equality | `!deps.reading.existsSync(tsconfig) \|\| deps.reading.readFileSync(tsconfig, deps.encodings.utf8) !== configured` | [JSON formatting](../std/releases/0.51.0/docs/text.md#JsonFormatting), [Paths](architecture.md#Paths), [Prelude](architecture.md#Prelude), [File reading](architecture.md#FileReading), [Options of the static reading](engine.md#TypeScriptOptions) | both ways |
-| [Write the manifest](commands.md#WriteManifest) | `src/code/commands/manifest.ts:168` | an equality | `JSON.stringify(derived) !== JSON.stringify(configuration)` | [Where a package comes from](../std/releases/0.51.0/docs/tooling.md#PackageSources), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | both ways |
-| [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer) | `src/doctor.ts:116` | an equality | `ran.status === exitStatus.success` | [Paths](architecture.md#Paths), [What the doctor writes, runs and waits for](doctor.md#DoctorProbe), [Programs](architecture.md#Programs), [File trees](architecture.md#FileTrees) | both ways |
-| [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer) | `src/doctor.ts:136` | a truth | `kept` | [What the doctor writes, runs and waits for](doctor.md#DoctorProbe), [Runs kept](architecture.md#KeptRuns), [File trees](architecture.md#FileTrees) | one way |
-| [A directory copied is the same as the original](doctor.md#TreesAnswer) | `src/doctor.ts:97` | a truth | `trees.files(copy).includes(probe.file)` | [What the doctor writes, runs and waits for](doctor.md#DoctorProbe), [File trees](architecture.md#FileTrees) | one way |
+| [Write the manifest](commands.md#WriteManifest) | `src/code/commands/manifest.ts:121` | an equality | `!deps.reading.existsSync(tsconfig) \|\| deps.reading.readFileSync(tsconfig, deps.encodings.utf8) !== configured` | [JSON formatting](../std/releases/0.52.0/docs/text.md#JsonFormatting), [Paths](architecture.md#Paths), [Prelude](architecture.md#Prelude), [File reading](architecture.md#FileReading), [Options of the static reading](engine.md#TypeScriptOptions) | not measured |
+| [Write the manifest](commands.md#WriteManifest) | `src/code/commands/manifest.ts:168` | an equality | `JSON.stringify(derived) !== JSON.stringify(configuration)` | [Where a package comes from](../std/releases/0.52.0/docs/tooling.md#PackageSources), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | not measured |
+| [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer) | `src/doctor.ts:116` | an equality | `ran.status === exitStatus.success` | [Paths](architecture.md#Paths), [What the doctor writes, runs and waits for](doctor.md#DoctorProbe), [Programs](architecture.md#Programs), [File trees](architecture.md#FileTrees) | not measured |
+| [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer) | `src/doctor.ts:136` | a truth | `kept` | [What the doctor writes, runs and waits for](doctor.md#DoctorProbe), [Runs kept](architecture.md#KeptRuns), [File trees](architecture.md#FileTrees) | not measured |
+| [A directory copied is the same as the original](doctor.md#TreesAnswer) | `src/doctor.ts:97` | a truth | `trees.files(copy).includes(probe.file)` | [What the doctor writes, runs and waits for](doctor.md#DoctorProbe), [File trees](architecture.md#FileTrees) | not measured |
 | [Compilation API](engine.md#CompilationApi) | `src/code/engine/compilation-api.ts:371` | an equality | `v.kind === k.name` | [Prelude](architecture.md#Prelude), [Default rank](conventions.md#DefaultRank) | not measured |
 | [Compilation API](engine.md#CompilationApi) | `src/code/engine/compilation-api.ts:372` | a truth | `!k.summary \|\| !mine.length` | [Prelude](architecture.md#Prelude), [Default rank](conventions.md#DefaultRank) | not measured |
 | [Compilation API](engine.md#CompilationApi) | `src/code/engine/compilation-api.ts:374` | a truth | `s` | [Prelude](architecture.md#Prelude), [Default rank](conventions.md#DefaultRank) | not measured |
@@ -165,20 +165,20 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:22` | a presence | `rest === undefined` | [The language's names](conventions.md#LanguageNames) | not measured |
 | [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:42` | a truth | `specifier.startsWith(prefix)` | [The language's names](conventions.md#LanguageNames) | not measured |
 | [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:47` | a presence | `file === undefined` | [The language's names](conventions.md#LanguageNames), [Prelude](architecture.md#Prelude) | not measured |
-| [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | `src/code/sdlc/apply-the-repository-settings.ts:10` | a presence | `refused !== undefined` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.51.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | one way |
-| [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | `src/code/sdlc/apply-the-repository-settings.ts:12` | a presence | `state === undefined` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.51.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | one way |
-| [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | `src/code/sdlc/apply-the-repository-settings.ts:14` | a truth | `counts.isEmpty(differences)` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.51.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | one way |
-| [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | `src/code/sdlc/apply-the-repository-settings.ts:18` | a presence | `JSON.stringify(d.decided)` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.51.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | never |
-| [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | `src/code/sdlc/apply-the-repository-settings.ts:18` | a presence | `JSON.stringify(d.found)` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.51.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | never |
-| [Open the graph page](sdlc.md#OpenTheGraphPage) | `src/code/sdlc/open-the-graph-page.ts:13` | a truth | `await none(selectors.documents)` | [Headless browser](../std/releases/0.51.0/docs/tooling.md#HeadlessBrowser), [Language](messages.md#Language) | both ways |
-| [Open the graph page](sdlc.md#OpenTheGraphPage) | `src/code/sdlc/open-the-graph-page.ts:14` | a truth | `await none(selectors.shown)` | [Headless browser](../std/releases/0.51.0/docs/tooling.md#HeadlessBrowser), [Language](messages.md#Language) | both ways |
-| [Open the graph page](sdlc.md#OpenTheGraphPage) | `src/code/sdlc/open-the-graph-page.ts:15` | a truth | `await none(selectors.nodes)` | [Headless browser](../std/releases/0.51.0/docs/tooling.md#HeadlessBrowser), [Language](messages.md#Language) | both ways |
-| [Open the graph page](sdlc.md#OpenTheGraphPage) | `src/code/sdlc/open-the-graph-page.ts:16` | a truth | `await none(selectors.figureDocument)` | [Headless browser](../std/releases/0.51.0/docs/tooling.md#HeadlessBrowser), [Language](messages.md#Language) | both ways |
-| [Open the graph page](sdlc.md#OpenTheGraphPage) | `src/code/sdlc/open-the-graph-page.ts:21` | a truth | `await none(selectors.figure)` | [Headless browser](../std/releases/0.51.0/docs/tooling.md#HeadlessBrowser), [Language](messages.md#Language) | both ways |
-| [Read the repository's settings](sdlc.md#ReadTheRepositorySettings) | `src/code/sdlc/read-the-repository-settings.ts:10` | a presence | `state === undefined` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.51.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | one way |
-| [Read the repository's settings](sdlc.md#ReadTheRepositorySettings) | `src/code/sdlc/read-the-repository-settings.ts:12` | a truth | `counts.isEmpty(differences)` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.51.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | both ways |
-| [Read the repository's settings](sdlc.md#ReadTheRepositorySettings) | `src/code/sdlc/read-the-repository-settings.ts:16` | a presence | `JSON.stringify(d.decided)` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.51.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | one way |
-| [Read the repository's settings](sdlc.md#ReadTheRepositorySettings) | `src/code/sdlc/read-the-repository-settings.ts:16` | a presence | `JSON.stringify(d.found)` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.51.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | both ways |
+| [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | `src/code/sdlc/apply-the-repository-settings.ts:10` | a presence | `refused !== undefined` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.52.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | one way |
+| [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | `src/code/sdlc/apply-the-repository-settings.ts:12` | a presence | `state === undefined` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.52.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | one way |
+| [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | `src/code/sdlc/apply-the-repository-settings.ts:14` | a truth | `counts.isEmpty(differences)` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.52.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | one way |
+| [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | `src/code/sdlc/apply-the-repository-settings.ts:18` | a presence | `JSON.stringify(d.decided)` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.52.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | never |
+| [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | `src/code/sdlc/apply-the-repository-settings.ts:18` | a presence | `JSON.stringify(d.found)` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.52.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | never |
+| [Open the graph page](sdlc.md#OpenTheGraphPage) | `src/code/sdlc/open-the-graph-page.ts:13` | a truth | `await none(selectors.documents)` | [Headless browser](../std/releases/0.52.0/docs/tooling.md#HeadlessBrowser), [Language](messages.md#Language) | both ways |
+| [Open the graph page](sdlc.md#OpenTheGraphPage) | `src/code/sdlc/open-the-graph-page.ts:14` | a truth | `await none(selectors.shown)` | [Headless browser](../std/releases/0.52.0/docs/tooling.md#HeadlessBrowser), [Language](messages.md#Language) | both ways |
+| [Open the graph page](sdlc.md#OpenTheGraphPage) | `src/code/sdlc/open-the-graph-page.ts:15` | a truth | `await none(selectors.nodes)` | [Headless browser](../std/releases/0.52.0/docs/tooling.md#HeadlessBrowser), [Language](messages.md#Language) | both ways |
+| [Open the graph page](sdlc.md#OpenTheGraphPage) | `src/code/sdlc/open-the-graph-page.ts:16` | a truth | `await none(selectors.figureDocument)` | [Headless browser](../std/releases/0.52.0/docs/tooling.md#HeadlessBrowser), [Language](messages.md#Language) | both ways |
+| [Open the graph page](sdlc.md#OpenTheGraphPage) | `src/code/sdlc/open-the-graph-page.ts:21` | a truth | `await none(selectors.figure)` | [Headless browser](../std/releases/0.52.0/docs/tooling.md#HeadlessBrowser), [Language](messages.md#Language) | both ways |
+| [Read the repository's settings](sdlc.md#ReadTheRepositorySettings) | `src/code/sdlc/read-the-repository-settings.ts:10` | a presence | `state === undefined` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.52.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | one way |
+| [Read the repository's settings](sdlc.md#ReadTheRepositorySettings) | `src/code/sdlc/read-the-repository-settings.ts:12` | a truth | `counts.isEmpty(differences)` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.52.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | both ways |
+| [Read the repository's settings](sdlc.md#ReadTheRepositorySettings) | `src/code/sdlc/read-the-repository-settings.ts:16` | a presence | `JSON.stringify(d.decided)` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.52.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | one way |
+| [Read the repository's settings](sdlc.md#ReadTheRepositorySettings) | `src/code/sdlc/read-the-repository-settings.ts:16` | a presence | `JSON.stringify(d.found)` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.52.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | both ways |
 | [A measure recorded](shipping.md#MeasureRecording) | `src/code/commands/measure-records.ts:48` | a truth | `reading.existsSync(file)` | [Paths](architecture.md#Paths), [Where measures are kept](shipping.md#MeasureRecords) | not measured |
 | [The plan of a run elsewhere](shipping.md#ShipmentRunPlan) | `src/code/commands/run-plan.ts:80` | a presence | `lib !== undefined && locked(lib.home)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | not measured |
 | [The plan of a run elsewhere](shipping.md#ShipmentRunPlan) | `src/code/commands/run-plan.ts:101` | a presence | `generationLock !== undefined && generationLock !== repositoryLock` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | not measured |
@@ -198,37 +198,37 @@ What the body receives, or what a port answers with it: the product's data
 |---|---|---|
 | [How a branch is classed](branches.md#BranchClassing) | 23 | 0 |
 | [The add-ons of a command the engine keeps](commands.md#AddOns) | 11 | 0 |
-| [Advance](commands.md#Advance) | 31 | 11 |
+| [Advance](commands.md#Advance) | 31 | 0 |
 | [Amend](commands.md#Amend) | 7 | 0 |
 | [An amendment prepared](commands.md#Amending) | 20 | 0 |
 | [Assembler](commands.md#Assembler) | 17 | 0 |
-| [Audit the packages](commands.md#Audit) | 13 | 2 |
+| [Audit the packages](commands.md#Audit) | 13 | 0 |
 | [A command of the project, or a view](commands.md#CommandOrView) | 16 | 0 |
 | [Deliver](commands.md#Deliver) | 10 | 0 |
-| [Ask the machine](commands.md#Doctor) | 3 | 1 |
+| [Ask the machine](commands.md#Doctor) | 3 | 0 |
 | [Evidence brought back](commands.md#EvidenceBringing) | 7 | 4 |
 | [Evidence given](commands.md#EvidenceGiving) | 34 | 0 |
 | [How the evidence a command writes is sealed](commands.md#EvidenceSealing) | 7 | 0 |
 | [Rewriting an example](commands.md#ExampleRewriting) | 9 | 4 |
 | [Examples](commands.md#Examples) | 8 | 0 |
 | [Help](commands.md#Help) | 7 | 0 |
-| [Start a project](commands.md#Init) | 16 | 10 |
+| [Start a project](commands.md#Init) | 16 | 0 |
 | [Preparation](commands.md#Preparation) | 38 | 0 |
 | [What a person may do to a project, through the API](commands.md#ProjectActs) | 4 | 0 |
 | [The project's commands](commands.md#ProjectCommands) | 12 | 0 |
-| [The project's page](commands.md#ProjectPage) | 9 | 3 |
-| [Publish](commands.md#Publish) | 5 | 3 |
+| [The project's page](commands.md#ProjectPage) | 9 | 0 |
+| [Publish](commands.md#Publish) | 5 | 0 |
 | [Record evidence](commands.md#RecordEvidence) | 8 | 0 |
 | [A module of references](commands.md#ReferencesModule) | 4 | 0 |
-| [Fill the registry](commands.md#Registry) | 5 | 1 |
+| [Fill the registry](commands.md#Registry) | 5 | 0 |
 | [Release a version](commands.md#Release) | 19 | 0 |
 | [Render a view](commands.md#RenderView) | 5 | 0 |
 | [Run a component](commands.md#Run) | 1 | 0 |
 | [Ship](commands.md#Ship) | 60 | 0 |
-| [What a project takes, written](commands.md#Taking) | 22 | 1 |
+| [What a project takes, written](commands.md#Taking) | 22 | 0 |
 | [Test the laws](commands.md#TestKinds) | 3 | 0 |
-| [Upgrade](commands.md#Upgrade) | 11 | 1 |
-| [Write the manifest](commands.md#WriteManifest) | 18 | 4 |
+| [Upgrade](commands.md#Upgrade) | 11 | 0 |
+| [Write the manifest](commands.md#WriteManifest) | 18 | 0 |
 | [Style of a delivered page](delivery.md#DeliveredStyle) | 1 | 0 |
 | [The names a bundle is led by](delivery.md#NamesLed) | 1 | 0 |
 | [Visible text](documents.md#VisibleText) | 2 | 2 |
@@ -254,20 +254,20 @@ What the body receives, or what a port answers with it: the product's data
 | [Views](engine.md#Views) | 9 | 0 |
 | [Watching a project](engine.md#Watching) | 2 | 0 |
 | [Wiring](engine.md#Wiring) | 47 | 0 |
-| [Accept a candidate](generations.md#AcceptCandidate) | 1 | 1 |
+| [Accept a candidate](generations.md#AcceptCandidate) | 1 | 0 |
 | [Records of the releases](generations.md#ReleaseRecords) | 10 | 0 |
 | [Drivers](languages.md#Drivers) | 19 | 0 |
-| [Answers without crashing](laws.md#AnswersWithoutCrashing) | 1 | 1 |
-| [A blocking hole has an owner](laws.md#BlockingHoleHasOwner) | 2 | 1 |
-| [Complete declaration](laws.md#CompleteDeclaration) | 2 | 2 |
+| [Answers without crashing](laws.md#AnswersWithoutCrashing) | 1 | 0 |
+| [A blocking hole has an owner](laws.md#BlockingHoleHasOwner) | 2 | 0 |
+| [Complete declaration](laws.md#CompleteDeclaration) | 2 | 0 |
 | [Complete declaration of a view](laws.md#CompleteViewDeclaration) | 2 | 0 |
-| [A hole says what is wrong by its code](laws.md#HoleHasCode) | 1 | 1 |
+| [A hole says what is wrong by its code](laws.md#HoleHasCode) | 1 | 0 |
 | [Produces only the intermediate format](laws.md#IntermediateFormatOnly) | 1 | 0 |
-| [Without evidence, the status is unknown](laws.md#UnknownWithoutEvidence) | 1 | 1 |
+| [Without evidence, the status is unknown](laws.md#UnknownWithoutEvidence) | 1 | 0 |
 | [What belongs to a library](libraries.md#LibraryOfAModule) | 1 | 0 |
 | [A release is settled](libraries.md#ReleaseIsSettled) | 1 | 0 |
 | [Order of versions](packages.md#VersionOrder) | 5 | 0 |
-| [Checked by TypeScript 7](platform.md#CheckedByTypeScriptSeven) | 4 | 2 |
+| [Checked by TypeScript 7](platform.md#CheckedByTypeScriptSeven) | 4 | 0 |
 | [Checked by TypeScript 6](platform.md#CheckedByTypeScriptSix) | 1 | 1 |
 | [Trees on disk](platform.md#DiskTrees) | 1 | 0 |
 | [Example process](platform.md#ExampleProcess) | 2 | 0 |
@@ -294,7 +294,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Checks of a body](syntax.md#BodyChecks) | 7 | 0 |
 | [Syntax reader](syntax.md#SyntaxReader) | 50 | 0 |
 | [Text](terraform.md#HclString) | 3 | 0 |
-| [Value](terraform.md#HclValue) | 6 | 6 |
+| [Value](terraform.md#HclValue) | 6 | 0 |
 | [Checks of a Terraform module](terraform.md#TerraformChecks) | 23 | 0 |
 | [Terraform writer](terraform.md#TerraformWriter) | 3 | 0 |
 | [TypeScript writer](typescript.md#TypeScriptWriter) | 32 | 0 |
@@ -310,7 +310,7 @@ A decided value alone: a flag, a threshold
 | [Laws](engine.md#Laws) | `src/code/engine/laws.ts:331` | a truth | `module.endsWith(specifiers.pattern)` | [The language's names](conventions.md#LanguageNames) | not measured |
 | [Laws](engine.md#Laws) | `src/code/engine/laws.ts:333` | a presence | `prefix !== undefined` | [The language's names](conventions.md#LanguageNames) | not measured |
 | [Views](engine.md#Views) | `src/code/engine/views.ts:81` | a truth | `groupRank(a.group) - groupRank(b.group) \|\| (a.order ?? deps.rank) - (b.order ?? deps.rank)` | [Order of the view groups](conventions.md#ViewGroupOrder), [Default rank](conventions.md#DefaultRank) | not measured |
-| [Watching a project](engine.md#Watching) | `src/code/engine/watching.ts:27` | a truth | `!deps.leftovers.endings.some((ending) => path.endsWith(ending))` | [Files an editor leaves](engine.md#EditorLeftovers) | never |
+| [Watching a project](engine.md#Watching) | `src/code/engine/watching.ts:27` | a truth | `!deps.leftovers.endings.some((ending) => path.endsWith(ending))` | [Files an editor leaves](engine.md#EditorLeftovers) | not measured |
 | [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:20` | a presence | `after === undefined` | [The language's names](conventions.md#LanguageNames) | not measured |
 | [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:21` | a presence | `after === undefined` | [The language's names](conventions.md#LanguageNames) | not measured |
 | [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | `src/sdlc.ts:871` | a truth | `scenarios` | [The repository's projects](sdlc.md#RepositoryProjects) | both ways |
@@ -362,13 +362,13 @@ Nothing the graph passes: the body's constants and its own values
 | Node | Branches | Run both ways |
 |---|---|---|
 | [How a branch is classed](branches.md#BranchClassing) | 1 | 0 |
-| [Advance](commands.md#Advance) | 4 | 2 |
+| [Advance](commands.md#Advance) | 4 | 0 |
 | [Deliver](commands.md#Deliver) | 2 | 0 |
-| [Ask the machine](commands.md#Doctor) | 1 | 1 |
-| [Start a project](commands.md#Init) | 1 | 1 |
+| [Ask the machine](commands.md#Doctor) | 1 | 0 |
+| [Start a project](commands.md#Init) | 1 | 0 |
 | [Preparation](commands.md#Preparation) | 6 | 0 |
 | [Ship](commands.md#Ship) | 1 | 0 |
-| [What a project takes, written](commands.md#Taking) | 6 | 1 |
+| [What a project takes, written](commands.md#Taking) | 6 | 0 |
 | [Upgrade](commands.md#Upgrade) | 1 | 0 |
 | [Assembly](engine.md#Assembly) | 3 | 0 |
 | [Compilation API](engine.md#CompilationApi) | 9 | 0 |
