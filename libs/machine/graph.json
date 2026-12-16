@@ -178,9 +178,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "170",
+        "version": "171",
         "joins": "language",
-        "at": "../../generations/g170"
+        "at": "../../generations/g171"
       },
       "diagnostics": []
     },
@@ -207,9 +207,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.49.0",
+        "version": "0.50.0",
         "joins": "library",
-        "at": "../../std/releases/0.49.0"
+        "at": "../../std/releases/0.50.0"
       },
       "diagnostics": []
     },
@@ -458,7 +458,7 @@
       },
       "result": {
         "path": "src",
-        "code": "3eb5b0d2"
+        "code": "a31c1e06"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

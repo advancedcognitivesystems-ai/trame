@@ -65,7 +65,7 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "170",
+        "version": "171",
         "joins": "language",
         "from": "registry"
       },
@@ -93,7 +93,7 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.49.0",
+        "version": "0.50.0",
         "joins": "library",
         "from": "registry"
       },
@@ -294,7 +294,7 @@
       },
       "result": {
         "path": "src",
-        "code": "b918c853"
+        "code": "becba6d8"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

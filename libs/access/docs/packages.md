@@ -78,13 +78,13 @@ The families of obligations the project's versions are judged by, its rules and 
 The language the library is written in, at the generation the repository runs, by its path: g153, whose programs ask a component's admission before the body of an entry point whose audience carries an identity.
 
 - Name: `trame`
-- Version: `170`
+- Version: `171`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
-- Its path: `../../generations/g170`
+- Its path: `../../generations/g171`
 
 - Owner: trame
 - Serves: [Callers known](product.md#CallersKnown)
@@ -119,14 +119,14 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The standard library: the caller of a request and its scope (std 0.42.0's access), HTTP's statuses and headers, the clock, the measures, the patterns.
 
 - Name: `std`
-- Version: `0.49.0`
+- Version: `0.50.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../../std/releases/0.49.0`
+- Its path: `../../std/releases/0.50.0`
 
 - Owner: trame
 - Serves: [Callers known](product.md#CallersKnown)

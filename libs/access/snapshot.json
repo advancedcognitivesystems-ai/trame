@@ -710,9 +710,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "170",
+        "version": "171",
         "joins": "language",
-        "at": "../../generations/g170"
+        "at": "../../generations/g171"
       }
     },
     {
@@ -735,10 +735,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.49.0",
+        "version": "0.50.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.49.0"
+        "at": "../../std/releases/0.50.0"
       }
     },
     {

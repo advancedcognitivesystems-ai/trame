@@ -2747,10 +2747,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "170",
+        "version": "171",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g170"
+        "at": "../generations/g171"
       }
     },
     {
@@ -3890,6 +3890,19 @@
         "date": "2026-10-26",
         "what": "Seeded draws: a number, an integer between bounds, an element by its weight, the same from the same seed",
         "fingerprint": "c0645b631e7479b5",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_50_0",
+      "kind": "release",
+      "title": "Version 0.50.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.50.0",
+        "date": "2026-12-16",
+        "what": "The sources of each origin are std's extension point OriginSources, beside PackageSources, so that a library offers one; npm is an origin",
+        "fingerprint": "9c89db86d4c1736f",
         "language": "shared"
       }
     },
@@ -11898,6 +11911,46 @@
     {
       "from": "releases.R0_5_0",
       "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_50_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_50_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_50_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_50_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_50_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_50_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_50_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_50_0",
+      "to": "product.VersionsThatHold",
       "kind": "serves"
     },
     {

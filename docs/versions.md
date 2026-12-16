@@ -1,8 +1,8 @@
 # Versions
 
-*The releases of the components on 30 October 2026, newest first. A project runs the release its configuration pins.*
+*The releases of the components on 16 December 2026, newest first. A project runs the release its configuration pins.*
 
-> **170 releases of 1 component; 160 releases on a language of their own**
+> **171 releases of 1 component; 160 releases on a language of their own**
 
 ## Trame on the command line
 
@@ -10,6 +10,7 @@ Each release, newest first: what changed, the release that assembled it, and whe
 
 | Release | Released on | What changes | Assembled by | Language |
 |---|---|---|---|---|
+| [Generation 171](releases.md#G171) | 16 December 2026 | A version names the modules it leaves out, and trame release freezes only what it carries; the sources of each origin are std's (0.50.0) | [Generation 170](releases.md#G170) | shared |
 | [Generation 170](releases.md#G170) | 12 December 2026 | The readings of TypeScript and tree-sitter are kept beside each project by the code that reads them (its own code), in one place for every engine and in the scenarios too: a build after a change to a body of the engine, or after an advance, reads again only what the new code reads otherwise | [Generation 169](releases.md#G169) | shared |
 | [Generation 169](releases.md#G169) | 12 December 2026 | A body may receive its own code (OwnCode): the fingerprint of the code that runs when it is wired, which what it keeps beyond its process is kept under; the digests of the files a project reads are kept for the whole process, and the memory files of the scenarios say the size and time of the disk's | [Generation 168](releases.md#G168) | shared |
 | [Generation 168](releases.md#G168) | 12 December 2026 | The graph's queries share their methods and sort each list once; the nodes indexed by kind and by name | [Generation 167](releases.md#G167) | shared |

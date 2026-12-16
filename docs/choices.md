@@ -1,6 +1,6 @@
 # Technical choices
 
-*What answers each port in each environment on 30 October 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 16 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
 > **50 technical choices for 80 ports, in 4 environments**
 
@@ -102,7 +102,7 @@
 
 ### The browser runs the page
 
-`TheBrowserRunsThePage` · `src/browser.ts:18` · status: **unknown**
+`TheBrowserRunsThePage` · `src/browser.ts:18` · status: **held**
 
 In the browser, the page loads, writes in its window, keeps the person's place, receives the graph and makes it whole again with what every browser has: libs/documents' composition, taken whole (since documents 0.6.0).
 
@@ -253,7 +253,7 @@ Consequences: Node's built-in modules appear only in these implementations; movi
 
 ### On a machine, Node.js reads, writes and runs
 
-`NodeMachine` · `src/platform.ts:424` · status: **unknown**
+`NodeMachine` · `src/platform.ts:424` · status: **held**
 
 On the machine where trame is started, Node.js reads and writes the files, copies and compares trees, starts processes and other engines, serves HTTP, shows the terminal and gives the time.
 
@@ -385,7 +385,7 @@ Consequences: A scenario is played again only when the code it wires or a file i
 
 ### On a machine, runs are kept on disk
 
-`RunsKeptOnDisk` · `src/platform.ts:491` · status: **unknown**
+`RunsKeptOnDisk` · `src/platform.ts:491` · status: **held**
 
 In [Local](architecture.md#Local):
 
@@ -494,7 +494,7 @@ Context: The page's program is TypeScript in several modules, the graph's among 
 
 ### tree-sitter reads the bodies
 
-`TreeSitterReads` · `src/platform.ts:551` · status: **unknown**
+`TreeSitterReads` · `src/platform.ts:551` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -574,7 +574,7 @@ Context: The static analysis needs what only types say: the type argument of a d
 
 ### Types checked by TypeScript 7
 
-`TypesCheckedOutsideTheEngine` · `src/platform.ts:599` · status: **unknown**
+`TypesCheckedOutsideTheEngine` · `src/platform.ts:599` · status: **held**
 
 The errors of each project's program, as TypeScript 7 finds them in a process of its own (B3).
 

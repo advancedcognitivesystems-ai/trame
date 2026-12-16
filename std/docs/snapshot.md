@@ -899,10 +899,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 170
+- Version: 171
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g170
+- Its path: ../generations/g171
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -1863,6 +1863,18 @@ Release · `R0_5_0`
 - Fingerprint: c0645b631e7479b5
 - Language: shared
 - Serves: A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals
+
+### Version 0.50.0
+
+Release · `R0_50_0`
+
+- Released by: trame
+- Version: 0.50.0
+- Released on: 2026-12-16
+- What changes: The sources of each origin are std's extension point OriginSources, beside PackageSources, so that a library offers one; npm is an origin
+- Fingerprint: 9c89db86d4c1736f
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
 ### Version 0.6.0
 

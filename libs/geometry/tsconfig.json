@@ -32,10 +32,10 @@
         "./src/*"
       ],
       "#trame/kernel": [
-        "../../../../../root/.trame/registry/trame/170/trame/kernel"
+        "../../../../../root/.trame/registry/trame/171/trame/kernel"
       ],
       "#trame/kinds/*": [
-        "../../../../../root/.trame/registry/trame/170/kinds/*"
+        "../../../../../root/.trame/registry/trame/171/kinds/*"
       ]
     }
   },

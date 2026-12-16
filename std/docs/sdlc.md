@@ -186,7 +186,7 @@ The library as its people write it: what a version freezes, and what projects im
 
 - Path: `src`
 
-Built 16 December 2026 by claude, fingerprint `888cfbef1af79463268d56f326112a4ec880222e812376185162de9d37ec53ac`.
+Built 16 December 2026 by claude, fingerprint `850a5998095193be9c11027c4c534cce185e68d1f25bda57e26ac5d3daa1b1fe`.
 
 Shipped by [The next version](#NextVersion) 10 November 2026, fingerprint `899a945c8e6cedd8f5b631d42814486280ce02f0b93c4e2b7dac85775c2c8c9d`.
 
@@ -278,6 +278,8 @@ Shipped by [The next version](#NextVersion) 11 December 2026, fingerprint `6af10
 
 Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `888cfbef1af79463268d56f326112a4ec880222e812376185162de9d37ec53ac`.
 
+Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `850a5998095193be9c11027c4c534cce185e68d1f25bda57e26ac5d3daa1b1fe`.
+
 - Owner: trame
 - A version of the project: true
 - Shipped by: [The next version](#NextVersion)
@@ -341,7 +343,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [Documents without a format](scenarios.md#NoFormatChosen) | **held** | [Its functions verified](#FunctionsVerified), for [A command's line, read](tooling.md#CommandLineRead) |
 | [Playwright](tooling.md#PlaywrightPackage) | **held** | [Its packages safe](#PackagesSafe), for [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) |
 
-Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-16-d4f86855.json`.
+Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-16-d7463983.json`.
 
 - Owner: trame
 - Ships: [The standard library](#TheLibrary)
@@ -362,7 +364,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-16-87b097cc.json`.
+Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-16-ac39d2ec.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)
