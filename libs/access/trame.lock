@@ -121,6 +121,10 @@
       "consequences": "7100bb90",
       "rejected": "b7f95ecd"
     },
+    "sdlc.NpmSettings": {
+      "statement": "088d95fa",
+      "rejected": "49fdfef1"
+    },
     "sdlc.PullRequestsOnGitHub": {
       "statement": "9df80c9c",
       "rejected": "20a27e26"

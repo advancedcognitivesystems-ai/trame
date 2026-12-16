@@ -106,4 +106,4 @@ The JSON written to be read (the lock, a graph for agents, a document a command 
 | indentation | 2 |
 
 - Decided by: trame
-- Used by: [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten), [Documents in JSON](tooling.md#AnswersInJson)
+- Used by: [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine), [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten), [Documents in JSON](tooling.md#AnswersInJson)

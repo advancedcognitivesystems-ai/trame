@@ -45,6 +45,7 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | none | — |
 | [First applicable](scenarios.md#FirstOne) | none | — |
 | [A model read from its JSON](scenarios.md#ModelFromJson) | none | — |

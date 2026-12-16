@@ -1,0 +1,583 @@
+# Snapshot
+
+*The exact state expected on 16 December 2026, without history: the values in force, without the amendments that produced them.*
+
+## npm · Packages
+
+### The library of continuous integration
+
+Package · `ContinuousIntegration`
+
+- Owner: trame
+- Name: ci
+- Version: 0.16.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: ../../ci/releases/0.16.0
+- Serves: Reached from npm
+
+### The judgment
+
+Package · `Judgment`
+
+- Owner: trame
+- Name: judgment
+- Version: 0.8.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: ../judgment/releases/0.8.0
+- Serves: Reached from npm
+
+### Trame
+
+Package · `Language`
+
+- Owner: trame
+- Name: trame
+- Version: 171
+- How it joins the graph: language
+- Its path: ../../generations/g171
+- Serves: Reached from npm
+
+### The people of the repository
+
+Package · `People`
+
+- Owner: trame
+- Name: team
+- Version: 0.3.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: ../team/releases/0.3.0
+- Serves: Reached from npm
+
+### std
+
+Package · `StandardLibrary`
+
+- Owner: trame
+- Name: std
+- Version: 0.52.0
+- How it joins the graph: library
+- Its path: ../../std/releases/0.52.0
+- Serves: Reached from npm
+
+## npm · Product
+
+### Reached from npm
+
+Goal · `ReachedFromNpm`
+
+- Owner: trame
+
+## npm · Publication
+
+### Published from a machine, taken whole
+
+Architecture decision · `PublishedTakenWhole`
+
+- Decided by: trame
+- Context: Every project that publishes on npm chooses the same command and the same realizations for it: written in each, the list would be copied.
+- Consequences: A project takes PublishedFromAMachine by a choice of its own and adopts this decision; a project's names on npm stay its own.
+- Rejected: The choices written by each project, the same list everywhere, copied, to keep in step with the library by hand
+- Serves: Reached from npm
+- Applied by: Published on npm, from a machine
+
+### The library's commands
+
+Component · `NpmPublication`
+
+- Owner: trame
+- Language: typescript
+- Startup: { exposure: std/tooling.ProgramCommands }
+
+### Published on npm
+
+Entry point · `PublishOnNpm` · **held**
+
+- Owner: trame
+- Trigger: { type: command, name: npm-publish, help: Publishes on npm the newest version the project froze, unless npm holds it, options: { name: first, meaning: the package's first version, which npm holds none of yet: only a person publishes it, from a machine } }
+- Parameters: { project: std/engine.TheProject, sources: std/tooling.OriginSources, origins: std/tooling.PackageOrigins, names: registry.NpmNames, say: publication.PublicationWords, exit: std/system.ExitStatus, posix: std/system.Posix, versions: std/measures.SemanticVersioning, values: std/algebra.ValueTypes, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts }
+- Serves: Reached from npm
+- Part of: The library's commands
+- Depends on: The names on npm, What the publication says
+
+### What the publication says
+
+Message catalog · `PublicationWords`
+
+- Owner: trame
+- Written in: The language of the library's words
+
+### Published on npm, from a machine
+
+Technical choice · `PublishedFromAMachine`
+
+- Decided by: trame
+- Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
+- Consequences: A project takes it where its commands run, beside libs/commands' CommandsOnAMachine (the engine's project, the commands in the engine's process), and chooses there a function of its own that names its packages on npm.
+- Rejected: The choices written by each project, the same list everywhere, copied, to keep in step with the library by hand
+- Chooses: Published on npm, Packages from npm, npm on the machine
+- Serves: Reached from npm
+
+## npm · The registry
+
+### npm's command line and manifest
+
+Standard · `NpmWords`
+
+- Maintained by: trame
+- Source: npm documentation: npm view, npm install (--prefix, --no-save, --legacy-peer-deps, --ignore-scripts), npm publish (--access); package.json (name, version, files, repository, peerDependencies); node-semver ranges
+- Address: https://docs.npmjs.com/cli/commands
+- Constants: { program: { value: npm, meaning: npm's command line }, view: { value: view, meaning: What the registry says of a package }, versions: { value: versions, meaning: Its versions, the field npm view gives }, json: { value: --json, meaning: What npm view gives, written as JSON }, install: { value: install, meaning: Installs a package }, prefix: { value: --prefix, meaning: Where it installs: the packages go in node_modules under it }, noSave: { value: --no-save, meaning: Without writing a manifest }, peers: { value: --legacy-peer-deps, meaning: Without the packages it is read with (its peers), which the project installs }, scripts: { value: --ignore-scripts, meaning: Without running the scripts a package declares }, publish: { value: publish, meaning: Publishes the package of the directory it runs in }, access: { value: --access, meaning: Who may install what is published }, everyone: { value: public, meaning: Anyone: a package of a scope is private unless published so }, modules: { value: node_modules, meaning: Where npm installs packages, under a prefix }, at: { value: @, meaning: Between a package and its version }, manifest: { value: package.json, meaning: The manifest of a package, at its root }, name: { value: name, meaning: The manifest's name of the package }, version: { value: version, meaning: Its version }, files: { value: files, meaning: What the package holds besides its manifest }, repository: { value: repository, meaning: Where its code comes from: what provenance is checked against }, kind: { value: type, meaning: In the repository's field: what kind of repository it is }, git: { value: git, meaning: A repository of Git }, url: { value: url, meaning: In the repository's field: where it is }, peerDependencies: { value: peerDependencies, meaning: The packages it is read with, which the project that installs it installs }, least: { value: >=, meaning: Before a version: that one or any after it } }
+- Serves: Reached from npm
+
+### Where npm's versions go
+
+Decision · `NpmPlace`
+
+- Decided by: trame
+- Value: { directory: npm, staging: trame-npm-, carries: src }
+- Rejected: The project's node_modules, npm owns it: installing the project's packages would take a version of Trame away; Its documents too, they name the people who decide what each node says, and the repository's site serves them
+
+### npm, a source among the others
+
+Architecture decision · `NpmAnOrigin` · **held**
+
+- Decided by: trame
+- Context: A project outside Trame's repository has none of its paths, and no registry of the machine holds what it never published: it installs Trame from npm's registry, where each version must be published once.
+- Consequences: The source of the origin npm is an add-on of std's OriginSources (NpmRegistry), chosen beside the others; it asks npm's command line through NpmCli, npm itself on a machine. A project names its packages on npm (NpmNames): what it does not name never leaves it.
+- Rejected: npm's command line in the source, the source would touch the machine, and no scenario could play it; Every package of the project on npm, a company's people and what it keeps for itself would leave with its libraries
+- Serves: Reached from npm
+- Applied by: Packages from npm, npm's command line, The names on npm
+
+### npm's command line
+
+Port · `NpmCli`
+
+- Owner: trame
+- Declared effects: { versions: process, install: process, read, write, publish: process, read, write }
+
+### The names on npm
+
+Port · `NpmNames`
+
+- Owner: trame
+- Declared effects: 
+
+### npm on the machine
+
+Implementation · `NpmOnTheMachine`
+
+- Owner: trame
+- Parameters: { words: registry.NpmWords, place: registry.NpmPlace, node: std/system.NodeCli, encodings: std/system.NodeEncodings, json: std/text.JsonFormatting }
+- Implements: npm's command line
+- Depends on: npm's command line and manifest, Where npm's versions go
+
+### Packages from npm
+
+Implementation · `NpmRegistry` · **held**
+
+- Owner: trame
+- Parameters: { cli: registry.NpmCli, names: registry.NpmNames, place: registry.NpmPlace, origins: std/tooling.PackageOrigins, words: registry.NpmWords, manifest: std/system.NpmManifest }
+- Depends on: npm's command line, The names on npm, Where npm's versions go, npm's command line and manifest
+
+## npm · Releases
+
+### Version 0.1.0
+
+Release · `R0_1_0`
+
+- Released by: trame
+- Version: 0.1.0
+- Released on: 2026-12-16
+- What changes: npm's source of Trame's packages (an add-on of std's OriginSources) and the command npm-publish, which publishes the newest version a project froze with what it is read with
+- Fingerprint: 51f6cb2c68adbe06
+- Language: shared
+- Serves: Reached from npm
+
+## npm · Scenarios
+
+### The small project
+
+Decision · `ReleasedProject`
+
+- Decided by: trame
+- Value: { root: #npm/samples/released, today: 2026-12-16 }
+
+### The names of the scenarios
+
+Decision · `ScenarioNames`
+
+- Decided by: trame
+- Value: { names: { trame: @acme/trame, std: @acme/trame-std, released: @acme/released }, generations: { before: 0., after: .0 }, repository: https://github.com/acme/trame }
+
+### What the scenarios use
+
+Decision · `ScenarioPackages`
+
+- Decided by: trame
+- Value: { project: /projects/released, under: .trame, held: 0.1.0, 0.2.0, version: 0.2.0, from: /projects/released/releases/0.2.0, generation: 0.171.0, peers: { trame: 0.171.0, std: 0.52.0, team: 0.2.0 }, dependencies: { playwright: 1.63.0 } }
+
+### How the scenarios run
+
+Architecture decision · `HowTheScenariosRun` · **unknown**
+
+- Decided by: trame
+- Context: npm answers only on the network, with an identity, and what it holds changes; a command proved on a graph written by hand proves only what its author thought.
+- Consequences: The source and the command are played over npm kept in memory; the command reads a small project of the library's own, compiled by the engine. npm itself is proved where a project publishes.
+- Rejected: npm's registry in the scenarios, a build would need the network and an identity, and would publish
+- Serves: Reached from npm
+- Applied by: npm, in memory, npm's source, the one origin of the scenarios, The command, on a real graph, Played on the small project
+
+### npm's command line, as a scenario keeps it.
+
+Port · `NpmKept`
+
+- Owner: trame
+- Declared effects: { holds: , installed: , published:  }
+
+### Names, as the scenarios decide them
+
+Function · `NamesOfTheScenarios` · **unknown**
+
+- Owner: trame
+- Parameters: { names: scenarios.ScenarioNames }
+- Serves: Reached from npm
+- Implements: The names on npm
+- Depends on: The names of the scenarios
+
+### npm in memory
+
+Function · `NpmInMemory` · **unknown**
+
+- Owner: trame
+- Parameters: { words: registry.NpmWords }
+- Serves: Reached from npm
+- Implements: npm's command line, npm's command line, as a scenario keeps it.
+- Depends on: npm's command line and manifest
+
+### The small project, chosen
+
+Function · `TheReleasedProject` · **unknown**
+
+- Owner: trame
+- Parameters: { released: scenarios.ReleasedProject }
+- Serves: Reached from npm
+- Depends on: The small project
+
+### What the scenarios check
+
+Message catalog · `NpmChecks`
+
+- Owner: trame
+- Written in: The language of the library's words
+
+### The command, on a real graph
+
+Technical choice · `CompiledByTheEngine` · **held**
+
+- Decided by: trame
+- Context: The command reads the project the engine compiled: a graph a scenario wrote by hand would check it against what its author thought the engine gives.
+- In: Test
+- Serves: Reached from npm
+
+### npm, in memory
+
+Technical choice · `NpmOfTheScenarios` · **unknown**
+
+- Decided by: trame
+- Context: npm answers only on the network, with a person's or a workflow's identity, and what it holds changes with each publication.
+- Chooses: npm in memory, Names, as the scenarios decide them
+- In: Test
+- Serves: Reached from npm
+
+### npm's source, the one origin of the scenarios
+
+Technical choice · `NpmSourceOfTheScenarios` · **held**
+
+- Decided by: trame
+- Context: The scenarios play the source the library offers; the path and the registry of the machine are Trame's.
+- Chooses: Packages from npm
+- In: Test
+- Serves: Reached from npm
+
+### Played on the small project
+
+Technical choice · `PlayedOnTheReleasedProject` · **unknown**
+
+- Decided by: trame
+- Context: The library's own project is the one being compiled when its scenarios play: they compile another, small and of the library's own.
+- Chooses: The small project, chosen
+- In: Test
+- Serves: Reached from npm
+
+### Test
+
+Environment · `Test`
+
+- Owner: trame
+- The build evaluates here: true
+
+### The newest version, published once
+
+Scenario · `NewestPublishedOnce` · **held**
+
+- Owner: trame
+- Parameters: { publish: publication.PublishOnNpm, kept: scenarios.NpmKept, names: scenarios.ScenarioNames, packages: scenarios.ScenarioPackages, words: registry.NpmWords, manifest: std/system.NpmManifest, exit: std/system.ExitStatus, counts: std/algebra.Counts, say: scenarios.NpmChecks }
+- Verifies: Published on npm
+- In: Test
+- Depends on: Published on npm, npm's command line, as a scenario keeps it., The names of the scenarios, What the scenarios use, npm's command line and manifest, What the scenarios check
+
+### npm's source answers for the project's names
+
+Scenario · `SourceAnswersForTheNames` · **held**
+
+- Owner: trame
+- Parameters: { sources: std/tooling.OriginSources, origins: std/tooling.PackageOrigins, kept: scenarios.NpmKept, names: scenarios.ScenarioNames, packages: scenarios.ScenarioPackages, words: registry.NpmWords, manifest: std/system.NpmManifest, counts: std/algebra.Counts, say: scenarios.NpmChecks }
+- Verifies: Packages from npm
+- In: Test
+- Depends on: npm's command line, as a scenario keeps it., The names of the scenarios, What the scenarios use, npm's command line and manifest, What the scenarios check
+
+### A project npm does not name
+
+Scenario · `UnnamedProjectLeft` · **held**
+
+- Owner: trame
+- Parameters: { publish: publication.PublishOnNpm, kept: scenarios.NpmKept, exit: std/system.ExitStatus, counts: std/algebra.Counts, say: scenarios.NpmChecks }
+- Verifies: Published on npm
+- In: Test
+- Decides for itself: The names of the scenarios
+- Depends on: Published on npm, npm's command line, as a scenario keeps it., What the scenarios check
+
+## npm · SDLC
+
+### How a version is published on npm
+
+Decision · `NpmSettings`
+
+- Decided by: trame
+- Value: { on: { branches: main }, job: npm-npm, runsOn: ubuntu-24.04, node: 24, artefacts: { days: 1 }, runner: github-actions, packages: true }
+- Rejected: Published from a person's machine at each version, a token would live on a machine, and nothing would say which workflow published; Published by hand, on demand, a version merged would wait for someone to remember it
+
+### How a pull request is checked on GitHub
+
+Decision · `PullRequestsOnGitHub`
+
+- Decided by: trame
+- Value: { on: { pullRequests: main }, job: npm, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, pullRequest: { review: false } }
+- Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person
+
+### What people decided is merged by a person
+
+Architecture decision · `MergedByPeopleWhenTheyDecided` · **held**
+
+- Decided by: trame
+- Context: Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.
+- Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.
+- Rejected: Merged by GitHub whatever it changes, what people decided would reach main without a person; Merged by a person, always, each pull request would wait for a person, even one that changes nothing people decided
+- Serves: Reached from npm
+- Applied by: Merged once it holds, unless people decided
+
+### Merged once it holds, unless people decided
+
+Technical choice · `OurWayOfMerging` · **held**
+
+- Decided by: trame
+- In: Local
+
+### The npm workflow
+
+Artefact · `NpmWorkflow` · **held**
+
+- Owner: trame
+- Path: ../../.github/workflows/npm-npm.yml
+- Media type: application/yaml
+- Runs elsewhere: On npm
+- Its writer's settings: How a version is published on npm
+
+### The pull requests' workflow
+
+Artefact · `PullRequestWorkflow` · **held**
+
+- Owner: trame
+- Path: ../../.github/workflows/npm-pull-request.yml
+- Media type: application/yaml
+- Runs elsewhere: The next version
+- Its writer's settings: How a pull request is checked on GitHub
+
+### The library of npm
+
+Artefact · `TheLibrary` · **unknown**
+
+- Owner: trame
+- Path: src
+- A version of the project: true
+- Leaves out the modules: packages, releases, sdlc, taken
+
+### The next version
+
+Shipment · `NextVersion` · **unknown**
+
+- Owner: trame
+- Target: version
+- Ships: The library of npm
+- Follows the policy: How a version is made
+
+### On npm
+
+Shipment · `OnNpm` · **unknown**
+
+- Owner: trame
+- Target: npm
+- Ships: The library of npm
+- Deployed by: Published on npm
+- Programs assembled for: Local
+
+### The files that run it elsewhere
+
+Shipment · `RunnersWritten` · **held**
+
+- Owner: trame
+- Target: repository
+- Ships: The pull requests' workflow, The npm workflow
+
+### Its packages safe
+
+Obligation · `PackagesSafe`
+
+- Owner: trame
+- Serves: Reached from npm
+
+### What it states, published
+
+Obligation · `StatementsPublished`
+
+- Owner: trame
+- A gap weighs: error
+- Serves: Reached from npm
+
+### How a version is made
+
+Policy · `VersionMode`
+
+- Owner: trame
+- Its obligations: Its packages safe, What it states, published
+
+## npm · What it takes
+
+### The library judges its own build
+
+Architecture decision · `JudgedWhereItIsMade` · **held**
+
+- Decided by: trame
+- Context: A library's warnings are often what its projects decide; how it judges its own build concerns that build, never a project that imports a version of it.
+- Consequences: The library chooses judgment's way AsTheLanguageSays where its build evaluates, beside what else makes its versions.
+- Rejected: Strict judgment for the library itself, a library's warnings are often what its projects decide
+- Serves: Reached from npm
+- Applied by: Judged as the language says
+
+### Taken from the libraries
+
+Architecture decision · `TakenFromTheLibraries` · **unknown**
+
+- Decided by: trame
+- Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
+- Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
+- Serves: Reached from npm
+- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser, The company's names on npm, chosen, What libs/npm offers, taken: PublishedFromAMachine
+
+### Our names on npm, here
+
+Function · `NamesOnNpmHere` · **unknown**
+
+- Owner: trame
+- Parameters: { names: team/npm.OurNamesOnNpm }
+- Serves: Reached from npm
+- Implements: The names on npm
+
+### commands
+
+Package · `commandsLibrary`
+
+- Owner: trame
+- Name: commands
+- Version: 0.10.0
+- How it joins the graph: library
+- Its path: ../commands/releases/0.10.0
+- Serves: Reached from npm
+
+### documents
+
+Package · `documentsLibrary`
+
+- Owner: trame
+- Name: documents
+- Version: 0.9.0
+- How it joins the graph: library
+- Its path: ../documents/releases/0.9.0
+- Serves: Reached from npm
+
+### What the libraries offer, taken: CommandsOnAMachine
+
+Technical choice · `CommandsTaken` · **held**
+
+- Decided by: trame
+- Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
+- In: Local
+
+### Judged as the language says
+
+Technical choice · `LanguageJudgment` · **held**
+
+- Decided by: trame
+- Context: The library raises nothing the language does not: its warnings are points to watch, as in any project that says nothing.
+- In: Test
+- Serves: Reached from npm
+
+### The company's names on npm, chosen
+
+Technical choice · `NamesChosen` · **unknown**
+
+- Decided by: trame
+- Chooses: Our names on npm, here
+- In: Local
+
+### What the libraries offer, taken: ThePageInABrowser
+
+Technical choice · `PageTaken` · **held**
+
+- Decided by: trame
+- Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
+- In: Browser
+
+### What libs/npm offers, taken: PublishedFromAMachine
+
+Technical choice · `PublishedTaken` · **held**
+
+- Decided by: trame
+- Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
+- Chooses: Published on npm, Packages from npm, npm on the machine
+- Takes: Published on npm, from a machine
+- In: Local
+
+### Browser
+
+Environment · `Browser`
+
+- Owner: trame
+
+### Local
+
+Environment · `Local`
+
+- Owner: trame
+
+## npm · Words
+
+### The language of the library's words
+
+Decision · `WordsLanguage`
+
+- Decided by: trame
+- Value: { tag: en-GB }

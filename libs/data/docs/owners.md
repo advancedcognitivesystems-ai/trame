@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 1 | 103 |
+| trame | 0 | 0 | 4 | 110 |
 
 <a id="trame"></a>
 
@@ -13,6 +13,9 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `coverage-awaited` | 1 node of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
+| warning | `artifact-not-built` | Not built yet: trame ship builds it | [The npm workflow](sdlc.md#NpmWorkflow) | trame |  |
+| warning | `shipment-awaits` | To ship: The npm workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
+| warning | `adoption-stale` | What it adopts has changed since it was adopted on 30 November 2026: to adopt again (trame evidence taken.TakenFromTheLibraries adopted --by trame), or to decide otherwise | [Taken from the libraries](taken.md#TakenFromTheLibraries) | trame |  |
 
 ### Owns
 
@@ -79,12 +82,15 @@
 | [Its functions verified](sdlc.md#FunctionsVerified) | Obligation |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
 | [The next version](sdlc.md#NextVersion) | Shipment | **held** |
+| [How a version is published on npm](sdlc.md#NpmSettings) | Decision |  |
+| [The npm workflow](sdlc.md#NpmWorkflow) | Artefact | **unknown** |
+| [On npm](sdlc.md#OnNpm) | Shipment | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
 | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
 | [Its requirements held](sdlc.md#RequirementsServed) | Obligation |  |
-| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
+| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
 | [What it states, published](sdlc.md#StatementsPublished) | Obligation |  |
 | [The library of data](sdlc.md#TheLibrary) | Artefact | **held** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
@@ -118,8 +124,12 @@
 | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
 | [documents](taken.md#documentsLibrary) | Package |  |
 | [Local](taken.md#Local) | Environment |  |
+| [The company's names on npm, chosen](taken.md#NamesChosen) | Technical choice | **unknown** |
+| [Our names on npm, here](taken.md#NamesOnNpmHere) | Function | **unknown** |
+| [npm](taken.md#npmLibrary) | Package |  |
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
-| [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |
+| [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) | Technical choice | **held** |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **unknown** |
 | [Words of the kinds of data](words.md#DataKindWords) | Message catalog |  |
 
 ## unassigned

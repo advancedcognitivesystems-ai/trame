@@ -67,6 +67,7 @@ Source: Semantic Versioning 2.0.0, §§ 2, 4, 8 · `https://semver.org/spec/v2.0
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
+- Used by: [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm)
 
 <a id="UnitsOfMeasure"></a>
 

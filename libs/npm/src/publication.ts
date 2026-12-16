@@ -46,6 +46,8 @@ export const PublicationWords = catalog({
     noVersion: () => "npm-publish: the project froze no version: trame release freezes one",
     /** The project does not publish itself on npm. */
     notNamed: (name: string) => `npm-publish: ${name} is not published on npm (the project names it nowhere there)`,
+    /** npm holds no version of the package, and the first is a person's to publish. */
+    firstByAPerson: (name: string) => `npm-publish: npm holds no version of ${name} yet: a person publishes its first, from a machine (trame npm-publish --first), then attaches this repository's workflow as its publisher of trust`,
     /** The newest version is on npm already. */
     held: (name: string, version: string) => `npm-publish: ${name} ${version} is on npm already`,
     /** A version published. */
@@ -57,13 +59,18 @@ export const PublicationWords = catalog({
  * Published on npm
  * trame npm-publish: the newest version the project at hand froze, published on npm unless npm holds it, with what it is
  * read with (the packages of Trame its graph references, the language by its generation) and what its code runs with
- * (the packages that join nothing). A project npm does not name, or that froze nothing, publishes nothing.
+ * (the packages that join nothing). A project npm does not name, or that froze nothing, publishes nothing; a package npm
+ * holds no version of is published only when the line says it is the first (--first): npm attaches a publisher of trust
+ * only to a package it holds, so a person publishes the first, from a machine.
  */
 export const PublishOnNpm = entryPoint({
   owner: "trame",
   in: NpmPublication, for: Anyone,
   serves: [ReachedFromNpm],
-  trigger: command("npm-publish", { help: "Publishes on npm the newest version the project froze, unless npm holds it" }),
+  trigger: command("npm-publish", {
+    help: "Publishes on npm the newest version the project froze, unless npm holds it",
+    options: [{ name: "first", meaning: "the package's first version, which npm holds none of yet: only a person publishes it, from a machine" }],
+  }),
   deps: {
     project: TheProject, sources: OriginSources, origins: PackageOrigins, names: NpmNames, say: PublicationWords, exit: ExitStatus,
     posix: Posix, versions: SemanticVersioning, values: ValueTypes, counts: Counts, sequences: Sequences, texts: Texts,

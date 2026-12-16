@@ -16,6 +16,7 @@ import { Published, StatementsAndRecords } from "#judgment/obligations"
 import { obligation } from "#trame/kinds/obligation"
 import { policy } from "#trame/kinds/policy"
 import { Severity } from "#trame/kernel"
+import { PublishOnNpm } from "#npm/publication"
 
 // How a version of the library becomes available (C1): as Trame ships its generations, the library ships its versions
 // through its own graph. The library holds no function, requirement or decision a policy would derive from: what a
@@ -112,6 +113,41 @@ export const PullRequestWorkflow = artifact({
 })
 
 /**
+ * On npm
+ * The newest version the library froze, published on npm unless npm holds it: by GitHub Actions at each push on main, by
+ * trusted publishing, once a person published its first version from a machine (npm attaches a publisher of trust only
+ * to a package it holds). It proves the foundations: the version itself was proved by the shipment that froze it.
+ */
+export const OnNpm = shipment({ owner: "trame", target: "npm", ships: [TheLibrary], deploys: [PublishOnNpm], environment: Local })
+
+/**
+ * How a version is published on npm
+ * At each push on main, on GitHub's Ubuntu 24.04 machine with Node.js 24, whose npm publishes by trusted publishing: its
+ * job, named ci-npm, proves to npm with the workflow's identity which repository and which workflow publish.
+ */
+export const NpmSettings = decision<WorkflowSettings>({
+  owner: "trame",
+  value: { on: { branches: ["main"] }, job: "ci-npm", runsOn: "ubuntu-24.04", node: 24, artefacts: { days: 1 }, runner: "github-actions", packages: true },
+  rejected: {
+    "Published from a person's machine at each version": "a token would live on a machine, and nothing would say which workflow published",
+    "Published by hand, on demand": "a version merged would wait for someone to remember it",
+  },
+})
+
+/**
+ * The npm workflow
+ * The workflow that publishes the library's newest version on npm, written from the pipeline of the shipment it runs.
+ */
+export const NpmWorkflow = artifact({
+  owner: "trame",
+  path: "../.github/workflows/ci-npm.yml",
+  media: "application/yaml",
+  producedBy: GitHubWorkflow,
+  runs: OnNpm,
+  settings: NpmSettings,
+})
+
+/**
  * The files that run it elsewhere
  * The workflow that checks each pull request, written by trame ship from the graph and kept in the repository where
  * GitHub finds it; shipped again when the pipeline it runs changes.
@@ -119,5 +155,5 @@ export const PullRequestWorkflow = artifact({
 export const RunnersWritten = shipment({
   owner: "trame",
   target: "repository",
-  ships: [PullRequestWorkflow],
+  ships: [PullRequestWorkflow, NpmWorkflow],
 })

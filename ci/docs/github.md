@@ -134,7 +134,7 @@ Section: Workflow syntax: on, permissions, jobs.<job_id>.runs-on, jobs.<job_id>.
 - Defined by: [GitHub Actions](#GitHubActions)
 - Read in: [YAML documents](../.trame/std/docs/languages.md#YamlDocuments)
 - Required by: [The next version](sdlc.md#NextVersion)
-- Produces: [The pull requests' workflow](sdlc.md#PullRequestWorkflow)
+- Produces: [The npm workflow](sdlc.md#NpmWorkflow), [The pull requests' workflow](sdlc.md#PullRequestWorkflow)
 
 ## Decisions
 

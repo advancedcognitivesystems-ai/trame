@@ -154,6 +154,7 @@ What a scenario says of the key at hand.
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [On the machine](scenarios.md#OnTheMachine) | none | — |
 | [Test](scenarios.md#Test) | [The key at hand, in memory](#KeyInMemory) | [The key at hand, in memory](scenarios.md#KeyOfTheScenarios) |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
@@ -184,6 +185,7 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [On the machine](scenarios.md#OnTheMachine) | none | — |
 | [Test](scenarios.md#Test) | [Attribution, checked](#AttributionCheck), [SSH signatures, checked](#SshSignatureCheck) | [Every way checked](scenarios.md#EveryWayChecked), [Every way checked](scenarios.md#EveryWayChecked) |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
@@ -220,6 +222,7 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [On the machine](scenarios.md#OnTheMachine) | none | — |
 | [Test](scenarios.md#Test) | [Signed by SSH key](#SshSignatures), [Attribution](#Attribution) | [Sealed as a project would](scenarios.md#SealedInOrder), [Sealed as a project would](scenarios.md#SealedInOrder) |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
@@ -255,6 +258,7 @@ The SSH key the machine that writes a record signs with, if it has one.
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [On the machine](scenarios.md#OnTheMachine) | [Git's key for signing](#GitSigningKey) | [Git's key, read on the machine](scenarios.md#GitsKeyRead) |
 | [Test](scenarios.md#Test) | [The key at hand, in memory](#KeyInMemory) | [The key at hand, in memory](scenarios.md#KeyOfTheScenarios) |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |

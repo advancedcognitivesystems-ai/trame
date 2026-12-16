@@ -100,22 +100,29 @@ flowchart TB
     n76["Its decisions applied<br/><small>Obligation</small>"]:::neutral
     n77["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
     n78["The next version<br/><small>Shipment</small>"]:::held
-    n79["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
-    n80["Its packages safe<br/><small>Obligation</small>"]:::neutral
-    n81["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n82["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n83["Its requirements held<br/><small>Obligation</small>"]:::neutral
-    n84["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n85["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n86["The judgment<br/><small>Artefact</small>"]:::held
-    n87["How a version is made<br/><small>Policy</small>"]:::neutral
+    n79["How a version is published on npm<br/><small>Decision</small>"]:::neutral
+    n80["The npm workflow<br/><small>Artefact</small>"]:::unknown
+    n81["On npm<br/><small>Shipment</small>"]:::held
+    n82["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
+    n83["Its packages safe<br/><small>Obligation</small>"]:::neutral
+    n84["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n85["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n86["Its requirements held<br/><small>Obligation</small>"]:::neutral
+    n87["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n88["What it states, published<br/><small>Obligation</small>"]:::neutral
+    n89["The judgment<br/><small>Artefact</small>"]:::held
+    n90["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Judgment · What it takes"]
-    n88["Browser<br/><small>Environment</small>"]:::neutral
-    n89["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n90["Local<br/><small>Environment</small>"]:::neutral
-    n91["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n92["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n91["Browser<br/><small>Environment</small>"]:::neutral
+    n92["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n93["Local<br/><small>Environment</small>"]:::neutral
+    n94["The company's names on npm, chosen<br/><small>Technical choice</small>"]:::unknown
+    n95["Our names on npm, here<br/><small>Function</small>"]:::unknown
+    n96["npm<br/><small>Package</small>"]:::neutral
+    n97["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n98["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::held
+    n99["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   n0 -->|Serves| n38
   n0 -->|Depends on| n1
@@ -254,29 +261,41 @@ flowchart TB
   n76 -->|Applies the family| n8
   n76 -->|Serves| n42
   n77 -->|Serves| n42
-  n77 -->|Applied by| n79
-  n78 -->|Ships| n86
-  n78 -->|Follows the policy| n87
-  n79 -->|In| n90
-  n80 -->|Applies the family| n25
-  n80 -->|Serves| n42
-  n82 -->|Runs elsewhere| n78
-  n82 -->|Its writer's settings| n81
-  n83 -->|Applies the family| n28
+  n77 -->|Applied by| n82
+  n78 -->|Ships| n89
+  n78 -->|Follows the policy| n90
+  n80 -->|Runs elsewhere| n81
+  n80 -->|Its writer's settings| n79
+  n81 -->|Ships| n89
+  n81 -->|Programs assembled for| n93
+  n82 -->|In| n93
+  n83 -->|Applies the family| n25
   n83 -->|Serves| n42
-  n84 -->|Ships| n82
-  n85 -->|Applies the family| n19
-  n85 -->|Serves| n42
-  n87 -->|Its obligations| n75
-  n87 -->|Its obligations| n83
-  n87 -->|Its obligations| n76
-  n87 -->|Its obligations| n80
-  n87 -->|Its obligations| n85
-  n89 -->|In| n90
-  n91 -->|In| n88
-  n92 -->|Serves| n42
-  n92 -->|Applied by| n89
-  n92 -->|Applied by| n91
+  n85 -->|Runs elsewhere| n78
+  n85 -->|Its writer's settings| n84
+  n86 -->|Applies the family| n28
+  n86 -->|Serves| n42
+  n87 -->|Ships| n85
+  n87 -->|Ships| n80
+  n88 -->|Applies the family| n19
+  n88 -->|Serves| n42
+  n90 -->|Its obligations| n75
+  n90 -->|Its obligations| n86
+  n90 -->|Its obligations| n76
+  n90 -->|Its obligations| n83
+  n90 -->|Its obligations| n88
+  n92 -->|In| n93
+  n94 -->|Chooses| n95
+  n94 -->|In| n93
+  n95 -->|Serves| n42
+  n96 -->|Serves| n42
+  n97 -->|In| n91
+  n98 -->|In| n93
+  n99 -->|Serves| n42
+  n99 -->|Applied by| n92
+  n99 -->|Applied by| n97
+  n99 -->|Applied by| n94
+  n99 -->|Applied by| n98
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

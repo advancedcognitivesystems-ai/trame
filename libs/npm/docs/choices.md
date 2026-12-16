@@ -2,12 +2,12 @@
 
 *What answers each port in each environment on 16 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **9 technical choices for 32 ports, in 3 environments**
+> **11 technical choices for 32 ports, in 3 environments**
 
 | Port | Test | Local | Browser |
 |---|---|---|---|
-| [The names on npm](registry.md#NpmNames) | [Names, as the scenarios decide them](scenarios.md#NamesOfTheScenarios) | — | — |
-| [npm's command line](registry.md#NpmCli) | [npm in memory](scenarios.md#NpmInMemory) | — | — |
+| [The names on npm](registry.md#NpmNames) | [Names, as the scenarios decide them](scenarios.md#NamesOfTheScenarios) | [Our names on npm, here](taken.md#NamesOnNpmHere) | — |
+| [npm's command line](registry.md#NpmCli) | [npm in memory](scenarios.md#NpmInMemory) | [npm on the machine](registry.md#NpmOnTheMachine) | — |
 | [npm's command line, as a scenario keeps it.](scenarios.md#NpmKept) | [npm in memory](scenarios.md#NpmInMemory) | — | — |
 | [Window of the page](../.trame/documents/docs/browser.md#PageWindow) | — | — | [The browser's window](../.trame/documents/docs/browser.md#BrowserWindow) |
 | [Memory of the page](../.trame/documents/docs/browser.md#PageMemory) | — | — | [Local storage](../.trame/documents/docs/browser.md#BrowserMemory) |
@@ -37,11 +37,11 @@
 | [Commands of a program](../.trame/std/docs/tooling.md#ProgramCommands) | — | [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine) | — |
 | [Formats of an answer](../.trame/std/docs/tooling.md#AnswerFormats) | — | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../.trame/std/docs/tooling.md#AnswersInJson) | — |
 | [Project files](../.trame/std/docs/tooling.md#Files) | — | [The machine's files](../.trame/std/docs/tooling.md#MachineFiles) | — |
-| [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) | [Packages from npm](registry.md#NpmRegistry) | — | — |
+| [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) | [Packages from npm](registry.md#NpmRegistry) | [Packages from npm](registry.md#NpmRegistry) | — |
 
 | Pattern | Status | Followed by |
 |---|---|---|
-| [Strategy](../.trame/std/docs/patterns.md#Strategy) | **held** | [npm, in memory](scenarios.md#NpmOfTheScenarios), [Played on the small project](scenarios.md#PlayedOnTheReleasedProject), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Judged as the language says](taken.md#LanguageJudgment), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [In memory](../.trame/std/docs/scenarios.md#InMemory), [The scenarios' settings](../.trame/std/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../.trame/std/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../.trame/std/docs/scenarios.md#WhenItHoldsPlayed) |
+| [Strategy](../.trame/std/docs/patterns.md#Strategy) | **held** | [npm, in memory](scenarios.md#NpmOfTheScenarios), [Played on the small project](scenarios.md#PlayedOnTheReleasedProject), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [The company's names on npm, chosen](taken.md#NamesChosen), [Judged as the language says](taken.md#LanguageJudgment), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [In memory](../.trame/std/docs/scenarios.md#InMemory), [The scenarios' settings](../.trame/std/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../.trame/std/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../.trame/std/docs/scenarios.md#WhenItHoldsPlayed) |
 | [Adapter](../.trame/std/docs/patterns.md#Adapter) | **held** | [The command, on a real graph](scenarios.md#CompiledByTheEngine), [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead), [Waiting on the machine](../.trame/std/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../.trame/std/docs/scenarios.md#ReadInTheEngine) |
 | [Command](../.trame/std/docs/patterns.md#Command) | **held** | [Published on npm, from a machine](publication.md#PublishedFromAMachine), [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine) |
 | [Plugin](../.trame/std/docs/patterns.md#Plugin) | **held** | [npm's source, the one origin of the scenarios](scenarios.md#NpmSourceOfTheScenarios), [The small project's history, on GitHub](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [The formats of the scenarios](../.trame/std/docs/scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](../.trame/std/docs/scenarios.md#HistoryOfTheScenarios) |
@@ -52,7 +52,7 @@
 
 ### Published on npm, from a machine
 
-`PublishedFromAMachine` · `src/publication.ts:79`
+`PublishedFromAMachine` · `src/publication.ts:86`
 
 The command, with npm's source of the packages: a project takes it where its commands run, with npm's command line there (NpmOnTheMachine) and a function of its own that names its packages on npm.
 
@@ -77,6 +77,7 @@ Consequences: A project takes it where its commands run, beside libs/commands' C
 - Follows: [Command](../.trame/std/docs/patterns.md#Command)
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
 - Applies: [Published from a machine, taken whole](publication.md#PublishedTakenWhole)
+- Taken by: [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
 
 ## npm · Scenarios
 
@@ -175,7 +176,7 @@ Context: The library's own project is the one being compiled when its scenarios 
 
 ### Merged once it holds, unless people decided
 
-`OurWayOfMerging` · `src/sdlc.ts:82` · status: **held**
+`OurWayOfMerging` · `src/sdlc.ts:83` · status: **held**
 
 GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows are written (std 0.44.0, ci 0.13.0).
 
@@ -199,7 +200,7 @@ Context:
 
 ### What the libraries offer, taken: CommandsOnAMachine
 
-`CommandsTaken` · `src/taken.ts:42` · status: **held**
+`CommandsTaken` · `src/taken.ts:46` · status: **held**
 
 Taken whole in Local, written by trame init.
 
@@ -250,7 +251,7 @@ Context: Every project runs the same commands on its own graph: the engine's own
 
 ### What the libraries offer, taken: ThePageInABrowser
 
-`PageTaken` · `src/taken.ts:48` · status: **held**
+`PageTaken` · `src/taken.ts:52` · status: **held**
 
 Taken whole in Browser, written by trame init.
 
@@ -277,11 +278,59 @@ Context: A project assembles the library's page for its own environment of a bro
 - In: [Browser](taken.md#Browser)
 - Applies: [Taken from the libraries](taken.md#TakenFromTheLibraries)
 
+<a id="NamesChosen"></a>
+
+### The company's names on npm, chosen
+
+`NamesChosen` · `src/taken.ts:64` · status: **unknown**
+
+Where the project's commands run, its packages are called on npm as the company decides.
+
+In [Local](taken.md#Local):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [The names on npm](registry.md#NpmNames) | [Our names on npm, here](taken.md#NamesOnNpmHere) | a function |
+
+Context: 
+
+- Decided by: trame
+- Chooses: [Our names on npm, here](taken.md#NamesOnNpmHere)
+- In: [Local](taken.md#Local)
+- Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
+- Applies: [Taken from the libraries](taken.md#TakenFromTheLibraries)
+
+<a id="PublishedTaken"></a>
+
+### What libs/npm offers, taken: PublishedFromAMachine
+
+`PublishedTaken` · `src/taken.ts:70` · status: **held**
+
+Taken whole where the commands run: trame npm-publish publishes the newest version the project froze.
+
+In [Local](taken.md#Local):
+
+Takes [Published on npm, from a machine](publication.md#PublishedFromAMachine), and what it chooses:
+
+| Port | Answered by | Which is |
+|---|---|---|
+| the command npm-publish | [Published on npm](publication.md#PublishOnNpm) | a command of a library |
+| [npm's command line](registry.md#NpmCli) | [npm on the machine](registry.md#NpmOnTheMachine) | an implementation |
+| [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) | [Packages from npm](registry.md#NpmRegistry) | an implementation |
+
+Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
+
+- Decided by: trame
+- Chooses: [Published on npm](publication.md#PublishOnNpm), [Packages from npm](registry.md#NpmRegistry), [npm on the machine](registry.md#NpmOnTheMachine)
+- Takes: [Published on npm, from a machine](publication.md#PublishedFromAMachine)
+- In: [Local](taken.md#Local)
+- Applies: [Taken from the libraries](taken.md#TakenFromTheLibraries)
+
 <a id="LanguageJudgment"></a>
 
 ### Judged as the language says
 
-`LanguageJudgment` · `src/taken.ts:67` · status: **held**
+`LanguageJudgment` · `src/taken.ts:89` · status: **held**
 
 Where the library's build evaluates, it raises nothing: each problem as the language judges it.
 

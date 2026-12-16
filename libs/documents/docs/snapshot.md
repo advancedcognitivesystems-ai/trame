@@ -2239,6 +2239,14 @@ Scenario · `VariantsRendered` · **held**
 
 ## Documents · SDLC
 
+### How a version is published on npm
+
+Decision · `NpmSettings`
+
+- Decided by: trame
+- Value: { on: { branches: main }, job: documents-npm, runsOn: ubuntu-24.04, node: 24, artefacts: { days: 1 }, runner: github-actions, packages: true }
+- Rejected: Published from a person's machine at each version, a token would live on a machine, and nothing would say which workflow published; Published by hand, on demand, a version merged would wait for someone to remember it
+
 ### How a pull request is checked on GitHub
 
 Decision · `PullRequestsOnGitHub`
@@ -2264,6 +2272,16 @@ Technical choice · `OurWayOfMerging` · **held**
 
 - Decided by: trame
 - In: Local
+
+### The npm workflow
+
+Artefact · `NpmWorkflow` · **unknown**
+
+- Owner: trame
+- Path: ../../.github/workflows/documents-npm.yml
+- Media type: application/yaml
+- Runs elsewhere: On npm
+- Its writer's settings: How a version is published on npm
 
 ### The pull requests' workflow
 
@@ -2293,13 +2311,22 @@ Shipment · `NextVersion` · **held**
 - Ships: The renderers of documents
 - Follows the policy: How a version is made
 
+### On npm
+
+Shipment · `OnNpm` · **held**
+
+- Owner: trame
+- Target: npm
+- Ships: The renderers of documents
+- Programs assembled for: Local
+
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository
-- Ships: The pull requests' workflow
+- Ships: The pull requests' workflow, The npm workflow
 
 ### Its code verified
 
@@ -2349,13 +2376,21 @@ Policy · `VersionMode`
 
 ### Taken from the libraries
 
-Architecture decision · `TakenFromTheLibraries` · **held**
+Architecture decision · `TakenFromTheLibraries` · **unknown**
 
 - Decided by: trame
 - Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
 - Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
 - Serves: Documents rendered once, for every project
-- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser
+- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser, The company's names on npm, chosen, What libs/npm offers, taken: PublishedFromAMachine
+
+### Our names on npm, here
+
+Function · `NamesOnNpmHere` · **unknown**
+
+- Owner: trame
+- Parameters: { names: team/npm.OurNamesOnNpm }
+- Serves: Documents rendered once, for every project
 
 ### commands
 
@@ -2368,6 +2403,17 @@ Package · `commandsLibrary`
 - Its path: ../commands/releases/0.10.0
 - Serves: Documents rendered once, for every project
 
+### npm
+
+Package · `npmLibrary`
+
+- Owner: trame
+- Name: npm
+- Version: 0.1.0
+- How it joins the graph: library
+- Its path: ../npm/releases/0.1.0
+- Serves: Documents rendered once, for every project
+
 ### What the libraries offer, taken: CommandsOnAMachine
 
 Technical choice · `CommandsTaken` · **held**
@@ -2375,6 +2421,14 @@ Technical choice · `CommandsTaken` · **held**
 - Decided by: trame
 - Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
 - Chooses: In the language decided, Markdown writer, Mermaid diagrams, Plain text writer, Figures as text, HTML writer, Figures in SVG, Documents at a terminal, Documents in Markdown, Style sheets beside the library, gzip, in base64
+- In: Local
+
+### The company's names on npm, chosen
+
+Technical choice · `NamesChosen` · **unknown**
+
+- Decided by: trame
+- Chooses: Our names on npm, here
 - In: Local
 
 ### What the libraries offer, taken: ThePageInABrowser
@@ -2386,6 +2440,14 @@ Technical choice · `PageTaken` · **held**
 - Chooses: In the language decided, The browser's window, Local storage, The globals of the page, and trame dev, Amendments sent to trame dev, Evidence sent to trame dev, The browser's gzip
 - Takes: The page in a browser
 - In: Browser
+
+### What libs/npm offers, taken: PublishedFromAMachine
+
+Technical choice · `PublishedTaken` · **held**
+
+- Decided by: trame
+- Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
+- In: Local
 
 ### Browser
 

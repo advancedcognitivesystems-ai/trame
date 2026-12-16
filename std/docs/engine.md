@@ -68,6 +68,7 @@ What a scenario sets of the project's evidence kept in memory, and reads of it.
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Evidence kept in memory](#EvidenceInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -95,6 +96,7 @@ The reader of the languages bodies are written in (tree-sitter): it loads a lang
 | [Test](../.trame/documents/docs/scenarios.md#Test) | [Read by the engine](#ReadByTheEngine) | [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Read by the engine](#ReadByTheEngine) | [Read by the engine that builds](scenarios.md#ReadInTheEngine) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -128,6 +130,7 @@ What the engine records of the project a command runs for: so far, what a run el
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Evidence kept in memory](#EvidenceInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -156,6 +159,7 @@ Which project a scenario compiles, and at which day: a project of the library's 
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | [The small project, chosen](../.trame/npm/docs/scenarios.md#TheReleasedProject) | [Played on the small project](../.trame/npm/docs/scenarios.md#PlayedOnTheReleasedProject) |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | none | — |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -164,7 +168,7 @@ Which project a scenario compiles, and at which day: a project of the library's 
 | [Local](taken.md#Local) | none | — |
 
 - Owner: trame
-- Implemented by: [Which project the scenarios compile](../.trame/commands/docs/scenarios.md#TheSmallProject)
+- Implemented by: [Which project the scenarios compile](../.trame/commands/docs/scenarios.md#TheSmallProject), [The small project, chosen](../.trame/npm/docs/scenarios.md#TheReleasedProject)
 - Used by: [The small project, served](../.trame/commands/docs/scenarios.md#TheSmallProjectServed), [A project compiled by the engine that plays the scenario](#ProjectCompiledHere)
 - Applies: [The engine is a provider](#EngineAsAProvider)
 
@@ -183,6 +187,7 @@ The project a command runs for, compiled at the day its command line says: what 
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | [A project compiled by the engine that plays the scenario](#ProjectCompiledHere) | [The command, on a real graph](../.trame/npm/docs/scenarios.md#CompiledByTheEngine) |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | none | — |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -190,9 +195,13 @@ The project a command runs for, compiled at the day its command line says: what 
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [The project the engine prepared](#ProjectInTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
+Decides 1 branch of the code:
+
+- [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), `.trame/npm/src/code/publish-on-npm.ts:16`, Rule, `names.names[name] === undefined`
+
 - Owner: trame
 - Effects: asynchronous, read
-- Used by: [Build](../.trame/commands/docs/commands.md#Build), [Coverage](../.trame/commands/docs/commands.md#Coverage), [Dev](../.trame/commands/docs/commands.md#Dev), [Export](../.trame/commands/docs/commands.md#Export), [Payload](../.trame/commands/docs/commands.md#Payload), [Plan](../.trame/commands/docs/commands.md#Plan), [Snapshot](../.trame/commands/docs/commands.md#Snapshot), [View](../.trame/commands/docs/commands.md#View), [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments), [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage), [A page exported](../.trame/commands/docs/scenarios.md#PageExported), [After a build, nothing changes](../.trame/commands/docs/scenarios.md#PlanAfterTheSameBuild), [A plan says what a build would change](../.trame/commands/docs/scenarios.md#PlanSaysWhatChanges), [Without a build, a plan says so](../.trame/commands/docs/scenarios.md#PlanWithoutABuild), [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken), [A view answers its document](../.trame/commands/docs/scenarios.md#ViewAnswersItsDocument)
+- Used by: [Build](../.trame/commands/docs/commands.md#Build), [Coverage](../.trame/commands/docs/commands.md#Coverage), [Dev](../.trame/commands/docs/commands.md#Dev), [Export](../.trame/commands/docs/commands.md#Export), [Payload](../.trame/commands/docs/commands.md#Payload), [Plan](../.trame/commands/docs/commands.md#Plan), [Snapshot](../.trame/commands/docs/commands.md#Snapshot), [View](../.trame/commands/docs/commands.md#View), [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments), [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage), [A page exported](../.trame/commands/docs/scenarios.md#PageExported), [After a build, nothing changes](../.trame/commands/docs/scenarios.md#PlanAfterTheSameBuild), [A plan says what a build would change](../.trame/commands/docs/scenarios.md#PlanSaysWhatChanges), [Without a build, a plan says so](../.trame/commands/docs/scenarios.md#PlanWithoutABuild), [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken), [A view answers its document](../.trame/commands/docs/scenarios.md#ViewAnswersItsDocument), [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm)
 - Implemented by: [The small project, served](../.trame/commands/docs/scenarios.md#TheSmallProjectServed), [A project compiled by the engine that plays the scenario](#ProjectCompiledHere), [The project the engine prepared](#ProjectInTheEngine)
 - Applies: [The engine is a provider](#EngineAsAProvider)
 
@@ -282,7 +291,7 @@ In a scenario, the project at hand is the one the scenario names (a project of t
 - Body: `./code/engine/project-compiled-here.ts` (typescript)
 - Implements: [The project at hand](#TheProject)
 - Verified by: [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments), [A payload of the graph](../.trame/commands/docs/scenarios.md#PayloadOfTheSmallProject), [After a build, nothing changes](../.trame/commands/docs/scenarios.md#PlanAfterTheSameBuild), [A plan says what a build would change](../.trame/commands/docs/scenarios.md#PlanSaysWhatChanges), [Without a build, a plan says so](../.trame/commands/docs/scenarios.md#PlanWithoutABuild), [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken), [A view answers its document](../.trame/commands/docs/scenarios.md#ViewAnswersItsDocument)
-- Chosen by: [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine)
+- Chosen by: [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The command, on a real graph](../.trame/npm/docs/scenarios.md#CompiledByTheEngine)
 - Applies: [The engine is a provider](#EngineAsAProvider)
 
 <a id="ProjectInTheEngine"></a>

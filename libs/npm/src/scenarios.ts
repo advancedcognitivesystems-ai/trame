@@ -191,6 +191,7 @@ export const NpmChecks = catalog({
     dependenciesKept: () => "What its code runs with is kept at its versions",
     nothingGiven: () => "A version published with nothing to be read with nor run with says nothing of either",
     unnamedRefused: () => "A package the project names nowhere on npm is never published there",
+    firstLeft: () => "A package npm holds no version of is not published unless the line says it is the first",
     newestPublished: () => "The newest version the project froze is published, with the language by its generation and what its code runs with",
     heldLeft: () => "A version npm holds is not published again",
     unnamedLeft: () => "A project npm does not name publishes nothing",
@@ -251,8 +252,9 @@ export const SourceAnswersForTheNames = scenario({
 
 /**
  * The newest version, published once
- * trame npm-publish, on the small project: its newest version published with the language by its generation and
- * Playwright at its version; once npm holds it, nothing more.
+ * trame npm-publish, on the small project: nothing while npm holds no version and the line does not say it is the first;
+ * then its newest version published with the language by its generation and Playwright at its version; once npm holds
+ * it, nothing more.
  */
 export const NewestPublishedOnce = scenario({
   owner: "trame",
@@ -260,7 +262,9 @@ export const NewestPublishedOnce = scenario({
   env: Test,
   deps: { publish: PublishOnNpm, kept: NpmKept, names: ScenarioNames, packages: ScenarioPackages, words: NpmWords, manifest: NpmManifest, exit: ExitStatus, counts: Counts, say: NpmChecks },
   body: ({ publish, kept, names, packages, words, manifest, exit, counts, say }) => async (check) => {
-    const first = await publish({ params: {}, body: { args: [] } })
+    const unasked = await publish({ params: {}, body: { args: [] } })
+    check(say.firstLeft(), unasked.status === exit.success && counts.isEmpty(kept.published()))
+    const first = await publish({ params: {}, body: { args: [], options: { first: true } } })
     const [published] = kept.published()
     const peers = (published?.manifest[words.peerDependencies] ?? {}) as Readonly<Record<string, string>>
     const language = Object.entries(names.names).find(([, called]) => peers[called] === words.least + packages.generation)

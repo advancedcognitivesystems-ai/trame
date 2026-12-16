@@ -1,0 +1,40 @@
+{
+  "shipment": "sdlc.NextVersion",
+  "title": "The next version",
+  "target": "version",
+  "at": "2026-12-16",
+  "by": "claude",
+  "artifacts": [
+    {
+      "node": "sdlc.TheLibrary",
+      "path": "src",
+      "fingerprint": "530430e0272badd23cd92637aef8f2f38b09cc935cc507c5bcf62a29d420194c"
+    }
+  ],
+  "foundations": {
+    "problems": 0
+  },
+  "obligations": [
+    {
+      "node": "sdlc.TheLibrary",
+      "kind": "artifact",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-16",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "530430e0272badd23cd92637aef8f2f38b09cc935cc507c5bcf62a29d420194c",
+          "code": "6d444da5",
+          "by": "claude",
+          "engine": "efdf3c506eb0a078",
+          "signature": "attribution",
+          "seal": "4629c503866ce68a086bd755a71d59fdff5ab4cdfd2d9d9e0ad75ace55a66d04"
+        }
+      ]
+    }
+  ],
+  "deployed": []
+}

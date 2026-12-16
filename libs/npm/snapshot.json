@@ -129,7 +129,13 @@
         "trigger": {
           "type": "command",
           "name": "npm-publish",
-          "help": "Publishes on npm the newest version the project froze, unless npm holds it"
+          "help": "Publishes on npm the newest version the project froze, unless npm holds it",
+          "options": [
+            {
+              "name": "first",
+              "meaning": "the package's first version, which npm holds none of yet: only a person publishes it, from a machine"
+            }
+          ]
         },
         "deps": {
           "project": "std/engine.TheProject",
@@ -363,6 +369,19 @@
             "meaning": "Before a version: that one or any after it"
           }
         }
+      }
+    },
+    {
+      "id": "releases.R0_1_0",
+      "kind": "release",
+      "title": "Version 0.1.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.1.0",
+        "date": "2026-12-16",
+        "what": "npm's source of Trame's packages (an add-on of std's OriginSources) and the command npm-publish, which publishes the newest version a project froze with what it is read with",
+        "fingerprint": "51f6cb2c68adbe06",
+        "language": "shared"
       }
     },
     {
@@ -643,6 +662,54 @@
       }
     },
     {
+      "id": "sdlc.NpmSettings",
+      "kind": "decision",
+      "title": "How a version is published on npm",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "on": {
+            "branches": [
+              "main"
+            ]
+          },
+          "job": "npm-npm",
+          "runsOn": "ubuntu-24.04",
+          "node": 24,
+          "artefacts": {
+            "days": 1
+          },
+          "runner": "github-actions",
+          "packages": true
+        },
+        "rejected": {
+          "Published from a person's machine at each version": "a token would live on a machine, and nothing would say which workflow published",
+          "Published by hand, on demand": "a version merged would wait for someone to remember it"
+        }
+      }
+    },
+    {
+      "id": "sdlc.NpmWorkflow",
+      "kind": "artifact",
+      "title": "The npm workflow",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "path": "../../.github/workflows/npm-npm.yml",
+        "media": "application/yaml"
+      }
+    },
+    {
+      "id": "sdlc.OnNpm",
+      "kind": "shipment",
+      "title": "On npm",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "target": "npm"
+      }
+    },
+    {
       "id": "sdlc.OurWayOfMerging",
       "kind": "binding",
       "title": "Merged once it holds, unless people decided",
@@ -842,6 +909,28 @@
       }
     },
     {
+      "id": "taken.NamesChosen",
+      "kind": "binding",
+      "title": "The company's names on npm, chosen",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "taken.NamesOnNpmHere",
+      "kind": "function",
+      "title": "Our names on npm, here",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "names": "team/npm.OurNamesOnNpm"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "taken.PageTaken",
       "kind": "binding",
       "title": "What the libraries offer, taken: ThePageInABrowser",
@@ -852,10 +941,20 @@
       }
     },
     {
+      "id": "taken.PublishedTaken",
+      "kind": "binding",
+      "title": "What libs/npm offers, taken: PublishedFromAMachine",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine."
+      }
+    },
+    {
       "id": "taken.TakenFromTheLibraries",
       "kind": "adr",
       "title": "Taken from the libraries",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
@@ -1012,6 +1111,11 @@
     },
     {
       "from": "registry.NpmWords",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_1_0",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
     },
@@ -1276,6 +1380,31 @@
       "kind": "policy"
     },
     {
+      "from": "sdlc.NpmWorkflow",
+      "to": "sdlc.OnNpm",
+      "kind": "runs"
+    },
+    {
+      "from": "sdlc.NpmWorkflow",
+      "to": "sdlc.NpmSettings",
+      "kind": "settings"
+    },
+    {
+      "from": "sdlc.OnNpm",
+      "to": "sdlc.TheLibrary",
+      "kind": "ships"
+    },
+    {
+      "from": "sdlc.OnNpm",
+      "to": "publication.PublishOnNpm",
+      "kind": "deploys"
+    },
+    {
+      "from": "sdlc.OnNpm",
+      "to": "taken.Local",
+      "kind": "environment"
+    },
+    {
       "from": "sdlc.OurWayOfMerging",
       "to": "taken.Local",
       "kind": "environments"
@@ -1298,6 +1427,11 @@
     {
       "from": "sdlc.RunnersWritten",
       "to": "sdlc.PullRequestWorkflow",
+      "kind": "ships"
+    },
+    {
+      "from": "sdlc.RunnersWritten",
+      "to": "sdlc.NpmWorkflow",
       "kind": "ships"
     },
     {
@@ -1351,8 +1485,53 @@
       "kind": "serves"
     },
     {
+      "from": "taken.NamesChosen",
+      "to": "taken.NamesOnNpmHere",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.NamesChosen",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.NamesOnNpmHere",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.NamesOnNpmHere",
+      "to": "registry.NpmNames",
+      "kind": "implements"
+    },
+    {
       "from": "taken.PageTaken",
       "to": "taken.Browser",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "publication.PublishOnNpm",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "registry.NpmRegistry",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "registry.NpmOnTheMachine",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "publication.PublishedFromAMachine",
+      "kind": "takes"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "taken.Local",
       "kind": "environments"
     },
     {
@@ -1368,6 +1547,16 @@
     {
       "from": "taken.TakenFromTheLibraries",
       "to": "taken.PageTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.NamesChosen",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.PublishedTaken",
       "kind": "appliedBy"
     }
   ],

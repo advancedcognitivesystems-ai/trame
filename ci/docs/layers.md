@@ -43,34 +43,41 @@ flowchart TB
   subgraph sdlc["Continuous integration · SDLC"]
     n26["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
     n27["The next version<br/><small>Shipment</small>"]:::held
-    n28["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
-    n29["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n30["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n31["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n32["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n33["The library of writers<br/><small>Artefact</small>"]:::held
-    n34["How a version is made<br/><small>Policy</small>"]:::neutral
+    n28["How a version is published on npm<br/><small>Decision</small>"]:::neutral
+    n29["The npm workflow<br/><small>Artefact</small>"]:::unknown
+    n30["On npm<br/><small>Shipment</small>"]:::held
+    n31["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
+    n32["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n33["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n34["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n35["What it states, published<br/><small>Obligation</small>"]:::neutral
+    n36["The library of writers<br/><small>Artefact</small>"]:::held
+    n37["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph shell["Continuous integration · Shell"]
-    n35["A script of Bash<br/><small>Syntax element</small>"]:::held
+    n38["A script of Bash<br/><small>Syntax element</small>"]:::held
   end
   subgraph taken["Continuous integration · What it takes"]
-    n36["Browser<br/><small>Environment</small>"]:::neutral
-    n37["commands<br/><small>Package</small>"]:::neutral
-    n38["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n39["documents<br/><small>Package</small>"]:::neutral
-    n40["Local<br/><small>Environment</small>"]:::neutral
-    n41["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n42["std<br/><small>Package</small>"]:::neutral
-    n43["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n39["Browser<br/><small>Environment</small>"]:::neutral
+    n40["commands<br/><small>Package</small>"]:::neutral
+    n41["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n42["documents<br/><small>Package</small>"]:::neutral
+    n43["Local<br/><small>Environment</small>"]:::neutral
+    n44["The company's names on npm, chosen<br/><small>Technical choice</small>"]:::unknown
+    n45["Our names on npm, here<br/><small>Function</small>"]:::unknown
+    n46["npm<br/><small>Package</small>"]:::neutral
+    n47["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n48["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::held
+    n49["std<br/><small>Package</small>"]:::neutral
+    n50["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   subgraph yaml["Continuous integration · YAML"]
-    n44["A YAML document<br/><small>Syntax element</small>"]:::held
+    n51["A YAML document<br/><small>Syntax element</small>"]:::held
   end
   n0 -->|Serves| n8
   n1 -->|Defined by| n0
   n1 -->|Depends on| n0
-  n1 -->|Depends on| n44
+  n1 -->|Depends on| n51
   n1 -->|Depends on| n4
   n1 -->|Depends on| n3
   n1 -->|Depends on| n2
@@ -111,28 +118,41 @@ flowchart TB
   n25 -->|Serves| n8
   n25 -->|Serves| n9
   n26 -->|Serves| n9
-  n26 -->|Applied by| n28
-  n27 -->|Ships| n33
-  n27 -->|Requires| n44
-  n27 -->|Requires| n35
+  n26 -->|Applied by| n31
+  n27 -->|Ships| n36
+  n27 -->|Requires| n51
+  n27 -->|Requires| n38
   n27 -->|Requires| n1
-  n27 -->|Follows the policy| n34
-  n28 -->|In| n40
-  n30 -->|Produced by| n1
-  n30 -->|Runs elsewhere| n27
-  n30 -->|Its writer's settings| n29
-  n31 -->|Ships| n30
-  n32 -->|Serves| n9
-  n34 -->|Its obligations| n32
-  n35 -->|Depends on| n4
-  n37 -->|Serves| n9
-  n38 -->|In| n40
-  n39 -->|Serves| n9
-  n41 -->|In| n36
+  n27 -->|Follows the policy| n37
+  n29 -->|Produced by| n1
+  n29 -->|Runs elsewhere| n30
+  n29 -->|Its writer's settings| n28
+  n30 -->|Ships| n36
+  n30 -->|Programs assembled for| n43
+  n31 -->|In| n43
+  n33 -->|Produced by| n1
+  n33 -->|Runs elsewhere| n27
+  n33 -->|Its writer's settings| n32
+  n34 -->|Ships| n33
+  n34 -->|Ships| n29
+  n35 -->|Serves| n9
+  n37 -->|Its obligations| n35
+  n38 -->|Depends on| n4
+  n40 -->|Serves| n9
+  n41 -->|In| n43
   n42 -->|Serves| n9
-  n43 -->|Serves| n9
-  n43 -->|Applied by| n38
-  n43 -->|Applied by| n41
+  n44 -->|Chooses| n45
+  n44 -->|In| n43
+  n45 -->|Serves| n9
+  n46 -->|Serves| n9
+  n47 -->|In| n39
+  n48 -->|In| n43
+  n49 -->|Serves| n9
+  n50 -->|Serves| n9
+  n50 -->|Applied by| n41
+  n50 -->|Applied by| n47
+  n50 -->|Applied by| n44
+  n50 -->|Applied by| n48
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

@@ -119,7 +119,7 @@ What the library asks of npm: the versions its registry holds, a version install
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](taken.md#Browser) | none | — |
-| [Local](taken.md#Local) | none | — |
+| [Local](taken.md#Local) | [npm on the machine](#NpmOnTheMachine) | [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 
 - Owner: trame
 - Effects: process, read, write
@@ -148,11 +148,11 @@ How the packages of Trame a project knows are called on npm, how a generation is
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
 | [Browser](taken.md#Browser) | none | — |
-| [Local](taken.md#Local) | none | — |
+| [Local](taken.md#Local) | [Our names on npm, here](taken.md#NamesOnNpmHere) | [The company's names on npm, chosen](taken.md#NamesChosen) |
 
 Decides 4 branches of the code:
 
-- [Published on npm](publication.md#PublishOnNpm), `src/code/publish-on-npm.ts:16`, Rule, `names.names[name] === undefined`
+- [Published on npm](publication.md#PublishOnNpm), `src/code/publish-on-npm.ts:19`, Rule, `names.names[name] === undefined`
 - [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:15`, Rule, `found === undefined`
 - [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:27`, Rule, `peerCalled === undefined`
 - [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:36`, Rule, `names.names[name] === undefined`
@@ -160,7 +160,7 @@ Decides 4 branches of the code:
 - Owner: trame
 - Used by: [Published on npm](publication.md#PublishOnNpm), [Packages from npm](#NpmRegistry)
 - Applies: [npm, a source among the others](#NpmAnOrigin)
-- Implemented by: [Names, as the scenarios decide them](scenarios.md#NamesOfTheScenarios)
+- Implemented by: [Names, as the scenarios decide them](scenarios.md#NamesOfTheScenarios), [Our names on npm, here](taken.md#NamesOnNpmHere)
 
 ## Implementations
 
@@ -181,7 +181,7 @@ npm's command line, run by Node: what npm view gives read as JSON (nothing, for 
 - Parameters: `words` ← [npm's command line and manifest](#NpmWords) · `place` ← [Where npm's versions go](#NpmPlace) · `node` ← [Node.js command line and child processes](../.trame/std/docs/system.md#NodeCli) · `encodings` ← [Node.js character encodings](../.trame/std/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../.trame/std/docs/text.md#JsonFormatting)
 - Body: `./code/npm-on-the-machine.ts` (typescript)
 - Implements: [npm's command line](#NpmCli)
-- Chosen by: [Published on npm, from a machine](publication.md#PublishedFromAMachine)
+- Chosen by: [Published on npm, from a machine](publication.md#PublishedFromAMachine), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
 
 <a id="NpmRegistry"></a>
 
@@ -201,6 +201,6 @@ The source of the origin npm: the versions npm's registry holds of a package the
 - Body: `./code/npm-registry.ts` (typescript)
 - Effects: process, read, write
 - Implements: [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources)
-- Chosen by: [Published on npm, from a machine](publication.md#PublishedFromAMachine), [npm's source, the one origin of the scenarios](scenarios.md#NpmSourceOfTheScenarios)
+- Chosen by: [Published on npm, from a machine](publication.md#PublishedFromAMachine), [npm's source, the one origin of the scenarios](scenarios.md#NpmSourceOfTheScenarios), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
 - Applies: [npm, a source among the others](#NpmAnOrigin)
 - Verified by: [npm's source answers for the project's names](scenarios.md#SourceAnswersForTheNames)

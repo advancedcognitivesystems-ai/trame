@@ -96,7 +96,7 @@ Component · `NpmPublication`
 Entry point · `PublishOnNpm` · **held**
 
 - Owner: trame
-- Trigger: { type: command, name: npm-publish, help: Publishes on npm the newest version the project froze, unless npm holds it }
+- Trigger: { type: command, name: npm-publish, help: Publishes on npm the newest version the project froze, unless npm holds it, options: { name: first, meaning: the package's first version, which npm holds none of yet: only a person publishes it, from a machine } }
 - Parameters: { project: std/engine.TheProject, sources: std/tooling.OriginSources, origins: std/tooling.PackageOrigins, names: registry.NpmNames, say: publication.PublicationWords, exit: std/system.ExitStatus, posix: std/system.Posix, versions: std/measures.SemanticVersioning, values: std/algebra.ValueTypes, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts }
 - Serves: Reached from npm
 - Part of: The library's commands
@@ -181,6 +181,20 @@ Implementation · `NpmRegistry` · **held**
 - Owner: trame
 - Parameters: { cli: registry.NpmCli, names: registry.NpmNames, place: registry.NpmPlace, origins: std/tooling.PackageOrigins, words: registry.NpmWords, manifest: std/system.NpmManifest }
 - Depends on: npm's command line, The names on npm, Where npm's versions go, npm's command line and manifest
+
+## npm · Releases
+
+### Version 0.1.0
+
+Release · `R0_1_0`
+
+- Released by: trame
+- Version: 0.1.0
+- Released on: 2026-12-16
+- What changes: npm's source of Trame's packages (an add-on of std's OriginSources) and the command npm-publish, which publishes the newest version a project froze with what it is read with
+- Fingerprint: 51f6cb2c68adbe06
+- Language: shared
+- Serves: Reached from npm
 
 ## npm · Scenarios
 
@@ -338,6 +352,14 @@ Scenario · `UnnamedProjectLeft` · **held**
 
 ## npm · SDLC
 
+### How a version is published on npm
+
+Decision · `NpmSettings`
+
+- Decided by: trame
+- Value: { on: { branches: main }, job: npm-npm, runsOn: ubuntu-24.04, node: 24, artefacts: { days: 1 }, runner: github-actions, packages: true }
+- Rejected: Published from a person's machine at each version, a token would live on a machine, and nothing would say which workflow published; Published by hand, on demand, a version merged would wait for someone to remember it
+
 ### How a pull request is checked on GitHub
 
 Decision · `PullRequestsOnGitHub`
@@ -363,6 +385,16 @@ Technical choice · `OurWayOfMerging` · **held**
 
 - Decided by: trame
 - In: Local
+
+### The npm workflow
+
+Artefact · `NpmWorkflow` · **held**
+
+- Owner: trame
+- Path: ../../.github/workflows/npm-npm.yml
+- Media type: application/yaml
+- Runs elsewhere: On npm
+- Its writer's settings: How a version is published on npm
 
 ### The pull requests' workflow
 
@@ -392,13 +424,23 @@ Shipment · `NextVersion` · **unknown**
 - Ships: The library of npm
 - Follows the policy: How a version is made
 
+### On npm
+
+Shipment · `OnNpm` · **unknown**
+
+- Owner: trame
+- Target: npm
+- Ships: The library of npm
+- Deployed by: Published on npm
+- Programs assembled for: Local
+
 ### The files that run it elsewhere
 
 Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository
-- Ships: The pull requests' workflow
+- Ships: The pull requests' workflow, The npm workflow
 
 ### Its packages safe
 
@@ -437,13 +479,22 @@ Architecture decision · `JudgedWhereItIsMade` · **held**
 
 ### Taken from the libraries
 
-Architecture decision · `TakenFromTheLibraries` · **held**
+Architecture decision · `TakenFromTheLibraries` · **unknown**
 
 - Decided by: trame
 - Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
 - Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
 - Serves: Reached from npm
-- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser
+- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser, The company's names on npm, chosen, What libs/npm offers, taken: PublishedFromAMachine
+
+### Our names on npm, here
+
+Function · `NamesOnNpmHere` · **unknown**
+
+- Owner: trame
+- Parameters: { names: team/npm.OurNamesOnNpm }
+- Serves: Reached from npm
+- Implements: The names on npm
 
 ### commands
 
@@ -484,6 +535,14 @@ Technical choice · `LanguageJudgment` · **held**
 - In: Test
 - Serves: Reached from npm
 
+### The company's names on npm, chosen
+
+Technical choice · `NamesChosen` · **unknown**
+
+- Decided by: trame
+- Chooses: Our names on npm, here
+- In: Local
+
 ### What the libraries offer, taken: ThePageInABrowser
 
 Technical choice · `PageTaken` · **held**
@@ -491,6 +550,16 @@ Technical choice · `PageTaken` · **held**
 - Decided by: trame
 - Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
 - In: Browser
+
+### What libs/npm offers, taken: PublishedFromAMachine
+
+Technical choice · `PublishedTaken` · **held**
+
+- Decided by: trame
+- Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
+- Chooses: Published on npm, Packages from npm, npm on the machine
+- Takes: Published on npm, from a machine
+- In: Local
 
 ### Browser
 

@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 5 | 55 |
+| trame | 0 | 0 | 4 | 62 |
 
 <a id="trame"></a>
 
@@ -12,11 +12,10 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `composition-untaken` | A composition offered that no choice takes: it holds nowhere | [Published on npm, from a machine](publication.md#PublishedFromAMachine) | trame |  |
+| warning | `coverage-awaited` | 2 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `shipment-awaits` | To ship: The library of npm is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
-| warning | `artifact-not-built` | Not built yet: trame ship builds it | [The library of npm](sdlc.md#TheLibrary) | trame |  |
-| warning | `artifact-leaves-unknown` | Leaves out releases, which is no module of the project yet (a misspelt name would leave nothing out) | [The library of npm](sdlc.md#TheLibrary) | trame |  |
-| warning | `adoption-awaited` | Adopts The commands, taken whole and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by trame) | [Taken from the libraries](taken.md#TakenFromTheLibraries) | trame |  |
+| warning | `shipment-awaits` | To ship: The library of npm is unknown | [On npm](sdlc.md#OnNpm) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of npm](sdlc.md#TheLibrary) | trame |  |
 
 ### Owns
 
@@ -40,6 +39,7 @@
 | [Where npm's versions go](registry.md#NpmPlace) | Decision |  |
 | [Packages from npm](registry.md#NpmRegistry) | Implementation | **held** |
 | [npm's command line and manifest](registry.md#NpmWords) | Standard |  |
+| [Version 0.1.0](releases.md#R0_1_0) | Release |  |
 | [The command, on a real graph](scenarios.md#CompiledByTheEngine) | Technical choice | **held** |
 | [How the scenarios run](scenarios.md#HowTheScenariosRun) | Architecture decision | **unknown** |
 | [Names, as the scenarios decide them](scenarios.md#NamesOfTheScenarios) | Function | **unknown** |
@@ -59,6 +59,9 @@
 | [A project npm does not name](scenarios.md#UnnamedProjectLeft) | Scenario | **held** |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
 | [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
+| [How a version is published on npm](sdlc.md#NpmSettings) | Decision |  |
+| [The npm workflow](sdlc.md#NpmWorkflow) | Artefact | **held** |
+| [On npm](sdlc.md#OnNpm) | Shipment | **unknown** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
@@ -74,6 +77,9 @@
 | [The library judges its own build](taken.md#JudgedWhereItIsMade) | Architecture decision | **held** |
 | [Judged as the language says](taken.md#LanguageJudgment) | Technical choice | **held** |
 | [Local](taken.md#Local) | Environment |  |
+| [The company's names on npm, chosen](taken.md#NamesChosen) | Technical choice | **unknown** |
+| [Our names on npm, here](taken.md#NamesOnNpmHere) | Function | **unknown** |
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
-| [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |
+| [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) | Technical choice | **held** |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **unknown** |
 | [The language of the library's words](words.md#WordsLanguage) | Decision |  |

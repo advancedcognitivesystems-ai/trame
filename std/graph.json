@@ -8204,7 +8204,7 @@
       "id": "sdlc.CallersIdentified",
       "kind": "obligation",
       "title": "Its callers identified",
-      "source": "src/sdlc.ts:68",
+      "source": "src/sdlc.ts:69",
       "fields": {
         "owner": "trame",
         "gaps": "error"
@@ -8215,7 +8215,7 @@
       "id": "sdlc.DataReviewed",
       "kind": "obligation",
       "title": "Its data reviewed",
-      "source": "src/sdlc.ts:75",
+      "source": "src/sdlc.ts:76",
       "fields": {
         "owner": "trame",
         "gaps": "error"
@@ -8226,7 +8226,7 @@
       "id": "sdlc.DecisionsApplied",
       "kind": "obligation",
       "title": "Its decisions applied",
-      "source": "src/sdlc.ts:49",
+      "source": "src/sdlc.ts:50",
       "fields": {
         "owner": "trame"
       },
@@ -8236,7 +8236,7 @@
       "id": "sdlc.FunctionsVerified",
       "kind": "obligation",
       "title": "Its functions verified",
-      "source": "src/sdlc.ts:35",
+      "source": "src/sdlc.ts:36",
       "fields": {
         "owner": "trame",
         "params": {
@@ -8252,7 +8252,7 @@
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
-      "source": "src/sdlc.ts:135",
+      "source": "src/sdlc.ts:136",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8269,7 +8269,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "source": "src/sdlc.ts:103",
+      "source": "src/sdlc.ts:104",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8794,10 +8794,376 @@
       "diagnostics": []
     },
     {
+      "id": "sdlc.NpmSettings",
+      "kind": "decision",
+      "title": "How a version is published on npm",
+      "source": "src/sdlc.ts:176",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "on": {
+            "branches": [
+              "main"
+            ]
+          },
+          "job": "std-npm",
+          "runsOn": "ubuntu-24.04",
+          "node": 24,
+          "artefacts": {
+            "days": 1
+          },
+          "runner": "github-actions",
+          "packages": true
+        },
+        "rejected": {
+          "Published from a person's machine at each version": "a token would live on a machine, and nothing would say which workflow published",
+          "Published by hand, on demand": "a version merged would wait for someone to remember it"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.NpmWorkflow",
+      "kind": "artifact",
+      "title": "The npm workflow",
+      "source": "src/sdlc.ts:189",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "path": "../.github/workflows/std-npm.yml",
+        "media": "application/yaml"
+      },
+      "result": {
+        "path": "../.github/workflows/std-npm.yml",
+        "code": "b18e6ca5"
+      },
+      "diagnostics": [
+        "warning: Not built yet: trame ship builds it"
+      ]
+    },
+    {
+      "id": "sdlc.OnNpm",
+      "kind": "shipment",
+      "title": "On npm",
+      "source": "src/sdlc.ts:169",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "target": "npm"
+      },
+      "result": {
+        "derived": [],
+        "gaps": [],
+        "preceded": [],
+        "reached": [
+          "sdlc.TheLibrary",
+          "access.Anyone",
+          "access.AudienceDecisionWithItsProof",
+          "access.CallerInMemory",
+          "access.CallerOfTheRequest",
+          "access.KeptToTheirOwn",
+          "access.SaysItsAudience",
+          "access.TheCaller",
+          "access.TheOperators",
+          "access.TheSystem",
+          "algebra.Counts",
+          "algebra.Sequences",
+          "algebra.Texts",
+          "algebra.ValueTypes",
+          "algorithms.DepthFirstSearch",
+          "algorithms.Mulberry32",
+          "algorithms.MultiplicativeHash",
+          "algorithms.SeededDraws",
+          "algorithms.Sha256",
+          "commands.BringBack",
+          "commands.BringingBackSettings",
+          "commands.CommandsOfALibrary",
+          "commands.CommandWords",
+          "commands.LibraryCommands",
+          "commands.MakeSite",
+          "commands.MergePullRequest",
+          "commands.OpenPullRequest",
+          "commands.Propagate",
+          "commands.PropagationSettings",
+          "commands.PullRequestSettings",
+          "commands.SiteSettings",
+          "ecmascript.EcmaScript",
+          "ecmascript.EcmaScriptReservedWords",
+          "ecmascript.EcmaScriptTypes",
+          "ecmascript.TextAsCode",
+          "ecmascript.UnicodeEscape",
+          "engine.EngineAsAProvider",
+          "engine.EngineWords",
+          "engine.EvidenceInMemory",
+          "engine.EvidenceInTheEngine",
+          "engine.EvidenceKept",
+          "engine.LanguageReading",
+          "engine.ProjectCompiledHere",
+          "engine.ProjectEvidence",
+          "engine.ProjectInTheEngine",
+          "engine.ProjectOfTheScenario",
+          "engine.ReadByTheEngine",
+          "engine.ReferenceSyntax",
+          "engine.TheProject",
+          "html.Aria",
+          "html.Css",
+          "html.Html",
+          "html.Svg",
+          "languages.BashScripts",
+          "languages.BashScriptsRead",
+          "languages.CssStyleSheets",
+          "languages.HtmlMarkup",
+          "languages.TreeSitterQueries",
+          "languages.TypeScript",
+          "languages.TypeScriptConfiguration",
+          "languages.TypeScriptLibraries",
+          "languages.WorldGlobals",
+          "languages.Yaml",
+          "languages.YamlDocuments",
+          "measures.Iso8601",
+          "measures.LanguageTags",
+          "measures.Ratio",
+          "measures.SemanticVersioning",
+          "measures.SymbolsLanguage",
+          "measures.Time",
+          "measures.UnitsOfMeasure",
+          "measures.UnitSymbols",
+          "patterns.AbstractFactory",
+          "patterns.Adapter",
+          "patterns.Bridge",
+          "patterns.Command",
+          "patterns.Plugin",
+          "patterns.Repository",
+          "patterns.Strategy",
+          "platform.AnimationFrames",
+          "platform.AwakeInMemory",
+          "platform.BrowserFrames",
+          "platform.BrowserLanguages",
+          "platform.BrowserLoading",
+          "platform.BrowserPreferences",
+          "platform.BrowserSpeech",
+          "platform.BrowserWakeLock",
+          "platform.DeviceAsPorts",
+          "platform.DeviceLanguages",
+          "platform.FramesByHand",
+          "platform.MemoryPreferences",
+          "platform.PageLoading",
+          "platform.PreferencesStore",
+          "platform.ScreenAwake",
+          "platform.ScreenKeptAwake",
+          "platform.SpeechHeard",
+          "platform.SpeechVoice",
+          "platform.StartsWithThePage",
+          "platform.TimeTurned",
+          "platform.WrittenSpeech",
+          "product.CallersNamed",
+          "product.ChosenCommands",
+          "product.CitedNotCopied",
+          "product.KnownDesigns",
+          "product.RealizedOnce",
+          "product.SharedOperations",
+          "product.SharedRules",
+          "product.VersionsThatHold",
+          "repository.AutoMerge",
+          "repository.AutoMergeByGitHubCli",
+          "repository.AutoMergeInAClaudeSession",
+          "repository.Branches",
+          "repository.BranchesInMemory",
+          "repository.BranchesKept",
+          "repository.EnvironmentCompared",
+          "repository.EnvironmentParts",
+          "repository.EvidenceArtefacts",
+          "repository.GitCliBranches",
+          "repository.GitCommandLine",
+          "repository.GitHubAutoMerge",
+          "repository.GitHubCliPullRequests",
+          "repository.GitHubCliRepository",
+          "repository.GitHubCliRuns",
+          "repository.GitHubCommitsOfAPath",
+          "repository.GitHubPagesSite",
+          "repository.GitHubPullRequestsApi",
+          "repository.GitHubRepositoryApi",
+          "repository.GitHubRunsCli",
+          "repository.HistoryOnGitHub",
+          "repository.HistoryWhereTheRepositoryKeepsIt",
+          "repository.IdentityPlaces",
+          "repository.MergedByAPerson",
+          "repository.MergedUnlessDecided",
+          "repository.MergedWhenItHolds",
+          "repository.MergeMethods",
+          "repository.Merging",
+          "repository.MergingAsStrategies",
+          "repository.PlaceOnGitHubSettings",
+          "repository.PullRequests",
+          "repository.PullRequestsInMemory",
+          "repository.PullRequestsKept",
+          "repository.RepositoryApi",
+          "repository.RepositoryCompared",
+          "repository.RepositoryInMemory",
+          "repository.RepositoryKept",
+          "repository.RepositoryParts",
+          "repository.RepositoryThroughItsApi",
+          "repository.Runs",
+          "repository.RunsBroughtBack",
+          "repository.RunsInMemory",
+          "repository.RunsKept",
+          "running.ClockStopped",
+          "running.HttpServing",
+          "running.LinesInMemory",
+          "running.LinesKept",
+          "running.LinesPrinted",
+          "running.MachineClock",
+          "running.MachineTimers",
+          "running.NodeHttpServing",
+          "running.RunningThroughPorts",
+          "running.RunningWords",
+          "running.ScenarioInstant",
+          "running.ServerInMemory",
+          "running.ServerKept",
+          "running.StandardOutput",
+          "running.TheClock",
+          "running.Waiting",
+          "scenarios.ByAPersonPlayed",
+          "scenarios.CallerKeptInMemory",
+          "scenarios.DeviceInMemory",
+          "scenarios.DrawsKeepTheirPromise",
+          "scenarios.EachWayOfMergingPlayed",
+          "scenarios.EnvironmentInMemoryKeeps",
+          "scenarios.FormatsOfTheScenarios",
+          "scenarios.HistoryOfTheScenarios",
+          "scenarios.HistoryOnGitHubPlayed",
+          "scenarios.HowTheScenariosRun",
+          "scenarios.InMemory",
+          "scenarios.LanguagesRead",
+          "scenarios.LinesReadAnswersWritten",
+          "scenarios.MergedByAPersonPlayed",
+          "scenarios.MergedOnceItHolds",
+          "scenarios.MergedUnlessDecidedPlayed",
+          "scenarios.MergedWhenItHoldsPlayed",
+          "scenarios.MergingByAPerson",
+          "scenarios.MergingChecks",
+          "scenarios.MergingSamples",
+          "scenarios.NoFormatChosen",
+          "scenarios.PropagatedInOrder",
+          "scenarios.PullRequestOpened",
+          "scenarios.ReadInTheEngine",
+          "scenarios.RepositoryInMemoryKeeps",
+          "scenarios.RunningInMemory",
+          "scenarios.RunsBroughtBackWhenAttested",
+          "scenarios.ScenarioBringingBack",
+          "scenarios.ScenarioChecks",
+          "scenarios.ScenarioCommand",
+          "scenarios.ScenarioData",
+          "scenarios.ScenarioLanguage",
+          "scenarios.ScenarioPlaceOnGitHub",
+          "scenarios.ScenarioPropagation",
+          "scenarios.ScenarioPullRequests",
+          "scenarios.ScenarioSettings",
+          "scenarios.ScenarioSite",
+          "scenarios.SiteMadeFromItsProjects",
+          "scenarios.Test",
+          "scenarios.ToolingInMemory",
+          "scenarios.WaitingAsAPersonWould",
+          "scenarios.WhenItHolds",
+          "scenarios.WhenItHoldsPlayed",
+          "scenarios.WithoutFormats",
+          "system.ExitStatus",
+          "system.NodeArguments",
+          "system.NodeCli",
+          "system.NodeEncodings",
+          "system.NodeEvents",
+          "system.NodeModuleSpecifiers",
+          "system.NodeProcessApi",
+          "system.NpmCli",
+          "system.NpmManifest",
+          "system.Posix",
+          "text.GnuPositions",
+          "text.InvisibleCharacters",
+          "text.JsonFormatting",
+          "text.TextFile",
+          "text.UnifiedDiff",
+          "tooling.AnswerFormats",
+          "tooling.AnswersInJson",
+          "tooling.BrowserInMemory",
+          "tooling.BrowserScripted",
+          "tooling.CommandLanguage",
+          "tooling.CommandLineRead",
+          "tooling.CommandLines",
+          "tooling.CommandsInTheEngine",
+          "tooling.EarlierVersions",
+          "tooling.Files",
+          "tooling.FilesInMemory",
+          "tooling.FilesKept",
+          "tooling.HeadlessBrowser",
+          "tooling.HeadlessChromium",
+          "tooling.LineWords",
+          "tooling.LongOptions",
+          "tooling.MachineFiles",
+          "tooling.MachineNeeds",
+          "tooling.NodeProgramCommands",
+          "tooling.NodeProgramRuns",
+          "tooling.OriginSources",
+          "tooling.PackageOrigins",
+          "tooling.PackageSources",
+          "tooling.PlaywrightApi",
+          "tooling.PlaywrightBrowser",
+          "tooling.PlaywrightBrowserInstalled",
+          "tooling.PlaywrightPackage",
+          "tooling.ProgramCommands",
+          "tooling.ProgramRuns",
+          "tooling.ProgramRunsInMemory",
+          "tooling.ProgramRunsKept",
+          "tooling.ProjectRepairs",
+          "tooling.StandardOptions",
+          "tooling.ToolingAsPorts",
+          "tooling.ToolWords",
+          "typescript.ArrayLiteral",
+          "typescript.AsExpression",
+          "typescript.Assignment",
+          "typescript.AsyncBlockFunction",
+          "typescript.Await",
+          "typescript.Call",
+          "typescript.ConstDeclaration",
+          "typescript.DefaultImport",
+          "typescript.DocBlock",
+          "typescript.ExportDeclaration",
+          "typescript.IfStatement",
+          "typescript.InlineArray",
+          "typescript.LineComment",
+          "typescript.MemberAccess",
+          "typescript.ModuleTitle",
+          "typescript.NamedImport",
+          "typescript.ObjectBlock",
+          "typescript.ObjectLiteral",
+          "typescript.ObjectType",
+          "typescript.OptionalAccess",
+          "typescript.OptionalPropertySignature",
+          "typescript.Parenthesized",
+          "typescript.Property",
+          "typescript.StrictInequality",
+          "typescript.StringLiteral",
+          "typescript.TypeScriptSyntax",
+          "typescript.UnionType",
+          "web.CssomView",
+          "web.Http",
+          "web.MediaQueries5",
+          "web.MediaTypes",
+          "web.ScreenWakeLockApi",
+          "web.ServerSentEvents",
+          "web.UiEvents",
+          "web.Uri",
+          "web.WebAudioApi",
+          "web.WebSpeechApi",
+          "taken.NamesOnNpmHere"
+        ]
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.OurWayOfMerging",
       "kind": "binding",
       "title": "Merged once it holds, unless people decided",
-      "source": "src/sdlc.ts:129",
+      "source": "src/sdlc.ts:130",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -8808,7 +9174,7 @@
       "id": "sdlc.PackagesSafe",
       "kind": "obligation",
       "title": "Its packages safe",
-      "source": "src/sdlc.ts:61",
+      "source": "src/sdlc.ts:62",
       "fields": {
         "owner": "trame"
       },
@@ -8818,7 +9184,7 @@
       "id": "sdlc.PullRequestsOnGitHub",
       "kind": "decision",
       "title": "How a pull request is checked on GitHub",
-      "source": "src/sdlc.ts:111",
+      "source": "src/sdlc.ts:112",
       "fields": {
         "owner": "trame",
         "value": {
@@ -8849,7 +9215,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:153",
+      "source": "src/sdlc.ts:154",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8866,7 +9232,7 @@
       "id": "sdlc.RequirementsServed",
       "kind": "obligation",
       "title": "Its requirements held",
-      "source": "src/sdlc.ts:43",
+      "source": "src/sdlc.ts:44",
       "fields": {
         "owner": "trame"
       },
@@ -8876,7 +9242,7 @@
       "id": "sdlc.RulesHeld",
       "kind": "obligation",
       "title": "Its rules held",
-      "source": "src/sdlc.ts:55",
+      "source": "src/sdlc.ts:56",
       "fields": {
         "owner": "trame"
       },
@@ -8886,8 +9252,8 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:167",
-      "status": "held",
+      "source": "src/sdlc.ts:203",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -8897,16 +9263,19 @@
         "gaps": [],
         "preceded": [],
         "reached": [
+          "sdlc.NpmWorkflow",
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The npm workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.StatementsPublished",
       "kind": "obligation",
       "title": "What it states, published",
-      "source": "src/sdlc.ts:83",
+      "source": "src/sdlc.ts:84",
       "fields": {
         "owner": "trame",
         "params": {
@@ -8941,7 +9310,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The standard library",
-      "source": "src/sdlc.ts:28",
+      "source": "src/sdlc.ts:29",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8964,7 +9333,7 @@
       "id": "sdlc.VersionMode",
       "kind": "policy",
       "title": "How a version is made",
-      "source": "src/sdlc.ts:93",
+      "source": "src/sdlc.ts:94",
       "fields": {
         "owner": "trame"
       },
@@ -9302,7 +9671,7 @@
       "id": "taken.Browser",
       "kind": "environment",
       "title": "Browser",
-      "source": "src/taken.ts:36",
+      "source": "src/taken.ts:40",
       "fields": {
         "owner": "trame"
       },
@@ -9312,7 +9681,7 @@
       "id": "taken.commandsLibrary",
       "kind": "package",
       "title": "commands",
-      "source": "src/taken.ts:18",
+      "source": "src/taken.ts:22",
       "fields": {
         "owner": "trame",
         "packageName": "commands",
@@ -9326,7 +9695,7 @@
       "id": "taken.CommandsTaken",
       "kind": "binding",
       "title": "What the libraries offer, taken: CommandsOnAMachine",
-      "source": "src/taken.ts:42",
+      "source": "src/taken.ts:46",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -9338,7 +9707,7 @@
       "id": "taken.documentsLibrary",
       "kind": "package",
       "title": "documents",
-      "source": "src/taken.ts:24",
+      "source": "src/taken.ts:28",
       "fields": {
         "owner": "trame",
         "packageName": "documents",
@@ -9352,7 +9721,7 @@
       "id": "taken.JudgedWhereItIsMade",
       "kind": "adr",
       "title": "The library judges its own build",
-      "source": "src/taken.ts:81",
+      "source": "src/taken.ts:109",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -9369,7 +9738,7 @@
       "id": "taken.LanguageJudgment",
       "kind": "binding",
       "title": "Judged as the language says",
-      "source": "src/taken.ts:67",
+      "source": "src/taken.ts:95",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -9381,9 +9750,49 @@
       "id": "taken.Local",
       "kind": "environment",
       "title": "Local",
-      "source": "src/taken.ts:30",
+      "source": "src/taken.ts:34",
       "fields": {
         "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.NamesChosen",
+      "kind": "binding",
+      "title": "The company's names on npm, chosen",
+      "source": "src/taken.ts:70",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.NamesOnNpmHere",
+      "kind": "function",
+      "title": "Our names on npm, here",
+      "source": "src/taken.ts:64",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "names": "team/npm.OurNamesOnNpm"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.npmLibrary",
+      "kind": "package",
+      "title": "npm",
+      "source": "src/taken.ts:58",
+      "fields": {
+        "owner": "trame",
+        "packageName": "npm",
+        "version": "0.1.0",
+        "joins": "library",
+        "at": "../libs/npm/releases/0.1.0"
       },
       "diagnostics": []
     },
@@ -9391,7 +9800,7 @@
       "id": "taken.PageTaken",
       "kind": "binding",
       "title": "What the libraries offer, taken: ThePageInABrowser",
-      "source": "src/taken.ts:48",
+      "source": "src/taken.ts:52",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -9400,20 +9809,34 @@
       "diagnostics": []
     },
     {
+      "id": "taken.PublishedTaken",
+      "kind": "binding",
+      "title": "What libs/npm offers, taken: PublishedFromAMachine",
+      "source": "src/taken.ts:76",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine."
+      },
+      "diagnostics": []
+    },
+    {
       "id": "taken.TakenFromTheLibraries",
       "kind": "adr",
       "title": "Taken from the libraries",
-      "source": "src/taken.ts:54",
-      "status": "held",
+      "source": "src/taken.ts:82",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
         "consequences": "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release."
       },
       "result": {
-        "adopted": "ccd26d79"
+        "adopted": "059c0ce1"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: What it adopts has changed since it was adopted on 30 November 2026: to adopt again (trame evidence taken.TakenFromTheLibraries adopted --by trame), or to decide otherwise"
+      ]
     },
     {
       "id": "text.GnuPositions",
@@ -9942,9 +10365,7 @@
         },
         "extension": true
       },
-      "diagnostics": [
-        "warning: Connected to no root (goal, architecture rule)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "tooling.PackageOrigins",
@@ -17277,6 +17698,36 @@
       "kind": "policy"
     },
     {
+      "from": "sdlc.NpmWorkflow",
+      "to": "ci/github.GitHubWorkflow",
+      "kind": "producedBy"
+    },
+    {
+      "from": "sdlc.NpmWorkflow",
+      "to": "sdlc.OnNpm",
+      "kind": "runs"
+    },
+    {
+      "from": "sdlc.NpmWorkflow",
+      "to": "sdlc.NpmSettings",
+      "kind": "settings"
+    },
+    {
+      "from": "sdlc.OnNpm",
+      "to": "sdlc.TheLibrary",
+      "kind": "ships"
+    },
+    {
+      "from": "sdlc.OnNpm",
+      "to": "npm/publication.PublishOnNpm",
+      "kind": "deploys"
+    },
+    {
+      "from": "sdlc.OnNpm",
+      "to": "taken.Local",
+      "kind": "environment"
+    },
+    {
       "from": "sdlc.OurWayOfMerging",
       "to": "repository.MergedUnlessDecided",
       "kind": "chooses"
@@ -17339,6 +17790,11 @@
     {
       "from": "sdlc.RunnersWritten",
       "to": "sdlc.PullRequestWorkflow",
+      "kind": "ships"
+    },
+    {
+      "from": "sdlc.RunnersWritten",
+      "to": "sdlc.NpmWorkflow",
       "kind": "ships"
     },
     {
@@ -17632,6 +18088,41 @@
       "kind": "serves"
     },
     {
+      "from": "taken.NamesChosen",
+      "to": "taken.NamesOnNpmHere",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.NamesChosen",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.NamesChosen",
+      "to": "patterns.Strategy",
+      "kind": "follows"
+    },
+    {
+      "from": "taken.NamesOnNpmHere",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.NamesOnNpmHere",
+      "to": "npm/registry.NpmNames",
+      "kind": "implements"
+    },
+    {
+      "from": "taken.NamesOnNpmHere",
+      "to": "team/npm.OurNamesOnNpm",
+      "kind": "deps"
+    },
+    {
+      "from": "taken.npmLibrary",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
       "from": "taken.PageTaken",
       "to": "documents/language.InTheDecidedLanguage",
       "kind": "chooses"
@@ -17682,6 +18173,31 @@
       "kind": "environments"
     },
     {
+      "from": "taken.PublishedTaken",
+      "to": "npm/publication.PublishOnNpm",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "npm/registry.NpmRegistry",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "npm/registry.NpmOnTheMachine",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "npm/publication.PublishedFromAMachine",
+      "kind": "takes"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
       "from": "taken.TakenFromTheLibraries",
       "to": "product.RealizedOnce",
       "kind": "serves"
@@ -17698,12 +18214,27 @@
     },
     {
       "from": "taken.TakenFromTheLibraries",
+      "to": "taken.NamesChosen",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.PublishedTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
       "to": "commands/compositions.CommandsTakenWhole",
       "kind": "adopts"
     },
     {
       "from": "taken.TakenFromTheLibraries",
       "to": "documents/compositions.DocumentsTakenWhole",
+      "kind": "adopts"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "npm/publication.PublishedTakenWhole",
       "kind": "adopts"
     },
     {

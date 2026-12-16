@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 16 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **6 architecture decisions, 4 held by the nodes that apply them**
+> **6 architecture decisions, 3 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -10,7 +10,7 @@
 | [npm, a source among the others](registry.md#NpmAnOrigin) | **held** | [npm's command line](registry.md#NpmCli), [The names on npm](registry.md#NpmNames), [Packages from npm](registry.md#NpmRegistry) |
 | [How the scenarios run](scenarios.md#HowTheScenariosRun) | **unknown** | [The command, on a real graph](scenarios.md#CompiledByTheEngine), [npm, in memory](scenarios.md#NpmOfTheScenarios), [npm's source, the one origin of the scenarios](scenarios.md#NpmSourceOfTheScenarios), [Played on the small project](scenarios.md#PlayedOnTheReleasedProject) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
-| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [The company's names on npm, chosen](taken.md#NamesChosen), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 | [The library judges its own build](taken.md#JudgedWhereItIsMade) | **held** | [Judged as the language says](taken.md#LanguageJudgment) |
 
 ## npm · Publication
@@ -19,7 +19,7 @@
 
 ### Published from a machine, taken whole
 
-`PublishedTakenWhole` · `src/publication.ts:93` · published
+`PublishedTakenWhole` · `src/publication.ts:100` · published
 
 A project takes the command with npm's source and npm's command line, as the library composes them.
 
@@ -86,7 +86,7 @@ Consequences: The source and the command are played over npm kept in memory; the
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:88` · status: **held** · published
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:89` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 
@@ -109,7 +109,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:54` · status: **held** · published
+`TakenFromTheLibraries` · `src/taken.ts:76` · status: **unknown** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 
@@ -119,14 +119,14 @@ Consequences: The project takes each composition whole in its environments; what
 
 - Decided by: trame
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
-- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
+- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [The company's names on npm, chosen](taken.md#NamesChosen), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
 - Adopts: [The commands, taken whole](../.trame/commands/docs/compositions.md#CommandsTakenWhole), [The documents' choices, taken whole](../.trame/documents/docs/compositions.md#DocumentsTakenWhole)
 
 <a id="JudgedWhereItIsMade"></a>
 
 ### The library judges its own build
 
-`JudgedWhereItIsMade` · `src/taken.ts:76` · status: **held** · published
+`JudgedWhereItIsMade` · `src/taken.ts:98` · status: **held** · published
 
 How the library judges itself is part of how it makes its versions, which a version leaves out.
 

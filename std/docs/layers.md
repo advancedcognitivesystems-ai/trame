@@ -320,124 +320,131 @@ flowchart TB
     n278["Its functions verified<br/><small>Obligation</small>"]:::neutral
     n279["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
     n280["The next version<br/><small>Shipment</small>"]:::held
-    n281["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
-    n282["Its packages safe<br/><small>Obligation</small>"]:::neutral
-    n283["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n284["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n285["Its requirements held<br/><small>Obligation</small>"]:::neutral
-    n286["Its rules held<br/><small>Obligation</small>"]:::neutral
-    n287["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n288["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n289["The standard library<br/><small>Artefact</small>"]:::held
-    n290["How a version is made<br/><small>Policy</small>"]:::neutral
+    n281["How a version is published on npm<br/><small>Decision</small>"]:::neutral
+    n282["The npm workflow<br/><small>Artefact</small>"]:::unknown
+    n283["On npm<br/><small>Shipment</small>"]:::held
+    n284["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
+    n285["Its packages safe<br/><small>Obligation</small>"]:::neutral
+    n286["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n287["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n288["Its requirements held<br/><small>Obligation</small>"]:::neutral
+    n289["Its rules held<br/><small>Obligation</small>"]:::neutral
+    n290["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n291["What it states, published<br/><small>Obligation</small>"]:::neutral
+    n292["The standard library<br/><small>Artefact</small>"]:::held
+    n293["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph system["Standard library · System"]
-    n291["Exit status<br/><small>Standard</small>"]:::neutral
-    n292["Node.js process arguments<br/><small>Standard</small>"]:::neutral
-    n293["Node.js command line and child processes<br/><small>Standard</small>"]:::neutral
-    n294["Node.js character encodings<br/><small>Standard</small>"]:::neutral
-    n295["Node.js events<br/><small>Standard</small>"]:::neutral
-    n296["Node.js module specifiers<br/><small>Standard</small>"]:::neutral
-    n297["Node.js process and console<br/><small>Standard</small>"]:::neutral
-    n298["npm's command line<br/><small>Standard</small>"]:::neutral
-    n299["npm's manifest<br/><small>Standard</small>"]:::neutral
-    n300["POSIX signals and errors<br/><small>Standard</small>"]:::neutral
+    n294["Exit status<br/><small>Standard</small>"]:::neutral
+    n295["Node.js process arguments<br/><small>Standard</small>"]:::neutral
+    n296["Node.js command line and child processes<br/><small>Standard</small>"]:::neutral
+    n297["Node.js character encodings<br/><small>Standard</small>"]:::neutral
+    n298["Node.js events<br/><small>Standard</small>"]:::neutral
+    n299["Node.js module specifiers<br/><small>Standard</small>"]:::neutral
+    n300["Node.js process and console<br/><small>Standard</small>"]:::neutral
+    n301["npm's command line<br/><small>Standard</small>"]:::neutral
+    n302["npm's manifest<br/><small>Standard</small>"]:::neutral
+    n303["POSIX signals and errors<br/><small>Standard</small>"]:::neutral
   end
   subgraph taken["Standard library · What it takes"]
-    n301["Browser<br/><small>Environment</small>"]:::neutral
-    n302["commands<br/><small>Package</small>"]:::neutral
-    n303["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n304["documents<br/><small>Package</small>"]:::neutral
-    n305["The library judges its own build<br/><small>Architecture decision</small>"]:::held
-    n306["Judged as the language says<br/><small>Technical choice</small>"]:::held
-    n307["Local<br/><small>Environment</small>"]:::neutral
-    n308["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n309["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n304["Browser<br/><small>Environment</small>"]:::neutral
+    n305["commands<br/><small>Package</small>"]:::neutral
+    n306["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n307["documents<br/><small>Package</small>"]:::neutral
+    n308["The library judges its own build<br/><small>Architecture decision</small>"]:::held
+    n309["Judged as the language says<br/><small>Technical choice</small>"]:::held
+    n310["Local<br/><small>Environment</small>"]:::neutral
+    n311["The company's names on npm, chosen<br/><small>Technical choice</small>"]:::unknown
+    n312["Our names on npm, here<br/><small>Function</small>"]:::unknown
+    n313["npm<br/><small>Package</small>"]:::neutral
+    n314["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n315["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::held
+    n316["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   subgraph text["Standard library · Text"]
-    n310["Positions in a file<br/><small>Standard</small>"]:::neutral
-    n311["Characters that do not show<br/><small>Standard</small>"]:::neutral
-    n312["JSON formatting<br/><small>Decision</small>"]:::neutral
-    n313["Text file<br/><small>Standard</small>"]:::neutral
-    n314["Unified differences<br/><small>Standard</small>"]:::neutral
+    n317["Positions in a file<br/><small>Standard</small>"]:::neutral
+    n318["Characters that do not show<br/><small>Standard</small>"]:::neutral
+    n319["JSON formatting<br/><small>Decision</small>"]:::neutral
+    n320["Text file<br/><small>Standard</small>"]:::neutral
+    n321["Unified differences<br/><small>Standard</small>"]:::neutral
   end
   subgraph tooling["Standard library · Tooling"]
-    n315["Formats of an answer<br/><small>Port</small>"]:::neutral
-    n316["Documents in JSON<br/><small>Function</small>"]:::held
-    n317["A browser kept in memory<br/><small>Function</small>"]:::held
-    n318["Browser script<br/><small>Port</small>"]:::neutral
-    n319["The language the library's commands and tools speak in.<br/><small>Decision</small>"]:::neutral
-    n320["A command's line, read<br/><small>Function</small>"]:::held
-    n321["Commands, their lines read and their answers written<br/><small>Function</small>"]:::held
-    n322["Commands run in the engine<br/><small>Implementation</small>"]:::neutral
-    n323["Where the earlier versions are read<br/><small>Port</small>"]:::neutral
-    n324["Project files<br/><small>Port</small>"]:::neutral
-    n325["Files kept in memory<br/><small>Function</small>"]:::held
-    n326["Files written<br/><small>Port</small>"]:::neutral
-    n327["Headless browser<br/><small>Port</small>"]:::neutral
-    n328["Chromium without a screen<br/><small>Decision</small>"]:::neutral
-    n329["What std's exposures say of a line<br/><small>Message catalog</small>"]:::neutral
-    n330["Long options<br/><small>Standard</small>"]:::neutral
-    n331["The machine's files<br/><small>Implementation</small>"]:::neutral
-    n332["What the machine must also have<br/><small>Port</small>"]:::neutral
-    n333["Node's command line<br/><small>Implementation</small>"]:::neutral
-    n334["Programs run by Node<br/><small>Implementation</small>"]:::neutral
-    n335["The sources of each origin<br/><small>Port</small>"]:::neutral
-    n336["Where a package comes from<br/><small>Vocabulary</small>"]:::neutral
-    n337["Where a package comes from<br/><small>Port</small>"]:::neutral
-    n338["Playwright's API<br/><small>Standard</small>"]:::neutral
-    n339["Chromium, driven by Playwright<br/><small>Implementation</small>"]:::neutral
-    n340["Playwright's browser, installed<br/><small>Implementation</small>"]:::neutral
-    n341["Playwright<br/><small>Package</small>"]:::held
-    n342["Commands of a program<br/><small>Port</small>"]:::neutral
-    n343["Programs run<br/><small>Port</small>"]:::neutral
-    n344["Programs run in memory<br/><small>Function</small>"]:::held
-    n345["The programs a scenario keeps: the file it says a program writes is written when that program runs.<br/><small>Port</small>"]:::neutral
-    n346["What repairs a project<br/><small>Port</small>"]:::neutral
-    n347["The options of every command<br/><small>Decision</small>"]:::neutral
-    n348["The SDLC's tooling is realized once<br/><small>Architecture decision</small>"]:::held
-    n349["What the library's tools say<br/><small>Message catalog</small>"]:::neutral
+    n322["Formats of an answer<br/><small>Port</small>"]:::neutral
+    n323["Documents in JSON<br/><small>Function</small>"]:::held
+    n324["A browser kept in memory<br/><small>Function</small>"]:::held
+    n325["Browser script<br/><small>Port</small>"]:::neutral
+    n326["The language the library's commands and tools speak in.<br/><small>Decision</small>"]:::neutral
+    n327["A command's line, read<br/><small>Function</small>"]:::held
+    n328["Commands, their lines read and their answers written<br/><small>Function</small>"]:::held
+    n329["Commands run in the engine<br/><small>Implementation</small>"]:::neutral
+    n330["Where the earlier versions are read<br/><small>Port</small>"]:::neutral
+    n331["Project files<br/><small>Port</small>"]:::neutral
+    n332["Files kept in memory<br/><small>Function</small>"]:::held
+    n333["Files written<br/><small>Port</small>"]:::neutral
+    n334["Headless browser<br/><small>Port</small>"]:::neutral
+    n335["Chromium without a screen<br/><small>Decision</small>"]:::neutral
+    n336["What std's exposures say of a line<br/><small>Message catalog</small>"]:::neutral
+    n337["Long options<br/><small>Standard</small>"]:::neutral
+    n338["The machine's files<br/><small>Implementation</small>"]:::neutral
+    n339["What the machine must also have<br/><small>Port</small>"]:::neutral
+    n340["Node's command line<br/><small>Implementation</small>"]:::neutral
+    n341["Programs run by Node<br/><small>Implementation</small>"]:::neutral
+    n342["The sources of each origin<br/><small>Port</small>"]:::neutral
+    n343["Where a package comes from<br/><small>Vocabulary</small>"]:::neutral
+    n344["Where a package comes from<br/><small>Port</small>"]:::neutral
+    n345["Playwright's API<br/><small>Standard</small>"]:::neutral
+    n346["Chromium, driven by Playwright<br/><small>Implementation</small>"]:::neutral
+    n347["Playwright's browser, installed<br/><small>Implementation</small>"]:::neutral
+    n348["Playwright<br/><small>Package</small>"]:::held
+    n349["Commands of a program<br/><small>Port</small>"]:::neutral
+    n350["Programs run<br/><small>Port</small>"]:::neutral
+    n351["Programs run in memory<br/><small>Function</small>"]:::held
+    n352["The programs a scenario keeps: the file it says a program writes is written when that program runs.<br/><small>Port</small>"]:::neutral
+    n353["What repairs a project<br/><small>Port</small>"]:::neutral
+    n354["The options of every command<br/><small>Decision</small>"]:::neutral
+    n355["The SDLC's tooling is realized once<br/><small>Architecture decision</small>"]:::held
+    n356["What the library's tools say<br/><small>Message catalog</small>"]:::neutral
   end
   subgraph typescript["Standard library · TypeScript"]
-    n350["List on several lines<br/><small>Syntax element</small>"]:::held
-    n351["Type assertion<br/><small>Syntax element</small>"]:::held
-    n352["Assignment<br/><small>Syntax element</small>"]:::held
-    n353["Async function of a block<br/><small>Syntax element</small>"]:::held
-    n354["Waiting<br/><small>Syntax element</small>"]:::held
-    n355["Call<br/><small>Syntax element</small>"]:::held
-    n356["Constant<br/><small>Syntax element</small>"]:::held
-    n357["Default import<br/><small>Syntax element</small>"]:::held
-    n358["Documentation comment<br/><small>Syntax element</small>"]:::held
-    n359["Export<br/><small>Syntax element</small>"]:::held
-    n360["Condition<br/><small>Syntax element</small>"]:::held
-    n361["List on one line<br/><small>Syntax element</small>"]:::held
-    n362["Comment<br/><small>Syntax element</small>"]:::held
-    n363["Property access<br/><small>Syntax element</small>"]:::held
-    n364["Title of a module<br/><small>Syntax element</small>"]:::held
-    n365["Import of names<br/><small>Syntax element</small>"]:::held
-    n366["Object on several lines<br/><small>Syntax element</small>"]:::held
-    n367["Object<br/><small>Syntax element</small>"]:::held
-    n368["Object type<br/><small>Syntax element</small>"]:::held
-    n369["Optional property access<br/><small>Syntax element</small>"]:::held
-    n370["Optional property of a type<br/><small>Syntax element</small>"]:::held
-    n371["Group<br/><small>Syntax element</small>"]:::held
-    n372["Property<br/><small>Syntax element</small>"]:::held
-    n373["Strict inequality<br/><small>Syntax element</small>"]:::held
-    n374["Text<br/><small>Syntax element</small>"]:::held
-    n375["The syntax of the programs written in TypeScript<br/><small>Standard</small>"]:::neutral
-    n376["Union type<br/><small>Syntax element</small>"]:::held
+    n357["List on several lines<br/><small>Syntax element</small>"]:::held
+    n358["Type assertion<br/><small>Syntax element</small>"]:::held
+    n359["Assignment<br/><small>Syntax element</small>"]:::held
+    n360["Async function of a block<br/><small>Syntax element</small>"]:::held
+    n361["Waiting<br/><small>Syntax element</small>"]:::held
+    n362["Call<br/><small>Syntax element</small>"]:::held
+    n363["Constant<br/><small>Syntax element</small>"]:::held
+    n364["Default import<br/><small>Syntax element</small>"]:::held
+    n365["Documentation comment<br/><small>Syntax element</small>"]:::held
+    n366["Export<br/><small>Syntax element</small>"]:::held
+    n367["Condition<br/><small>Syntax element</small>"]:::held
+    n368["List on one line<br/><small>Syntax element</small>"]:::held
+    n369["Comment<br/><small>Syntax element</small>"]:::held
+    n370["Property access<br/><small>Syntax element</small>"]:::held
+    n371["Title of a module<br/><small>Syntax element</small>"]:::held
+    n372["Import of names<br/><small>Syntax element</small>"]:::held
+    n373["Object on several lines<br/><small>Syntax element</small>"]:::held
+    n374["Object<br/><small>Syntax element</small>"]:::held
+    n375["Object type<br/><small>Syntax element</small>"]:::held
+    n376["Optional property access<br/><small>Syntax element</small>"]:::held
+    n377["Optional property of a type<br/><small>Syntax element</small>"]:::held
+    n378["Group<br/><small>Syntax element</small>"]:::held
+    n379["Property<br/><small>Syntax element</small>"]:::held
+    n380["Strict inequality<br/><small>Syntax element</small>"]:::held
+    n381["Text<br/><small>Syntax element</small>"]:::held
+    n382["The syntax of the programs written in TypeScript<br/><small>Standard</small>"]:::neutral
+    n383["Union type<br/><small>Syntax element</small>"]:::held
   end
   subgraph web["Standard library · Web"]
-    n377["CSSOM View<br/><small>Standard</small>"]:::neutral
-    n378["HTTP<br/><small>Standard</small>"]:::neutral
-    n379["Media Queries Level 5<br/><small>Standard</small>"]:::neutral
-    n380["Media types<br/><small>Standard</small>"]:::neutral
-    n381["Screen Wake Lock API<br/><small>Standard</small>"]:::neutral
-    n382["Server-sent events<br/><small>Standard</small>"]:::neutral
-    n383["UI events<br/><small>Standard</small>"]:::neutral
-    n384["URI<br/><small>Standard</small>"]:::neutral
-    n385["Web Audio API<br/><small>Standard</small>"]:::neutral
-    n386["Web Speech API<br/><small>Standard</small>"]:::neutral
+    n384["CSSOM View<br/><small>Standard</small>"]:::neutral
+    n385["HTTP<br/><small>Standard</small>"]:::neutral
+    n386["Media Queries Level 5<br/><small>Standard</small>"]:::neutral
+    n387["Media types<br/><small>Standard</small>"]:::neutral
+    n388["Screen Wake Lock API<br/><small>Standard</small>"]:::neutral
+    n389["Server-sent events<br/><small>Standard</small>"]:::neutral
+    n390["UI events<br/><small>Standard</small>"]:::neutral
+    n391["URI<br/><small>Standard</small>"]:::neutral
+    n392["Web Audio API<br/><small>Standard</small>"]:::neutral
+    n393["Web Speech API<br/><small>Standard</small>"]:::neutral
   end
   n0 -->|Serves| n102
   n2 -->|Serves| n102
@@ -473,28 +480,28 @@ flowchart TB
   n17 -->|Depends on| n211
   n17 -->|Depends on| n41
   n17 -->|Depends on| n20
-  n17 -->|Depends on| n291
+  n17 -->|Depends on| n294
   n17 -->|Depends on| n8
   n17 -->|Depends on| n10
-  n17 -->|Depends on| n300
+  n17 -->|Depends on| n303
   n19 -->|Serves| n103
   n19 -->|Applied by| n21
   n19 -->|Applied by| n24
   n19 -->|Applied by| n23
   n19 -->|Applied by| n25
   n19 -->|Applied by| n77
-  n20 -->|Written in| n319
-  n21 -->|Depends on| n342
+  n20 -->|Written in| n326
+  n21 -->|Depends on| n349
   n22 -->|Serves| n103
   n22 -->|Part of| n21
   n22 -->|For| n6
   n22 -->|Depends on| n28
-  n22 -->|Depends on| n324
-  n22 -->|Depends on| n343
+  n22 -->|Depends on| n331
+  n22 -->|Depends on| n350
   n22 -->|Depends on| n188
   n22 -->|Depends on| n20
-  n22 -->|Depends on| n291
-  n22 -->|Depends on| n300
+  n22 -->|Depends on| n294
+  n22 -->|Depends on| n303
   n22 -->|Depends on| n10
   n22 -->|Depends on| n11
   n22 -->|Depends on| n8
@@ -505,9 +512,9 @@ flowchart TB
   n23 -->|Depends on| n175
   n23 -->|Depends on| n202
   n23 -->|Depends on| n20
-  n23 -->|Depends on| n291
+  n23 -->|Depends on| n294
   n23 -->|Depends on| n8
-  n23 -->|Depends on| n300
+  n23 -->|Depends on| n303
   n23 -->|Depends on| n10
   n23 -->|Depends on| n11
   n24 -->|Serves| n103
@@ -518,20 +525,20 @@ flowchart TB
   n24 -->|Depends on| n202
   n24 -->|Depends on| n199
   n24 -->|Depends on| n20
-  n24 -->|Depends on| n291
+  n24 -->|Depends on| n294
   n24 -->|Depends on| n8
-  n24 -->|Depends on| n300
+  n24 -->|Depends on| n303
   n24 -->|Depends on| n10
   n25 -->|Serves| n103
   n25 -->|Part of| n21
   n25 -->|For| n6
   n25 -->|Depends on| n26
-  n25 -->|Depends on| n324
-  n25 -->|Depends on| n343
+  n25 -->|Depends on| n331
+  n25 -->|Depends on| n350
   n25 -->|Depends on| n20
-  n25 -->|Depends on| n291
+  n25 -->|Depends on| n294
   n25 -->|Depends on| n9
-  n25 -->|Depends on| n300
+  n25 -->|Depends on| n303
   n25 -->|Depends on| n10
   n29 -->|Serves| n104
   n30 -->|Serves| n104
@@ -549,7 +556,7 @@ flowchart TB
   n34 -->|Applied by| n36
   n34 -->|Applied by| n39
   n34 -->|Applied by| n44
-  n35 -->|Written in| n319
+  n35 -->|Written in| n326
   n36 -->|Serves| n106
   n36 -->|Implements| n41
   n36 -->|Implements| n38
@@ -614,13 +621,13 @@ flowchart TB
   n83 -->|Depends on| n67
   n84 -->|Implements| n90
   n85 -->|Implements| n93
-  n85 -->|Depends on| n383
+  n85 -->|Depends on| n390
   n86 -->|Implements| n94
   n87 -->|Implements| n98
   n87 -->|Depends on| n63
-  n87 -->|Depends on| n386
+  n87 -->|Depends on| n393
   n88 -->|Implements| n95
-  n88 -->|Depends on| n381
+  n88 -->|Depends on| n388
   n89 -->|Serves| n106
   n89 -->|Applied by| n94
   n89 -->|Applied by| n86
@@ -1062,16 +1069,16 @@ flowchart TB
   n173 -->|Depends on| n183
   n173 -->|Depends on| n190
   n173 -->|Depends on| n198
-  n173 -->|Depends on| n293
-  n173 -->|Depends on| n295
-  n173 -->|Depends on| n291
+  n173 -->|Depends on| n296
+  n173 -->|Depends on| n298
+  n173 -->|Depends on| n294
   n174 -->|Implements| n172
   n174 -->|Depends on| n183
   n174 -->|Depends on| n190
   n174 -->|Depends on| n189
-  n174 -->|Depends on| n293
-  n174 -->|Depends on| n295
-  n174 -->|Depends on| n291
+  n174 -->|Depends on| n296
+  n174 -->|Depends on| n298
+  n174 -->|Depends on| n294
   n174 -->|Depends on| n10
   n176 -->|Serves| n106
   n176 -->|Implements| n175
@@ -1081,27 +1088,27 @@ flowchart TB
   n179 -->|Serves| n106
   n181 -->|Implements| n175
   n181 -->|Depends on| n182
-  n181 -->|Depends on| n293
-  n181 -->|Depends on| n295
-  n181 -->|Depends on| n291
+  n181 -->|Depends on| n296
+  n181 -->|Depends on| n298
+  n181 -->|Depends on| n294
   n181 -->|Depends on| n10
-  n181 -->|Depends on| n313
+  n181 -->|Depends on| n320
   n182 -->|Serves| n104
   n183 -->|Serves| n104
   n184 -->|Implements| n202
   n184 -->|Depends on| n190
   n184 -->|Depends on| n189
-  n184 -->|Depends on| n293
-  n184 -->|Depends on| n295
-  n184 -->|Depends on| n291
+  n184 -->|Depends on| n296
+  n184 -->|Depends on| n298
+  n184 -->|Depends on| n294
   n184 -->|Depends on| n10
   n184 -->|Depends on| n11
   n184 -->|Depends on| n172
   n185 -->|Implements| n205
   n185 -->|Depends on| n190
-  n185 -->|Depends on| n293
-  n185 -->|Depends on| n295
-  n185 -->|Depends on| n291
+  n185 -->|Depends on| n296
+  n185 -->|Depends on| n298
+  n185 -->|Depends on| n294
   n185 -->|Depends on| n198
   n185 -->|Depends on| n10
   n185 -->|Depends on| n11
@@ -1109,10 +1116,10 @@ flowchart TB
   n186 -->|Depends on| n191
   n186 -->|Depends on| n180
   n186 -->|Depends on| n16
-  n186 -->|Depends on| n293
-  n186 -->|Depends on| n295
-  n186 -->|Depends on| n291
+  n186 -->|Depends on| n296
+  n186 -->|Depends on| n298
   n186 -->|Depends on| n294
+  n186 -->|Depends on| n297
   n186 -->|Depends on| n10
   n187 -->|Serves| n104
   n188 -->|Serves| n104
@@ -1120,11 +1127,11 @@ flowchart TB
   n190 -->|Serves| n104
   n191 -->|Serves| n104
   n192 -->|Serves| n106
-  n192 -->|Implements| n323
+  n192 -->|Implements| n330
   n192 -->|Depends on| n201
   n192 -->|Depends on| n187
   n193 -->|Serves| n106
-  n193 -->|Applied by| n323
+  n193 -->|Applied by| n330
   n193 -->|Applied by| n201
   n193 -->|Applied by| n192
   n194 -->|Serves| n106
@@ -1194,12 +1201,12 @@ flowchart TB
   n223 -->|Applied by| n215
   n223 -->|Applied by| n226
   n223 -->|Applied by| n217
-  n224 -->|Written in| n319
+  n224 -->|Written in| n326
   n226 -->|Serves| n106
   n226 -->|Implements| n216
   n226 -->|Implements| n227
-  n226 -->|Depends on| n295
-  n226 -->|Depends on| n378
+  n226 -->|Depends on| n298
+  n226 -->|Depends on| n385
   n226 -->|Depends on| n10
   n226 -->|Depends on| n224
   n228 -->|Implements| n219
@@ -1245,7 +1252,7 @@ flowchart TB
   n236 -->|Depends on| n261
   n236 -->|Depends on| n259
   n236 -->|Depends on| n8
-  n237 -->|Chooses| n316
+  n237 -->|Chooses| n323
   n237 -->|In| n269
   n237 -->|Follows| n78
   n237 -->|Serves| n106
@@ -1256,7 +1263,7 @@ flowchart TB
   n239 -->|Verifies| n192
   n239 -->|Verifies| n263
   n239 -->|In| n269
-  n239 -->|Depends on| n323
+  n239 -->|Depends on| n330
   n239 -->|Depends on| n261
   n239 -->|Depends on| n259
   n240 -->|Serves| n106
@@ -1270,12 +1277,12 @@ flowchart TB
   n241 -->|Chooses| n101
   n241 -->|Chooses| n82
   n241 -->|Chooses| n91
-  n241 -->|Chooses| n325
-  n241 -->|Chooses| n317
+  n241 -->|Chooses| n332
+  n241 -->|Chooses| n324
   n241 -->|Chooses| n207
   n241 -->|Chooses| n176
   n241 -->|Chooses| n203
-  n241 -->|Chooses| n344
+  n241 -->|Chooses| n351
   n241 -->|Chooses| n215
   n241 -->|Chooses| n226
   n241 -->|Chooses| n217
@@ -1295,18 +1302,18 @@ flowchart TB
   n242 -->|Depends on| n8
   n242 -->|Depends on| n261
   n242 -->|Depends on| n259
-  n243 -->|Verifies| n321
-  n243 -->|Verifies| n320
-  n243 -->|Verifies| n316
+  n243 -->|Verifies| n328
+  n243 -->|Verifies| n327
+  n243 -->|Verifies| n323
   n243 -->|In| n269
-  n243 -->|Depends on| n321
-  n243 -->|Depends on| n320
+  n243 -->|Depends on| n328
+  n243 -->|Depends on| n327
   n243 -->|Depends on| n260
-  n243 -->|Depends on| n312
-  n243 -->|Depends on| n330
-  n243 -->|Depends on| n347
-  n243 -->|Depends on| n291
-  n243 -->|Depends on| n329
+  n243 -->|Depends on| n319
+  n243 -->|Depends on| n337
+  n243 -->|Depends on| n354
+  n243 -->|Depends on| n294
+  n243 -->|Depends on| n336
   n243 -->|Depends on| n259
   n243 -->|Depends on| n8
   n244 -->|Verifies| n195
@@ -1329,7 +1336,7 @@ flowchart TB
   n245 -->|Depends on| n20
   n245 -->|Depends on| n259
   n245 -->|Depends on| n8
-  n245 -->|Depends on| n291
+  n245 -->|Depends on| n294
   n246 -->|Verifies| n196
   n246 -->|In| n269
   n246 -->|Depends on| n199
@@ -1341,27 +1348,27 @@ flowchart TB
   n247 -->|Depends on| n250
   n247 -->|Depends on| n249
   n249 -->|Written in| n262
-  n251 -->|Verifies| n321
-  n251 -->|Verifies| n320
+  n251 -->|Verifies| n328
+  n251 -->|Verifies| n327
   n251 -->|In| n274
-  n251 -->|Depends on| n321
+  n251 -->|Depends on| n328
   n251 -->|Depends on| n260
-  n251 -->|Depends on| n291
-  n251 -->|Depends on| n329
+  n251 -->|Depends on| n294
+  n251 -->|Depends on| n336
   n251 -->|Depends on| n259
   n252 -->|Verifies| n25
-  n252 -->|Verifies| n344
+  n252 -->|Verifies| n351
   n252 -->|Verifies| n264
   n252 -->|In| n269
   n252 -->|Depends on| n25
-  n252 -->|Depends on| n324
-  n252 -->|Depends on| n345
+  n252 -->|Depends on| n331
+  n252 -->|Depends on| n352
   n252 -->|Depends on| n261
   n252 -->|Depends on| n20
   n252 -->|Depends on| n259
   n252 -->|Depends on| n8
   n252 -->|Depends on| n9
-  n252 -->|Depends on| n291
+  n252 -->|Depends on| n294
   n253 -->|Verifies| n24
   n253 -->|Verifies| n176
   n253 -->|Verifies| n203
@@ -1374,7 +1381,7 @@ flowchart TB
   n253 -->|Depends on| n20
   n253 -->|Depends on| n259
   n253 -->|Depends on| n8
-  n253 -->|Depends on| n291
+  n253 -->|Depends on| n294
   n254 -->|Chooses| n44
   n254 -->|In| n269
   n254 -->|Follows| n75
@@ -1400,7 +1407,7 @@ flowchart TB
   n256 -->|Depends on| n230
   n256 -->|Depends on| n219
   n256 -->|Depends on| n218
-  n256 -->|Depends on| n295
+  n256 -->|Depends on| n298
   n256 -->|Depends on| n10
   n256 -->|Depends on| n261
   n256 -->|Depends on| n259
@@ -1417,8 +1424,8 @@ flowchart TB
   n257 -->|Depends on| n259
   n257 -->|Depends on| n8
   n257 -->|Depends on| n10
-  n257 -->|Depends on| n291
-  n257 -->|Depends on| n300
+  n257 -->|Depends on| n294
+  n257 -->|Depends on| n303
   n258 -->|Serves| n106
   n258 -->|Implements| n18
   n258 -->|Depends on| n261
@@ -1444,25 +1451,25 @@ flowchart TB
   n267 -->|Implements| n28
   n267 -->|Depends on| n261
   n268 -->|Verifies| n22
-  n268 -->|Verifies| n344
-  n268 -->|Verifies| n325
+  n268 -->|Verifies| n351
+  n268 -->|Verifies| n332
   n268 -->|Verifies| n267
   n268 -->|In| n269
   n268 -->|Depends on| n22
-  n268 -->|Depends on| n324
-  n268 -->|Depends on| n326
-  n268 -->|Depends on| n345
+  n268 -->|Depends on| n331
+  n268 -->|Depends on| n333
+  n268 -->|Depends on| n352
   n268 -->|Depends on| n261
   n268 -->|Depends on| n20
   n268 -->|Depends on| n259
-  n268 -->|Depends on| n291
-  n270 -->|Verifies| n325
-  n270 -->|Verifies| n317
+  n268 -->|Depends on| n294
+  n270 -->|Verifies| n332
+  n270 -->|Verifies| n324
   n270 -->|In| n269
-  n270 -->|Depends on| n324
-  n270 -->|Depends on| n326
-  n270 -->|Depends on| n327
-  n270 -->|Depends on| n318
+  n270 -->|Depends on| n331
+  n270 -->|Depends on| n333
+  n270 -->|Depends on| n334
+  n270 -->|Depends on| n325
   n270 -->|Depends on| n261
   n270 -->|Depends on| n259
   n270 -->|Depends on| n10
@@ -1480,30 +1487,32 @@ flowchart TB
   n277 -->|Serves| n109
   n278 -->|Serves| n109
   n279 -->|Serves| n109
-  n279 -->|Applied by| n281
-  n280 -->|Ships| n289
-  n280 -->|Follows the policy| n290
-  n281 -->|Chooses| n196
-  n281 -->|In| n307
-  n281 -->|Follows| n80
-  n282 -->|Serves| n109
-  n284 -->|Runs elsewhere| n280
-  n284 -->|Its writer's settings| n283
+  n279 -->|Applied by| n284
+  n280 -->|Ships| n292
+  n280 -->|Follows the policy| n293
+  n282 -->|Runs elsewhere| n283
+  n282 -->|Its writer's settings| n281
+  n283 -->|Ships| n292
+  n283 -->|Programs assembled for| n310
+  n284 -->|Chooses| n196
+  n284 -->|In| n310
+  n284 -->|Follows| n80
   n285 -->|Serves| n109
-  n286 -->|Serves| n109
-  n287 -->|Ships| n284
+  n287 -->|Runs elsewhere| n280
+  n287 -->|Its writer's settings| n286
   n288 -->|Serves| n109
-  n290 -->|Its obligations| n278
-  n290 -->|Its obligations| n285
-  n290 -->|Its obligations| n277
-  n290 -->|Its obligations| n286
-  n290 -->|Its obligations| n282
-  n290 -->|Its obligations| n275
-  n290 -->|Its obligations| n276
-  n290 -->|Its obligations| n288
-  n291 -->|Serves| n104
-  n292 -->|Serves| n104
-  n293 -->|Serves| n104
+  n289 -->|Serves| n109
+  n290 -->|Ships| n287
+  n290 -->|Ships| n282
+  n291 -->|Serves| n109
+  n293 -->|Its obligations| n278
+  n293 -->|Its obligations| n288
+  n293 -->|Its obligations| n277
+  n293 -->|Its obligations| n289
+  n293 -->|Its obligations| n285
+  n293 -->|Its obligations| n275
+  n293 -->|Its obligations| n276
+  n293 -->|Its obligations| n291
   n294 -->|Serves| n104
   n295 -->|Serves| n104
   n296 -->|Serves| n104
@@ -1511,203 +1520,214 @@ flowchart TB
   n298 -->|Serves| n104
   n299 -->|Serves| n104
   n300 -->|Serves| n104
-  n302 -->|Serves| n106
-  n303 -->|Chooses| n316
-  n303 -->|Chooses| n322
-  n303 -->|Chooses| n42
-  n303 -->|Chooses| n331
-  n303 -->|Chooses| n220
-  n303 -->|Chooses| n221
-  n303 -->|Chooses| n222
-  n303 -->|Chooses| n228
-  n303 -->|Chooses| n44
-  n303 -->|In| n307
-  n304 -->|Serves| n106
+  n301 -->|Serves| n104
+  n302 -->|Serves| n104
+  n303 -->|Serves| n104
   n305 -->|Serves| n106
-  n305 -->|Applied by| n306
-  n306 -->|In| n269
-  n306 -->|Follows| n80
-  n306 -->|Serves| n106
-  n308 -->|Chooses| n85
-  n308 -->|In| n301
+  n306 -->|Chooses| n323
+  n306 -->|Chooses| n329
+  n306 -->|Chooses| n42
+  n306 -->|Chooses| n338
+  n306 -->|Chooses| n220
+  n306 -->|Chooses| n221
+  n306 -->|Chooses| n222
+  n306 -->|Chooses| n228
+  n306 -->|Chooses| n44
+  n306 -->|In| n310
+  n307 -->|Serves| n106
+  n308 -->|Serves| n106
+  n308 -->|Applied by| n309
+  n309 -->|In| n269
+  n309 -->|Follows| n80
   n309 -->|Serves| n106
-  n309 -->|Applied by| n303
-  n309 -->|Applied by| n308
-  n310 -->|Serves| n104
-  n311 -->|Serves| n104
-  n313 -->|Serves| n104
-  n314 -->|Serves| n104
+  n311 -->|Chooses| n312
+  n311 -->|In| n310
+  n311 -->|Follows| n80
+  n312 -->|Serves| n106
+  n313 -->|Serves| n106
+  n314 -->|Chooses| n85
+  n314 -->|In| n304
+  n315 -->|In| n310
   n316 -->|Serves| n106
-  n316 -->|Implements| n315
-  n316 -->|Depends on| n380
-  n316 -->|Depends on| n312
-  n316 -->|Depends on| n8
-  n317 -->|Implements| n327
-  n317 -->|Implements| n318
-  n317 -->|Depends on| n8
-  n320 -->|Serves| n106
-  n320 -->|Depends on| n330
-  n320 -->|Depends on| n347
-  n320 -->|Depends on| n9
-  n320 -->|Depends on| n8
-  n321 -->|Serves| n106
-  n321 -->|Depends on| n320
-  n321 -->|Depends on| n315
-  n321 -->|Depends on| n330
-  n321 -->|Depends on| n347
-  n321 -->|Depends on| n291
-  n321 -->|Depends on| n11
-  n321 -->|Depends on| n9
-  n321 -->|Depends on| n329
-  n322 -->|Implements| n342
-  n322 -->|Depends on| n291
-  n322 -->|Depends on| n321
-  n325 -->|Implements| n324
-  n325 -->|Implements| n326
-  n325 -->|Depends on| n15
-  n325 -->|Depends on| n10
-  n329 -->|Written in| n319
-  n330 -->|Serves| n104
-  n331 -->|Implements| n324
-  n331 -->|Depends on| n16
-  n331 -->|Depends on| n294
-  n333 -->|Implements| n342
-  n333 -->|Depends on| n292
-  n333 -->|Depends on| n291
-  n333 -->|Depends on| n11
-  n333 -->|Depends on| n321
-  n334 -->|Implements| n343
-  n334 -->|Depends on| n293
-  n334 -->|Depends on| n295
-  n334 -->|Depends on| n291
-  n334 -->|Depends on| n300
-  n336 -->|Serves| n106
-  n338 -->|Serves| n104
-  n339 -->|Implements| n327
-  n339 -->|Uses| n341
-  n339 -->|Depends on| n328
-  n339 -->|Depends on| n338
-  n339 -->|Depends on| n8
-  n339 -->|Depends on| n67
-  n340 -->|Implements| n332
-  n340 -->|Uses| n341
-  n340 -->|Depends on| n349
-  n344 -->|Serves| n106
-  n344 -->|Implements| n343
-  n344 -->|Implements| n345
-  n344 -->|Depends on| n291
-  n344 -->|Depends on| n324
-  n348 -->|Serves| n106
-  n348 -->|Applied by| n342
-  n348 -->|Applied by| n333
-  n348 -->|Applied by| n322
-  n348 -->|Applied by| n332
-  n348 -->|Applied by| n340
-  n348 -->|Applied by| n346
-  n348 -->|Applied by| n324
-  n348 -->|Applied by| n326
-  n348 -->|Applied by| n331
-  n348 -->|Applied by| n325
-  n348 -->|Applied by| n327
-  n348 -->|Applied by| n339
-  n348 -->|Applied by| n318
-  n348 -->|Applied by| n317
-  n348 -->|Applied by| n337
-  n349 -->|Written in| n319
-  n350 -->|Defined by| n375
-  n350 -->|Read in| n56
-  n350 -->|Depends on| n375
-  n351 -->|Defined by| n375
-  n351 -->|Read in| n56
-  n351 -->|Depends on| n375
-  n352 -->|Defined by| n375
-  n352 -->|Read in| n56
-  n352 -->|Depends on| n375
-  n353 -->|Defined by| n375
-  n353 -->|Read in| n56
-  n353 -->|Depends on| n375
-  n354 -->|Defined by| n375
-  n354 -->|Read in| n56
-  n354 -->|Depends on| n375
-  n355 -->|Defined by| n375
-  n355 -->|Read in| n56
-  n355 -->|Depends on| n375
-  n356 -->|Defined by| n375
-  n356 -->|Read in| n56
-  n356 -->|Depends on| n375
-  n357 -->|Defined by| n375
+  n316 -->|Applied by| n306
+  n316 -->|Applied by| n314
+  n316 -->|Applied by| n311
+  n316 -->|Applied by| n315
+  n317 -->|Serves| n104
+  n318 -->|Serves| n104
+  n320 -->|Serves| n104
+  n321 -->|Serves| n104
+  n323 -->|Serves| n106
+  n323 -->|Implements| n322
+  n323 -->|Depends on| n387
+  n323 -->|Depends on| n319
+  n323 -->|Depends on| n8
+  n324 -->|Implements| n334
+  n324 -->|Implements| n325
+  n324 -->|Depends on| n8
+  n327 -->|Serves| n106
+  n327 -->|Depends on| n337
+  n327 -->|Depends on| n354
+  n327 -->|Depends on| n9
+  n327 -->|Depends on| n8
+  n328 -->|Serves| n106
+  n328 -->|Depends on| n327
+  n328 -->|Depends on| n322
+  n328 -->|Depends on| n337
+  n328 -->|Depends on| n354
+  n328 -->|Depends on| n294
+  n328 -->|Depends on| n11
+  n328 -->|Depends on| n9
+  n328 -->|Depends on| n336
+  n329 -->|Implements| n349
+  n329 -->|Depends on| n294
+  n329 -->|Depends on| n328
+  n332 -->|Implements| n331
+  n332 -->|Implements| n333
+  n332 -->|Depends on| n15
+  n332 -->|Depends on| n10
+  n336 -->|Written in| n326
+  n337 -->|Serves| n104
+  n338 -->|Implements| n331
+  n338 -->|Depends on| n16
+  n338 -->|Depends on| n297
+  n340 -->|Implements| n349
+  n340 -->|Depends on| n295
+  n340 -->|Depends on| n294
+  n340 -->|Depends on| n11
+  n340 -->|Depends on| n328
+  n341 -->|Implements| n350
+  n341 -->|Depends on| n296
+  n341 -->|Depends on| n298
+  n341 -->|Depends on| n294
+  n341 -->|Depends on| n303
+  n343 -->|Serves| n106
+  n345 -->|Serves| n104
+  n346 -->|Implements| n334
+  n346 -->|Uses| n348
+  n346 -->|Depends on| n335
+  n346 -->|Depends on| n345
+  n346 -->|Depends on| n8
+  n346 -->|Depends on| n67
+  n347 -->|Implements| n339
+  n347 -->|Uses| n348
+  n347 -->|Depends on| n356
+  n351 -->|Serves| n106
+  n351 -->|Implements| n350
+  n351 -->|Implements| n352
+  n351 -->|Depends on| n294
+  n351 -->|Depends on| n331
+  n355 -->|Serves| n106
+  n355 -->|Applied by| n349
+  n355 -->|Applied by| n340
+  n355 -->|Applied by| n329
+  n355 -->|Applied by| n339
+  n355 -->|Applied by| n347
+  n355 -->|Applied by| n353
+  n355 -->|Applied by| n331
+  n355 -->|Applied by| n333
+  n355 -->|Applied by| n338
+  n355 -->|Applied by| n332
+  n355 -->|Applied by| n334
+  n355 -->|Applied by| n346
+  n355 -->|Applied by| n325
+  n355 -->|Applied by| n324
+  n355 -->|Applied by| n344
+  n356 -->|Written in| n326
+  n357 -->|Defined by| n382
   n357 -->|Read in| n56
-  n357 -->|Depends on| n375
-  n357 -->|Depends on| n374
-  n358 -->|Defined by| n375
+  n357 -->|Depends on| n382
+  n358 -->|Defined by| n382
   n358 -->|Read in| n56
-  n358 -->|Depends on| n375
-  n359 -->|Defined by| n375
+  n358 -->|Depends on| n382
+  n359 -->|Defined by| n382
   n359 -->|Read in| n56
-  n359 -->|Depends on| n375
-  n360 -->|Defined by| n375
+  n359 -->|Depends on| n382
+  n360 -->|Defined by| n382
   n360 -->|Read in| n56
-  n360 -->|Depends on| n375
-  n361 -->|Defined by| n375
+  n360 -->|Depends on| n382
+  n361 -->|Defined by| n382
   n361 -->|Read in| n56
-  n361 -->|Depends on| n375
-  n362 -->|Defined by| n375
+  n361 -->|Depends on| n382
+  n362 -->|Defined by| n382
   n362 -->|Read in| n56
-  n362 -->|Depends on| n375
-  n363 -->|Defined by| n375
+  n362 -->|Depends on| n382
+  n363 -->|Defined by| n382
   n363 -->|Read in| n56
-  n363 -->|Depends on| n375
-  n364 -->|Defined by| n375
+  n363 -->|Depends on| n382
+  n364 -->|Defined by| n382
   n364 -->|Read in| n56
-  n364 -->|Depends on| n375
-  n365 -->|Defined by| n375
+  n364 -->|Depends on| n382
+  n364 -->|Depends on| n381
+  n365 -->|Defined by| n382
   n365 -->|Read in| n56
-  n365 -->|Depends on| n375
-  n365 -->|Depends on| n374
-  n366 -->|Defined by| n375
+  n365 -->|Depends on| n382
+  n366 -->|Defined by| n382
   n366 -->|Read in| n56
-  n366 -->|Depends on| n375
-  n367 -->|Defined by| n375
+  n366 -->|Depends on| n382
+  n367 -->|Defined by| n382
   n367 -->|Read in| n56
-  n367 -->|Depends on| n375
-  n367 -->|Depends on| n8
-  n368 -->|Defined by| n375
+  n367 -->|Depends on| n382
+  n368 -->|Defined by| n382
   n368 -->|Read in| n56
-  n368 -->|Depends on| n375
-  n369 -->|Defined by| n375
+  n368 -->|Depends on| n382
+  n369 -->|Defined by| n382
   n369 -->|Read in| n56
-  n369 -->|Depends on| n375
-  n370 -->|Defined by| n375
+  n369 -->|Depends on| n382
+  n370 -->|Defined by| n382
   n370 -->|Read in| n56
-  n370 -->|Depends on| n375
-  n371 -->|Defined by| n375
+  n370 -->|Depends on| n382
+  n371 -->|Defined by| n382
   n371 -->|Read in| n56
-  n371 -->|Depends on| n375
-  n372 -->|Defined by| n375
+  n371 -->|Depends on| n382
+  n372 -->|Defined by| n382
   n372 -->|Read in| n56
-  n372 -->|Depends on| n375
-  n372 -->|Depends on| n374
-  n373 -->|Defined by| n375
+  n372 -->|Depends on| n382
+  n372 -->|Depends on| n381
+  n373 -->|Defined by| n382
   n373 -->|Read in| n56
-  n373 -->|Depends on| n375
-  n374 -->|Defined by| n375
+  n373 -->|Depends on| n382
+  n374 -->|Defined by| n382
   n374 -->|Read in| n56
-  n374 -->|Depends on| n375
-  n376 -->|Defined by| n375
+  n374 -->|Depends on| n382
+  n374 -->|Depends on| n8
+  n375 -->|Defined by| n382
+  n375 -->|Read in| n56
+  n375 -->|Depends on| n382
+  n376 -->|Defined by| n382
   n376 -->|Read in| n56
-  n376 -->|Depends on| n375
-  n377 -->|Serves| n104
-  n378 -->|Serves| n104
-  n379 -->|Serves| n104
-  n380 -->|Serves| n104
-  n381 -->|Serves| n104
-  n382 -->|Serves| n104
-  n383 -->|Serves| n104
+  n376 -->|Depends on| n382
+  n377 -->|Defined by| n382
+  n377 -->|Read in| n56
+  n377 -->|Depends on| n382
+  n378 -->|Defined by| n382
+  n378 -->|Read in| n56
+  n378 -->|Depends on| n382
+  n379 -->|Defined by| n382
+  n379 -->|Read in| n56
+  n379 -->|Depends on| n382
+  n379 -->|Depends on| n381
+  n380 -->|Defined by| n382
+  n380 -->|Read in| n56
+  n380 -->|Depends on| n382
+  n381 -->|Defined by| n382
+  n381 -->|Read in| n56
+  n381 -->|Depends on| n382
+  n383 -->|Defined by| n382
+  n383 -->|Read in| n56
+  n383 -->|Depends on| n382
   n384 -->|Serves| n104
   n385 -->|Serves| n104
   n386 -->|Serves| n104
+  n387 -->|Serves| n104
+  n388 -->|Serves| n104
+  n389 -->|Serves| n104
+  n390 -->|Serves| n104
+  n391 -->|Serves| n104
+  n392 -->|Serves| n104
+  n393 -->|Serves| n104
   n45 -.->|Refines| n10
-  n375 -.->|Refines| n313
+  n382 -.->|Refines| n320
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

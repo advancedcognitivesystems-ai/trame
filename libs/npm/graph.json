@@ -113,7 +113,7 @@
       "id": "publication.PublishedFromAMachine",
       "kind": "binding",
       "title": "Published on npm, from a machine",
-      "source": "src/publication.ts:79",
+      "source": "src/publication.ts:86",
       "fields": {
         "owner": "trame",
         "context": "Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.",
@@ -122,15 +122,13 @@
           "The choices written by each project": "the same list everywhere, copied, to keep in step with the library by hand"
         }
       },
-      "diagnostics": [
-        "warning: A composition offered that no choice takes: it holds nowhere"
-      ]
+      "diagnostics": []
     },
     {
       "id": "publication.PublishedTakenWhole",
       "kind": "adr",
       "title": "Published from a machine, taken whole",
-      "source": "src/publication.ts:93",
+      "source": "src/publication.ts:100",
       "fields": {
         "owner": "trame",
         "context": "Every project that publishes on npm chooses the same command and the same realizations for it: written in each, the list would be copied.",
@@ -145,14 +143,20 @@
       "id": "publication.PublishOnNpm",
       "kind": "entry",
       "title": "Published on npm",
-      "source": "src/publication.ts:62",
+      "source": "src/publication.ts:66",
       "status": "held",
       "fields": {
         "owner": "trame",
         "trigger": {
           "type": "command",
           "name": "npm-publish",
-          "help": "Publishes on npm the newest version the project froze, unless npm holds it"
+          "help": "Publishes on npm the newest version the project froze, unless npm holds it",
+          "options": [
+            {
+              "name": "first",
+              "meaning": "the package's first version, which npm holds none of yet: only a person publishes it, from a machine"
+            }
+          ]
         },
         "deps": {
           "project": "std/engine.TheProject",
@@ -404,6 +408,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_1_0",
+      "kind": "release",
+      "title": "Version 0.1.0",
+      "source": "src/releases.ts:12",
+      "fields": {
+        "owner": "trame",
+        "version": "0.1.0",
+        "date": "2026-12-16",
+        "what": "npm's source of Trame's packages (an add-on of std's OriginSources) and the command npm-publish, which publishes the newest version a project froze with what it is read with",
+        "fingerprint": "51f6cb2c68adbe06",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.CompiledByTheEngine",
       "kind": "binding",
       "title": "The command, on a real graph",
@@ -450,7 +469,7 @@
       "id": "scenarios.NewestPublishedOnce",
       "kind": "scenario",
       "title": "The newest version, published once",
-      "source": "src/scenarios.ts:257",
+      "source": "src/scenarios.ts:259",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -468,6 +487,10 @@
         "body": "(function)"
       },
       "result": [
+        {
+          "name": "A package npm holds no version of is not published unless the line says it is the first",
+          "status": "passed"
+        },
         {
           "name": "The newest version the project froze is published, with the language by its generation and what its code runs with",
           "status": "passed"
@@ -625,7 +648,7 @@
       "id": "scenarios.SourceAnswersForTheNames",
       "kind": "scenario",
       "title": "npm's source answers for the project's names",
-      "source": "src/scenarios.ts:205",
+      "source": "src/scenarios.ts:206",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -716,7 +739,7 @@
       "id": "scenarios.UnnamedProjectLeft",
       "kind": "scenario",
       "title": "A project npm does not name",
-      "source": "src/scenarios.ts:278",
+      "source": "src/scenarios.ts:282",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -751,7 +774,7 @@
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
-      "source": "src/sdlc.ts:88",
+      "source": "src/sdlc.ts:89",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -768,7 +791,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "source": "src/sdlc.ts:56",
+      "source": "src/sdlc.ts:57",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -818,10 +841,110 @@
       ]
     },
     {
+      "id": "sdlc.NpmSettings",
+      "kind": "decision",
+      "title": "How a version is published on npm",
+      "source": "src/sdlc.ts:128",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "on": {
+            "branches": [
+              "main"
+            ]
+          },
+          "job": "npm-npm",
+          "runsOn": "ubuntu-24.04",
+          "node": 24,
+          "artefacts": {
+            "days": 1
+          },
+          "runner": "github-actions",
+          "packages": true
+        },
+        "rejected": {
+          "Published from a person's machine at each version": "a token would live on a machine, and nothing would say which workflow published",
+          "Published by hand, on demand": "a version merged would wait for someone to remember it"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.NpmWorkflow",
+      "kind": "artifact",
+      "title": "The npm workflow",
+      "source": "src/sdlc.ts:141",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "path": "../../.github/workflows/npm-npm.yml",
+        "media": "application/yaml"
+      },
+      "result": {
+        "path": "../../.github/workflows/npm-npm.yml",
+        "code": "c172461b"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.OnNpm",
+      "kind": "shipment",
+      "title": "On npm",
+      "source": "src/sdlc.ts:121",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "target": "npm"
+      },
+      "result": {
+        "derived": [],
+        "gaps": [],
+        "preceded": [],
+        "reached": [
+          "sdlc.TheLibrary",
+          "product.ReachedFromNpm",
+          "publication.NpmPublication",
+          "publication.PublicationWords",
+          "publication.PublishedFromAMachine",
+          "publication.PublishedTakenWhole",
+          "publication.PublishOnNpm",
+          "registry.NpmAnOrigin",
+          "registry.NpmCli",
+          "registry.NpmNames",
+          "registry.NpmOnTheMachine",
+          "registry.NpmPlace",
+          "registry.NpmRegistry",
+          "registry.NpmWords",
+          "scenarios.CompiledByTheEngine",
+          "scenarios.HowTheScenariosRun",
+          "scenarios.NamesOfTheScenarios",
+          "scenarios.NewestPublishedOnce",
+          "scenarios.NpmChecks",
+          "scenarios.NpmInMemory",
+          "scenarios.NpmKept",
+          "scenarios.NpmOfTheScenarios",
+          "scenarios.NpmSourceOfTheScenarios",
+          "scenarios.PlayedOnTheReleasedProject",
+          "scenarios.ReleasedProject",
+          "scenarios.ScenarioNames",
+          "scenarios.ScenarioPackages",
+          "scenarios.SourceAnswersForTheNames",
+          "scenarios.Test",
+          "scenarios.TheReleasedProject",
+          "scenarios.UnnamedProjectLeft",
+          "words.WordsLanguage",
+          "taken.NamesOnNpmHere"
+        ]
+      },
+      "diagnostics": [
+        "warning: To ship: The library of npm is unknown"
+      ]
+    },
+    {
       "id": "sdlc.OurWayOfMerging",
       "kind": "binding",
       "title": "Merged once it holds, unless people decided",
-      "source": "src/sdlc.ts:82",
+      "source": "src/sdlc.ts:83",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -832,7 +955,7 @@
       "id": "sdlc.PackagesSafe",
       "kind": "obligation",
       "title": "Its packages safe",
-      "source": "src/sdlc.ts:33",
+      "source": "src/sdlc.ts:34",
       "fields": {
         "owner": "trame"
       },
@@ -842,7 +965,7 @@
       "id": "sdlc.PullRequestsOnGitHub",
       "kind": "decision",
       "title": "How a pull request is checked on GitHub",
-      "source": "src/sdlc.ts:64",
+      "source": "src/sdlc.ts:65",
       "fields": {
         "owner": "trame",
         "value": {
@@ -873,7 +996,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:105",
+      "source": "src/sdlc.ts:106",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -890,7 +1013,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:119",
+      "source": "src/sdlc.ts:155",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -901,6 +1024,7 @@
         "gaps": [],
         "preceded": [],
         "reached": [
+          "sdlc.NpmWorkflow",
           "sdlc.PullRequestWorkflow"
         ]
       },
@@ -910,7 +1034,7 @@
       "id": "sdlc.StatementsPublished",
       "kind": "obligation",
       "title": "What it states, published",
-      "source": "src/sdlc.ts:41",
+      "source": "src/sdlc.ts:42",
       "fields": {
         "owner": "trame",
         "params": {
@@ -945,7 +1069,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The library of npm",
-      "source": "src/sdlc.ts:27",
+      "source": "src/sdlc.ts:28",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -960,18 +1084,17 @@
       },
       "result": {
         "path": "src",
-        "code": "6d444da5"
+        "code": "e155c89a"
       },
       "diagnostics": [
-        "warning: Not built yet: trame ship builds it",
-        "warning: Leaves out releases, which is no module of the project yet (a misspelt name would leave nothing out)"
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
       ]
     },
     {
       "id": "sdlc.VersionMode",
       "kind": "policy",
       "title": "How a version is made",
-      "source": "src/sdlc.ts:49",
+      "source": "src/sdlc.ts:50",
       "fields": {
         "owner": "trame"
       },
@@ -981,7 +1104,7 @@
       "id": "taken.Browser",
       "kind": "environment",
       "title": "Browser",
-      "source": "src/taken.ts:36",
+      "source": "src/taken.ts:40",
       "fields": {
         "owner": "trame"
       },
@@ -991,7 +1114,7 @@
       "id": "taken.commandsLibrary",
       "kind": "package",
       "title": "commands",
-      "source": "src/taken.ts:18",
+      "source": "src/taken.ts:22",
       "fields": {
         "owner": "trame",
         "packageName": "commands",
@@ -1005,7 +1128,7 @@
       "id": "taken.CommandsTaken",
       "kind": "binding",
       "title": "What the libraries offer, taken: CommandsOnAMachine",
-      "source": "src/taken.ts:42",
+      "source": "src/taken.ts:46",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1017,7 +1140,7 @@
       "id": "taken.documentsLibrary",
       "kind": "package",
       "title": "documents",
-      "source": "src/taken.ts:24",
+      "source": "src/taken.ts:28",
       "fields": {
         "owner": "trame",
         "packageName": "documents",
@@ -1031,7 +1154,7 @@
       "id": "taken.JudgedWhereItIsMade",
       "kind": "adr",
       "title": "The library judges its own build",
-      "source": "src/taken.ts:76",
+      "source": "src/taken.ts:98",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1047,7 +1170,7 @@
       "id": "taken.LanguageJudgment",
       "kind": "binding",
       "title": "Judged as the language says",
-      "source": "src/taken.ts:67",
+      "source": "src/taken.ts:89",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1059,9 +1182,35 @@
       "id": "taken.Local",
       "kind": "environment",
       "title": "Local",
-      "source": "src/taken.ts:30",
+      "source": "src/taken.ts:34",
       "fields": {
         "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.NamesChosen",
+      "kind": "binding",
+      "title": "The company's names on npm, chosen",
+      "source": "src/taken.ts:64",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.NamesOnNpmHere",
+      "kind": "function",
+      "title": "Our names on npm, here",
+      "source": "src/taken.ts:58",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "names": "team/npm.OurNamesOnNpm"
+        },
+        "body": "(function)"
       },
       "diagnostics": []
     },
@@ -1069,7 +1218,7 @@
       "id": "taken.PageTaken",
       "kind": "binding",
       "title": "What the libraries offer, taken: ThePageInABrowser",
-      "source": "src/taken.ts:48",
+      "source": "src/taken.ts:52",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1078,11 +1227,23 @@
       "diagnostics": []
     },
     {
+      "id": "taken.PublishedTaken",
+      "kind": "binding",
+      "title": "What libs/npm offers, taken: PublishedFromAMachine",
+      "source": "src/taken.ts:70",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine."
+      },
+      "diagnostics": []
+    },
+    {
       "id": "taken.TakenFromTheLibraries",
       "kind": "adr",
       "title": "Taken from the libraries",
-      "source": "src/taken.ts:54",
-      "status": "held",
+      "source": "src/taken.ts:76",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
@@ -1091,9 +1252,7 @@
       "result": {
         "adopted": "ccd26d79"
       },
-      "diagnostics": [
-        "warning: Adopts The commands, taken whole and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by trame)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "words.WordsLanguage",
@@ -1342,6 +1501,11 @@
     },
     {
       "from": "registry.NpmWords",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_1_0",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
     },
@@ -1681,6 +1845,36 @@
       "kind": "policy"
     },
     {
+      "from": "sdlc.NpmWorkflow",
+      "to": "ci/github.GitHubWorkflow",
+      "kind": "producedBy"
+    },
+    {
+      "from": "sdlc.NpmWorkflow",
+      "to": "sdlc.OnNpm",
+      "kind": "runs"
+    },
+    {
+      "from": "sdlc.NpmWorkflow",
+      "to": "sdlc.NpmSettings",
+      "kind": "settings"
+    },
+    {
+      "from": "sdlc.OnNpm",
+      "to": "sdlc.TheLibrary",
+      "kind": "ships"
+    },
+    {
+      "from": "sdlc.OnNpm",
+      "to": "publication.PublishOnNpm",
+      "kind": "deploys"
+    },
+    {
+      "from": "sdlc.OnNpm",
+      "to": "taken.Local",
+      "kind": "environment"
+    },
+    {
       "from": "sdlc.OurWayOfMerging",
       "to": "std/repository.MergedUnlessDecided",
       "kind": "chooses"
@@ -1723,6 +1917,11 @@
     {
       "from": "sdlc.RunnersWritten",
       "to": "sdlc.PullRequestWorkflow",
+      "kind": "ships"
+    },
+    {
+      "from": "sdlc.RunnersWritten",
+      "to": "sdlc.NpmWorkflow",
       "kind": "ships"
     },
     {
@@ -1936,6 +2135,36 @@
       "kind": "serves"
     },
     {
+      "from": "taken.NamesChosen",
+      "to": "taken.NamesOnNpmHere",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.NamesChosen",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.NamesChosen",
+      "to": "std/patterns.Strategy",
+      "kind": "follows"
+    },
+    {
+      "from": "taken.NamesOnNpmHere",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.NamesOnNpmHere",
+      "to": "registry.NpmNames",
+      "kind": "implements"
+    },
+    {
+      "from": "taken.NamesOnNpmHere",
+      "to": "team/npm.OurNamesOnNpm",
+      "kind": "deps"
+    },
+    {
       "from": "taken.PageTaken",
       "to": "documents/language.InTheDecidedLanguage",
       "kind": "chooses"
@@ -1986,6 +2215,31 @@
       "kind": "environments"
     },
     {
+      "from": "taken.PublishedTaken",
+      "to": "publication.PublishOnNpm",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "registry.NpmRegistry",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "registry.NpmOnTheMachine",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "publication.PublishedFromAMachine",
+      "kind": "takes"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
       "from": "taken.TakenFromTheLibraries",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
@@ -2002,6 +2256,16 @@
     },
     {
       "from": "taken.TakenFromTheLibraries",
+      "to": "taken.NamesChosen",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.PublishedTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
       "to": "commands/compositions.CommandsTakenWhole",
       "kind": "adopts"
     },
@@ -2012,5 +2276,11 @@
     }
   ],
   "resolutions": [],
-  "diagnostics": []
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "where": "evidence",
+      "what": "2 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
+    }
+  ]
 }

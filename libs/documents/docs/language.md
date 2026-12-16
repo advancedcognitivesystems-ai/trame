@@ -99,6 +99,7 @@ The language the documents are written in, which the views speak: its tag and it
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [In the language decided](#InTheDecidedLanguage) | [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Test](scenarios.md#Test) | [In the language decided](#InTheDecidedLanguage) | [The scenarios' language](scenarios.md#InTheScenariosLanguage) |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |

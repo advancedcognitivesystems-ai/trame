@@ -45,12 +45,13 @@ A choice that follows it has realizations that touch the platform (implementatio
 | [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine) | has the shape |
 | [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead) | has the shape |
 | [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead) | has the shape |
+| [The command, on a real graph](../.trame/npm/docs/scenarios.md#CompiledByTheEngine) | has the shape |
 | [Read by the engine that builds](scenarios.md#ReadInTheEngine) | has the shape |
 | [Waiting on the machine](scenarios.md#WaitingAsAPersonWould) | has the shape |
 
 - Maintained by: trame
 - Serves: [Known designs, named](product.md#KnownDesigns)
-- Followed by: [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead), [Read by the engine that builds](scenarios.md#ReadInTheEngine), [Waiting on the machine](scenarios.md#WaitingAsAPersonWould)
+- Followed by: [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead), [The command, on a real graph](../.trame/npm/docs/scenarios.md#CompiledByTheEngine), [Read by the engine that builds](scenarios.md#ReadInTheEngine), [Waiting on the machine](scenarios.md#WaitingAsAPersonWould)
 
 <a id="Bridge"></a>
 
@@ -90,11 +91,12 @@ A choice that follows it has commands a library offers, run in the project.
 | Followed by | Shape |
 |---|---|
 | [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine) | has the shape |
+| [Published on npm, from a machine](../.trame/npm/docs/publication.md#PublishedFromAMachine) | has the shape |
 
 - Maintained by: trame
 - Serves: [Known designs, named](product.md#KnownDesigns)
 - Applies: [A library offers commands, a project chooses them](commands.md#CommandsOfALibrary)
-- Followed by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine)
+- Followed by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [Published on npm, from a machine](../.trame/npm/docs/publication.md#PublishedFromAMachine)
 
 <a id="Plugin"></a>
 
@@ -113,12 +115,13 @@ A choice that follows it has several realizations of an extension point, which a
 | [The small project's history, on GitHub](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject) | has the shape |
 | [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat) | has the shape |
 | [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers) | has the shape |
+| [npm's source, the one origin of the scenarios](../.trame/npm/docs/scenarios.md#NpmSourceOfTheScenarios) | has the shape |
 | [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios) | has the shape |
 | [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios) | has the shape |
 
 - Maintained by: trame
 - Serves: [Known designs, named](product.md#KnownDesigns)
-- Followed by: [The small project's history, on GitHub](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios)
+- Followed by: [The small project's history, on GitHub](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [npm's source, the one origin of the scenarios](../.trame/npm/docs/scenarios.md#NpmSourceOfTheScenarios), [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios)
 
 <a id="Repository"></a>
 
@@ -168,13 +171,16 @@ A choice that follows it has realizations that are functions.
 | [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText) | has the shape |
 | [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment) | has the shape |
 | [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment) | has the shape |
+| [npm, in memory](../.trame/npm/docs/scenarios.md#NpmOfTheScenarios) | has the shape |
+| [Played on the small project](../.trame/npm/docs/scenarios.md#PlayedOnTheReleasedProject) | has the shape |
 | [Each way of merging where it is played](scenarios.md#ByAPersonPlayed) | has the shape |
 | [In memory](scenarios.md#InMemory) | has the shape |
 | [The scenarios' settings](scenarios.md#ScenarioSettings) | has the shape |
 | [Merged when it holds, where it is played](scenarios.md#WhenItHoldsPlayed) | has the shape |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | has the shape |
 | [Judged as the language says](taken.md#LanguageJudgment) | has the shape |
+| [The company's names on npm, chosen](taken.md#NamesChosen) | has the shape |
 
 - Maintained by: trame
 - Serves: [Known designs, named](product.md#KnownDesigns)
-- Followed by: [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [Each way of merging where it is played](scenarios.md#ByAPersonPlayed), [In memory](scenarios.md#InMemory), [The scenarios' settings](scenarios.md#ScenarioSettings), [Merged when it holds, where it is played](scenarios.md#WhenItHoldsPlayed), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Judged as the language says](taken.md#LanguageJudgment)
+- Followed by: [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [npm, in memory](../.trame/npm/docs/scenarios.md#NpmOfTheScenarios), [Played on the small project](../.trame/npm/docs/scenarios.md#PlayedOnTheReleasedProject), [Each way of merging where it is played](scenarios.md#ByAPersonPlayed), [In memory](scenarios.md#InMemory), [The scenarios' settings](scenarios.md#ScenarioSettings), [Merged when it holds, where it is played](scenarios.md#WhenItHoldsPlayed), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Judged as the language says](taken.md#LanguageJudgment), [The company's names on npm, chosen](taken.md#NamesChosen)

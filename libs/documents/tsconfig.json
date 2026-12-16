@@ -19,6 +19,9 @@
       "#judgment/*": [
         "./.trame/judgment/src/*"
       ],
+      "#npm/*": [
+        "./.trame/npm/src/*"
+      ],
       "#std/*": [
         "./.trame/std/src/*"
       ],

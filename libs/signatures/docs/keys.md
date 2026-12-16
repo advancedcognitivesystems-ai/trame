@@ -61,6 +61,7 @@ What a scenario says is published, by login.
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [On the machine](scenarios.md#OnTheMachine) | none | — |
 | [Test](scenarios.md#Test) | [Keys published in memory](#KeysPublishedHere) | [Keys published in the scenarios](#KeysOfTheScenarios) |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
