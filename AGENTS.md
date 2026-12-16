@@ -149,7 +149,7 @@ A project declares how a version of it ships (ADR "A version ships through the g
 | Kind | What it says | Its evidence |
 |---|---|---|
 | `role` | who holds it (`people`), whether they may review their own work (`notAuthor`), who may act for one of its people until a day (`delegations: [{ agent, for, until }]`, C4, g115); how its evidence is sealed is the project's choice (libs/signatures, g161) | — |
-| `artifact` | what is produced (`path`, or where its delivery writes it), its media type, what produces it (`producedBy`: a delivery, an entry point, a component, a release), or a version of the project itself (`version: true`, its sources: all its code, which the shipment that ships it reaches whole, g101), the programs it `carries` when its producer does not say (a page exported carries its component, for the browser), the `environment` a component it is is assembled for when not its shipment's (the page's program, for the browser); wired, it gives `{ path, media }`, so a program names the artefact, never its path | `built`: the SHA-256 of the file (of its files, for a directory), with the code it was made from (g70) and the engine that made it (g72): it holds while that code is the code as it is and the project pins that engine |
+| `artifact` | what is produced (`path`, or where its delivery writes it), its media type, what produces it (`producedBy`: a delivery, an entry point, a component, a release), or a version of the project itself (`version: true`, its sources: all its code, which the shipment that ships it reaches whole, g101, but the modules it `leaves`: how the project makes its versions, `["packages", "releases", "sdlc", "taken"]` in every library, which a release does not freeze and a project that imports the version never reads, g171; what it carries depends on none of them, `artifact-carries-left`), the programs it `carries` when its producer does not say (a page exported carries its component, for the browser), the `environment` a component it is is assembled for when not its shipment's (the page's program, for the browser); wired, it gives `{ path, media }`, so a program names the artefact, never its path | `built`: the SHA-256 of the file (of its files, for a directory), with the code it was made from (g70) and the engine that made it (g72): it holds while that code is the code as it is and the project pins that engine |
 | `check` | what a scenario in memory cannot check: run by a program of the SDLC (`runs`), by a command the engine keeps (`command: EngineCommand.doctor`, g122: it proves the project's add-ons to that command) or made by hand (`steps`), signed by a role (`by`), on artefacts (`on`); the code it proves (`verifies`): what its program runs on a machine, or what its artefacts carry | `check`: passed or failed, for the artefacts as last built from the code as it is, by its program as it is (g70) |
 | `review` | what must be reviewed (`of`: the rows of a dataset in each language, or a node as written), by which role, by how many of its people (`approvals`, one) | `review` on the subject: each row and language, tied to the fingerprint of what was seen; each person's latest counts, a change asked holds it back |
 | `shipment` | a target, what it `ships`, the `policy` it follows, what it also `requires` that derivation cannot see, the entry points that `deploys` it, the `environment` its programs are assembled for | `shipped`, with the dossier |
@@ -576,8 +576,9 @@ language's, from the generation it pins, and `trame.json` lists only those it ca
 writes the import map of `package.json` (`#trame/*` through the link `.trame/trame` to the pinned generation, which an
 advance moves with the pin; `#std/*` to the library or its frozen version) and `"type": "module"`. A relative import
 that leaves its package refuses the build and says the name to write. Trame's repository is the language's home: its
-own files reach `kinds/` and `trame/` where they are. Where a package comes from is std's port `PackageSources`: a
-local path now (`LocalPaths`), a registry later. `./trame.sh init "Title" --by <owner>`, run in an empty directory,
+own files reach `kinds/` and `trame/` where they are. Where a package comes from is std's port `PackageSources`, each
+origin an add-on of std's extension point `OriginSources` (std 0.50.0): a local path (`LocalPaths`), the registry of
+the machine (`LocalRegistry`), npm's next ("Trame in public"). `./trame.sh init "Title" --by <owner>`, run in an empty directory,
 starts a project: its `trame.json` (the generation that runs, the libraries the language's home uses), a first module
 with its goal, this guide and the skill, then its manifest. Since g91 a project's graph references the packages of Trame it uses, each a `package` node that says how it joins
 the graph (`joins`: the language, a library), where it comes from (`from`: a word of std's `PackageOrigins`, by its
@@ -607,7 +608,9 @@ a library it imports may name it (team's workflow is written by ci, and ci impor
 run in a library, first ships the library's version through its own graph (since g101: the shipment that ships an
 artefact `version: true`, `NextVersion` in std, ci and geometry; its policy derives from all the library's code, std's proves its
 functions verified, its requirements served, its decisions applied, its rules held, its packages safe), freezes nothing
-while it does not hold, then freezes the version under `releases/0.1.0/` with its documents. The record of a release is
+while it does not hold, then freezes the version under `releases/0.1.0/` with its documents, without the modules the
+version leaves (g171: its making, so a version carries no identity and imports no library only its making needs; a
+module it carries that imports one of them refuses the release). The record of a release is
 not part of the version it records (g102): once released, the version as it is still holds. Then, at the repository's
 root, `./trame.sh propagate --by <name> --env Local` carries it across the projects the decision `RepositoryProjects`
 names (std's command, g117): each after the libraries it imports and what it reads, upgraded, its workflow written again
@@ -1127,7 +1130,10 @@ elements), a port answered differently in several environments is answered as in
   did not.
 - A build of Trame holds about two gigabytes of Node's heap, a shipment of a generation more: on a machine of 7 GB,
   whose default limit is 2.2 GB, g169's advance ran out of it. Run the engine there with
-  `NODE_OPTIONS=--max-old-space-size=4500`; GitHub's runners (16 GB) need nothing.
+  `NODE_OPTIONS=--max-old-space-size=4500`; GitHub's runners (16 GB) need nothing. Since g171 an advance there runs with
+  `3600` (each process then collects sooner: two engines, the measure and a build, share the machine). A propagation's
+  step in Trame (`upgrade`) starts the manifest again in nested engines and was killed twice for lack of memory: run
+  `./trame.sh upgrade` then `./trame.sh manifest` in Trame by hand, build, then the projects after it (Poselia).
 - TypeScript 7.1's API reads a project right only as a configured project: a program made from options alone
   (`createPrograms`) loses Node's types and reads the kernel twice. `CheckedByTypeScriptSeven` serves the engine's
   configuration in place of the project's tsconfig.json, through the API's file system, and opens it as a project.
