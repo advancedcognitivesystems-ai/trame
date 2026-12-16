@@ -7434,6 +7434,29 @@
       }
     },
     {
+      "id": "tooling.OriginSources",
+      "kind": "port",
+      "title": "The sources of each origin",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "origin": [],
+          "place": [
+            "read",
+            "write"
+          ],
+          "publish": [
+            "read",
+            "write"
+          ],
+          "versions": [
+            "read"
+          ]
+        },
+        "extension": true
+      }
+    },
+    {
       "id": "tooling.PackageOrigins",
       "kind": "vocabulary",
       "title": "Where a package comes from",
@@ -7441,7 +7464,8 @@
         "owner": "trame",
         "words": {
           "path": "Reached where it is on the machine, by its path",
-          "registry": "Installed at its version from a registry where it was published"
+          "registry": "Installed at its version from a registry where it was published",
+          "npm": "Installed at its version from npm's registry, where the shipment that releases it published it"
         }
       }
     },

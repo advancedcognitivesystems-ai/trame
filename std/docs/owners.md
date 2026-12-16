@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 382 |
+| trame | 0 | 0 | 3 | 383 |
 
 <a id="trame"></a>
 
@@ -351,6 +351,7 @@
 | [What the machine must also have](tooling.md#MachineNeeds) | Port |  |
 | [Node's command line](tooling.md#NodeProgramCommands) | Implementation |  |
 | [Programs run by Node](tooling.md#NodeProgramRuns) | Implementation |  |
+| [The sources of each origin](tooling.md#OriginSources) | Port |  |
 | [Where a package comes from](tooling.md#PackageOrigins) | Vocabulary |  |
 | [Where a package comes from](tooling.md#PackageSources) | Port |  |
 | [Playwright's API](tooling.md#PlaywrightApi) | Standard |  |
@@ -402,3 +403,9 @@
 | [URI](web.md#Uri) | Standard |  |
 | [Web Audio API](web.md#WebAudioApi) | Standard |  |
 | [Web Speech API](web.md#WebSpeechApi) | Standard |  |
+
+## unassigned
+
+| Severity | Code | What | Where | Owner | Consequence |
+|---|---|---|---|---|---|
+| warning | `not-connected-to-root` | Connected to no root (goal, architecture rule) | [The sources of each origin](tooling.md#OriginSources) | to be assigned |  |

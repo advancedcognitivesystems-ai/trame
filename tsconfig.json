@@ -29,7 +29,7 @@
         "./libs/signatures/releases/0.2.0/src/*"
       ],
       "#std/*": [
-        "./std/releases/0.49.0/src/*"
+        "./std/releases/0.50.0/src/*"
       ],
       "#team/*": [
         "./libs/team/releases/0.1.0/src/*"

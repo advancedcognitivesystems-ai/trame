@@ -5554,10 +5554,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.49.0",
+        "version": "0.50.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.49.0"
+        "at": "std/releases/0.50.0"
       }
     },
     {
@@ -5801,7 +5801,7 @@
       "id": "platform.DiskReading",
       "kind": "implementation",
       "title": "System files, for reading",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "body": {
@@ -5814,7 +5814,7 @@
       "id": "platform.DiskTrees",
       "kind": "implementation",
       "title": "Trees on disk",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5832,7 +5832,7 @@
       "id": "platform.DiskWriting",
       "kind": "implementation",
       "title": "System files, for writing",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "body": {
@@ -6178,7 +6178,7 @@
       "id": "platform.NodeMachine",
       "kind": "binding",
       "title": "On a machine, Node.js reads, writes and runs",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.",
@@ -6219,7 +6219,7 @@
       "id": "platform.NodeProcess",
       "kind": "implementation",
       "title": "Node process",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6240,7 +6240,7 @@
       "id": "platform.NodePrograms",
       "kind": "implementation",
       "title": "Node programs",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6258,7 +6258,7 @@
       "id": "platform.NodeTerminal",
       "kind": "implementation",
       "title": "Node terminal",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6305,7 +6305,7 @@
       "id": "platform.NpmInstall",
       "kind": "implementation",
       "title": "npm installs",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6324,7 +6324,7 @@
       "id": "platform.NpmReports",
       "kind": "implementation",
       "title": "npm's reports",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6355,29 +6355,6 @@
       }
     },
     {
-      "id": "platform.OriginSources",
-      "kind": "port",
-      "title": "The sources of each origin",
-      "fields": {
-        "owner": "trame",
-        "declaredEffects": {
-          "origin": [],
-          "place": [
-            "read",
-            "write"
-          ],
-          "publish": [
-            "read",
-            "write"
-          ],
-          "versions": [
-            "read"
-          ]
-        },
-        "extension": true
-      }
-    },
-    {
       "id": "platform.PackagesByOrigin",
       "kind": "implementation",
       "title": "Packages by their origin",
@@ -6385,7 +6362,7 @@
       "fields": {
         "owner": "trame",
         "deps": {
-          "sources": "platform.OriginSources",
+          "sources": "std/tooling.OriginSources",
           "origins": "std/tooling.PackageOrigins"
         },
         "body": {
@@ -6514,7 +6491,7 @@
       "id": "platform.RunsKeptOnDisk",
       "kind": "binding",
       "title": "On a machine, runs are kept on disk",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.",
@@ -6528,7 +6505,7 @@
       "id": "platform.RunsOnDisk",
       "kind": "implementation",
       "title": "Runs kept on disk",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6566,7 +6543,7 @@
       "id": "platform.SystemClock",
       "kind": "implementation",
       "title": "System clock",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7170,7 +7147,7 @@
       "id": "principles.RunsKept",
       "kind": "adr",
       "title": "A run is kept while what it reads is as it was",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).",
@@ -7215,7 +7192,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -10892,7 +10869,7 @@
       "id": "sdlc.CandidateKeepsTheLaws",
       "kind": "check",
       "title": "The candidate plays the laws",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -10901,7 +10878,7 @@
       "id": "sdlc.CandidateRunsOnTheMachine",
       "kind": "check",
       "title": "The candidate runs on the machine",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -10952,7 +10929,7 @@
       "id": "sdlc.EngineCandidate",
       "kind": "artifact",
       "title": "The candidate engine",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "out/local/trame-cli.ts"
@@ -11196,7 +11173,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -19659,11 +19636,6 @@
     },
     {
       "from": "platform.LocalPaths",
-      "to": "platform.OriginSources",
-      "kind": "implements"
-    },
-    {
-      "from": "platform.LocalPaths",
       "to": "architecture.FileTrees",
       "kind": "deps"
     },
@@ -19681,11 +19653,6 @@
       "from": "platform.LocalPaths",
       "to": "architecture.Paths",
       "kind": "deps"
-    },
-    {
-      "from": "platform.LocalRegistry",
-      "to": "platform.OriginSources",
-      "kind": "implements"
     },
     {
       "from": "platform.LocalRegistry",
@@ -20009,11 +19976,6 @@
     },
     {
       "from": "platform.OriginsChosen",
-      "to": "platform.OriginSources",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "platform.OriginsChosen",
       "to": "platform.EachOriginItsSource",
       "kind": "appliedBy"
     },
@@ -20021,11 +19983,6 @@
       "from": "platform.OriginsChosen",
       "to": "platform.PackagesByOrigin",
       "kind": "appliedBy"
-    },
-    {
-      "from": "platform.PackagesByOrigin",
-      "to": "platform.OriginSources",
-      "kind": "deps"
     },
     {
       "from": "platform.PackagesByTheirOrigin",

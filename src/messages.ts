@@ -540,6 +540,7 @@ export const CommandMessages = catalog({
     registryFilled: (versions: number) => `${plural(versions, { one: "version", other: "versions" })} in the registry of this machine`,
     releaseShipsFirst: (shipment: string) => `This library ships its versions through "${shipment}": say who releases (--by <name>), it is shipped first`,
     releaseKept: (version: string, shipment: string) => `${version} is not released: "${shipment}" does not hold`,
+    releaseCarriesLeft: (file: string, module: string) => `release refused: ${file} imports ${module}, which the version leaves out; a project that imports the version could not load it`,
     upgraded: (name: string, from: string, to: string) => `${name}: ${from} → ${to}`,
     upgradeNothing: (references: number) => `${plural(references, { one: "package referenced", other: "packages referenced" })}, each at the newest version its origin holds`,
     initLanguage: () => "Trame",

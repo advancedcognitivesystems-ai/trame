@@ -159,7 +159,7 @@ export const VersionOrder = fn({
  * repository, at the version it froze.
  */
 export const StandardLibrary = pkg({
-  owner: "trame", packageName: "std", version: "0.49.0", joins: "library", from: "path", at: "std/releases/0.49.0", serves: [SingleSource],
+  owner: "trame", packageName: "std", version: "0.50.0", joins: "library", from: "path", at: "std/releases/0.50.0", serves: [SingleSource],
 })
 
 /**

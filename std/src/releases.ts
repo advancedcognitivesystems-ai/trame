@@ -772,3 +772,16 @@ export const R0_49_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.50.0
+ */
+export const R0_50_0 = release({
+  owner: "trame",
+  version: "0.50.0",
+  date: "2026-12-16",
+  what: "The sources of each origin are std's extension point OriginSources, beside PackageSources, so that a library offers one; npm is an origin",
+  fingerprint: "9c89db86d4c1736f",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

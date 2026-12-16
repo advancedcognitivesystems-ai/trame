@@ -65,12 +65,12 @@ An amendment written by trame amend or from the page is recorded where the proje
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: read, write
@@ -110,12 +110,12 @@ Gathers the page's program and what it imports into a single module for the brow
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 Decides 1 branch of the code:
 
@@ -157,12 +157,12 @@ Decides 1 branch of the code:
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: read, time
@@ -207,12 +207,12 @@ A piece of work (a scenario played) run alone and measured: how many times the c
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 Decides 17 branches of the code:
 
@@ -272,12 +272,12 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: terminal
@@ -315,12 +315,12 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 Decides 55 branches of the code:
 
@@ -427,12 +427,12 @@ Copies, links, removes and compares files and directories: what an advance does 
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 Decides 3 branches of the code:
 
@@ -476,12 +476,12 @@ Decides 3 branches of the code:
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: write
@@ -519,12 +519,12 @@ Decides 3 branches of the code:
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 Decides 2 branches of the code:
 
@@ -568,12 +568,12 @@ What a computation found, kept under its key while the process runs. Asked again
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 Decides 1 branch of the code:
 
@@ -616,12 +616,12 @@ What a run found (a scenario played), kept under the fingerprint of what it ran:
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 Decides 17 branches of the code:
 
@@ -687,12 +687,12 @@ Runs a module of the graph, of a kind or of a view, and reads what it exports.
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: execution, read
@@ -732,12 +732,12 @@ Installs the packages a project's manifest names and keeps its lockfile with the
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: network, process, write
@@ -777,12 +777,12 @@ What the registry says of the packages a project installs: their known vulnerabi
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: network, process
@@ -822,12 +822,12 @@ Computations on file paths, without touching the files.
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 Decides 74 branches of the code:
 
@@ -943,12 +943,12 @@ The registry of nodes and kinds, and the tooling of frozen programs: what the la
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 Decides 53 branches of the code:
 
@@ -1057,12 +1057,12 @@ The current directory, the environment, and starting other processes.
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 Decides 2 branches of the code:
 
@@ -1107,12 +1107,12 @@ In a scenario: where the next commands run, what the programs started answer, an
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 - Owner: trame
 - Used by: [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [A component run](command-scenarios.md#ComponentRun), [The doctor](command-scenarios.md#DoctorAsks), [A library carries kinds](command-scenarios.md#KindsCarried), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [The packages audited](command-scenarios.md#PackagesAudited), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The page delivered](command-scenarios.md#PageDelivered), [A part of a value removed](command-scenarios.md#PartRemoved), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A command of the project](command-scenarios.md#ProjectCommandRun), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [A generation advanced in one command](sdlc.md#AdvancedInOneCommand)
@@ -1151,12 +1151,12 @@ Runs another engine (a frozen generation, a candidate) and reads what it prints.
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 Decides 1 branch of the code:
 
@@ -1200,12 +1200,12 @@ What a reader found of a project (the reading of its program by TypeScript, of a
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 Decides 1 branch of the code:
 
@@ -1250,12 +1250,12 @@ The runs of a project under their keys: in the process (the scenarios of the sce
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: keeps, read
@@ -1296,12 +1296,12 @@ Parses a text with a tree-sitter grammar, and gives back what queries catch in i
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: execution, read
@@ -1350,12 +1350,12 @@ The arguments, the outputs, the exit code.
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 Decides 1 branch of the code:
 
@@ -1399,12 +1399,12 @@ What the engine printed, when the terminal is simulated.
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 - Owner: trame
 - Used by: [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [The command line](command-scenarios.md#CommandLineChooses), [A component assembled](command-scenarios.md#ComponentAssembled), [Declarations published](command-scenarios.md#DeclarationsPublished), [The doctor](command-scenarios.md#DoctorAsks), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [The packages audited](command-scenarios.md#PackagesAudited), [A command of the project](command-scenarios.md#ProjectCommandRun), [A published value changed](command-scenarios.md#PublishedValueChanged), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped)
@@ -1443,12 +1443,12 @@ The errors of a project's program, as a compiler of TypeScript finds them (B3, s
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: process, read
@@ -1489,12 +1489,12 @@ Reads the code of the graph and checks it.
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 Decides 2 branches of the code:
 
@@ -1540,12 +1540,12 @@ What the engine wrote, when writing is simulated.
 | [Test](../libs/signatures/releases/0.2.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/signatures/releases/0.2.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/signatures/releases/0.2.0/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.49.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.49.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.49.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Without formats](../std/releases/0.49.0/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../std/releases/0.49.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.49.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.50.0/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.50.0/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.50.0/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../std/releases/0.50.0/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](../std/releases/0.50.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.50.0/docs/taken.md#Local) | none | — |
 
 - Owner: trame
 - Used by: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [A component assembled](command-scenarios.md#ComponentAssembled), [A component run](command-scenarios.md#ComponentRun), [Declarations published](command-scenarios.md#DeclarationsPublished), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [The examples of a project, met](command-scenarios.md#ExamplesMet), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [The packages audited](command-scenarios.md#PackagesAudited), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The page delivered](command-scenarios.md#PageDelivered), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [A value amended](command-scenarios.md#ValueAmended)

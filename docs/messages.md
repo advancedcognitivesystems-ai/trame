@@ -38,7 +38,7 @@ Decides 5 branches of the code:
 
 ### A catalog counts in its language
 
-`CountsInTheLanguage` · `src/messages.ts:965` · status: **held** · published
+`CountsInTheLanguage` · `src/messages.ts:966` · status: **held** · published
 
 A count and its noun follow the plural rules of the language the catalog is written in, with the forms the catalog writes for each category; nothing below the catalogs presumes a language.
 
@@ -61,7 +61,7 @@ Consequences: A catalog that counts receives the decided language and counts by 
 
 ### Messages of an advance
 
-`AdvanceMessages` · `src/messages.ts:876`
+`AdvanceMessages` · `src/messages.ts:877`
 
 What trame advance says as it goes, and what a generation says of itself.
 
@@ -335,6 +335,7 @@ What the commands print: summaries, usage, refusals.
     registryFilled: (versions: number) => `${plural(versions, { one: "version", other: "versions" })} in the registry of this machine`,
     releaseShipsFirst: (shipment: string) => `This library ships its versions through "${shipment}": say who releases (--by <name>), it is shipped first`,
     releaseKept: (version: string, shipment: string) => `${version} is not released: "${shipment}" does not hold`,
+    releaseCarriesLeft: (file: string, module: string) => `release refused: ${file} imports ${module}, which the version leaves out; a project that imports the version could not load it`,
     upgraded: (name: string, from: string, to: string) => `${name}: ${from} → ${to}`,
     upgradeNothing: (references: number) => `${plural(references, { one: "package referenced", other: "packages referenced" })}, each at the newest version its origin holds`,
     initLanguage: () => "Trame",
@@ -660,7 +661,7 @@ What the drivers say about a body: hidden dependencies, access to the platform, 
 
 ### Words of Trame's views
 
-`EngineViewWords` · `src/messages.ts:654`
+`EngineViewWords` · `src/messages.ts:655`
 
 What the views of Trame's own graph say: the catalogue of literals, the versions of the engine.
 
@@ -673,7 +674,7 @@ The messages are written in `../engine-views/words.ts`.
 
 ### Words of the kinds
 
-`KindWords` · `src/messages.ts:634`
+`KindWords` · `src/messages.ts:635`
 
 What the kinds say: their labels, the labels of their fields and edges, what their holes say, what they render. The kinds are files of the language, outside the graph: their words are a catalog all the same, which they call; a kind writes no text of its own.
 
@@ -780,7 +781,7 @@ What the machine outputs, the lock, the payload, the date bundle, the difference
 
 ### Messages of the platform
 
-`PlatformMessages` · `src/messages.ts:664`
+`PlatformMessages` · `src/messages.ts:665`
 
 What the implementations of the ports say (the command line, the terminal, the processes).
 
@@ -817,7 +818,7 @@ What the implementations of the ports say (the command line, the terminal, the p
 
 ### Messages of the scenarios
 
-`ScenarioMessages` · `src/messages.ts:690`
+`ScenarioMessages` · `src/messages.ts:691`
 
 The names of the checks that the engine's scenarios make.
 
@@ -1083,7 +1084,7 @@ What the loading of views and the compilation API say.
 
 ### Words of the views
 
-`ViewWords` · `src/messages.ts:644`
+`ViewWords` · `src/messages.ts:645`
 
 What the views say: their titles, their introductions, their headings, what they say of the graph.
 

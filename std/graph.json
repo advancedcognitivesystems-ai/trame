@@ -8741,6 +8741,7 @@
           "tooling.MachineNeeds",
           "tooling.NodeProgramCommands",
           "tooling.NodeProgramRuns",
+          "tooling.OriginSources",
           "tooling.PackageOrigins",
           "tooling.PackageSources",
           "tooling.PlaywrightApi",
@@ -8955,7 +8956,7 @@
       },
       "result": {
         "path": "src",
-        "code": "dc7d3315"
+        "code": "13f32127"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -9889,15 +9890,43 @@
       "diagnostics": []
     },
     {
+      "id": "tooling.OriginSources",
+      "kind": "port",
+      "title": "The sources of each origin",
+      "source": "src/tooling.ts:577",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "origin": [],
+          "place": [
+            "read",
+            "write"
+          ],
+          "publish": [
+            "read",
+            "write"
+          ],
+          "versions": [
+            "read"
+          ]
+        },
+        "extension": true
+      },
+      "diagnostics": [
+        "warning: Connected to no root (goal, architecture rule)"
+      ]
+    },
+    {
       "id": "tooling.PackageOrigins",
       "kind": "vocabulary",
       "title": "Where a package comes from",
-      "source": "src/tooling.ts:571",
+      "source": "src/tooling.ts:588",
       "fields": {
         "owner": "trame",
         "words": {
           "path": "Reached where it is on the machine, by its path",
-          "registry": "Installed at its version from a registry where it was published"
+          "registry": "Installed at its version from a registry where it was published",
+          "npm": "Installed at its version from npm's registry, where the shipment that releases it published it"
         }
       },
       "diagnostics": []
@@ -10112,7 +10141,7 @@
       "id": "tooling.ToolingAsPorts",
       "kind": "adr",
       "title": "The SDLC's tooling is realized once",
-      "source": "src/tooling.ts:586",
+      "source": "src/tooling.ts:604",
       "status": "held",
       "fields": {
         "owner": "trame",

@@ -3214,7 +3214,7 @@ Standard · `PlaywrightApi`
 Vocabulary · `PackageOrigins`
 
 - Owner: trame
-- Words: { path: Reached where it is on the machine, by its path, registry: Installed at its version from a registry where it was published }
+- Words: { path: Reached where it is on the machine, by its path, registry: Installed at its version from a registry where it was published, npm: Installed at its version from npm's registry, where the shipment that releases it published it }
 - Serves: Ports of the platform, realized once
 
 ### The language the library's commands and tools speak in.
@@ -3300,6 +3300,14 @@ Port · `MachineNeeds`
 
 - Owner: trame
 - Declared effects: { ask: read, process, network, display, time, asynchronous }
+- Extension point: true
+
+### The sources of each origin
+
+Port · `OriginSources`
+
+- Owner: trame
+- Declared effects: { origin: , place: read, write, publish: read, write, versions: read }
 - Extension point: true
 
 ### Where a package comes from

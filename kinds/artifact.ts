@@ -16,6 +16,12 @@ const fields = {
    * import at that version. It holds all the project's code: a shipment that ships it reaches every node of the project.
    */
   [ArtifactField.version]: optional(field.value<boolean>(say.artifactVersion())),
+  /**
+   * The modules a version leaves out (Trame in public, since g171): how the project makes its versions (where its
+   * packages come from, the records of its releases, its shipment, the commands it takes), which a release does not
+   * freeze and a project that imports the version never reads. What the version carries depends on none of them.
+   */
+  [ArtifactField.leaves]: optional(field.value<readonly string[]>(say.artifactLeaves())),
 }
 const F = keysOf(fields)
 const edges = {
@@ -59,8 +65,41 @@ export const isVersion = (v: View): boolean => v.field(ArtifactField.version) ==
  * its releases are left out too: trame release writes each once the version holds, and the version it records is not
  * made of it.
  */
-export const ownNodes = (g: Graph, version: View): View[] =>
-  g.all().nodes().filter((v) => v.library === version.library && v.kind !== KindName.release)
+export const ownNodes = (g: Graph, version: View): View[] => {
+  const left = leftModules(version)
+  return g.all().nodes().filter((v) => v.library === version.library && v.kind !== KindName.release && !left.has(v.module))
+}
+
+/** The modules a version names as left out (since g171). */
+const leavesOf = (v: View): readonly string[] => {
+  const leaves = v.field(ArtifactField.leaves)
+  return Array.isArray(leaves) ? leaves : []
+}
+
+/**
+ * The modules a version of the project leaves out, as the project names its own: judged in the project itself. A
+ * library's version read in another project carries none of them once frozen; read as it is, it is read whole.
+ */
+const leftModules = (version: View): ReadonlySet<string> => new Set(version.library === undefined ? leavesOf(version) : [])
+
+/**
+ * What a version that leaves modules out must say: that it is a version; modules the project has; and nothing it carries
+ * depending on what it leaves, which a project that imports it would not find.
+ */
+const leavesHoles = (self: View, g: Graph) => {
+  const leaves = leavesOf(self)
+  if (g.lib.counts.isEmpty(leaves)) return []
+  if (!isVersion(self)) return [hole.error(HoleCode.artifactLeavesWithoutVersion, say.artifactLeavesWithoutVersion(), self.owner)]
+  const left = leftModules(self)
+  const own = g.all().nodes().filter((v) => v.library === undefined)
+  const modules = new Set(own.map((v) => v.module))
+  return [
+    ...leaves.filter((m) => self.library === undefined && !modules.has(m))
+      .map((m) => hole.error(HoleCode.artifactLeavesUnknown, say.artifactLeavesUnknown(m), self.owner)),
+    ...own.filter((v) => !left.has(v.module)).flatMap((v) => g.from(v).out().where((w) => w.library === undefined && left.has(w.module)).nodes()
+      .map((w) => hole.error(HoleCode.artifactCarriesLeft, say.artifactCarriesLeft(v.title, w.title, w.module), v.owner))),
+  ]
+}
 
 /** The fingerprint of an artefact as last built, if it was. */
 export const builtFingerprint = (v: View): string | undefined => latestOf(v, EvidenceSource.built)?.fingerprint
@@ -148,6 +187,7 @@ const kind = defineKind({
     g.from(self).out(E.publishes).exists() && g.from(self).out(E.producedBy).first()?.kind !== KindName.syntax && hole.error(HoleCode.artifactPublishesWithoutWriter, say.artifactPublishesWithoutWriter(), self.owner),
     builtFingerprint(self) === undefined && hole.warning(HoleCode.artifactNotBuilt, say.artifactNotBuilt(), self.owner),
     builtFingerprint(self) !== undefined && builtNow(self, g) === undefined && hole.warning(HoleCode.artifactStale, say.artifactBuiltFromOlderCode(), self.owner),
+    ...leavesHoles(self, g),
   ],
 
   render(self, g) {
@@ -159,6 +199,9 @@ const kind = defineKind({
       doc.facts([
         { label: say.artifactPath(), value: [doc.ident(pathOf(self, g) ?? g.lib.texts.empty)] },
         ...(values.isText(media) ? [{ label: say.artifactMedia(), value: [doc.ident(media)] }] : []),
+        ...(g.lib.counts.any(leavesOf(self))
+          ? [{ label: say.artifactLeaves(), value: leavesOf(self).flatMap((m, i) => (i ? [g.lib.punctuation.items, doc.ident(m)] : [doc.ident(m)])) }]
+          : []),
       ]),
       ...(built ? [doc.para(...say.artifactBuilt(doc.date(built.at), built.by ?? self.owner ?? g.lib.texts.empty, doc.ident(built.fingerprint ?? g.lib.texts.empty)))] : []),
       ...published.map((e) => doc.para(...say.artifactPublished(doc.date(e.at), doc.ident(e.url ?? g.lib.texts.empty)))),
@@ -198,6 +241,8 @@ interface Version {
   /** Where it lives, from the project's root: its sources. */
   path: string
   version: true
+  /** The modules it leaves out: how the project makes its versions, which projects that import it never read. */
+  leaves?: readonly string[]
 }
 
 type ArtifactInput = Produced | Version

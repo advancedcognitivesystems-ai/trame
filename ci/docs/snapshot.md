@@ -833,9 +833,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.49.0
+- Version: 0.50.0
 - How it joins the graph: library
-- Its path: ../std/releases/0.49.0
+- Its path: ../std/releases/0.50.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### What the libraries offer, taken: CommandsOnAMachine
