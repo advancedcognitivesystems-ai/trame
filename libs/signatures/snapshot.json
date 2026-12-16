@@ -281,16 +281,6 @@
       }
     },
     {
-      "id": "published.KeysCheckedHere",
-      "kind": "binding",
-      "title": "The library's keys command",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "context": "A key copied wrong into the graph counts no signature, and one its person no longer signs with counts old ones still: the graph alone cannot tell."
-      }
-    },
-    {
       "id": "published.KeysCheckedOnAMachine",
       "kind": "binding",
       "title": "Keys checked on a machine",
@@ -776,7 +766,13 @@
       "fields": {
         "owner": "trame",
         "path": "src",
-        "version": true
+        "version": true,
+        "leaves": [
+          "packages",
+          "releases",
+          "sdlc",
+          "taken"
+        ]
       }
     },
     {
@@ -1147,6 +1143,16 @@
       }
     },
     {
+      "id": "taken.KeysCheckedHere",
+      "kind": "binding",
+      "title": "The library's keys command",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A key copied wrong into the graph counts no signature, and one its person no longer signs with counts old ones still: the graph alone cannot tell."
+      }
+    },
+    {
       "id": "taken.Local",
       "kind": "environment",
       "title": "Local",
@@ -1399,26 +1405,6 @@
       "kind": "serves"
     },
     {
-      "from": "published.KeysCheckedHere",
-      "to": "published.KeysOfTheActors",
-      "kind": "chooses"
-    },
-    {
-      "from": "published.KeysCheckedHere",
-      "to": "published.KeysCheckedOnAMachine",
-      "kind": "takes"
-    },
-    {
-      "from": "published.KeysCheckedHere",
-      "to": "taken.Local",
-      "kind": "environments"
-    },
-    {
-      "from": "published.KeysCheckedHere",
-      "to": "product.KeysAsPublished",
-      "kind": "serves"
-    },
-    {
       "from": "published.KeysCheckedOnAMachine",
       "to": "published.KeysOfTheActors",
       "kind": "chooses"
@@ -1451,11 +1437,6 @@
     {
       "from": "published.KeysCheckedWherePublished",
       "to": "published.KeysCheckedOnAMachine",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "published.KeysCheckedWherePublished",
-      "to": "published.KeysCheckedHere",
       "kind": "appliedBy"
     },
     {
@@ -2054,6 +2035,26 @@
       "kind": "environments"
     },
     {
+      "from": "taken.KeysCheckedHere",
+      "to": "published.KeysOfTheActors",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.KeysCheckedHere",
+      "to": "published.KeysCheckedOnAMachine",
+      "kind": "takes"
+    },
+    {
+      "from": "taken.KeysCheckedHere",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.KeysCheckedHere",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
       "from": "taken.PageTaken",
       "to": "taken.Browser",
       "kind": "environments"
@@ -2071,6 +2072,11 @@
     {
       "from": "taken.TakenFromTheLibraries",
       "to": "taken.PageTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.KeysCheckedHere",
       "kind": "appliedBy"
     }
   ],

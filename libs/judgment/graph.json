@@ -1683,7 +1683,7 @@
       "id": "sdlc.CodeVerified",
       "kind": "obligation",
       "title": "Its code verified",
-      "source": "src/sdlc.ts:34",
+      "source": "src/sdlc.ts:35",
       "fields": {
         "owner": "trame",
         "params": {
@@ -1700,7 +1700,7 @@
       "id": "sdlc.DecisionsApplied",
       "kind": "obligation",
       "title": "Its decisions applied",
-      "source": "src/sdlc.ts:49",
+      "source": "src/sdlc.ts:50",
       "fields": {
         "owner": "trame"
       },
@@ -1710,7 +1710,7 @@
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
-      "source": "src/sdlc.ts:111",
+      "source": "src/sdlc.ts:112",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1727,7 +1727,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "source": "src/sdlc.ts:79",
+      "source": "src/sdlc.ts:80",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1763,16 +1763,6 @@
           {
             "node": "scenarios.HowTheScenariosRun",
             "via": "scenarios.LanguageJudgment",
-            "obligation": "sdlc.DecisionsApplied"
-          },
-          {
-            "node": "sdlc.MergedByPeopleWhenTheyDecided",
-            "via": "sdlc.OurWayOfMerging",
-            "obligation": "sdlc.DecisionsApplied"
-          },
-          {
-            "node": "taken.TakenFromTheLibraries",
-            "via": "taken.CommandsTaken",
             "obligation": "sdlc.DecisionsApplied"
           },
           {
@@ -1892,12 +1882,6 @@
           "obligations.ServedCriteria",
           "obligations.Verified",
           "obligations.VerifiedCriteria",
-          "packages.commandsLibrary",
-          "packages.ContinuousIntegration",
-          "packages.documentsLibrary",
-          "packages.Language",
-          "packages.People",
-          "packages.StandardLibrary",
           "product.EffectsSaidOnce",
           "product.EvidenceHolds",
           "product.JudgedAsAProjectWants",
@@ -1924,24 +1908,7 @@
           "scenarios.Strict",
           "scenarios.StrictJudgment",
           "scenarios.Test",
-          "scenarios.WordsLanguage",
-          "sdlc.CodeVerified",
-          "sdlc.DecisionsApplied",
-          "sdlc.MergedByPeopleWhenTheyDecided",
-          "sdlc.NextVersion",
-          "sdlc.OurWayOfMerging",
-          "sdlc.PackagesSafe",
-          "sdlc.PullRequestsOnGitHub",
-          "sdlc.PullRequestWorkflow",
-          "sdlc.RequirementsServed",
-          "sdlc.RunnersWritten",
-          "sdlc.StatementsPublished",
-          "sdlc.VersionMode",
-          "taken.Browser",
-          "taken.CommandsTaken",
-          "taken.Local",
-          "taken.PageTaken",
-          "taken.TakenFromTheLibraries"
+          "scenarios.WordsLanguage"
         ]
       },
       "diagnostics": [
@@ -1952,7 +1919,7 @@
       "id": "sdlc.OurWayOfMerging",
       "kind": "binding",
       "title": "Merged once it holds, unless people decided",
-      "source": "src/sdlc.ts:105",
+      "source": "src/sdlc.ts:106",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -1963,7 +1930,7 @@
       "id": "sdlc.PackagesSafe",
       "kind": "obligation",
       "title": "Its packages safe",
-      "source": "src/sdlc.ts:55",
+      "source": "src/sdlc.ts:56",
       "fields": {
         "owner": "trame"
       },
@@ -1973,7 +1940,7 @@
       "id": "sdlc.PullRequestsOnGitHub",
       "kind": "decision",
       "title": "How a pull request is checked on GitHub",
-      "source": "src/sdlc.ts:87",
+      "source": "src/sdlc.ts:88",
       "fields": {
         "owner": "trame",
         "value": {
@@ -2004,7 +1971,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:128",
+      "source": "src/sdlc.ts:129",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2021,7 +1988,7 @@
       "id": "sdlc.RequirementsServed",
       "kind": "obligation",
       "title": "Its requirements held",
-      "source": "src/sdlc.ts:43",
+      "source": "src/sdlc.ts:44",
       "fields": {
         "owner": "trame"
       },
@@ -2031,7 +1998,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:142",
+      "source": "src/sdlc.ts:143",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2051,7 +2018,7 @@
       "id": "sdlc.StatementsPublished",
       "kind": "obligation",
       "title": "What it states, published",
-      "source": "src/sdlc.ts:63",
+      "source": "src/sdlc.ts:64",
       "fields": {
         "owner": "trame",
         "params": {
@@ -2086,16 +2053,22 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The judgment",
-      "source": "src/sdlc.ts:27",
+      "source": "src/sdlc.ts:28",
       "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
-        "version": true
+        "version": true,
+        "leaves": [
+          "packages",
+          "releases",
+          "sdlc",
+          "taken"
+        ]
       },
       "result": {
         "path": "src",
-        "code": "0cfd8fb9"
+        "code": "7062e5cc"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -2105,7 +2078,7 @@
       "id": "sdlc.VersionMode",
       "kind": "policy",
       "title": "How a version is made",
-      "source": "src/sdlc.ts:72",
+      "source": "src/sdlc.ts:73",
       "fields": {
         "owner": "trame"
       },

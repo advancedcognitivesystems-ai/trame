@@ -41,7 +41,6 @@
 | [Evidence sealed as its project chooses](product.md#SealedAsChosen) | Goal |  |
 | [Versions that hold](product.md#VersionsThatHold) | Goal |  |
 | [GitHub's signing keys](published.md#GitHubSigningKeys) | Standard |  |
-| [The library's keys command](published.md#KeysCheckedHere) | Technical choice | **held** |
 | [Keys checked on a machine](published.md#KeysCheckedOnAMachine) | Technical choice |  |
 | [Keys checked where their people publish them](published.md#KeysCheckedWherePublished) | Architecture decision | **held** |
 | [Keys](published.md#KeysOfTheActors) | Entry point | **held** |
@@ -96,6 +95,7 @@
 | [Signed by SSH key](seals.md#SshSignatures) | Implementation | **held** |
 | [Browser](taken.md#Browser) | Environment |  |
 | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
+| [The library's keys command](taken.md#KeysCheckedHere) | Technical choice | **held** |
 | [Local](taken.md#Local) | Environment |  |
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |

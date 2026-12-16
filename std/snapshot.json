@@ -5471,16 +5471,6 @@
       }
     },
     {
-      "id": "scenarios.LanguageJudgment",
-      "kind": "binding",
-      "title": "Judged as the language says",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "context": "The library raises nothing the language does not: its warnings are points to watch, as in any project that says nothing."
-      }
-    },
-    {
       "id": "scenarios.LanguagesRead",
       "kind": "scenario",
       "title": "The languages read by the engine",
@@ -6605,7 +6595,13 @@
       "fields": {
         "owner": "trame",
         "path": "src",
-        "version": true
+        "version": true,
+        "leaves": [
+          "packages",
+          "releases",
+          "sdlc",
+          "taken"
+        ]
       }
     },
     {
@@ -6964,6 +6960,31 @@
         "version": "0.8.0",
         "joins": "library",
         "at": "../libs/documents/releases/0.8.0"
+      }
+    },
+    {
+      "id": "taken.JudgedWhereItIsMade",
+      "kind": "adr",
+      "title": "The library judges its own build",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A library's warnings are often what its projects decide (a port nobody realizes here); how the library judges its own build concerns that build, never a project that imports a version of it.",
+        "consequences": "The library chooses judgment's way AsTheLanguageSays where its build evaluates, beside what else makes its versions; a project that imports it judges as it chooses.",
+        "rejected": {
+          "The choice among the scenarios": "the scenarios go with each version, and would import the judgment library into std's content",
+          "Strict judgment for the library itself": "a library's warnings are often what its projects decide"
+        }
+      }
+    },
+    {
+      "id": "taken.LanguageJudgment",
+      "kind": "binding",
+      "title": "Judged as the language says",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The library raises nothing the language does not: its warnings are points to watch, as in any project that says nothing."
       }
     },
     {
@@ -13070,11 +13091,6 @@
     },
     {
       "from": "scenarios.HowTheScenariosRun",
-      "to": "scenarios.LanguageJudgment",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "scenarios.HowTheScenariosRun",
       "to": "scenarios.ReadInTheEngine",
       "kind": "appliedBy"
     },
@@ -13185,21 +13201,6 @@
     },
     {
       "from": "scenarios.InMemory",
-      "to": "product.RealizedOnce",
-      "kind": "serves"
-    },
-    {
-      "from": "scenarios.LanguageJudgment",
-      "to": "scenarios.Test",
-      "kind": "environments"
-    },
-    {
-      "from": "scenarios.LanguageJudgment",
-      "to": "patterns.Strategy",
-      "kind": "follows"
-    },
-    {
-      "from": "scenarios.LanguageJudgment",
       "to": "product.RealizedOnce",
       "kind": "serves"
     },
@@ -14385,6 +14386,31 @@
     },
     {
       "from": "taken.documentsLibrary",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.JudgedWhereItIsMade",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.JudgedWhereItIsMade",
+      "to": "taken.LanguageJudgment",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.LanguageJudgment",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.LanguageJudgment",
+      "to": "patterns.Strategy",
+      "kind": "follows"
+    },
+    {
+      "from": "taken.LanguageJudgment",
       "to": "product.RealizedOnce",
       "kind": "serves"
     },

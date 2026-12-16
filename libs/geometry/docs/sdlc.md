@@ -17,11 +17,12 @@
 
 ### The library of geometry
 
-`TheLibrary` · `src/sdlc.ts:20` · status: **unknown**
+`TheLibrary` · `src/sdlc.ts:21` · status: **unknown**
 
-The library as its people write it: what a version freezes, and what projects import at that version.
+The library as its people write it: what a version freezes, and what projects import at that version; how it makes its versions (where its packages come from, its releases, its shipment, the commands it takes) stays here.
 
 - Path: `src`
+- Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
 Built 16 December 2026 by claude, fingerprint `1073bbfdb2f2aac2f182fdffbea8d9e3b17deda0e5203d12798300a261698075`.
 
@@ -39,6 +40,7 @@ Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `1073b
 
 - Owner: trame
 - A version of the project: true
+- Leaves out the modules: packages, releases, sdlc, taken
 - Shipped by: [The next version](#NextVersion)
 
 ## Shipment
@@ -47,7 +49,7 @@ Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `1073b
 
 ### The next version
 
-`NextVersion` · `src/sdlc.ts:56` · status: **unknown**
+`NextVersion` · `src/sdlc.ts:57` · status: **unknown**
 
 A version of the library of geometry, for the projects that import it: shipped by trame release, which freezes and publishes it once it holds.
 
@@ -57,7 +59,6 @@ A version of the library of geometry, for the projects that import it: shipped b
 |---|---|---|
 | [The library of geometry](#TheLibrary) | **unknown** | shipped |
 | [A vector is three numbers](vectors.md#VectorsAsTriples) | **held** | [Its decisions applied](#DecisionsApplied), for [Angle](angles.md#Angle) |
-| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [Its decisions applied](#DecisionsApplied), for [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
 Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-16-35197c4e.json`.
 
@@ -71,7 +72,7 @@ Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/NextVersion
 
 ### Its decisions applied
 
-`DecisionsApplied` · `src/sdlc.ts:26`
+`DecisionsApplied` · `src/sdlc.ts:27`
 
 Every architecture decision the library's nodes apply holds: a vector is three numbers, an angle a quantity.
 
@@ -84,7 +85,7 @@ Every architecture decision the library's nodes apply holds: a vector is three n
 
 ### Its packages safe
 
-`PackagesSafe` · `src/sdlc.ts:32`
+`PackagesSafe` · `src/sdlc.ts:33`
 
 Every package the library's code uses is installed at its version, without a known vulnerability.
 
@@ -97,7 +98,7 @@ Every package the library's code uses is installed at its version, without a kno
 
 ### What it states, published
 
-`StatementsPublished` · `src/sdlc.ts:40`
+`StatementsPublished` · `src/sdlc.ts:41`
 
 What the library states and records is published in trame.lock before a version, as in the other libraries of the team (judgment 0.6.1): its goals and ADRs, the statements of its decisions, what it cites; the values of its decisions and the bodies of its functions change with each version, held by what verifies them.
 
@@ -122,7 +123,7 @@ A gap it finds is an error of the graph.
 
 ### How a version is made
 
-`VersionMode` · `src/sdlc.ts:49`
+`VersionMode` · `src/sdlc.ts:50`
 
 The way the library releases a version: its decisions applied, its packages safe, what it states published; and the foundations, as always.
 

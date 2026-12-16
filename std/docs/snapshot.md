@@ -2474,7 +2474,7 @@ Architecture decision · `HowTheScenariosRun` · **held**
 - Consequences: A project that judges harder chooses EveryWarning or one of its own (C4); the library leaves its warnings as points to watch. Reading HTML and CSS needs an engine: the library's build has one.
 - Rejected: Scenarios on the machine, they would touch the disk, a browser and GitHub at each build of the library; Strict judgment for the library itself, a library's warnings are often what its projects decide (a port nobody realizes here)
 - Serves: Ports of the platform, realized once
-- Applied by: In memory, Waiting on the machine, The scenarios' settings, Judged as the language says, Read by the engine that builds, The formats of the scenarios, The scenarios' history, on GitHub
+- Applied by: In memory, Waiting on the machine, The scenarios' settings, Read by the engine that builds, The formats of the scenarios, The scenarios' history, on GitHub
 
 ### Where the scenarios' runs are brought back from
 
@@ -2579,16 +2579,6 @@ Technical choice · `InMemory` · **held**
 - Decided by: trame
 - Context: A realization kept in memory is what a project's scenarios run in place of the device: it must keep its port's promise.
 - Chooses: Preferences kept in memory, A voice that writes down, The screen kept awake, in memory, Frames turned by hand, Files kept in memory, A browser kept in memory, A repository kept in memory, Branches kept in memory, Pull requests kept in memory, Programs run in memory, A clock stopped, A server in memory, Lines kept, Runs kept in memory, Evidence kept in memory, The caller kept in memory, Merged once it holds, unless people decided
-- In: Test
-- Follows: Strategy
-- Serves: Ports of the platform, realized once
-
-### Judged as the language says
-
-Technical choice · `LanguageJudgment` · **held**
-
-- Decided by: trame
-- Context: The library raises nothing the language does not: its warnings are points to watch, as in any project that says nothing.
 - In: Test
 - Follows: Strategy
 - Serves: Ports of the platform, realized once
@@ -2898,6 +2888,7 @@ Artefact · `TheLibrary` · **unknown**
 - Owner: trame
 - Path: src
 - A version of the project: true
+- Leaves out the modules: packages, releases, sdlc, taken
 
 ### The next version
 
@@ -3087,6 +3078,17 @@ Standard · `Posix`
 
 ## Standard library · What it takes
 
+### The library judges its own build
+
+Architecture decision · `JudgedWhereItIsMade` · **held**
+
+- Decided by: trame
+- Context: A library's warnings are often what its projects decide (a port nobody realizes here); how the library judges its own build concerns that build, never a project that imports a version of it.
+- Consequences: The library chooses judgment's way AsTheLanguageSays where its build evaluates, beside what else makes its versions; a project that imports it judges as it chooses.
+- Rejected: The choice among the scenarios, the scenarios go with each version, and would import the judgment library into std's content; Strict judgment for the library itself, a library's warnings are often what its projects decide
+- Serves: Ports of the platform, realized once
+- Applied by: Judged as the language says
+
 ### Taken from the libraries
 
 Architecture decision · `TakenFromTheLibraries` · **held**
@@ -3127,6 +3129,16 @@ Technical choice · `CommandsTaken` · **held**
 - Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
 - Chooses: Documents in JSON, Commands run in the engine, The project the engine prepared, The machine's files, The machine's clock, The machine's timers, A server of Node.js, The standard output, Read by the engine
 - In: Local
+
+### Judged as the language says
+
+Technical choice · `LanguageJudgment` · **held**
+
+- Decided by: trame
+- Context: The library raises nothing the language does not: its warnings are points to watch, as in any project that says nothing.
+- In: Test
+- Follows: Strategy
+- Serves: Ports of the platform, realized once
 
 ### What the libraries offer, taken: ThePageInABrowser
 

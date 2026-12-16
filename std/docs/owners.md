@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 384 |
+| trame | 0 | 0 | 3 | 385 |
 
 <a id="trame"></a>
 
@@ -260,7 +260,6 @@
 | [A project's history on GitHub](scenarios.md#HistoryOnGitHubPlayed) | Scenario | **held** |
 | [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | Architecture decision | **held** |
 | [In memory](scenarios.md#InMemory) | Technical choice | **held** |
-| [Judged as the language says](scenarios.md#LanguageJudgment) | Technical choice | **held** |
 | [The languages read by the engine](scenarios.md#LanguagesRead) | Scenario | **held** |
 | [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten) | Scenario | **held** |
 | [Merged by a person, played](scenarios.md#MergedByAPersonPlayed) | Scenario | **held** |
@@ -324,6 +323,8 @@
 | [commands](taken.md#commandsLibrary) | Package |  |
 | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
 | [documents](taken.md#documentsLibrary) | Package |  |
+| [The library judges its own build](taken.md#JudgedWhereItIsMade) | Architecture decision | **held** |
+| [Judged as the language says](taken.md#LanguageJudgment) | Technical choice | **held** |
 | [Local](taken.md#Local) | Environment |  |
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |

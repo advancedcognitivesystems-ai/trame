@@ -44,3 +44,16 @@ export const R0_2_0 = release({
   language: "shared",
   serves: [KeysAsPublished, SealedAsChosen, VersionsThatHold],
 })
+
+/**
+ * Version 0.3.0
+ */
+export const R0_3_0 = release({
+  owner: "trame",
+  version: "0.3.0",
+  date: "2026-12-16",
+  what: "Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes",
+  fingerprint: "7d8b550878f35f0f",
+  language: "shared",
+  serves: [KeysAsPublished, SealedAsChosen, VersionsThatHold],
+})

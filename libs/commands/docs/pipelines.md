@@ -6,7 +6,7 @@
 
 ## The next version
 
-> **The next version does not ship yet: 17 of 18 obligations hold.**
+> **The next version does not ship yet: 15 of 16 obligations hold.**
 
 For the target version.
 
@@ -29,10 +29,8 @@ flowchart TB
   n12["An exported page carries its day<br/><small>Architecture decision</small>"]:::held
   n13["A command is played on a real graph<br/><small>Architecture decision</small>"]:::held
   n14["A command writes documents as a project does<br/><small>Architecture decision</small>"]:::held
-  n15["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-  n16["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
-  n17["The next version<br/><small>Shipment</small>"]:::unknown
-  n17 -->|Ships| n0
+  n15["The next version<br/><small>Shipment</small>"]:::unknown
+  n15 -->|Ships| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
@@ -61,9 +59,7 @@ flowchart TB
 | 15 | prove | [An exported page carries its day](commands.md#ExportedForItsDay) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Export](commands.md#Export) | **held** | 10 December 2026 by claude  |
 | 16 | prove | [A command is played on a real graph](scenarios.md#PlayedOnARealGraph) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Compiled by the engine that plays them](scenarios.md#CompiledByTheEngine) | **held** | 30 November 2026 by claude  |
 | 17 | prove | [A command writes documents as a project does](scenarios.md#WrittenAsAProjectDoes) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles) | **held** | 30 November 2026 by claude  |
-| 18 | prove | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | **held** |  |
-| 19 | prove | [Taken from the libraries](taken.md#TakenFromTheLibraries) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | **held** | 30 November 2026 by claude  |
-| 20 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 10 December 2026 by claude `evidence/shipments/NextVersion-2026-12-10-43f898bb.json` |
+| 18 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 10 December 2026 by claude `evidence/shipments/NextVersion-2026-12-10-43f898bb.json` |
 
 `trame ship NextVersion --by <name>`
 

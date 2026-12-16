@@ -17,7 +17,7 @@
 
 ### How a pull request is checked on GitHub
 
-`PullRequestsOnGitHub` · `src/sdlc.ts:57` · published
+`PullRequestsOnGitHub` · `src/sdlc.ts:58` · published
 
 At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22: its job, named team, is a check the repository requires; it keeps GitHub from merging a pull request that changes what people decided (a trame.lock of the repository), which a person then merges (D1).
 
@@ -70,7 +70,7 @@ Decides 26 branches of the code:
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:81` · status: **held** · published
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:82` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 
@@ -93,7 +93,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### Merged once it holds, unless people decided
 
-`OurWayOfMerging` · `src/sdlc.ts:75` · status: **held**
+`OurWayOfMerging` · `src/sdlc.ts:76` · status: **held**
 
 GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows are written (std 0.44.0, ci 0.13.0).
 
@@ -117,7 +117,7 @@ Context:
 
 ### The pull requests' workflow
 
-`PullRequestWorkflow` · `src/sdlc.ts:98` · status: **held**
+`PullRequestWorkflow` · `src/sdlc.ts:99` · status: **held**
 
 The workflow that checks a pull request on GitHub, written from the pipeline of the shipment it runs: it prepares the machine as the plan says, keeps GitHub from merging what people decided, then runs trame ship.
 
@@ -180,11 +180,12 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 16 December 2026, 
 
 ### The people of the repository
 
-`TheLibrary` · `src/sdlc.ts:26` · status: **unknown**
+`TheLibrary` · `src/sdlc.ts:27` · status: **unknown**
 
-The library as its people write it: what a version freezes, and what projects import at that version.
+The library as its people write it: what a version freezes, and what projects import at that version; how it makes its versions (where its packages come from, its releases, its shipment, the commands it takes) stays here.
 
 - Path: `src`
+- Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
 Built 20 November 2026 by claude, fingerprint `3136b3d5896cf222189defc9f49e7d37159b58081d7166cfb711e7bf5806a1c8`.
 
@@ -192,6 +193,7 @@ Shipped by [The next version](#NextVersion) 20 November 2026, fingerprint `3136b
 
 - Owner: trame
 - A version of the project: true
+- Leaves out the modules: packages, releases, sdlc, taken
 - Shipped by: [The next version](#NextVersion)
 
 ## Shipments
@@ -200,7 +202,7 @@ Shipped by [The next version](#NextVersion) 20 November 2026, fingerprint `3136b
 
 ### The next version
 
-`NextVersion` · `src/sdlc.ts:49` · status: **unknown**
+`NextVersion` · `src/sdlc.ts:50` · status: **unknown**
 
 A version of the people of the repository, for the projects that import it: shipped by trame release, which freezes and publishes it once it holds.
 
@@ -221,7 +223,7 @@ Shipped 20 November 2026 by claude; its dossier: `evidence/shipments/NextVersion
 
 ### The files that run it elsewhere
 
-`RunnersWritten` · `src/sdlc.ts:112` · status: **held**
+`RunnersWritten` · `src/sdlc.ts:113` · status: **held**
 
 The workflow that checks each pull request, written by trame ship from the graph and kept in the repository where GitHub finds it; shipped again when the pipeline it runs changes.
 
@@ -242,7 +244,7 @@ Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/RunnersWrit
 
 ### What it states, published
 
-`StatementsPublished` · `src/sdlc.ts:34`
+`StatementsPublished` · `src/sdlc.ts:35`
 
 What the library states and records is published in trame.lock before a version: its goals and ADRs, the statements of its requirements and decisions, what it cites; its words, the data of its scenarios, the values of its decisions and the bodies of its rules change with each version, held by what verifies them (judgment 0.6.1).
 
@@ -267,7 +269,7 @@ A gap it finds is an error of the graph.
 
 ### How a version is made
 
-`VersionMode` · `src/sdlc.ts:42`
+`VersionMode` · `src/sdlc.ts:43`
 
 The way the library releases a version: what it states published; and the foundations, as always.
 

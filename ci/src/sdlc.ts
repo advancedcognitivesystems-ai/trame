@@ -24,9 +24,10 @@ import { Severity } from "#trame/kernel"
 
 /**
  * The library of writers
- * The library as its people write it: what a version freezes, and what projects import at that version.
+ * The library as its people write it: what a version freezes, and what projects import at that version; how it
+ * makes its versions (where its packages come from, its releases, its shipment, the commands it takes) stays here.
  */
-export const TheLibrary = artifact({ owner: "trame", path: "src", version: true })
+export const TheLibrary = artifact({ owner: "trame", path: "src", version: true, leaves: ["packages", "releases", "sdlc", "taken"] })
 
 /**
  * What it states, published

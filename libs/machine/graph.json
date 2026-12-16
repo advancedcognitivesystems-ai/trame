@@ -257,7 +257,7 @@
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
-      "source": "src/sdlc.ts:87",
+      "source": "src/sdlc.ts:88",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -274,7 +274,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "source": "src/sdlc.ts:55",
+      "source": "src/sdlc.ts:56",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -293,28 +293,7 @@
           "machine.NodeRecentEnough",
           "machine.SystemSupported",
           "machine.WhatTheMachineRuns",
-          "packages.ContinuousIntegration",
-          "packages.Judgment",
-          "packages.Language",
-          "packages.People",
-          "packages.StandardLibrary",
-          "product.AskedOnce",
-          "sdlc.MergedByPeopleWhenTheyDecided",
-          "sdlc.NextVersion",
-          "sdlc.OurWayOfMerging",
-          "sdlc.PackagesSafe",
-          "sdlc.PullRequestsOnGitHub",
-          "sdlc.PullRequestWorkflow",
-          "sdlc.RunnersWritten",
-          "sdlc.StatementsPublished",
-          "sdlc.VersionMode",
-          "taken.Browser",
-          "taken.commandsLibrary",
-          "taken.CommandsTaken",
-          "taken.documentsLibrary",
-          "taken.Local",
-          "taken.PageTaken",
-          "taken.TakenFromTheLibraries"
+          "product.AskedOnce"
         ]
       },
       "diagnostics": [
@@ -325,7 +304,7 @@
       "id": "sdlc.OurWayOfMerging",
       "kind": "binding",
       "title": "Merged once it holds, unless people decided",
-      "source": "src/sdlc.ts:81",
+      "source": "src/sdlc.ts:82",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -336,7 +315,7 @@
       "id": "sdlc.PackagesSafe",
       "kind": "obligation",
       "title": "Its packages safe",
-      "source": "src/sdlc.ts:32",
+      "source": "src/sdlc.ts:33",
       "fields": {
         "owner": "trame"
       },
@@ -346,7 +325,7 @@
       "id": "sdlc.PullRequestsOnGitHub",
       "kind": "decision",
       "title": "How a pull request is checked on GitHub",
-      "source": "src/sdlc.ts:63",
+      "source": "src/sdlc.ts:64",
       "fields": {
         "owner": "trame",
         "value": {
@@ -377,7 +356,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:104",
+      "source": "src/sdlc.ts:105",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -394,7 +373,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:118",
+      "source": "src/sdlc.ts:119",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -414,7 +393,7 @@
       "id": "sdlc.StatementsPublished",
       "kind": "obligation",
       "title": "What it states, published",
-      "source": "src/sdlc.ts:40",
+      "source": "src/sdlc.ts:41",
       "fields": {
         "owner": "trame",
         "params": {
@@ -449,16 +428,22 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The questions of the machine",
-      "source": "src/sdlc.ts:26",
+      "source": "src/sdlc.ts:27",
       "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
-        "version": true
+        "version": true,
+        "leaves": [
+          "packages",
+          "releases",
+          "sdlc",
+          "taken"
+        ]
       },
       "result": {
         "path": "src",
-        "code": "a31c1e06"
+        "code": "4e25fddc"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -468,7 +453,7 @@
       "id": "sdlc.VersionMode",
       "kind": "policy",
       "title": "How a version is made",
-      "source": "src/sdlc.ts:48",
+      "source": "src/sdlc.ts:49",
       "fields": {
         "owner": "trame"
       },

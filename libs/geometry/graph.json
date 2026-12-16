@@ -173,7 +173,7 @@
       "id": "sdlc.DecisionsApplied",
       "kind": "obligation",
       "title": "Its decisions applied",
-      "source": "src/sdlc.ts:26",
+      "source": "src/sdlc.ts:27",
       "fields": {
         "owner": "trame"
       },
@@ -183,7 +183,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "source": "src/sdlc.ts:56",
+      "source": "src/sdlc.ts:57",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -195,11 +195,6 @@
             "node": "vectors.VectorsAsTriples",
             "via": "angles.Angle",
             "obligation": "sdlc.DecisionsApplied"
-          },
-          {
-            "node": "taken.TakenFromTheLibraries",
-            "via": "taken.CommandsTaken",
-            "obligation": "sdlc.DecisionsApplied"
           }
         ],
         "gaps": [],
@@ -208,24 +203,7 @@
           "sdlc.TheLibrary",
           "angles.Angle",
           "angles.AngleSymbols",
-          "packages.ContinuousIntegration",
-          "packages.Judgment",
-          "packages.Language",
-          "packages.People",
-          "packages.StandardLibrary",
           "product.GeometryWrittenOnce",
-          "sdlc.DecisionsApplied",
-          "sdlc.NextVersion",
-          "sdlc.PackagesSafe",
-          "sdlc.StatementsPublished",
-          "sdlc.VersionMode",
-          "taken.Browser",
-          "taken.commandsLibrary",
-          "taken.CommandsTaken",
-          "taken.documentsLibrary",
-          "taken.Local",
-          "taken.PageTaken",
-          "taken.TakenFromTheLibraries",
           "vectors.Axes",
           "vectors.Tolerance",
           "vectors.Vectors",
@@ -240,7 +218,7 @@
       "id": "sdlc.PackagesSafe",
       "kind": "obligation",
       "title": "Its packages safe",
-      "source": "src/sdlc.ts:32",
+      "source": "src/sdlc.ts:33",
       "fields": {
         "owner": "trame"
       },
@@ -250,7 +228,7 @@
       "id": "sdlc.StatementsPublished",
       "kind": "obligation",
       "title": "What it states, published",
-      "source": "src/sdlc.ts:40",
+      "source": "src/sdlc.ts:41",
       "fields": {
         "owner": "trame",
         "params": {
@@ -285,16 +263,22 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The library of geometry",
-      "source": "src/sdlc.ts:20",
+      "source": "src/sdlc.ts:21",
       "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
-        "version": true
+        "version": true,
+        "leaves": [
+          "packages",
+          "releases",
+          "sdlc",
+          "taken"
+        ]
       },
       "result": {
         "path": "src",
-        "code": "becba6d8"
+        "code": "4627e6dd"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -304,7 +288,7 @@
       "id": "sdlc.VersionMode",
       "kind": "policy",
       "title": "How a version is made",
-      "source": "src/sdlc.ts:49",
+      "source": "src/sdlc.ts:50",
       "fields": {
         "owner": "trame"
       },

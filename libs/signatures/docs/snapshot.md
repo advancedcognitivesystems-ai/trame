@@ -226,7 +226,7 @@ Architecture decision · `KeysCheckedWherePublished` · **held**
 - Consequences: Each place people publish keys at is an add-on of PublishedKeys (GitHub's, SigningKeysOnGitHub, so far); the command keys looks for each key declared where its actor is known, and fails on one that is not published there. A project takes it by KeysCheckedOnAMachine, chooses the places it reads, and has a check of its shipments run it, which proves them.
 - Rejected: Keys read from GitHub at each build, every build would need the network, and the limit of calls without a token; Keys taken from GitHub, none declared, the graph would no longer say whose signature counts: what GitHub answers today would
 - Serves: Keys as their people publish them
-- Applied by: Where keys are published, Signing keys on GitHub, Keys, Keys checked on a machine, The library's keys command
+- Applied by: Where keys are published, Signing keys on GitHub, Keys, Keys checked on a machine
 
 ### The library's commands
 
@@ -272,17 +272,6 @@ Implementation · `SigningKeysOnGitHub`
 - Parameters: { github: published.GitHubSigningKeys, places: std/repository.IdentityPlaces, format: seals.SshSignatureFormat, texts: std/algebra.Texts, values: std/algebra.ValueTypes }
 - Implements: Where keys are published
 - Depends on: GitHub's signing keys, SSH signatures
-
-### The library's keys command
-
-Technical choice · `KeysCheckedHere` · **held**
-
-- Decided by: trame
-- Context: A key copied wrong into the graph counts no signature, and one its person no longer signs with counts old ones still: the graph alone cannot tell.
-- Chooses: Keys
-- Takes: Keys checked on a machine
-- In: Local
-- Serves: Keys as their people publish them
 
 ### Keys checked on a machine
 
@@ -505,6 +494,7 @@ Artefact · `TheLibrary` · **unknown**
 - Owner: trame
 - Path: src
 - A version of the project: true
+- Leaves out the modules: packages, releases, sdlc, taken
 
 ### The next version
 
@@ -718,7 +708,7 @@ Architecture decision · `TakenFromTheLibraries` · **held**
 - Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
 - Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
 - Serves: Versions that hold
-- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser
+- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser, The library's keys command
 
 ### What the libraries offer, taken: CommandsOnAMachine
 
@@ -727,6 +717,17 @@ Technical choice · `CommandsTaken` · **held**
 - Decided by: trame
 - Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
 - In: Local
+
+### The library's keys command
+
+Technical choice · `KeysCheckedHere` · **held**
+
+- Decided by: trame
+- Context: A key copied wrong into the graph counts no signature, and one its person no longer signs with counts old ones still: the graph alone cannot tell.
+- Chooses: Keys
+- Takes: Keys checked on a machine
+- In: Local
+- Serves: Keys as their people publish them
 
 ### What the libraries offer, taken: ThePageInABrowser
 

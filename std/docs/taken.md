@@ -4,13 +4,34 @@
 
 > **Nothing to report**
 
-## Architecture decision
+## Architecture decisions
+
+<a id="JudgedWhereItIsMade"></a>
+
+### The library judges its own build
+
+`JudgedWhereItIsMade` · `src/taken.ts:81` · status: **held**
+
+How the library judges itself is part of how it makes its versions, which a version leaves out: its content imports no library (Trame in public, std 0.51.0).
+
+Context: A library's warnings are often what its projects decide (a port nobody realizes here); how the library judges its own build concerns that build, never a project that imports a version of it.
+
+Consequences: The library chooses judgment's way AsTheLanguageSays where its build evaluates, beside what else makes its versions; a project that imports it judges as it chooses.
+
+| Rejected | Why |
+|---|---|
+| The choice among the scenarios | the scenarios go with each version, and would import the judgment library into std's content |
+| Strict judgment for the library itself | a library's warnings are often what its projects decide |
+
+- Decided by: trame
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Applied by: [Judged as the language says](#LanguageJudgment)
 
 <a id="TakenFromTheLibraries"></a>
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:51` · status: **held** · published
+`TakenFromTheLibraries` · `src/taken.ts:54` · status: **held** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 
@@ -29,7 +50,7 @@ Consequences: The project takes each composition whole in its environments; what
 
 ### commands
 
-`commandsLibrary` · `src/taken.ts:15`
+`commandsLibrary` · `src/taken.ts:18`
 
 A library the project builds on, at the version the language's home uses.
 
@@ -49,7 +70,7 @@ A library the project builds on, at the version the language's home uses.
 
 ### documents
 
-`documentsLibrary` · `src/taken.ts:21`
+`documentsLibrary` · `src/taken.ts:24`
 
 A library the project builds on, at the version the language's home uses.
 
@@ -71,7 +92,7 @@ A library the project builds on, at the version the language's home uses.
 
 ### What the libraries offer, taken: CommandsOnAMachine
 
-`CommandsTaken` · `src/taken.ts:39` · status: **held**
+`CommandsTaken` · `src/taken.ts:42` · status: **held**
 
 Taken whole in Local, written by trame init.
 
@@ -118,11 +139,34 @@ Context: Every project runs the same commands on its own graph: the engine's own
 - In: [Local](#Local)
 - Applies: [Taken from the libraries](#TakenFromTheLibraries)
 
+<a id="LanguageJudgment"></a>
+
+### Judged as the language says
+
+`LanguageJudgment` · `src/taken.ts:67` · status: **held**
+
+Where the library's build evaluates, it raises nothing: each problem as the language judges it.
+
+In [Test](scenarios.md#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [Hardening](../.trame/judgment/docs/hardening.md#Hardening) | [As the language says](../.trame/judgment/docs/hardening.md#AsTheLanguageSays) | a function |
+
+Context: The library raises nothing the language does not: its warnings are points to watch, as in any project that says nothing.
+
+- Decided by: trame
+- Chooses: [As the language says](../.trame/judgment/docs/hardening.md#AsTheLanguageSays)
+- In: [Test](scenarios.md#Test)
+- Follows: [Strategy](patterns.md#Strategy)
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Applies: [The library judges its own build](#JudgedWhereItIsMade)
+
 <a id="PageTaken"></a>
 
 ### What the libraries offer, taken: ThePageInABrowser
 
-`PageTaken` · `src/taken.ts:45` · status: **held**
+`PageTaken` · `src/taken.ts:48` · status: **held**
 
 Taken whole in Browser, written by trame init.
 
@@ -155,7 +199,7 @@ Context: A project assembles the library's page for its own environment of a bro
 
 ### Browser
 
-`Browser` · `src/taken.ts:33`
+`Browser` · `src/taken.ts:36`
 
 Where the project runs what it takes from the libraries, written by trame init.
 
@@ -166,7 +210,7 @@ Where the project runs what it takes from the libraries, written by trame init.
 
 ### Local
 
-`Local` · `src/taken.ts:27`
+`Local` · `src/taken.ts:30`
 
 Where the project runs what it takes from the libraries, written by trame init.
 

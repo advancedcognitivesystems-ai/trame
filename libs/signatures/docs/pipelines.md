@@ -6,7 +6,7 @@
 
 ## The next version
 
-> **The next version does not ship yet: 12 of 13 obligations hold.**
+> **The next version does not ship yet: 10 of 11 obligations hold.**
 
 For the target version.
 
@@ -23,11 +23,9 @@ flowchart TB
   n6["Played on a graph, published in memory<br/><small>Architecture decision</small>"]:::held
   n7["Keys checked where their people publish them<br/><small>Architecture decision</small>"]:::held
   n8["Played on what a project runs<br/><small>Architecture decision</small>"]:::held
-  n9["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-  n10["Evidence sealed as its project chooses<br/><small>Architecture decision</small>"]:::held
-  n11["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
-  n12["The next version<br/><small>Shipment</small>"]:::unknown
-  n12 -->|Ships| n0
+  n9["Evidence sealed as its project chooses<br/><small>Architecture decision</small>"]:::held
+  n10["The next version<br/><small>Shipment</small>"]:::unknown
+  n10 -->|Ships| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
@@ -48,12 +46,10 @@ flowchart TB
 | 7 | prove | [Signatures checked by Node.js](scenarios.md#SignaturesChecked) | — | [Its code verified](sdlc.md#CodeVerified) via [What a seal covers](seals.md#CanonicalRecord) | **held** |  |
 | 8 | prove | [Git's key, as the machine has it](scenarios.md#GitsKeyAsTheMachineHasIt) | — | [Its code verified](sdlc.md#CodeVerified) via [Git's key for signing](seals.md#GitSigningKey) | **held** |  |
 | 9 | prove | [Played on a graph, published in memory](keys.md#KeysPlayedOnAGraph) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Compiled by the engine that plays them](keys.md#KeysCompiledByTheEngine) | **held** |  |
-| 10 | prove | [Keys checked where their people publish them](published.md#KeysCheckedWherePublished) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [The library's keys command](published.md#KeysCheckedHere) | **held** |  |
+| 10 | prove | [Keys checked where their people publish them](published.md#KeysCheckedWherePublished) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Keys checked on a machine](published.md#KeysCheckedOnAMachine) | **held** |  |
 | 11 | prove | [Played on what a project runs](scenarios.md#PlayedAsAProjectRuns) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Every way checked](scenarios.md#EveryWayChecked) | **held** |  |
-| 12 | prove | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | **held** |  |
-| 13 | prove | [Evidence sealed as its project chooses](seals.md#SealedByTheWaysChosen) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Attribution](seals.md#Attribution) | **held** |  |
-| 14 | prove | [Taken from the libraries](taken.md#TakenFromTheLibraries) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | **held** | 10 December 2026 by claude  |
-| 15 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 10 December 2026 by claude `evidence/shipments/NextVersion-2026-12-10-1e00e27f.json` |
+| 12 | prove | [Evidence sealed as its project chooses](seals.md#SealedByTheWaysChosen) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Attribution](seals.md#Attribution) | **held** |  |
+| 13 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 10 December 2026 by claude `evidence/shipments/NextVersion-2026-12-10-1e00e27f.json` |
 
 `trame ship NextVersion --by <name>`
 

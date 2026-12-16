@@ -318,7 +318,7 @@
       "id": "published.GitHubSigningKeys",
       "kind": "standard",
       "title": "GitHub's signing keys",
-      "source": "src/published.ts:53",
+      "source": "src/published.ts:52",
       "fields": {
         "owner": "trame",
         "source": "GitHub REST API: Users, SSH signing keys (List SSH signing keys for a user, GET /users/{username}/ssh_signing_keys)",
@@ -341,22 +341,10 @@
       "diagnostics": []
     },
     {
-      "id": "published.KeysCheckedHere",
-      "kind": "binding",
-      "title": "The library's keys command",
-      "source": "src/published.ts:144",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "context": "A key copied wrong into the graph counts no signature, and one its person no longer signs with counts old ones still: the graph alone cannot tell."
-      },
-      "diagnostics": []
-    },
-    {
       "id": "published.KeysCheckedOnAMachine",
       "kind": "binding",
       "title": "Keys checked on a machine",
-      "source": "src/published.ts:131",
+      "source": "src/published.ts:130",
       "fields": {
         "owner": "trame",
         "context": "A key copied wrong into the graph counts no signature, and one its person no longer signs with counts old ones still: the graph alone cannot tell."
@@ -367,7 +355,7 @@
       "id": "published.KeysCheckedWherePublished",
       "kind": "adr",
       "title": "Keys checked where their people publish them",
-      "source": "src/published.ts:156",
+      "source": "src/published.ts:143",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -384,7 +372,7 @@
       "id": "published.KeysOfTheActors",
       "kind": "entry",
       "title": "Keys",
-      "source": "src/published.ts:117",
+      "source": "src/published.ts:116",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -414,7 +402,7 @@
       "id": "published.KeysWords",
       "kind": "catalog",
       "title": "What the keys command says",
-      "source": "src/published.ts:92",
+      "source": "src/published.ts:91",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -428,7 +416,7 @@
       "id": "published.PublishedKeys",
       "kind": "port",
       "title": "Where keys are published",
-      "source": "src/published.ts:46",
+      "source": "src/published.ts:45",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -446,7 +434,7 @@
       "id": "published.SignatureCommands",
       "kind": "component",
       "title": "The library's commands",
-      "source": "src/published.ts:83",
+      "source": "src/published.ts:82",
       "fields": {
         "owner": "trame",
         "language": "typescript",
@@ -460,7 +448,7 @@
       "id": "published.SigningKeysOnGitHub",
       "kind": "implementation",
       "title": "Signing keys on GitHub",
-      "source": "src/published.ts:71",
+      "source": "src/published.ts:70",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -758,7 +746,7 @@
       "id": "sdlc.CodeVerified",
       "kind": "obligation",
       "title": "Its code verified",
-      "source": "src/sdlc.ts:35",
+      "source": "src/sdlc.ts:36",
       "fields": {
         "owner": "trame",
         "params": {
@@ -775,7 +763,7 @@
       "id": "sdlc.DecisionsApplied",
       "kind": "obligation",
       "title": "Its decisions applied",
-      "source": "src/sdlc.ts:50",
+      "source": "src/sdlc.ts:51",
       "fields": {
         "owner": "trame"
       },
@@ -785,7 +773,7 @@
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
-      "source": "src/sdlc.ts:112",
+      "source": "src/sdlc.ts:113",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -802,7 +790,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "source": "src/sdlc.ts:80",
+      "source": "src/sdlc.ts:81",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -842,7 +830,7 @@
           },
           {
             "node": "published.KeysCheckedWherePublished",
-            "via": "published.KeysCheckedHere",
+            "via": "published.KeysCheckedOnAMachine",
             "obligation": "sdlc.DecisionsApplied"
           },
           {
@@ -851,18 +839,8 @@
             "obligation": "sdlc.DecisionsApplied"
           },
           {
-            "node": "sdlc.MergedByPeopleWhenTheyDecided",
-            "via": "sdlc.OurWayOfMerging",
-            "obligation": "sdlc.DecisionsApplied"
-          },
-          {
             "node": "seals.SealedByTheWaysChosen",
             "via": "seals.Attribution",
-            "obligation": "sdlc.DecisionsApplied"
-          },
-          {
-            "node": "taken.TakenFromTheLibraries",
-            "via": "taken.CommandsTaken",
             "obligation": "sdlc.DecisionsApplied"
           }
         ],
@@ -881,18 +859,10 @@
           "keys.KeysPublishedKept",
           "keys.PlayedOnTheKeyedProject",
           "keys.TheKeyedProject",
-          "packages.commandsLibrary",
-          "packages.ContinuousIntegration",
-          "packages.documentsLibrary",
-          "packages.Judgment",
-          "packages.Language",
-          "packages.People",
-          "packages.StandardLibrary",
           "product.KeysAsPublished",
           "product.SealedAsChosen",
           "product.VersionsThatHold",
           "published.GitHubSigningKeys",
-          "published.KeysCheckedHere",
           "published.KeysCheckedOnAMachine",
           "published.KeysCheckedWherePublished",
           "published.KeysOfTheActors",
@@ -913,18 +883,6 @@
           "scenarios.SealSamples",
           "scenarios.SignaturesChecked",
           "scenarios.Test",
-          "sdlc.CodeVerified",
-          "sdlc.DecisionsApplied",
-          "sdlc.MergedByPeopleWhenTheyDecided",
-          "sdlc.NextVersion",
-          "sdlc.OurWayOfMerging",
-          "sdlc.PackagesSafe",
-          "sdlc.PullRequestsOnGitHub",
-          "sdlc.PullRequestWorkflow",
-          "sdlc.RequirementsServed",
-          "sdlc.RunnersWritten",
-          "sdlc.StatementsPublished",
-          "sdlc.VersionMode",
           "seals.Attribution",
           "seals.AttributionCheck",
           "seals.CanonicalRecord",
@@ -941,11 +899,6 @@
           "seals.SshSignatureCheck",
           "seals.SshSignatureFormat",
           "seals.SshSignatures",
-          "taken.Browser",
-          "taken.CommandsTaken",
-          "taken.Local",
-          "taken.PageTaken",
-          "taken.TakenFromTheLibraries",
           "words.WordsLanguage"
         ]
       },
@@ -957,7 +910,7 @@
       "id": "sdlc.OurWayOfMerging",
       "kind": "binding",
       "title": "Merged once it holds, unless people decided",
-      "source": "src/sdlc.ts:106",
+      "source": "src/sdlc.ts:107",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -968,7 +921,7 @@
       "id": "sdlc.PackagesSafe",
       "kind": "obligation",
       "title": "Its packages safe",
-      "source": "src/sdlc.ts:56",
+      "source": "src/sdlc.ts:57",
       "fields": {
         "owner": "trame"
       },
@@ -978,7 +931,7 @@
       "id": "sdlc.PullRequestsOnGitHub",
       "kind": "decision",
       "title": "How a pull request is checked on GitHub",
-      "source": "src/sdlc.ts:88",
+      "source": "src/sdlc.ts:89",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1009,7 +962,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:129",
+      "source": "src/sdlc.ts:130",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1026,7 +979,7 @@
       "id": "sdlc.RequirementsServed",
       "kind": "obligation",
       "title": "Its requirements held",
-      "source": "src/sdlc.ts:44",
+      "source": "src/sdlc.ts:45",
       "fields": {
         "owner": "trame"
       },
@@ -1036,7 +989,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:143",
+      "source": "src/sdlc.ts:144",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1056,7 +1009,7 @@
       "id": "sdlc.StatementsPublished",
       "kind": "obligation",
       "title": "What it states, published",
-      "source": "src/sdlc.ts:64",
+      "source": "src/sdlc.ts:65",
       "fields": {
         "owner": "trame",
         "params": {
@@ -1091,16 +1044,22 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The library of signatures",
-      "source": "src/sdlc.ts:27",
+      "source": "src/sdlc.ts:28",
       "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
-        "version": true
+        "version": true,
+        "leaves": [
+          "packages",
+          "releases",
+          "sdlc",
+          "taken"
+        ]
       },
       "result": {
         "path": "src",
-        "code": "541e5a95"
+        "code": "97ca7878"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1110,7 +1069,7 @@
       "id": "sdlc.VersionMode",
       "kind": "policy",
       "title": "How a version is made",
-      "source": "src/sdlc.ts:73",
+      "source": "src/sdlc.ts:74",
       "fields": {
         "owner": "trame"
       },
@@ -1495,7 +1454,7 @@
       "id": "taken.Browser",
       "kind": "environment",
       "title": "Browser",
-      "source": "src/taken.ts:20",
+      "source": "src/taken.ts:21",
       "fields": {
         "owner": "trame"
       },
@@ -1505,7 +1464,7 @@
       "id": "taken.CommandsTaken",
       "kind": "binding",
       "title": "What the libraries offer, taken: CommandsOnAMachine",
-      "source": "src/taken.ts:26",
+      "source": "src/taken.ts:27",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1514,10 +1473,22 @@
       "diagnostics": []
     },
     {
+      "id": "taken.KeysCheckedHere",
+      "kind": "binding",
+      "title": "The library's keys command",
+      "source": "src/taken.ts:40",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A key copied wrong into the graph counts no signature, and one its person no longer signs with counts old ones still: the graph alone cannot tell."
+      },
+      "diagnostics": []
+    },
+    {
       "id": "taken.Local",
       "kind": "environment",
       "title": "Local",
-      "source": "src/taken.ts:14",
+      "source": "src/taken.ts:15",
       "fields": {
         "owner": "trame"
       },
@@ -1527,7 +1498,7 @@
       "id": "taken.PageTaken",
       "kind": "binding",
       "title": "What the libraries offer, taken: ThePageInABrowser",
-      "source": "src/taken.ts:32",
+      "source": "src/taken.ts:33",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1539,7 +1510,7 @@
       "id": "taken.TakenFromTheLibraries",
       "kind": "adr",
       "title": "Taken from the libraries",
-      "source": "src/taken.ts:38",
+      "source": "src/taken.ts:51",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1877,26 +1848,6 @@
       "kind": "serves"
     },
     {
-      "from": "published.KeysCheckedHere",
-      "to": "published.KeysOfTheActors",
-      "kind": "chooses"
-    },
-    {
-      "from": "published.KeysCheckedHere",
-      "to": "published.KeysCheckedOnAMachine",
-      "kind": "takes"
-    },
-    {
-      "from": "published.KeysCheckedHere",
-      "to": "taken.Local",
-      "kind": "environments"
-    },
-    {
-      "from": "published.KeysCheckedHere",
-      "to": "product.KeysAsPublished",
-      "kind": "serves"
-    },
-    {
       "from": "published.KeysCheckedOnAMachine",
       "to": "published.KeysOfTheActors",
       "kind": "chooses"
@@ -1934,11 +1885,6 @@
     {
       "from": "published.KeysCheckedWherePublished",
       "to": "published.KeysCheckedOnAMachine",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "published.KeysCheckedWherePublished",
-      "to": "published.KeysCheckedHere",
       "kind": "appliedBy"
     },
     {
@@ -2852,6 +2798,26 @@
       "kind": "environments"
     },
     {
+      "from": "taken.KeysCheckedHere",
+      "to": "published.KeysOfTheActors",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.KeysCheckedHere",
+      "to": "published.KeysCheckedOnAMachine",
+      "kind": "takes"
+    },
+    {
+      "from": "taken.KeysCheckedHere",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.KeysCheckedHere",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
       "from": "taken.PageTaken",
       "to": "documents/language.InTheDecidedLanguage",
       "kind": "chooses"
@@ -2914,6 +2880,11 @@
     {
       "from": "taken.TakenFromTheLibraries",
       "to": "taken.PageTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.KeysCheckedHere",
       "kind": "appliedBy"
     },
     {

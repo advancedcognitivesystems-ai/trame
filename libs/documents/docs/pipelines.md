@@ -6,7 +6,7 @@
 
 ## The next version
 
-> **The next version does not ship yet: 18 of 19 obligations hold.**
+> **The next version does not ship yet: 16 of 17 obligations hold.**
 
 For the target version.
 
@@ -30,10 +30,8 @@ flowchart TB
   n13["A style sheet writes no value<br/><small>Architecture decision</small>"]:::held
   n14["One renderer, its syntax a choice<br/><small>Architecture decision</small>"]:::held
   n15["The scenarios render as a project does<br/><small>Architecture decision</small>"]:::held
-  n16["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-  n17["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
-  n18["The next version<br/><small>Shipment</small>"]:::unknown
-  n18 -->|Ships| n0
+  n16["The next version<br/><small>Shipment</small>"]:::unknown
+  n16 -->|Ships| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
@@ -63,9 +61,7 @@ flowchart TB
 | 16 | prove | [A style sheet writes no value](page.md#StyleThroughVariables) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Rules of a narrow screen](page.md#NarrowScreenRule) | **held** |  |
 | 17 | prove | [One renderer, its syntax a choice](rendering.md#OneRendererManySyntaxes) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Rendering of the files](rendering.md#FileRendering) | **held** |  |
 | 18 | prove | [The scenarios render as a project does](scenarios.md#HowTheScenariosRender) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Figures in Mermaid](scenarios.md#FiguresInMermaid) | **held** | 30 November 2026 by claude  |
-| 19 | prove | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | **held** |  |
-| 20 | prove | [Taken from the libraries](taken.md#TakenFromTheLibraries) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | **held** | 30 November 2026 by claude  |
-| 21 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 10 December 2026 by claude `evidence/shipments/NextVersion-2026-12-10-7c807a43.json` |
+| 19 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 10 December 2026 by claude `evidence/shipments/NextVersion-2026-12-10-7c807a43.json` |
 
 `trame ship NextVersion --by <name>`
 

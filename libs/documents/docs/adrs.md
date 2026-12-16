@@ -161,7 +161,7 @@ Consequences: A change of the renderers shows in the expected documents, line by
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:108` · status: **held** · published
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:109` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 

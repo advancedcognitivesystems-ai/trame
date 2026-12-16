@@ -695,6 +695,7 @@ Artefact · `TheLibrary` · **unknown**
 - Owner: trame
 - Path: src
 - A version of the project: true
+- Leaves out the modules: packages, releases, sdlc, taken
 
 ### The next version
 

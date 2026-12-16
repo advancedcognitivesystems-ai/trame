@@ -10,7 +10,7 @@
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:38` · status: **held** · published
+`TakenFromTheLibraries` · `src/taken.ts:51` · status: **held** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 
@@ -20,7 +20,7 @@ Consequences: The project takes each composition whole in its environments; what
 
 - Decided by: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
-- Applied by: [What the libraries offer, taken: CommandsOnAMachine](#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](#PageTaken)
+- Applied by: [What the libraries offer, taken: CommandsOnAMachine](#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](#PageTaken), [The library's keys command](#KeysCheckedHere)
 - Adopts: [The commands, taken whole](../.trame/commands/docs/compositions.md#CommandsTakenWhole), [The documents' choices, taken whole](../.trame/documents/docs/compositions.md#DocumentsTakenWhole)
 
 ## Technical choices
@@ -29,7 +29,7 @@ Consequences: The project takes each composition whole in its environments; what
 
 ### What the libraries offer, taken: CommandsOnAMachine
 
-`CommandsTaken` · `src/taken.ts:26` · status: **held**
+`CommandsTaken` · `src/taken.ts:27` · status: **held**
 
 Taken whole in Local, written by trame init.
 
@@ -76,11 +76,36 @@ Context: Every project runs the same commands on its own graph: the engine's own
 - In: [Local](#Local)
 - Applies: [Taken from the libraries](#TakenFromTheLibraries)
 
+<a id="KeysCheckedHere"></a>
+
+### The library's keys command
+
+`KeysCheckedHere` · `src/taken.ts:40` · status: **held**
+
+The library offers its command and runs it where its commands run, reading no place: the people it names are declared in libs/team, whose keys the projects that choose GitHub's place check.
+
+In [Local](#Local):
+
+Takes [Keys checked on a machine](published.md#KeysCheckedOnAMachine), and what it chooses:
+
+| Port | Answered by | Which is |
+|---|---|---|
+| the command keys | [Keys](published.md#KeysOfTheActors) | a command of a library |
+
+Context: A key copied wrong into the graph counts no signature, and one its person no longer signs with counts old ones still: the graph alone cannot tell.
+
+- Decided by: trame
+- Chooses: [Keys](published.md#KeysOfTheActors)
+- Takes: [Keys checked on a machine](published.md#KeysCheckedOnAMachine)
+- In: [Local](#Local)
+- Serves: [Keys as their people publish them](product.md#KeysAsPublished)
+- Applies: [Taken from the libraries](#TakenFromTheLibraries)
+
 <a id="PageTaken"></a>
 
 ### What the libraries offer, taken: ThePageInABrowser
 
-`PageTaken` · `src/taken.ts:32` · status: **held**
+`PageTaken` · `src/taken.ts:33` · status: **held**
 
 Taken whole in Browser, written by trame init.
 
@@ -113,7 +138,7 @@ Context: A project assembles the library's page for its own environment of a bro
 
 ### Browser
 
-`Browser` · `src/taken.ts:20`
+`Browser` · `src/taken.ts:21`
 
 Where the project runs what it takes from the libraries, written by trame init.
 
@@ -124,9 +149,9 @@ Where the project runs what it takes from the libraries, written by trame init.
 
 ### Local
 
-`Local` · `src/taken.ts:14`
+`Local` · `src/taken.ts:15`
 
 Where the project runs what it takes from the libraries, written by trame init.
 
 - Owner: trame
-- Technical choices: [The library's keys command](published.md#KeysCheckedHere), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [What the libraries offer, taken: CommandsOnAMachine](#CommandsTaken)
+- Technical choices: [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [What the libraries offer, taken: CommandsOnAMachine](#CommandsTaken), [The library's keys command](#KeysCheckedHere)

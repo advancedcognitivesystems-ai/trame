@@ -17,7 +17,7 @@
 
 ### How a pull request is checked on GitHub
 
-`PullRequestsOnGitHub` · `src/sdlc.ts:83` · published
+`PullRequestsOnGitHub` · `src/sdlc.ts:84` · published
 
 At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22: its job, named data, is a check the repository requires; it keeps GitHub from merging a pull request that changes what people decided (a trame.lock of the repository), which a person then merges (D1).
 
@@ -70,7 +70,7 @@ Decides 26 branches of the code:
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:107` · status: **held** · published
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:108` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 
@@ -93,7 +93,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### Merged once it holds, unless people decided
 
-`OurWayOfMerging` · `src/sdlc.ts:101` · status: **held**
+`OurWayOfMerging` · `src/sdlc.ts:102` · status: **held**
 
 GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows are written (std 0.44.0, ci 0.13.0).
 
@@ -117,7 +117,7 @@ Context:
 
 ### The pull requests' workflow
 
-`PullRequestWorkflow` · `src/sdlc.ts:125` · status: **held**
+`PullRequestWorkflow` · `src/sdlc.ts:126` · status: **held**
 
 The workflow that checks a pull request on GitHub, written from the pipeline of the shipment it runs: it prepares the machine as the plan says, keeps GitHub from merging what people decided, then runs trame ship.
 
@@ -180,11 +180,12 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 16 December 2026, 
 
 ### The library of data
 
-`TheLibrary` · `src/sdlc.ts:25` · status: **unknown**
+`TheLibrary` · `src/sdlc.ts:26` · status: **unknown**
 
-The library as its people write it: what a version freezes, and what projects import at that version.
+The library as its people write it: what a version freezes, and what projects import at that version; how it makes its versions (where its packages come from, its releases, its shipment, the commands it takes) stays here.
 
 - Path: `src`
+- Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
 Built 7 December 2026 by claude, fingerprint `bc228456e80df9e2c026bc14b46a27aa355e376eb0062b41a687c9f704db69ed`.
 
@@ -216,6 +217,7 @@ Shipped by [The next version](#NextVersion) 7 December 2026, fingerprint `bc2284
 
 - Owner: trame
 - A version of the project: true
+- Leaves out the modules: packages, releases, sdlc, taken
 - Shipped by: [The next version](#NextVersion)
 
 ## Shipments
@@ -224,7 +226,7 @@ Shipped by [The next version](#NextVersion) 7 December 2026, fingerprint `bc2284
 
 ### The next version
 
-`NextVersion` · `src/sdlc.ts:75` · status: **unknown**
+`NextVersion` · `src/sdlc.ts:76` · status: **unknown**
 
 A version of the library of data, for the projects that import it: shipped by trame release, which freezes and publishes it once it holds.
 
@@ -236,8 +238,6 @@ A version of the library of data, for the projects that import it: shipped by tr
 | [An entity is described once](principles.md#DescribedOnce) | **held** | [Its decisions applied](#DecisionsApplied), for [A value of the description it is of](documents.md#Conforms) |
 | [The store keeps each caller to their own records](records.md#KeptByTheStore) | **held** | [Its decisions applied](#DecisionsApplied), for [Records in SQL](records.md#RecordsInSql) |
 | [The library's scenarios keep what they write as a product would](scenarios.md#KeptAsAProductWould) | **held** | [Its decisions applied](#DecisionsApplied), for [Documents, in memory](scenarios.md#InMemory) |
-| [What people decided is merged by a person](#MergedByPeopleWhenTheyDecided) | **held** | [Its decisions applied](#DecisionsApplied), for [Merged once it holds, unless people decided](#OurWayOfMerging) |
-| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [Its decisions applied](#DecisionsApplied), for [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 | [Documents kept in the preferences](scenarios.md#DocumentsKept) | **held** | [Its functions verified](#FunctionsVerified), for [A value of the description it is of](documents.md#Conforms) |
 | [Every kind of field](scenarios.md#EveryKindKept) | **held** | [Its functions verified](#FunctionsVerified), for [A value of the description it is of](documents.md#Conforms) |
 | [Records kept in SQL](scenarios.md#RecordsKept) | **held** | [Its functions verified](#FunctionsVerified), for [A value of the description it is of](documents.md#Conforms) |
@@ -258,7 +258,7 @@ Shipped 7 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-
 
 ### The files that run it elsewhere
 
-`RunnersWritten` · `src/sdlc.ts:139` · status: **held**
+`RunnersWritten` · `src/sdlc.ts:140` · status: **held**
 
 The workflow that checks each pull request, written by trame ship from the graph and kept in the repository where GitHub finds it; shipped again when the pipeline it runs changes.
 
@@ -279,7 +279,7 @@ Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/RunnersWrit
 
 ### Its decisions applied
 
-`DecisionsApplied` · `src/sdlc.ts:45`
+`DecisionsApplied` · `src/sdlc.ts:46`
 
 Every architecture decision the library's nodes apply holds: an entity is described once.
 
@@ -292,7 +292,7 @@ Every architecture decision the library's nodes apply holds: an entity is descri
 
 ### Its functions verified
 
-`FunctionsVerified` · `src/sdlc.ts:31`
+`FunctionsVerified` · `src/sdlc.ts:32`
 
 Every function of the library is verified by a scenario: one nothing proves is an error, and keeps the version.
 
@@ -315,7 +315,7 @@ A gap it finds is an error of the graph.
 
 ### Its packages safe
 
-`PackagesSafe` · `src/sdlc.ts:51`
+`PackagesSafe` · `src/sdlc.ts:52`
 
 Every package the library's code uses is installed at its version, without a known vulnerability.
 
@@ -328,7 +328,7 @@ Every package the library's code uses is installed at its version, without a kno
 
 ### Its requirements held
 
-`RequirementsServed` · `src/sdlc.ts:39`
+`RequirementsServed` · `src/sdlc.ts:40`
 
 Every requirement of the goal the library serves holds.
 
@@ -341,7 +341,7 @@ Every requirement of the goal the library serves holds.
 
 ### What it states, published
 
-`StatementsPublished` · `src/sdlc.ts:59`
+`StatementsPublished` · `src/sdlc.ts:60`
 
 What the library states and records is published in trame.lock before a version: its goals and ADRs, the statements of its requirements and decisions, what it cites; its words, the data of its scenarios, the values of its decisions and the bodies of its rules change with each version, held by what verifies them (judgment 0.6.1).
 
@@ -366,7 +366,7 @@ A gap it finds is an error of the graph.
 
 ### How a version is made
 
-`VersionMode` · `src/sdlc.ts:68`
+`VersionMode` · `src/sdlc.ts:69`
 
 Its functions verified (a gap is an error), its requirements held, its decisions applied, its packages safe; and the foundations, as always.
 

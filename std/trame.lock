@@ -387,6 +387,12 @@
       "source": "81dc89b3",
       "url": "4ea6de8b"
     },
+    "taken.JudgedWhereItIsMade": {
+      "statement": "e2310271",
+      "context": "0246f648",
+      "consequences": "497a2475",
+      "rejected": "85097f8d"
+    },
     "taken.TakenFromTheLibraries": {
       "statement": "6056c3db",
       "context": "0eccf6bb",

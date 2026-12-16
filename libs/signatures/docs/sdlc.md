@@ -17,7 +17,7 @@
 
 ### How a pull request is checked on GitHub
 
-`PullRequestsOnGitHub` · `src/sdlc.ts:88` · published
+`PullRequestsOnGitHub` · `src/sdlc.ts:89` · published
 
 At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22: its job, named signatures, checks the library; it keeps GitHub from merging a pull request that changes what people decided (a trame.lock of the repository), which a person then merges (D1).
 
@@ -70,7 +70,7 @@ Decides 26 branches of the code:
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:112` · status: **held** · published
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:113` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 
@@ -93,7 +93,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### Merged once it holds, unless people decided
 
-`OurWayOfMerging` · `src/sdlc.ts:106` · status: **held**
+`OurWayOfMerging` · `src/sdlc.ts:107` · status: **held**
 
 GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows are written (std 0.44.0, ci 0.13.0).
 
@@ -117,7 +117,7 @@ Context:
 
 ### The pull requests' workflow
 
-`PullRequestWorkflow` · `src/sdlc.ts:129` · status: **held**
+`PullRequestWorkflow` · `src/sdlc.ts:130` · status: **held**
 
 The workflow that checks a pull request on GitHub, written from the pipeline of the shipment it runs: it prepares the machine as the plan says, keeps GitHub from merging what people decided, then runs trame ship.
 
@@ -144,11 +144,12 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 16 December 2026, 
 
 ### The library of signatures
 
-`TheLibrary` · `src/sdlc.ts:27` · status: **unknown**
+`TheLibrary` · `src/sdlc.ts:28` · status: **unknown**
 
-The library as its people write it: what a version freezes, and what projects import at that version.
+The library as its people write it: what a version freezes, and what projects import at that version; how it makes its versions (where its packages come from, its releases, its shipment, the commands it takes) stays here.
 
 - Path: `src`
+- Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
 Built 10 December 2026 by claude, fingerprint `371107d10f8e7ce002e7e757423537ccf1e1eefda064873455b4b4b0e1080b0f`.
 
@@ -160,6 +161,7 @@ Shipped by [The next version](#NextVersion) 10 December 2026, fingerprint `37110
 
 - Owner: trame
 - A version of the project: true
+- Leaves out the modules: packages, releases, sdlc, taken
 - Shipped by: [The next version](#NextVersion)
 
 ## Shipments
@@ -168,7 +170,7 @@ Shipped by [The next version](#NextVersion) 10 December 2026, fingerprint `37110
 
 ### The next version
 
-`NextVersion` · `src/sdlc.ts:80` · status: **unknown**
+`NextVersion` · `src/sdlc.ts:81` · status: **unknown**
 
 A version of the library of signatures, for the projects that import it: shipped by trame release, which freezes and publishes it once it holds.
 
@@ -183,11 +185,9 @@ A version of the library of signatures, for the projects that import it: shipped
 | [Signatures checked by Node.js](scenarios.md#SignaturesChecked) | **held** | [Its code verified](#CodeVerified), for [What a seal covers](seals.md#CanonicalRecord) |
 | [Git's key, as the machine has it](scenarios.md#GitsKeyAsTheMachineHasIt) | **held** | [Its code verified](#CodeVerified), for [Git's key for signing](seals.md#GitSigningKey) |
 | [Played on a graph, published in memory](keys.md#KeysPlayedOnAGraph) | **held** | [Its decisions applied](#DecisionsApplied), for [Compiled by the engine that plays them](keys.md#KeysCompiledByTheEngine) |
-| [Keys checked where their people publish them](published.md#KeysCheckedWherePublished) | **held** | [Its decisions applied](#DecisionsApplied), for [The library's keys command](published.md#KeysCheckedHere) |
+| [Keys checked where their people publish them](published.md#KeysCheckedWherePublished) | **held** | [Its decisions applied](#DecisionsApplied), for [Keys checked on a machine](published.md#KeysCheckedOnAMachine) |
 | [Played on what a project runs](scenarios.md#PlayedAsAProjectRuns) | **held** | [Its decisions applied](#DecisionsApplied), for [Every way checked](scenarios.md#EveryWayChecked) |
-| [What people decided is merged by a person](#MergedByPeopleWhenTheyDecided) | **held** | [Its decisions applied](#DecisionsApplied), for [Merged once it holds, unless people decided](#OurWayOfMerging) |
 | [Evidence sealed as its project chooses](seals.md#SealedByTheWaysChosen) | **held** | [Its decisions applied](#DecisionsApplied), for [Attribution](seals.md#Attribution) |
-| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [Its decisions applied](#DecisionsApplied), for [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
 Shipped 10 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-10-1e00e27f.json`.
 
@@ -200,7 +200,7 @@ Shipped 10 December 2026 by claude; its dossier: `evidence/shipments/NextVersion
 
 ### The files that run it elsewhere
 
-`RunnersWritten` · `src/sdlc.ts:143` · status: **held**
+`RunnersWritten` · `src/sdlc.ts:144` · status: **held**
 
 The workflow that checks each pull request, written by trame ship from the graph and kept in the repository where GitHub finds it; shipped again when the pipeline it runs changes.
 
@@ -221,7 +221,7 @@ Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/RunnersWrit
 
 ### Its code verified
 
-`CodeVerified` · `src/sdlc.ts:35`
+`CodeVerified` · `src/sdlc.ts:36`
 
 Every function and every command of the library is verified by a scenario: one nothing proves keeps the version. An implementation that reaches what no scenario of the library can (GitHub's API, since 0.2.0) is proved where a project that chooses it runs it, as std's and libs/access's are; the others its scenarios verify all the same.
 
@@ -244,7 +244,7 @@ A gap it finds is an error of the graph.
 
 ### Its decisions applied
 
-`DecisionsApplied` · `src/sdlc.ts:50`
+`DecisionsApplied` · `src/sdlc.ts:51`
 
 Every architecture decision the library's nodes apply holds.
 
@@ -257,7 +257,7 @@ Every architecture decision the library's nodes apply holds.
 
 ### Its packages safe
 
-`PackagesSafe` · `src/sdlc.ts:56`
+`PackagesSafe` · `src/sdlc.ts:57`
 
 Every package the library's code uses is installed at its version, without a known vulnerability.
 
@@ -270,7 +270,7 @@ Every package the library's code uses is installed at its version, without a kno
 
 ### Its requirements held
 
-`RequirementsServed` · `src/sdlc.ts:44`
+`RequirementsServed` · `src/sdlc.ts:45`
 
 Every requirement of the goals the library's code serves holds, at any depth: the families of obligations and the rules, by their criteria.
 
@@ -283,7 +283,7 @@ Every requirement of the goals the library's code serves holds, at any depth: th
 
 ### What it states, published
 
-`StatementsPublished` · `src/sdlc.ts:64`
+`StatementsPublished` · `src/sdlc.ts:65`
 
 What the library states and records is published in trame.lock before a version: its goals and ADRs, the statements of its requirements and decisions, what it cites; its words, the data of its scenarios, the values of its decisions and the bodies of its rules change with each version, held by what verifies them (judgment 0.6.1).
 
@@ -308,7 +308,7 @@ A gap it finds is an error of the graph.
 
 ### How a version is made
 
-`VersionMode` · `src/sdlc.ts:73`
+`VersionMode` · `src/sdlc.ts:74`
 
 The way the library releases a version: its code verified (a gap is an error), the requirements of its goals held, its decisions applied, its packages safe; and the foundations, as always.
 

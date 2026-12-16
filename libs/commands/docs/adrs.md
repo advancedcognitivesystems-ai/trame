@@ -110,7 +110,7 @@ Consequences: What a build writes is what the engine's build wrote, character fo
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:115` · status: **held** · published
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:116` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 

@@ -6610,7 +6610,7 @@
       "id": "scenarios.ByAPersonPlayed",
       "kind": "binding",
       "title": "Each way of merging where it is played",
-      "source": "src/scenarios.ts:1188",
+      "source": "src/scenarios.ts:1174",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -6621,7 +6621,7 @@
       "id": "scenarios.CallerKeptInMemory",
       "kind": "scenario",
       "title": "Who calls, kept in memory",
-      "source": "src/scenarios.ts:527",
+      "source": "src/scenarios.ts:513",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6644,7 +6644,7 @@
       "id": "scenarios.DeviceInMemory",
       "kind": "scenario",
       "title": "The device, in memory",
-      "source": "src/scenarios.ts:819",
+      "source": "src/scenarios.ts:805",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6686,7 +6686,7 @@
       "id": "scenarios.DrawsKeepTheirPromise",
       "kind": "scenario",
       "title": "Seeded draws keep their promise",
-      "source": "src/scenarios.ts:791",
+      "source": "src/scenarios.ts:777",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6722,7 +6722,7 @@
       "id": "scenarios.EachWayOfMergingPlayed",
       "kind": "adr",
       "title": "Every way of merging is played",
-      "source": "src/scenarios.ts:1235",
+      "source": "src/scenarios.ts:1221",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6738,7 +6738,7 @@
       "id": "scenarios.EnvironmentInMemoryKeeps",
       "kind": "scenario",
       "title": "An environment kept in memory",
-      "source": "src/scenarios.ts:760",
+      "source": "src/scenarios.ts:746",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6780,7 +6780,7 @@
       "id": "scenarios.FormatsOfTheScenarios",
       "kind": "binding",
       "title": "The formats of the scenarios",
-      "source": "src/scenarios.ts:968",
+      "source": "src/scenarios.ts:954",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6792,7 +6792,7 @@
       "id": "scenarios.HistoryOfTheScenarios",
       "kind": "binding",
       "title": "The scenarios' history, on GitHub",
-      "source": "src/scenarios.ts:981",
+      "source": "src/scenarios.ts:967",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6804,7 +6804,7 @@
       "id": "scenarios.HistoryOnGitHubPlayed",
       "kind": "scenario",
       "title": "A project's history on GitHub",
-      "source": "src/scenarios.ts:995",
+      "source": "src/scenarios.ts:981",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6827,7 +6827,7 @@
       "id": "scenarios.HowTheScenariosRun",
       "kind": "adr",
       "title": "How the library's scenarios run",
-      "source": "src/scenarios.ts:1125",
+      "source": "src/scenarios.ts:1111",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6844,7 +6844,7 @@
       "id": "scenarios.InMemory",
       "kind": "binding",
       "title": "In memory",
-      "source": "src/scenarios.ts:55",
+      "source": "src/scenarios.ts:54",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6853,22 +6853,10 @@
       "diagnostics": []
     },
     {
-      "id": "scenarios.LanguageJudgment",
-      "kind": "binding",
-      "title": "Judged as the language says",
-      "source": "src/scenarios.ts:98",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "context": "The library raises nothing the language does not: its warnings are points to watch, as in any project that says nothing."
-      },
-      "diagnostics": []
-    },
-    {
       "id": "scenarios.LanguagesRead",
       "kind": "scenario",
       "title": "The languages read by the engine",
-      "source": "src/scenarios.ts:888",
+      "source": "src/scenarios.ts:874",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6907,7 +6895,7 @@
       "id": "scenarios.LinesReadAnswersWritten",
       "kind": "scenario",
       "title": "A command's line read, its answer written",
-      "source": "src/scenarios.ts:1048",
+      "source": "src/scenarios.ts:1034",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6965,7 +6953,7 @@
       "id": "scenarios.MergedByAPersonPlayed",
       "kind": "scenario",
       "title": "Merged by a person, played",
-      "source": "src/scenarios.ts:1195",
+      "source": "src/scenarios.ts:1181",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6988,7 +6976,7 @@
       "id": "scenarios.MergedOnceItHolds",
       "kind": "scenario",
       "title": "A pull request merged once it holds",
-      "source": "src/scenarios.ts:453",
+      "source": "src/scenarios.ts:439",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7062,7 +7050,7 @@
       "id": "scenarios.MergedUnlessDecidedPlayed",
       "kind": "scenario",
       "title": "Merged unless people decided, played",
-      "source": "src/scenarios.ts:1221",
+      "source": "src/scenarios.ts:1207",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7085,7 +7073,7 @@
       "id": "scenarios.MergedWhenItHoldsPlayed",
       "kind": "scenario",
       "title": "Merged when it holds, played",
-      "source": "src/scenarios.ts:1208",
+      "source": "src/scenarios.ts:1194",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7108,7 +7096,7 @@
       "id": "scenarios.MergingByAPerson",
       "kind": "environment",
       "title": "Merged by a person",
-      "source": "src/scenarios.ts:1175",
+      "source": "src/scenarios.ts:1161",
       "fields": {
         "owner": "trame"
       },
@@ -7118,7 +7106,7 @@
       "id": "scenarios.MergingChecks",
       "kind": "catalog",
       "title": "What the scenarios of merging check",
-      "source": "src/scenarios.ts:1161",
+      "source": "src/scenarios.ts:1147",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -7129,7 +7117,7 @@
       "id": "scenarios.MergingSamples",
       "kind": "decision",
       "title": "Ways of merging, played",
-      "source": "src/scenarios.ts:1142",
+      "source": "src/scenarios.ts:1128",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7178,7 +7166,7 @@
       "id": "scenarios.NoFormatChosen",
       "kind": "scenario",
       "title": "Documents without a format",
-      "source": "src/scenarios.ts:1105",
+      "source": "src/scenarios.ts:1091",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7203,7 +7191,7 @@
       "id": "scenarios.PropagatedInOrder",
       "kind": "scenario",
       "title": "A version carried across the projects",
-      "source": "src/scenarios.ts:666",
+      "source": "src/scenarios.ts:652",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7256,7 +7244,7 @@
       "id": "scenarios.PullRequestOpened",
       "kind": "scenario",
       "title": "A pull request opened",
-      "source": "src/scenarios.ts:393",
+      "source": "src/scenarios.ts:379",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7320,7 +7308,7 @@
       "id": "scenarios.ReadInTheEngine",
       "kind": "binding",
       "title": "Read by the engine that builds",
-      "source": "src/scenarios.ts:85",
+      "source": "src/scenarios.ts:84",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7332,7 +7320,7 @@
       "id": "scenarios.RepositoryInMemoryKeeps",
       "kind": "scenario",
       "title": "A repository kept in memory",
-      "source": "src/scenarios.ts:729",
+      "source": "src/scenarios.ts:715",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7370,7 +7358,7 @@
       "id": "scenarios.RunningInMemory",
       "kind": "scenario",
       "title": "Running, in memory",
-      "source": "src/scenarios.ts:910",
+      "source": "src/scenarios.ts:896",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7425,7 +7413,7 @@
       "id": "scenarios.RunsBroughtBackWhenAttested",
       "kind": "scenario",
       "title": "A run brought back only when GitHub attests it",
-      "source": "src/scenarios.ts:559",
+      "source": "src/scenarios.ts:545",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7475,7 +7463,7 @@
       "id": "scenarios.ScenarioBringingBack",
       "kind": "function",
       "title": "Where the scenarios' runs are brought back from",
-      "source": "src/scenarios.ts:348",
+      "source": "src/scenarios.ts:334",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7490,7 +7478,7 @@
       "id": "scenarios.ScenarioChecks",
       "kind": "catalog",
       "title": "What the library's scenarios check",
-      "source": "src/scenarios.ts:115",
+      "source": "src/scenarios.ts:101",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -7501,7 +7489,7 @@
       "id": "scenarios.ScenarioCommand",
       "kind": "decision",
       "title": "A command's line, in the scenarios",
-      "source": "src/scenarios.ts:1011",
+      "source": "src/scenarios.ts:997",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7608,7 +7596,7 @@
       "id": "scenarios.ScenarioData",
       "kind": "decision",
       "title": "What the library's scenarios are given",
-      "source": "src/scenarios.ts:210",
+      "source": "src/scenarios.ts:196",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7959,7 +7947,7 @@
       "id": "scenarios.ScenarioLanguage",
       "kind": "decision",
       "title": "The language of the library's scenarios",
-      "source": "src/scenarios.ts:110",
+      "source": "src/scenarios.ts:96",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7972,7 +7960,7 @@
       "id": "scenarios.ScenarioPlaceOnGitHub",
       "kind": "function",
       "title": "Where the scenarios' project is on GitHub",
-      "source": "src/scenarios.ts:368",
+      "source": "src/scenarios.ts:354",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7987,7 +7975,7 @@
       "id": "scenarios.ScenarioPropagation",
       "kind": "function",
       "title": "How the scenarios' versions are carried",
-      "source": "src/scenarios.ts:338",
+      "source": "src/scenarios.ts:324",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8002,7 +7990,7 @@
       "id": "scenarios.ScenarioPullRequests",
       "kind": "function",
       "title": "How the scenarios' pull requests are opened",
-      "source": "src/scenarios.ts:328",
+      "source": "src/scenarios.ts:314",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8017,7 +8005,7 @@
       "id": "scenarios.ScenarioSettings",
       "kind": "binding",
       "title": "The scenarios' settings",
-      "source": "src/scenarios.ts:378",
+      "source": "src/scenarios.ts:364",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8029,7 +8017,7 @@
       "id": "scenarios.ScenarioSite",
       "kind": "function",
       "title": "How the scenarios' site is made",
-      "source": "src/scenarios.ts:358",
+      "source": "src/scenarios.ts:344",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8044,7 +8032,7 @@
       "id": "scenarios.SiteMadeFromItsProjects",
       "kind": "scenario",
       "title": "A site made from its projects",
-      "source": "src/scenarios.ts:617",
+      "source": "src/scenarios.ts:603",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8092,7 +8080,7 @@
       "id": "scenarios.Test",
       "kind": "environment",
       "title": "Test",
-      "source": "src/scenarios.ts:49",
+      "source": "src/scenarios.ts:48",
       "fields": {
         "owner": "trame",
         "evaluates": true
@@ -8103,7 +8091,7 @@
       "id": "scenarios.ToolingInMemory",
       "kind": "scenario",
       "title": "The tooling, in memory",
-      "source": "src/scenarios.ts:853",
+      "source": "src/scenarios.ts:839",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8143,7 +8131,7 @@
       "id": "scenarios.WaitingAsAPersonWould",
       "kind": "binding",
       "title": "Waiting on the machine",
-      "source": "src/scenarios.ts:71",
+      "source": "src/scenarios.ts:70",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8155,7 +8143,7 @@
       "id": "scenarios.WhenItHolds",
       "kind": "environment",
       "title": "Merged when it holds",
-      "source": "src/scenarios.ts:1181",
+      "source": "src/scenarios.ts:1167",
       "fields": {
         "owner": "trame"
       },
@@ -8165,7 +8153,7 @@
       "id": "scenarios.WhenItHoldsPlayed",
       "kind": "binding",
       "title": "Merged when it holds, where it is played",
-      "source": "src/scenarios.ts:1190",
+      "source": "src/scenarios.ts:1176",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -8176,7 +8164,7 @@
       "id": "scenarios.WithoutFormats",
       "kind": "environment",
       "title": "Without formats",
-      "source": "src/scenarios.ts:1099",
+      "source": "src/scenarios.ts:1085",
       "fields": {
         "owner": "trame"
       },
@@ -8186,7 +8174,7 @@
       "id": "sdlc.CallersIdentified",
       "kind": "obligation",
       "title": "Its callers identified",
-      "source": "src/sdlc.ts:67",
+      "source": "src/sdlc.ts:68",
       "fields": {
         "owner": "trame",
         "gaps": "error"
@@ -8197,7 +8185,7 @@
       "id": "sdlc.DataReviewed",
       "kind": "obligation",
       "title": "Its data reviewed",
-      "source": "src/sdlc.ts:74",
+      "source": "src/sdlc.ts:75",
       "fields": {
         "owner": "trame",
         "gaps": "error"
@@ -8208,7 +8196,7 @@
       "id": "sdlc.DecisionsApplied",
       "kind": "obligation",
       "title": "Its decisions applied",
-      "source": "src/sdlc.ts:48",
+      "source": "src/sdlc.ts:49",
       "fields": {
         "owner": "trame"
       },
@@ -8218,7 +8206,7 @@
       "id": "sdlc.FunctionsVerified",
       "kind": "obligation",
       "title": "Its functions verified",
-      "source": "src/sdlc.ts:34",
+      "source": "src/sdlc.ts:35",
       "fields": {
         "owner": "trame",
         "params": {
@@ -8234,7 +8222,7 @@
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
-      "source": "src/sdlc.ts:134",
+      "source": "src/sdlc.ts:135",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8251,7 +8239,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "source": "src/sdlc.ts:102",
+      "source": "src/sdlc.ts:103",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -8317,16 +8305,6 @@
           {
             "node": "scenarios.HowTheScenariosRun",
             "via": "scenarios.FormatsOfTheScenarios",
-            "obligation": "sdlc.DecisionsApplied"
-          },
-          {
-            "node": "sdlc.MergedByPeopleWhenTheyDecided",
-            "via": "sdlc.OurWayOfMerging",
-            "obligation": "sdlc.DecisionsApplied"
-          },
-          {
-            "node": "taken.TakenFromTheLibraries",
-            "via": "taken.CommandsTaken",
             "obligation": "sdlc.DecisionsApplied"
           },
           {
@@ -8555,10 +8533,6 @@
           "measures.Time",
           "measures.UnitsOfMeasure",
           "measures.UnitSymbols",
-          "packages.ContinuousIntegration",
-          "packages.Judgment",
-          "packages.Language",
-          "packages.People",
           "patterns.AbstractFactory",
           "patterns.Adapter",
           "patterns.Bridge",
@@ -8665,7 +8639,6 @@
           "scenarios.HistoryOnGitHubPlayed",
           "scenarios.HowTheScenariosRun",
           "scenarios.InMemory",
-          "scenarios.LanguageJudgment",
           "scenarios.LanguagesRead",
           "scenarios.LinesReadAnswersWritten",
           "scenarios.MergedByAPersonPlayed",
@@ -8699,21 +8672,6 @@
           "scenarios.WhenItHolds",
           "scenarios.WhenItHoldsPlayed",
           "scenarios.WithoutFormats",
-          "sdlc.CallersIdentified",
-          "sdlc.DataReviewed",
-          "sdlc.DecisionsApplied",
-          "sdlc.FunctionsVerified",
-          "sdlc.MergedByPeopleWhenTheyDecided",
-          "sdlc.NextVersion",
-          "sdlc.OurWayOfMerging",
-          "sdlc.PackagesSafe",
-          "sdlc.PullRequestsOnGitHub",
-          "sdlc.PullRequestWorkflow",
-          "sdlc.RequirementsServed",
-          "sdlc.RulesHeld",
-          "sdlc.RunnersWritten",
-          "sdlc.StatementsPublished",
-          "sdlc.VersionMode",
           "system.ExitStatus",
           "system.NodeArguments",
           "system.NodeCli",
@@ -8724,13 +8682,6 @@
           "system.NpmCli",
           "system.NpmManifest",
           "system.Posix",
-          "taken.Browser",
-          "taken.commandsLibrary",
-          "taken.CommandsTaken",
-          "taken.documentsLibrary",
-          "taken.Local",
-          "taken.PageTaken",
-          "taken.TakenFromTheLibraries",
           "text.GnuPositions",
           "text.InvisibleCharacters",
           "text.JsonFormatting",
@@ -8818,7 +8769,7 @@
       "id": "sdlc.OurWayOfMerging",
       "kind": "binding",
       "title": "Merged once it holds, unless people decided",
-      "source": "src/sdlc.ts:128",
+      "source": "src/sdlc.ts:129",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -8829,7 +8780,7 @@
       "id": "sdlc.PackagesSafe",
       "kind": "obligation",
       "title": "Its packages safe",
-      "source": "src/sdlc.ts:60",
+      "source": "src/sdlc.ts:61",
       "fields": {
         "owner": "trame"
       },
@@ -8839,7 +8790,7 @@
       "id": "sdlc.PullRequestsOnGitHub",
       "kind": "decision",
       "title": "How a pull request is checked on GitHub",
-      "source": "src/sdlc.ts:110",
+      "source": "src/sdlc.ts:111",
       "fields": {
         "owner": "trame",
         "value": {
@@ -8870,7 +8821,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:152",
+      "source": "src/sdlc.ts:153",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8887,7 +8838,7 @@
       "id": "sdlc.RequirementsServed",
       "kind": "obligation",
       "title": "Its requirements held",
-      "source": "src/sdlc.ts:42",
+      "source": "src/sdlc.ts:43",
       "fields": {
         "owner": "trame"
       },
@@ -8897,7 +8848,7 @@
       "id": "sdlc.RulesHeld",
       "kind": "obligation",
       "title": "Its rules held",
-      "source": "src/sdlc.ts:54",
+      "source": "src/sdlc.ts:55",
       "fields": {
         "owner": "trame"
       },
@@ -8907,7 +8858,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:166",
+      "source": "src/sdlc.ts:167",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8927,7 +8878,7 @@
       "id": "sdlc.StatementsPublished",
       "kind": "obligation",
       "title": "What it states, published",
-      "source": "src/sdlc.ts:82",
+      "source": "src/sdlc.ts:83",
       "fields": {
         "owner": "trame",
         "params": {
@@ -8962,16 +8913,22 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The standard library",
-      "source": "src/sdlc.ts:27",
+      "source": "src/sdlc.ts:28",
       "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
-        "version": true
+        "version": true,
+        "leaves": [
+          "packages",
+          "releases",
+          "sdlc",
+          "taken"
+        ]
       },
       "result": {
         "path": "src",
-        "code": "d10267e6"
+        "code": "6c2600a3"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -8981,7 +8938,7 @@
       "id": "sdlc.VersionMode",
       "kind": "policy",
       "title": "How a version is made",
-      "source": "src/sdlc.ts:92",
+      "source": "src/sdlc.ts:93",
       "fields": {
         "owner": "trame"
       },
@@ -9319,7 +9276,7 @@
       "id": "taken.Browser",
       "kind": "environment",
       "title": "Browser",
-      "source": "src/taken.ts:33",
+      "source": "src/taken.ts:36",
       "fields": {
         "owner": "trame"
       },
@@ -9329,7 +9286,7 @@
       "id": "taken.commandsLibrary",
       "kind": "package",
       "title": "commands",
-      "source": "src/taken.ts:15",
+      "source": "src/taken.ts:18",
       "fields": {
         "owner": "trame",
         "packageName": "commands",
@@ -9343,7 +9300,7 @@
       "id": "taken.CommandsTaken",
       "kind": "binding",
       "title": "What the libraries offer, taken: CommandsOnAMachine",
-      "source": "src/taken.ts:39",
+      "source": "src/taken.ts:42",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -9355,7 +9312,7 @@
       "id": "taken.documentsLibrary",
       "kind": "package",
       "title": "documents",
-      "source": "src/taken.ts:21",
+      "source": "src/taken.ts:24",
       "fields": {
         "owner": "trame",
         "packageName": "documents",
@@ -9366,10 +9323,39 @@
       "diagnostics": []
     },
     {
+      "id": "taken.JudgedWhereItIsMade",
+      "kind": "adr",
+      "title": "The library judges its own build",
+      "source": "src/taken.ts:81",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A library's warnings are often what its projects decide (a port nobody realizes here); how the library judges its own build concerns that build, never a project that imports a version of it.",
+        "consequences": "The library chooses judgment's way AsTheLanguageSays where its build evaluates, beside what else makes its versions; a project that imports it judges as it chooses.",
+        "rejected": {
+          "The choice among the scenarios": "the scenarios go with each version, and would import the judgment library into std's content",
+          "Strict judgment for the library itself": "a library's warnings are often what its projects decide"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.LanguageJudgment",
+      "kind": "binding",
+      "title": "Judged as the language says",
+      "source": "src/taken.ts:67",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The library raises nothing the language does not: its warnings are points to watch, as in any project that says nothing."
+      },
+      "diagnostics": []
+    },
+    {
       "id": "taken.Local",
       "kind": "environment",
       "title": "Local",
-      "source": "src/taken.ts:27",
+      "source": "src/taken.ts:30",
       "fields": {
         "owner": "trame"
       },
@@ -9379,7 +9365,7 @@
       "id": "taken.PageTaken",
       "kind": "binding",
       "title": "What the libraries offer, taken: ThePageInABrowser",
-      "source": "src/taken.ts:45",
+      "source": "src/taken.ts:48",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -9391,7 +9377,7 @@
       "id": "taken.TakenFromTheLibraries",
       "kind": "adr",
       "title": "Taken from the libraries",
-      "source": "src/taken.ts:51",
+      "source": "src/taken.ts:54",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -16060,11 +16046,6 @@
     },
     {
       "from": "scenarios.HowTheScenariosRun",
-      "to": "scenarios.LanguageJudgment",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "scenarios.HowTheScenariosRun",
       "to": "scenarios.ReadInTheEngine",
       "kind": "appliedBy"
     },
@@ -16175,26 +16156,6 @@
     },
     {
       "from": "scenarios.InMemory",
-      "to": "product.RealizedOnce",
-      "kind": "serves"
-    },
-    {
-      "from": "scenarios.LanguageJudgment",
-      "to": "judgment/hardening.AsTheLanguageSays",
-      "kind": "chooses"
-    },
-    {
-      "from": "scenarios.LanguageJudgment",
-      "to": "scenarios.Test",
-      "kind": "environments"
-    },
-    {
-      "from": "scenarios.LanguageJudgment",
-      "to": "patterns.Strategy",
-      "kind": "follows"
-    },
-    {
-      "from": "scenarios.LanguageJudgment",
       "to": "product.RealizedOnce",
       "kind": "serves"
     },
@@ -17525,6 +17486,36 @@
     },
     {
       "from": "taken.documentsLibrary",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.JudgedWhereItIsMade",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.JudgedWhereItIsMade",
+      "to": "taken.LanguageJudgment",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.LanguageJudgment",
+      "to": "judgment/hardening.AsTheLanguageSays",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.LanguageJudgment",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.LanguageJudgment",
+      "to": "patterns.Strategy",
+      "kind": "follows"
+    },
+    {
+      "from": "taken.LanguageJudgment",
       "to": "product.RealizedOnce",
       "kind": "serves"
     },
