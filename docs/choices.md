@@ -1,6 +1,6 @@
 # Technical choices
 
-*What answers each port in each environment on 16 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 30 October 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
 > **50 technical choices for 80 ports, in 4 environments**
 
@@ -102,7 +102,7 @@
 
 ### The browser runs the page
 
-`TheBrowserRunsThePage` · `src/browser.ts:18` · status: **held**
+`TheBrowserRunsThePage` · `src/browser.ts:18` · status: **unknown**
 
 In the browser, the page loads, writes in its window, keeps the person's place, receives the graph and makes it whole again with what every browser has: libs/documents' composition, taken whole (since documents 0.6.0).
 
@@ -494,7 +494,7 @@ Context: The page's program is TypeScript in several modules, the graph's among 
 
 ### tree-sitter reads the bodies
 
-`TreeSitterReads` · `src/platform.ts:551` · status: **held**
+`TreeSitterReads` · `src/platform.ts:551` · status: **unknown**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -574,7 +574,7 @@ Context: The static analysis needs what only types say: the type argument of a d
 
 ### Types checked by TypeScript 7
 
-`TypesCheckedOutsideTheEngine` · `src/platform.ts:599` · status: **held**
+`TypesCheckedOutsideTheEngine` · `src/platform.ts:599` · status: **unknown**
 
 The errors of each project's program, as TypeScript 7 finds them in a process of its own (B3).
 

@@ -1,0 +1,51 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": [
+      "node"
+    ],
+    "paths": {
+      "#access/*": [
+        "../../libs/access/src/*"
+      ],
+      "#ci/*": [
+        "../../ci/releases/0.13.0/src/*"
+      ],
+      "#commands/*": [
+        "../../libs/commands/src/*"
+      ],
+      "#data/*": [
+        "../../libs/data/src/*"
+      ],
+      "#documents/*": [
+        "../../libs/documents/src/*"
+      ],
+      "#judgment/*": [
+        "../../libs/judgment/src/*"
+      ],
+      "#std/*": [
+        "../../std/src/*"
+      ],
+      "#team/*": [
+        "../../libs/team/releases/0.1.0/src/*"
+      ],
+      "#reservations/*": [
+        "./src/*"
+      ],
+      "#trame/kernel": [
+        "../../trame/kernel"
+      ],
+      "#trame/kinds/*": [
+        "../../kinds/*"
+      ]
+    }
+  },
+  "include": [
+    "src"
+  ]
+}
