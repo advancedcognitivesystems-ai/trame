@@ -1,0 +1,33 @@
+{
+  "published": {
+    "angles.Angle": {
+      "statement": "538f05c7",
+      "units": "af4d4b41",
+      "source": "e48c4e59",
+      "url": "45f21637"
+    },
+    "product.GeometryWrittenOnce": {
+      "statement": "0a3d7d0b"
+    },
+    "taken.TakenFromTheLibraries": {
+      "statement": "6056c3db",
+      "context": "0eccf6bb",
+      "consequences": "5f9816a4",
+      "rejected": "6a09e667"
+    },
+    "vectors.Axes": {
+      "statement": "98fb4f7c",
+      "rejected": "c125d6e0"
+    },
+    "vectors.Tolerance": {
+      "statement": "b0f599cf",
+      "rejected": "344ebf27"
+    },
+    "vectors.VectorsAsTriples": {
+      "statement": "5564e0f1",
+      "context": "229ababa",
+      "consequences": "21a0659a",
+      "rejected": "ca06c0fe"
+    }
+  }
+}

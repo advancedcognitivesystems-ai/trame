@@ -44,3 +44,16 @@ export const R0_2_1 = release({
   language: "shared",
   serves: [GeometryWrittenOnce],
 })
+
+/**
+ * Version 0.3.0
+ */
+export const R0_3_0 = release({
+  owner: "trame",
+  version: "0.3.0",
+  date: "2026-12-16",
+  what: "Geometry belongs to the team: its nodes are owned by trame, and it publishes what it states and records",
+  fingerprint: "b72cfa83e346118a",
+  language: "shared",
+  serves: [GeometryWrittenOnce],
+})

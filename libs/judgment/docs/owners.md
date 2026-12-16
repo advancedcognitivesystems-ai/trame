@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 12 December 2026, and what they own.*
+*What each person must decide, settle or watch on 16 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 4 | 90 |
+| trame | 0 | 1 | 4 | 91 |
 
 <a id="trame"></a>
 
@@ -12,6 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| error | `shipment-gap` | An entry point says who may call it ships, and nothing proves it (What it states, published) | [An entry point says who may call it](obligations.md#SaysItsAudience) | trame |  |
 | warning | `rules-look-alike` | Computes the same kind of answer from the same kind of arguments as “A node reaches what it must” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so | [A node never reaches what it must not](rules.md#NeverReaches) | trame |  |
 | warning | `rules-look-alike` | Computes the same kind of answer from the same kind of arguments as “A node never reaches what it must not” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so | [A node reaches what it must](rules.md#Reaches) | trame |  |
 | warning | `shipment-awaits` | To ship: The judgment is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
@@ -48,6 +49,7 @@
 | [Criteria of the rules held](obligations.md#RuledCriteria) | Acceptance criteria | **held** |
 | [The packages a shipment uses are safe](obligations.md#Safe) | Requirement | **held** |
 | [Criteria of the packages safe](obligations.md#SafeCriteria) | Acceptance criteria | **held** |
+| [An entry point says who may call it](obligations.md#SaysItsAudience) | Architecture decision | **held** |
 | [The product a shipment serves holds](obligations.md#Served) | Requirement | **held** |
 | [Criteria of the product served](obligations.md#ServedCriteria) | Acceptance criteria | **held** |
 | [The code a shipment ships is verified](obligations.md#Verified) | Requirement | **held** |

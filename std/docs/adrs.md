@@ -1,12 +1,11 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 12 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 16 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **16 architecture decisions, 15 held by the nodes that apply them**
+> **15 architecture decisions, 14 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
-| [An entry point says who may call it](access.md#SaysItsAudience) | **held** | [Who calls a shipment's programs is identified](../.trame/judgment/docs/obligations.md#Identified) |
 | [Each caller is kept to their own records](access.md#KeptToTheirOwn) | **held** | [The caller kept in memory](access.md#CallerInMemory), [The caller of the request](access.md#CallerOfTheRequest), [Who calls](access.md#TheCaller) |
 | [A library offers commands, a project chooses them](commands.md#CommandsOfALibrary) | **held** | [The library's commands](commands.md#LibraryCommands), [Merge a pull request](commands.md#MergePullRequest), [Open a pull request](commands.md#OpenPullRequest), [Propagate](commands.md#Propagate), [Command](patterns.md#Command) |
 | [The engine is a provider](engine.md#EngineAsAProvider) | **held** | [Evidence kept in memory](engine.md#EvidenceInMemory), [Recorded by the engine](engine.md#EvidenceInTheEngine), [The evidence a scenario keeps](engine.md#EvidenceKept), [Reading a language](engine.md#LanguageReading), [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere), [The project's evidence](engine.md#ProjectEvidence), [The project the engine prepared](engine.md#ProjectInTheEngine), [The project of a scenario](engine.md#ProjectOfTheScenario), [Read by the engine](engine.md#ReadByTheEngine), [The project at hand](engine.md#TheProject) |
@@ -25,33 +24,11 @@
 
 ## Standard library · Access
 
-<a id="SaysItsAudience"></a>
-
-### An entry point says who may call it
-
-`SaysItsAudience` · `src/access.ts:43` · status: **held** · published
-
-Each entry point names its audience, and the graph checks it against what the entry point reaches: records that belong to someone (a person, a tenant) ask an audience that carries that identity.
-
-Context: Who may call an entry point decides whose records it may touch. Left unsaid, an entry point is open to whoever reaches it, and nothing tells a reader or a review that it is.
-
-Consequences: Every entry point names its audience (an error otherwise); an audience nobody calls is for no trigger a person calls; an entry point that reaches records owned by a person or a tenant has an audience that carries one, or that reaches every owner's. A shipment whose policy applies Identified proves that each audience carrying an identity is identified where it runs (C7).
-
-| Rejected | Why |
-|---|---|
-| Anyone by default | whatever is forgotten would be open, the classic hole |
-| A role, as the SDLC's | a role names the people who sign evidence; an audience is a kind of caller, its members known only at run time |
-| A word of a vocabulary | a word cannot say what its callers carry, nor be read against what an entry point reaches |
-
-- Decided by: trame
-- Serves: [Who calls, named once](product.md#CallersNamed)
-- Applied by: [Who calls a shipment's programs is identified](../.trame/judgment/docs/obligations.md#Identified)
-
 <a id="KeptToTheirOwn"></a>
 
 ### Each caller is kept to their own records
 
-`KeptToTheirOwn` · `src/access.ts:118` · status: **held** · published
+`KeptToTheirOwn` · `src/access.ts:127` · status: **held** · published
 
 The body of an entry point whose audience carries an identity runs within its caller's scope, which what keeps records reads: a caller reaches only their own, unless their audience reaches every owner's (C7).
 

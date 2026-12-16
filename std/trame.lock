@@ -1,5 +1,12 @@
 {
   "published": {
+    "access.AudienceDecisionWithItsProof": {
+      "statement": "c23c26ce",
+      "owner": "6ee01ae8",
+      "why": "279c3af9",
+      "from": "6a09e667",
+      "repeals": "48bfe24f"
+    },
     "access.KeptToTheirOwn": {
       "statement": "11399104",
       "context": "ec01169a",

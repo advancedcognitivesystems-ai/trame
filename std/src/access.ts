@@ -6,7 +6,7 @@ import { adr } from "#trame/kinds/adr"
 import { port } from "#trame/kinds/port"
 import { fn } from "#trame/kinds/function"
 import { implementation } from "#trame/kinds/implementation"
-import { Identified } from "#judgment/obligations"
+import { repeal } from "#trame/kinds/repeal"
 import { CallersNamed } from "./product"
 
 // Who may call an entry point (C6). Every entry point names its audience: there is no default, since whatever is
@@ -50,7 +50,16 @@ export const SaysItsAudience = adr({
     "A word of a vocabulary": "a word cannot say what its callers carry, nor be read against what an entry point reaches",
   },
   serves: [CallersNamed],
-  appliedBy: [Identified],
+})
+
+/**
+ * The decision that an entry point says who may call it, with the family that proves it
+ * The family of obligations that proves the decision is judgment's (Identified), which imports std: the decision is
+ * stated there now, beside it, so that std's content imports no library (Trame in public, std 0.49.0).
+ */
+export const AudienceDecisionWithItsProof = repeal(SaysItsAudience, {
+  owner: "trame",
+  why: "The decision is proven by judgment's family Identified, which imports std: stated in judgment beside it, std's content imports no library",
 })
 
 // Who calls, while a request runs (C7, std 0.42.0): the program's admission (libs/access) runs an entry point's body

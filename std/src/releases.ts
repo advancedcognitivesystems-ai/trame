@@ -759,3 +759,16 @@ export const R0_48_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.49.0
+ */
+export const R0_49_0 = release({
+  owner: "trame",
+  version: "0.49.0",
+  date: "2026-12-16",
+  what: "Its content imports no library: the decision that an entry point says who may call it is judgment's now, repealed here",
+  fingerprint: "b3b69ecf9db939f2",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

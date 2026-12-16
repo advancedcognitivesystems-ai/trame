@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 12 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 16 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Judgment · Effects
 
@@ -168,6 +168,16 @@ Vocabulary · `CheckWays`
 - Owner: trame
 - Words: { programs: The checks a program of the SDLC runs: what a machine proves alone, all: Every check of the artefacts, those made by hand and signed by a role too }
 - Serves: Rules applied, not written again
+
+### An entry point says who may call it
+
+Architecture decision · `SaysItsAudience` · **held**
+
+- Decided by: trame
+- Context: Who may call an entry point decides whose records it may touch. Left unsaid, an entry point is open to whoever reaches it, and nothing tells a reader or a review that it is.
+- Consequences: Every entry point names its audience (an error otherwise); an audience nobody calls is for no trigger a person calls; an entry point that reaches records owned by a person or a tenant has an audience that carries one, or that reaches every owner's. A shipment whose policy applies Identified proves that each audience carrying an identity is identified where it runs (C7).
+- Rejected: Anyone by default, whatever is forgotten would be open, the classic hole; A role, as the SDLC's, a role names the people who sign evidence; an audience is a kind of caller, its members known only at run time; A word of a vocabulary, a word cannot say what its callers carry, nor be read against what an entry point reaches
+- Applied by: Who calls a shipment's programs is identified
 
 ### Criteria of the decisions applied
 

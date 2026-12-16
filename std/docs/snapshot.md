@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 12 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 16 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Standard library · Access
 
@@ -14,16 +14,6 @@ Architecture decision · `KeptToTheirOwn` · **held**
 - Rejected: The body checks the owner, a body that forgets shows another's records; The scope as a parameter of every port, each port would carry what only the store reads, and a body could pass another's
 - Serves: Who calls, named once
 - Applied by: Who calls, The caller of the request, The caller kept in memory
-
-### An entry point says who may call it
-
-Architecture decision · `SaysItsAudience` · **held**
-
-- Decided by: trame
-- Context: Who may call an entry point decides whose records it may touch. Left unsaid, an entry point is open to whoever reaches it, and nothing tells a reader or a review that it is.
-- Consequences: Every entry point names its audience (an error otherwise); an audience nobody calls is for no trigger a person calls; an entry point that reaches records owned by a person or a tenant has an audience that carries one, or that reaches every owner's. A shipment whose policy applies Identified proves that each audience carrying an identity is identified where it runs (C7).
-- Rejected: Anyone by default, whatever is forgotten would be open, the classic hole; A role, as the SDLC's, a role names the people who sign evidence; an audience is a kind of caller, its members known only at run time; A word of a vocabulary, a word cannot say what its callers carry, nor be read against what an entry point reaches
-- Serves: Who calls, named once
 
 ### Who calls
 

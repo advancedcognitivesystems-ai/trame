@@ -8,7 +8,7 @@ import { GeometryWrittenOnce } from "./product"
 
 /** How an angle is written in each of its units. */
 export const AngleSymbols = catalog({
-  owner: "ghalaax",
+  owner: "trame",
   language: SymbolsLanguage,
   messages: () => ({
     radian: (n: string) => `${n} rad`,
@@ -23,7 +23,7 @@ export const AngleSymbols = catalog({
  * a turn is 2π radians, a degree a 360th of a turn.
  */
 export const Angle = quantity({
-  owner: "ghalaax",
+  owner: "trame",
   serves: [GeometryWrittenOnce],
   source: "BIPM, The International System of Units (SI Brochure, 9th edition), Table 4 (radian) and Table 8 (degree)",
   url: "https://www.bipm.org/en/publications/si-brochure",

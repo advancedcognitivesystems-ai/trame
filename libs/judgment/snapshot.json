@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-12",
+  "at": "2026-12-16",
   "nodes": [
     {
       "id": "effects.Commands",
@@ -716,6 +716,22 @@
       "fields": {
         "owner": "trame",
         "criteria": "(function)"
+      }
+    },
+    {
+      "id": "obligations.SaysItsAudience",
+      "kind": "adr",
+      "title": "An entry point says who may call it",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Who may call an entry point decides whose records it may touch. Left unsaid, an entry point is open to whoever reaches it, and nothing tells a reader or a review that it is.",
+        "consequences": "Every entry point names its audience (an error otherwise); an audience nobody calls is for no trigger a person calls; an entry point that reaches records owned by a person or a tenant has an audience that carries one, or that reaches every owner's. A shipment whose policy applies Identified proves that each audience carrying an identity is identified where it runs (C7).",
+        "rejected": {
+          "Anyone by default": "whatever is forgotten would be open, the classic hole",
+          "A role, as the SDLC's": "a role names the people who sign evidence; an audience is a kind of caller, its members known only at run time",
+          "A word of a vocabulary": "a word cannot say what its callers carry, nor be read against what an entry point reaches"
+        }
       }
     },
     {
@@ -1630,6 +1646,11 @@
       "from": "obligations.SafeCriteria",
       "to": "obligations.Safe",
       "kind": "accepts"
+    },
+    {
+      "from": "obligations.SaysItsAudience",
+      "to": "obligations.Identified",
+      "kind": "appliedBy"
     },
     {
       "from": "obligations.Served",

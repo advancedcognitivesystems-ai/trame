@@ -16,7 +16,7 @@ export type Vector = readonly [number, number, number]
  * third up, so that the floor is where the third is zero. Right-handed: forward crossed with left is up.
  */
 export const Axes = decision<{ forward: Vector; left: Vector; up: Vector }>({
-  owner: "ghalaax",
+  owner: "trame",
   value: { forward: [1, 0, 0], left: [0, 1, 0], up: [0, 0, 1] },
   rejected: {
     "Up as the second axis, as three.js has it": "a body on the floor would be measured by its depth; a drawing turns the axes at its own edge",
@@ -30,7 +30,7 @@ export const Axes = decision<{ forward: Vector; left: Vector; up: Vector }>({
  * shows, far above what rounding leaves after a computation. A direction shorter than that has none.
  */
 export const Tolerance = decision<{ length: number }>({
-  owner: "ghalaax",
+  owner: "trame",
   value: { length: 1e-6 },
   rejected: {
     "Exact equality": "a point computed two ways differs in its last digits",
@@ -48,7 +48,7 @@ const drawn = (d: Draw): Vector => [d.integer(), d.integer(), d.integer()]
  * A direction shorter than the tolerance has none: its unit is the origin.
  */
 export const Vectors = structure({
-  owner: "ghalaax",
+  owner: "trame",
   serves: [GeometryWrittenOnce],
   constants: { none: { value: 0, meaning: "The coordinate of the origin along each axis: no distance" } },
   deps: { axes: Axes, tolerance: Tolerance, angles: Angle },
@@ -120,7 +120,7 @@ export const Vectors = structure({
  * with its laws, rather than as helpers each product writes again.
  */
 export const VectorsAsTriples = adr({
-  owner: "ghalaax",
+  owner: "trame",
   context: "Poselia's body computed with vectors through helpers written beside its rules, and its angles as numbers of degrees: the next product drawing or moving something would have written them again, and a degree passed where a radian was expected would have been seen by nobody.",
   consequences: "A point, a direction, a key of a pose is a Vector: frozen into a program as it is, compared within the tolerance. A rule receives Vectors as a dependency and calls its operations; an angle is a quantity, written in the unit it is thought in (deg(30), turns(0.25)).",
   rejected: {

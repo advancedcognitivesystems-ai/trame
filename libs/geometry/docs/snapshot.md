@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 12 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 16 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Geometry · Angles
 
@@ -8,13 +8,13 @@
 
 Message catalog · `AngleSymbols`
 
-- Owner: ghalaax
+- Owner: trame
 
 ### Angle
 
 Quantity · `Angle`
 
-- Owner: ghalaax
+- Owner: trame
 - Source: BIPM, The International System of Units (SI Brochure, 9th edition), Table 4 (radian) and Table 8 (degree)
 - Address: https://www.bipm.org/en/publications/si-brochure
 - Units: { radian: 1, degree: 0.02, turn: 6.28 }
@@ -27,7 +27,7 @@ Quantity · `Angle`
 
 Package · `ContinuousIntegration`
 
-- Owner: ghalaax
+- Owner: trame
 - Name: ci
 - Version: 0.14.0
 - How it joins the graph: library
@@ -49,7 +49,7 @@ Package · `Judgment`
 
 Package · `Language`
 
-- Owner: ghalaax
+- Owner: trame
 - Name: trame
 - Version: 170
 - How it joins the graph: language
@@ -60,7 +60,7 @@ Package · `Language`
 
 Package · `People`
 
-- Owner: ghalaax
+- Owner: trame
 - Name: team
 - Version: 0.1.0
 - How it joins the graph: library
@@ -71,7 +71,7 @@ Package · `People`
 
 Package · `StandardLibrary`
 
-- Owner: ghalaax
+- Owner: trame
 - Name: std
 - Version: 0.48.0
 - How it joins the graph: library
@@ -84,7 +84,7 @@ Package · `StandardLibrary`
 
 Goal · `GeometryWrittenOnce`
 
-- Owner: ghalaax
+- Owner: trame
 
 ## Geometry · Releases
 
@@ -130,7 +130,7 @@ Release · `R0_2_1`
 
 Artefact · `TheLibrary` · **unknown**
 
-- Owner: ghalaax
+- Owner: trame
 - Path: src
 - A version of the project: true
 
@@ -138,7 +138,7 @@ Artefact · `TheLibrary` · **unknown**
 
 Shipment · `NextVersion` · **unknown**
 
-- Owner: ghalaax
+- Owner: trame
 - Target: version
 - Ships: The library of geometry
 - Follows the policy: How a version is made
@@ -147,22 +147,30 @@ Shipment · `NextVersion` · **unknown**
 
 Obligation · `DecisionsApplied`
 
-- Owner: ghalaax
+- Owner: trame
 - Serves: Geometry written once
 
 ### Its packages safe
 
 Obligation · `PackagesSafe`
 
-- Owner: ghalaax
+- Owner: trame
+- Serves: Geometry written once
+
+### What it states, published
+
+Obligation · `StatementsPublished`
+
+- Owner: trame
+- A gap weighs: error
 - Serves: Geometry written once
 
 ### How a version is made
 
 Policy · `VersionMode`
 
-- Owner: ghalaax
-- Its obligations: Its decisions applied, Its packages safe
+- Owner: trame
+- Its obligations: Its decisions applied, Its packages safe, What it states, published
 
 ## Geometry · What it takes
 
@@ -170,7 +178,7 @@ Policy · `VersionMode`
 
 Architecture decision · `TakenFromTheLibraries` · **held**
 
-- Decided by: ghalaax
+- Decided by: trame
 - Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
 - Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
 - Serves: Geometry written once
@@ -180,7 +188,7 @@ Architecture decision · `TakenFromTheLibraries` · **held**
 
 Package · `commandsLibrary`
 
-- Owner: ghalaax
+- Owner: trame
 - Name: commands
 - Version: 0.9.0
 - How it joins the graph: library
@@ -191,7 +199,7 @@ Package · `commandsLibrary`
 
 Package · `documentsLibrary`
 
-- Owner: ghalaax
+- Owner: trame
 - Name: documents
 - Version: 0.8.0
 - How it joins the graph: library
@@ -202,7 +210,7 @@ Package · `documentsLibrary`
 
 Technical choice · `CommandsTaken` · **held**
 
-- Decided by: ghalaax
+- Decided by: trame
 - Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
 - In: Local
 
@@ -210,7 +218,7 @@ Technical choice · `CommandsTaken` · **held**
 
 Technical choice · `PageTaken` · **held**
 
-- Decided by: ghalaax
+- Decided by: trame
 - Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
 - In: Browser
 
@@ -218,13 +226,13 @@ Technical choice · `PageTaken` · **held**
 
 Environment · `Browser`
 
-- Owner: ghalaax
+- Owner: trame
 
 ### Local
 
 Environment · `Local`
 
-- Owner: ghalaax
+- Owner: trame
 
 ## Geometry · Vectors
 
@@ -232,7 +240,7 @@ Environment · `Local`
 
 Algebraic structure · `Vectors` · **held**
 
-- Owner: ghalaax
+- Owner: trame
 - Constants: { none: { value: 0, meaning: The coordinate of the origin along each axis: no distance } }
 - Parameters: { axes: vectors.Axes, tolerance: vectors.Tolerance, angles: angles.Angle }
 - Laws: { says: Adding is commutative and associative, the origin adds nothing, the difference undoes it, holds: (rule) }, { says: The dot product is symmetric, distributes over addition, and gives a vector's length squared, holds: (rule) }, { says: The cross product is perpendicular to both its factors, and changes sign when they swap, holds: (rule) }, { says: A unit has a length of one and the direction it came from, or is the origin when there was none, holds: (rule) }, { says: A direction makes no angle with itself, a half turn with its opposite, a quarter turn with what it crosses, holds: (rule) }, { says: The axes are right-handed, and forward turned by a quarter turn on the floor is left, holds: (rule) }, { says: Mixing goes from the first at none of the way to the second at all of it, through their middle, holds: (rule) }
@@ -243,7 +251,7 @@ Algebraic structure · `Vectors` · **held**
 
 Decision · `Axes`
 
-- Decided by: ghalaax
+- Decided by: trame
 - Value: { forward: 1, 0, 0, left: 0, 1, 0, up: 0, 0, 1 }
 - Rejected: Up as the second axis, as three.js has it, a body on the floor would be measured by its depth; a drawing turns the axes at its own edge; Left-handed axes, the cross product would point down, and every rule that turns a direction would change sign
 
@@ -251,7 +259,7 @@ Decision · `Axes`
 
 Decision · `Tolerance`
 
-- Decided by: ghalaax
+- Decided by: trame
 - Value: { length: 0 }
 - Rejected: Exact equality, a point computed two ways differs in its last digits; A millimetre, two hands a millimetre apart would be one, which a figure drawn close up shows
 
@@ -259,7 +267,7 @@ Decision · `Tolerance`
 
 Architecture decision · `VectorsAsTriples` · **held**
 
-- Decided by: ghalaax
+- Decided by: trame
 - Context: Poselia's body computed with vectors through helpers written beside its rules, and its angles as numbers of degrees: the next product drawing or moving something would have written them again, and a degree passed where a radian was expected would have been seen by nobody.
 - Consequences: A point, a direction, a key of a pose is a Vector: frozen into a program as it is, compared within the tolerance. A rule receives Vectors as a dependency and calls its operations; an angle is a quantity, written in the unit it is thought in (deg(30), turns(0.25)).
 - Rejected: A class with methods, a value of the graph must be data, which a program carries frozen and a document shows; three.js's Vector3, the rules of a body would depend on the library that draws it; Angles as numbers of degrees, a computation in radians and a value in degrees would mix without a word

@@ -1,15 +1,15 @@
 # Layers
 
-*The graph in force on 12 December 2026, ordered by distance to the goals.*
+*The graph in force on 16 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
   subgraph access["Standard library · Access"]
     n0["Anyone<br/><small>Audience</small>"]:::neutral
-    n1["The caller kept in memory<br/><small>Function</small>"]:::held
-    n2["The caller of the request<br/><small>Implementation</small>"]:::neutral
-    n3["Each caller is kept to their own records<br/><small>Architecture decision</small>"]:::held
-    n4["An entry point says who may call it<br/><small>Architecture decision</small>"]:::held
+    n1["The decision that an entry point says who may call it, with the family that proves it<br/><small>Repeal</small>"]:::neutral
+    n2["The caller kept in memory<br/><small>Function</small>"]:::held
+    n3["The caller of the request<br/><small>Implementation</small>"]:::neutral
+    n4["Each caller is kept to their own records<br/><small>Architecture decision</small>"]:::held
     n5["Who calls<br/><small>Port</small>"]:::neutral
     n6["The operators<br/><small>Audience</small>"]:::neutral
     n7["The system<br/><small>Audience</small>"]:::neutral
@@ -434,14 +434,13 @@ flowchart TB
     n380["Web Speech API<br/><small>Standard</small>"]:::neutral
   end
   n0 -->|Serves| n102
-  n1 -->|Serves| n102
-  n1 -->|Implements| n5
+  n2 -->|Serves| n102
   n2 -->|Implements| n5
-  n3 -->|Serves| n102
-  n3 -->|Applied by| n5
-  n3 -->|Applied by| n2
-  n3 -->|Applied by| n1
+  n3 -->|Implements| n5
   n4 -->|Serves| n102
+  n4 -->|Applied by| n5
+  n4 -->|Applied by| n3
+  n4 -->|Applied by| n2
   n6 -->|Serves| n102
   n7 -->|Serves| n102
   n8 -->|Serves| n107
@@ -1170,7 +1169,7 @@ flowchart TB
   n227 -->|In| n245
   n227 -->|Follows| n80
   n227 -->|Serves| n106
-  n228 -->|Verifies| n1
+  n228 -->|Verifies| n2
   n228 -->|In| n266
   n228 -->|Depends on| n5
   n228 -->|Depends on| n258
@@ -1245,7 +1244,7 @@ flowchart TB
   n237 -->|Chooses| n213
   n237 -->|Chooses| n209
   n237 -->|Chooses| n36
-  n237 -->|Chooses| n1
+  n237 -->|Chooses| n2
   n237 -->|Chooses| n192
   n237 -->|In| n266
   n237 -->|Follows| n80
@@ -1675,6 +1674,7 @@ flowchart TB
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
   classDef unknown fill:#e9edf0,stroke:#65707c,color:#17202a
   classDef neutral fill:#ffffff,stroke:#5a6672,color:#17202a
+  style n1 stroke-dasharray:4 3
 ```
 
 *Each rank is one edge further from a goal than the rank above it. The nodes connected to no goal are at the very bottom.*

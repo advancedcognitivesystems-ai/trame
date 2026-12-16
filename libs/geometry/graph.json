@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12",
+  "generated": "2026-12-16",
   "nodes": [
     {
       "id": "angles.Angle",
@@ -7,7 +7,7 @@
       "title": "Angle",
       "source": "src/angles.ts:25",
       "fields": {
-        "owner": "ghalaax",
+        "owner": "trame",
         "source": "BIPM, The International System of Units (SI Brochure, 9th edition), Table 4 (radian) and Table 8 (degree)",
         "url": "https://www.bipm.org/en/publications/si-brochure",
         "units": {
@@ -24,7 +24,7 @@
       "title": "How an angle is written in each of its units.",
       "source": "src/angles.ts:10",
       "fields": {
-        "owner": "ghalaax",
+        "owner": "trame",
         "messages": "(function)"
       },
       "diagnostics": []
@@ -35,7 +35,7 @@
       "title": "The library of continuous integration",
       "source": "src/packages.ts:32",
       "fields": {
-        "owner": "ghalaax",
+        "owner": "trame",
         "packageName": "ci",
         "version": "0.14.0",
         "joins": "library",
@@ -63,7 +63,7 @@
       "title": "Trame",
       "source": "src/packages.ts:12",
       "fields": {
-        "owner": "ghalaax",
+        "owner": "trame",
         "packageName": "trame",
         "version": "170",
         "joins": "language",
@@ -77,7 +77,7 @@
       "title": "The people of the repository",
       "source": "src/packages.ts:42",
       "fields": {
-        "owner": "ghalaax",
+        "owner": "trame",
         "packageName": "team",
         "version": "0.1.0",
         "joins": "library",
@@ -91,7 +91,7 @@
       "title": "The standard library",
       "source": "src/packages.ts:22",
       "fields": {
-        "owner": "ghalaax",
+        "owner": "trame",
         "packageName": "std",
         "version": "0.48.0",
         "joins": "library",
@@ -105,7 +105,7 @@
       "title": "Geometry written once",
       "source": "src/product.ts:10",
       "fields": {
-        "owner": "ghalaax"
+        "owner": "trame"
       },
       "diagnostics": []
     },
@@ -158,9 +158,9 @@
       "id": "sdlc.DecisionsApplied",
       "kind": "obligation",
       "title": "Its decisions applied",
-      "source": "src/sdlc.ts:25",
+      "source": "src/sdlc.ts:26",
       "fields": {
-        "owner": "ghalaax"
+        "owner": "trame"
       },
       "diagnostics": []
     },
@@ -168,10 +168,10 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "source": "src/sdlc.ts:44",
+      "source": "src/sdlc.ts:56",
       "status": "unknown",
       "fields": {
-        "owner": "ghalaax",
+        "owner": "trame",
         "target": "version"
       },
       "result": {
@@ -202,6 +202,7 @@
           "sdlc.DecisionsApplied",
           "sdlc.NextVersion",
           "sdlc.PackagesSafe",
+          "sdlc.StatementsPublished",
           "sdlc.VersionMode",
           "taken.Browser",
           "taken.commandsLibrary",
@@ -224,9 +225,44 @@
       "id": "sdlc.PackagesSafe",
       "kind": "obligation",
       "title": "Its packages safe",
-      "source": "src/sdlc.ts:31",
+      "source": "src/sdlc.ts:32",
       "fields": {
-        "owner": "ghalaax"
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.StatementsPublished",
+      "kind": "obligation",
+      "title": "What it states, published",
+      "source": "src/sdlc.ts:40",
+      "fields": {
+        "owner": "trame",
+        "params": {
+          "parts": {
+            "goal": true,
+            "adr": true,
+            "assumption": true,
+            "requirement": [
+              "statement"
+            ],
+            "slo": [
+              "statement"
+            ],
+            "decision": [
+              "statement",
+              "rejected"
+            ],
+            "standard": true,
+            "quantity": true,
+            "actor": true,
+            "role": true,
+            "amendment": true,
+            "repeal": true,
+            "approval": true
+          }
+        },
+        "gaps": "error"
       },
       "diagnostics": []
     },
@@ -234,16 +270,16 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The library of geometry",
-      "source": "src/sdlc.ts:19",
+      "source": "src/sdlc.ts:20",
       "status": "unknown",
       "fields": {
-        "owner": "ghalaax",
+        "owner": "trame",
         "path": "src",
         "version": true
       },
       "result": {
         "path": "src",
-        "code": "fe8d2577"
+        "code": "2c143c6c"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -253,9 +289,9 @@
       "id": "sdlc.VersionMode",
       "kind": "policy",
       "title": "How a version is made",
-      "source": "src/sdlc.ts:37",
+      "source": "src/sdlc.ts:49",
       "fields": {
-        "owner": "ghalaax"
+        "owner": "trame"
       },
       "diagnostics": []
     },
@@ -265,7 +301,7 @@
       "title": "Browser",
       "source": "src/taken.ts:33",
       "fields": {
-        "owner": "ghalaax"
+        "owner": "trame"
       },
       "diagnostics": []
     },
@@ -275,7 +311,7 @@
       "title": "commands",
       "source": "src/taken.ts:15",
       "fields": {
-        "owner": "ghalaax",
+        "owner": "trame",
         "packageName": "commands",
         "version": "0.9.0",
         "joins": "library",
@@ -290,7 +326,7 @@
       "source": "src/taken.ts:39",
       "status": "held",
       "fields": {
-        "owner": "ghalaax",
+        "owner": "trame",
         "context": "Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice."
       },
       "diagnostics": []
@@ -301,7 +337,7 @@
       "title": "documents",
       "source": "src/taken.ts:21",
       "fields": {
-        "owner": "ghalaax",
+        "owner": "trame",
         "packageName": "documents",
         "version": "0.8.0",
         "joins": "library",
@@ -315,7 +351,7 @@
       "title": "Local",
       "source": "src/taken.ts:27",
       "fields": {
-        "owner": "ghalaax"
+        "owner": "trame"
       },
       "diagnostics": []
     },
@@ -326,7 +362,7 @@
       "source": "src/taken.ts:45",
       "status": "held",
       "fields": {
-        "owner": "ghalaax",
+        "owner": "trame",
         "context": "A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has."
       },
       "diagnostics": []
@@ -338,7 +374,7 @@
       "source": "src/taken.ts:51",
       "status": "held",
       "fields": {
-        "owner": "ghalaax",
+        "owner": "trame",
         "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
         "consequences": "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release."
       },
@@ -346,7 +382,7 @@
         "adopted": "ccd26d79"
       },
       "diagnostics": [
-        "warning: Adopts The commands, taken whole and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by ghalaax)"
+        "warning: Adopts The commands, taken whole and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by trame)"
       ]
     },
     {
@@ -355,7 +391,7 @@
       "title": "The axes",
       "source": "src/vectors.ts:18",
       "fields": {
-        "owner": "ghalaax",
+        "owner": "trame",
         "value": {
           "forward": [
             1,
@@ -386,7 +422,7 @@
       "title": "The tolerance",
       "source": "src/vectors.ts:32",
       "fields": {
-        "owner": "ghalaax",
+        "owner": "trame",
         "value": {
           "length": 0.000001
         },
@@ -404,7 +440,7 @@
       "source": "src/vectors.ts:50",
       "status": "held",
       "fields": {
-        "owner": "ghalaax",
+        "owner": "trame",
         "constants": {
           "none": {
             "value": 0,
@@ -490,7 +526,7 @@
       "source": "src/vectors.ts:122",
       "status": "held",
       "fields": {
-        "owner": "ghalaax",
+        "owner": "trame",
         "context": "Poselia's body computed with vectors through helpers written beside its rules, and its angles as numbers of degrees: the next product drawing or moving something would have written them again, and a degree passed where a radian was expected would have been seen by nobody.",
         "consequences": "A point, a direction, a key of a pose is a Vector: frozen into a program as it is, compared within the tolerance. A rule receives Vectors as a dependency and calls its operations; an angle is a quantity, written in the unit it is thought in (deg(30), turns(0.25)).",
         "rejected": {
@@ -589,6 +625,16 @@
       "kind": "serves"
     },
     {
+      "from": "sdlc.StatementsPublished",
+      "to": "judgment/obligations.Published",
+      "kind": "applies"
+    },
+    {
+      "from": "sdlc.StatementsPublished",
+      "to": "product.GeometryWrittenOnce",
+      "kind": "serves"
+    },
+    {
       "from": "sdlc.VersionMode",
       "to": "sdlc.DecisionsApplied",
       "kind": "obligations"
@@ -596,6 +642,11 @@
     {
       "from": "sdlc.VersionMode",
       "to": "sdlc.PackagesSafe",
+      "kind": "obligations"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.StatementsPublished",
       "kind": "obligations"
     },
     {

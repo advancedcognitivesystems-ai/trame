@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 12 December 2026, and what they own.*
+*What each person must decide, settle or watch on 16 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 381 |
+| trame | 0 | 1 | 3 | 381 |
 
 <a id="trame"></a>
 
@@ -12,6 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| error | `shipment-gap` | The decision that an entry point says who may call it, with the family that proves it ships, and nothing proves it (What it states, published) | [The decision that an entry point says who may call it, with the family that proves it](access.md#AudienceDecisionWithItsProof) | trame |  |
 | warning | `shipment-awaits` | To ship: The standard library is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The standard library](sdlc.md#TheLibrary) | trame |  |
 | warning | `port-unrealized` | No realization, in any environment | [Where a package comes from](tooling.md#PackageSources) | trame |  |
@@ -21,10 +22,10 @@
 | Node | Kind | State |
 |---|---|---|
 | [Anyone](access.md#Anyone) | Audience |  |
+| [The decision that an entry point says who may call it, with the family that proves it](access.md#AudienceDecisionWithItsProof) | Repeal | in force |
 | [The caller kept in memory](access.md#CallerInMemory) | Function | **held** |
 | [The caller of the request](access.md#CallerOfTheRequest) | Implementation |  |
 | [Each caller is kept to their own records](access.md#KeptToTheirOwn) | Architecture decision | **held** |
-| [An entry point says who may call it](access.md#SaysItsAudience) | Architecture decision | **held** |
 | [Who calls](access.md#TheCaller) | Port |  |
 | [The operators](access.md#TheOperators) | Audience |  |
 | [The system](access.md#TheSystem) | Audience |  |

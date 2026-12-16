@@ -1,6 +1,6 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 12 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 16 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
 > **2 architecture decisions, 2 held by the nodes that apply them**
 
@@ -15,7 +15,7 @@
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:51` · status: **held**
+`TakenFromTheLibraries` · `src/taken.ts:51` · status: **held** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 
@@ -23,7 +23,7 @@ Context: Every project runs the commands of libs/commands and shows its graph in
 
 Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
 
-- Decided by: ghalaax
+- Decided by: trame
 - Serves: [Geometry written once](product.md#GeometryWrittenOnce)
 - Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
 - Adopts: [The commands, taken whole](../.trame/commands/docs/compositions.md#CommandsTakenWhole), [The documents' choices, taken whole](../.trame/documents/docs/compositions.md#DocumentsTakenWhole)
@@ -34,7 +34,7 @@ Consequences: The project takes each composition whole in its environments; what
 
 ### A vector is three numbers
 
-`VectorsAsTriples` · `src/vectors.ts:122` · status: **held**
+`VectorsAsTriples` · `src/vectors.ts:122` · status: **held** · published
 
 A point or a direction is a triple of numbers, and what is done with it is a structure's operation: written once, with its laws, rather than as helpers each product writes again.
 
@@ -48,6 +48,6 @@ Consequences: A point, a direction, a key of a pose is a Vector: frozen into a p
 | three.js's Vector3 | the rules of a body would depend on the library that draws it |
 | Angles as numbers of degrees | a computation in radians and a value in degrees would mix without a word |
 
-- Decided by: ghalaax
+- Decided by: trame
 - Serves: [Geometry written once](product.md#GeometryWrittenOnce)
 - Applied by: [Vectors](vectors.md#Vectors), [Angle](angles.md#Angle)
