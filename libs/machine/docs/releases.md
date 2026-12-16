@@ -37,3 +37,19 @@ Its versions are judged by the judgment library's families (P4), on std 0.35.0
 
 - Released by: trame
 - Serves: [The machine is asked once](product.md#AskedOnce)
+
+<a id="R0_2_0"></a>
+
+### Version 0.2.0
+
+`R0_2_0` · `src/releases.ts:38`
+
+Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
+
+- Version: `0.2.0`
+- Released on: 16 December 2026
+- Fingerprint: `31d9e11ad94d2437`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [The machine is asked once](product.md#AskedOnce)

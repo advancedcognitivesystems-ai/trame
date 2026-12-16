@@ -875,10 +875,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.14.0
+- Version: 0.15.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../ci/releases/0.14.0
+- Its path: ../ci/releases/0.15.0
 - Serves: Versions that hold
 
 ### The judgment
@@ -887,10 +887,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../libs/judgment/releases/0.7.0
+- Its path: ../libs/judgment/releases/0.8.0
 - Serves: Versions that hold
 
 ### Trame
@@ -911,10 +911,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.1.0
+- Version: 0.2.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../libs/team/releases/0.1.0
+- Its path: ../libs/team/releases/0.2.0
 - Serves: Versions that hold
 
 ## Standard library · Design patterns
@@ -1873,6 +1873,18 @@ Release · `R0_50_0`
 - Released on: 2026-12-16
 - What changes: The sources of each origin are std's extension point OriginSources, beside PackageSources, so that a library offers one; npm is an origin
 - Fingerprint: 9c89db86d4c1736f
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
+### Version 0.51.0
+
+Release · `R0_51_0`
+
+- Released by: trame
+- Version: 0.51.0
+- Released on: 2026-12-16
+- What changes: Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
+- Fingerprint: 7a0f2756fd0cce6c
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
@@ -2883,7 +2895,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The standard library
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -2892,7 +2904,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -3105,9 +3117,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.9.0
+- Version: 0.10.0
 - How it joins the graph: library
-- Its path: ../libs/commands/releases/0.9.0
+- Its path: ../libs/commands/releases/0.10.0
 - Serves: Ports of the platform, realized once
 
 ### documents
@@ -3116,9 +3128,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
-- Its path: ../libs/documents/releases/0.8.0
+- Its path: ../libs/documents/releases/0.9.0
 - Serves: Ports of the platform, realized once
 
 ### What the libraries offer, taken: CommandsOnAMachine

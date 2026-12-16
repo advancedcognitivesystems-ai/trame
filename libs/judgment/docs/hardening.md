@@ -64,23 +64,15 @@ How a project judges the problems the language raises: the severity it gives eac
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](scenarios.md#Strict) | [Every warning an error](#EveryWarning) | [Judged strictly](scenarios.md#StrictJudgment) |
 | [Test](scenarios.md#Test) | [As the language says](#AsTheLanguageSays) | [Judged as the language says](scenarios.md#LanguageJudgment) |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../.trame/std/docs/scenarios.md#Test) | [As the language says](#AsTheLanguageSays) | [Judged as the language says](../.trame/std/docs/scenarios.md#LanguageJudgment) |
+| [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -106,7 +98,7 @@ Nothing raised: each problem as the language judged it. A project chooses it to 
 - Implements: [Hardening](#Hardening)
 - Applies: [A project judges harder than the language, never softer](#HarderNeverSofter)
 - Verified by: [Judged as the language says](scenarios.md#JudgedAsTheLanguage)
-- Chosen by: [Judged as the language says](scenarios.md#LanguageJudgment), [Judged as the language says](../.trame/std/docs/scenarios.md#LanguageJudgment)
+- Chosen by: [Judged as the language says](scenarios.md#LanguageJudgment)
 
 <a id="EveryWarning"></a>
 

@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 135 |
+| trame | 0 | 0 | 1 | 136 |
 
 <a id="trame"></a>
 
@@ -13,8 +13,6 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `port-unrealized` | No realization, in any environment | [A rule that guards a call](admission.md#Guarding) | trame |  |
-| warning | `shipment-awaits` | To ship: The library of access is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of access](sdlc.md#TheLibrary) | trame |  |
 
 ### Owns
 
@@ -82,6 +80,7 @@
 | [Version 0.2.0](releases.md#R0_2_0) | Release |  |
 | [Version 0.3.0](releases.md#R0_3_0) | Release |  |
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
+| [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [What the library's scenarios check](scenarios.md#AccessChecks) | Message catalog |  |
 | [What the scenarios give](scenarios.md#AccessData) | Decision |  |
 | [Accounts identify their people](scenarios.md#AccountsIdentifyTheirPeople) | Scenario | **held** |
@@ -136,7 +135,7 @@
 | [Its decisions applied](sdlc.md#DecisionsApplied) | Obligation |  |
 | [Its functions verified](sdlc.md#FunctionsVerified) | Obligation |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
-| [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
+| [The next version](sdlc.md#NextVersion) | Shipment | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
@@ -144,7 +143,7 @@
 | [Its requirements held](sdlc.md#RequirementsServed) | Obligation |  |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [What it states, published](sdlc.md#StatementsPublished) | Obligation |  |
-| [The library of access](sdlc.md#TheLibrary) | Artefact | **unknown** |
+| [The library of access](sdlc.md#TheLibrary) | Artefact | **held** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Browser](taken.md#Browser) | Environment |  |
 | [commands](taken.md#commandsLibrary) | Package |  |

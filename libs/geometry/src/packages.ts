@@ -20,7 +20,7 @@ export const Language = pkg({
  * from the registry of this machine.
  */
 export const StandardLibrary = pkg({
-  owner: "trame", packageName: "std", version: "0.50.0", joins: "library", from: "registry",
+  owner: "trame", packageName: "std", version: "0.51.0", joins: "library", from: "registry",
   serves: [GeometryWrittenOnce],
 })
 
@@ -30,7 +30,7 @@ export const StandardLibrary = pkg({
  * this machine.
  */
 export const ContinuousIntegration = pkg({
-  owner: "trame", packageName: "ci", version: "0.14.0", joins: "library", from: "registry",
+  owner: "trame", packageName: "ci", version: "0.15.0", joins: "library", from: "registry",
   serves: [GeometryWrittenOnce],
 })
 
@@ -40,7 +40,7 @@ export const ContinuousIntegration = pkg({
  * the registry of this machine.
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.1.0", joins: "library", from: "registry",
+  owner: "trame", packageName: "team", version: "0.2.0", joins: "library", from: "registry",
   serves: [GeometryWrittenOnce],
 })
 
@@ -49,4 +49,4 @@ export const People = pkg({
  * The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment
  * library, which left std at 0.35.0 (P4), at the version the project uses.
  */
-export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.7.0", joins: "library", from: "registry", serves: [GeometryWrittenOnce] })
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.8.0", joins: "library", from: "registry", serves: [GeometryWrittenOnce] })

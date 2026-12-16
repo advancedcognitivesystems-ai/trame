@@ -111,9 +111,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.9.0
+- Version: 0.10.0
 - How it joins the graph: library
-- Its path: ../commands/releases/0.9.0
+- Its path: ../commands/releases/0.10.0
 - Serves: Versions that hold
 
 ### The library of continuous integration
@@ -122,10 +122,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.14.0
+- Version: 0.15.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.14.0
+- Its path: ../../ci/releases/0.15.0
 - Serves: Versions that hold
 
 ### documents
@@ -134,9 +134,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
-- Its path: ../documents/releases/0.8.0
+- Its path: ../documents/releases/0.9.0
 - Serves: Versions that hold
 
 ### The judgment
@@ -145,10 +145,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../judgment/releases/0.7.0
+- Its path: ../judgment/releases/0.8.0
 - Serves: Versions that hold
 
 ### Trame
@@ -168,10 +168,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.1.0
+- Version: 0.2.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../team/releases/0.1.0
+- Its path: ../team/releases/0.2.0
 - Serves: Versions that hold
 
 ### std
@@ -180,9 +180,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.50.0
+- Version: 0.51.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.50.0
+- Its path: ../../std/releases/0.51.0
 - Serves: Versions that hold
 
 ## Signatures · Product
@@ -317,6 +317,18 @@ Release · `R0_2_0`
 - Released on: 2026-12-10
 - What changes: Whether the keys the actors declare are those their people publish: the extension point PublishedKeys, GitHub's signing keys (SigningKeysOnGitHub), the command keys and the composition KeysCheckedOnAMachine; a signature made for another namespace and a record given through an agent played
 - Fingerprint: 5d8d850ac4e2f173
+- Language: shared
+- Serves: Keys as their people publish them, Evidence sealed as its project chooses, Versions that hold
+
+### Version 0.3.0
+
+Release · `R0_3_0`
+
+- Released by: trame
+- Version: 0.3.0
+- Released on: 2026-12-16
+- What changes: Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
+- Fingerprint: 7d8b550878f35f0f
 - Language: shared
 - Serves: Keys as their people publish them, Evidence sealed as its project chooses, Versions that hold
 
@@ -489,7 +501,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The library of signatures
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -498,7 +510,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

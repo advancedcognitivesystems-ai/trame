@@ -64,24 +64,14 @@ A rule-combining algorithm of XACML 3.0: the decisions of an entry point's rules
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [PostgreSQL's statements](../.trame/data/docs/scenarios.md#PostgresStatementsOnly) | none | — |
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/data/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/data/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | [Deny unless permit](#DenyUnlessPermit) | [Deny unless permit, where it is played](scenarios.md#DenyUnlessPermitPlayed) |
 | [First applicable](scenarios.md#FirstOne) | [First applicable](#FirstApplicable) | [First applicable, where it is played](scenarios.md#FirstApplicablePlayed) |
 | [A model read from its JSON](scenarios.md#ModelFromJson) | [Deny overrides](#DenyOverrides) | [Accounts on a database in memory](scenarios.md#AccountsInMemory) |
@@ -94,8 +84,6 @@ A rule-combining algorithm of XACML 3.0: the decisions of an entry point's rules
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 

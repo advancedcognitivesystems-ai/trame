@@ -53,19 +53,11 @@ A server that answers the requests of a browser on a port of the machine.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | [A server of Node.js](#NodeHttpServing) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken) |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [A server in memory](#ServerInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [A server in memory](#ServerInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | [A server of Node.js](#NodeHttpServing) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | [A server of Node.js](#NodeHttpServing) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | [A server of Node.js](#NodeHttpServing) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken) |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [A server in memory](#ServerInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -89,19 +81,11 @@ In a scenario: what a command printed as it went.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [Lines kept](#LinesInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [Lines kept](#LinesInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Lines kept](#LinesInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -123,19 +107,11 @@ A line on the terminal while a command runs, rather than once it ends (a server,
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | [The standard output](#StandardOutput) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken) |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [Lines kept](#LinesInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [Lines kept](#LinesInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | [The standard output](#StandardOutput) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | [The standard output](#StandardOutput) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | [The standard output](#StandardOutput) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken) |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Lines kept](#LinesInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -159,19 +135,11 @@ In a scenario: asks the server started in memory for a path, as a browser would.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [A server in memory](#ServerInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [A server in memory](#ServerInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [A server in memory](#ServerInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -193,19 +161,11 @@ The instant it is: when a compilation starts and ends, the time a person reads.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | [The machine's clock](#MachineClock) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken) |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [A clock stopped](#ClockStopped) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [A clock stopped](#ClockStopped) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | [The machine's clock](#MachineClock) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | [The machine's clock](#MachineClock) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | [The machine's clock](#MachineClock) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken) |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [A clock stopped](#ClockStopped) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -229,19 +189,11 @@ A function called once a time has passed, unless the wait is given up first.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | [The machine's timers](#MachineTimers) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken) |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [The machine's timers](#MachineTimers) | [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [The machine's timers](#MachineTimers) | [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine) |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | [The machine's timers](#MachineTimers) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | [The machine's timers](#MachineTimers) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | [The machine's timers](#MachineTimers) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken) |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [The machine's timers](#MachineTimers) | [Waiting on the machine](scenarios.md#WaitingAsAPersonWould) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -302,8 +254,6 @@ A command starts it as it would a server of Node.js; the scenario asks it for a 
 
 - Data: 5
 
-The scenarios run 5 of the 5 branches they measure each way.
-
 - Owner: trame
 - Parameters: `events` ← [Node.js events](system.md#NodeEvents) · `http` ← [HTTP](web.md#Http) · `texts` ← [Texts](algebra.md#Texts) · `say` ← [What a realization of this module says](#RunningWords)
 - Body: `./code/running/server-in-memory.ts` (typescript)
@@ -346,7 +296,7 @@ The scenarios run 5 of the 5 branches they measure each way.
 - Owner: trame
 - Body: `./code/running/machine-clock.ts` (typescript)
 - Implements: [The clock](#TheClock)
-- Chosen by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Applies: [A command that keeps running asks the machine through ports](#RunningThroughPorts)
 
 <a id="MachineTimers"></a>
@@ -360,7 +310,7 @@ Node.js's: a scenario waits with them too.
 - Owner: trame
 - Body: `./code/running/machine-timers.ts` (typescript)
 - Implements: [Timers](#Waiting)
-- Chosen by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [Waiting on the machine](scenarios.md#WaitingAsAPersonWould), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [Waiting on the machine](scenarios.md#WaitingAsAPersonWould), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Verified by: [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage), [Running, in memory](scenarios.md#RunningInMemory)
 - Applies: [A command that keeps running asks the machine through ports](#RunningThroughPorts)
 
@@ -373,7 +323,7 @@ Node.js's: a scenario waits with them too.
 - Owner: trame
 - Body: `./code/running/node-http.ts` (typescript)
 - Implements: [Serving HTTP](#HttpServing)
-- Chosen by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Applies: [A command that keeps running asks the machine through ports](#RunningThroughPorts)
 
 <a id="StandardOutput"></a>
@@ -387,5 +337,5 @@ Each line printed at once, on the terminal the command runs in.
 - Owner: trame
 - Body: `./code/running/standard-output.ts` (typescript)
 - Implements: [Printing as it goes](#LinesPrinted)
-- Chosen by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Applies: [A command that keeps running asks the machine through ports](#RunningThroughPorts)

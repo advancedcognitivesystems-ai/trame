@@ -22,7 +22,7 @@ export const Language = pkg({
  * written (since g114, a project's own name leads to its own sources).
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.1.0", joins: "library", from: "path", at: "../libs/team/releases/0.1.0",
+  owner: "trame", packageName: "team", version: "0.2.0", joins: "library", from: "path", at: "../libs/team/releases/0.2.0",
   serves: [RunsElsewhere],
 })
 
@@ -31,4 +31,4 @@ export const People = pkg({
  * The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment
  * library, which left std at 0.35.0 (P4), at the version the project uses.
  */
-export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.7.0", joins: "library", from: "path", at: "../libs/judgment/releases/0.7.0", serves: [RunsElsewhere] })
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.8.0", joins: "library", from: "path", at: "../libs/judgment/releases/0.8.0", serves: [RunsElsewhere] })

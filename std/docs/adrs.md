@@ -332,7 +332,7 @@ Consequences: The project takes each composition whole in its environments; what
 
 ### The library judges its own build
 
-`JudgedWhereItIsMade` · `src/taken.ts:81` · status: **held**
+`JudgedWhereItIsMade` · `src/taken.ts:81` · status: **held** · published
 
 How the library judges itself is part of how it makes its versions, which a version leaves out: its content imports no library (Trame in public, std 0.51.0).
 

@@ -29,7 +29,7 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.14.0
+- Version: 0.15.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -40,7 +40,7 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -62,7 +62,7 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.1.0
+- Version: 0.2.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -73,7 +73,7 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.50.0
+- Version: 0.51.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -136,11 +136,23 @@ Release · `R0_3_0`
 - Language: shared
 - Serves: Geometry written once
 
+### Version 0.4.0
+
+Release · `R0_4_0`
+
+- Released by: trame
+- Version: 0.4.0
+- Released on: 2026-12-16
+- What changes: Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
+- Fingerprint: 8cd3e895cdbd722f
+- Language: shared
+- Serves: Geometry written once
+
 ## Geometry · SDLC
 
 ### The library of geometry
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -149,7 +161,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -203,7 +215,7 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.9.0
+- Version: 0.10.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -214,7 +226,7 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once

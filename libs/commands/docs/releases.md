@@ -54,6 +54,22 @@ its own language of words; the decision behind its choices, which adopts std's: 
 - Released by: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 
+<a id="R0_10_0"></a>
+
+### Version 0.10.0
+
+`R0_10_0` · `src/releases.ts:194`
+
+Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
+
+- Version: `0.10.0`
+- Released on: 16 December 2026
+- Fingerprint: `b84467d35eaa5cb6`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Commands every project runs, written once](product.md#WrittenOnce)
+
 <a id="R0_2_0"></a>
 
 ### Version 0.2.0

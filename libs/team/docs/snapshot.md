@@ -10,10 +10,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.14.0
+- Version: 0.15.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.14.0
+- Its path: ../../ci/releases/0.15.0
 - Serves: Who acts is declared once
 
 ### The judgment
@@ -22,10 +22,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../judgment/releases/0.7.0
+- Its path: ../judgment/releases/0.8.0
 - Serves: Who acts is declared once
 
 ### Trame
@@ -103,6 +103,18 @@ Release · `R0_1_0`
 - Language: shared
 - Serves: Who acts is declared once
 
+### Version 0.2.0
+
+Release · `R0_2_0`
+
+- Released by: trame
+- Version: 0.2.0
+- Released on: 2026-12-16
+- What changes: Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
+- Fingerprint: d7a932f939a416a2
+- Language: shared
+- Serves: Who acts is declared once
+
 ## Team · SDLC
 
 ### How a pull request is checked on GitHub
@@ -143,7 +155,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The people of the repository
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -152,7 +164,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -200,9 +212,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.9.0
+- Version: 0.10.0
 - How it joins the graph: library
-- Its path: ../commands/releases/0.9.0
+- Its path: ../commands/releases/0.10.0
 - Serves: Who acts is declared once
 
 ### documents
@@ -211,9 +223,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
-- Its path: ../documents/releases/0.8.0
+- Its path: ../documents/releases/0.9.0
 - Serves: Who acts is declared once
 
 ### std
@@ -222,9 +234,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.50.0
+- Version: 0.51.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.50.0
+- Its path: ../../std/releases/0.51.0
 - Serves: Who acts is declared once
 
 ### What the libraries offer, taken: CommandsOnAMachine

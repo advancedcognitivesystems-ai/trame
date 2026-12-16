@@ -15,14 +15,14 @@
 The writers of the files that run a shipment elsewhere (GitHub Actions), at the version the project uses, by its path in Trame's repository: the workflow that checks each pull request is written from the graph.
 
 - Name: `ci`
-- Version: `0.14.0`
+- Version: `0.15.0`
 - Installed: Not installed in the project: its lockfile lists no ci
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../../ci/releases/0.14.0`
+- Its path: `../../ci/releases/0.15.0`
 
 - Owner: trame
 - Serves: [Callers known](product.md#CallersKnown)
@@ -36,14 +36,14 @@ The writers of the files that run a shipment elsewhere (GitHub Actions), at the 
 The kind entity and the records a product keeps: accounts, sessions and roles are entities, kept each caller to their own records (data 0.7.0).
 
 - Name: `data`
-- Version: `0.8.0`
+- Version: `0.9.0`
 - Installed: Not installed in the project: its lockfile lists no data
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../data/releases/0.8.0`
+- Its path: `../data/releases/0.9.0`
 
 - Owner: trame
 - Serves: [Callers known](product.md#CallersKnown)
@@ -57,14 +57,14 @@ The kind entity and the records a product keeps: accounts, sessions and roles ar
 The families of obligations the project's versions are judged by, its rules and its ways of judging.
 
 - Name: `judgment`
-- Version: `0.7.0`
+- Version: `0.8.0`
 - Installed: Not installed in the project: its lockfile lists no judgment
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../judgment/releases/0.7.0`
+- Its path: `../judgment/releases/0.8.0`
 
 - Owner: trame
 - Serves: [Callers known](product.md#CallersKnown)
@@ -98,14 +98,14 @@ The language the library is written in, at the generation the repository runs, b
 Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
 
 - Name: `team`
-- Version: `0.1.0`
+- Version: `0.2.0`
 - Installed: Not installed in the project: its lockfile lists no team
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../team/releases/0.1.0`
+- Its path: `../team/releases/0.2.0`
 
 - Owner: trame
 - Serves: [Callers known](product.md#CallersKnown)
@@ -119,14 +119,14 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The standard library: the caller of a request and its scope (std 0.42.0's access), HTTP's statuses and headers, the clock, the measures, the patterns.
 
 - Name: `std`
-- Version: `0.50.0`
+- Version: `0.51.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../../std/releases/0.50.0`
+- Its path: `../../std/releases/0.51.0`
 
 - Owner: trame
 - Serves: [Callers known](product.md#CallersKnown)

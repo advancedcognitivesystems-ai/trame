@@ -671,10 +671,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.14.0",
+        "version": "0.15.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.14.0"
+        "at": "../../ci/releases/0.15.0"
       }
     },
     {
@@ -684,10 +684,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "data",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "joins": "library",
         "from": "path",
-        "at": "../data/releases/0.8.0"
+        "at": "../data/releases/0.9.0"
       }
     },
     {
@@ -697,10 +697,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
         "from": "path",
-        "at": "../judgment/releases/0.7.0"
+        "at": "../judgment/releases/0.8.0"
       }
     },
     {
@@ -722,10 +722,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "joins": "library",
         "from": "path",
-        "at": "../team/releases/0.1.0"
+        "at": "../team/releases/0.2.0"
       }
     },
     {
@@ -735,10 +735,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.50.0",
+        "version": "0.51.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.50.0"
+        "at": "../../std/releases/0.51.0"
       }
     },
     {
@@ -1111,6 +1111,19 @@
         "date": "2026-12-12",
         "what": "The cost scrypt hashes with is decided (ScryptCost, OWASP's minimum), and a scenario may decide a lighter one for itself",
         "fingerprint": "64bb5188f2c4705a",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_5_0",
+      "kind": "release",
+      "title": "Version 0.5.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.5.0",
+        "date": "2026-12-16",
+        "what": "Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes",
+        "fingerprint": "d8d6899d7cec6b41",
         "language": "shared"
       }
     },
@@ -2141,7 +2154,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -2259,7 +2272,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The library of access",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -2295,9 +2308,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.9.0",
+        "version": "0.10.0",
         "joins": "library",
-        "at": "../commands/releases/0.9.0"
+        "at": "../commands/releases/0.10.0"
       }
     },
     {
@@ -2317,9 +2330,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "joins": "library",
-        "at": "../documents/releases/0.8.0"
+        "at": "../documents/releases/0.9.0"
       }
     },
     {
@@ -2935,6 +2948,11 @@
     },
     {
       "from": "releases.R0_4_0",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_5_0",
       "to": "product.CallersKnown",
       "kind": "serves"
     },

@@ -213,3 +213,19 @@ The page links to each place its earlier days and versions are read at
 
 - Released by: trame
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce), [A graph shown in a page, for every project](product.md#ShownInAPage)
+
+<a id="R0_9_0"></a>
+
+### Version 0.9.0
+
+`R0_9_0` · `src/releases.ts:181`
+
+Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
+
+- Version: `0.9.0`
+- Released on: 16 December 2026
+- Fingerprint: `f3aa0c2c0f7e2ed7`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Documents rendered once, for every project](product.md#RenderedOnce), [A graph shown in a page, for every project](product.md#ShownInAPage)

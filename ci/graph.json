@@ -1812,10 +1812,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
         "from": "path",
-        "at": "../libs/judgment/releases/0.7.0"
+        "at": "../libs/judgment/releases/0.8.0"
       },
       "diagnostics": []
     },
@@ -1842,10 +1842,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "joins": "library",
         "from": "path",
-        "at": "../libs/team/releases/0.1.0"
+        "at": "../libs/team/releases/0.2.0"
       },
       "diagnostics": []
     },
@@ -1955,6 +1955,21 @@
         "date": "2026-12-12",
         "what": "Writers' examples that take each way: a site at each tag, packages restored, a pull request nobody reviews, three stages; the stage before each found by its place",
         "fingerprint": "0aa9b25a2ce5cb45",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_15_0",
+      "kind": "release",
+      "title": "Version 0.15.0",
+      "source": "src/releases.ts:194",
+      "fields": {
+        "owner": "trame",
+        "version": "0.15.0",
+        "date": "2026-12-16",
+        "what": "Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes",
+        "fingerprint": "5ad0434f8cac7525",
         "language": "shared"
       },
       "diagnostics": []
@@ -2101,7 +2116,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:53",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -2123,9 +2138,7 @@
           "yaml.YamlDocument"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The library of writers is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -2247,7 +2260,7 @@
       "kind": "artifact",
       "title": "The library of writers",
       "source": "src/sdlc.ts:30",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -2263,9 +2276,7 @@
         "path": "src",
         "code": "ef46d0b3"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -2579,9 +2590,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.9.0",
+        "version": "0.10.0",
         "joins": "library",
-        "at": "../libs/commands/releases/0.9.0"
+        "at": "../libs/commands/releases/0.10.0"
       },
       "diagnostics": []
     },
@@ -2605,9 +2616,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "joins": "library",
-        "at": "../libs/documents/releases/0.8.0"
+        "at": "../libs/documents/releases/0.9.0"
       },
       "diagnostics": []
     },
@@ -2641,9 +2652,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.50.0",
+        "version": "0.51.0",
         "joins": "library",
-        "at": "../std/releases/0.50.0"
+        "at": "../std/releases/0.51.0"
       },
       "diagnostics": []
     },
@@ -3149,6 +3160,16 @@
     },
     {
       "from": "releases.R0_14_0",
+      "to": "product.RunsElsewhere",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_15_0",
+      "to": "product.OneWriterPerPlace",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_15_0",
       "to": "product.RunsElsewhere",
       "kind": "serves"
     },

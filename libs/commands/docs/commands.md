@@ -220,7 +220,7 @@ The scenarios run 1 of the 1 branch they measure each way.
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Part of: [The library's commands](#Commands)
 - For: [Anyone](../.trame/std/docs/access.md#Anyone)
-- Chosen by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [The commands on a machine](compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Chosen by: [The commands on a machine](compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Verified by: [A build writes the documents and the graph](scenarios.md#BuildWritesTheDocuments)
 - Used by: [A build writes the documents and the graph](scenarios.md#BuildWritesTheDocuments)
 
@@ -252,7 +252,7 @@ The scenarios run 3 of the 7 branches they measure each way.
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Part of: [The library's commands](#Commands)
 - For: [Anyone](../.trame/std/docs/access.md#Anyone)
-- Chosen by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [The commands on a machine](compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Chosen by: [The commands on a machine](compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Verified by: [What the scenarios run, measured](scenarios.md#CoverageOfTheSmallProject)
 - Used by: [What the scenarios run, measured](scenarios.md#CoverageOfTheSmallProject)
 
@@ -284,7 +284,7 @@ The scenarios run 7 of the 17 branches they measure each way.
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Part of: [The library's commands](#Commands)
 - For: [Anyone](../.trame/std/docs/access.md#Anyone)
-- Chosen by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [The commands on a machine](compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Chosen by: [The commands on a machine](compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Verified by: [trame dev serves the page](scenarios.md#DevServesThePage)
 - Used by: [trame dev serves the page](scenarios.md#DevServesThePage)
 
@@ -319,8 +319,8 @@ The scenarios run 2 of the 2 branches they measure each way.
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Part of: [The library's commands](#Commands)
 - For: [Anyone](../.trame/std/docs/access.md#Anyone)
-- Chosen by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [The commands on a machine](compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Applies: [An exported page carries its day](#ExportedForItsDay)
+- Chosen by: [The commands on a machine](compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Verified by: [A page exported](scenarios.md#PageExported)
 - Used by: [A page exported](scenarios.md#PageExported)
 
@@ -353,7 +353,7 @@ The scenarios run 2 of the 5 branches they measure each way.
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Part of: [The library's commands](#Commands)
 - For: [Anyone](../.trame/std/docs/access.md#Anyone)
-- Chosen by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [The commands on a machine](compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Chosen by: [The commands on a machine](compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Verified by: [A payload of the graph](scenarios.md#PayloadOfTheSmallProject)
 - Used by: [A payload of the graph](scenarios.md#PayloadOfTheSmallProject)
 
@@ -380,7 +380,7 @@ The scenarios run 2 of the 2 branches they measure each way.
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Part of: [The library's commands](#Commands)
 - For: [Anyone](../.trame/std/docs/access.md#Anyone)
-- Chosen by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [The commands on a machine](compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Chosen by: [The commands on a machine](compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Verified by: [After a build, nothing changes](scenarios.md#PlanAfterTheSameBuild), [A plan says what a build would change](scenarios.md#PlanSaysWhatChanges), [Without a build, a plan says so](scenarios.md#PlanWithoutABuild)
 - Used by: [After a build, nothing changes](scenarios.md#PlanAfterTheSameBuild), [A plan says what a build would change](scenarios.md#PlanSaysWhatChanges), [Without a build, a plan says so](scenarios.md#PlanWithoutABuild)
 
@@ -407,7 +407,7 @@ The scenarios run 1 of the 1 branch they measure each way.
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Part of: [The library's commands](#Commands)
 - For: [Anyone](../.trame/std/docs/access.md#Anyone)
-- Chosen by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [The commands on a machine](compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Chosen by: [The commands on a machine](compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Verified by: [A snapshot writes the graph in force](scenarios.md#SnapshotTaken)
 - Used by: [A snapshot writes the graph in force](scenarios.md#SnapshotTaken)
 
@@ -439,7 +439,7 @@ The scenarios run 3 of the 3 branches they measure each way.
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Part of: [The library's commands](#Commands)
 - For: [Anyone](../.trame/std/docs/access.md#Anyone)
-- Chosen by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [The commands on a machine](compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Chosen by: [The commands on a machine](compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Verified by: [A view answers its document](scenarios.md#ViewAnswersItsDocument)
 - Used by: [A view answers its document](scenarios.md#ViewAnswersItsDocument)
 

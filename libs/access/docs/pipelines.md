@@ -6,7 +6,7 @@
 
 ## The next version
 
-> **The next version does not ship yet: 20 of 21 obligations hold.**
+> **The next version ships: every obligation holds.**
 
 For the target version.
 
@@ -14,7 +14,7 @@ Run elsewhere by [The pull requests' workflow](sdlc.md#PullRequestWorkflow), wri
 
 ```mermaid
 flowchart TB
-  n0["The library of access<br/><small>Artefact</small>"]:::unknown
+  n0["The library of access<br/><small>Artefact</small>"]:::held
   n1["The root account is made at a deployment<br/><small>Architecture decision</small>"]:::held
   n2["Who calls carries their attributes<br/><small>Architecture decision</small>"]:::held
   n3["Who calls is checked before the body<br/><small>Architecture decision</small>"]:::held
@@ -34,7 +34,7 @@ flowchart TB
   n17["Permit unless deny, played<br/><small>Scenario</small>"]:::held
   n18["Relations of a model read from its JSON<br/><small>Scenario</small>"]:::held
   n19["Relations follow the model<br/><small>Scenario</small>"]:::held
-  n20["The next version<br/><small>Shipment</small>"]:::unknown
+  n20["The next version<br/><small>Shipment</small>"]:::held
   n20 -->|Ships| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
@@ -47,9 +47,9 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The library of access](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 12 December 2026 by claude  |
+| 1 | produce | [The library of access](sdlc.md#TheLibrary) · `src` | — | — | **held** | 16 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The library of access](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 12 December 2026 by claude  |
+| 3 | prove | [The library of access](sdlc.md#TheLibrary) | — | the shipment | **held** | 16 December 2026 by claude  |
 | 4 | prove | [The root account is made at a deployment](accounts.md#RootMadeAtDeployment) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [The secrets of a deployment](accounts.md#DeploymentSecrets) | **held** |  |
 | 5 | prove | [Who calls carries their attributes](admission.md#AttributesOfTheCaller) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Admitted by identity and roles](admission.md#AdmittedByRoles) | **held** |  |
 | 6 | prove | [Who calls is checked before the body](admission.md#CheckedBeforeTheBody) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Admitted by identity and roles](admission.md#AdmittedByRoles) | **held** |  |
@@ -69,7 +69,7 @@ flowchart TB
 | 20 | prove | [Permit unless deny, played](scenarios.md#CombinedPermitUnlessDeny) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Permit unless deny](combining.md#PermitUnlessDeny) | **held** |  |
 | 21 | prove | [Relations of a model read from its JSON](scenarios.md#ModelWithoutItsParts) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Relations checked here](relations.md#RelationsHere) | **held** |  |
 | 22 | prove | [Relations follow the model](scenarios.md#RelationsFollowTheModel) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Relations checked here](relations.md#RelationsHere) | **held** |  |
-| 23 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 12 December 2026 by claude `evidence/shipments/NextVersion-2026-12-12-8569c489.json` |
+| 23 | record | [The next version](sdlc.md#NextVersion) | — | — | **held** | 16 December 2026 by claude `evidence/shipments/NextVersion-2026-12-16-ee52fc79.json` |
 
 `trame ship NextVersion --by <name>`
 

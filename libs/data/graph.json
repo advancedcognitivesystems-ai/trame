@@ -160,10 +160,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.14.0",
+        "version": "0.15.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.14.0"
+        "at": "../../ci/releases/0.15.0"
       },
       "diagnostics": []
     },
@@ -175,10 +175,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
         "from": "path",
-        "at": "../judgment/releases/0.7.0"
+        "at": "../judgment/releases/0.8.0"
       },
       "diagnostics": []
     },
@@ -204,10 +204,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "joins": "library",
         "from": "path",
-        "at": "../team/releases/0.1.0"
+        "at": "../team/releases/0.2.0"
       },
       "diagnostics": []
     },
@@ -219,9 +219,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.50.0",
+        "version": "0.51.0",
         "joins": "library",
-        "at": "../../std/releases/0.50.0"
+        "at": "../../std/releases/0.51.0"
       },
       "diagnostics": []
     },
@@ -664,6 +664,21 @@
         "date": "2026-12-07",
         "what": "Records read by their fields (where) and removed (remove), each kept to the caller's own",
         "fingerprint": "4fa0acfdc1a2951c",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_9_0",
+      "kind": "release",
+      "title": "Version 0.9.0",
+      "source": "src/releases.ts:142",
+      "fields": {
+        "owner": "trame",
+        "version": "0.9.0",
+        "date": "2026-12-16",
+        "what": "Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes",
+        "fingerprint": "ced2447ae61991bc",
         "language": "shared"
       },
       "diagnostics": []
@@ -1335,7 +1350,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:76",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1471,9 +1486,7 @@
           "words.DataKindWords"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The library of data is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -1614,7 +1627,7 @@
       "kind": "artifact",
       "title": "The library of data",
       "source": "src/sdlc.ts:26",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1630,9 +1643,7 @@
         "path": "src",
         "code": "f341f2ee"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -2897,9 +2908,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.9.0",
+        "version": "0.10.0",
         "joins": "library",
-        "at": "../commands/releases/0.9.0"
+        "at": "../commands/releases/0.10.0"
       },
       "diagnostics": []
     },
@@ -2923,9 +2934,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "joins": "library",
-        "at": "../documents/releases/0.8.0"
+        "at": "../documents/releases/0.9.0"
       },
       "diagnostics": []
     },
@@ -3480,6 +3491,11 @@
     },
     {
       "from": "releases.R0_8_0",
+      "to": "product.DataDescribedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_9_0",
       "to": "product.DataDescribedOnce",
       "kind": "serves"
     },

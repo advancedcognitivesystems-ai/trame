@@ -87,10 +87,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.14.0
+- Version: 0.15.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.14.0
+- Its path: ../../ci/releases/0.15.0
 - Serves: Data described once
 
 ### The judgment
@@ -99,10 +99,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../judgment/releases/0.7.0
+- Its path: ../judgment/releases/0.8.0
 - Serves: Data described once
 
 ### Trame
@@ -122,10 +122,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.1.0
+- Version: 0.2.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../team/releases/0.1.0
+- Its path: ../team/releases/0.2.0
 - Serves: Data described once
 
 ### std
@@ -134,9 +134,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.50.0
+- Version: 0.51.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.50.0
+- Its path: ../../std/releases/0.51.0
 - Serves: Data described once
 
 ## Data · Principles
@@ -392,6 +392,18 @@ Release · `R0_8_0`
 - Language: shared
 - Serves: Data described once
 
+### Version 0.9.0
+
+Release · `R0_9_0`
+
+- Released by: trame
+- Version: 0.9.0
+- Released on: 2026-12-16
+- What changes: Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
+- Fingerprint: ced2447ae61991bc
+- Language: shared
+- Serves: Data described once
+
 ## Data · Scenarios
 
 ### What the library's scenarios are given
@@ -587,7 +599,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The library of data
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -596,7 +608,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -963,9 +975,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.9.0
+- Version: 0.10.0
 - How it joins the graph: library
-- Its path: ../commands/releases/0.9.0
+- Its path: ../commands/releases/0.10.0
 - Serves: Data described once
 
 ### documents
@@ -974,9 +986,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
-- Its path: ../documents/releases/0.8.0
+- Its path: ../documents/releases/0.9.0
 - Serves: Data described once
 
 ### What the libraries offer, taken: CommandsOnAMachine

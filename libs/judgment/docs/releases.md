@@ -149,3 +149,19 @@ The decision that an entry point says who may call it, stated beside the family 
 
 - Released by: trame
 - Serves: [What code may do, said once](product.md#EffectsSaidOnce), [Evidence holds what it says](product.md#EvidenceHolds), [Each project judges as hard as it wants](product.md#JudgedAsAProjectWants), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
+<a id="R0_8_0"></a>
+
+### Version 0.8.0
+
+`R0_8_0` · `src/releases.ts:129`
+
+Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
+
+- Version: `0.8.0`
+- Released on: 16 December 2026
+- Fingerprint: `30251039d57d2b9a`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [What code may do, said once](product.md#EffectsSaidOnce), [Evidence holds what it says](product.md#EvidenceHolds), [Each project judges as hard as it wants](product.md#JudgedAsAProjectWants), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)

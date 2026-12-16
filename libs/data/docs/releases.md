@@ -165,3 +165,19 @@ Records read by their fields (where) and removed (remove), each kept to the call
 
 - Released by: trame
 - Serves: [Data described once](product.md#DataDescribedOnce)
+
+<a id="R0_9_0"></a>
+
+### Version 0.9.0
+
+`R0_9_0` · `src/releases.ts:142`
+
+Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
+
+- Version: `0.9.0`
+- Released on: 16 December 2026
+- Fingerprint: `ced2447ae61991bc`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Data described once](product.md#DataDescribedOnce)

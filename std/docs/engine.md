@@ -63,19 +63,11 @@ What a scenario sets of the project's evidence kept in memory, and reads of it.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Evidence kept in memory](#EvidenceInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -98,19 +90,11 @@ The reader of the languages bodies are written in (tree-sitter): it loads a lang
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | [Read by the engine](#ReadByTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken) |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [Read by the engine](#ReadByTheEngine) | [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [Read by the engine](#ReadByTheEngine) | [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine) |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | [Read by the engine](#ReadByTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | [Read by the engine](#ReadByTheEngine) | [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead) |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | [Read by the engine](#ReadByTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | [Read by the engine](#ReadByTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken) |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Read by the engine](#ReadByTheEngine) | [Read by the engine that builds](scenarios.md#ReadInTheEngine) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -139,19 +123,11 @@ What the engine records of the project a command runs for: so far, what a run el
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Evidence kept in memory](#EvidenceInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -175,19 +151,11 @@ Which project a scenario compiles, and at which day: a project of the library's 
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [Which project the scenarios compile](../.trame/commands/docs/scenarios.md#TheSmallProject) | [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [Which project the scenarios compile](../.trame/commands/docs/scenarios.md#TheSmallProject) | [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject) |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | none | — |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -210,19 +178,11 @@ The project a command runs for, compiled at the day its command line says: what 
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | [The project the engine prepared](#ProjectInTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken) |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [The small project, served](../.trame/commands/docs/scenarios.md#TheSmallProjectServed) | [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [A project compiled by the engine that plays the scenario](#ProjectCompiledHere) | [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine) |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | [The project the engine prepared](#ProjectInTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | [The project the engine prepared](#ProjectInTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | [The project the engine prepared](#ProjectInTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken) |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | none | — |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -317,8 +277,6 @@ In a scenario, the project at hand is the one the scenario names (a project of t
 
 - Own workings: 2
 
-The scenarios run 0 of the 2 branches they measure each way.
-
 - Owner: trame
 - Parameters: `chosen` ← [The project of a scenario](#ProjectOfTheScenario) · `say` ← [What the engine's adapters say](#EngineWords)
 - Body: `./code/engine/project-compiled-here.ts` (typescript)
@@ -343,7 +301,7 @@ On a machine, a command runs in the engine (std's CommandsInTheEngine): the proj
 - Parameters: `say` ← [What the engine's adapters say](#EngineWords)
 - Body: `./code/engine/project-in-the-engine.ts` (typescript)
 - Implements: [The project at hand](#TheProject)
-- Chosen by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Applies: [The engine is a provider](#EngineAsAProvider)
 
 <a id="ReadByTheEngine"></a>
@@ -358,12 +316,10 @@ A language is read by the engine that compiles the project, with its reader, thr
 
 - Own workings: 1
 
-The scenarios run 0 of the 1 branch they measure each way.
-
 - Owner: trame
 - Parameters: `say` ← [What the engine's adapters say](#EngineWords)
 - Body: `./code/engine/read-by-the-engine.ts` (typescript)
 - Implements: [Reading a language](#LanguageReading)
-- Chosen by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [Read by the engine that builds](scenarios.md#ReadInTheEngine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [Read by the engine that builds](scenarios.md#ReadInTheEngine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Verified by: [A page exported](../.trame/commands/docs/scenarios.md#PageExported), [The languages read by the engine](scenarios.md#LanguagesRead)
 - Applies: [The engine is a provider](#EngineAsAProvider)

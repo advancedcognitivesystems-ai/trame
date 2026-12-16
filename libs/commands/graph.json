@@ -512,10 +512,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.14.0",
+        "version": "0.15.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.14.0"
+        "at": "../../ci/releases/0.15.0"
       },
       "diagnostics": []
     },
@@ -527,10 +527,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "joins": "library",
         "from": "path",
-        "at": "../documents/releases/0.8.0"
+        "at": "../documents/releases/0.9.0"
       },
       "diagnostics": []
     },
@@ -542,10 +542,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
         "from": "path",
-        "at": "../judgment/releases/0.7.0"
+        "at": "../judgment/releases/0.8.0"
       },
       "diagnostics": []
     },
@@ -571,10 +571,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "joins": "library",
         "from": "path",
-        "at": "../team/releases/0.1.0"
+        "at": "../team/releases/0.2.0"
       },
       "diagnostics": []
     },
@@ -586,9 +586,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.50.0",
+        "version": "0.51.0",
         "joins": "library",
-        "at": "../../std/releases/0.50.0"
+        "at": "../../std/releases/0.51.0"
       },
       "diagnostics": []
     },
@@ -643,6 +643,21 @@
         "date": "2026-11-27",
         "what": "its own language of words; the decision behind its choices, which adopts std's: the engine is a provider",
         "fingerprint": "29350d242a13f4d9",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_10_0",
+      "kind": "release",
+      "title": "Version 0.10.0",
+      "source": "src/releases.ts:194",
+      "fields": {
+        "owner": "trame",
+        "version": "0.10.0",
+        "date": "2026-12-16",
+        "what": "Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes",
+        "fingerprint": "b84467d35eaa5cb6",
         "language": "shared"
       },
       "diagnostics": []
@@ -1865,7 +1880,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:84",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -2011,9 +2026,7 @@
           "scenarios.WrittenAsAProjectDoes"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The commands of every project is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -2154,7 +2167,7 @@
       "kind": "artifact",
       "title": "The commands of every project",
       "source": "src/sdlc.ts:27",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -2170,9 +2183,7 @@
         "path": "src",
         "code": "d027f6fb"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -3018,6 +3029,11 @@
     },
     {
       "from": "releases.R0_1_2",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_10_0",
       "to": "product.WrittenOnce",
       "kind": "serves"
     },

@@ -365,10 +365,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.14.0
+- Version: 0.15.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.14.0
+- Its path: ../../ci/releases/0.15.0
 - Serves: Callers known
 
 ### The library of data
@@ -377,10 +377,10 @@ Package · `Data`
 
 - Owner: trame
 - Name: data
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../data/releases/0.8.0
+- Its path: ../data/releases/0.9.0
 - Serves: Callers known
 
 ### The judgment
@@ -389,10 +389,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../judgment/releases/0.7.0
+- Its path: ../judgment/releases/0.8.0
 - Serves: Callers known
 
 ### Trame
@@ -412,10 +412,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.1.0
+- Version: 0.2.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../team/releases/0.1.0
+- Its path: ../team/releases/0.2.0
 - Serves: Callers known
 
 ### std
@@ -424,10 +424,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.50.0
+- Version: 0.51.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.50.0
+- Its path: ../../std/releases/0.51.0
 - Serves: Callers known
 
 ## Access · Product
@@ -596,6 +596,18 @@ Release · `R0_4_0`
 - Released on: 2026-12-12
 - What changes: The cost scrypt hashes with is decided (ScryptCost, OWASP's minimum), and a scenario may decide a lighter one for itself
 - Fingerprint: 64bb5188f2c4705a
+- Language: shared
+- Serves: Callers known
+
+### Version 0.5.0
+
+Release · `R0_5_0`
+
+- Released by: trame
+- Version: 0.5.0
+- Released on: 2026-12-16
+- What changes: Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
+- Fingerprint: d8d6899d7cec6b41
 - Language: shared
 - Serves: Callers known
 
@@ -1096,7 +1108,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The library of access
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -1105,7 +1117,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -1182,9 +1194,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.9.0
+- Version: 0.10.0
 - How it joins the graph: library
-- Its path: ../commands/releases/0.9.0
+- Its path: ../commands/releases/0.10.0
 - Serves: Callers known
 
 ### documents
@@ -1193,9 +1205,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
-- Its path: ../documents/releases/0.8.0
+- Its path: ../documents/releases/0.9.0
 - Serves: Callers known
 
 ### What the libraries offer, taken: CommandsOnAMachine

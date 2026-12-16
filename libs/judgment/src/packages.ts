@@ -16,7 +16,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "17
  * The library the judgment is written with: the operations its bodies share, the patterns its choices follow, the
  * standards it cites.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.50.0", joins: "library", at: "../../std/releases/0.50.0", serves: [VersionsThatHold] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.51.0", joins: "library", at: "../../std/releases/0.51.0", serves: [VersionsThatHold] })
 
 /**
  * The library of continuous integration
@@ -24,7 +24,7 @@ export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version
  * in Trame's repository: the workflow that checks each pull request is written from the graph.
  */
 export const ContinuousIntegration = pkg({
-  owner: "trame", packageName: "ci", version: "0.14.0", joins: "library", from: "path", at: "../../ci/releases/0.14.0",
+  owner: "trame", packageName: "ci", version: "0.15.0", joins: "library", from: "path", at: "../../ci/releases/0.15.0",
   serves: [VersionsThatHold],
 })
 
@@ -33,7 +33,7 @@ export const ContinuousIntegration = pkg({
  * Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.1.0", joins: "library", from: "path", at: "../team/releases/0.1.0",
+  owner: "trame", packageName: "team", version: "0.2.0", joins: "library", from: "path", at: "../team/releases/0.2.0",
   serves: [VersionsThatHold],
 })
 
@@ -41,10 +41,10 @@ export const People = pkg({
  * commands
  * The commands every project runs, which the library takes.
  */
-export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", version: "0.9.0", joins: "library", at: "../commands/releases/0.9.0", serves: [VersionsThatHold] })
+export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", version: "0.10.0", joins: "library", at: "../commands/releases/0.10.0", serves: [VersionsThatHold] })
 
 /**
  * documents
  * The documents' renderers and page, which the library takes.
  */
-export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", version: "0.8.0", joins: "library", at: "../documents/releases/0.8.0", serves: [VersionsThatHold] })
+export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", version: "0.9.0", joins: "library", at: "../documents/releases/0.9.0", serves: [VersionsThatHold] })

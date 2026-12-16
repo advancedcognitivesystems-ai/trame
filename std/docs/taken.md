@@ -10,7 +10,7 @@
 
 ### The library judges its own build
 
-`JudgedWhereItIsMade` · `src/taken.ts:81` · status: **held**
+`JudgedWhereItIsMade` · `src/taken.ts:81` · status: **held** · published
 
 How the library judges itself is part of how it makes its versions, which a version leaves out: its content imports no library (Trame in public, std 0.51.0).
 
@@ -55,13 +55,13 @@ Consequences: The project takes each composition whole in its environments; what
 A library the project builds on, at the version the language's home uses.
 
 - Name: `commands`
-- Version: `0.9.0`
+- Version: `0.10.0`
 - Installed: Not installed in the project: its lockfile lists no commands
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../libs/commands/releases/0.9.0`
+- Its path: `../libs/commands/releases/0.10.0`
 
 - Owner: trame
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
@@ -75,13 +75,13 @@ A library the project builds on, at the version the language's home uses.
 A library the project builds on, at the version the language's home uses.
 
 - Name: `documents`
-- Version: `0.8.0`
+- Version: `0.9.0`
 - Installed: Not installed in the project: its lockfile lists no documents
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../libs/documents/releases/0.8.0`
+- Its path: `../libs/documents/releases/0.9.0`
 
 - Owner: trame
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)

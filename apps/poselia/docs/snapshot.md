@@ -879,10 +879,10 @@ Package · `ContinuousIntegration`
 
 - Owner: ghalaax
 - Name: ci
-- Version: 0.14.0
+- Version: 0.15.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.14.0
+- Its path: ../../ci/releases/0.15.0
 - Serves: Practise yoga on one's own, guided
 
 ### Data
@@ -891,10 +891,10 @@ Package · `Data`
 
 - Owner: ghalaax
 - Name: data
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../libs/data/releases/0.8.0
+- Its path: ../../libs/data/releases/0.9.0
 - Serves: Practise yoga on one's own, guided
 
 ### Geometry
@@ -903,10 +903,10 @@ Package · `Geometry`
 
 - Owner: ghalaax
 - Name: geometry
-- Version: 0.3.0
+- Version: 0.4.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../libs/geometry/releases/0.3.0
+- Its path: ../../libs/geometry/releases/0.4.0
 - Serves: Practise yoga on one's own, guided
 
 ### The judgment
@@ -915,10 +915,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../libs/judgment/releases/0.7.0
+- Its path: ../../libs/judgment/releases/0.8.0
 - Serves: Practise yoga on one's own, guided
 
 ### Trame
@@ -939,10 +939,10 @@ Package · `MachineQuestions`
 
 - Owner: ghalaax
 - Name: machine
-- Version: 0.1.1
+- Version: 0.2.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../libs/machine/releases/0.1.1
+- Its path: ../../libs/machine/releases/0.2.0
 - Serves: Practise yoga on one's own, guided
 
 ### The people of the repository
@@ -951,10 +951,10 @@ Package · `People`
 
 - Owner: ghalaax
 - Name: team
-- Version: 0.1.0
+- Version: 0.2.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../libs/team/releases/0.1.0
+- Its path: ../../libs/team/releases/0.2.0
 - Serves: Practise yoga on one's own, guided
 
 ### The standard library
@@ -963,10 +963,10 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.50.0
+- Version: 0.51.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.50.0
+- Its path: ../../std/releases/0.51.0
 - Serves: Practise yoga on one's own, guided
 
 ## Poselia · Practice
@@ -2337,9 +2337,9 @@ Package · `commandsLibrary`
 
 - Owner: ghalaax
 - Name: commands
-- Version: 0.9.0
+- Version: 0.10.0
 - How it joins the graph: library
-- Its path: ../../libs/commands/releases/0.9.0
+- Its path: ../../libs/commands/releases/0.10.0
 - Serves: Practise yoga on one's own, guided
 
 ### documents
@@ -2348,9 +2348,9 @@ Package · `documentsLibrary`
 
 - Owner: ghalaax
 - Name: documents
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
-- Its path: ../../libs/documents/releases/0.8.0
+- Its path: ../../libs/documents/releases/0.9.0
 - Serves: Practise yoga on one's own, guided
 
 ### What the libraries offer, taken: CommandsOnAMachine

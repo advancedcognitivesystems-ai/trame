@@ -17,7 +17,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "17
  * The library the commands are written with: the ports of the engine (the project at hand), of the files and of the
  * program's command line, its structures and standards.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.50.0", joins: "library", at: "../../std/releases/0.50.0", serves: [WrittenOnce] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.51.0", joins: "library", at: "../../std/releases/0.51.0", serves: [WrittenOnce] })
 
 /**
  * The library of continuous integration
@@ -25,7 +25,7 @@ export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version
  * in Trame's repository: the workflow that checks each pull request is written from the graph.
  */
 export const ContinuousIntegration = pkg({
-  owner: "trame", packageName: "ci", version: "0.14.0", joins: "library", from: "path", at: "../../ci/releases/0.14.0",
+  owner: "trame", packageName: "ci", version: "0.15.0", joins: "library", from: "path", at: "../../ci/releases/0.15.0",
   serves: [WrittenOnce],
 })
 
@@ -34,7 +34,7 @@ export const ContinuousIntegration = pkg({
  * Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.1.0", joins: "library", from: "path", at: "../team/releases/0.1.0",
+  owner: "trame", packageName: "team", version: "0.2.0", joins: "library", from: "path", at: "../team/releases/0.2.0",
   serves: [WrittenOnce],
 })
 
@@ -44,7 +44,7 @@ export const People = pkg({
  * documents a command renders; at the version the library uses, by its path in Trame's repository.
  */
 export const Documents = pkg({
-  owner: "trame", packageName: "documents", version: "0.8.0", joins: "library", from: "path", at: "../documents/releases/0.8.0",
+  owner: "trame", packageName: "documents", version: "0.9.0", joins: "library", from: "path", at: "../documents/releases/0.9.0",
   serves: [WrittenOnce],
 })
 
@@ -53,4 +53,4 @@ export const Documents = pkg({
  * The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment
  * library, which left std at 0.35.0 (P4), at the version the project uses.
  */
-export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.7.0", joins: "library", from: "path", at: "../judgment/releases/0.7.0", serves: [WrittenOnce] })
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.8.0", joins: "library", from: "path", at: "../judgment/releases/0.8.0", serves: [WrittenOnce] })

@@ -69,3 +69,19 @@ Geometry belongs to the team: its nodes are owned by trame, and it publishes wha
 
 - Released by: trame
 - Serves: [Geometry written once](product.md#GeometryWrittenOnce)
+
+<a id="R0_4_0"></a>
+
+### Version 0.4.0
+
+`R0_4_0` · `src/releases.ts:64`
+
+Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
+
+- Version: `0.4.0`
+- Released on: 16 December 2026
+- Fingerprint: `8cd3e895cdbd722f`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Geometry written once](product.md#GeometryWrittenOnce)

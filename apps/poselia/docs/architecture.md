@@ -39,35 +39,19 @@ The bowl that marks a practice: struck, it rings and fades.
 |---|---|---|
 | [Browser](#Browser) | [The browser's bowl](sound.md#BrowserBowl) | [The browser's realizations](app.md#InTheBrowser) |
 | [Test](#Test) | [A bowl that counts](scenarios.md#RecordedBowl) | [The app in memory](scenarios.md#InMemory) |
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [PostgreSQL's statements](../.trame/data/docs/scenarios.md#PostgresStatementsOnly) | none | — |
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/data/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/data/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
-| [Browser](../.trame/geometry/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/geometry/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
-| [Browser](../.trame/machine/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/machine/docs/taken.md#Local) | none | — |
 | [A machine](sdlc.md#Machine) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/std/docs/taken.md#Local) | none | — |
 
 - Owner: ghalaax
 - Effects: display, random
@@ -86,35 +70,19 @@ How many times the bowl rang, for a scenario to read: realized together with the
 |---|---|---|
 | [Browser](#Browser) | none | — |
 | [Test](#Test) | [A bowl that counts](scenarios.md#RecordedBowl) | [The app in memory](scenarios.md#InMemory) |
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [PostgreSQL's statements](../.trame/data/docs/scenarios.md#PostgresStatementsOnly) | none | — |
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/data/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/data/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
-| [Browser](../.trame/geometry/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/geometry/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
-| [Browser](../.trame/machine/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/machine/docs/taken.md#Local) | none | — |
 | [A machine](sdlc.md#Machine) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/std/docs/taken.md#Local) | none | — |
 
 - Owner: ghalaax
 - Used by: [Holding the poses](scenarios.md#HoldThePoses)
@@ -132,35 +100,19 @@ Where the app reads its content: the poses, then the sequences and the exercises
 |---|---|---|
 | [Browser](#Browser) | [The content the app carries](app.md#CarriedContent) | [Content carried by the app](app.md#ContentCarried) |
 | [Test](#Test) | [The content the app carries](app.md#CarriedContent) | [Content carried by the app](app.md#ContentCarried) |
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [PostgreSQL's statements](../.trame/data/docs/scenarios.md#PostgresStatementsOnly) | none | — |
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/data/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/data/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
-| [Browser](../.trame/geometry/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/geometry/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
-| [Browser](../.trame/machine/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/machine/docs/taken.md#Local) | none | — |
 | [A machine](sdlc.md#Machine) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/std/docs/taken.md#Local) | none | — |
 
 - Owner: ghalaax
 - Effects: asynchronous, read
@@ -180,35 +132,19 @@ Shows a view to the person, in the page, and hears what they do on it; what move
 |---|---|---|
 | [Browser](#Browser) | [The browser's screen](app.md#BrowserScreen) | [The browser's realizations](app.md#InTheBrowser) |
 | [Test](#Test) | [A screen that records](scenarios.md#RecordedScreen) | [The app in memory](scenarios.md#InMemory) |
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [PostgreSQL's statements](../.trame/data/docs/scenarios.md#PostgresStatementsOnly) | none | — |
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/data/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/data/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
-| [Browser](../.trame/geometry/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/geometry/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
-| [Browser](../.trame/machine/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/machine/docs/taken.md#Local) | none | — |
 | [A machine](sdlc.md#Machine) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/std/docs/taken.md#Local) | none | — |
 
 - Owner: ghalaax
 - Effects: display, time
@@ -227,35 +163,19 @@ Draws the body in three dimensions, again at each frame of the screen, and turns
 |---|---|---|
 | [Browser](#Browser) | [The browser's stage](stage.md#BrowserStage) | [The browser's realizations](app.md#InTheBrowser) |
 | [Test](#Test) | none | — |
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [PostgreSQL's statements](../.trame/data/docs/scenarios.md#PostgresStatementsOnly) | none | — |
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/data/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/data/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
-| [Browser](../.trame/geometry/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/geometry/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
-| [Browser](../.trame/machine/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/machine/docs/taken.md#Local) | none | — |
 | [A machine](sdlc.md#Machine) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/std/docs/taken.md#Local) | none | — |
 
 - Owner: ghalaax
 - Effects: display, time
@@ -274,35 +194,19 @@ What the screen showed, for a scenario to read: realized together with the scree
 |---|---|---|
 | [Browser](#Browser) | none | — |
 | [Test](#Test) | [A screen that records](scenarios.md#RecordedScreen) | [The app in memory](scenarios.md#InMemory) |
-| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [PostgreSQL's statements](../.trame/data/docs/scenarios.md#PostgresStatementsOnly) | none | — |
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/data/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/data/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
-| [Browser](../.trame/geometry/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/geometry/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
-| [Browser](../.trame/machine/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/machine/docs/taken.md#Local) | none | — |
 | [A machine](sdlc.md#Machine) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
-| [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/std/docs/taken.md#Local) | none | — |
 
 - Owner: ghalaax
 - Used by: [The body stays on the floor](scenarios.md#BodyStaysOnTheFloor), [What was composed stays](scenarios.md#ComposedStays), [Holding the poses](scenarios.md#HoldThePoses), [The language of the home page](scenarios.md#HomeLanguage), [Landmarks where nobody wants them](scenarios.md#LandmarksDecidedOtherwise), [Learning a sequence](scenarios.md#LearnTheSequence), [The person's breath and voice](scenarios.md#PersonSettings), [A practice follows the breath](scenarios.md#PracticeFollowsTheBreath)

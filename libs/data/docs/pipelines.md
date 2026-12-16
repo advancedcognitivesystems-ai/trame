@@ -6,7 +6,7 @@
 
 ## The next version
 
-> **The next version does not ship yet: 12 of 13 obligations hold.**
+> **The next version ships: every obligation holds.**
 
 For the target version.
 
@@ -14,7 +14,7 @@ Run elsewhere by [The pull requests' workflow](sdlc.md#PullRequestWorkflow), wri
 
 ```mermaid
 flowchart TB
-  n0["The library of data<br/><small>Artefact</small>"]:::unknown
+  n0["The library of data<br/><small>Artefact</small>"]:::held
   n1["An entity is described once<br/><small>Architecture decision</small>"]:::held
   n2["The store keeps each caller to their own records<br/><small>Architecture decision</small>"]:::held
   n3["The library's scenarios keep what they write as a product would<br/><small>Architecture decision</small>"]:::held
@@ -26,7 +26,7 @@ flowchart TB
   n9["Records read by their fields, and removed<br/><small>Scenario</small>"]:::held
   n10["Records seeded<br/><small>Scenario</small>"]:::held
   n11["What a shipment stores migrates<br/><small>Requirement</small>"]:::held
-  n12["The next version<br/><small>Shipment</small>"]:::unknown
+  n12["The next version<br/><small>Shipment</small>"]:::held
   n1 -->|Applied by| n11
   n12 -->|Ships| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
@@ -40,9 +40,9 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The library of data](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 7 December 2026 by claude  |
+| 1 | produce | [The library of data](sdlc.md#TheLibrary) · `src` | — | — | **held** | 16 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The library of data](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 7 December 2026 by claude  |
+| 3 | prove | [The library of data](sdlc.md#TheLibrary) | — | the shipment | **held** | 16 December 2026 by claude  |
 | 4 | prove | [An entity is described once](principles.md#DescribedOnce) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [A value of the description it is of](documents.md#Conforms) | **held** |  |
 | 5 | prove | [The store keeps each caller to their own records](records.md#KeptByTheStore) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Records in SQL](records.md#RecordsInSql) | **held** |  |
 | 6 | prove | [The library's scenarios keep what they write as a product would](scenarios.md#KeptAsAProductWould) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Documents, in memory](scenarios.md#InMemory) | **held** |  |
@@ -54,7 +54,7 @@ flowchart TB
 | 12 | prove | [Records read by their fields, and removed](scenarios.md#RecordsReadByFields) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Records in SQL](records.md#RecordsInSql) | **held** |  |
 | 13 | prove | [Records seeded](scenarios.md#RecordsSeeded) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [The records its entity starts with](records.md#SeedOfTheEntity) | **held** |  |
 | 14 | prove | [What a shipment stores migrates](obligations.md#Migrated) | — | [Its requirements held](sdlc.md#RequirementsServed) via [A value of the description it is of](documents.md#Conforms) | **held** |  |
-| 15 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 7 December 2026 by claude `evidence/shipments/NextVersion-2026-12-07-f3e9e767.json` |
+| 15 | record | [The next version](sdlc.md#NextVersion) | — | — | **held** | 16 December 2026 by claude `evidence/shipments/NextVersion-2026-12-16-3402dddc.json` |
 
 `trame ship NextVersion --by <name>`
 

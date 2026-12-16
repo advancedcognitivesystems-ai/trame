@@ -102,6 +102,22 @@ Writers' examples that take each way: a site at each tag, packages restored, a p
 - Released by: trame
 - Serves: [Each place is a writer](product.md#OneWriterPerPlace), [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)
 
+<a id="R0_15_0"></a>
+
+### Version 0.15.0
+
+`R0_15_0` · `src/releases.ts:194`
+
+Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
+
+- Version: `0.15.0`
+- Released on: 16 December 2026
+- Fingerprint: `5ad0434f8cac7525`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Each place is a writer](product.md#OneWriterPerPlace), [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)
+
 <a id="R0_2_0"></a>
 
 ### Version 0.2.0
