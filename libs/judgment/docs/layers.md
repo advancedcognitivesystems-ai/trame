@@ -101,14 +101,14 @@ flowchart TB
     n77["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
     n78["The next version<br/><small>Shipment</small>"]:::held
     n79["How a version is published on npm<br/><small>Decision</small>"]:::neutral
-    n80["The npm workflow<br/><small>Artefact</small>"]:::unknown
+    n80["The npm workflow<br/><small>Artefact</small>"]:::held
     n81["On npm<br/><small>Shipment</small>"]:::held
     n82["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n83["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n84["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
     n85["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n86["Its requirements held<br/><small>Obligation</small>"]:::neutral
-    n87["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n87["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n88["What it states, published<br/><small>Obligation</small>"]:::neutral
     n89["The judgment<br/><small>Artefact</small>"]:::held
     n90["How a version is made<br/><small>Policy</small>"]:::neutral

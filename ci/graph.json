@@ -2316,7 +2316,7 @@
       "kind": "artifact",
       "title": "The npm workflow",
       "source": "src/sdlc.ts:141",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/ci-npm.yml",
@@ -2326,9 +2326,7 @@
         "path": "../.github/workflows/ci-npm.yml",
         "code": "e6d04f4b"
       },
-      "diagnostics": [
-        "warning: Not built yet: trame ship builds it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OnNpm",
@@ -2424,7 +2422,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:155",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -2439,9 +2437,7 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The npm workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.StatementsPublished",
@@ -2889,9 +2885,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "joins": "library",
-        "at": "../libs/npm/releases/0.1.0"
+        "at": "../libs/npm/releases/0.1.1"
       },
       "diagnostics": []
     },
@@ -2947,9 +2943,7 @@
       "result": {
         "adopted": "059c0ce1"
       },
-      "diagnostics": [
-        "warning: What it adopts has changed since it was adopted on 30 November 2026: to adopt again (trame evidence taken.TakenFromTheLibraries adopted --by trame), or to decide otherwise"
-      ]
+      "diagnostics": []
     },
     {
       "id": "yaml.YamlDocument",

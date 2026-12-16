@@ -5,8 +5,8 @@
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | Trame's maintainers | 0 | 0 | 6 | 0 |
-| claude | 0 | 1 | 0 | 10 |
-| trame | 0 | 0 | 31 | 721 |
+| claude | 0 | 0 | 0 | 10 |
+| trame | 0 | 0 | 27 | 721 |
 
 <a id="Trame's maintainers"></a>
 
@@ -29,9 +29,7 @@
 
 - Holds the roles: [Trame's maintainers](sdlc.md#Maintainers)
 
-| Severity | Code | What | Where | Owner | Consequence |
-|---|---|---|---|---|---|
-| error | `shipment-gap` | Trame in public: libs/npm is a project of the repository, carried after the libraries it imports ships, and nothing proves it (What it states, published) | [Trame in public: libs/npm is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment3) | claude |  |
+Nothing to decide or watch.
 
 ### Owns
 
@@ -71,19 +69,15 @@
 | warning | `shipment-awaits` | To ship: The candidate engine is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
 | warning | `shipment-awaits` | To ship: The candidate plays the laws is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
 | warning | `shipment-awaits` | To ship: The candidate runs on the machine is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “The repository's projects” | [C7: libs/access is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment) | trame |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “The repository's projects” | [C4: libs/signatures is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment2) | trame |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “The repository's projects” | [Trame in public: libs/npm is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment3) | trame |  |
 | warning | `shipment-awaits` | To ship: The repository is read from GitHub is unknown | [The repository as decided](sdlc.md#RepositorySet) | trame |  |
 | warning | `shipment-awaits` | To ship: The candidate runs on the machine is unknown | [The repository as decided](sdlc.md#RepositorySet) | trame |  |
-| warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
-| warning | `shipment-awaits` | To ship: The site's workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
 | warning | `artifact-not-built` | Not built yet: trame ship builds it | [The repository's site](sdlc.md#SiteFiles) | trame |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “When the site is made on GitHub” | [C7: libs/access is a project of the repository, whose graph the site exports](sdlc.md#SiteOnGitHubAmendment) | trame |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “When the site is made on GitHub” | [C4: libs/signatures is a project of the repository, whose graph the site exports](sdlc.md#SiteOnGitHubAmendment2) | trame |  |
 | warning | `shipment-awaits` | To ship: The repository's site is unknown | [The site on GitHub Pages](sdlc.md#SiteOnPages) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The site's workflow](sdlc.md#SiteWorkflow) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The engine](sdlc.md#TheEngine) | trame |  |
 
 ### Owns
@@ -742,14 +736,14 @@
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | Check | **unknown** |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
-| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **unknown** |
+| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
 | [Read the repository's settings](sdlc.md#ReadTheRepositorySettings) | Entry point | **held** |
 | [The repository's projects](sdlc.md#RepositoryProjects) | Decision |  |
 | [The repository is read from GitHub](sdlc.md#RepositoryRead) | Check | **unknown** |
 | [The repository left by hand, in the scenario](sdlc.md#RepositoryScenarioData) | Decision |  |
 | [The repository as decided](sdlc.md#RepositorySet) | Shipment | **unknown** |
 | [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine) | Technical choice | **unknown** |
-| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
+| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [The SDLC in memory](sdlc.md#SdlcInMemory) | Technical choice | **held** |
 | [The SDLC on the machine](sdlc.md#SdlcOnTheMachine) | Technical choice | **unknown** |
 | [What the programs of Trame's SDLC say](sdlc.md#SdlcWords) | Message catalog |  |
@@ -761,7 +755,7 @@
 | [When the site is made on GitHub](sdlc.md#SiteOnGitHub) | Decision |  |
 | [The site on GitHub Pages](sdlc.md#SiteOnPages) | Shipment | **unknown** |
 | [What the repository's site holds](sdlc.md#SiteParts) | Decision |  |
-| [The site's workflow](sdlc.md#SiteWorkflow) | Artefact | **unknown** |
+| [The site's workflow](sdlc.md#SiteWorkflow) | Artefact | **held** |
 | [What it states, published](sdlc.md#StatementsPublished) | Obligation |  |
 | [The engine](sdlc.md#TheEngine) | Artefact | **unknown** |
 | [Trame's repository](sdlc.md#TheRepository) | Decision |  |

@@ -4,7 +4,7 @@
 
 > **Nothing to report**
 
-## Release
+## Releases
 
 <a id="R0_1_0"></a>
 
@@ -17,6 +17,22 @@ npm's source of Trame's packages (an add-on of std's OriginSources) and the comm
 - Version: `0.1.0`
 - Released on: 16 December 2026
 - Fingerprint: `51f6cb2c68adbe06`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Reached from npm](product.md#ReachedFromNpm)
+
+<a id="R0_1_1"></a>
+
+### Version 0.1.1
+
+`R0_1_1` · `src/releases.ts:25`
+
+A package npm holds no version of is published only with --first: a person publishes the first, from a machine
+
+- Version: `0.1.1`
+- Released on: 16 December 2026
+- Fingerprint: `4013d03bdea0d30f`
 - Language: the repository's, shared
 
 - Released by: trame

@@ -1112,7 +1112,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/data-npm.yml",
@@ -1198,7 +1198,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -2158,9 +2158,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "joins": "library",
-        "at": "../npm/releases/0.1.0"
+        "at": "../npm/releases/0.1.1"
       }
     },
     {

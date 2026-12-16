@@ -196,6 +196,18 @@ Release · `R0_1_0`
 - Language: shared
 - Serves: Reached from npm
 
+### Version 0.1.1
+
+Release · `R0_1_1`
+
+- Released by: trame
+- Version: 0.1.1
+- Released on: 2026-12-16
+- What changes: A package npm holds no version of is published only with --first: a person publishes the first, from a machine
+- Fingerprint: 4013d03bdea0d30f
+- Language: shared
+- Serves: Reached from npm
+
 ## npm · Scenarios
 
 ### The small project
@@ -408,7 +420,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The library of npm
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -417,7 +429,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -426,7 +438,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### On npm
 
-Shipment · `OnNpm` · **unknown**
+Shipment · `OnNpm` · **held**
 
 - Owner: trame
 - Target: npm

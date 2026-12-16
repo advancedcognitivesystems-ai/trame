@@ -2,7 +2,7 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (16 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **16 days · 14 versions released · 140 pieces of evidence**
+> **16 days · 14 versions released · 145 pieces of evidence**
 
 ## 16 December 2026
 
@@ -10,14 +10,19 @@
 |---|---|---|
 | Released as 0.9.0 | [Version 0.9.0](releases.md#R0_9_0) | trame |
 | Shipped | [The next version](sdlc.md#NextVersion) | claude |
+| Built | [The npm workflow](sdlc.md#NpmWorkflow) | claude |
+| Shipped | [The npm workflow](sdlc.md#NpmWorkflow) | claude |
 | Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
 | Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
 | Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
+| Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
+| Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
 | Built | [The renderers of documents](sdlc.md#TheLibrary) | claude |
 | Shipped | [The renderers of documents](sdlc.md#TheLibrary) | claude |
+| Evidence given | [Taken from the libraries](taken.md#TakenFromTheLibraries) | claude |
 
 ## 12 December 2026
 

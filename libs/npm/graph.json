@@ -423,6 +423,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_1_1",
+      "kind": "release",
+      "title": "Version 0.1.1",
+      "source": "src/releases.ts:25",
+      "fields": {
+        "owner": "trame",
+        "version": "0.1.1",
+        "date": "2026-12-16",
+        "what": "A package npm holds no version of is published only with --first: a person publishes the first, from a machine",
+        "fingerprint": "4013d03bdea0d30f",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.CompiledByTheEngine",
       "kind": "binding",
       "title": "The command, on a real graph",
@@ -792,7 +807,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:57",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -836,9 +851,7 @@
           "words.WordsLanguage"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The library of npm is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.NpmSettings",
@@ -891,7 +904,7 @@
       "kind": "shipment",
       "title": "On npm",
       "source": "src/sdlc.ts:121",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -936,9 +949,7 @@
           "taken.NamesOnNpmHere"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The library of npm is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -1070,7 +1081,7 @@
       "kind": "artifact",
       "title": "The library of npm",
       "source": "src/sdlc.ts:28",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1086,9 +1097,7 @@
         "path": "src",
         "code": "e155c89a"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -1506,6 +1515,11 @@
     },
     {
       "from": "releases.R0_1_0",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_1_1",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
     },

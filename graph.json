@@ -13726,13 +13726,7 @@
             "obligation": "sdlc.EngineVerified"
           }
         ],
-        "gaps": [
-          {
-            "node": "sdlc.RepositoryProjectsAmendment3",
-            "obligation": "sdlc.StatementsPublished",
-            "weight": "error"
-          }
-        ],
+        "gaps": [],
         "preceded": [],
         "reached": [
           "sdlc.TheEngine",
@@ -15812,7 +15806,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:516",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -15822,9 +15816,7 @@
         "path": ".github/workflows/trame-pull-request.yml",
         "code": "4b1fe7c6"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.ReadTheRepositorySettings",
@@ -16231,7 +16223,6 @@
       },
       "active": true,
       "diagnostics": [
-        "error: Trame in public: libs/npm is a project of the repository, carried after the libraries it imports ships, and nothing proves it (What it states, published)",
         "warning: Awaits the approval of trame, who answers for “The repository's projects”"
       ]
     },
@@ -16372,7 +16363,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:822",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -16386,10 +16377,7 @@
           "sdlc.SiteWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The pull requests' workflow is unknown",
-        "warning: To ship: The site's workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.SdlcInMemory",
@@ -16715,7 +16703,7 @@
       "kind": "artifact",
       "title": "The site's workflow",
       "source": "src/sdlc.ts:791",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
@@ -16725,9 +16713,7 @@
         "path": ".github/workflows/trame-site.yml",
         "code": "9de069f4"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.StatementsPublished",

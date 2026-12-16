@@ -55,7 +55,7 @@ export const PageTaken = binding({ owner: "trame", takes: [ThePageInABrowser], e
  * npm
  * The library that publishes the project's versions on npm, at the version the language's home uses.
  */
-export const npmLibrary = pkg({ owner: "trame", packageName: "npm", version: "0.1.0", joins: "library", at: "../libs/npm/releases/0.1.0", serves: [RealizedOnce] })
+export const npmLibrary = pkg({ owner: "trame", packageName: "npm", version: "0.1.1", joins: "library", at: "../libs/npm/releases/0.1.1", serves: [RealizedOnce] })
 
 /**
  * Our names on npm, here

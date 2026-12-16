@@ -385,6 +385,19 @@
       }
     },
     {
+      "id": "releases.R0_1_1",
+      "kind": "release",
+      "title": "Version 0.1.1",
+      "fields": {
+        "owner": "trame",
+        "version": "0.1.1",
+        "date": "2026-12-16",
+        "what": "A package npm holds no version of is published only with --first: a person publishes the first, from a machine",
+        "fingerprint": "4013d03bdea0d30f",
+        "language": "shared"
+      }
+    },
+    {
       "id": "scenarios.CompiledByTheEngine",
       "kind": "binding",
       "title": "The command, on a real graph",
@@ -655,7 +668,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -703,7 +716,7 @@
       "id": "sdlc.OnNpm",
       "kind": "shipment",
       "title": "On npm",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -813,7 +826,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The library of npm",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1116,6 +1129,11 @@
     },
     {
       "from": "releases.R0_1_0",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_1_1",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
     },

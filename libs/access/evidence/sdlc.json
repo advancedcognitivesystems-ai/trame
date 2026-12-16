@@ -607,6 +607,17 @@
     "seal": "1461576a50116c8a893b14660c3f52cf8f87759a6d34a9f2bfef382265975649"
   },
   {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-16",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "1389b5e4",
+    "url": "evidence/shipments/RunnersWritten-2026-12-16-1389b5e4.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "94efda3f5df437a6d524eaa2c3b4ba33c2ccd82cec0dfadf20086779cc0a0ba6"
+  },
+  {
     "node": "sdlc.TheLibrary",
     "at": "2026-12-16",
     "source": "built",

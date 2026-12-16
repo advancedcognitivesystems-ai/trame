@@ -29,7 +29,7 @@ classed") says how, and section 5e how to write code that keeps it.
 | `trame.json` | The project: its libraries (`"libraries"`), the generation it pins (`"engine"`), the kinds and views it carries besides the language's | you |
 | `package.json` | The project as a package: the import map of the language (`#trame/*`) and of its libraries (`#std/*`), the packages of the graph | `trame manifest` |
 | `libs/` | Libraries of a domain (`libs/geometry`: vectors, angles; `libs/data`: the data a product keeps, and its kind `entity`; `libs/team`: the repository's people; `libs/machine`: the questions a project asks of its machine; `libs/access`: who
-calls a product and what each may do, C7; `libs/commands`: the commands every project runs, on std's ports of the engine; `libs/documents`: what renders a graph's documents, in the language the views speak, and the page that shows them; `libs/judgment`: what judges a graph beside the language, P4; `libs/signatures`: how evidence is sealed, a project's choice, and whether the keys its actors declare are those their people publish, C4), each a project of its own | you |
+calls a product and what each may do, C7; `libs/commands`: the commands every project runs, on std's ports of the engine; `libs/documents`: what renders a graph's documents, in the language the views speak, and the page that shows them; `libs/judgment`: what judges a graph beside the language, P4; `libs/signatures`: how evidence is sealed, a project's choice, and whether the keys its actors declare are those their people publish, C4; `libs/npm`: how Trame's packages reach npm and come back from it, "Trame in public"), each a project of its own | you |
 | `std/` | The standard library: a Trame project of its own (structures, standards, patterns) that Trame and the example import | you |
 | `ci/` | The library of writers that run a shipment elsewhere (GitHub Actions, Bash), from the plan the engine computes | you |
 | `docs/`, `graph.json`, `snapshot.json` | What a build writes: documents for people, the graph and its snapshot for tools and agents | the build only |
@@ -68,6 +68,7 @@ Run from the project's directory, through the pinned generation:
 ./trame.sh upgrade [package…]          # each package of Trame the project references to the newest version its origin holds, then the manifest (g100)
 ../trame.sh init "Title" --by <owner>  # in an empty directory: starts a project (trame.json, src/product.ts, the guide, the skill, package.json); in a project, repairs what it lacks, never over a file (g120); in both, what it takes from the libraries (src/taken.ts, g139)
 ./trame.sh release <version> "what" --by <name>   # in a library: ships its version, then freezes it, with its documents (g101)
+./trame.sh npm-publish [--first]       # libs/npm's, in each library: the newest version it froze, on npm unless npm holds it; --first, a person's, from a machine
 ./trame.sh publish [--migrate "why"]   # freezes, part by part, what people decided in trame.lock (--migrate: a form changed, never a value; g108)
 ./trame.sh deliver [delivery]          # writes the deliveries: a page a browser opens as it is
 ./trame.sh ship <shipment> --by <name> [--dry-run] [--promote "what"]   # builds, checks, refuses or deploys (section 4b)
@@ -619,6 +620,22 @@ where a reference moved, its documents built (the example at `TestDay`); it stop
 to the library's, its issues are counted apart (the index, the build summary) and its lock leaves them out. A library
 builds its own documents (`cd std && ../trame.sh build`).
 
+**Trame in public: npm** (libs/npm 0.1, std 0.52.0, ci 0.16.0, team 0.3.0). Each library's newest version is published
+on npm under the company's names (team's catalog `OurNamesOnNpm`: `@acs/trame` for the language, `@acs/trame-<name>`
+for each library, a generation numbered `0.<n>.0`; libs/team, the people, is named nowhere and stays the company's). The
+source of the origin `npm` is libs/npm's `NpmRegistry`, an add-on of std's `OriginSources` over npm's command line
+(`NpmCli`, `NpmOnTheMachine`); its manifest is written from the graph: the version's sources (`src`, never its
+documents), the packages of Trame it is read with (`peerDependencies`, each from the least version its graph names, only
+those the company names on npm) and those its code runs with. Each library takes libs/npm's `PublishedFromAMachine` with
+a function answering `NpmNames` from team's catalog (`NamesOnNpmHere`), and ships `OnNpm` from its workflow
+`<name>-npm.yml` at each push on main, on Node 24, by npm's trusted publishing (ci's `packages: true`: the workflow's
+identity proves who publishes). npm attaches a publisher of trust only to a package it holds: a person publishes each
+package's first version from a machine with their login (`./trame.sh npm-publish --first`, in the library), then
+attaches the workflow (`npm trust github @acs/trame-<name> --file <name>-npm.yml --allow-publish`, with a second factor);
+until then the workflow says so and publishes nothing. Never run `npm-publish` for someone: it publishes in the name of
+whoever is logged in to npm. geometry waits for the next generation: run from the registry of the machine, its
+language lacks what libs/npm reads (`ProjectLayout.releases`).
+
 Before writing a structure, a standard or a pattern, look in `std/` (its `README.md` lists its modules): a generic
 node goes there, with `serves` naming the library's goal; what only one product needs stays in that product.
 
@@ -1134,6 +1151,10 @@ elements), a port answered differently in several environments is answered as in
   `3600` (each process then collects sooner: two engines, the measure and a build, share the machine). A propagation's
   step in Trame (`upgrade`) starts the manifest again in nested engines and was killed twice for lack of memory: run
   `./trame.sh upgrade` then `./trame.sh manifest` in Trame by hand, build, then the projects after it (Poselia).
+- The example reads std, data, commands, documents, judgment and access as they are, and with them how they make their
+  versions (their `taken` and `sdlc`, which import libs/npm): it reads libs/npm as it is too. Read at a released
+  version, npm's modules would be loaded by the example's compilation with the example's std, and shared with ci's in
+  Trame's release scenario, where its component then finds no realization (`component-unwirable`).
 - TypeScript 7.1's API reads a project right only as a configured project: a program made from options alone
   (`createPrograms`) loses Node's types and reads the kernel twice. `CheckedByTypeScriptSeven` serves the engine's
   configuration in place of the project's tsconfig.json, through the API's file system, and opens it as a project.

@@ -1106,7 +1106,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **unknown**
+Artefact · `NpmWorkflow` · **held**
 
 - Owner: trame
 - Path: ../../.github/workflows/access-npm.yml
@@ -1153,7 +1153,7 @@ Shipment · `OnNpm` · **held**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository
@@ -1251,9 +1251,9 @@ Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.1.0
+- Version: 0.1.1
 - How it joins the graph: library
-- Its path: ../npm/releases/0.1.0
+- Its path: ../npm/releases/0.1.1
 - Serves: Callers known
 
 ### What the libraries offer, taken: CommandsOnAMachine

@@ -2828,6 +2828,17 @@
     "seal": "a940abeeef3d9b40ad1023804eec3983757c7644ff0c1ce374cfe9e5dfbf5514"
   },
   {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-16",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "191705ba",
+    "url": "evidence/shipments/RunnersWritten-2026-12-16-191705ba.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "4e7b5990e4e9242569231b6df20dbeda72c4da8e043a557e382e69cbb98baeed"
+  },
+  {
     "node": "sdlc.TheLibrary",
     "at": "2026-12-16",
     "source": "built",

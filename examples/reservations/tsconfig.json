@@ -14,7 +14,7 @@
         "../../libs/access/src/*"
       ],
       "#ci/*": [
-        "../../ci/releases/0.13.0/src/*"
+        "../../ci/releases/0.16.0/src/*"
       ],
       "#commands/*": [
         "../../libs/commands/src/*"
@@ -28,11 +28,14 @@
       "#judgment/*": [
         "../../libs/judgment/src/*"
       ],
+      "#npm/*": [
+        "../../libs/npm/src/*"
+      ],
       "#std/*": [
         "../../std/src/*"
       ],
       "#team/*": [
-        "../../libs/team/releases/0.1.0/src/*"
+        "../../libs/team/releases/0.3.0/src/*"
       ],
       "#reservations/*": [
         "./src/*"
