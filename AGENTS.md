@@ -1184,6 +1184,10 @@ elements), a port answered differently in several environments is answered as in
   program is given (a module or a body of the graph) is the graph's, wherever it lies.
 - Since g172 a program names a library's modules by the library's name (`#std/tooling`): a program assembled before
   imports them by their path from the program, which only the generation's layout holds.
+- `trame.mjs` (since g172) resolves the pinned engine by its real path, and asks Node.js's ES modules, from the engine's
+  directory, whether its packages are installed: through the link `.trame/trame`, or by CommonJS (which `NODE_PATH`
+  reaches), a generation of the registry found the repository's packages, never installed its own, and failed to import
+  `typescript`.
 - `npm-publish` in Trame reads the records of the generations from `graph.json` (the archive of each one's language):
   build Trame after a promotion, so that the newest generation is there, before its workflow publishes it.
 

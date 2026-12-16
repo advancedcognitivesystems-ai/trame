@@ -2,7 +2,7 @@
 
 *What answers each port in each environment on 16 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **2 technical choices for 25 ports, in 2 environments**
+> **3 technical choices for 29 ports, in 2 environments**
 
 | Port | Local | Browser |
 |---|---|---|
@@ -21,6 +21,9 @@
 | [Figures of the terminal](../.trame/documents/docs/rendering.md#TerminalFigures) | [Figures as text](../.trame/documents/docs/rendering.md#TextFigures) | — |
 | [Syntax of the page](../.trame/documents/docs/rendering.md#PageSyntax) | [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax) | — |
 | [Figures of the page](../.trame/documents/docs/rendering.md#PageFigures) | [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures) | — |
+| [The versions a project froze](../.trame/npm/docs/publication.md#FrozenVersions) | [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary) | — |
+| [The names on npm](../.trame/npm/docs/registry.md#NpmNames) | [Trame's names](../.trame/npm/docs/registry.md#NamesOfTrame) | — |
+| [npm's command line](../.trame/npm/docs/registry.md#NpmCli) | [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine) | — |
 | [The project at hand](../.trame/std/docs/engine.md#TheProject) | [The project the engine prepared](../.trame/std/docs/engine.md#ProjectInTheEngine) | — |
 | [Reading a language](../.trame/std/docs/engine.md#LanguageReading) | [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine) | — |
 | [Loading of a page](../.trame/std/docs/platform.md#PageLoading) | — | [The browser loads the page](../.trame/std/docs/platform.md#BrowserLoading) |
@@ -31,6 +34,7 @@
 | [Commands of a program](../.trame/std/docs/tooling.md#ProgramCommands) | [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine) | — |
 | [Formats of an answer](../.trame/std/docs/tooling.md#AnswerFormats) | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../.trame/std/docs/tooling.md#AnswersInJson) | — |
 | [Project files](../.trame/std/docs/tooling.md#Files) | [The machine's files](../.trame/std/docs/tooling.md#MachineFiles) | — |
+| [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) | [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry) | — |
 
 ## Geometry · What it takes
 
@@ -38,7 +42,7 @@
 
 ### What the libraries offer, taken: CommandsOnAMachine
 
-`CommandsTaken` · `src/taken.ts:39` · status: **held**
+`CommandsTaken` · `src/taken.ts:47` · status: **held**
 
 Taken whole in Local, written by trame init.
 
@@ -89,7 +93,7 @@ Context: Every project runs the same commands on its own graph: the engine's own
 
 ### What the libraries offer, taken: ThePageInABrowser
 
-`PageTaken` · `src/taken.ts:45` · status: **held**
+`PageTaken` · `src/taken.ts:53` · status: **held**
 
 Taken whole in Browser, written by trame init.
 
@@ -114,4 +118,32 @@ Context: A project assembles the library's page for its own environment of a bro
 - Chooses: [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage), [The browser loads the page](../.trame/std/docs/platform.md#BrowserLoading), [The browser's window](../.trame/documents/docs/browser.md#BrowserWindow), [Local storage](../.trame/documents/docs/browser.md#BrowserMemory), [The globals of the page, and trame dev](../.trame/documents/docs/browser.md#BrowserFeed), [Amendments sent to trame dev](../.trame/documents/docs/browser.md#BrowserAmendments), [Evidence sent to trame dev](../.trame/documents/docs/browser.md#BrowserEvidence), [The browser's gzip](../.trame/documents/docs/browser.md#BrowserDecompression)
 - Takes: [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser)
 - In: [Browser](taken.md#Browser)
+- Applies: [Taken from the libraries](taken.md#TakenFromTheLibraries)
+
+<a id="PublishedTaken"></a>
+
+### What libs/npm offers, taken: PublishedFromAMachine
+
+`PublishedTaken` · `src/taken.ts:60` · status: **unknown**
+
+Taken whole where the commands run: trame npm-publish publishes the newest version the project froze, from a machine (the project runs from the registry of a machine: no runner of GitHub has it).
+
+In [Local](taken.md#Local):
+
+Takes [Published on npm, from a machine](../.trame/npm/docs/publication.md#PublishedFromAMachine), and what it chooses:
+
+| Port | Answered by | Which is |
+|---|---|---|
+| the command npm-publish | [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm) | a command of a library |
+| [The versions a project froze](../.trame/npm/docs/publication.md#FrozenVersions) | [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary) | a function |
+| [The names on npm](../.trame/npm/docs/registry.md#NpmNames) | [Trame's names](../.trame/npm/docs/registry.md#NamesOfTrame) | a function |
+| [npm's command line](../.trame/npm/docs/registry.md#NpmCli) | [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine) | an implementation |
+| [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) | [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry) | an implementation |
+
+Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
+
+- Decided by: trame
+- Chooses: [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry), [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine), [Trame's names](../.trame/npm/docs/registry.md#NamesOfTrame), [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary)
+- Takes: [Published on npm, from a machine](../.trame/npm/docs/publication.md#PublishedFromAMachine)
+- In: [Local](taken.md#Local)
 - Applies: [Taken from the libraries](taken.md#TakenFromTheLibraries)

@@ -99,18 +99,18 @@ flowchart TB
     n79["Its code verified<br/><small>Obligation</small>"]:::neutral
     n80["Its decisions applied<br/><small>Obligation</small>"]:::neutral
     n81["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n82["The next version<br/><small>Shipment</small>"]:::held
+    n82["The next version<br/><small>Shipment</small>"]:::unknown
     n83["How a version is published on npm<br/><small>Decision</small>"]:::neutral
-    n84["The npm workflow<br/><small>Artefact</small>"]:::held
-    n85["On npm<br/><small>Shipment</small>"]:::held
+    n84["The npm workflow<br/><small>Artefact</small>"]:::unknown
+    n85["On npm<br/><small>Shipment</small>"]:::unknown
     n86["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n87["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n88["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n89["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n89["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
     n90["Its requirements held<br/><small>Obligation</small>"]:::neutral
-    n91["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n91["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
     n92["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n93["The commands of every project<br/><small>Artefact</small>"]:::held
+    n93["The commands of every project<br/><small>Artefact</small>"]:::unknown
     n94["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Commands · What it takes"]

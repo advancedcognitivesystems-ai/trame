@@ -56,7 +56,7 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "171",
+        "version": "172",
         "joins": "language",
         "from": "registry"
       }
@@ -68,7 +68,7 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "joins": "library",
         "from": "registry"
       }
@@ -80,7 +80,7 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.52.0",
+        "version": "0.53.0",
         "joins": "library",
         "from": "registry"
       }
@@ -170,7 +170,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -221,7 +221,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The library of geometry",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -293,6 +293,18 @@
       }
     },
     {
+      "id": "taken.npmLibrary",
+      "kind": "package",
+      "title": "npm",
+      "fields": {
+        "owner": "trame",
+        "packageName": "npm",
+        "version": "0.2.0",
+        "joins": "library",
+        "from": "registry"
+      }
+    },
+    {
       "id": "taken.PageTaken",
       "kind": "binding",
       "title": "What the libraries offer, taken: ThePageInABrowser",
@@ -303,10 +315,20 @@
       }
     },
     {
+      "id": "taken.PublishedTaken",
+      "kind": "binding",
+      "title": "What libs/npm offers, taken: PublishedFromAMachine",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "context": "Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine."
+      }
+    },
+    {
       "id": "taken.TakenFromTheLibraries",
       "kind": "adr",
       "title": "Taken from the libraries",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
@@ -545,8 +567,18 @@
       "kind": "serves"
     },
     {
+      "from": "taken.npmLibrary",
+      "to": "product.GeometryWrittenOnce",
+      "kind": "serves"
+    },
+    {
       "from": "taken.PageTaken",
       "to": "taken.Browser",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "taken.Local",
       "kind": "environments"
     },
     {
@@ -562,6 +594,11 @@
     {
       "from": "taken.TakenFromTheLibraries",
       "to": "taken.PageTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.PublishedTaken",
       "kind": "appliedBy"
     },
     {

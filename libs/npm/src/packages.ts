@@ -9,7 +9,7 @@ import { ReachedFromNpm } from "./product"
  * Trame
  * The language the library is written in, at the generation the repository runs, by its path.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "171", joins: "language", at: "../../generations/g171", serves: [ReachedFromNpm] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "172", joins: "language", at: "../../generations/g172", serves: [ReachedFromNpm] })
 
 /**
  * std

@@ -253,9 +253,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 171
+- Version: 172
 - How it joins the graph: language
-- Its path: ../../generations/g171
+- Its path: ../../generations/g172
 - Serves: Commands every project runs, written once
 
 ### The people of the repository
@@ -825,7 +825,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **held**
+Artefact · `NpmWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../../.github/workflows/commands-npm.yml
@@ -835,7 +835,7 @@ Artefact · `NpmWorkflow` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../../.github/workflows/commands-pull-request.yml
@@ -845,7 +845,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The commands of every project
 
-Artefact · `TheLibrary` · **held**
+Artefact · `TheLibrary` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -854,7 +854,7 @@ Artefact · `TheLibrary` · **held**
 
 ### The next version
 
-Shipment · `NextVersion` · **held**
+Shipment · `NextVersion` · **unknown**
 
 - Owner: trame
 - Target: version
@@ -863,7 +863,7 @@ Shipment · `NextVersion` · **held**
 
 ### On npm
 
-Shipment · `OnNpm` · **held**
+Shipment · `OnNpm` · **unknown**
 
 - Owner: trame
 - Target: npm
@@ -872,7 +872,7 @@ Shipment · `OnNpm` · **held**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository

@@ -57,13 +57,13 @@ The families of obligations the project's versions are judged by, its rules and 
 The language the library is written in, at the generation the repository runs, by its path.
 
 - Name: `trame`
-- Version: `171`
+- Version: `172`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
-- Its path: `../../generations/g171`
+- Its path: `../../generations/g172`
 
 - Owner: trame
 - Serves: [Reached from npm](product.md#ReachedFromNpm)

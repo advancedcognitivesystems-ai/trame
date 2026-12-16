@@ -197,7 +197,7 @@ The project a command runs for, compiled at the day its command line says: what 
 
 Decides 1 branch of the code:
 
-- [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), `.trame/npm/src/code/publish-on-npm.ts:18`, Rule, `names.names[name] === undefined`
+- [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), `.trame/npm/src/code/publish-on-npm.ts:17`, Rule, `names.names[name] === undefined`
 
 - Owner: trame
 - Effects: asynchronous, read

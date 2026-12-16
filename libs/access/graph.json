@@ -859,9 +859,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "171",
+        "version": "172",
         "joins": "language",
-        "at": "../../generations/g171"
+        "at": "../../generations/g172"
       },
       "diagnostics": []
     },
@@ -2645,7 +2645,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:78",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -2859,7 +2859,9 @@
           "words.WordsLanguage"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The library of access is unknown"
+      ]
     },
     {
       "id": "sdlc.NpmSettings",
@@ -2895,7 +2897,7 @@
       "kind": "artifact",
       "title": "The npm workflow",
       "source": "src/sdlc.ts:163",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/access-npm.yml",
@@ -2905,14 +2907,16 @@
         "path": "../../.github/workflows/access-npm.yml",
         "code": "bdefbf06"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.OnNpm",
       "kind": "shipment",
       "title": "On npm",
       "source": "src/sdlc.ts:143",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -3030,7 +3034,9 @@
           "words.WordsLanguage"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The library of access is unknown"
+      ]
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -3089,7 +3095,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:128",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/access-pull-request.yml",
@@ -3099,7 +3105,9 @@
         "path": "../../.github/workflows/access-pull-request.yml",
         "code": "25bca48e"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.RequirementsServed",
@@ -3116,7 +3124,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:177",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -3130,7 +3138,10 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The npm workflow is unknown",
+        "warning: To ship: The pull requests' workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.StatementsPublished",
@@ -3172,7 +3183,7 @@
       "kind": "artifact",
       "title": "The library of access",
       "source": "src/sdlc.ts:28",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -3188,7 +3199,9 @@
         "path": "src",
         "code": "e92c5fc3"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",
@@ -3312,9 +3325,7 @@
       "result": {
         "adopted": "c74627d8"
       },
-      "diagnostics": [
-        "warning: What it adopts has changed since it was adopted on 16 December 2026: to adopt again (trame evidence taken.TakenFromTheLibraries adopted --by trame), or to decide otherwise"
-      ]
+      "diagnostics": []
     },
     {
       "id": "words.AccessWords",

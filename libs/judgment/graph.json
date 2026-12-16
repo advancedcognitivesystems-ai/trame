@@ -1086,9 +1086,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "171",
+        "version": "172",
         "joins": "language",
-        "at": "../../generations/g171"
+        "at": "../../generations/g172"
       },
       "diagnostics": []
     },
@@ -1747,7 +1747,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:81",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1930,7 +1930,9 @@
           "scenarios.WordsLanguage"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The judgment is unknown"
+      ]
     },
     {
       "id": "sdlc.NpmSettings",
@@ -1966,7 +1968,7 @@
       "kind": "artifact",
       "title": "The npm workflow",
       "source": "src/sdlc.ts:165",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/judgment-npm.yml",
@@ -1976,14 +1978,16 @@
         "path": "../../.github/workflows/judgment-npm.yml",
         "code": "34a61df1"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.OnNpm",
       "kind": "shipment",
       "title": "On npm",
       "source": "src/sdlc.ts:145",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -2055,7 +2059,9 @@
           "scenarios.WordsLanguage"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The judgment is unknown"
+      ]
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -2114,7 +2120,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:130",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/judgment-pull-request.yml",
@@ -2124,7 +2130,9 @@
         "path": "../../.github/workflows/judgment-pull-request.yml",
         "code": "0f151142"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.RequirementsServed",
@@ -2141,7 +2149,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:179",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -2155,7 +2163,10 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The npm workflow is unknown",
+        "warning: To ship: The pull requests' workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.StatementsPublished",
@@ -2197,7 +2208,7 @@
       "kind": "artifact",
       "title": "The judgment",
       "source": "src/sdlc.ts:29",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -2213,7 +2224,9 @@
         "path": "src",
         "code": "7062e5cc"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",
@@ -2309,9 +2322,7 @@
       "result": {
         "adopted": "c74627d8"
       },
-      "diagnostics": [
-        "warning: What it adopts has changed since it was adopted on 16 December 2026: to adopt again (trame evidence taken.TakenFromTheLibraries adopted --by trame), or to decide otherwise"
-      ]
+      "diagnostics": []
     }
   ],
   "edges": [

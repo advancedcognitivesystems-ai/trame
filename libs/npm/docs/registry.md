@@ -318,6 +318,8 @@ The source of the origin npm: the versions npm's registry holds of a package the
 - Data: 7
 - Decided: 1
 
+The scenarios run 14 of the 14 branches they measure each way.
+
 - Owner: trame
 - Parameters: `cli` ← [npm's command line](#NpmCli) · `names` ← [The names on npm](#NpmNames) · `origins` ← [Where a package comes from](../.trame/std/docs/tooling.md#PackageOrigins) · `words` ← [npm's command line and manifest](#NpmWords) · `packaging` ← [npm's dev dependencies and Node's package fields](#NpmPackaging) · `manifest` ← [npm's manifest](../.trame/std/docs/system.md#NpmManifest) · `specifiers` ← [Node.js module specifiers](../.trame/std/docs/system.md#NodeModuleSpecifiers) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Body: `./code/npm-registry.ts` (typescript)

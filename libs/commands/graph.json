@@ -557,9 +557,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "171",
+        "version": "172",
         "joins": "language",
-        "at": "../../generations/g171"
+        "at": "../../generations/g172"
       },
       "diagnostics": []
     },
@@ -1569,9 +1569,7 @@
       "result": {
         "adopted": "49d3d0ac"
       },
-      "diagnostics": [
-        "warning: What it adopts has changed since it was adopted on 30 November 2026: to adopt again (trame evidence scenarios.PlayedOnARealGraph adopted --by trame), or to decide otherwise"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.PlayedOnASmallProject",
@@ -1880,7 +1878,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:85",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -2026,7 +2024,9 @@
           "scenarios.WrittenAsAProjectDoes"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The commands of every project is unknown"
+      ]
     },
     {
       "id": "sdlc.NpmSettings",
@@ -2062,7 +2062,7 @@
       "kind": "artifact",
       "title": "The npm workflow",
       "source": "src/sdlc.ts:169",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/commands-npm.yml",
@@ -2072,14 +2072,16 @@
         "path": "../../.github/workflows/commands-npm.yml",
         "code": "dbf9261f"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.OnNpm",
       "kind": "shipment",
       "title": "On npm",
       "source": "src/sdlc.ts:149",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -2149,7 +2151,9 @@
           "scenarios.WrittenAsAProjectDoes"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The commands of every project is unknown"
+      ]
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -2208,7 +2212,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:134",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/commands-pull-request.yml",
@@ -2218,7 +2222,9 @@
         "path": "../../.github/workflows/commands-pull-request.yml",
         "code": "28d62988"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.RequirementsServed",
@@ -2235,7 +2241,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:183",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -2249,7 +2255,10 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The npm workflow is unknown",
+        "warning: To ship: The pull requests' workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.StatementsPublished",
@@ -2291,7 +2300,7 @@
       "kind": "artifact",
       "title": "The commands of every project",
       "source": "src/sdlc.ts:28",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -2307,7 +2316,9 @@
         "path": "src",
         "code": "d027f6fb"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",
@@ -2403,9 +2414,7 @@
       "result": {
         "adopted": "b2207434"
       },
-      "diagnostics": [
-        "warning: What it adopts has changed since it was adopted on 16 December 2026: to adopt again (trame evidence taken.TakenFromTheLibraries adopted --by trame), or to decide otherwise"
-      ]
+      "diagnostics": []
     }
   ],
   "edges": [

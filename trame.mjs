@@ -8,7 +8,7 @@
 //   trame init "Title" --by <owner>   starts a project here, with the generation this launcher belongs to, or the one
 //                                     its home pins (../trame/trame.sh init, in the language's home)
 import { spawnSync } from "node:child_process"
-import { existsSync, readFileSync } from "node:fs"
+import { existsSync, readFileSync, realpathSync } from "node:fs"
 import { createRequire } from "node:module"
 import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -39,20 +39,18 @@ if (!pin) {
   console.error(`trame: ${join(project, "trame.json")} pins no engine`)
   process.exit(1)
 }
+// By its real path, as Node.js names a module: through a link (a generation of the registry), its packages would be
+// looked for above the link, where they are another engine's.
+if (existsSync(engine)) engine = realpathSync(engine)
 const run = (cmd, line, options = {}) => spawnSync(cmd, line, { stdio: "inherit", ...options }).status ?? 1
 if (command === "--restore") process.exit(run("npm", ["ci", "--prefix", engine]))
 
 // A generation published on this machine's registry brings no packages: they are installed in it, once. One installed
 // from npm came with them.
 const required = createRequire(join(engine, "package.json"))
-const resolves = (name) => {
-  try {
-    required.resolve(name)
-    return true
-  } catch {
-    return false
-  }
-}
+// As the engine's modules import it (ECMAScript modules, which NODE_PATH does not reach), from the engine's directory.
+const resolves = (name) =>
+  spawnSync(process.execPath, ["--input-type=module", "-e", `import.meta.resolve(${JSON.stringify(name)})`], { cwd: engine, stdio: "ignore" }).status === 0
 const lockfile = join(engine, "package-lock.json")
 if (existsSync(lockfile) && !resolves("typescript")) {
   console.error(`trame: installing in ${pin} the packages it was frozen with`)

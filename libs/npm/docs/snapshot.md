@@ -34,9 +34,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 171
+- Version: 172
 - How it joins the graph: language
-- Its path: ../../generations/g171
+- Its path: ../../generations/g172
 - Serves: Reached from npm
 
 ### The people of the repository
@@ -264,6 +264,18 @@ Release · `R0_1_1`
 - Language: shared
 - Serves: Reached from npm
 
+### Version 0.2.0
+
+Release · `R0_2_0`
+
+- Released by: trame
+- Version: 0.2.0
+- Released on: 2026-12-16
+- What changes: Trame's names on npm, published with the library; versions installed as exact dev dependencies; manifests Node resolves by name; which versions a project froze and what each publishes, a strategy
+- Fingerprint: d8debc1d902a9ea1
+- Language: shared
+- Serves: Reached from npm
+
 ## npm · Scenarios
 
 ### The small project
@@ -456,7 +468,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **held**
+Artefact · `NpmWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../../.github/workflows/npm-npm.yml
@@ -466,7 +478,7 @@ Artefact · `NpmWorkflow` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../../.github/workflows/npm-pull-request.yml
@@ -504,7 +516,7 @@ Shipment · `OnNpm` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository

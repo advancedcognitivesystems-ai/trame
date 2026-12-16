@@ -6,7 +6,7 @@
 
 ## The next version
 
-> **The next version ships: every obligation holds.**
+> **The next version does not ship yet: 20 of 21 obligations hold.**
 
 For the target version.
 
@@ -14,7 +14,7 @@ Run elsewhere by [The pull requests' workflow](sdlc.md#PullRequestWorkflow), wri
 
 ```mermaid
 flowchart TB
-  n0["The library of access<br/><small>Artefact</small>"]:::held
+  n0["The library of access<br/><small>Artefact</small>"]:::unknown
   n1["The root account is made at a deployment<br/><small>Architecture decision</small>"]:::held
   n2["Who calls carries their attributes<br/><small>Architecture decision</small>"]:::held
   n3["Who calls is checked before the body<br/><small>Architecture decision</small>"]:::held
@@ -34,7 +34,7 @@ flowchart TB
   n17["Permit unless deny, played<br/><small>Scenario</small>"]:::held
   n18["Relations of a model read from its JSON<br/><small>Scenario</small>"]:::held
   n19["Relations follow the model<br/><small>Scenario</small>"]:::held
-  n20["The next version<br/><small>Shipment</small>"]:::held
+  n20["The next version<br/><small>Shipment</small>"]:::unknown
   n20 -->|Ships| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
@@ -47,9 +47,9 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The library of access](sdlc.md#TheLibrary) · `src` | — | — | **held** | 16 December 2026 by claude  |
+| 1 | produce | [The library of access](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 16 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The library of access](sdlc.md#TheLibrary) | — | the shipment | **held** | 16 December 2026 by claude  |
+| 3 | prove | [The library of access](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 16 December 2026 by claude  |
 | 4 | prove | [The root account is made at a deployment](accounts.md#RootMadeAtDeployment) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [The secrets of a deployment](accounts.md#DeploymentSecrets) | **held** |  |
 | 5 | prove | [Who calls carries their attributes](admission.md#AttributesOfTheCaller) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Admitted by identity and roles](admission.md#AdmittedByRoles) | **held** |  |
 | 6 | prove | [Who calls is checked before the body](admission.md#CheckedBeforeTheBody) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Admitted by identity and roles](admission.md#AdmittedByRoles) | **held** |  |
@@ -69,7 +69,7 @@ flowchart TB
 | 20 | prove | [Permit unless deny, played](scenarios.md#CombinedPermitUnlessDeny) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Permit unless deny](combining.md#PermitUnlessDeny) | **held** |  |
 | 21 | prove | [Relations of a model read from its JSON](scenarios.md#ModelWithoutItsParts) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Relations checked here](relations.md#RelationsHere) | **held** |  |
 | 22 | prove | [Relations follow the model](scenarios.md#RelationsFollowTheModel) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Relations checked here](relations.md#RelationsHere) | **held** |  |
-| 23 | record | [The next version](sdlc.md#NextVersion) | — | — | **held** | 16 December 2026 by claude `evidence/shipments/NextVersion-2026-12-16-ee52fc79.json` |
+| 23 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 16 December 2026 by claude `evidence/shipments/NextVersion-2026-12-16-ee52fc79.json` |
 
 `trame ship NextVersion --by <name>`
 
@@ -77,7 +77,7 @@ flowchart TB
 
 ## On npm
 
-> **On npm ships: every obligation holds.**
+> **On npm does not ship yet: 1 of 2 obligations holds.**
 
 For the target npm; its programs are assembled for [Local](taken.md#Local).
 
@@ -85,9 +85,9 @@ Run elsewhere by [The npm workflow](sdlc.md#NpmWorkflow), written from this pipe
 
 ```mermaid
 flowchart TB
-  n0["The library of access<br/><small>Artefact</small>"]:::held
+  n0["The library of access<br/><small>Artefact</small>"]:::unknown
   n1["Published on npm<br/><small>Entry point</small>"]:::held
-  n2["On npm<br/><small>Shipment</small>"]:::held
+  n2["On npm<br/><small>Shipment</small>"]:::unknown
   n2 -->|Ships| n0
   n2 -->|Deployed by| n1
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
@@ -101,11 +101,11 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The library of access](sdlc.md#TheLibrary) · `src` | — | — | **held** | 16 December 2026 by claude  |
+| 1 | produce | [The library of access](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 16 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The library of access](sdlc.md#TheLibrary) | — | the shipment | **held** | 16 December 2026 by claude  |
+| 3 | prove | [The library of access](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 16 December 2026 by claude  |
 | 4 | deploy | [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm) | itself | — | **held** |  |
-| 5 | record | [On npm](sdlc.md#OnNpm) | — | — | **held** |  |
+| 5 | record | [On npm](sdlc.md#OnNpm) | — | — | **unknown** |  |
 
 `trame ship OnNpm --by <name>`
 
@@ -113,16 +113,16 @@ flowchart TB
 
 ## The files that run it elsewhere
 
-> **The files that run it elsewhere ships: every obligation holds.**
+> **The files that run it elsewhere does not ship yet: 1 of 3 obligations holds.**
 
 For the target repository.
 
 ```mermaid
 flowchart TB
-  n0["The npm workflow<br/><small>Artefact</small>"]:::held
+  n0["The npm workflow<br/><small>Artefact</small>"]:::unknown
   n1["A workflow of GitHub Actions<br/><small>Syntax element</small>"]:::held
-  n2["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-  n3["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+  n2["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+  n3["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
   n0 -->|Produced by| n1
   n2 -->|Produced by| n1
   n3 -->|Ships| n2
@@ -138,11 +138,11 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The npm workflow](sdlc.md#NpmWorkflow) · `../../.github/workflows/access-npm.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 16 December 2026 by claude  |
-| 2 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/access-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 16 December 2026 by claude  |
+| 1 | produce | [The npm workflow](sdlc.md#NpmWorkflow) · `../../.github/workflows/access-npm.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **unknown** | 16 December 2026 by claude  |
+| 2 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/access-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **unknown** | 16 December 2026 by claude  |
 | 3 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 4 | prove | [The npm workflow](sdlc.md#NpmWorkflow) | — | the shipment | **held** | 16 December 2026 by claude  |
-| 5 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 16 December 2026 by claude  |
-| 6 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 16 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-16-1389b5e4.json` |
+| 4 | prove | [The npm workflow](sdlc.md#NpmWorkflow) | — | the shipment | **unknown** | 16 December 2026 by claude  |
+| 5 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **unknown** | 16 December 2026 by claude  |
+| 6 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **unknown** | 16 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-16-1389b5e4.json` |
 
 `trame ship RunnersWritten --by <name>`
