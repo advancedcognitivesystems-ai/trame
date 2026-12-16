@@ -27,6 +27,8 @@ export interface ProjectLayout {
   readonly page: string
   readonly manifest: string
   readonly lockfile: string
+  /** Where a library freezes its versions, one directory each (Trame in public: what a command publishes from). */
+  readonly releases: string
 }
 
 // Reading a language (since g128) -------------------------------------------------------------------------------------

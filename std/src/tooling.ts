@@ -536,6 +536,14 @@ export interface PackagePublished {
   name: string
   version: string
   from: string
+  /**
+   * The packages of Trame the version is read with, by their names, each at the least version its graph references
+   * (std 0.52.0): what a registry that resolves packages says of it (npm's peer dependencies). A source that keeps
+   * versions side by side reads none.
+   */
+  peers?: Readonly<Record<string, string>>
+  /** The packages its code runs with (Playwright, say), each at the version its graph names (std 0.52.0). */
+  dependencies?: Readonly<Record<string, string>>
 }
 
 /** How a project reaches a package. */
@@ -560,7 +568,7 @@ export interface PackageSource {
  */
 export const PackageSources = port<PackageSource>({
   owner: "trame",
-  declaredEffects: { place: ["read", "write"], publish: ["read", "write"], versions: ["read"] },
+  declaredEffects: { place: ["read", "write", "process"], publish: ["read", "write", "process"], versions: ["read", "process"] },
 })
 
 /** A source of the packages of one origin: the word of PackageOrigins it answers for, and how it reaches them. */
@@ -572,11 +580,12 @@ export interface SourceOfAnOrigin extends PackageSource {
  * The sources of each origin
  * Where a package comes from, origin by origin: each strategy answers for one word of PackageOrigins (by its path, from
  * a registry), and every one a choice makes is asked by the origin a reference names. Declared in Trame's graph until
- * std 0.50.0, beside the port it answers for since, so that a library offers the source of an origin (npm's).
+ * std 0.50.0, beside the port it answers for since, so that a library offers the source of an origin (npm's): a source
+ * may run a program for it (npm's command line, since std 0.52.0).
  */
 export const OriginSources = extensionPoint<SourceOfAnOrigin>({
   owner: "trame",
-  declaredEffects: { origin: [], place: ["read", "write"], publish: ["read", "write"], versions: ["read"] },
+  declaredEffects: { origin: [], place: ["read", "write", "process"], publish: ["read", "write", "process"], versions: ["read", "process"] },
 })
 
 /**

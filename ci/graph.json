@@ -5,7 +5,7 @@
       "id": "github.GitHubActions",
       "kind": "standard",
       "title": "GitHub Actions",
-      "source": "src/github.ts:90",
+      "source": "src/github.ts:96",
       "fields": {
         "owner": "trame",
         "source": "GitHub Docs, Workflow syntax for GitHub Actions (needs, environment, permissions); Contexts reference (github.actor, steps.<id>.outputs); Expressions (always()); actions/upload-artifact and actions/download-artifact v4, outputs (artifact-url); Using artifact attestations (actions/attest v4, subject-path); REST API, Workflow runs: approvals of a run",
@@ -199,7 +199,7 @@
       "id": "github.GitHubWorkflow",
       "kind": "syntax",
       "title": "A workflow of GitHub Actions",
-      "source": "src/github.ts:185",
+      "source": "src/github.ts:191",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -350,6 +350,69 @@
         },
         "write": "(function)",
         "examples": [
+          {
+            "input": [
+              {
+                "shipment": "OnNpm",
+                "title": "On npm",
+                "project": "libs/x",
+                "command": [
+                  "../../trame.sh",
+                  "ship",
+                  "OnNpm",
+                  "--by"
+                ],
+                "for": "--for",
+                "file": ".github/workflows/x-npm.yml",
+                "toRoot": "../..",
+                "installs": [
+                  "."
+                ],
+                "prepares": [],
+                "delivers": [],
+                "evidence": "libs/x/evidence",
+                "deployed": {
+                  "command": [
+                    "../../trame.sh",
+                    "evidence"
+                  ],
+                  "verdict": "passed",
+                  "by": "--by",
+                  "url": "--url"
+                },
+                "review": {
+                  "command": [
+                    "../../trame.sh",
+                    "view",
+                    "review",
+                    "--format",
+                    "md"
+                  ],
+                  "lock": "trame.lock"
+                },
+                "from": {
+                  "artefact": "sdlc.NpmWorkflow",
+                  "settings": "sdlc.NpmSettings"
+                }
+              },
+              {
+                "on": {
+                  "branches": [
+                    "main"
+                  ]
+                },
+                "job": "x-npm",
+                "runsOn": "ubuntu-24.04",
+                "node": 24,
+                "artefacts": {
+                  "days": 1
+                },
+                "runner": "github-actions",
+                "packages": true
+              }
+            ],
+            "output": "# Written by trame ship from the graph, for the shipment \"On npm\" of libs/x\n# From the artefact sdlc.NpmWorkflow and its settings sdlc.NpmSettings\n# Do not edit: change those nodes, then ship.\nname: \"x-npm · On npm\"\non:\n  push:\n    branches:\n      - main\npermissions:\n  contents: read\n  id-token: write\njobs:\n  x-npm:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24\n      - run: npm ci\n        working-directory: \".\"\n      - run: \"../../trame.sh ship OnNpm --by github-actions --for \\\"${{ github.actor }}\\\"\"\n        working-directory: libs/x\n"
+          },
           {
             "input": [
               {
@@ -1037,6 +1100,72 @@
         ]
       },
       "result": [
+        {
+          "input": [
+            {
+              "shipment": "OnNpm",
+              "title": "On npm",
+              "project": "libs/x",
+              "command": [
+                "../../trame.sh",
+                "ship",
+                "OnNpm",
+                "--by"
+              ],
+              "for": "--for",
+              "file": ".github/workflows/x-npm.yml",
+              "toRoot": "../..",
+              "installs": [
+                "."
+              ],
+              "prepares": [],
+              "delivers": [],
+              "evidence": "libs/x/evidence",
+              "deployed": {
+                "command": [
+                  "../../trame.sh",
+                  "evidence"
+                ],
+                "verdict": "passed",
+                "by": "--by",
+                "url": "--url"
+              },
+              "review": {
+                "command": [
+                  "../../trame.sh",
+                  "view",
+                  "review",
+                  "--format",
+                  "md"
+                ],
+                "lock": "trame.lock"
+              },
+              "from": {
+                "artefact": "sdlc.NpmWorkflow",
+                "settings": "sdlc.NpmSettings"
+              }
+            },
+            {
+              "on": {
+                "branches": [
+                  "main"
+                ]
+              },
+              "job": "x-npm",
+              "runsOn": "ubuntu-24.04",
+              "node": 24,
+              "artefacts": {
+                "days": 1
+              },
+              "runner": "github-actions",
+              "packages": true
+            }
+          ],
+          "expected": "# Written by trame ship from the graph, for the shipment \"On npm\" of libs/x\n# From the artefact sdlc.NpmWorkflow and its settings sdlc.NpmSettings\n# Do not edit: change those nodes, then ship.\nname: \"x-npm · On npm\"\non:\n  push:\n    branches:\n      - main\npermissions:\n  contents: read\n  id-token: write\njobs:\n  x-npm:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24\n      - run: npm ci\n        working-directory: \".\"\n      - run: \"../../trame.sh ship OnNpm --by github-actions --for \\\"${{ github.actor }}\\\"\"\n        working-directory: libs/x\n",
+          "actual": "# Written by trame ship from the graph, for the shipment \"On npm\" of libs/x\n# From the artefact sdlc.NpmWorkflow and its settings sdlc.NpmSettings\n# Do not edit: change those nodes, then ship.\nname: \"x-npm · On npm\"\non:\n  push:\n    branches:\n      - main\npermissions:\n  contents: read\n  id-token: write\njobs:\n  x-npm:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24\n      - run: npm ci\n        working-directory: \".\"\n      - run: \"../../trame.sh ship OnNpm --by github-actions --for \\\"${{ github.actor }}\\\"\"\n        working-directory: libs/x\n",
+          "parses": true,
+          "held": true
+        },
         {
           "input": [
             {
@@ -1743,15 +1872,13 @@
           "held": true
         }
       ],
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: keep.length (src/github.ts:269, never the way at line 269)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "github.PagesActions",
       "kind": "decision",
       "title": "The actions that publish a site",
-      "source": "src/github.ts:149",
+      "source": "src/github.ts:155",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1769,7 +1896,7 @@
       "id": "github.PinnedActions",
       "kind": "decision",
       "title": "The actions a workflow uses",
-      "source": "src/github.ts:163",
+      "source": "src/github.ts:169",
       "fields": {
         "owner": "trame",
         "value": {
@@ -2116,7 +2243,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:53",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -2138,7 +2265,9 @@
           "yaml.YamlDocument"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The library of writers is unknown"
+      ]
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -2187,7 +2316,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:105",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/ci-pull-request.yml",
@@ -2195,16 +2324,18 @@
       },
       "result": {
         "path": "../.github/workflows/ci-pull-request.yml",
-        "code": "1d2005b1"
+        "code": "ea8ed27e"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:119",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -2218,7 +2349,9 @@
           "github.GitHubWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The pull requests' workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.StatementsPublished",
@@ -2260,7 +2393,7 @@
       "kind": "artifact",
       "title": "The library of writers",
       "source": "src/sdlc.ts:30",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -2274,9 +2407,11 @@
       },
       "result": {
         "path": "src",
-        "code": "ef46d0b3"
+        "code": "0cd42a1c"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",
@@ -2656,7 +2791,9 @@
         "joins": "library",
         "at": "../std/releases/0.51.0"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: std 0.52.0 is out, the reference names 0.51.0: trame upgrade std moves it"
+      ]
     },
     {
       "id": "taken.TakenFromTheLibraries",
@@ -3615,5 +3752,11 @@
     }
   ],
   "resolutions": [],
-  "diagnostics": []
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "where": "evidence",
+      "what": "2 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
+    }
+  ]
 }

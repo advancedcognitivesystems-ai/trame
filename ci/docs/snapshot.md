@@ -23,7 +23,30 @@ Syntax element · `GitHubWorkflow` · **held**
 - Address: https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions
 - Marks: { fetchBase: { value: git fetch --depth=1 origin "$GITHUB_BASE_REF", meaning: Fetches the branch the pull request merges into (git-fetch; GITHUB_BASE_REF, set by Actions on a pull request) }, baseLock: { value: git show "FETCH_HEAD:./$LOCK" > "$LOCK" || rm -f "$LOCK", meaning: Puts the lock of that branch in the project's, or none when it has none (git-show) }, toReview: { value: > "$RUNNER_TEMP/review.md", meaning: After the words that write the review: where it is written }, branchLock: { value: git checkout -- "$LOCK" || rm -f "$LOCK", meaning: Puts the branch's lock back, or none when it has none }, marked: { value: printf '%s\n\n' "$MARKER" | cat - "$RUNNER_TEMP/review.md" > "$RUNNER_TEMP/comment.md", meaning: The comment: the mark of the project's review, then the review }, findComment: { value: id="$(gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" --paginate --jq '[.[] | select(.body | startswith(env.MARKER))][0].id // empty')", meaning: The comment of the project's review already written, by its mark (gh api; the REST API's issue comments) }, writeComment: { value: if [ -n "$id" ]; then gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F "body=@$RUNNER_TEMP/comment.md" > /dev/null; else gh pr comment "$NUMBER" --body-file "$RUNNER_TEMP/comment.md"; fi, meaning: Writes it again, or writes it the first time }, keepByHand: { value: gh pr merge "$NUMBER" --disable-auto || true, meaning: Keeps GitHub from merging it: a person merges it (gh pr merge --disable-auto) }, keepWhenDecided: { value: git diff --quiet FETCH_HEAD -- "$LOCK" || gh pr merge "$NUMBER" --disable-auto || true, meaning: Keeps GitHub from merging it when the project's lock changed: what its people decided (git-diff --quiet; a path from the project's directory, where the step runs: each project watches its own, and a copy of a lock kept elsewhere is none) }, tokenVariable: { value: GH_TOKEN, meaning: The variable gh reads its token from }, numberVariable: { value: NUMBER, meaning: The variable that holds the pull request's number }, lockVariable: { value: LOCK, meaning: The variable that holds the project's lock }, markerVariable: { value: MARKER, meaning: The variable that holds the mark of the project's review }, markOpen: { value: <!-- The review of, meaning: Opens the mark of a project's review, a comment Markdown does not show }, markClose: { value: -->, meaning: Closes it }, job: { value: ship, meaning: The name of the one job }, delivered: { value: delivered, meaning: The name of the step that uploads what the shipment ships, whose address is recorded after it }, space: { value:  , meaning: Separates the words of a command }, quote: { value: ", meaning: Around the person's name, given to the shell as one word }, written: { value: Written by trame ship from the graph, for the shipment, meaning: What the workflow's first comment says }, of: { value: of, meaning: Between the shipment and its project, in that comment }, fromArtefact: { value: From the artefact, meaning: Opens the comment that names the nodes the file comes from (ci 0.7.0) }, andSettings: { value: and its settings, meaning: Before the decision of its settings, in that comment }, declaredIn: { value: declared in, meaning: Before the file that declares them, in that comment }, edit: { value: Do not edit: change those nodes, then ship., meaning: The comment that says where to change it }, named: { value: ·, meaning: Between the job and the shipment, in the workflow's name }, separator: { value: /, meaning: Separates the directories of a path, in a workflow }, allFiles: { value: **, meaning: After a directory: every file under it, as the patterns of actions/attest read it }, passing: { value: 1, meaning: How many days GitHub keeps the evidence a stage passes to the next, when the settings keep none }, approver: { value: who="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" --jq '[.[] | select(.state == "approved")][0].user.login // empty')", meaning: Who approved the job's environment, by their login on GitHub (gh api; the REST API's approvals of a workflow run) }, approved: { value: test -n "$who", meaning: Fails when nobody approved it: an environment GitHub made without reviewers lets a job run unapproved }, approverVariable: { value: $who, meaning: The variable that holds who approved it }, deployment: { value: deployment, meaning: The name of the step that deploys the site, whose address is recorded after it } }
 - Parameters: { standard: github.GitHubActions, yaml: yaml.YamlDocument, npm: npm.Npm, actions: github.PinnedActions, merging: std/repository.Merging, kept: std/repository.EvidenceArtefacts, site: github.PagesActions }
-- Examples: { input: { shipment: Site, title: The site, project: ., command: ./trame.sh, ship, Site, --by, file: .github/workflows/site.yml, toRoot: ., installs: ., restore: npm, run, restore, prepares: , delivers: { artifact: Pages, path: site/index.html }, { artifact: Graphs, path: graphs/index.html }, evidence: evidence, deployed: { command: ./trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ./trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheSite } }, { on: { tags: v* }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 1 }, pages: true }, output: # Written by trame ship from the graph, for the shipment "The site" of .
+- Examples: { input: { shipment: OnNpm, title: On npm, project: libs/x, command: ../../trame.sh, ship, OnNpm, --by, for: --for, file: .github/workflows/x-npm.yml, toRoot: ../.., installs: ., prepares: , delivers: , evidence: libs/x/evidence, deployed: { command: ../../trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ../../trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.NpmWorkflow, settings: sdlc.NpmSettings } }, { on: { branches: main }, job: x-npm, runsOn: ubuntu-24.04, node: 24, artefacts: { days: 1 }, runner: github-actions, packages: true }, output: # Written by trame ship from the graph, for the shipment "On npm" of libs/x
+# From the artefact sdlc.NpmWorkflow and its settings sdlc.NpmSettings
+# Do not edit: change those nodes, then ship.
+name: "x-npm · On npm"
+on:
+  push:
+    branches:
+      - main
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  x-npm:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: "."
+      - run: "../../trame.sh ship OnNpm --by github-actions --for \"${{ github.actor }}\""
+        working-directory: libs/x
+ }, { input: { shipment: Site, title: The site, project: ., command: ./trame.sh, ship, Site, --by, file: .github/workflows/site.yml, toRoot: ., installs: ., restore: npm, run, restore, prepares: , delivers: { artifact: Pages, path: site/index.html }, { artifact: Graphs, path: graphs/index.html }, evidence: evidence, deployed: { command: ./trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ./trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheSite } }, { on: { tags: v* }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 1 }, pages: true }, output: # Written by trame ship from the graph, for the shipment "The site" of .
 # From the artefact sdlc.TheSite
 # Do not edit: change those nodes, then ship.
 name: The site
@@ -717,7 +740,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../.github/workflows/ci-pull-request.yml
@@ -728,7 +751,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The library of writers
 
-Artefact · `TheLibrary` · **held**
+Artefact · `TheLibrary` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -737,7 +760,7 @@ Artefact · `TheLibrary` · **held**
 
 ### The next version
 
-Shipment · `NextVersion` · **held**
+Shipment · `NextVersion` · **unknown**
 
 - Owner: trame
 - Target: version
@@ -747,7 +770,7 @@ Shipment · `NextVersion` · **held**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository

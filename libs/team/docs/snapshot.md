@@ -2,6 +2,16 @@
 
 *The exact state expected on 16 December 2026, without history: the values in force, without the amendments that produced them.*
 
+## Team · On npm
+
+### Our names on npm
+
+Decision · `OurNamesOnNpm`
+
+- Decided by: ghalaax
+- Value: { names: { trame: @acs/trame, std: @acs/trame-std, ci: @acs/trame-ci, judgment: @acs/trame-judgment, documents: @acs/trame-documents, commands: @acs/trame-commands, data: @acs/trame-data, access: @acs/trame-access, signatures: @acs/trame-signatures, machine: @acs/trame-machine, geometry: @acs/trame-geometry, npm: @acs/trame-npm }, generations: { before: 0., after: .0 }, repository: https://github.com/advancedcognitivesystems-ai/trame }
+- Rejected: Each package under a scope of its own, @trame and its kin may be taken; the company's scope says who publishes; The generation as the major (171.0.0), it would say each generation is stable, which no generation promises yet; The people of the repository on npm too, who works on the company's projects is the company's to keep
+
 ## Team · Packages
 
 ### The library of continuous integration
@@ -155,7 +165,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The people of the repository
 
-Artefact · `TheLibrary` · **held**
+Artefact · `TheLibrary` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -164,7 +174,7 @@ Artefact · `TheLibrary` · **held**
 
 ### The next version
 
-Shipment · `NextVersion` · **held**
+Shipment · `NextVersion` · **unknown**
 
 - Owner: trame
 - Target: version

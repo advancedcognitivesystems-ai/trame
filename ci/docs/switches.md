@@ -21,12 +21,12 @@ A decided value against what the body receives or is answered: a rule of the pro
 
 | Node | Place | Test | Condition | Decided by | Run by the scenarios |
 |---|---|---|---|---|---|
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:246` | a presence | `settings.runner !== undefined && p.for !== undefined` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:269` | a truth | `keep.length` | [How a pull request is merged](../.trame/std/docs/repository.md#Merging), [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | one way |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:347` | a presence | `settings.stages?.[before.shipment]?.job` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:348` | a presence | `said?.job` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:350` | a presence | `said?.environment` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:352` | a truth | `said?.approval` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:252` | a presence | `settings.runner !== undefined && p.for !== undefined` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:275` | a truth | `keep.length` | [How a pull request is merged](../.trame/std/docs/repository.md#Merging), [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:353` | a presence | `settings.stages?.[before.shipment]?.job` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:354` | a presence | `said?.job` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:356` | a presence | `said?.environment` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:358` | a truth | `said?.approval` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
 
 <a id="business"></a>
 
@@ -36,9 +36,9 @@ What the body receives, or what a port answers with it: the product's data
 
 | Node | Branches | Run both ways |
 |---|---|---|
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | 13 | 13 |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | 13 | 0 |
 | [A script of Bash](shell.md#ShellScript) | 3 | 3 |
-| [A YAML document](yaml.md#YamlDocument) | 10 | 10 |
+| [A YAML document](yaml.md#YamlDocument) | 10 | 0 |
 
 <a id="decided"></a>
 
@@ -48,26 +48,26 @@ A decided value alone: a flag, a threshold
 
 | Node | Place | Test | Condition | Decided by | Run by the scenarios |
 |---|---|---|---|---|---|
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:241` | a truth | `!!settings.pages` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:248` | a truth | `settings.on.manual` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:249` | a truth | `settings.on.branches \|\| settings.on.tags` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:250` | a truth | `settings.on.branches` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:251` | a truth | `settings.on.tags` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:253` | a truth | `settings.on.schedule` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:254` | a truth | `settings.on.pullRequests` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:258` | a truth | `settings.on.pullRequests` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:265` | a truth | `pr` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:266` | a truth | `pr` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:268` | a truth | `pr.review` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:291` | a presence | `settings.alsoInstalls` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:315` | a truth | `settings.attest` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:319` | a presence | `settings.artefacts.evidence?.days` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:338` | a presence | `settings.job` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:364` | a truth | `settings.job` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:368` | a truth | `pr` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:372` | a truth | `settings.pages` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:373` | a truth | `settings.attest \|\| settings.pages` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:374` | a truth | `settings.attest` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | both ways |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:247` | a truth | `!!settings.pages` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:254` | a truth | `settings.on.manual` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:255` | a truth | `settings.on.branches \|\| settings.on.tags` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:256` | a truth | `settings.on.branches` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:257` | a truth | `settings.on.tags` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:259` | a truth | `settings.on.schedule` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:260` | a truth | `settings.on.pullRequests` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:264` | a truth | `settings.on.pullRequests` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:271` | a truth | `pr` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:272` | a truth | `pr` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:274` | a truth | `pr.review` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:297` | a presence | `settings.alsoInstalls` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:321` | a truth | `settings.attest` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:325` | a presence | `settings.artefacts.evidence?.days` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:344` | a presence | `settings.job` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:370` | a truth | `settings.job` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:374` | a truth | `pr` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:378` | a truth | `settings.pages` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:380` | a truth | `settings.attest \|\| settings.pages \|\| settings.packages` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | `src/github.ts:381` | a truth | `settings.attest` | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | not measured |
 
 <a id="internal"></a>
 
@@ -77,4 +77,4 @@ Nothing the graph passes: the body's constants and its own values
 
 | Node | Branches | Run both ways |
 |---|---|---|
-| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | 1 | 1 |
+| [A workflow of GitHub Actions](github.md#GitHubWorkflow) | 1 | 0 |

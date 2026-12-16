@@ -1,0 +1,1375 @@
+{
+  "at": "2026-12-16",
+  "nodes": [
+    {
+      "id": "packages.ContinuousIntegration",
+      "kind": "package",
+      "title": "The library of continuous integration",
+      "fields": {
+        "owner": "trame",
+        "packageName": "ci",
+        "version": "0.15.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../../ci/releases/0.15.0"
+      }
+    },
+    {
+      "id": "packages.Judgment",
+      "kind": "package",
+      "title": "The judgment",
+      "fields": {
+        "owner": "trame",
+        "packageName": "judgment",
+        "version": "0.8.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../judgment/releases/0.8.0"
+      }
+    },
+    {
+      "id": "packages.Language",
+      "kind": "package",
+      "title": "Trame",
+      "fields": {
+        "owner": "trame",
+        "packageName": "trame",
+        "version": "171",
+        "joins": "language",
+        "at": "../../generations/g171"
+      }
+    },
+    {
+      "id": "packages.People",
+      "kind": "package",
+      "title": "The people of the repository",
+      "fields": {
+        "owner": "trame",
+        "packageName": "team",
+        "version": "0.2.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../team/releases/0.2.0"
+      }
+    },
+    {
+      "id": "packages.StandardLibrary",
+      "kind": "package",
+      "title": "std",
+      "fields": {
+        "owner": "trame",
+        "packageName": "std",
+        "version": "0.52.0",
+        "joins": "library",
+        "at": "../../std/releases/0.52.0"
+      }
+    },
+    {
+      "id": "product.ReachedFromNpm",
+      "kind": "goal",
+      "title": "Reached from npm",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "publication.NpmPublication",
+      "kind": "component",
+      "title": "The library's commands",
+      "fields": {
+        "owner": "trame",
+        "language": "typescript",
+        "deps": {
+          "exposure": "std/tooling.ProgramCommands"
+        }
+      }
+    },
+    {
+      "id": "publication.PublicationWords",
+      "kind": "catalog",
+      "title": "What the publication says",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      }
+    },
+    {
+      "id": "publication.PublishedFromAMachine",
+      "kind": "binding",
+      "title": "Published on npm, from a machine",
+      "fields": {
+        "owner": "trame",
+        "context": "Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.",
+        "consequences": "A project takes it where its commands run, beside libs/commands' CommandsOnAMachine (the engine's project, the commands in the engine's process), and chooses there a function of its own that names its packages on npm.",
+        "rejected": {
+          "The choices written by each project": "the same list everywhere, copied, to keep in step with the library by hand"
+        }
+      }
+    },
+    {
+      "id": "publication.PublishedTakenWhole",
+      "kind": "adr",
+      "title": "Published from a machine, taken whole",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project that publishes on npm chooses the same command and the same realizations for it: written in each, the list would be copied.",
+        "consequences": "A project takes PublishedFromAMachine by a choice of its own and adopts this decision; a project's names on npm stay its own.",
+        "rejected": {
+          "The choices written by each project": "the same list everywhere, copied, to keep in step with the library by hand"
+        }
+      }
+    },
+    {
+      "id": "publication.PublishOnNpm",
+      "kind": "entry",
+      "title": "Published on npm",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "trigger": {
+          "type": "command",
+          "name": "npm-publish",
+          "help": "Publishes on npm the newest version the project froze, unless npm holds it"
+        },
+        "deps": {
+          "project": "std/engine.TheProject",
+          "sources": "std/tooling.OriginSources",
+          "origins": "std/tooling.PackageOrigins",
+          "names": "registry.NpmNames",
+          "say": "publication.PublicationWords",
+          "exit": "std/system.ExitStatus",
+          "posix": "std/system.Posix",
+          "versions": "std/measures.SemanticVersioning",
+          "values": "std/algebra.ValueTypes",
+          "counts": "std/algebra.Counts",
+          "sequences": "std/algebra.Sequences",
+          "texts": "std/algebra.Texts"
+        },
+        "body": {
+          "file": "./code/publish-on-npm.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "registry.NpmAnOrigin",
+      "kind": "adr",
+      "title": "npm, a source among the others",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A project outside Trame's repository has none of its paths, and no registry of the machine holds what it never published: it installs Trame from npm's registry, where each version must be published once.",
+        "consequences": "The source of the origin npm is an add-on of std's OriginSources (NpmRegistry), chosen beside the others; it asks npm's command line through NpmCli, npm itself on a machine. A project names its packages on npm (NpmNames): what it does not name never leaves it.",
+        "rejected": {
+          "npm's command line in the source": "the source would touch the machine, and no scenario could play it",
+          "Every package of the project on npm": "a company's people and what it keeps for itself would leave with its libraries"
+        }
+      }
+    },
+    {
+      "id": "registry.NpmCli",
+      "kind": "port",
+      "title": "npm's command line",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "versions": [
+            "process"
+          ],
+          "install": [
+            "process",
+            "read",
+            "write"
+          ],
+          "publish": [
+            "process",
+            "read",
+            "write"
+          ]
+        }
+      }
+    },
+    {
+      "id": "registry.NpmNames",
+      "kind": "port",
+      "title": "The names on npm",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      }
+    },
+    {
+      "id": "registry.NpmOnTheMachine",
+      "kind": "implementation",
+      "title": "npm on the machine",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "words": "registry.NpmWords",
+          "place": "registry.NpmPlace",
+          "node": "std/system.NodeCli",
+          "encodings": "std/system.NodeEncodings",
+          "json": "std/text.JsonFormatting"
+        },
+        "body": {
+          "file": "./code/npm-on-the-machine.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "registry.NpmPlace",
+      "kind": "decision",
+      "title": "Where npm's versions go",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "directory": "npm",
+          "staging": "trame-npm-",
+          "carries": [
+            "src"
+          ]
+        },
+        "rejected": {
+          "The project's node_modules": "npm owns it: installing the project's packages would take a version of Trame away",
+          "Its documents too": "they name the people who decide what each node says, and the repository's site serves them"
+        }
+      }
+    },
+    {
+      "id": "registry.NpmRegistry",
+      "kind": "implementation",
+      "title": "Packages from npm",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "cli": "registry.NpmCli",
+          "names": "registry.NpmNames",
+          "place": "registry.NpmPlace",
+          "origins": "std/tooling.PackageOrigins",
+          "words": "registry.NpmWords",
+          "manifest": "std/system.NpmManifest"
+        },
+        "body": {
+          "file": "./code/npm-registry.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "registry.NpmWords",
+      "kind": "standard",
+      "title": "npm's command line and manifest",
+      "fields": {
+        "owner": "trame",
+        "source": "npm documentation: npm view, npm install (--prefix, --no-save, --legacy-peer-deps, --ignore-scripts), npm publish (--access); package.json (name, version, files, repository, peerDependencies); node-semver ranges",
+        "url": "https://docs.npmjs.com/cli/commands",
+        "constants": {
+          "program": {
+            "value": "npm",
+            "meaning": "npm's command line"
+          },
+          "view": {
+            "value": "view",
+            "meaning": "What the registry says of a package"
+          },
+          "versions": {
+            "value": "versions",
+            "meaning": "Its versions, the field npm view gives"
+          },
+          "json": {
+            "value": "--json",
+            "meaning": "What npm view gives, written as JSON"
+          },
+          "install": {
+            "value": "install",
+            "meaning": "Installs a package"
+          },
+          "prefix": {
+            "value": "--prefix",
+            "meaning": "Where it installs: the packages go in node_modules under it"
+          },
+          "noSave": {
+            "value": "--no-save",
+            "meaning": "Without writing a manifest"
+          },
+          "peers": {
+            "value": "--legacy-peer-deps",
+            "meaning": "Without the packages it is read with (its peers), which the project installs"
+          },
+          "scripts": {
+            "value": "--ignore-scripts",
+            "meaning": "Without running the scripts a package declares"
+          },
+          "publish": {
+            "value": "publish",
+            "meaning": "Publishes the package of the directory it runs in"
+          },
+          "access": {
+            "value": "--access",
+            "meaning": "Who may install what is published"
+          },
+          "everyone": {
+            "value": "public",
+            "meaning": "Anyone: a package of a scope is private unless published so"
+          },
+          "modules": {
+            "value": "node_modules",
+            "meaning": "Where npm installs packages, under a prefix"
+          },
+          "at": {
+            "value": "@",
+            "meaning": "Between a package and its version"
+          },
+          "manifest": {
+            "value": "package.json",
+            "meaning": "The manifest of a package, at its root"
+          },
+          "name": {
+            "value": "name",
+            "meaning": "The manifest's name of the package"
+          },
+          "version": {
+            "value": "version",
+            "meaning": "Its version"
+          },
+          "files": {
+            "value": "files",
+            "meaning": "What the package holds besides its manifest"
+          },
+          "repository": {
+            "value": "repository",
+            "meaning": "Where its code comes from: what provenance is checked against"
+          },
+          "kind": {
+            "value": "type",
+            "meaning": "In the repository's field: what kind of repository it is"
+          },
+          "git": {
+            "value": "git",
+            "meaning": "A repository of Git"
+          },
+          "url": {
+            "value": "url",
+            "meaning": "In the repository's field: where it is"
+          },
+          "peerDependencies": {
+            "value": "peerDependencies",
+            "meaning": "The packages it is read with, which the project that installs it installs"
+          },
+          "least": {
+            "value": ">=",
+            "meaning": "Before a version: that one or any after it"
+          }
+        }
+      }
+    },
+    {
+      "id": "scenarios.CompiledByTheEngine",
+      "kind": "binding",
+      "title": "The command, on a real graph",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The command reads the project the engine compiled: a graph a scenario wrote by hand would check it against what its author thought the engine gives."
+      }
+    },
+    {
+      "id": "scenarios.HowTheScenariosRun",
+      "kind": "adr",
+      "title": "How the scenarios run",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "context": "npm answers only on the network, with an identity, and what it holds changes; a command proved on a graph written by hand proves only what its author thought.",
+        "consequences": "The source and the command are played over npm kept in memory; the command reads a small project of the library's own, compiled by the engine. npm itself is proved where a project publishes.",
+        "rejected": {
+          "npm's registry in the scenarios": "a build would need the network and an identity, and would publish"
+        }
+      }
+    },
+    {
+      "id": "scenarios.NamesOfTheScenarios",
+      "kind": "function",
+      "title": "Names, as the scenarios decide them",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "names": "scenarios.ScenarioNames"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.NewestPublishedOnce",
+      "kind": "scenario",
+      "title": "The newest version, published once",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "publish": "publication.PublishOnNpm",
+          "kept": "scenarios.NpmKept",
+          "names": "scenarios.ScenarioNames",
+          "packages": "scenarios.ScenarioPackages",
+          "words": "registry.NpmWords",
+          "manifest": "std/system.NpmManifest",
+          "exit": "std/system.ExitStatus",
+          "counts": "std/algebra.Counts",
+          "say": "scenarios.NpmChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.NpmChecks",
+      "kind": "catalog",
+      "title": "What the scenarios check",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.NpmInMemory",
+      "kind": "function",
+      "title": "npm in memory",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "words": "registry.NpmWords"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.NpmKept",
+      "kind": "port",
+      "title": "npm's command line, as a scenario keeps it.",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "holds": [],
+          "installed": [],
+          "published": []
+        }
+      }
+    },
+    {
+      "id": "scenarios.NpmOfTheScenarios",
+      "kind": "binding",
+      "title": "npm, in memory",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "context": "npm answers only on the network, with a person's or a workflow's identity, and what it holds changes with each publication."
+      }
+    },
+    {
+      "id": "scenarios.NpmSourceOfTheScenarios",
+      "kind": "binding",
+      "title": "npm's source, the one origin of the scenarios",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The scenarios play the source the library offers; the path and the registry of the machine are Trame's."
+      }
+    },
+    {
+      "id": "scenarios.PlayedOnTheReleasedProject",
+      "kind": "binding",
+      "title": "Played on the small project",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "context": "The library's own project is the one being compiled when its scenarios play: they compile another, small and of the library's own."
+      }
+    },
+    {
+      "id": "scenarios.ReleasedProject",
+      "kind": "decision",
+      "title": "The small project",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "root": "#npm/samples/released",
+          "today": "2026-12-16"
+        }
+      }
+    },
+    {
+      "id": "scenarios.ScenarioNames",
+      "kind": "decision",
+      "title": "The names of the scenarios",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "names": {
+            "trame": "@acme/trame",
+            "std": "@acme/trame-std",
+            "released": "@acme/released"
+          },
+          "generations": {
+            "before": "0.",
+            "after": ".0"
+          },
+          "repository": "https://github.com/acme/trame"
+        }
+      }
+    },
+    {
+      "id": "scenarios.ScenarioPackages",
+      "kind": "decision",
+      "title": "What the scenarios use",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "project": "/projects/released",
+          "under": ".trame",
+          "held": [
+            "0.1.0",
+            "0.2.0"
+          ],
+          "version": "0.2.0",
+          "from": "/projects/released/releases/0.2.0",
+          "generation": "0.171.0",
+          "peers": {
+            "trame": "0.171.0",
+            "std": "0.52.0",
+            "team": "0.2.0"
+          },
+          "dependencies": {
+            "playwright": "1.63.0"
+          }
+        }
+      }
+    },
+    {
+      "id": "scenarios.SourceAnswersForTheNames",
+      "kind": "scenario",
+      "title": "npm's source answers for the project's names",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "sources": "std/tooling.OriginSources",
+          "origins": "std/tooling.PackageOrigins",
+          "kept": "scenarios.NpmKept",
+          "names": "scenarios.ScenarioNames",
+          "packages": "scenarios.ScenarioPackages",
+          "words": "registry.NpmWords",
+          "manifest": "std/system.NpmManifest",
+          "counts": "std/algebra.Counts",
+          "say": "scenarios.NpmChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.Test",
+      "kind": "environment",
+      "title": "Test",
+      "fields": {
+        "owner": "trame",
+        "evaluates": true
+      }
+    },
+    {
+      "id": "scenarios.TheReleasedProject",
+      "kind": "function",
+      "title": "The small project, chosen",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "released": "scenarios.ReleasedProject"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.UnnamedProjectLeft",
+      "kind": "scenario",
+      "title": "A project npm does not name",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "publish": "publication.PublishOnNpm",
+          "kept": "scenarios.NpmKept",
+          "exit": "std/system.ExitStatus",
+          "counts": "std/algebra.Counts",
+          "say": "scenarios.NpmChecks"
+        },
+        "body": "(function)",
+        "values": [
+          {
+            "names": {},
+            "generations": {
+              "before": "0.",
+              "after": ".0"
+            },
+            "repository": "https://github.com/acme/trame"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sdlc.MergedByPeopleWhenTheyDecided",
+      "kind": "adr",
+      "title": "What people decided is merged by a person",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.",
+        "consequences": "The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.",
+        "rejected": {
+          "Merged by GitHub whatever it changes": "what people decided would reach main without a person",
+          "Merged by a person, always": "each pull request would wait for a person, even one that changes nothing people decided"
+        }
+      }
+    },
+    {
+      "id": "sdlc.NextVersion",
+      "kind": "shipment",
+      "title": "The next version",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "target": "version"
+      }
+    },
+    {
+      "id": "sdlc.OurWayOfMerging",
+      "kind": "binding",
+      "title": "Merged once it holds, unless people decided",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "sdlc.PackagesSafe",
+      "kind": "obligation",
+      "title": "Its packages safe",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "sdlc.PullRequestsOnGitHub",
+      "kind": "decision",
+      "title": "How a pull request is checked on GitHub",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "on": {
+            "pullRequests": [
+              "main"
+            ]
+          },
+          "job": "npm",
+          "runsOn": "ubuntu-24.04",
+          "node": 22,
+          "artefacts": {
+            "days": 30
+          },
+          "runner": "github-actions",
+          "pullRequest": {
+            "review": false
+          }
+        },
+        "rejected": {
+          "Only when a pull request touches the project": "GitHub keeps a pull request waiting for a check it requires and that never ran",
+          "Merged by GitHub whatever it changes": "what people decided would reach main without a person"
+        }
+      }
+    },
+    {
+      "id": "sdlc.PullRequestWorkflow",
+      "kind": "artifact",
+      "title": "The pull requests' workflow",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "path": "../../.github/workflows/npm-pull-request.yml",
+        "media": "application/yaml"
+      }
+    },
+    {
+      "id": "sdlc.RunnersWritten",
+      "kind": "shipment",
+      "title": "The files that run it elsewhere",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "target": "repository"
+      }
+    },
+    {
+      "id": "sdlc.StatementsPublished",
+      "kind": "obligation",
+      "title": "What it states, published",
+      "fields": {
+        "owner": "trame",
+        "params": {
+          "parts": {
+            "goal": true,
+            "adr": true,
+            "assumption": true,
+            "requirement": [
+              "statement"
+            ],
+            "slo": [
+              "statement"
+            ],
+            "decision": [
+              "statement",
+              "rejected"
+            ],
+            "standard": true,
+            "quantity": true,
+            "actor": true,
+            "role": true,
+            "amendment": true,
+            "repeal": true,
+            "approval": true
+          }
+        },
+        "gaps": "error"
+      }
+    },
+    {
+      "id": "sdlc.TheLibrary",
+      "kind": "artifact",
+      "title": "The library of npm",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "path": "src",
+        "version": true,
+        "leaves": [
+          "packages",
+          "releases",
+          "sdlc",
+          "taken"
+        ]
+      }
+    },
+    {
+      "id": "sdlc.VersionMode",
+      "kind": "policy",
+      "title": "How a version is made",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "taken.Browser",
+      "kind": "environment",
+      "title": "Browser",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "taken.commandsLibrary",
+      "kind": "package",
+      "title": "commands",
+      "fields": {
+        "owner": "trame",
+        "packageName": "commands",
+        "version": "0.10.0",
+        "joins": "library",
+        "at": "../commands/releases/0.10.0"
+      }
+    },
+    {
+      "id": "taken.CommandsTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: CommandsOnAMachine",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice."
+      }
+    },
+    {
+      "id": "taken.documentsLibrary",
+      "kind": "package",
+      "title": "documents",
+      "fields": {
+        "owner": "trame",
+        "packageName": "documents",
+        "version": "0.9.0",
+        "joins": "library",
+        "at": "../documents/releases/0.9.0"
+      }
+    },
+    {
+      "id": "taken.JudgedWhereItIsMade",
+      "kind": "adr",
+      "title": "The library judges its own build",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A library's warnings are often what its projects decide; how it judges its own build concerns that build, never a project that imports a version of it.",
+        "consequences": "The library chooses judgment's way AsTheLanguageSays where its build evaluates, beside what else makes its versions.",
+        "rejected": {
+          "Strict judgment for the library itself": "a library's warnings are often what its projects decide"
+        }
+      }
+    },
+    {
+      "id": "taken.LanguageJudgment",
+      "kind": "binding",
+      "title": "Judged as the language says",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The library raises nothing the language does not: its warnings are points to watch, as in any project that says nothing."
+      }
+    },
+    {
+      "id": "taken.Local",
+      "kind": "environment",
+      "title": "Local",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "taken.PageTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: ThePageInABrowser",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has."
+      }
+    },
+    {
+      "id": "taken.TakenFromTheLibraries",
+      "kind": "adr",
+      "title": "Taken from the libraries",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
+        "consequences": "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release."
+      }
+    },
+    {
+      "id": "words.WordsLanguage",
+      "kind": "decision",
+      "title": "The language of the library's words",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "tag": "en-GB"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "packages.ContinuousIntegration",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.Judgment",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.Language",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.People",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.StandardLibrary",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "publication.PublicationWords",
+      "to": "words.WordsLanguage",
+      "kind": "language"
+    },
+    {
+      "from": "publication.PublishedFromAMachine",
+      "to": "publication.PublishOnNpm",
+      "kind": "chooses"
+    },
+    {
+      "from": "publication.PublishedFromAMachine",
+      "to": "registry.NpmRegistry",
+      "kind": "chooses"
+    },
+    {
+      "from": "publication.PublishedFromAMachine",
+      "to": "registry.NpmOnTheMachine",
+      "kind": "chooses"
+    },
+    {
+      "from": "publication.PublishedFromAMachine",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "publication.PublishedTakenWhole",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "publication.PublishedTakenWhole",
+      "to": "publication.PublishedFromAMachine",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "publication.PublishOnNpm",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "publication.PublishOnNpm",
+      "to": "publication.NpmPublication",
+      "kind": "in"
+    },
+    {
+      "from": "publication.PublishOnNpm",
+      "to": "registry.NpmNames",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.PublishOnNpm",
+      "to": "publication.PublicationWords",
+      "kind": "deps"
+    },
+    {
+      "from": "registry.NpmAnOrigin",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "registry.NpmAnOrigin",
+      "to": "registry.NpmRegistry",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "registry.NpmAnOrigin",
+      "to": "registry.NpmCli",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "registry.NpmAnOrigin",
+      "to": "registry.NpmNames",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "registry.NpmOnTheMachine",
+      "to": "registry.NpmCli",
+      "kind": "implements"
+    },
+    {
+      "from": "registry.NpmOnTheMachine",
+      "to": "registry.NpmWords",
+      "kind": "deps"
+    },
+    {
+      "from": "registry.NpmOnTheMachine",
+      "to": "registry.NpmPlace",
+      "kind": "deps"
+    },
+    {
+      "from": "registry.NpmRegistry",
+      "to": "registry.NpmCli",
+      "kind": "deps"
+    },
+    {
+      "from": "registry.NpmRegistry",
+      "to": "registry.NpmNames",
+      "kind": "deps"
+    },
+    {
+      "from": "registry.NpmRegistry",
+      "to": "registry.NpmPlace",
+      "kind": "deps"
+    },
+    {
+      "from": "registry.NpmRegistry",
+      "to": "registry.NpmWords",
+      "kind": "deps"
+    },
+    {
+      "from": "registry.NpmWords",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.CompiledByTheEngine",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.CompiledByTheEngine",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.HowTheScenariosRun",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.HowTheScenariosRun",
+      "to": "scenarios.NpmOfTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.HowTheScenariosRun",
+      "to": "scenarios.NpmSourceOfTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.HowTheScenariosRun",
+      "to": "scenarios.CompiledByTheEngine",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.HowTheScenariosRun",
+      "to": "scenarios.PlayedOnTheReleasedProject",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.NamesOfTheScenarios",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.NamesOfTheScenarios",
+      "to": "registry.NpmNames",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.NamesOfTheScenarios",
+      "to": "scenarios.ScenarioNames",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NewestPublishedOnce",
+      "to": "publication.PublishOnNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.NewestPublishedOnce",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.NewestPublishedOnce",
+      "to": "publication.PublishOnNpm",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NewestPublishedOnce",
+      "to": "scenarios.NpmKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NewestPublishedOnce",
+      "to": "scenarios.ScenarioNames",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NewestPublishedOnce",
+      "to": "scenarios.ScenarioPackages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NewestPublishedOnce",
+      "to": "registry.NpmWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NewestPublishedOnce",
+      "to": "scenarios.NpmChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NpmChecks",
+      "to": "words.WordsLanguage",
+      "kind": "language"
+    },
+    {
+      "from": "scenarios.NpmInMemory",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.NpmInMemory",
+      "to": "registry.NpmCli",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.NpmInMemory",
+      "to": "scenarios.NpmKept",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.NpmInMemory",
+      "to": "registry.NpmWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NpmOfTheScenarios",
+      "to": "scenarios.NpmInMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.NpmOfTheScenarios",
+      "to": "scenarios.NamesOfTheScenarios",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.NpmOfTheScenarios",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.NpmOfTheScenarios",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.NpmSourceOfTheScenarios",
+      "to": "registry.NpmRegistry",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.NpmSourceOfTheScenarios",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.NpmSourceOfTheScenarios",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.PlayedOnTheReleasedProject",
+      "to": "scenarios.TheReleasedProject",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.PlayedOnTheReleasedProject",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.PlayedOnTheReleasedProject",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.SourceAnswersForTheNames",
+      "to": "registry.NpmRegistry",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.SourceAnswersForTheNames",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.SourceAnswersForTheNames",
+      "to": "scenarios.NpmKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SourceAnswersForTheNames",
+      "to": "scenarios.ScenarioNames",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SourceAnswersForTheNames",
+      "to": "scenarios.ScenarioPackages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SourceAnswersForTheNames",
+      "to": "registry.NpmWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SourceAnswersForTheNames",
+      "to": "scenarios.NpmChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.TheReleasedProject",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.TheReleasedProject",
+      "to": "scenarios.ReleasedProject",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.UnnamedProjectLeft",
+      "to": "publication.PublishOnNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.UnnamedProjectLeft",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.UnnamedProjectLeft",
+      "to": "scenarios.ScenarioNames",
+      "kind": "gives"
+    },
+    {
+      "from": "scenarios.UnnamedProjectLeft",
+      "to": "publication.PublishOnNpm",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.UnnamedProjectLeft",
+      "to": "scenarios.NpmKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.UnnamedProjectLeft",
+      "to": "scenarios.NpmChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.MergedByPeopleWhenTheyDecided",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.MergedByPeopleWhenTheyDecided",
+      "to": "sdlc.OurWayOfMerging",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.NextVersion",
+      "to": "sdlc.TheLibrary",
+      "kind": "ships"
+    },
+    {
+      "from": "sdlc.NextVersion",
+      "to": "sdlc.VersionMode",
+      "kind": "policy"
+    },
+    {
+      "from": "sdlc.OurWayOfMerging",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.PackagesSafe",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.PullRequestWorkflow",
+      "to": "sdlc.NextVersion",
+      "kind": "runs"
+    },
+    {
+      "from": "sdlc.PullRequestWorkflow",
+      "to": "sdlc.PullRequestsOnGitHub",
+      "kind": "settings"
+    },
+    {
+      "from": "sdlc.RunnersWritten",
+      "to": "sdlc.PullRequestWorkflow",
+      "kind": "ships"
+    },
+    {
+      "from": "sdlc.StatementsPublished",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.PackagesSafe",
+      "kind": "obligations"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.StatementsPublished",
+      "kind": "obligations"
+    },
+    {
+      "from": "taken.commandsLibrary",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.documentsLibrary",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.JudgedWhereItIsMade",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.JudgedWhereItIsMade",
+      "to": "taken.LanguageJudgment",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.LanguageJudgment",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.LanguageJudgment",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "taken.Browser",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.CommandsTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.PageTaken",
+      "kind": "appliedBy"
+    }
+  ],
+  "open": []
+}

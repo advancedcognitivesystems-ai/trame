@@ -6478,7 +6478,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -6604,7 +6604,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The standard library",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -7490,14 +7490,17 @@
           "origin": [],
           "place": [
             "read",
-            "write"
+            "write",
+            "process"
           ],
           "publish": [
             "read",
-            "write"
+            "write",
+            "process"
           ],
           "versions": [
-            "read"
+            "read",
+            "process"
           ]
         },
         "extension": true
@@ -7525,14 +7528,17 @@
         "declaredEffects": {
           "place": [
             "read",
-            "write"
+            "write",
+            "process"
           ],
           "publish": [
             "read",
-            "write"
+            "write",
+            "process"
           ],
           "versions": [
-            "read"
+            "read",
+            "process"
           ]
         }
       }

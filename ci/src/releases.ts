@@ -200,3 +200,16 @@ export const R0_15_0 = release({
   language: "shared",
   serves: [OneWriterPerPlace, RunsElsewhere],
 })
+
+/**
+ * Version 0.16.0
+ */
+export const R0_16_0 = release({
+  owner: "trame",
+  version: "0.16.0",
+  date: "2026-12-16",
+  what: "A workflow may publish packages on npm by trusted publishing: the workflow's identity proves who publishes",
+  fingerprint: "1489397b176412d2",
+  language: "shared",
+  serves: [OneWriterPerPlace, RunsElsewhere],
+})

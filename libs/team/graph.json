@@ -2,6 +2,45 @@
   "generated": "2026-12-16",
   "nodes": [
     {
+      "id": "npm.OurNamesOnNpm",
+      "kind": "decision",
+      "title": "Our names on npm",
+      "source": "src/npm.ts:15",
+      "fields": {
+        "owner": "ghalaax",
+        "value": {
+          "names": {
+            "trame": "@acs/trame",
+            "std": "@acs/trame-std",
+            "ci": "@acs/trame-ci",
+            "judgment": "@acs/trame-judgment",
+            "documents": "@acs/trame-documents",
+            "commands": "@acs/trame-commands",
+            "data": "@acs/trame-data",
+            "access": "@acs/trame-access",
+            "signatures": "@acs/trame-signatures",
+            "machine": "@acs/trame-machine",
+            "geometry": "@acs/trame-geometry",
+            "npm": "@acs/trame-npm"
+          },
+          "generations": {
+            "before": "0.",
+            "after": ".0"
+          },
+          "repository": "https://github.com/advancedcognitivesystems-ai/trame"
+        },
+        "rejected": {
+          "Each package under a scope of its own": "@trame and its kin may be taken; the company's scope says who publishes",
+          "The generation as the major (171.0.0)": "it would say each generation is stable, which no generation promises yet",
+          "The people of the repository on npm too": "who works on the company's projects is the company's to keep"
+        }
+      },
+      "diagnostics": [
+        "error: Our names on npm ships, and nothing proves it (What it states, published)",
+        "warning: Connected to no root (goal, architecture rule)"
+      ]
+    },
+    {
       "id": "packages.ContinuousIntegration",
       "kind": "package",
       "title": "The library of continuous integration",
@@ -14,7 +53,9 @@
         "from": "path",
         "at": "../../ci/releases/0.15.0"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: ci 0.16.0 is out, the reference names 0.15.0: trame upgrade ci moves it"
+      ]
     },
     {
       "id": "packages.Judgment",
@@ -162,17 +203,24 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:50",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
       },
       "result": {
         "derived": [],
-        "gaps": [],
+        "gaps": [
+          {
+            "node": "npm.OurNamesOnNpm",
+            "obligation": "sdlc.StatementsPublished",
+            "weight": "error"
+          }
+        ],
         "preceded": [],
         "reached": [
           "sdlc.TheLibrary",
+          "npm.OurNamesOnNpm",
           "people.Claude",
           "people.Ghalaax",
           "people.GitHubRunner",
@@ -180,7 +228,9 @@
           "product.DeclaredOnce"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The people of the repository is unknown"
+      ]
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -301,7 +351,7 @@
       "kind": "artifact",
       "title": "The people of the repository",
       "source": "src/sdlc.ts:27",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -315,9 +365,11 @@
       },
       "result": {
         "path": "src",
-        "code": "b954e305"
+        "code": "af18ce4d"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",
@@ -413,7 +465,9 @@
         "joins": "library",
         "at": "../../std/releases/0.51.0"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: std 0.52.0 is out, the reference names 0.51.0: trame upgrade std moves it"
+      ]
     },
     {
       "id": "taken.TakenFromTheLibraries",

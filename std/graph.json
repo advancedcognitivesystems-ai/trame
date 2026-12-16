@@ -8255,7 +8255,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:103",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -8776,7 +8776,9 @@
           "web.WebSpeechApi"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The standard library is unknown"
+      ]
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -8927,7 +8929,7 @@
       "kind": "artifact",
       "title": "The standard library",
       "source": "src/sdlc.ts:28",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -8941,9 +8943,11 @@
       },
       "result": {
         "path": "src",
-        "code": "6c2600a3"
+        "code": "ef8d70cd"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",
@@ -9905,21 +9909,24 @@
       "id": "tooling.OriginSources",
       "kind": "port",
       "title": "The sources of each origin",
-      "source": "src/tooling.ts:577",
+      "source": "src/tooling.ts:586",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
           "origin": [],
           "place": [
             "read",
-            "write"
+            "write",
+            "process"
           ],
           "publish": [
             "read",
-            "write"
+            "write",
+            "process"
           ],
           "versions": [
-            "read"
+            "read",
+            "process"
           ]
         },
         "extension": true
@@ -9932,7 +9939,7 @@
       "id": "tooling.PackageOrigins",
       "kind": "vocabulary",
       "title": "Where a package comes from",
-      "source": "src/tooling.ts:588",
+      "source": "src/tooling.ts:597",
       "fields": {
         "owner": "trame",
         "words": {
@@ -9947,20 +9954,23 @@
       "id": "tooling.PackageSources",
       "kind": "port",
       "title": "Where a package comes from",
-      "source": "src/tooling.ts:561",
+      "source": "src/tooling.ts:569",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
           "place": [
             "read",
-            "write"
+            "write",
+            "process"
           ],
           "publish": [
             "read",
-            "write"
+            "write",
+            "process"
           ],
           "versions": [
-            "read"
+            "read",
+            "process"
           ]
         }
       },
@@ -10153,7 +10163,7 @@
       "id": "tooling.ToolingAsPorts",
       "kind": "adr",
       "title": "The SDLC's tooling is realized once",
-      "source": "src/tooling.ts:604",
+      "source": "src/tooling.ts:613",
       "status": "held",
       "fields": {
         "owner": "trame",

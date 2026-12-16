@@ -55,7 +55,7 @@ Source: Playwright documentation, class Page, event "pageerror" · `https://play
 
 ### Where a package comes from
 
-`PackageOrigins` · `src/tooling.ts:588`
+`PackageOrigins` · `src/tooling.ts:597`
 
 The origins a reference to a package names: by its path (a directory on the machine, the package as it is or a version it froze), from the registry of the machine (a version published there), from npm's (a version the shipment that releases it published there, since std 0.50.0).
 
@@ -139,7 +139,7 @@ Decides 8 branches of the code:
 
 ### The SDLC's tooling is realized once
 
-`ToolingAsPorts` · `src/tooling.ts:604` · status: **held** · published
+`ToolingAsPorts` · `src/tooling.ts:613` · status: **held** · published
 
 The files of a project and a headless browser are ports of the library, each realized for a machine and in memory: every project's checks and deployments use them, and play them in scenarios, rather than calling the machine itself.
 
@@ -382,18 +382,18 @@ An extension point: every realization chosen in an environment answers it, in th
 
 ### The sources of each origin
 
-`OriginSources` · `src/tooling.ts:577`
+`OriginSources` · `src/tooling.ts:586`
 
-Where a package comes from, origin by origin: each strategy answers for one word of PackageOrigins (by its path, from a registry), and every one a choice makes is asked by the origin a reference names. Declared in Trame's graph until std 0.50.0, beside the port it answers for since, so that a library offers the source of an origin (npm's).
+Where a package comes from, origin by origin: each strategy answers for one word of PackageOrigins (by its path, from a registry), and every one a choice makes is asked by the origin a reference names. Declared in Trame's graph until std 0.50.0, beside the port it answers for since, so that a library offers the source of an origin (npm's): a source may run a program for it (npm's command line, since std 0.52.0).
 
 An extension point: every realization chosen in an environment answers it, in the order of the choice.
 
 | Method | What it may do |
 |---|---|
 | `origin` | none |
-| `place` | read, write |
-| `publish` | read, write |
-| `versions` | read |
+| `place` | read, write, process |
+| `publish` | read, write, process |
+| `versions` | read, process |
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -411,21 +411,21 @@ An extension point: every realization chosen in an environment answers it, in th
 
 - Owner: trame
 - Extension point: true
-- Effects: read, write
+- Effects: process, read, write
 
 <a id="PackageSources"></a>
 
 ### Where a package comes from
 
-`PackageSources` · `src/tooling.ts:561`
+`PackageSources` · `src/tooling.ts:569`
 
 A project uses packages (the language of the generation it pins, its libraries) by their name only, each at its version; where the package's files come from is a choice with its strategies: a local path (a directory on the machine, reached through a link under the project), a registry (a package fetched at its version). The project's import map leads to where the strategy placed the package; moving a package elsewhere changes only its source.
 
 | Method | What it may do |
 |---|---|
-| `place` | read, write |
-| `publish` | read, write |
-| `versions` | read |
+| `place` | read, write, process |
+| `publish` | read, write, process |
+| `versions` | read, process |
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -442,7 +442,7 @@ A project uses packages (the language of the generation it pins, its libraries) 
 | [Local](taken.md#Local) | none | — |
 
 - Owner: trame
-- Effects: read, write
+- Effects: process, read, write
 - Applies: [The SDLC's tooling is realized once](#ToolingAsPorts)
 
 <a id="ProgramCommands"></a>

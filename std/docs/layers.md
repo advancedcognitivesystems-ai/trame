@@ -318,7 +318,7 @@ flowchart TB
     n276["Its decisions applied<br/><small>Obligation</small>"]:::neutral
     n277["Its functions verified<br/><small>Obligation</small>"]:::neutral
     n278["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n279["The next version<br/><small>Shipment</small>"]:::held
+    n279["The next version<br/><small>Shipment</small>"]:::unknown
     n280["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n281["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n282["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
@@ -327,7 +327,7 @@ flowchart TB
     n285["Its rules held<br/><small>Obligation</small>"]:::neutral
     n286["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n287["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n288["The standard library<br/><small>Artefact</small>"]:::held
+    n288["The standard library<br/><small>Artefact</small>"]:::unknown
     n289["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph system["Standard library · System"]
