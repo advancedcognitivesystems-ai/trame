@@ -624,7 +624,7 @@ where a reference moved, its documents built (the example at `TestDay`); it stop
 to the library's, its issues are counted apart (the index, the build summary) and its lock leaves them out. A library
 builds its own documents (`cd std && ../trame.sh build`).
 
-**Trame in public: npm** (libs/npm 0.4.0, std 0.53.0, ci 0.16.0, team 0.4.0, g172). Each library's newest version and
+**Trame in public: npm** (libs/npm 0.4.0, std 0.53.0, ci 0.16.0, team 0.4.0, g172–g173). Each library's newest version and
 Trame's newest generation are published on npm under the names of libs/npm's catalog `TrameOnNpm` (`@acsai/trame` for the
 language, a generation numbered `0.<n>.0`; `@acsai/trame-<name>` for each library; the scope `@acs` is someone else's,
 whence libs/npm 0.4.0's amendment `NamesUnderAcsai`): published with libs/npm, so that an

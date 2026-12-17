@@ -460,12 +460,14 @@ const localRegistry = await body_localRegistry({ trees: frozen.limited(diskTrees
 const npmWords = {"program":"npm","view":"view","versions":"versions","json":"--json","install":"install","prefix":"--prefix","noSave":"--no-save","peers":"--legacy-peer-deps","scripts":"--ignore-scripts","publish":"publish","access":"--access","everyone":"public","modules":"node_modules","at":"@","manifest":"package.json","name":"name","version":"version","files":"files","repository":"repository","kind":"type","git":"git","url":"url","peerDependencies":"peerDependencies","least":">="}
 // "npm's dev dependencies and Node's package fields" · standard
 const npmPackaging = {"saveDev":"--save-dev","saveExact":"--save-exact","devDependencies":"devDependencies","exports":"exports","bin":"bin"}
+// "npm's publishers of trust" · standard
+const npmTrust = {"trust":"trust","github":"github","list":"list","file":"--file","repo":"--repo","allowPublish":"--allow-publish","yes":"--yes"}
 // "Where npm's versions go, now" · decision
 const npmPlacement = {"staging":"trame-npm-","library":{"carries":["src"],"offers":{"*":"src/*.ts"}}}
 // "npm on the machine" · implementation, for "npm's command line"
-const npmOnTheMachine = await body_npmOnTheMachine({ words: npmWords, packaging: npmPackaging, place: npmPlacement, node: nodeCli, encodings: nodeEncodings, json: jsonFormatting })
+const npmOnTheMachine = await body_npmOnTheMachine({ words: npmWords, packaging: npmPackaging, trusting: npmTrust, place: npmPlacement, node: nodeCli, encodings: nodeEncodings, json: jsonFormatting })
 // "Trame on npm" · decision
-const trameOnNpm = {"names":{"trame":"@acs/trame","std":"@acs/trame-std","ci":"@acs/trame-ci","judgment":"@acs/trame-judgment","documents":"@acs/trame-documents","commands":"@acs/trame-commands","data":"@acs/trame-data","access":"@acs/trame-access","signatures":"@acs/trame-signatures","machine":"@acs/trame-machine","geometry":"@acs/trame-geometry","npm":"@acs/trame-npm"},"language":"trame","generations":{"before":"0.","after":".0"},"repository":"https://github.com/advancedcognitivesystems-ai/trame"}
+const trameOnNpm = {"names":{"trame":"@acsai/trame","std":"@acsai/trame-std","ci":"@acsai/trame-ci","judgment":"@acsai/trame-judgment","documents":"@acsai/trame-documents","commands":"@acsai/trame-commands","data":"@acsai/trame-data","access":"@acsai/trame-access","signatures":"@acsai/trame-signatures","machine":"@acsai/trame-machine","geometry":"@acsai/trame-geometry","npm":"@acsai/trame-npm"},"language":"trame","generations":{"before":"0.","after":".0"},"repository":"https://github.com/advancedcognitivesystems-ai/trame"}
 // "Trame's names" · function, for "The names on npm"
 const namesOfTrame = await frozen.body(NamesOfTrame)({ names: trameOnNpm })
 // "Packages from npm" · implementation, for "The sources of each origin"
