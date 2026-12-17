@@ -50,7 +50,7 @@ export const KeysCheckedHere = binding({
  * npm
  * The library that publishes the project's versions on npm, at the version the language's home uses.
  */
-export const npmLibrary = pkg({ owner: "trame", packageName: "npm", version: "0.3.0", joins: "library", at: "../npm/releases/0.3.0", serves: [VersionsThatHold] })
+export const npmLibrary = pkg({ owner: "trame", packageName: "npm", version: "0.4.0", joins: "library", at: "../npm/releases/0.4.0", serves: [VersionsThatHold] })
 
 /**
  * What libs/npm offers, taken: PublishedFromAMachine

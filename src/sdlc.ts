@@ -857,7 +857,7 @@ export const GenerationsPublished = binding({
 
 /**
  * On npm
- * The newest generation, published on npm as @acs/trame unless npm holds it: by GitHub Actions at each push on main, by
+ * The newest generation, published on npm as @acsai/trame unless npm holds it: by GitHub Actions at each push on main, by
  * trusted publishing, once a person published its first version from a machine. It proves the foundations: the
  * generation itself was proved by the shipment that froze it.
  */

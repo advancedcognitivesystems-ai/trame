@@ -74,7 +74,7 @@ A library the project builds on, at the version the language's home uses, from t
 The library that publishes the project's versions on npm, at the version the language's home uses, from the registry of this machine.
 
 - Name: `npm`
-- Version: `0.3.0`
+- Version: `0.4.0`
 - Installed: Not installed in the project: its lockfile lists no npm
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry

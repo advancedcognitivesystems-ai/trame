@@ -4,17 +4,17 @@
 
 > **7 points to watch · 26 scenario checks passed out of 26**
 
-| Module | Goals | Standards | Decisions | Architecture decisions | Repeals | Components | Ports | Releases | Functions | Entry points | Message catalogs | Implementations | Packages | Technical choices | Environments | Scenarios | Artefacts | Shipments | Obligations | Policies | Open issues |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [npm · Packages](packages.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [npm · Product](product.md) | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [npm · Publication](publication.md) | 0 | 1 | 0 | 2 | 1 | 1 | 1 | 0 | 1 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [npm · The registry](registry.md) | 0 | 3 | 3 | 2 | 1 | 0 | 2 | 0 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [npm · Releases](releases.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [npm · Scenarios](scenarios.md) | 0 | 0 | 3 | 2 | 0 | 0 | 1 | 0 | 4 | 0 | 1 | 0 | 0 | 5 | 1 | 6 | 0 | 0 | 0 | 0 | 0 |
-| [npm · SDLC](sdlc.md) | 0 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 3 | 3 | 2 | 1 | 7 |
-| [npm · What it takes](taken.md) | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 4 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [npm · Words](words.md) | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Module | Goals | Standards | Decisions | Architecture decisions | Amendments | Repeals | Components | Ports | Releases | Functions | Entry points | Message catalogs | Implementations | Packages | Technical choices | Environments | Scenarios | Artefacts | Shipments | Obligations | Policies | Open issues |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [npm · Packages](packages.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [npm · Product](product.md) | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [npm · Publication](publication.md) | 0 | 1 | 0 | 2 | 0 | 1 | 1 | 1 | 0 | 1 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [npm · The registry](registry.md) | 0 | 3 | 3 | 2 | 1 | 1 | 0 | 2 | 0 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [npm · Releases](releases.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [npm · Scenarios](scenarios.md) | 0 | 0 | 3 | 2 | 0 | 0 | 0 | 1 | 0 | 4 | 0 | 1 | 0 | 0 | 5 | 1 | 6 | 0 | 0 | 0 | 0 | 0 |
+| [npm · SDLC](sdlc.md) | 0 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 3 | 3 | 2 | 1 | 7 |
+| [npm · What it takes](taken.md) | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 4 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [npm · Words](words.md) | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Libraries
 

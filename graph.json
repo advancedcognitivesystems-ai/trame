@@ -6905,10 +6905,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/npm/releases/0.3.0"
+        "at": "libs/npm/releases/0.4.0"
       },
       "diagnostics": []
     },
@@ -17695,7 +17695,7 @@
       },
       "result": {
         "path": "src",
-        "code": "b94ea5fc"
+        "code": "bcefef76"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

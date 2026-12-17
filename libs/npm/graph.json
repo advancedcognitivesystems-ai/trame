@@ -317,7 +317,7 @@
       "id": "registry.InTheProjectsModules",
       "kind": "adr",
       "title": "In the project's modules",
-      "source": "src/registry.ts:294",
+      "source": "src/registry.ts:314",
       "fields": {
         "owner": "trame",
         "context": "A project outside the repository runs the engine its graph pins, and npx runs the one its manifest names: placed apart from the project's modules, the engine would be installed twice, and npm could not check a library's peers against the language the project pins.",
@@ -333,7 +333,7 @@
       "id": "registry.NamesOfTrame",
       "kind": "function",
       "title": "Trame's names",
-      "source": "src/registry.ts:76",
+      "source": "src/registry.ts:96",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -345,10 +345,41 @@
       "diagnostics": []
     },
     {
+      "id": "registry.NamesUnderAcsai",
+      "kind": "amendment",
+      "title": "Trame under the scope acsai",
+      "source": "src/registry.ts:77",
+      "fields": {
+        "owner": "ghalaax",
+        "why": "the scope @acs is someone else's on npm; ghalaax created the organization @acsai for the company's packages",
+        "from": "2026-12-17",
+        "patch": {
+          "value": {
+            "names": {
+              "trame": "@acsai/trame",
+              "std": "@acsai/trame-std",
+              "ci": "@acsai/trame-ci",
+              "judgment": "@acsai/trame-judgment",
+              "documents": "@acsai/trame-documents",
+              "commands": "@acsai/trame-commands",
+              "data": "@acsai/trame-data",
+              "access": "@acsai/trame-access",
+              "signatures": "@acsai/trame-signatures",
+              "machine": "@acsai/trame-machine",
+              "geometry": "@acsai/trame-geometry",
+              "npm": "@acsai/trame-npm"
+            }
+          }
+        }
+      },
+      "active": true,
+      "diagnostics": []
+    },
+    {
       "id": "registry.NpmAnOrigin",
       "kind": "adr",
       "title": "npm, a source among the others",
-      "source": "src/registry.ts:278",
+      "source": "src/registry.ts:298",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -365,7 +396,7 @@
       "id": "registry.NpmCli",
       "kind": "port",
       "title": "npm's command line",
-      "source": "src/registry.ts:115",
+      "source": "src/registry.ts:135",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -399,7 +430,7 @@
       "id": "registry.NpmNames",
       "kind": "port",
       "title": "The names on npm",
-      "source": "src/registry.ts:42",
+      "source": "src/registry.ts:43",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -410,7 +441,7 @@
       "id": "registry.NpmOnTheMachine",
       "kind": "implementation",
       "title": "npm on the machine",
-      "source": "src/registry.ts:266",
+      "source": "src/registry.ts:286",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -433,7 +464,7 @@
       "id": "registry.NpmPackaging",
       "kind": "standard",
       "title": "npm's dev dependencies and Node's package fields",
-      "source": "src/registry.ts:165",
+      "source": "src/registry.ts:185",
       "fields": {
         "owner": "trame",
         "source": "npm documentation: npm install (--save-dev, --save-exact); package.json (bin, devDependencies); Node.js documentation, Packages: \"exports\", \"imports\", subpath patterns",
@@ -467,7 +498,7 @@
       "id": "registry.NpmPlace",
       "kind": "decision",
       "title": "Where npm's versions go",
-      "source": "src/registry.ts:206",
+      "source": "src/registry.ts:226",
       "fields": {
         "owner": "trame",
         "value": {
@@ -489,7 +520,7 @@
       "id": "registry.NpmPlacement",
       "kind": "decision",
       "title": "Where npm's versions go, now",
-      "source": "src/registry.ts:222",
+      "source": "src/registry.ts:242",
       "fields": {
         "owner": "trame",
         "value": {
@@ -514,7 +545,7 @@
       "id": "registry.NpmPlaceRepealed",
       "kind": "repeal",
       "title": "Installed in the project's modules",
-      "source": "src/registry.ts:235",
+      "source": "src/registry.ts:255",
       "fields": {
         "owner": "trame",
         "why": "Saved as exact dev dependencies, the versions npm installs in a project stay there: the reason it rejected the project's node_modules no longer holds, and a project then pinned the engine twice (NpmPlacement)"
@@ -526,7 +557,7 @@
       "id": "registry.NpmRegistry",
       "kind": "implementation",
       "title": "Packages from npm",
-      "source": "src/registry.ts:248",
+      "source": "src/registry.ts:268",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -552,7 +583,7 @@
       "id": "registry.NpmTrust",
       "kind": "standard",
       "title": "npm's publishers of trust",
-      "source": "src/registry.ts:184",
+      "source": "src/registry.ts:204",
       "fields": {
         "owner": "trame",
         "source": "npm documentation: npm trust (github, list; --file, --repo, --allow-publish, --yes, --json)",
@@ -594,7 +625,7 @@
       "id": "registry.NpmWords",
       "kind": "standard",
       "title": "npm's command line and manifest",
-      "source": "src/registry.ts:127",
+      "source": "src/registry.ts:147",
       "fields": {
         "owner": "trame",
         "source": "npm documentation: npm view, npm install (--prefix, --no-save, --legacy-peer-deps, --ignore-scripts), npm publish (--access); package.json (name, version, files, repository, peerDependencies); node-semver ranges",
@@ -704,23 +735,23 @@
       "id": "registry.TrameOnNpm",
       "kind": "decision",
       "title": "Trame on npm",
-      "source": "src/registry.ts:51",
+      "source": "src/registry.ts:52",
       "fields": {
         "owner": "ghalaax",
         "value": {
           "names": {
-            "trame": "@acs/trame",
-            "std": "@acs/trame-std",
-            "ci": "@acs/trame-ci",
-            "judgment": "@acs/trame-judgment",
-            "documents": "@acs/trame-documents",
-            "commands": "@acs/trame-commands",
-            "data": "@acs/trame-data",
-            "access": "@acs/trame-access",
-            "signatures": "@acs/trame-signatures",
-            "machine": "@acs/trame-machine",
-            "geometry": "@acs/trame-geometry",
-            "npm": "@acs/trame-npm"
+            "trame": "@acsai/trame",
+            "std": "@acsai/trame-std",
+            "ci": "@acsai/trame-ci",
+            "judgment": "@acsai/trame-judgment",
+            "documents": "@acsai/trame-documents",
+            "commands": "@acsai/trame-commands",
+            "data": "@acsai/trame-data",
+            "access": "@acsai/trame-access",
+            "signatures": "@acsai/trame-signatures",
+            "machine": "@acsai/trame-machine",
+            "geometry": "@acsai/trame-geometry",
+            "npm": "@acsai/trame-npm"
           },
           "language": "trame",
           "generations": {
@@ -736,6 +767,25 @@
           "In the company's catalog of its people (libs/team)": "never published: an engine installed from npm could not name the packages it installs"
         }
       },
+      "amendedBy": [
+        {
+          "by": "registry.NamesUnderAcsai",
+          "paths": [
+            "value.names.access",
+            "value.names.ci",
+            "value.names.commands",
+            "value.names.data",
+            "value.names.documents",
+            "value.names.geometry",
+            "value.names.judgment",
+            "value.names.machine",
+            "value.names.npm",
+            "value.names.signatures",
+            "value.names.std",
+            "value.names.trame"
+          ]
+        }
+      ],
       "diagnostics": []
     },
     {
@@ -779,6 +829,21 @@
         "date": "2026-12-16",
         "what": "Trame's names on npm, published with the library; versions installed as exact dev dependencies; manifests Node resolves by name; which versions a project froze and what each publishes, a strategy",
         "fingerprint": "d8debc1d902a9ea1",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_3_0",
+      "kind": "release",
+      "title": "Version 0.3.0",
+      "source": "src/releases.ts:51",
+      "fields": {
+        "owner": "trame",
+        "version": "0.3.0",
+        "date": "2026-12-17",
+        "what": "trame npm-publish-all: every project of the repository published with one command at its root, the first time with --first, which attaches each package's workflow as its publisher of trust",
+        "fingerprint": "1069489c1f4e213d",
         "language": "shared"
       },
       "diagnostics": []
@@ -1431,6 +1496,7 @@
           "publication.ReleasesOfALibrary",
           "registry.InTheProjectsModules",
           "registry.NamesOfTrame",
+          "registry.NamesUnderAcsai",
           "registry.NpmAnOrigin",
           "registry.NpmCli",
           "registry.NpmNames",
@@ -1551,6 +1617,7 @@
           "publication.ReleasesOfALibrary",
           "registry.InTheProjectsModules",
           "registry.NamesOfTrame",
+          "registry.NamesUnderAcsai",
           "registry.NpmAnOrigin",
           "registry.NpmCli",
           "registry.NpmNames",
@@ -1742,7 +1809,7 @@
       },
       "result": {
         "path": "src",
-        "code": "6281406d"
+        "code": "93c9f4a2"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -2202,6 +2269,11 @@
       "kind": "deps"
     },
     {
+      "from": "registry.NamesUnderAcsai",
+      "to": "registry.TrameOnNpm",
+      "kind": "amends"
+    },
+    {
       "from": "registry.NpmAnOrigin",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
@@ -2343,6 +2415,11 @@
     },
     {
       "from": "releases.R0_2_0",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_3_0",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
     },

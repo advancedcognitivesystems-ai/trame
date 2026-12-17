@@ -1062,7 +1062,7 @@ The versions the language's home froze are its generations, by their number; one
 - Parameters: `project` ← [The project at hand](../std/releases/0.53.0/docs/engine.md#TheProject) · `records` ← [Records of the releases](generations.md#ReleaseRecords) · `reading` ← [File reading](architecture.md#FileReading) · `trees` ← [File trees](architecture.md#FileTrees) · `paths` ← [Paths](architecture.md#Paths) · `layout` ← [Project layout](conventions.md#Layout) · `names` ← [The language's names](conventions.md#LanguageNames) · `start` ← [How a project starts](conventions.md#ProjectStart) · `specifiers` ← [Node.js module specifiers](../std/releases/0.53.0/docs/system.md#NodeModuleSpecifiers) · `encodings` ← [Node.js character encodings](../std/releases/0.53.0/docs/system.md#NodeEncodings)
 - Body: `./code/sdlc/generations-on-npm.ts` (typescript)
 - Effects: asynchronous, read, write
-- Implements: [The versions a project froze](../libs/npm/releases/0.3.0/docs/publication.md#FrozenVersions)
+- Implements: [The versions a project froze](../libs/npm/releases/0.4.0/docs/publication.md#FrozenVersions)
 - Chosen by: [Trame's generations published from a machine](#GenerationsPublished)
 - Applies: [The engine on npm](#TheEngineOnNpm)
 
@@ -1209,14 +1209,14 @@ In [Local](architecture.md#Local):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| the command npm-publish-all | [Every project of the repository, published on npm](../libs/npm/releases/0.3.0/docs/publication.md#PublishAllOnNpm) | a command of a library |
-| the command npm-publish | [Published on npm](../libs/npm/releases/0.3.0/docs/publication.md#PublishOnNpm) | a command of a library |
-| [The versions a project froze](../libs/npm/releases/0.3.0/docs/publication.md#FrozenVersions) | [The language's generations, on npm](#GenerationsOfTheLanguage) | an implementation |
+| the command npm-publish-all | [Every project of the repository, published on npm](../libs/npm/releases/0.4.0/docs/publication.md#PublishAllOnNpm) | a command of a library |
+| the command npm-publish | [Published on npm](../libs/npm/releases/0.4.0/docs/publication.md#PublishOnNpm) | a command of a library |
+| [The versions a project froze](../libs/npm/releases/0.4.0/docs/publication.md#FrozenVersions) | [The language's generations, on npm](#GenerationsOfTheLanguage) | an implementation |
 
 Context: 
 
 - Decided by: trame
-- Chooses: [Published on npm](../libs/npm/releases/0.3.0/docs/publication.md#PublishOnNpm), [Every project of the repository, published on npm](../libs/npm/releases/0.3.0/docs/publication.md#PublishAllOnNpm), [The language's generations, on npm](#GenerationsOfTheLanguage)
+- Chooses: [Published on npm](../libs/npm/releases/0.4.0/docs/publication.md#PublishOnNpm), [Every project of the repository, published on npm](../libs/npm/releases/0.4.0/docs/publication.md#PublishAllOnNpm), [The language's generations, on npm](#GenerationsOfTheLanguage)
 - In: [Local](architecture.md#Local)
 - Follows: [Command](../std/releases/0.53.0/docs/patterns.md#Command)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -2521,7 +2521,7 @@ Not shipped yet.
 
 - Owner: trame
 - Ships: [The engine](#TheEngine)
-- Deployed by: [Published on npm](../libs/npm/releases/0.3.0/docs/publication.md#PublishOnNpm)
+- Deployed by: [Published on npm](../libs/npm/releases/0.4.0/docs/publication.md#PublishOnNpm)
 - Programs assembled for: [Local](architecture.md#Local)
 - Run elsewhere by: [The npm workflow](#NpmWorkflow)
 

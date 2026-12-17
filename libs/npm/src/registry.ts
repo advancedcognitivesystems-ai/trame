@@ -8,6 +8,7 @@ import { implementation } from "#trame/kinds/implementation"
 import { adr } from "#trame/kinds/adr"
 import { repeal } from "#trame/kinds/repeal"
 import { fn } from "#trame/kinds/function"
+import { amend } from "#trame/kinds/amendment"
 import { OriginSources, PackageOrigins } from "#std/tooling"
 import { NodeCli, NodeEncodings, NodeModuleSpecifiers, NpmManifest } from "#std/system"
 import { JsonFormatting } from "#std/text"
@@ -66,6 +67,25 @@ export const TrameOnNpm = decision<NamesOnNpm>({
     "The people of the repository on npm too": "who works on the company's projects is the company's to keep",
     "In the company's catalog of its people (libs/team)": "never published: an engine installed from npm could not name the packages it installs",
   },
+})
+
+/**
+ * Trame under the scope acsai
+ * The scope acs belongs to someone else on npm: the company's packages are published in its organization acsai, which
+ * ghalaax created for them on 17 December (libs/npm 0.4.0). No package of Trame was ever published under acs.
+ */
+export const NamesUnderAcsai = amend(TrameOnNpm, {
+  value: {
+    names: {
+      trame: "@acsai/trame", std: "@acsai/trame-std", ci: "@acsai/trame-ci", judgment: "@acsai/trame-judgment", documents: "@acsai/trame-documents",
+      commands: "@acsai/trame-commands", data: "@acsai/trame-data", access: "@acsai/trame-access", signatures: "@acsai/trame-signatures",
+      machine: "@acsai/trame-machine", geometry: "@acsai/trame-geometry", npm: "@acsai/trame-npm",
+    },
+  },
+}, {
+  owner: "ghalaax",
+  why: "the scope @acs is someone else's on npm; ghalaax created the organization @acsai for the company's packages",
+  from: "2026-12-17",
 })
 
 /**

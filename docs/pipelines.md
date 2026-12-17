@@ -563,7 +563,7 @@ flowchart TB
 | 1 | produce | [The engine](sdlc.md#TheEngine) · `src` | — | — | **unknown** | 10 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 3 | prove | [The engine](sdlc.md#TheEngine) | — | the shipment | **unknown** | 10 December 2026 by claude  |
-| 4 | deploy | [Published on npm](../libs/npm/releases/0.3.0/docs/publication.md#PublishOnNpm) | itself | — | **held** |  |
+| 4 | deploy | [Published on npm](../libs/npm/releases/0.4.0/docs/publication.md#PublishOnNpm) | itself | — | **held** |  |
 | 5 | record | [On npm](sdlc.md#OnNpm) | — | — | **unknown** |  |
 
 `trame ship OnNpm --by <name>`

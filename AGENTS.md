@@ -71,7 +71,7 @@ the repository, `npx trame` runs the same launcher, installed from npm):
 ./trame.sh release <version> "what" --by <name>   # in a library: ships its version, then freezes it, with its documents (g101)
 ./trame.sh npm-publish [--first]       # libs/npm's, in each library and in Trame: the newest version (or generation) it froze, on npm unless npm holds it
 ./trame.sh npm-publish-all [--first]   # libs/npm's (0.3.0), at the repository's root: npm-publish in each project npm names, the language last; --first, a person's, from a machine: each package's first version, then its workflow attached as its publisher of trust
-npx @acs/trame init "Title" --by <owner>   # outside the repository: starts a project from npm (g172); then npx trame <command>
+npx @acsai/trame init "Title" --by <owner>   # outside the repository: starts a project from npm (g172); then npx trame <command>
 ./trame.sh publish [--migrate "why"]   # freezes, part by part, what people decided in trame.lock (--migrate: a form changed, never a value; g108)
 ./trame.sh deliver [delivery]          # writes the deliveries: a page a browser opens as it is
 ./trame.sh ship <shipment> --by <name> [--dry-run] [--promote "what"]   # builds, checks, refuses or deploys (section 4b)
@@ -624,9 +624,10 @@ where a reference moved, its documents built (the example at `TestDay`); it stop
 to the library's, its issues are counted apart (the index, the build summary) and its lock leaves them out. A library
 builds its own documents (`cd std && ../trame.sh build`).
 
-**Trame in public: npm** (libs/npm 0.3.0, std 0.53.0, ci 0.16.0, team 0.4.0, g172). Each library's newest version and
-Trame's newest generation are published on npm under the names of libs/npm's catalog `TrameOnNpm` (`@acs/trame` for the
-language, a generation numbered `0.<n>.0`; `@acs/trame-<name>` for each library): published with libs/npm, so that an
+**Trame in public: npm** (libs/npm 0.4.0, std 0.53.0, ci 0.16.0, team 0.4.0, g172). Each library's newest version and
+Trame's newest generation are published on npm under the names of libs/npm's catalog `TrameOnNpm` (`@acsai/trame` for the
+language, a generation numbered `0.<n>.0`; `@acsai/trame-<name>` for each library; the scope `@acs` is someone else's,
+whence libs/npm 0.4.0's amendment `NamesUnderAcsai`): published with libs/npm, so that an
 engine installed from npm reads it; libs/team, the people, is named nowhere and stays the company's (its catalog of
 names is repealed). The source of the origin `npm` is libs/npm's `NpmRegistry`, an add-on of std's `OriginSources` over
 npm's command line (`NpmCli`, `NpmOnTheMachine`), which the engine takes too (g172, Trame's ADR `ProjectsFromNpm`): a
@@ -653,7 +654,7 @@ that declares none (geometry) is published by hand, from a machine, each time. U
 says so and publishes nothing; run again, the command publishes what npm does not hold yet and stops at the first
 project that fails. Never run `npm-publish` or `npm-publish-all` for someone: they publish in the name of whoever is
 logged in to npm.
-Outside the repository, `npx @acs/trame init "Title" --by <owner>` in an empty directory starts a project from npm (init
+Outside the repository, `npx @acsai/trame init "Title" --by <owner>` in an empty directory starts a project from npm (init
 asks the origins which one placed the engine that runs, std's `holds`, and references the language and the libraries
 the engine was made with from there, those the origin holds, placed before the manifest), then `npx trame build`.
 geometry, run from the registry of a machine, has no runner on GitHub: it publishes from a machine only.
@@ -1181,7 +1182,7 @@ elements), a port answered differently in several environments is answered as in
 - TypeScript 7.1's API reads a project right only as a configured project: a program made from options alone
   (`createPrograms`) loses Node's types and reads the kernel twice. `CheckedByTypeScriptSeven` serves the engine's
   configuration in place of the project's tsconfig.json, through the API's file system, and opens it as a project.
-- An engine installed from npm lies inside the project it reads (`node_modules/@acs/trame`): before g172 its kinds'
+- An engine installed from npm lies inside the project it reads (`node_modules/@acsai/trame`): before g172 its kinds'
   catalogs of words were judged as the project's own language (`literal-in-language`), its kinds and views written into
   the project's tsconfig.json, and its own files led to the project's libraries. Since g172 the project API tells the
   engine's own files apart (`ofTheEngine`), unless the project lies within the engine (the language's home).
@@ -1194,6 +1195,8 @@ elements), a port answered differently in several environments is answered as in
   directory, whether its packages are installed: through the link `.trame/trame`, or by CommonJS (which `NODE_PATH`
   reaches), a generation of the registry found the repository's packages, never installed its own, and failed to import
   `typescript`.
+- A documentation comment reads a word that starts with `@` as a tag of JSDoc, even within a line: a title written
+  "Trame under @acsai" became "Trame under ". Name a scope without its `@` in a node's comment (libs/npm 0.4.0).
 - `npm-publish` in Trame reads the records of the generations from `graph.json` (the archive of each one's language):
   build Trame after a promotion, so that the newest generation is there, before its workflow publishes it.
 

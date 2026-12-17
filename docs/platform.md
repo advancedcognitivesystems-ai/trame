@@ -956,14 +956,14 @@ In [Local](architecture.md#Local):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [The sources of each origin](../std/releases/0.53.0/docs/tooling.md#OriginSources) | [Packages from npm](../libs/npm/releases/0.3.0/docs/registry.md#NpmRegistry) | an implementation |
+| [The sources of each origin](../std/releases/0.53.0/docs/tooling.md#OriginSources) | [Packages from npm](../libs/npm/releases/0.4.0/docs/registry.md#NpmRegistry) | an implementation |
 | [The sources of each origin](../std/releases/0.53.0/docs/tooling.md#OriginSources) | [Packages by their local path](#LocalPaths) | an implementation |
 | [The sources of each origin](../std/releases/0.53.0/docs/tooling.md#OriginSources) | [Packages from the local registry](#LocalRegistry) | an implementation |
 
 Context: 
 
 - Decided by: trame
-- Chooses: [Packages by their local path](#LocalPaths), [Packages from the local registry](#LocalRegistry), [Packages from npm](../libs/npm/releases/0.3.0/docs/registry.md#NpmRegistry)
+- Chooses: [Packages by their local path](#LocalPaths), [Packages from the local registry](#LocalRegistry), [Packages from npm](../libs/npm/releases/0.4.0/docs/registry.md#NpmRegistry)
 - In: [Local](architecture.md#Local)
 - Follows: [Plugin](../std/releases/0.53.0/docs/patterns.md#Plugin)
 - Applies: [The sources of the origins are chosen](#OriginsChosen), [A project reaches Trame from npm](#ProjectsFromNpm)
@@ -1190,12 +1190,12 @@ In [Local](architecture.md#Local):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [npm's command line](../libs/npm/releases/0.3.0/docs/registry.md#NpmCli) | [npm on the machine](../libs/npm/releases/0.3.0/docs/registry.md#NpmOnTheMachine) | an implementation |
+| [npm's command line](../libs/npm/releases/0.4.0/docs/registry.md#NpmCli) | [npm on the machine](../libs/npm/releases/0.4.0/docs/registry.md#NpmOnTheMachine) | an implementation |
 
 Context: 
 
 - Decided by: trame
-- Chooses: [npm on the machine](../libs/npm/releases/0.3.0/docs/registry.md#NpmOnTheMachine)
+- Chooses: [npm on the machine](../libs/npm/releases/0.4.0/docs/registry.md#NpmOnTheMachine)
 - In: [Local](architecture.md#Local)
 - Follows: [Adapter](../std/releases/0.53.0/docs/patterns.md#Adapter)
 - Applies: [A project reaches Trame from npm](#ProjectsFromNpm)
@@ -1377,12 +1377,12 @@ In [Local](architecture.md#Local):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [The names on npm](../libs/npm/releases/0.3.0/docs/registry.md#NpmNames) | [Trame's names](../libs/npm/releases/0.3.0/docs/registry.md#NamesOfTrame) | a function |
+| [The names on npm](../libs/npm/releases/0.4.0/docs/registry.md#NpmNames) | [Trame's names](../libs/npm/releases/0.4.0/docs/registry.md#NamesOfTrame) | a function |
 
 Context: 
 
 - Decided by: trame
-- Chooses: [Trame's names](../libs/npm/releases/0.3.0/docs/registry.md#NamesOfTrame)
+- Chooses: [Trame's names](../libs/npm/releases/0.4.0/docs/registry.md#NamesOfTrame)
 - In: [Local](architecture.md#Local)
 - Follows: [Strategy](../std/releases/0.53.0/docs/patterns.md#Strategy)
 - Applies: [A project reaches Trame from npm](#ProjectsFromNpm)
