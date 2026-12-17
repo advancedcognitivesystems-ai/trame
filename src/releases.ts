@@ -2573,3 +2573,18 @@ export const G172 = release({
   archive: "65b7699c17b5b8d9",
   assembledBy: G171,
 })
+
+/**
+ * Generation 173
+ */
+export const G173 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g173",
+  date: "2026-12-17",
+  what: "Trame's packages under the scope acsai on npm: the engine installs a project's packages by the names libs/npm 0.4.0 gives (@acsai/trame-<name>)",
+  fingerprint: "3cbd618493542395",
+  language: "shared",
+  archive: "65b7699c17b5b8d9",
+  assembledBy: G172,
+})

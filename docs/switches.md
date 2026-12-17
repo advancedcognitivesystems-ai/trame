@@ -248,7 +248,7 @@ What the body receives, or what a port answers with it: the product's data
 | [The fingerprint of an engine](engine.md#EngineFingerprint) | 9 | 2 |
 | [Fingerprints](engine.md#Fingerprints) | 3 | 3 |
 | [A measure in a fresh process](engine.md#FreshMeasure) | 3 | 1 |
-| [Graph](engine.md#GraphApi) | 86 | 54 |
+| [Graph](engine.md#GraphApi) | 86 | 52 |
 | [Judged harder](engine.md#JudgedHarder) | 5 | 3 |
 | [Laws](engine.md#Laws) | 41 | 21 |
 | [Lock](engine.md#Lock) | 16 | 2 |

@@ -28,10 +28,10 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The library of npm](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 16 December 2026 by claude  |
+| 1 | produce | [The library of npm](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 17 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The library of npm](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 16 December 2026 by claude  |
-| 4 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 16 December 2026 by claude `evidence/shipments/NextVersion-2026-12-16-cb2b98e4.json` |
+| 3 | prove | [The library of npm](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 17 December 2026 by claude  |
+| 4 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 17 December 2026 by claude `evidence/shipments/NextVersion-2026-12-17-db8d2321.json` |
 
 `trame ship NextVersion --by <name>`
 
@@ -63,9 +63,9 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The library of npm](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 16 December 2026 by claude  |
+| 1 | produce | [The library of npm](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 17 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The library of npm](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 16 December 2026 by claude  |
+| 3 | prove | [The library of npm](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 17 December 2026 by claude  |
 | 4 | deploy | [Published on npm](publication.md#PublishOnNpm) | itself | — | **held** |  |
 | 5 | record | [On npm](sdlc.md#OnNpm) | — | — | **unknown** |  |
 

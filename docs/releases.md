@@ -1728,6 +1728,27 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 171](#G171)
+- Assembled: [Generation 173](#G173)
+
+<a id="G173"></a>
+
+### Generation 173
+
+`G173` · `src/releases.ts:2580`
+
+Trame's packages under the scope acsai on npm: the engine installs a project's packages by the names libs/npm 0.4.0 gives (@acsai/trame-<name>)
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 172](#G172).
+
+- Version: `g173`
+- Released on: 17 December 2026
+- Fingerprint: `3cbd618493542395`
+- Language: the repository's, shared
+- Language archived: `65b7699c17b5b8d9`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 172](#G172)
 
 <a id="G18"></a>
 

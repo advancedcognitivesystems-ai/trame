@@ -57,3 +57,16 @@ export const R0_3_0 = release({
   language: "shared",
   serves: [ReachedFromNpm],
 })
+
+/**
+ * Version 0.4.0
+ */
+export const R0_4_0 = release({
+  owner: "trame",
+  version: "0.4.0",
+  date: "2026-12-17",
+  what: "Trame's packages under the scope acsai on npm: acs belongs to someone else",
+  fingerprint: "d18c16e23ed9a97d",
+  language: "shared",
+  serves: [ReachedFromNpm],
+})

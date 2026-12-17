@@ -237,7 +237,7 @@ Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.3.0
+- Version: 0.4.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once

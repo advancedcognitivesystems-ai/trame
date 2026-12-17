@@ -34,6 +34,15 @@
       "consequences": "4e0a644e",
       "rejected": "76ccd85f"
     },
+    "registry.NamesUnderAcsai": {
+      "statement": "567afb31",
+      "owner": "8af7c0dd",
+      "why": "a7b79014",
+      "from": "6a09e667",
+      "until": "6a09e667",
+      "patch": "53089dd0",
+      "amends": "a58406a1"
+    },
     "registry.NpmAnOrigin": {
       "statement": "b0d6819a",
       "context": "1676b2ba",

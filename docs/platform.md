@@ -380,7 +380,7 @@ The scenarios run 1 of the 1 branch they measure each way.
 
 ### System files, for reading
 
-`DiskReading` · `src/platform.ts:76` · status: **unknown**
+`DiskReading` · `src/platform.ts:76` · status: **held**
 
 - Owner: trame
 - Body: `./code/platform/disk-reading.ts` (typescript)
@@ -392,7 +392,7 @@ The scenarios run 1 of the 1 branch they measure each way.
 
 ### Trees on disk
 
-`DiskTrees` · `src/platform.ts:218` · status: **unknown**
+`DiskTrees` · `src/platform.ts:218` · status: **held**
 
 Copies, links and removes with Node's file system; compares with GNU diff.
 
@@ -411,7 +411,7 @@ Copies, links and removes with Node's file system; compares with GNU diff.
 
 ### System files, for writing
 
-`DiskWriting` · `src/platform.ts:190` · status: **unknown**
+`DiskWriting` · `src/platform.ts:190` · status: **held**
 
 - Owner: trame
 - Body: `./code/platform/disk-writing.ts` (typescript)
@@ -575,7 +575,7 @@ The scenarios run 8 of the 10 branches they measure each way.
 
 ### Node process
 
-`NodeProcess` · `src/platform.ts:198` · status: **unknown**
+`NodeProcess` · `src/platform.ts:198` · status: **held**
 
 6 branches:
 
@@ -593,7 +593,7 @@ The scenarios run 8 of the 10 branches they measure each way.
 
 ### Node programs
 
-`NodePrograms` · `src/platform.ts:208` · status: **unknown**
+`NodePrograms` · `src/platform.ts:208` · status: **held**
 
 Another engine, run with the same loader; what it prints on its standard output is read, its errors reach the terminal.
 
@@ -612,7 +612,7 @@ Another engine, run with the same loader; what it prints on its standard output 
 
 ### Node terminal
 
-`NodeTerminal` · `src/platform.ts:227` · status: **unknown**
+`NodeTerminal` · `src/platform.ts:227` · status: **held**
 
 2 branches:
 
@@ -645,7 +645,7 @@ The scenarios install nothing: an installation asked succeeds and writes, in mem
 
 ### npm installs
 
-`NpmInstall` · `src/platform.ts:160` · status: **unknown**
+`NpmInstall` · `src/platform.ts:160` · status: **held**
 
 The packages a project's manifest names, installed by npm's command line in the project's directory, which writes what it installed into the lockfile; without the registry's audit, which trame audit asks.
 
@@ -664,7 +664,7 @@ The packages a project's manifest names, installed by npm's command line in the 
 
 ### npm's reports
 
-`NpmReports` · `src/platform.ts:170` · status: **unknown**
+`NpmReports` · `src/platform.ts:170` · status: **held**
 
 The registry's reports on the packages a project installs, asked of npm's command line.
 
@@ -770,7 +770,7 @@ One map for the whole process, by keys that already tell the projects and the st
 
 ### Runs kept on disk
 
-`RunsOnDisk` · `src/platform.ts:379` · status: **unknown**
+`RunsOnDisk` · `src/platform.ts:379` · status: **held**
 
 Under the project's library links, one directory per engine (found from where its code is), one file per run: the next build, the assembly after a build and the generation that builds the same graph again find what was played.
 
@@ -791,7 +791,7 @@ Under the project's library links, one directory per engine (found from where it
 
 ### System clock
 
-`SystemClock` · `src/platform.ts:236` · status: **unknown**
+`SystemClock` · `src/platform.ts:236` · status: **held**
 
 1 branch:
 
@@ -956,14 +956,14 @@ In [Local](architecture.md#Local):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [The sources of each origin](../std/releases/0.53.0/docs/tooling.md#OriginSources) | [Packages from npm](../libs/npm/releases/0.3.0/docs/registry.md#NpmRegistry) | an implementation |
+| [The sources of each origin](../std/releases/0.53.0/docs/tooling.md#OriginSources) | [Packages from npm](../libs/npm/releases/0.4.0/docs/registry.md#NpmRegistry) | an implementation |
 | [The sources of each origin](../std/releases/0.53.0/docs/tooling.md#OriginSources) | [Packages by their local path](#LocalPaths) | an implementation |
 | [The sources of each origin](../std/releases/0.53.0/docs/tooling.md#OriginSources) | [Packages from the local registry](#LocalRegistry) | an implementation |
 
 Context: 
 
 - Decided by: trame
-- Chooses: [Packages by their local path](#LocalPaths), [Packages from the local registry](#LocalRegistry), [Packages from npm](../libs/npm/releases/0.3.0/docs/registry.md#NpmRegistry)
+- Chooses: [Packages by their local path](#LocalPaths), [Packages from the local registry](#LocalRegistry), [Packages from npm](../libs/npm/releases/0.4.0/docs/registry.md#NpmRegistry)
 - In: [Local](architecture.md#Local)
 - Follows: [Plugin](../std/releases/0.53.0/docs/patterns.md#Plugin)
 - Applies: [The sources of the origins are chosen](#OriginsChosen), [A project reaches Trame from npm](#ProjectsFromNpm)
@@ -1112,7 +1112,7 @@ Context:
 
 ### On a machine, Node.js reads, writes and runs
 
-`NodeMachine` · `src/platform.ts:425` · status: **unknown**
+`NodeMachine` · `src/platform.ts:425` · status: **held**
 
 On the machine where trame is started, Node.js reads and writes the files, copies and compares trees, starts processes and other engines, serves HTTP, shows the terminal and gives the time.
 
@@ -1190,12 +1190,12 @@ In [Local](architecture.md#Local):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [npm's command line](../libs/npm/releases/0.3.0/docs/registry.md#NpmCli) | [npm on the machine](../libs/npm/releases/0.3.0/docs/registry.md#NpmOnTheMachine) | an implementation |
+| [npm's command line](../libs/npm/releases/0.4.0/docs/registry.md#NpmCli) | [npm on the machine](../libs/npm/releases/0.4.0/docs/registry.md#NpmOnTheMachine) | an implementation |
 
 Context: 
 
 - Decided by: trame
-- Chooses: [npm on the machine](../libs/npm/releases/0.3.0/docs/registry.md#NpmOnTheMachine)
+- Chooses: [npm on the machine](../libs/npm/releases/0.4.0/docs/registry.md#NpmOnTheMachine)
 - In: [Local](architecture.md#Local)
 - Follows: [Adapter](../std/releases/0.53.0/docs/patterns.md#Adapter)
 - Applies: [A project reaches Trame from npm](#ProjectsFromNpm)
@@ -1342,7 +1342,7 @@ Consequences: What a scenario of a scenario's project played is found again in t
 
 ### On a machine, runs are kept on disk
 
-`RunsKeptOnDisk` · `src/platform.ts:492` · status: **unknown**
+`RunsKeptOnDisk` · `src/platform.ts:492` · status: **held**
 
 In [Local](architecture.md#Local):
 
@@ -1377,12 +1377,12 @@ In [Local](architecture.md#Local):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [The names on npm](../libs/npm/releases/0.3.0/docs/registry.md#NpmNames) | [Trame's names](../libs/npm/releases/0.3.0/docs/registry.md#NamesOfTrame) | a function |
+| [The names on npm](../libs/npm/releases/0.4.0/docs/registry.md#NpmNames) | [Trame's names](../libs/npm/releases/0.4.0/docs/registry.md#NamesOfTrame) | a function |
 
 Context: 
 
 - Decided by: trame
-- Chooses: [Trame's names](../libs/npm/releases/0.3.0/docs/registry.md#NamesOfTrame)
+- Chooses: [Trame's names](../libs/npm/releases/0.4.0/docs/registry.md#NamesOfTrame)
 - In: [Local](architecture.md#Local)
 - Follows: [Strategy](../std/releases/0.53.0/docs/patterns.md#Strategy)
 - Applies: [A project reaches Trame from npm](#ProjectsFromNpm)

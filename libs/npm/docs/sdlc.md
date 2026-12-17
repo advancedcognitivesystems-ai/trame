@@ -222,13 +222,15 @@ The library as its people write it: what a version freezes, and what projects im
 - Path: `src`
 - Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
-Built 16 December 2026 by claude, fingerprint `bb06abfb6e05a4da271f9d8544fb9fce79697ddac2978b4a7260b38b190e17dd`.
+Built 17 December 2026 by claude, fingerprint `ec9ffbbf564d71ba5112e7c221ed7e19d3773a34afc14aa8ec1cfcfa9a45857d`.
 
 Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `530430e0272badd23cd92637aef8f2f38b09cc935cc507c5bcf62a29d420194c`.
 
 Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `d1535713dfededb3d47940f4c7dc80c7772a65edadda10827075e34f6710d288`.
 
 Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `bb06abfb6e05a4da271f9d8544fb9fce79697ddac2978b4a7260b38b190e17dd`.
+
+Shipped by [The next version](#NextVersion) 17 December 2026, fingerprint `ec9ffbbf564d71ba5112e7c221ed7e19d3773a34afc14aa8ec1cfcfa9a45857d`.
 
 - Owner: trame
 - A version of the project: true
@@ -251,7 +253,7 @@ A version of the library of npm, for the projects that import it: shipped by tra
 |---|---|---|
 | [The library of npm](#TheLibrary) | **unknown** | shipped |
 
-Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-16-cb2b98e4.json`.
+Shipped 17 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-17-db8d2321.json`.
 
 - Owner: trame
 - Ships: [The library of npm](#TheLibrary)

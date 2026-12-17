@@ -202,7 +202,7 @@ Decision · `NpmPlacement`
 Decision · `TrameOnNpm`
 
 - Decided by: ghalaax
-- Value: { names: { trame: @acs/trame, std: @acs/trame-std, ci: @acs/trame-ci, judgment: @acs/trame-judgment, documents: @acs/trame-documents, commands: @acs/trame-commands, data: @acs/trame-data, access: @acs/trame-access, signatures: @acs/trame-signatures, machine: @acs/trame-machine, geometry: @acs/trame-geometry, npm: @acs/trame-npm }, language: trame, generations: { before: 0., after: .0 }, repository: https://github.com/advancedcognitivesystems-ai/trame }
+- Value: { names: { trame: @acsai/trame, std: @acsai/trame-std, ci: @acsai/trame-ci, judgment: @acsai/trame-judgment, documents: @acsai/trame-documents, commands: @acsai/trame-commands, data: @acsai/trame-data, access: @acsai/trame-access, signatures: @acsai/trame-signatures, machine: @acsai/trame-machine, geometry: @acsai/trame-geometry, npm: @acsai/trame-npm }, language: trame, generations: { before: 0., after: .0 }, repository: https://github.com/advancedcognitivesystems-ai/trame }
 - Rejected: Each package under a scope of its own, @trame and its kin may be taken; the company's scope says who publishes; The generation as the major (172.0.0), it would say each generation is stable, which no generation promises yet; The people of the repository on npm too, who works on the company's projects is the company's to keep; In the company's catalog of its people (libs/team), never published: an engine installed from npm could not name the packages it installs
 
 ### In the project's modules
@@ -303,6 +303,18 @@ Release · `R0_2_0`
 - Released on: 2026-12-16
 - What changes: Trame's names on npm, published with the library; versions installed as exact dev dependencies; manifests Node resolves by name; which versions a project froze and what each publishes, a strategy
 - Fingerprint: d8debc1d902a9ea1
+- Language: shared
+- Serves: Reached from npm
+
+### Version 0.3.0
+
+Release · `R0_3_0`
+
+- Released by: trame
+- Version: 0.3.0
+- Released on: 2026-12-17
+- What changes: trame npm-publish-all: every project of the repository published with one command at its root, the first time with --first, which attaches each package's workflow as its publisher of trust
+- Fingerprint: 1069489c1f4e213d
 - Language: shared
 - Serves: Reached from npm
 

@@ -4,8 +4,8 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| ghalaax | 0 | 0 | 0 | 1 |
-| trame | 0 | 0 | 7 | 78 |
+| ghalaax | 0 | 0 | 0 | 2 |
+| trame | 0 | 0 | 7 | 79 |
 
 <a id="ghalaax"></a>
 
@@ -17,6 +17,7 @@ Nothing to decide or watch.
 
 | Node | Kind | State |
 |---|---|---|
+| [Trame under the scope acsai](registry.md#NamesUnderAcsai) | Amendment | in force |
 | [Trame on npm](registry.md#TrameOnNpm) | Decision |  |
 
 <a id="trame"></a>
@@ -68,6 +69,7 @@ Nothing to decide or watch.
 | [Version 0.1.0](releases.md#R0_1_0) | Release |  |
 | [Version 0.1.1](releases.md#R0_1_1) | Release |  |
 | [Version 0.2.0](releases.md#R0_2_0) | Release |  |
+| [Version 0.3.0](releases.md#R0_3_0) | Release |  |
 | [A project published by hand](scenarios.md#ByHandLeftUntrusted) | Scenario | **held** |
 | [The command, on a real graph](scenarios.md#CompiledByTheEngine) | Technical choice | **held** |
 | [How the scenarios run](scenarios.md#HowTheScenariosRun) | Architecture decision | **unknown** |

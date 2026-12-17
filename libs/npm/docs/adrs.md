@@ -44,7 +44,7 @@ Consequences: A project takes PublishedFromAMachine by a choice of its own and a
 
 ### npm, a source among the others
 
-`NpmAnOrigin` · `src/registry.ts:278` · status: **held** · published
+`NpmAnOrigin` · `src/registry.ts:299` · status: **held** · published
 
 A package of Trame reached from npm is one more origin of std's PackageSources: its source answers OriginSources as the path and the registry of the machine do, and asks npm through a port of its own.
 
@@ -65,7 +65,7 @@ Consequences: The source of the origin npm is an add-on of std's OriginSources (
 
 ### In the project's modules
 
-`InTheProjectsModules` · `src/registry.ts:294` · published
+`InTheProjectsModules` · `src/registry.ts:315` · published
 
 The versions npm installs in a project are its exact dev dependencies, in its node_modules (libs/npm 0.2.0).
 

@@ -328,6 +328,6 @@ first, an artefact `version: true` that holds all its code but the modules it `l
 freezes nothing while it does not hold; libs/npm's `trame npm-publish` then publishes it on npm, from GitHub Actions at
 each push on main, once a person brought the repository there with `trame npm-publish-all --first` at its root (each
 package's first version, and its workflow attached as its publisher of trust); Trame publishes its newest
-generation the same way, `@acs/trame`, its program, the sources it reaches and the language, with `npx trame` as its
+generation the same way, `@acsai/trame`, its program, the sources it reaches and the language, with `npx trame` as its
 command, since g172) and the new
 version in the project's `trame.json`, then `trame manifest`.

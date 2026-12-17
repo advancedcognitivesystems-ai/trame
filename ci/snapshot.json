@@ -1821,9 +1821,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "joins": "library",
-        "at": "../libs/npm/releases/0.3.0"
+        "at": "../libs/npm/releases/0.4.0"
       }
     },
     {

@@ -34,13 +34,13 @@ Consequences: The project takes each composition whole in its environments; what
 The library that publishes the project's versions on npm, at the version the language's home uses.
 
 - Name: `npm`
-- Version: `0.3.0`
+- Version: `0.4.0`
 - Installed: Not installed in the project: its lockfile lists no npm
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../npm/releases/0.3.0`
+- Its path: `../npm/releases/0.4.0`
 
 - Owner: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)

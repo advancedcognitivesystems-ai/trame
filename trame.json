@@ -25,8 +25,8 @@
       "version": "0.2.0"
     },
     "npm": {
-      "at": "libs/npm/releases/0.3.0",
-      "version": "0.3.0"
+      "at": "libs/npm/releases/0.4.0",
+      "version": "0.4.0"
     },
     "team": {
       "at": "libs/team/releases/0.4.0",
@@ -41,5 +41,5 @@
       "version": "0.53.0"
     }
   },
-  "engine": "generations/g172"
+  "engine": "generations/g173"
 }

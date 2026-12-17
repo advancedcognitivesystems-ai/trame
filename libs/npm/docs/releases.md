@@ -53,3 +53,19 @@ Trame's names on npm, published with the library; versions installed as exact de
 
 - Released by: trame
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
+
+<a id="R0_3_0"></a>
+
+### Version 0.3.0
+
+`R0_3_0` · `src/releases.ts:51`
+
+trame npm-publish-all: every project of the repository published with one command at its root, the first time with --first, which attaches each package's workflow as its publisher of trust
+
+- Version: `0.3.0`
+- Released on: 17 December 2026
+- Fingerprint: `1069489c1f4e213d`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Reached from npm](product.md#ReachedFromNpm)
