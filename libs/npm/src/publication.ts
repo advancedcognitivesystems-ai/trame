@@ -9,14 +9,16 @@ import { adr } from "#trame/kinds/adr"
 import { repeal } from "#trame/kinds/repeal"
 import { port } from "#trame/kinds/port"
 import { fn } from "#trame/kinds/function"
-import { OriginSources, PackageOrigins, ProgramCommands, type PackagePublished } from "#std/tooling"
+import { standard } from "#trame/kinds/standard"
+import { OriginSources, PackageOrigins, ProgramCommands, ProgramRuns, LongOptions, type PackagePublished } from "#std/tooling"
+import { PropagationSettings } from "#std/commands"
 import { TheProject } from "#std/engine"
-import { Anyone } from "#std/access"
 import { ExitStatus, Posix } from "#std/system"
+import { Anyone, TheOperators } from "#std/access"
 import { SemanticVersioning } from "#std/measures"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { Command } from "#std/patterns"
-import { NpmNames, NpmRegistry, NpmOnTheMachine, NpmPlacement, NamesOfTrame } from "./registry"
+import { NpmNames, NpmRegistry, NpmOnTheMachine, NpmPlacement, NamesOfTrame, NpmCli } from "./registry"
 import { ReachedFromNpm } from "./product"
 import { WordsLanguage } from "./words"
 
@@ -24,7 +26,28 @@ import { WordsLanguage } from "./words"
 // time, with their login (npm attaches a publisher of trust only to a package it holds), then from GitHub Actions at
 // each push on main, by trusted publishing. What a version publishes is the project's way of freezing its versions
 // (since 0.2.0): a library's release, its sources, read with the packages of Trame its graph references and run with
-// those that join nothing; the language's generation, its program and what it runs with.
+// those that join nothing; the language's generation, its program and what it runs with. The first time, a person
+// publishes every package of the repository with one command at its root (npm-publish-all --first, since 0.3.0), which
+// attaches each package's workflow, as its graph declares it, to npm as its publisher of trust.
+
+/** The names of the library's commands: the entry points take them, and bodies receive them through PublicationLine. */
+export const publicationCommands = { one: "npm-publish", all: "npm-publish-all", first: "first" } as const
+
+/**
+ * The line of the library's commands
+ * The words a person types: the command that publishes the project at hand, the one that publishes every project of the
+ * repository, the option that says a package's first version is published (since 0.3.0).
+ */
+export const PublicationLine = standard({
+  owner: "trame",
+  serves: [ReachedFromNpm],
+  source: "libs/npm, its command line (the entry points of the module publication)",
+  constants: {
+    one: { value: publicationCommands.one, meaning: "Publishes on npm the newest version of the project at hand" },
+    all: { value: publicationCommands.all, meaning: "Publishes on npm the newest version of every project of the repository npm names" },
+    first: { value: publicationCommands.first, meaning: "The option that says a package's first version is published, and its workflow attached" },
+  },
+})
 
 /** What a version publishes, besides its name and its number: where it leaves from, and what its manifest says. */
 export type VersionPublished = Omit<PackagePublished, "name" | "version">
@@ -81,11 +104,25 @@ export const PublicationWords = catalog({
     /** The project does not publish itself on npm. */
     notNamed: (name: string) => `npm-publish: ${name} is not published on npm (the project names it nowhere there)`,
     /** npm holds no version of the package, and the first is a person's to publish. */
-    firstByAPerson: (name: string) => `npm-publish: npm holds no version of ${name} yet: a person publishes its first, from a machine (trame npm-publish --first), then attaches this repository's workflow as its publisher of trust`,
+    firstByAPerson: (name: string) => `npm-publish: npm holds no version of ${name} yet: a person publishes its first from a machine, logged in to npm (trame npm-publish-all --first, at the repository's root), which attaches this repository's workflow as its publisher of trust`,
     /** The newest version is on npm already. */
     held: (name: string, version: string) => `npm-publish: ${name} ${version} is on npm already`,
     /** A version published. */
     published: (name: string, version: string, where: string) => `npm-publish: ${name} ${version} published as ${where}`,
+    /** The project's graph declares no workflow that publishes it on npm. */
+    noWorkflow: (name: string) => `npm-publish: ${name} declares no workflow that publishes it on npm: npm trusts no publisher for it, and a person publishes its versions`,
+    /** npm trusts the workflow already. */
+    trustedAlready: (name: string, workflow: string) => `npm-publish: npm trusts ${workflow} to publish ${name} already`,
+    /** The workflow attached as publisher of trust. */
+    trusted: (name: string, workflow: string) => `npm-publish: ${workflow} attached to ${name} as its publisher of trust: it publishes its next versions`,
+    /** npm refused to attach the workflow. */
+    trustRefused: (name: string, workflow: string) => `npm-publish: npm did not attach ${workflow} to ${name} (npm 11.15.0 or later, a second factor and write access to the package are needed): run the command again once it can`,
+    /** A project of the repository, published. */
+    publishing: (name: string) => `npm-publish-all: ${name}`,
+    /** The repository's publication stopped at a project. */
+    stoppedAt: (name: string) => `npm-publish-all: stopped at ${name}, whose publication failed; the projects before it are done`,
+    /** Every project npm names, done. */
+    publishedAll: () => "npm-publish-all: every project npm names is published, or was already",
   }),
 })
 
@@ -101,15 +138,36 @@ export const PublishOnNpm = entryPoint({
   owner: "trame",
   in: NpmPublication, for: Anyone,
   serves: [ReachedFromNpm],
-  trigger: command("npm-publish", {
+  trigger: command(publicationCommands.one, {
     help: "Publishes on npm the newest version the project froze, unless npm holds it",
-    options: [{ name: "first", meaning: "the package's first version, which npm holds none of yet: only a person publishes it, from a machine" }],
+    options: [{ name: publicationCommands.first, meaning: "a person's, from a machine: the package's first version, which npm holds none of yet, and its workflow attached as its publisher of trust" }],
   }),
   deps: {
-    project: TheProject, sources: OriginSources, origins: PackageOrigins, names: NpmNames, frozen: FrozenVersions, say: PublicationWords,
+    project: TheProject, sources: OriginSources, origins: PackageOrigins, names: NpmNames, frozen: FrozenVersions, cli: NpmCli, say: PublicationWords,
     exit: ExitStatus, posix: Posix, versions: SemanticVersioning, counts: Counts, sequences: Sequences, texts: Texts,
   },
   body: code.file("./code/publish-on-npm.ts"),
+})
+
+/**
+ * Every project of the repository, published on npm
+ * trame npm-publish-all, at the repository's root: npm-publish run in each project of the repository npm names, one
+ * after the other, the language last (it runs with the libraries), with --first when the line says it; it stops at the
+ * first that fails. What a person types once to bring the repository onto npm (since 0.3.0).
+ */
+export const PublishAllOnNpm = entryPoint({
+  owner: "trame",
+  in: NpmPublication, for: TheOperators,
+  serves: [ReachedFromNpm],
+  trigger: command(publicationCommands.all, {
+    help: "Publishes on npm the newest version of every project of the repository npm names, unless npm holds it",
+    options: [{ name: publicationCommands.first, meaning: "a person's, from a machine: each package's first version, and its workflow attached as its publisher of trust" }],
+  }),
+  deps: {
+    settings: PropagationSettings, names: NpmNames, programs: ProgramRuns, line: PublicationLine, long: LongOptions, say: PublicationWords,
+    exit: ExitStatus, posix: Posix, texts: Texts,
+  },
+  body: code.file("./code/publish-all-on-npm.ts"),
 })
 
 /**

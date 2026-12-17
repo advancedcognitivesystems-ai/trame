@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16",
+  "generated": "2026-12-17",
   "nodes": [
     {
       "id": "access.Anyone",
@@ -8498,6 +8498,11 @@
             "obligation": "sdlc.FunctionsVerified"
           },
           {
+            "node": "npm/scenarios.RepositoryPublished",
+            "via": "tooling.ProgramRunsInMemory",
+            "obligation": "sdlc.FunctionsVerified"
+          },
+          {
             "node": "tooling.PlaywrightPackage",
             "via": "tooling.PlaywrightBrowser",
             "obligation": "sdlc.PackagesSafe"
@@ -9787,9 +9792,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "joins": "library",
-        "at": "../libs/npm/releases/0.2.0"
+        "at": "../libs/npm/releases/0.3.0"
       },
       "diagnostics": []
     },

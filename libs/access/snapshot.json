@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16",
+  "at": "2026-12-17",
   "nodes": [
     {
       "id": "accounts.Account",
@@ -2398,9 +2398,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "joins": "library",
-        "at": "../npm/releases/0.2.0"
+        "at": "../npm/releases/0.3.0"
       }
     },
     {

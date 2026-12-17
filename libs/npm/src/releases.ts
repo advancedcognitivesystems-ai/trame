@@ -44,3 +44,16 @@ export const R0_2_0 = release({
   language: "shared",
   serves: [ReachedFromNpm],
 })
+
+/**
+ * Version 0.3.0
+ */
+export const R0_3_0 = release({
+  owner: "trame",
+  version: "0.3.0",
+  date: "2026-12-17",
+  what: "trame npm-publish-all: every project of the repository published with one command at its root, the first time with --first, which attaches each package's workflow as its publisher of trust",
+  fingerprint: "1069489c1f4e213d",
+  language: "shared",
+  serves: [ReachedFromNpm],
+})

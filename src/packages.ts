@@ -253,6 +253,6 @@ export const SignaturesLibrary = pkg({
  * the engine installs a project's packages from npm (since g172), at the version it uses, by its path in the repository.
  */
 export const NpmLibrary = pkg({
-  owner: "trame", packageName: "npm", version: "0.2.0", joins: "library", from: "path", at: "libs/npm/releases/0.2.0",
+  owner: "trame", packageName: "npm", version: "0.3.0", joins: "library", from: "path", at: "libs/npm/releases/0.3.0",
   serves: [SingleSource],
 })

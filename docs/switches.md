@@ -1,6 +1,6 @@
 # Switches
 
-*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 16 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
+*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 17 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
 > **2104 branches in 118 bodies; 0 strategies hidden**
 
@@ -155,7 +155,7 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Readings kept on disk](platform.md#ReadingsOnDisk) | `src/code/platform/runs-on-disk.ts:58` | a presence | `engine === undefined \|\| !existsSync(root)` | [Where the engine's own files are](platform.md#EngineFiles) | both ways |
 | [Readings kept on disk](platform.md#ReadingsOnDisk) | `src/code/platform/runs-on-disk.ts:62` | a presence | `dir === undefined` | [Where the engine's own files are](platform.md#EngineFiles), [Project layout](conventions.md#Layout) | both ways |
 | [Readings kept on disk](platform.md#ReadingsOnDisk) | `src/code/platform/runs-on-disk.ts:67` | a presence | `file === undefined \|\| !existsSync(file)` | [Where the engine's own files are](platform.md#EngineFiles), [Project layout](conventions.md#Layout) | both ways |
-| [Readings kept on disk](platform.md#ReadingsOnDisk) | `src/code/platform/runs-on-disk.ts:75` | a presence | `file === undefined \|\| dir === undefined` | [Where the engine's own files are](platform.md#EngineFiles), [Project layout](conventions.md#Layout) | both ways |
+| [Readings kept on disk](platform.md#ReadingsOnDisk) | `src/code/platform/runs-on-disk.ts:75` | a presence | `file === undefined \|\| dir === undefined` | [Where the engine's own files are](platform.md#EngineFiles), [Project layout](conventions.md#Layout) | one way |
 | [Runs kept on disk](platform.md#RunsOnDisk) | `src/code/platform/runs-on-disk.ts:47` | a truth | `!existsSync(join(up, layout.configuration))` | [Project layout](conventions.md#Layout) | not measured |
 | [Runs kept on disk](platform.md#RunsOnDisk) | `src/code/platform/runs-on-disk.ts:48` | a truth | `relative(up, root).split(sep).includes(layout.sources)` | [Project layout](conventions.md#Layout) | not measured |
 | [Runs kept on disk](platform.md#RunsOnDisk) | `src/code/platform/runs-on-disk.ts:58` | a presence | `engine === undefined \|\| !existsSync(root)` | [Where the engine's own files are](platform.md#EngineFiles) | not measured |
@@ -321,9 +321,9 @@ A decided value alone: a flag, a threshold
 | [Watching a project](engine.md#Watching) | `src/code/engine/watching.ts:27` | a truth | `!deps.leftovers.endings.some((ending) => path.endsWith(ending))` | [Files an editor leaves](engine.md#EditorLeftovers) | never |
 | [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:20` | a presence | `after === undefined` | [The language's names](conventions.md#LanguageNames) | both ways |
 | [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:21` | a presence | `after === undefined` | [The language's names](conventions.md#LanguageNames) | both ways |
-| [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | `src/sdlc.ts:961` | a truth | `scenarios` | [The repository's projects](sdlc.md#RepositoryProjects) | both ways |
-| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:743` | an equality | `p.name === parts.root` | [What the repository's site holds](sdlc.md#SiteParts), [The repository's projects](sdlc.md#RepositoryProjects) | both ways |
-| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:744` | a presence | `projects.find((p) => p.name === a.project)?.dir` | [The repository's projects](sdlc.md#RepositoryProjects) | one way |
+| [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | `src/sdlc.ts:983` | a truth | `scenarios` | [The repository's projects](sdlc.md#RepositoryProjects) | both ways |
+| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:746` | an equality | `p.name === parts.root` | [What the repository's site holds](sdlc.md#SiteParts), [The repository's projects](sdlc.md#RepositoryProjects) | both ways |
+| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:747` | a presence | `projects.find((p) => p.name === a.project)?.dir` | [The repository's projects](sdlc.md#RepositoryProjects) | one way |
 
 <a id="answer"></a>
 

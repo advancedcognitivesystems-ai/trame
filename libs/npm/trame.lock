@@ -3,6 +3,12 @@
     "product.ReachedFromNpm": {
       "statement": "124ccc0b"
     },
+    "publication.PublicationLine": {
+      "statement": "f7e9523f",
+      "constants": "0aca6b95",
+      "source": "c6526a71",
+      "url": "6a09e667"
+    },
     "publication.PublishedTakenWhole": {
       "statement": "a8f85c91",
       "context": "853cf272",
@@ -55,6 +61,12 @@
       "from": "6a09e667",
       "repeals": "d12cd614"
     },
+    "registry.NpmTrust": {
+      "statement": "9c355533",
+      "constants": "f6869ed2",
+      "source": "8c9bee2e",
+      "url": "e5485e38"
+    },
     "registry.NpmWords": {
       "statement": "af5516f4",
       "constants": "6b4d04a2",
@@ -74,6 +86,12 @@
     "scenarios.ReleasedProject": {
       "statement": "6c1be81e",
       "rejected": "6a09e667"
+    },
+    "scenarios.RepositoryRunInMemory": {
+      "statement": "d77e21d9",
+      "context": "70782d38",
+      "consequences": "580d53f0",
+      "rejected": "5c20dde9"
     },
     "scenarios.ScenarioNames": {
       "statement": "d0f65db6",

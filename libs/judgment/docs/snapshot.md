@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 16 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 17 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Judgment · Effects
 
@@ -820,9 +820,9 @@ Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.2.0
+- Version: 0.3.0
 - How it joins the graph: library
-- Its path: ../npm/releases/0.2.0
+- Its path: ../npm/releases/0.3.0
 - Serves: Versions that hold
 
 ### What the libraries offer, taken: CommandsOnAMachine

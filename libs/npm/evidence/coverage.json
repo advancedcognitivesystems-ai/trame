@@ -1,43 +1,64 @@
 [
   {
-    "node": "publication.PublishOnNpm",
+    "node": "publication.PublishAllOnNpm",
     "source": "measured",
-    "at": "2026-12-16",
+    "at": "2026-12-17",
     "by": "claude",
-    "fingerprint": "b725f6be",
+    "fingerprint": "c6d2fcad",
     "scenarios": [
-      "scenarios.NewestPublishedOnce",
-      "scenarios.UnnamedProjectLeft"
+      "scenarios.RepositoryPublished"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
       {
-        "line": 11,
+        "line": 10,
         "column": 20,
         "run": "both",
         "left": []
       },
       {
-        "line": 13,
+        "line": 15,
         "column": 15,
-        "run": "one-way",
-        "left": [
-          14
-        ]
+        "run": "both",
+        "left": []
       },
       {
-        "line": 15,
-        "column": 6,
-        "run": "one-way",
-        "left": [
-          16
-        ]
+        "line": 17,
+        "column": 8,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "07318b84d285dcec7b5551d0825ff35f13dc068cb928c1fb85f282d398604d42"
+  },
+  {
+    "node": "publication.PublishOnNpm",
+    "source": "measured",
+    "at": "2026-12-17",
+    "by": "claude",
+    "fingerprint": "6ea5130b",
+    "scenarios": [
+      "scenarios.ByHandLeftUntrusted",
+      "scenarios.NewestPublishedOnce",
+      "scenarios.TrustRefusedSaid",
+      "scenarios.UnnamedProjectLeft"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 14,
+        "column": 20,
+        "run": "both",
+        "left": []
       },
       {
         "line": 16,
-        "column": 6,
-        "run": "both",
-        "left": []
+        "column": 15,
+        "run": "one-way",
+        "left": [
+          17
+        ]
       },
       {
         "line": 18,
@@ -48,45 +69,78 @@
         ]
       },
       {
-        "line": 24,
-        "column": 11,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 26,
-        "column": 44,
-        "run": "one-way",
-        "left": [
-          27
-        ]
-      },
-      {
-        "line": 28,
+        "line": 20,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 29,
+        "line": 22,
         "column": 6,
+        "run": "one-way",
+        "left": [
+          23
+        ]
+      },
+      {
+        "line": 31,
+        "column": 44,
+        "run": "one-way",
+        "left": [
+          32
+        ]
+      },
+      {
+        "line": 34,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 35,
+        "column": 15,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 36,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 41,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 43,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 47,
+        "column": 9,
         "run": "both",
         "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "c3ce8b465947cc8468d9c68986cfaf3d9cb7f58dc87cf386ed26f29c9cfbee56"
+    "seal": "3e0b80d2d9d7b94102b924a8d1e9c1f2c814cfd8e10f75df58470c06152e17e4"
   },
   {
     "node": "registry.NpmRegistry",
     "source": "measured",
-    "at": "2026-12-16",
+    "at": "2026-12-17",
     "by": "claude",
-    "fingerprint": "c09b915d",
+    "fingerprint": "bb42ee6b",
     "scenarios": [
+      "scenarios.ByHandLeftUntrusted",
       "scenarios.NewestPublishedOnce",
-      "scenarios.SourceAnswersForTheNames"
+      "scenarios.SourceAnswersForTheNames",
+      "scenarios.TrustRefusedSaid"
     ],
     "value": 0,
     "ran": [
@@ -176,6 +230,6 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e8a35d51f22d3916cd86c835af89803e67612ead5c09b829c8f1816f3d46d6a2"
+    "seal": "92eb21a46a8fb326b302306d64ba46eb4f996d461f9e24d9dc9f27809b84fbbc"
   }
 ]

@@ -178,5 +178,39 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "07f32cf976c82e0cd21ac622291b317ba50d06a4f328e5e9aea3329722f8c050"
+  },
+  {
+    "node": "sdlc.NextVersion",
+    "at": "2026-12-17",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "db8d2321",
+    "url": "evidence/shipments/NextVersion-2026-12-17-db8d2321.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "e9b4114f4fe6feb25ce61d1478482309aa9328090a7c5f149bcd2116f6606aae"
+  },
+  {
+    "node": "sdlc.TheLibrary",
+    "at": "2026-12-17",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "ec9ffbbf564d71ba5112e7c221ed7e19d3773a34afc14aa8ec1cfcfa9a45857d",
+    "code": "6281406d",
+    "by": "claude",
+    "engine": "4ec65dd6b4596fe3",
+    "signature": "attribution",
+    "seal": "27bbd94893a1418a0a8143ed712af05c2b6d290df21cae474634f326558767c2"
+  },
+  {
+    "node": "sdlc.TheLibrary",
+    "at": "2026-12-17",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "ec9ffbbf564d71ba5112e7c221ed7e19d3773a34afc14aa8ec1cfcfa9a45857d",
+    "subject": "sdlc.NextVersion",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "d5712e5d927aca562c410afb482222d6eed97d7649a4940da0d62777202632e4"
   }
 ]
