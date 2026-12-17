@@ -66,7 +66,7 @@ export const R0_4_0 = release({
   version: "0.4.0",
   date: "2026-12-17",
   what: "Trame's packages under the scope acsai on npm: acs belongs to someone else",
-  fingerprint: "3f0c1f3b867284d1",
+  fingerprint: "d18c16e23ed9a97d",
   language: "shared",
   serves: [ReachedFromNpm],
 })

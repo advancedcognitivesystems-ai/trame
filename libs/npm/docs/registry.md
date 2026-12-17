@@ -10,7 +10,7 @@
 
 ### npm's dev dependencies and Node's package fields
 
-`NpmPackaging` · `src/registry.ts:185` · published
+`NpmPackaging` · `src/registry.ts:186` · published
 
 How a version is installed as an exact dev dependency of a project, and the fields of a manifest by which Node.js resolves what a package's files import and what it offers, and npm runs its programs (since 0.2.0).
 
@@ -32,7 +32,7 @@ Source: npm documentation: npm install (--save-dev, --save-exact); package.json 
 
 ### npm's publishers of trust
 
-`NpmTrust` · `src/registry.ts:204` · published
+`NpmTrust` · `src/registry.ts:205` · published
 
 How a workflow of GitHub is attached to a package as its publisher of trust, and how npm says whether one is (npm 11.15.0 or later; the package must exist, the person has write access and a second factor).
 
@@ -56,7 +56,7 @@ Source: npm documentation: npm trust (github, list; --file, --repo, --allow-publ
 
 ### npm's command line and manifest
 
-`NpmWords` · `src/registry.ts:147` · published
+`NpmWords` · `src/registry.ts:148` · published
 
 The commands npm's command line is given, and the fields of a manifest npm reads when it publishes a package.
 
@@ -99,7 +99,7 @@ Source: npm documentation: npm view, npm install (--prefix, --no-save, --legacy-
 
 ### Where npm's versions go (repealed)
 
-`NpmPlace` · `src/registry.ts:226` · published
+`NpmPlace` · `src/registry.ts:227` · published
 
 A version installed lies under the project's directory of links, as the other origins place theirs, one directory per package and version; a version published leaves from a directory made for it and removed after. What a package holds is its sources: its documents name who decides, and the repository's site serves them.
 
@@ -114,7 +114,7 @@ A version installed lies under the project's directory of links, as the other or
 
 ### Where npm's versions go, now
 
-`NpmPlacement` · `src/registry.ts:242` · published
+`NpmPlacement` · `src/registry.ts:243` · published
 
 A version installed is an exact dev dependency of the project, in its node_modules: npm keeps it as the manifest says, checks it against the language the project pins (its peers), and gives the engine's launcher its command (npx trame). A version published leaves from a directory made for it and removed after; a library holds its sources and offers each of its modules by its path under them.
 
@@ -154,7 +154,7 @@ The language and each library of Trame are published under the company's scope; 
 
 ### In the project's modules
 
-`InTheProjectsModules` · `src/registry.ts:314` · published
+`InTheProjectsModules` · `src/registry.ts:315` · published
 
 The versions npm installs in a project are its exact dev dependencies, in its node_modules (libs/npm 0.2.0).
 
@@ -175,7 +175,7 @@ Consequences: npm's source installs each version in the project's node_modules a
 
 ### npm, a source among the others
 
-`NpmAnOrigin` · `src/registry.ts:298` · status: **held** · published
+`NpmAnOrigin` · `src/registry.ts:299` · status: **held** · published
 
 A package of Trame reached from npm is one more origin of std's PackageSources: its source answers OriginSources as the path and the registry of the machine do, and asks npm through a port of its own.
 
@@ -198,11 +198,11 @@ Consequences: The source of the origin npm is an add-on of std's OriginSources (
 
 ### Trame under the scope acsai
 
-`NamesUnderAcsai` · `src/registry.ts:77` · published
+`NamesUnderAcsai` · `src/registry.ts:79` · published
 
-The scope acs belongs to someone else on npm: the company's packages are published in its organization acsai, which ghalaax created for them on 17 December (libs/npm 0.4.0). No package of Trame was ever published under acs.
+The scope acs belongs to someone else on npm: the company's packages are published in its organization acsai, which ghalaax created for them on 17 December (libs/npm 0.4.0). No package of Trame was ever published under acs: the amendment has no date, the names it gives are Trame's at every date (an engine assembled at the scenarios' day installs by them too).
 
-**In force** since 17 December 2026
+**In force**
 
 | What changes | Before | After |
 |---|---|---|
@@ -237,7 +237,6 @@ The scope acs belongs to someone else on npm: the company's packages are publish
 
 - Decided by: ghalaax
 - Reason: the scope @acs is someone else's on npm; ghalaax created the organization @acsai for the company's packages
-- In force from: 17 December 2026
 - Amends: [Trame on npm](#TrameOnNpm)
 
 ## Repeal
@@ -246,7 +245,7 @@ The scope acs belongs to someone else on npm: the company's packages are publish
 
 ### Installed in the project's modules
 
-`NpmPlaceRepealed` · `src/registry.ts:255` · published
+`NpmPlaceRepealed` · `src/registry.ts:256` · published
 
 The versions from npm move into the project's node_modules, as its dev dependencies (libs/npm 0.2.0).
 
@@ -263,7 +262,7 @@ The versions from npm move into the project's node_modules, as its dev dependenc
 
 ### npm's command line
 
-`NpmCli` · `src/registry.ts:135`
+`NpmCli` · `src/registry.ts:136`
 
 What the library asks of npm: the versions its registry holds, a version installed, a version published. On a machine, npm itself, with the identity it is given there: a person's login, a workflow's for trusted publishing.
 
@@ -350,7 +349,7 @@ Decides 10 branches of the code:
 
 ### Trame's names
 
-`NamesOfTrame` · `src/registry.ts:96` · status: **unknown**
+`NamesOfTrame` · `src/registry.ts:97` · status: **unknown**
 
 The names of the packages of Trame on npm, as the library's catalog says: what a project that publishes Trame's packages, or installs them, calls them.
 
@@ -367,7 +366,7 @@ The names of the packages of Trame on npm, as the library's catalog says: what a
 
 ### npm on the machine
 
-`NpmOnTheMachine` · `src/registry.ts:286`
+`NpmOnTheMachine` · `src/registry.ts:287`
 
 npm's command line, run by Node: what npm view gives read as JSON (nothing, for a package npm does not know); a version installed in the project, an exact dev dependency, without its scripts, unless its manifest names that version already and the project holds it; the manifest of a directory read as npm wrote it; whether npm trusts a publisher for a package, and a workflow attached as one, npm asking the person a second factor; a version published from a copy of its directory with its manifest, the copy removed after, npm writing on the terminal (it may ask the person a second factor).
 
@@ -387,7 +386,7 @@ npm's command line, run by Node: what npm view gives read as JSON (nothing, for 
 
 ### Packages from npm
 
-`NpmRegistry` · `src/registry.ts:268` · status: **held**
+`NpmRegistry` · `src/registry.ts:269` · status: **held**
 
 The source of the origin npm: the versions npm's registry holds of a package the library's names give, a version installed in the project's modules as an exact dev dependency, a version published with a manifest written from its graph: its name on npm, what it carries and offers by name, how its files' names resolve, the packages it is read with from the least version its graph names, those it runs with at theirs; and which package a directory npm placed is. The language's versions are its generations, numbered on npm as the names say.
 

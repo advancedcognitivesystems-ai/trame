@@ -35,10 +35,10 @@
       "rejected": "76ccd85f"
     },
     "registry.NamesUnderAcsai": {
-      "statement": "cc0b238a",
+      "statement": "567afb31",
       "owner": "8af7c0dd",
       "why": "a7b79014",
-      "from": "f451bee4",
+      "from": "6a09e667",
       "until": "6a09e667",
       "patch": "53089dd0",
       "amends": "a58406a1"

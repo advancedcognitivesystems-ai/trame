@@ -317,7 +317,7 @@
       "id": "registry.InTheProjectsModules",
       "kind": "adr",
       "title": "In the project's modules",
-      "source": "src/registry.ts:314",
+      "source": "src/registry.ts:315",
       "fields": {
         "owner": "trame",
         "context": "A project outside the repository runs the engine its graph pins, and npx runs the one its manifest names: placed apart from the project's modules, the engine would be installed twice, and npm could not check a library's peers against the language the project pins.",
@@ -333,7 +333,7 @@
       "id": "registry.NamesOfTrame",
       "kind": "function",
       "title": "Trame's names",
-      "source": "src/registry.ts:96",
+      "source": "src/registry.ts:97",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -348,11 +348,10 @@
       "id": "registry.NamesUnderAcsai",
       "kind": "amendment",
       "title": "Trame under the scope acsai",
-      "source": "src/registry.ts:77",
+      "source": "src/registry.ts:79",
       "fields": {
         "owner": "ghalaax",
         "why": "the scope @acs is someone else's on npm; ghalaax created the organization @acsai for the company's packages",
-        "from": "2026-12-17",
         "patch": {
           "value": {
             "names": {
@@ -379,7 +378,7 @@
       "id": "registry.NpmAnOrigin",
       "kind": "adr",
       "title": "npm, a source among the others",
-      "source": "src/registry.ts:298",
+      "source": "src/registry.ts:299",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -396,7 +395,7 @@
       "id": "registry.NpmCli",
       "kind": "port",
       "title": "npm's command line",
-      "source": "src/registry.ts:135",
+      "source": "src/registry.ts:136",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -441,7 +440,7 @@
       "id": "registry.NpmOnTheMachine",
       "kind": "implementation",
       "title": "npm on the machine",
-      "source": "src/registry.ts:286",
+      "source": "src/registry.ts:287",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -464,7 +463,7 @@
       "id": "registry.NpmPackaging",
       "kind": "standard",
       "title": "npm's dev dependencies and Node's package fields",
-      "source": "src/registry.ts:185",
+      "source": "src/registry.ts:186",
       "fields": {
         "owner": "trame",
         "source": "npm documentation: npm install (--save-dev, --save-exact); package.json (bin, devDependencies); Node.js documentation, Packages: \"exports\", \"imports\", subpath patterns",
@@ -498,7 +497,7 @@
       "id": "registry.NpmPlace",
       "kind": "decision",
       "title": "Where npm's versions go",
-      "source": "src/registry.ts:226",
+      "source": "src/registry.ts:227",
       "fields": {
         "owner": "trame",
         "value": {
@@ -520,7 +519,7 @@
       "id": "registry.NpmPlacement",
       "kind": "decision",
       "title": "Where npm's versions go, now",
-      "source": "src/registry.ts:242",
+      "source": "src/registry.ts:243",
       "fields": {
         "owner": "trame",
         "value": {
@@ -545,7 +544,7 @@
       "id": "registry.NpmPlaceRepealed",
       "kind": "repeal",
       "title": "Installed in the project's modules",
-      "source": "src/registry.ts:255",
+      "source": "src/registry.ts:256",
       "fields": {
         "owner": "trame",
         "why": "Saved as exact dev dependencies, the versions npm installs in a project stay there: the reason it rejected the project's node_modules no longer holds, and a project then pinned the engine twice (NpmPlacement)"
@@ -557,7 +556,7 @@
       "id": "registry.NpmRegistry",
       "kind": "implementation",
       "title": "Packages from npm",
-      "source": "src/registry.ts:268",
+      "source": "src/registry.ts:269",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -583,7 +582,7 @@
       "id": "registry.NpmTrust",
       "kind": "standard",
       "title": "npm's publishers of trust",
-      "source": "src/registry.ts:204",
+      "source": "src/registry.ts:205",
       "fields": {
         "owner": "trame",
         "source": "npm documentation: npm trust (github, list; --file, --repo, --allow-publish, --yes, --json)",
@@ -625,7 +624,7 @@
       "id": "registry.NpmWords",
       "kind": "standard",
       "title": "npm's command line and manifest",
-      "source": "src/registry.ts:147",
+      "source": "src/registry.ts:148",
       "fields": {
         "owner": "trame",
         "source": "npm documentation: npm view, npm install (--prefix, --no-save, --legacy-peer-deps, --ignore-scripts), npm publish (--access); package.json (name, version, files, repository, peerDependencies); node-semver ranges",
@@ -1809,7 +1808,7 @@
       },
       "result": {
         "path": "src",
-        "code": "93c9f4a2"
+        "code": "4afef9db"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

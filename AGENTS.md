@@ -1195,6 +1195,11 @@ elements), a port answered differently in several environments is answered as in
   directory, whether its packages are installed: through the link `.trame/trame`, or by CommonJS (which `NODE_PATH`
   reaches), a generation of the registry found the repository's packages, never installed its own, and failed to import
   `typescript`.
+- An advance builds and assembles every engine at the scenarios' day (`TestDay`, 30 October): a program assembled then
+  holds the values in force that day, and switches only at the dates of the project's own amendments, never at a
+  library's (the assembler reads `dates()`, which lists the project's own nodes). The first g173 froze the names npm
+  had before libs/npm 0.4.0's amendment, dated 17 December, and was undone: an amendment the engine is written against
+  has no date.
 - A documentation comment reads a word that starts with `@` as a tag of JSDoc, even within a line: a title written
   "Trame under @acsai" became "Trame under ". Name a scope without its `@` in a node's comment (libs/npm 0.4.0).
 - `npm-publish` in Trame reads the records of the generations from `graph.json` (the archive of each one's language):

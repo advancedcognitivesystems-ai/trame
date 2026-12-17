@@ -72,7 +72,9 @@ export const TrameOnNpm = decision<NamesOnNpm>({
 /**
  * Trame under the scope acsai
  * The scope acs belongs to someone else on npm: the company's packages are published in its organization acsai, which
- * ghalaax created for them on 17 December (libs/npm 0.4.0). No package of Trame was ever published under acs.
+ * ghalaax created for them on 17 December (libs/npm 0.4.0). No package of Trame was ever published under acs: the
+ * amendment has no date, the names it gives are Trame's at every date (an engine assembled at the scenarios' day
+ * installs by them too).
  */
 export const NamesUnderAcsai = amend(TrameOnNpm, {
   value: {
@@ -85,7 +87,6 @@ export const NamesUnderAcsai = amend(TrameOnNpm, {
 }, {
   owner: "ghalaax",
   why: "the scope @acs is someone else's on npm; ghalaax created the organization @acsai for the company's packages",
-  from: "2026-12-17",
 })
 
 /**
