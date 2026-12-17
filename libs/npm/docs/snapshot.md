@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 16 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 17 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## npm · Packages
 
@@ -72,6 +72,15 @@ Goal · `ReachedFromNpm`
 
 ## npm · Publication
 
+### The line of the library's commands
+
+Standard · `PublicationLine`
+
+- Maintained by: trame
+- Source: libs/npm, its command line (the entry points of the module publication)
+- Constants: { one: { value: npm-publish, meaning: Publishes on npm the newest version of the project at hand }, all: { value: npm-publish-all, meaning: Publishes on npm the newest version of every project of the repository npm names }, first: { value: first, meaning: The option that says a package's first version is published, and its workflow attached } }
+- Serves: Reached from npm
+
 ### Published from a machine, taken whole, under Trame's names
 
 Architecture decision · `PublishedUnderTrameNames`
@@ -108,16 +117,27 @@ Function · `ReleasesOfALibrary` · **unknown**
 - Implements: The versions a project froze
 - Depends on: Where npm's versions go, now
 
+### Every project of the repository, published on npm
+
+Entry point · `PublishAllOnNpm` · **held**
+
+- Owner: trame
+- Trigger: { type: command, name: npm-publish-all, help: Publishes on npm the newest version of every project of the repository npm names, unless npm holds it, options: { name: first, meaning: a person's, from a machine: each package's first version, and its workflow attached as its publisher of trust } }
+- Parameters: { settings: std/commands.PropagationSettings, names: registry.NpmNames, programs: std/tooling.ProgramRuns, line: publication.PublicationLine, long: std/tooling.LongOptions, say: publication.PublicationWords, exit: std/system.ExitStatus, posix: std/system.Posix, texts: std/algebra.Texts }
+- Serves: Reached from npm
+- Part of: The library's commands
+- Depends on: The names on npm, The line of the library's commands, What the publication says
+
 ### Published on npm
 
 Entry point · `PublishOnNpm` · **held**
 
 - Owner: trame
-- Trigger: { type: command, name: npm-publish, help: Publishes on npm the newest version the project froze, unless npm holds it, options: { name: first, meaning: the package's first version, which npm holds none of yet: only a person publishes it, from a machine } }
-- Parameters: { project: std/engine.TheProject, sources: std/tooling.OriginSources, origins: std/tooling.PackageOrigins, names: registry.NpmNames, frozen: publication.FrozenVersions, say: publication.PublicationWords, exit: std/system.ExitStatus, posix: std/system.Posix, versions: std/measures.SemanticVersioning, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts }
+- Trigger: { type: command, name: npm-publish, help: Publishes on npm the newest version the project froze, unless npm holds it, options: { name: first, meaning: a person's, from a machine: the package's first version, which npm holds none of yet, and its workflow attached as its publisher of trust } }
+- Parameters: { project: std/engine.TheProject, sources: std/tooling.OriginSources, origins: std/tooling.PackageOrigins, names: registry.NpmNames, frozen: publication.FrozenVersions, cli: registry.NpmCli, say: publication.PublicationWords, exit: std/system.ExitStatus, posix: std/system.Posix, versions: std/measures.SemanticVersioning, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts }
 - Serves: Reached from npm
 - Part of: The library's commands
-- Depends on: The names on npm, The versions a project froze, What the publication says
+- Depends on: The names on npm, The versions a project froze, npm's command line, What the publication says
 
 ### What the publication says
 
@@ -147,6 +167,16 @@ Standard · `NpmPackaging`
 - Source: npm documentation: npm install (--save-dev, --save-exact); package.json (bin, devDependencies); Node.js documentation, Packages: "exports", "imports", subpath patterns
 - Address: https://nodejs.org/api/packages.html#subpath-patterns
 - Constants: { saveDev: { value: --save-dev, meaning: Written in the manifest's devDependencies: what the project builds with, not what its product runs with }, saveExact: { value: --save-exact, meaning: At the very version installed, not a range from it }, devDependencies: { value: devDependencies, meaning: In a project's manifest: what it builds with, by name, each at its version }, exports: { value: exports, meaning: What the package offers by name: each subpath, opened by ./, and the file it leads to }, bin: { value: bin, meaning: The programs the package gives a command to run: each name and its file } }
+- Serves: Reached from npm
+
+### npm's publishers of trust
+
+Standard · `NpmTrust`
+
+- Maintained by: trame
+- Source: npm documentation: npm trust (github, list; --file, --repo, --allow-publish, --yes, --json)
+- Address: https://docs.npmjs.com/cli/v11/commands/npm-trust
+- Constants: { trust: { value: trust, meaning: Manages the publishers npm trusts for a package }, github: { value: github, meaning: A publisher of trust that is a workflow of GitHub Actions }, list: { value: list, meaning: The publishers npm trusts for a package }, file: { value: --file, meaning: The workflow's file, in the repository's .github/workflows }, repo: { value: --repo, meaning: The repository, owner/name }, allowPublish: { value: --allow-publish, meaning: The workflow may publish the package }, yes: { value: --yes, meaning: Answers yes to npm's questions } }
 - Serves: Reached from npm
 
 ### npm's command line and manifest
@@ -202,7 +232,7 @@ Architecture decision · `NpmAnOrigin` · **held**
 Port · `NpmCli`
 
 - Owner: trame
-- Declared effects: { versions: process, install: process, read, write, installed: read, publish: process, read, write }
+- Declared effects: { versions: process, install: process, read, write, installed: read, publish: process, read, write, trusted: process, trust: process }
 
 ### The names on npm
 
@@ -226,9 +256,9 @@ Function · `NamesOfTrame` · **unknown**
 Implementation · `NpmOnTheMachine`
 
 - Owner: trame
-- Parameters: { words: registry.NpmWords, packaging: registry.NpmPackaging, place: registry.NpmPlacement, node: std/system.NodeCli, encodings: std/system.NodeEncodings, json: std/text.JsonFormatting }
+- Parameters: { words: registry.NpmWords, packaging: registry.NpmPackaging, trusting: registry.NpmTrust, place: registry.NpmPlacement, node: std/system.NodeCli, encodings: std/system.NodeEncodings, json: std/text.JsonFormatting }
 - Implements: npm's command line
-- Depends on: npm's command line and manifest, npm's dev dependencies and Node's package fields, Where npm's versions go, now
+- Depends on: npm's command line and manifest, npm's dev dependencies and Node's package fields, npm's publishers of trust, Where npm's versions go, now
 
 ### Packages from npm
 
@@ -290,14 +320,14 @@ Decision · `ReleasedProject`
 Decision · `ScenarioNames`
 
 - Decided by: trame
-- Value: { names: { trame: @acme/trame, std: @acme/trame-std, released: @acme/released }, language: trame, generations: { before: 0., after: .0 }, repository: https://github.com/acme/trame }
+- Value: { names: { trame: @acme/trame, std: @acme/trame-std, released: @acme/released, by-hand: @acme/by-hand }, language: trame, generations: { before: 0., after: .0 }, repository: https://github.com/acme/trame }
 
 ### What the scenarios use
 
 Decision · `ScenarioPackages`
 
 - Decided by: trame
-- Value: { project: /projects/released, under: .trame, library: { name: released, held: 0.1.0, 0.2.0, version: 0.2.0, from: /projects/released/releases/0.2.0, offers: { *: src/*.ts }, carries: src }, reads: std, language: { name: trame, held: 0.171.0, 0.172.0, generations: 171, 172, version: 172, onNpm: 0.172.0, from: /projects/trame/generations/g172, offers: { kernel: trame/kernel.ts, kinds/*: kinds/*.ts }, commands: { trame: trame.mjs } }, unnamed: team, stranger: { at: /projects/released/node_modules/left-pad, name: left-pad, version: 1.3.0 }, peers: { trame: 171, std: 0.52.0, team: 0.2.0 }, runsWith: { std: 0.53.0 }, dependencies: { playwright: 1.63.0 }, generation: 0.171.0 }
+- Value: { project: /projects/released, under: .trame, library: { name: released, held: 0.1.0, 0.2.0, version: 0.2.0, from: /projects/released/releases/0.2.0, offers: { *: src/*.ts }, carries: src }, reads: std, language: { name: trame, held: 0.171.0, 0.172.0, generations: 171, 172, version: 172, onNpm: 0.172.0, from: /projects/trame/generations/g172, offers: { kernel: trame/kernel.ts, kinds/*: kinds/*.ts }, commands: { trame: trame.mjs } }, unnamed: team, stranger: { at: /projects/released/node_modules/left-pad, name: left-pad, version: 1.3.0 }, peers: { trame: 171, std: 0.52.0, team: 0.2.0 }, runsWith: { std: 0.53.0 }, dependencies: { playwright: 1.63.0 }, generation: 0.171.0, trust: { repository: acme/trame, workflow: released-npm.yml, byHand: @acme/by-hand }, repository: { engine: { launcher: trame.sh, upgrade: upgrade, ship: ship, build: build, by: --by, today: TRAME_TODAY }, configuration: trame.json, references: trame.json, projects: { name: trame, dir: . }, { name: released, dir: libs/released }, { name: team, dir: libs/team }, { name: std, dir: std } } }
 
 ### How the scenarios run
 
@@ -310,12 +340,23 @@ Architecture decision · `HowTheScenariosRun` · **unknown**
 - Serves: Reached from npm
 - Applied by: npm, in memory, npm's source, the one origin of the scenarios, The command, on a real graph, Played on the small project
 
+### The repository's programs, in memory
+
+Architecture decision · `RepositoryRunInMemory` · **held**
+
+- Decided by: trame
+- Context: trame npm-publish-all runs npm-publish in each project of the repository: run for real, each would publish on npm, with a person's identity.
+- Consequences: The scenarios run the programs in memory (std's ProgramRunsInMemory), in a repository of their own whose projects they decide (RepositoryOfTheScenarios): what ran, in which order and with which words, is read back.
+- Rejected: The repository's own projects, each would publish for real, and the scenario would depend on what npm holds
+- Serves: Reached from npm
+- Applied by: The repository's projects, run in memory
+
 ### npm's command line, as a scenario keeps it.
 
 Port · `NpmKept`
 
 - Owner: trame
-- Declared effects: { holds: , lies: , installs: , published:  }
+- Declared effects: { holds: , lies: , installs: , published: , trusts: , refuses:  }
 
 ### Names, as the scenarios decide them
 
@@ -336,6 +377,15 @@ Function · `NpmInMemory` · **unknown**
 - Serves: Reached from npm
 - Implements: npm's command line, npm's command line, as a scenario keeps it.
 - Depends on: npm's command line and manifest
+
+### The scenarios' repository
+
+Function · `RepositoryOfTheScenarios` · **held**
+
+- Owner: trame
+- Parameters: { packages: scenarios.ScenarioPackages }
+- Serves: Reached from npm
+- Depends on: What the scenarios use
 
 ### The small project, chosen
 
@@ -392,12 +442,33 @@ Technical choice · `PlayedOnTheReleasedProject` · **unknown**
 - In: Test
 - Serves: Reached from npm
 
+### The repository's projects, run in memory
+
+Technical choice · `RepositoryInMemory` · **held**
+
+- Decided by: trame
+- Context: A program the command runs would publish for real; the repository is the scenarios' own.
+- Chooses: The scenarios' repository
+- In: Test
+- Serves: Reached from npm
+
 ### Test
 
 Environment · `Test`
 
 - Owner: trame
 - The build evaluates here: true
+
+### A project published by hand
+
+Scenario · `ByHandLeftUntrusted` · **held**
+
+- Owner: trame
+- Parameters: { publish: publication.PublishOnNpm, kept: scenarios.NpmKept, packages: scenarios.ScenarioPackages, words: registry.NpmWords, exit: std/system.ExitStatus, counts: std/algebra.Counts, say: scenarios.NpmChecks }
+- Verifies: Published on npm
+- In: Test
+- Decides for itself: The small project
+- Depends on: Published on npm, npm's command line, as a scenario keeps it., What the scenarios use, npm's command line and manifest, What the scenarios check
 
 ### The newest version, published once
 
@@ -409,6 +480,16 @@ Scenario · `NewestPublishedOnce` · **held**
 - In: Test
 - Depends on: Published on npm, npm's command line, as a scenario keeps it., The names of the scenarios, What the scenarios use, npm's command line and manifest, What the scenarios check
 
+### The repository, published
+
+Scenario · `RepositoryPublished` · **held**
+
+- Owner: trame
+- Parameters: { all: publication.PublishAllOnNpm, runs: std/tooling.ProgramRunsKept, names: scenarios.ScenarioNames, packages: scenarios.ScenarioPackages, line: publication.PublicationLine, words: publication.PublicationWords, exit: std/system.ExitStatus, sequences: std/algebra.Sequences, say: scenarios.NpmChecks }
+- Verifies: Every project of the repository, published on npm, The scenarios' repository
+- In: Test
+- Depends on: Every project of the repository, published on npm, The names of the scenarios, What the scenarios use, The line of the library's commands, What the publication says, What the scenarios check
+
 ### npm's source answers for the names
 
 Scenario · `SourceAnswersForTheNames` · **held**
@@ -418,6 +499,16 @@ Scenario · `SourceAnswersForTheNames` · **held**
 - Verifies: Packages from npm
 - In: Test
 - Depends on: npm's command line, as a scenario keeps it., The names of the scenarios, What the scenarios use, npm's command line and manifest, npm's dev dependencies and Node's package fields, What the scenarios check
+
+### A workflow npm refuses to attach
+
+Scenario · `TrustRefusedSaid` · **held**
+
+- Owner: trame
+- Parameters: { publish: publication.PublishOnNpm, kept: scenarios.NpmKept, exit: std/system.ExitStatus, counts: std/algebra.Counts, say: scenarios.NpmChecks }
+- Verifies: Published on npm
+- In: Test
+- Depends on: Published on npm, npm's command line, as a scenario keeps it., What the scenarios check
 
 ### A project npm does not name
 

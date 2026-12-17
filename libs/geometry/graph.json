@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16",
+  "generated": "2026-12-17",
   "nodes": [
     {
       "id": "angles.Angle",
@@ -377,7 +377,7 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "joins": "library",
         "from": "registry"
       },

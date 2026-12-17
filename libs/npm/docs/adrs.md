@@ -1,14 +1,15 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 16 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 17 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **7 architecture decisions, 3 held by the nodes that apply them**
+> **8 architecture decisions, 4 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
 | [Published from a machine, taken whole, under Trame's names](publication.md#PublishedUnderTrameNames) | unknown | [Published on npm, from a machine](publication.md#PublishedFromAMachine) |
 | [npm, a source among the others](registry.md#NpmAnOrigin) | **held** | [npm's command line](registry.md#NpmCli), [The names on npm](registry.md#NpmNames), [Packages from npm](registry.md#NpmRegistry) |
 | [In the project's modules](registry.md#InTheProjectsModules) | unknown | [npm on the machine](registry.md#NpmOnTheMachine), [Where npm's versions go, now](registry.md#NpmPlacement), [Installed in the project's modules](registry.md#NpmPlaceRepealed) |
+| [The repository's programs, in memory](scenarios.md#RepositoryRunInMemory) | **held** | [The repository's projects, run in memory](scenarios.md#RepositoryInMemory) |
 | [How the scenarios run](scenarios.md#HowTheScenariosRun) | **unknown** | [The command, on a real graph](scenarios.md#CompiledByTheEngine), [npm, in memory](scenarios.md#NpmOfTheScenarios), [npm's source, the one origin of the scenarios](scenarios.md#NpmSourceOfTheScenarios), [Played on the small project](scenarios.md#PlayedOnTheReleasedProject) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
@@ -20,7 +21,7 @@
 
 ### Published from a machine, taken whole, under Trame's names
 
-`PublishedUnderTrameNames` · `src/publication.ts:148` · published
+`PublishedUnderTrameNames` · `src/publication.ts:206` · published
 
 A project takes the command with npm's source, npm's command line, Trame's names on npm and a library's releases, as the library composes them (since 0.2.0).
 
@@ -43,7 +44,7 @@ Consequences: A project takes PublishedFromAMachine by a choice of its own and a
 
 ### npm, a source among the others
 
-`NpmAnOrigin` · `src/registry.ts:246` · status: **held** · published
+`NpmAnOrigin` · `src/registry.ts:278` · status: **held** · published
 
 A package of Trame reached from npm is one more origin of std's PackageSources: its source answers OriginSources as the path and the registry of the machine do, and asks npm through a port of its own.
 
@@ -64,7 +65,7 @@ Consequences: The source of the origin npm is an add-on of std's OriginSources (
 
 ### In the project's modules
 
-`InTheProjectsModules` · `src/registry.ts:262` · published
+`InTheProjectsModules` · `src/registry.ts:294` · published
 
 The versions npm installs in a project are its exact dev dependencies, in its node_modules (libs/npm 0.2.0).
 
@@ -83,11 +84,31 @@ Consequences: npm's source installs each version in the project's node_modules a
 
 ## npm · Scenarios
 
+<a id="RepositoryRunInMemory"></a>
+
+### The repository's programs, in memory
+
+`RepositoryRunInMemory` · `src/scenarios.ts:240` · status: **held** · published
+
+The repository's publication runs each project's command as a program the scenario keeps (since 0.3.0).
+
+Context: trame npm-publish-all runs npm-publish in each project of the repository: run for real, each would publish on npm, with a person's identity.
+
+Consequences: The scenarios run the programs in memory (std's ProgramRunsInMemory), in a repository of their own whose projects they decide (RepositoryOfTheScenarios): what ran, in which order and with which words, is read back.
+
+| Rejected | Why |
+|---|---|
+| The repository's own projects | each would publish for real, and the scenario would depend on what npm holds |
+
+- Decided by: trame
+- Serves: [Reached from npm](product.md#ReachedFromNpm)
+- Applied by: [The repository's projects, run in memory](scenarios.md#RepositoryInMemory)
+
 <a id="HowTheScenariosRun"></a>
 
 ### How the scenarios run
 
-`HowTheScenariosRun` · `src/scenarios.ts:161` · status: **unknown** · published
+`HowTheScenariosRun` · `src/scenarios.ts:253` · status: **unknown** · published
 
 npm in memory, its source as the library offers it, the command on a small project the engine compiles.
 

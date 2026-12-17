@@ -1,8 +1,8 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 16 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 17 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **63 architecture decisions, 54 held by the nodes that apply them**
+> **64 architecture decisions, 52 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -46,11 +46,11 @@
 | [A package is used by its name](principles.md#PackagesByName) | **held** | [Advance](commands.md#Advance), [Start a project](commands.md#Init), [Write the manifest](commands.md#WriteManifest), [Laws](engine.md#Laws), [Project](engine.md#Project), [Packages by their origin](platform.md#PackagesByOrigin), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin) |
 | [A product is delivered by a node of the graph](principles.md#DeliveredByTheGraph) | **held** | [Deliver](commands.md#Deliver), [Style of a delivered page](delivery.md#DeliveredStyle) |
 | [The data a product carries is a dataset](principles.md#DataAsDatasets) | **held** | [Fingerprints](engine.md#Fingerprints), [Graph](engine.md#GraphApi) |
-| [A version ships through the graph](principles.md#ShippedThroughTheGraph) | **held** | [Record evidence](commands.md#RecordEvidence), [Ship](commands.md#Ship), [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws), [The next generation](sdlc.md#NextGeneration), [Evidence of the SDLC](shipping.md#SdlcEvidence), [Ship only what holds](shipping.md#ShipOnlyWhatHolds), [Where the SDLC's evidence is kept](shipping.md#ShippingRecords) |
+| [A version ships through the graph](principles.md#ShippedThroughTheGraph) | **unknown** | [Record evidence](commands.md#RecordEvidence), [Ship](commands.md#Ship), [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws), [The next generation](sdlc.md#NextGeneration), [Evidence of the SDLC](shipping.md#SdlcEvidence), [Ship only what holds](shipping.md#ShipOnlyWhatHolds), [Where the SDLC's evidence is kept](shipping.md#ShippingRecords) |
 | [Who acts is declared](principles.md#ActorsDeclared) | **held** | [Start a project](commands.md#Init), [Compiler](engine.md#Compiler) |
 | [The words are in catalogs](principles.md#WordsInCatalogs) | **held** | [Messages of an advance](messages.md#AdvanceMessages), [Messages of the commands](messages.md#CommandMessages), [Messages of the compiler](messages.md#CompilerMessages), [Messages of the drivers](messages.md#DriverMessages), [Messages of the laws](messages.md#LawMessages), [Messages of the outputs](messages.md#OutputMessages), [Messages of the platform](messages.md#PlatformMessages), [Messages of the scenarios](messages.md#ScenarioMessages), [Messages of the views](messages.md#ViewMessages), [Checks of a body](syntax.md#BodyChecks), [Syntax reader](syntax.md#SyntaxReader) |
 | [What a command does is played in memory first](principles.md#PlayedInMemoryFirst) | **held** | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [The sample add-ons, second first](scenarios.md#SampleAddOnsInOrder), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [The SDLC in memory](sdlc.md#SdlcInMemory) |
-| [A run is kept while what it reads is as it was](principles.md#RunsKept) | **held** | [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk) |
+| [A run is kept while what it reads is as it was](principles.md#RunsKept) | **unknown** | [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk) |
 | [A reading is kept by the code that reads](principles.md#ReadingsKeptByTheirCode) | **held** | [Readings are kept on disk, by the code that reads](platform.md#ReadingsKeptOnDisk) |
 | [Types checked by TypeScript 7](principles.md#TypesCheckedByTypeScriptSeven) | **held** | [Type checking](architecture.md#TypeChecking), [TypeScript 7](packages.md#TypeScriptSevenPackage), [Checked by TypeScript 7](platform.md#CheckedByTypeScriptSeven), [Checked by TypeScript 6](platform.md#CheckedByTypeScriptSix), [Types checked by TypeScript 7](platform.md#TypesCheckedOutsideTheEngine) |
 | [Evidence is sealed as its project chooses](principles.md#EvidenceSealed) | **unknown** | [Every way, checked](shipping.md#EveryWayChecked), [The key git signs with](shipping.md#GitsKeyAtHand), [No key, in the scenarios](shipping.md#NoKeyInTheScenarios), [Our keys, read on GitHub](shipping.md#OurKeysOnGitHub), [Trame's ways of sealing](shipping.md#OurWaysOfSealing), [The ways of sealing, in the scenarios](shipping.md#SealedInTheScenarios) |
@@ -66,6 +66,7 @@
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 | [One site, made from the graphs](sdlc.md#OneSiteFromTheGraphs) | **unknown** | [How Trame's site is made](sdlc.md#OurSite), [The site Trame takes from std](sdlc.md#SiteOfStd), [The site on GitHub Pages](sdlc.md#SiteOnPages), [The site's workflow](sdlc.md#SiteWorkflow) |
 | [The engine on npm](sdlc.md#TheEngineOnNpm) | **unknown** | [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), [Trame's generations published from a machine](sdlc.md#GenerationsPublished), [How a generation is published on npm](sdlc.md#NpmSettings) |
+| [The repository brought onto npm by one command](sdlc.md#PublishedFromTheRoot) | **unknown** | [Trame's generations published from a machine](sdlc.md#GenerationsPublished) |
 | [Trame's page carries its day, and links to its history](sdlc.md#OurPageLinksItsHistory) | **held** | [Trame's history, on GitHub](sdlc.md#OurHistoryOnGitHub), [Where Trame is, on the machine](sdlc.md#OurPlaceChosen) |
 | [Every language is read alike, with tree-sitter](syntax.md#ReadLanguagesAlike) | **held** | [Syntax trees](architecture.md#SyntaxTrees), [Checks of a body](syntax.md#BodyChecks), [Syntax reader](syntax.md#SyntaxReader) |
 | [tree-sitter says what it keeps aside](syntax.md#PredicatesAsTreeSitterReadsThem) | **held** | [Syntax trees](architecture.md#SyntaxTrees), [Syntax reader](syntax.md#SyntaxReader) |
@@ -908,7 +909,7 @@ Consequences: A dataset (kind dataset) holds its rows as a typed value, so the T
 
 ### A version ships through the graph
 
-`ShippedThroughTheGraph` · `src/principles.ts:492` · status: **held** · published
+`ShippedThroughTheGraph` · `src/principles.ts:492` · status: **unknown** · published
 
 What makes a version available is declared in the project's graph: the artefacts it produces and what produces them (kind artifact), the checks a scenario in memory cannot make, run by a program of the SDLC or made by hand and signed by a role (kind check), the reviews and the role that gives them (kinds review and role), and the shipment that requires them and the programs that deploy it (kind shipment). trame ship and trame evidence record what was found, attributed to a person and tied to the fingerprint of what was seen; the next build reads it.
 
@@ -993,7 +994,7 @@ Consequences: Each port a command touches has a realization in memory, chosen in
 
 ### A run is kept while what it reads is as it was
 
-`RunsKept` · `src/principles.ts:571` · status: **held** · published
+`RunsKept` · `src/principles.ts:571` · status: **unknown** · published
 
 A scenario played, the reading of TypeScript, the examples of a syntax element are given back while the code they wire and the files their project reads are as they were: on disk on a machine, where commands run as separate processes, in the process in the scenarios, which leave nothing behind.
 
@@ -1293,7 +1294,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### One site, made from the graphs
 
-`OneSiteFromTheGraphs` · `src/sdlc.ts:812` · status: **unknown** · published
+`OneSiteFromTheGraphs` · `src/sdlc.ts:815` · status: **unknown** · published
 
 The repository's site on GitHub Pages is described by Trame's graph and made again at each push on main.
 
@@ -1314,7 +1315,7 @@ Consequences: Trame's graph says what the site holds; std's make-site exports ea
 
 ### The engine on npm
 
-`TheEngineOnNpm` · `src/sdlc.ts:895` · status: **unknown** · published
+`TheEngineOnNpm` · `src/sdlc.ts:899` · status: **unknown** · published
 
 Each generation is published on npm: its program, what the program reaches and the language, with the libraries as packages of their own (since g172).
 
@@ -1331,11 +1332,33 @@ Consequences: A generation records what its program reaches (engine.json, since 
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applied by: [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), [Trame's generations published from a machine](sdlc.md#GenerationsPublished), [How a generation is published on npm](sdlc.md#NpmSettings)
 
+<a id="PublishedFromTheRoot"></a>
+
+### The repository brought onto npm by one command
+
+`PublishedFromTheRoot` · `src/sdlc.ts:916` · status: **unknown** · published
+
+A person publishes the first version of every package of the repository, and attaches each one's workflow, with one command at its root (libs/npm 0.3.0).
+
+Context: npm attaches a publisher of trust only to a package it holds: the first version of each package of the repository is a person's to publish, logged in to npm, then its workflow attached with a second factor. Typed project by project, that is a path into each library and npm's own commands, outside the graph that says which workflow publishes each package.
+
+Consequences: Trame takes libs/npm's npm-publish-all with its npm-publish (GenerationsPublished): ./trame.sh npm-publish-all --first, at the repository's root, runs npm-publish in each project npm names, the language last, and attaches to each package the workflow its graph declares to run its shipment to npm. Run without --first, it publishes what npm does not hold yet.
+
+| Rejected | Why |
+|---|---|
+| npm-publish typed in each project | a person walks the repository by hand, a path into each library, never what Trame's commands are |
+| npm-publish-all in place of npm-publish | a project's workflow publishes that project alone |
+| The workflows attached by hand, on npm's site | the graph says which workflow publishes each package: attached by hand, the two could differ |
+
+- Decided by: trame
+- Serves: [A specification that runs](product.md#ExecutableSpecification)
+- Applied by: [Trame's generations published from a machine](sdlc.md#GenerationsPublished)
+
 <a id="OurPageLinksItsHistory"></a>
 
 ### Trame's page carries its day, and links to its history
 
-`OurPageLinksItsHistory` · `src/sdlc.ts:1074` · status: **held** · published
+`OurPageLinksItsHistory` · `src/sdlc.ts:1096` · status: **held** · published
 
 Trame's exported page (its artifact, the root of its site) carries the day it is exported; its days and versions before are the commits of its repository on GitHub, which the page links to.
 

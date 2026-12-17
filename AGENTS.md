@@ -69,7 +69,8 @@ the repository, `npx trame` runs the same launcher, installed from npm):
 ./trame.sh upgrade [package…]          # each package of Trame the project references to the newest version its origin holds, then the manifest (g100)
 ../trame.sh init "Title" --by <owner>  # in an empty directory: starts a project (trame.json, src/product.ts, the guide, the skill, package.json); in a project, repairs what it lacks, never over a file (g120); in both, what it takes from the libraries (src/taken.ts, g139)
 ./trame.sh release <version> "what" --by <name>   # in a library: ships its version, then freezes it, with its documents (g101)
-./trame.sh npm-publish [--first]       # libs/npm's, in each library and in Trame: the newest version (or generation) it froze, on npm unless npm holds it; --first, a person's, from a machine
+./trame.sh npm-publish [--first]       # libs/npm's, in each library and in Trame: the newest version (or generation) it froze, on npm unless npm holds it
+./trame.sh npm-publish-all [--first]   # libs/npm's (0.3.0), at the repository's root: npm-publish in each project npm names, the language last; --first, a person's, from a machine: each package's first version, then its workflow attached as its publisher of trust
 npx @acs/trame init "Title" --by <owner>   # outside the repository: starts a project from npm (g172); then npx trame <command>
 ./trame.sh publish [--migrate "why"]   # freezes, part by part, what people decided in trame.lock (--migrate: a form changed, never a value; g108)
 ./trame.sh deliver [delivery]          # writes the deliveries: a page a browser opens as it is
@@ -623,7 +624,7 @@ where a reference moved, its documents built (the example at `TestDay`); it stop
 to the library's, its issues are counted apart (the index, the build summary) and its lock leaves them out. A library
 builds its own documents (`cd std && ../trame.sh build`).
 
-**Trame in public: npm** (libs/npm 0.2.0, std 0.53.0, ci 0.16.0, team 0.4.0, g172). Each library's newest version and
+**Trame in public: npm** (libs/npm 0.3.0, std 0.53.0, ci 0.16.0, team 0.4.0, g172). Each library's newest version and
 Trame's newest generation are published on npm under the names of libs/npm's catalog `TrameOnNpm` (`@acs/trame` for the
 language, a generation numbered `0.<n>.0`; `@acs/trame-<name>` for each library): published with libs/npm, so that an
 engine installed from npm reads it; libs/team, the people, is named nowhere and stays the company's (its catalog of
@@ -643,10 +644,15 @@ the library's name (`#std/tooling`), so the engine reaches its libraries through
 engine's own files keep the libraries it was made with, even installed inside the project it reads. Each library ships
 `OnNpm` from its workflow `<name>-npm.yml`, Trame from `trame-npm.yml`, at each push on main, on Node 24, by npm's
 trusted publishing (ci's `packages: true`: the workflow's identity proves who publishes). npm attaches a publisher of
-trust only to a package it holds: a person publishes each package's first version from a machine with their login
-(`./trame.sh npm-publish --first`, in the library, or in Trame for the language), then attaches the workflow (`npm trust
-github @acs/trame-<name> --file <name>-npm.yml --allow-publish`, with a second factor); until then the workflow says so
-and publishes nothing. Never run `npm-publish` for someone: it publishes in the name of whoever is logged in to npm.
+trust only to a package it holds: a person brings the repository onto npm once, from a machine, logged in to npm, with
+one command at its root, `./trame.sh npm-publish-all --first` (libs/npm 0.3.0, Trame's ADR `PublishedFromTheRoot`):
+it runs `npm-publish --first` in each project npm names (the repository's projects, `RepositoryProjects`), the language
+last, which publishes the package's first version, then attaches to it the workflow its graph declares to run its
+shipment to npm (`npm trust github`, npm 11.15.0 or later, a second factor) unless npm trusts one already; a project
+that declares none (geometry) is published by hand, from a machine, each time. Until a package is there, its workflow
+says so and publishes nothing; run again, the command publishes what npm does not hold yet and stops at the first
+project that fails. Never run `npm-publish` or `npm-publish-all` for someone: they publish in the name of whoever is
+logged in to npm.
 Outside the repository, `npx @acs/trame init "Title" --by <owner>` in an empty directory starts a project from npm (init
 asks the origins which one placed the engine that runs, std's `holds`, and references the language and the libraries
 the engine was made with from there, those the origin holds, placed before the manifest), then `npx trame build`.

@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 16 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 17 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Geometry · Angles
 
@@ -237,7 +237,7 @@ Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.2.0
+- Version: 0.3.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once

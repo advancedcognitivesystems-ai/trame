@@ -27,7 +27,7 @@ import { Adapter, Strategy, Command, Plugin } from "#std/patterns"
 import { SystemSupported, NodeRecentEnough, GitInstalled, WhatTheMachineRuns, type MachineRequired } from "#machine/machine"
 import { OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, MakeSite, SiteSettings } from "#std/commands"
 import { ProjectInTheEngine, TheProject } from "#std/engine"
-import { PublishOnNpm, FrozenVersions } from "#npm/publication"
+import { PublishOnNpm, PublishAllOnNpm, FrozenVersions } from "#npm/publication"
 import { implementation } from "../kinds/implementation"
 import { ReleaseRecords } from "./generations"
 import { Plan as PlanWrittenOnce, Export as ExportWrittenOnce, Coverage as CoverageWrittenOnce } from "#commands/commands"
@@ -691,6 +691,9 @@ export const RepositoryProjects = decision<readonly RepositoryProject[]>({
     { name: "judgment", dir: "libs/judgment", runners: "RunnersWritten" },
     { name: "commands", dir: "libs/commands", runners: "RunnersWritten" },
     { name: "documents", dir: "libs/documents", runners: "RunnersWritten" },
+    { name: "access", dir: "libs/access", runners: "RunnersWritten" },
+    { name: "signatures", dir: "libs/signatures", runners: "RunnersWritten" },
+    { name: "npm", dir: "libs/npm", runners: "RunnersWritten" },
     { name: "geometry", dir: "libs/geometry" },
     { name: "reservations", dir: "examples/reservations", runners: "RunnersWritten", scenarios: true },
     { name: "poselia", dir: "apps/poselia", runners: "RunnersWritten" },
@@ -840,12 +843,13 @@ export const GenerationsOfTheLanguage = implementation({
 
 /**
  * Trame's generations published from a machine
- * libs/npm's command, where Trame's commands run, publishing the newest generation: npm's source, its command line and
- * Trame's names there are the engine's own choices (ProjectsFromNpm).
+ * libs/npm's commands, where Trame's commands run: npm-publish, publishing the newest generation, and npm-publish-all,
+ * every project of the repository npm names (libs/npm 0.3.0); npm's source, its command line and Trame's names there are
+ * the engine's own choices (ProjectsFromNpm), the repository's projects its propagation's (OurPropagation).
  */
 export const GenerationsPublished = binding({
   owner: "trame",
-  chooses: [PublishOnNpm, GenerationsOfTheLanguage],
+  chooses: [PublishOnNpm, PublishAllOnNpm, GenerationsOfTheLanguage],
   environments: [Local],
   follows: [Command],
   serves: [ExecutableSpecification],
@@ -902,6 +906,24 @@ export const TheEngineOnNpm = adr({
   },
   serves: [ExecutableSpecification],
   appliedBy: [GenerationsOfTheLanguage, GenerationsPublished, NpmSettings],
+})
+
+/**
+ * The repository brought onto npm by one command
+ * A person publishes the first version of every package of the repository, and attaches each one's workflow, with one
+ * command at its root (libs/npm 0.3.0).
+ */
+export const PublishedFromTheRoot = adr({
+  owner: "trame",
+  context: "npm attaches a publisher of trust only to a package it holds: the first version of each package of the repository is a person's to publish, logged in to npm, then its workflow attached with a second factor. Typed project by project, that is a path into each library and npm's own commands, outside the graph that says which workflow publishes each package.",
+  consequences: "Trame takes libs/npm's npm-publish-all with its npm-publish (GenerationsPublished): ./trame.sh npm-publish-all --first, at the repository's root, runs npm-publish in each project npm names, the language last, and attaches to each package the workflow its graph declares to run its shipment to npm. Run without --first, it publishes what npm does not hold yet.",
+  rejected: {
+    "npm-publish typed in each project": "a person walks the repository by hand, a path into each library, never what Trame's commands are",
+    "npm-publish-all in place of npm-publish": "a project's workflow publishes that project alone",
+    "The workflows attached by hand, on npm's site": "the graph says which workflow publishes each package: attached by hand, the two could differ",
+  },
+  serves: [ExecutableSpecification],
+  appliedBy: [GenerationsPublished],
 })
 
 /**

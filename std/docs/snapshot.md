@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 16 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 17 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Standard library · Access
 
@@ -3190,9 +3190,9 @@ Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.2.0
+- Version: 0.3.0
 - How it joins the graph: library
-- Its path: ../libs/npm/releases/0.2.0
+- Its path: ../libs/npm/releases/0.3.0
 - Serves: Ports of the platform, realized once
 
 ### What the libraries offer, taken: CommandsOnAMachine

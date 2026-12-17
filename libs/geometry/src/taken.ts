@@ -26,7 +26,7 @@ export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", 
  * The library that publishes the project's versions on npm, at the version the language's home uses, from the registry
  * of this machine.
  */
-export const npmLibrary = pkg({ owner: "trame", packageName: "npm", version: "0.2.0", joins: "library", from: "registry", serves: [GeometryWrittenOnce] })
+export const npmLibrary = pkg({ owner: "trame", packageName: "npm", version: "0.3.0", joins: "library", from: "registry", serves: [GeometryWrittenOnce] })
 
 /**
  * Local

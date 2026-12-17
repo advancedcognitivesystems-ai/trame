@@ -98,6 +98,13 @@ export interface NpmCommandLine {
   installed(at: string): NpmPackage | undefined
   /** Publishes the files of a directory its manifest names, with that manifest: the version, as npm calls it. */
   publish(from: string, manifest: Readonly<Record<string, unknown>>): string
+  /** Whether npm trusts a publisher for a package (since 0.3.0). */
+  trusted(name: string): boolean
+  /**
+   * Attaches a workflow of a repository on GitHub to a package as its publisher of trust, npm asking the person a second
+   * factor (since 0.3.0): whether npm attached it.
+   */
+  trust(name: string, repository: string, workflow: string): boolean
 }
 
 /**
@@ -107,7 +114,10 @@ export interface NpmCommandLine {
  */
 export const NpmCli = port<NpmCommandLine>({
   owner: "trame",
-  declaredEffects: { versions: ["process"], install: ["process", "read", "write"], installed: ["read"], publish: ["process", "read", "write"] },
+  declaredEffects: {
+    versions: ["process"], install: ["process", "read", "write"], installed: ["read"], publish: ["process", "read", "write"],
+    trusted: ["process"], trust: ["process"],
+  },
 })
 
 /**
@@ -163,6 +173,27 @@ export const NpmPackaging = standard({
     devDependencies: { value: "devDependencies", meaning: "In a project's manifest: what it builds with, by name, each at its version" },
     exports: { value: "exports", meaning: "What the package offers by name: each subpath, opened by ./, and the file it leads to" },
     bin: { value: "bin", meaning: "The programs the package gives a command to run: each name and its file" },
+  },
+})
+
+/**
+ * npm's publishers of trust
+ * How a workflow of GitHub is attached to a package as its publisher of trust, and how npm says whether one is (npm
+ * 11.15.0 or later; the package must exist, the person has write access and a second factor).
+ */
+export const NpmTrust = standard({
+  owner: "trame",
+  serves: [ReachedFromNpm],
+  source: "npm documentation: npm trust (github, list; --file, --repo, --allow-publish, --yes, --json)",
+  url: "https://docs.npmjs.com/cli/v11/commands/npm-trust",
+  constants: {
+    trust: { value: "trust", meaning: "Manages the publishers npm trusts for a package" },
+    github: { value: "github", meaning: "A publisher of trust that is a workflow of GitHub Actions" },
+    list: { value: "list", meaning: "The publishers npm trusts for a package" },
+    file: { value: "--file", meaning: "The workflow's file, in the repository's .github/workflows" },
+    repo: { value: "--repo", meaning: "The repository, owner/name" },
+    allowPublish: { value: "--allow-publish", meaning: "The workflow may publish the package" },
+    yes: { value: "--yes", meaning: "Answers yes to npm's questions" },
   },
 })
 
@@ -228,13 +259,14 @@ export const NpmRegistry = implementation({
  * npm on the machine
  * npm's command line, run by Node: what npm view gives read as JSON (nothing, for a package npm does not know); a
  * version installed in the project, an exact dev dependency, without its scripts, unless its manifest names that version
- * already and the project holds it; the manifest of a directory read as npm wrote it; a version published from a copy of its directory with its manifest, the copy removed after, npm
+ * already and the project holds it; the manifest of a directory read as npm wrote it; whether npm trusts a publisher for
+ * a package, and a workflow attached as one, npm asking the person a second factor; a version published from a copy of its directory with its manifest, the copy removed after, npm
  * writing on the terminal (it may ask the person a second factor).
  */
 export const NpmOnTheMachine = implementation({
   owner: "trame",
   implements: [NpmCli],
-  deps: { words: NpmWords, packaging: NpmPackaging, place: NpmPlacement, node: NodeCli, encodings: NodeEncodings, json: JsonFormatting },
+  deps: { words: NpmWords, packaging: NpmPackaging, trusting: NpmTrust, place: NpmPlacement, node: NodeCli, encodings: NodeEncodings, json: JsonFormatting },
   body: code.file("./code/npm-on-the-machine.ts"),
 })
 

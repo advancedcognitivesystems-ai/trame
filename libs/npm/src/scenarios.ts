@@ -8,20 +8,22 @@ import { scenario, decides } from "#trame/kinds/scenario"
 import { adr } from "#trame/kinds/adr"
 import { fn } from "#trame/kinds/function"
 import { port } from "#trame/kinds/port"
-import { PackageOrigins, OriginSources } from "#std/tooling"
+import { PackageOrigins, OriginSources, FilesInMemory, ProgramRunsInMemory, ProgramRunsKept } from "#std/tooling"
+import { PropagationSettings, type Propagation } from "#std/commands"
 import { ProjectOfTheScenario, ProjectCompiledHere, type ProjectChosen } from "#std/engine"
 import { ExitStatus, NpmManifest, NodeModuleSpecifiers, Posix } from "#std/system"
-import { Counts } from "#std/algebra"
+import { Counts, Sequences } from "#std/algebra"
 import { Strategy, Adapter, Plugin } from "#std/patterns"
 import { NpmCli, NpmNames, NpmRegistry, NpmWords, NpmPackaging, type NamesOnNpm } from "./registry"
-import { PublishOnNpm, ReleasesOfALibrary } from "./publication"
+import { PublishOnNpm, PublishAllOnNpm, PublicationWords, PublicationLine, ReleasesOfALibrary } from "./publication"
 import { ReachedFromNpm } from "./product"
 import { WordsLanguage } from "./words"
 
 // What the library offers is played here: npm's source over npm's command line kept in memory, where a scenario says
 // which versions npm holds and reads what was installed and published; the command played on a real graph, a small
 // project of the library's own compiled by the engine that plays the scenarios (std's ProjectCompiledHere). npm itself
-// answers only on the network, with a person's or a workflow's identity: the projects that publish prove it there.
+// answers only on the network, with a person's or a workflow's identity: the projects that publish prove it there. The
+// repository's publication runs each project's command as a program kept in memory (std's ProgramRunsInMemory).
 
 /**
  * Test
@@ -39,15 +41,20 @@ export interface NpmScript {
   installs(): readonly { readonly name: string; readonly version: string; readonly project: string }[]
   /** What was published, in order: the directory, and the manifest beside it. */
   published(): readonly { readonly from: string; readonly manifest: Readonly<Record<string, unknown>> }[]
+  /** The workflows attached as publishers of trust, in order: the package, the repository, the workflow's file. */
+  trusts(): readonly { readonly name: string; readonly repository: string; readonly workflow: string }[]
+  /** npm refuses to attach a publisher of trust from now on: the person's npm is too old, or a second factor was not given. */
+  refuses(): void
 }
 
 /** npm's command line, as a scenario keeps it. */
-export const NpmKept = port<NpmScript>({ owner: "trame", declaredEffects: { holds: [], lies: [], installs: [], published: [] } })
+export const NpmKept = port<NpmScript>({ owner: "trame", declaredEffects: { holds: [], lies: [], installs: [], published: [], trusts: [], refuses: [] } })
 
 /**
  * npm in memory
  * npm's registry holds what a scenario says; a version installed lies in the project's modules, a version published is
- * held from then on, under the name its manifest gives; a directory holds the package placed there.
+ * held from then on, under the name its manifest gives; a directory holds the package placed there; a workflow attached
+ * is trusted from then on, unless the scenario said npm refuses.
  */
 export const NpmInMemory = fn({
   owner: "trame", implements: [NpmCli, NpmKept], serves: [ReachedFromNpm],
@@ -57,6 +64,8 @@ export const NpmInMemory = fn({
     const lying = new Map<string, { name: string; version: string }>()
     const installs: { name: string; version: string; project: string }[] = []
     const publications: { from: string; manifest: Readonly<Record<string, unknown>> }[] = []
+    const trusts: { name: string; repository: string; workflow: string }[] = []
+    const refusing = { now: false }
     return {
       versions: (name: string) => held.get(name) ?? [],
       install: (name: string, version: string, project: string) => {
@@ -72,10 +81,18 @@ export const NpmInMemory = fn({
         held.set(called, [...(held.get(called) ?? []), version])
         return [called, version].join(words.at)
       },
+      trusted: (name: string) => trusts.some((t) => t.name === name),
+      trust: (name: string, repository: string, workflow: string) => {
+        if (refusing.now) return false
+        trusts.push({ name, repository, workflow })
+        return true
+      },
       holds: (name: string, versions: readonly string[]) => void held.set(name, versions),
       lies: (at: string, name: string, version: string) => void lying.set(at, { name, version }),
       installs: () => installs,
       published: () => publications,
+      trusts: () => trusts,
+      refuses: () => void (refusing.now = true),
     }
   },
 })
@@ -87,7 +104,7 @@ export const NpmInMemory = fn({
 export const ScenarioNames = decision<NamesOnNpm>({
   owner: "trame",
   value: {
-    names: { trame: "@acme/trame", std: "@acme/trame-std", released: "@acme/released" },
+    names: { trame: "@acme/trame", std: "@acme/trame-std", released: "@acme/released", "by-hand": "@acme/by-hand" },
     language: "trame",
     generations: { before: "0.", after: ".0" },
     repository: "https://github.com/acme/trame",
@@ -155,19 +172,6 @@ export const PlayedOnTheReleasedProject = binding({
 })
 
 /**
- * How the scenarios run
- * npm in memory, its source as the library offers it, the command on a small project the engine compiles.
- */
-export const HowTheScenariosRun = adr({
-  owner: "trame",
-  context: "npm answers only on the network, with an identity, and what it holds changes; a command proved on a graph written by hand proves only what its author thought.",
-  consequences: "The source and the command are played over npm kept in memory; the command reads a small project of the library's own, compiled by the engine. npm itself is proved where a project publishes.",
-  rejected: { "npm's registry in the scenarios": "a build would need the network and an identity, and would publish" },
-  serves: [ReachedFromNpm],
-  appliedBy: [NpmOfTheScenarios, NpmSourceOfTheScenarios, CompiledByTheEngine, PlayedOnTheReleasedProject],
-})
-
-/**
  * What the scenarios use
  * The packages, versions and places the scenarios play the source with.
  */
@@ -183,6 +187,8 @@ export const ScenarioPackages = decision<{
   stranger: { at: string; name: string; version: string }
   peers: Readonly<Record<string, string>>; runsWith: Readonly<Record<string, string>>; dependencies: Readonly<Record<string, string>>
   generation: string
+  trust: { repository: string; workflow: string; byHand: string }
+  repository: Propagation
 }>({
   owner: "trame",
   value: {
@@ -197,7 +203,60 @@ export const ScenarioPackages = decision<{
     stranger: { at: "/projects/released/node_modules/left-pad", name: "left-pad", version: "1.3.0" },
     peers: { trame: "171", std: "0.52.0", team: "0.2.0" }, runsWith: { std: "0.53.0" }, dependencies: { playwright: "1.63.0" },
     generation: "0.171.0",
+    trust: { repository: "acme/trame", workflow: "released-npm.yml", byHand: "@acme/by-hand" },
+    repository: {
+      engine: { launcher: "trame.sh", upgrade: "upgrade", ship: "ship", build: "build", by: "--by", today: "TRAME_TODAY" },
+      configuration: "trame.json",
+      references: ["trame.json"],
+      projects: [{ name: "trame", dir: "." }, { name: "released", dir: "libs/released" }, { name: "team", dir: "libs/team" }, { name: "std", dir: "std" }],
+    },
   },
+})
+
+/**
+ * The scenarios' repository
+ * The projects of a repository, as the scenarios decide them: the language at the root, two libraries npm names, one it
+ * does not (since 0.3.0).
+ */
+export const RepositoryOfTheScenarios = fn({
+  owner: "trame", implements: [PropagationSettings], serves: [ReachedFromNpm],
+  deps: { packages: ScenarioPackages },
+  body: ({ packages }) => packages.repository,
+})
+
+/**
+ * The repository's projects, run in memory
+ * Each project's command runs as a program the scenario keeps, in a repository whose files are in memory.
+ */
+export const RepositoryInMemory = binding({
+  owner: "trame", chooses: [ProgramRunsInMemory, FilesInMemory, RepositoryOfTheScenarios], environments: [Test], follows: [Strategy], serves: [ReachedFromNpm],
+  context: "A program the command runs would publish for real; the repository is the scenarios' own.",
+})
+
+/**
+ * The repository's programs, in memory
+ * The repository's publication runs each project's command as a program the scenario keeps (since 0.3.0).
+ */
+export const RepositoryRunInMemory = adr({
+  owner: "trame",
+  context: "trame npm-publish-all runs npm-publish in each project of the repository: run for real, each would publish on npm, with a person's identity.",
+  consequences: "The scenarios run the programs in memory (std's ProgramRunsInMemory), in a repository of their own whose projects they decide (RepositoryOfTheScenarios): what ran, in which order and with which words, is read back.",
+  rejected: { "The repository's own projects": "each would publish for real, and the scenario would depend on what npm holds" },
+  serves: [ReachedFromNpm],
+  appliedBy: [RepositoryInMemory],
+})
+
+/**
+ * How the scenarios run
+ * npm in memory, its source as the library offers it, the command on a small project the engine compiles.
+ */
+export const HowTheScenariosRun = adr({
+  owner: "trame",
+  context: "npm answers only on the network, with an identity, and what it holds changes; a command proved on a graph written by hand proves only what its author thought.",
+  consequences: "The source and the command are played over npm kept in memory; the command reads a small project of the library's own, compiled by the engine. npm itself is proved where a project publishes.",
+  rejected: { "npm's registry in the scenarios": "a build would need the network and an identity, and would publish" },
+  serves: [ReachedFromNpm],
+  appliedBy: [NpmOfTheScenarios, NpmSourceOfTheScenarios, CompiledByTheEngine, PlayedOnTheReleasedProject],
 })
 
 /**
@@ -226,6 +285,13 @@ export const NpmChecks = catalog({
     newestPublished: () => "The newest version the project froze is published, with the language by its generation and what its code runs with",
     heldLeft: () => "A version npm holds is not published again",
     unnamedLeft: () => "A project npm does not name publishes nothing",
+    workflowTrusted: () => "Its first version published, the workflow its graph declares to publish it on npm is attached as its publisher of trust, with the repository",
+    trustedOnce: () => "A workflow npm trusts already is not attached again",
+    trustRefused: () => "A workflow npm refuses to attach fails the command, once the version is published",
+    noWorkflowLeft: () => "A project that declares no workflow to publish it has no publisher of trust attached",
+    allInOrder: () => "Each project npm names is published in the repository's order, the language last, the others left",
+    allFirst: () => "The first time, each project's command is told so",
+    allStops: () => "The repository's publication stops at the first project that fails, saying which",
   }),
 })
 
@@ -319,15 +385,87 @@ export const NewestPublishedOnce = scenario({
   deps: { publish: PublishOnNpm, kept: NpmKept, names: ScenarioNames, packages: ScenarioPackages, words: NpmWords, manifest: NpmManifest, exit: ExitStatus, counts: Counts, say: NpmChecks },
   body: ({ publish, kept, names, packages, words, manifest, exit, counts, say }) => async (check) => {
     const unasked = await publish({ params: {}, body: { args: [] } })
-    check(say.firstLeft(), unasked.status === exit.success && counts.isEmpty(kept.published()))
+    check(say.firstLeft(), unasked.status === exit.success && counts.isEmpty(kept.published()) && counts.isEmpty(kept.trusts()))
     const first = await publish({ params: {}, body: { args: [], options: { first: true } } })
     const [published] = kept.published()
     const peers = (published?.manifest[words.peerDependencies] ?? {}) as Readonly<Record<string, string>>
     const language = Object.entries(names.names).find(([, called]) => peers[called] === words.least + packages.generation)
     check(say.newestPublished(), first.status === exit.success && published?.manifest[words.version] === packages.library.version && language !== undefined
       && JSON.stringify(published.manifest[manifest.dependencies]) === JSON.stringify(packages.dependencies))
+    const [trusted] = kept.trusts()
+    check(say.workflowTrusted(), counts.single(kept.trusts()) && trusted?.name === names.names[packages.library.name]
+      && trusted.repository === packages.trust.repository && trusted.workflow === packages.trust.workflow)
     const again = await publish({ params: {}, body: { args: [] } })
     check(say.heldLeft(), again.status === exit.success && kept.published().length === counts.one)
+    const firstAgain = await publish({ params: {}, body: { args: [], options: { first: true } } })
+    check(say.trustedOnce(), firstAgain.status === exit.success && counts.single(kept.trusts()) && kept.published().length === counts.one)
+  },
+})
+
+/**
+ * A workflow npm refuses to attach
+ * npm refuses to attach the workflow (an older npm, no second factor): the version is published, the command fails and
+ * says so.
+ */
+export const TrustRefusedSaid = scenario({
+  owner: "trame",
+  verifies: [PublishOnNpm],
+  env: Test,
+  deps: { publish: PublishOnNpm, kept: NpmKept, exit: ExitStatus, counts: Counts, say: NpmChecks },
+  body: ({ publish, kept, exit, counts, say }) => async (check) => {
+    kept.refuses()
+    const run = await publish({ params: {}, body: { args: [], options: { first: true } } })
+    check(say.trustRefused(), run.status === exit.failure && counts.single(kept.published()) && counts.isEmpty(kept.trusts()))
+  },
+})
+
+/**
+ * A project published by hand
+ * A project that declares no workflow to publish it: its first version is published, no publisher of trust attached.
+ */
+export const ByHandLeftUntrusted = scenario({
+  owner: "trame",
+  verifies: [PublishOnNpm],
+  env: Test,
+  given: [decides(ReleasedProject, { root: "#npm/samples/by-hand", today: "2026-12-16" })],
+  deps: { publish: PublishOnNpm, kept: NpmKept, packages: ScenarioPackages, words: NpmWords, exit: ExitStatus, counts: Counts, say: NpmChecks },
+  body: ({ publish, kept, packages, words, exit, counts, say }) => async (check) => {
+    const run = await publish({ params: {}, body: { args: [], options: { first: true } } })
+    const [published] = kept.published()
+    check(say.noWorkflowLeft(), run.status === exit.success && published?.manifest[words.name] === packages.trust.byHand && counts.isEmpty(kept.trusts()))
+  },
+})
+
+/**
+ * The repository, published
+ * trame npm-publish-all, in a repository of four projects: npm-publish run in each one npm names, the language last,
+ * with --first when the line says it; a project that fails stops it there.
+ */
+export const RepositoryPublished = scenario({
+  owner: "trame",
+  verifies: [PublishAllOnNpm, ProgramRunsInMemory, RepositoryOfTheScenarios],
+  env: Test,
+  deps: {
+    all: PublishAllOnNpm, runs: ProgramRunsKept, names: ScenarioNames, packages: ScenarioPackages, line: PublicationLine, words: PublicationWords,
+    exit: ExitStatus, sequences: Sequences, say: NpmChecks,
+  },
+  body: ({ all, runs, names, packages, line, words, exit, sequences, say }) => async (check) => {
+    const { projects } = packages.repository
+    const expected = [...projects.filter((p) => names.names[p.name] !== undefined && p.name !== names.language), ...projects.filter((p) => p.name === names.language)]
+    const done = await all({ params: {}, body: { args: [] } })
+    const ran = [...runs.runs()]
+    check(say.allInOrder(), done.status === exit.success && JSON.stringify(ran.map((r) => r.dir)) === JSON.stringify(expected.map((p) => p.dir))
+      && ran.every((r) => JSON.stringify(r.args) === JSON.stringify([line.one])))
+    const firstTime = await all({ params: {}, body: { args: [], options: { first: true } } })
+    const asked = runs.runs().slice(ran.length)
+    check(say.allFirst(), firstTime.status === exit.success && asked.length === expected.length && asked.every((r) => r.args.some((a) => a.endsWith(line.first))))
+    const [, failing] = expected
+    runs.failIn(String(failing?.dir))
+    const before = runs.runs().length
+    const stopped = await all({ params: {}, body: { args: [] } })
+    const after = runs.runs().slice(before)
+    check(say.allStops(), stopped.status === exit.failure && JSON.stringify(stopped.body) === JSON.stringify([words.stoppedAt(String(failing?.name))])
+      && sequences.last(after)?.dir === failing?.dir && after.every((r) => r.dir !== sequences.last(expected)?.dir))
   },
 })
 

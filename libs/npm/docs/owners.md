@@ -1,11 +1,11 @@
 # Owners
 
-*What each person must decide, settle or watch on 16 December 2026, and what they own.*
+*What each person must decide, settle or watch on 17 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | ghalaax | 0 | 0 | 0 | 1 |
-| trame | 0 | 0 | 7 | 69 |
+| trame | 0 | 0 | 7 | 78 |
 
 <a id="ghalaax"></a>
 
@@ -45,7 +45,9 @@ Nothing to decide or watch.
 | [Reached from npm](product.md#ReachedFromNpm) | Goal |  |
 | [The versions a project froze](publication.md#FrozenVersions) | Port |  |
 | [The library's commands](publication.md#NpmPublication) | Component |  |
+| [The line of the library's commands](publication.md#PublicationLine) | Standard |  |
 | [What the publication says](publication.md#PublicationWords) | Message catalog |  |
+| [Every project of the repository, published on npm](publication.md#PublishAllOnNpm) | Entry point | **held** |
 | [Published on npm, from a machine](publication.md#PublishedFromAMachine) | Technical choice |  |
 | [Taken whole, under Trame's names](publication.md#PublishedTakenWholeRepealed) | Repeal | in force |
 | [Published from a machine, taken whole, under Trame's names](publication.md#PublishedUnderTrameNames) | Architecture decision |  |
@@ -61,10 +63,12 @@ Nothing to decide or watch.
 | [Where npm's versions go, now](registry.md#NpmPlacement) | Decision |  |
 | [Installed in the project's modules](registry.md#NpmPlaceRepealed) | Repeal | in force |
 | [Packages from npm](registry.md#NpmRegistry) | Implementation | **held** |
+| [npm's publishers of trust](registry.md#NpmTrust) | Standard |  |
 | [npm's command line and manifest](registry.md#NpmWords) | Standard |  |
 | [Version 0.1.0](releases.md#R0_1_0) | Release |  |
 | [Version 0.1.1](releases.md#R0_1_1) | Release |  |
 | [Version 0.2.0](releases.md#R0_2_0) | Release |  |
+| [A project published by hand](scenarios.md#ByHandLeftUntrusted) | Scenario | **held** |
 | [The command, on a real graph](scenarios.md#CompiledByTheEngine) | Technical choice | **held** |
 | [How the scenarios run](scenarios.md#HowTheScenariosRun) | Architecture decision | **unknown** |
 | [Names, as the scenarios decide them](scenarios.md#NamesOfTheScenarios) | Function | **unknown** |
@@ -76,11 +80,16 @@ Nothing to decide or watch.
 | [npm's source, the one origin of the scenarios](scenarios.md#NpmSourceOfTheScenarios) | Technical choice | **held** |
 | [Played on the small project](scenarios.md#PlayedOnTheReleasedProject) | Technical choice | **unknown** |
 | [The small project](scenarios.md#ReleasedProject) | Decision |  |
+| [The repository's projects, run in memory](scenarios.md#RepositoryInMemory) | Technical choice | **held** |
+| [The scenarios' repository](scenarios.md#RepositoryOfTheScenarios) | Function | **held** |
+| [The repository, published](scenarios.md#RepositoryPublished) | Scenario | **held** |
+| [The repository's programs, in memory](scenarios.md#RepositoryRunInMemory) | Architecture decision | **held** |
 | [The names of the scenarios](scenarios.md#ScenarioNames) | Decision |  |
 | [What the scenarios use](scenarios.md#ScenarioPackages) | Decision |  |
 | [npm's source answers for the names](scenarios.md#SourceAnswersForTheNames) | Scenario | **held** |
 | [Test](scenarios.md#Test) | Environment |  |
 | [The small project, chosen](scenarios.md#TheReleasedProject) | Function | **unknown** |
+| [A workflow npm refuses to attach](scenarios.md#TrustRefusedSaid) | Scenario | **held** |
 | [A project npm does not name](scenarios.md#UnnamedProjectLeft) | Scenario | **held** |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
 | [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
@@ -106,9 +115,3 @@ Nothing to decide or watch.
 | [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) | Technical choice | **unknown** |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **unknown** |
 | [The language of the library's words](words.md#WordsLanguage) | Decision |  |
-
-## unassigned
-
-| Severity | Code | What | Where | Owner | Consequence |
-|---|---|---|---|---|---|
-| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: at >= counts.zero (src/code/publish-on-npm.ts:25, never the way not written) | [Published on npm](publication.md#PublishOnNpm) | to be assigned |  |

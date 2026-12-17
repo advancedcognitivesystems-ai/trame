@@ -814,6 +814,12 @@
       "consequences": "b756de82",
       "rejected": "f219c13a"
     },
+    "sdlc.PublishedFromTheRoot": {
+      "statement": "4c28668a",
+      "context": "f9020637",
+      "consequences": "1db80062",
+      "rejected": "8f97c308"
+    },
     "sdlc.PullRequestsOnGitHub": {
       "statement": "c8e3229e",
       "rejected": "e394907f"
