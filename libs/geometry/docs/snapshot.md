@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 17 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 18 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Geometry · Angles
 
@@ -31,7 +31,8 @@ Package · `ContinuousIntegration`
 - Name: ci
 - Version: 0.16.0
 - How it joins the graph: library
-- Where it comes from: registry
+- Where it comes from: path
+- Its path: ../../ci/releases/0.16.0
 - Serves: Geometry written once
 
 ### The judgment
@@ -42,7 +43,8 @@ Package · `Judgment`
 - Name: judgment
 - Version: 0.8.0
 - How it joins the graph: library
-- Where it comes from: registry
+- Where it comes from: path
+- Its path: ../judgment/releases/0.8.0
 - Serves: Geometry written once
 
 ### Trame
@@ -53,7 +55,8 @@ Package · `Language`
 - Name: trame
 - Version: 172
 - How it joins the graph: language
-- Where it comes from: registry
+- Where it comes from: path
+- Its path: ../../generations/g172
 - Serves: Geometry written once
 
 ### The people of the repository
@@ -64,7 +67,8 @@ Package · `People`
 - Name: team
 - Version: 0.4.0
 - How it joins the graph: library
-- Where it comes from: registry
+- Where it comes from: path
+- Its path: ../team/releases/0.4.0
 - Serves: Geometry written once
 
 ### The standard library
@@ -75,7 +79,8 @@ Package · `StandardLibrary`
 - Name: std
 - Version: 0.53.0
 - How it joins the graph: library
-- Where it comes from: registry
+- Where it comes from: path
+- Its path: ../../std/releases/0.53.0
 - Serves: Geometry written once
 
 ## Geometry · Product
@@ -217,7 +222,8 @@ Package · `commandsLibrary`
 - Name: commands
 - Version: 0.10.0
 - How it joins the graph: library
-- Where it comes from: registry
+- Where it comes from: path
+- Its path: ../commands/releases/0.10.0
 - Serves: Geometry written once
 
 ### documents
@@ -228,7 +234,8 @@ Package · `documentsLibrary`
 - Name: documents
 - Version: 0.9.0
 - How it joins the graph: library
-- Where it comes from: registry
+- Where it comes from: path
+- Its path: ../documents/releases/0.9.0
 - Serves: Geometry written once
 
 ### npm
@@ -239,7 +246,8 @@ Package · `npmLibrary`
 - Name: npm
 - Version: 0.4.0
 - How it joins the graph: library
-- Where it comes from: registry
+- Where it comes from: path
+- Its path: ../npm/releases/0.4.0
 - Serves: Geometry written once
 
 ### What the libraries offer, taken: CommandsOnAMachine

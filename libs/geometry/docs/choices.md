@@ -1,6 +1,6 @@
 # Technical choices
 
-*What answers each port in each environment on 17 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 18 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
 > **3 technical choices for 29 ports, in 2 environments**
 
@@ -126,7 +126,7 @@ Context: A project assembles the library's page for its own environment of a bro
 
 `PublishedTaken` · `src/taken.ts:60` · status: **unknown**
 
-Taken whole where the commands run: trame npm-publish publishes the newest version the project froze, from a machine (the project runs from the registry of a machine: no runner of GitHub has it).
+Taken whole where the commands run: trame npm-publish publishes the newest version the project froze, from a machine (by its path in the repository, as every library of the repository).
 
 In [Local](taken.md#Local):
 
