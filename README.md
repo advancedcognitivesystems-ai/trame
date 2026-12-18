@@ -304,8 +304,9 @@ versions frozen beside the one a path reaches, those in the registry): a referen
 registry of this machine (`~/.trame/registry/<name>/<version>`, the decision `LocalRegistryPlace`): by `trame release`
 in a library (run on a version already frozen, it publishes it), and by the promotion of a generation, with its
 language copied for real, so a project that runs it from there keeps the language it was frozen with. `trame.sh`
-installs a published engine's packages the first time it runs it. `libs/geometry` runs entirely from the registry
-(g102, std 0.16.0 since 4 November). The example and std keep a written pin, which an advance moves.
+installs a published engine's packages the first time it runs it. `libs/geometry` ran entirely from the registry
+(g102) until 18 December, when its links, kept in git, led to one machine's registry: it reads its references by
+their paths in the repository since, as every library. The example and std keep a written pin, which an advance moves.
 
 g54 brought this to the engine without any project using it, and built everything as g53 did; g55 moved the nodes. A
 generation keeps a copy of Trame's libraries beside its graph, since its program imports their bodies (the structures),

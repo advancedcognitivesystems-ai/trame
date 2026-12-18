@@ -601,8 +601,11 @@ registry of this machine (`~/.trame/registry/<name>/<version>`, the decision `Lo
 in a library (run on a version already frozen, it publishes it), and by the promotion of a generation, with its
 language copied for real, so a project that runs it from there keeps the language it was frozen with. `trame.sh`
 runs `trame.mjs` beside it (since g172: the launcher in JavaScript, which each generation is frozen with and a generation
-installed from npm gives as its command), which installs a published engine's packages the first time it runs it. `libs/geometry` runs entirely from the registry
-(g102, std 0.16.0 since 4 November). The example and std keep a written pin, which an advance moves.
+installed from npm gives as its command), which installs a published engine's packages the first time it runs it, and,
+in a repository just cloned, every lockfile's packages Node.js would look for above the project, the libraries it reads
+and the engine, once (18 December). `libs/geometry` ran entirely from the registry
+(g102) until 18 December, when its links, kept in git, led to one machine's registry: it reads its references by
+their paths in the repository since, as every library. The example and std keep a written pin, which an advance moves.
 
 A library is a Trame project another project imports (ADR "A library is a Trame project, imported by path"). The
 project names it in its `trame.json` (`"libraries": { "std": "../std" }`, or `{ "path": "../std", "version": "0.1.0" }`
@@ -657,7 +660,7 @@ logged in to npm.
 Outside the repository, `npx @acsai/trame init "Title" --by <owner>` in an empty directory starts a project from npm (init
 asks the origins which one placed the engine that runs, std's `holds`, and references the language and the libraries
 the engine was made with from there, those the origin holds, placed before the manifest), then `npx trame build`.
-geometry, run from the registry of a machine, has no runner on GitHub: it publishes from a machine only.
+geometry has no workflow: it publishes from a machine only.
 
 Before writing a structure, a standard or a pattern, look in `std/` (its `README.md` lists its modules): a generic
 node goes there, with `serves` naming the library's goal; what only one product needs stays in that product.
@@ -1011,6 +1014,12 @@ elements), a port answered differently in several environments is answered as in
   (`gh pr merge --auto`), and a workflow only takes it back (`--disable-auto`) when a pull request changes what people
   decided.
 - A project that runs from the registry of a machine (geometry) has no check on GitHub: a runner has no registry.
+  Its links, kept in git, led to the registry of the machine that made them (`/root/.trame/registry/…`): nowhere on
+  another machine, where `npm-publish-all` stopped at it. A project kept in git reads by paths (geometry, 18 December).
+- A repository just cloned holds no packages: a library read at a version reads Playwright from its library's
+  installation (`std/node_modules`), and the engine's type check reads the repository's (the root's `node_modules`).
+  A runner of GitHub runs `npm ci` where its plan says; on a person's machine, `trame.mjs` installs each lockfile it
+  finds above the project, its libraries and its engine, once, since 18 December.
 - A view is named apart from the modules: a view `access` wrote `docs/access.md` over the example's module of that name
   (it is `callers`).
 - Before g107 a version (`version: true`) read in a project that imports its library held the project's nodes: std's

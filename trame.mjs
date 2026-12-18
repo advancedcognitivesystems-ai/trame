@@ -61,6 +61,43 @@ const ours = join(here, "package-lock.json")
 if (existsSync(lockfile) && !existsSync(join(engine, "node_modules")) && existsSync(ours) && readFileSync(lockfile, "utf8") !== readFileSync(ours, "utf8")) {
   console.error(`trame: ${pin} was frozen with other packages than those installed here; trame --restore installs them`)
 }
+// A repository just cloned holds none of the packages its projects install. Node.js looks for a package in each
+// directory above the file that imports it: above the project, each library it reads where that library lies (a
+// release reads its packages from its library's installation: std's Playwright) and the engine, every directory of the
+// repository that has a lockfile and no packages has them installed, once, as a runner of GitHub installs them before
+// it runs a command. Outside a repository only the project's own; a package installed lies in node_modules already
+// (since 18 December).
+const lockfiles = (start) => {
+  const above = []
+  for (let at = start; !at.split(/[\\/]/).includes("node_modules"); at = dirname(at)) {
+    above.push(at)
+    if (existsSync(join(at, ".git")) || dirname(at) === at) break
+  }
+  const inRepository = above.length > 0 && existsSync(join(above[above.length - 1], ".git"))
+  return (inRepository ? above : above.slice(0, 1)).filter((at) => existsSync(join(at, "package-lock.json")))
+}
+const libraries = (() => {
+  try {
+    return Object.values(JSON.parse(readFileSync(join(project, "trame.json"), "utf8")).libraries ?? {})
+  } catch {
+    return []
+  }
+})()
+// The engine's own packages are its generation's business (above): from the directory that holds it.
+const starts = [
+  project,
+  dirname(engine),
+  ...libraries
+    .map((library) => resolve(project, typeof library === "string" ? library : library.at ?? library.path ?? ""))
+    .filter((at) => existsSync(at))
+    .map((at) => realpathSync(at)),
+]
+for (const dir of new Set(starts.flatMap(lockfiles))) {
+  if (existsSync(join(dir, "node_modules"))) continue
+  console.error(`trame: installing in ${dir} the packages of its lockfile, once`)
+  const status = run("npm", ["ci", "--no-audit", "--no-fund"], { cwd: dir, stdio: [0, 2, 2] })
+  if (status !== 0) process.exit(status)
+}
 // The engine runs with its own tsx: a project outside this repository may have none. It starts this launcher again
 // once an upgrade moved the pin (TRAME_LAUNCHER, since g118): the new engine reads the graph, its packages installed first.
 const cli = required.resolve("tsx/cli")
