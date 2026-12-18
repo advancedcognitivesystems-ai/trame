@@ -14,3 +14,5 @@ out/local/trame-sdlc.node.ts
 out/local/commands.ts
 out/local/commands.node.ts
 site/
+# A page exported is made, never committed (each version of Trame's weighed 7 MB in the history)
+trame-page.html

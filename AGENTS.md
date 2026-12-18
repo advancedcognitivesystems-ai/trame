@@ -1219,6 +1219,10 @@ elements), a port answered differently in several environments is answered as in
   "Trame under @acsai" became "Trame under ". Name a scope without its `@` in a node's comment (libs/npm 0.4.0).
 - `npm-publish` in Trame reads the records of the generations from `graph.json` (the archive of each one's language):
   build Trame after a promotion, so that the newest generation is there, before its workflow publishes it.
+- A page exported (`trame-page.html`, the name `trame export` gives it) is made, never committed: Trame's was committed
+  at each generation until 18 December, 110 versions of 7 MB, 540 of the 570 MB a clone downloads (a page packs its
+  graph compressed, so git cannot store one version against the one before). The advance still exports and checks it;
+  the page people read is the site's, and its earlier days are the commits of `docs/`.
 
 ## 10. Reading further
 
