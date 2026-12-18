@@ -8,11 +8,21 @@ libs/*/out/
 apps/poselia/out/*/commands.ts
 apps/poselia/out/*/commands.node.ts
 examples/*/out/*/commands.ts
+examples/*/out/*/commands.node.ts
 out/session/
 out/local/trame-sdlc.ts
 out/local/trame-sdlc.node.ts
 out/local/commands.ts
 out/local/commands.node.ts
 site/
+# The application of Trame's scenarios: what its commands write is read by nobody
+examples/staged/docs/
+examples/staged/graph.json
+examples/staged/snapshot.json
+examples/staged/dist/
+examples/staged/public/
+examples/staged/runners/
+examples/staged/evidence/
+examples/staged/.claude/
 # A page exported is made, never committed (each version of Trame's weighed 7 MB in the history)
 trame-page.html

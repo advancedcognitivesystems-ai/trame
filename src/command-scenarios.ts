@@ -6,6 +6,7 @@ import type { Bundle, Evidence, Measure as MeasureGiven, Payload, Pipeline } fro
 import { ActorField, AmendmentField, DeclarationPart, DecisionField, BundleMode, EvidenceSource, HoleCode, KindName, PipelineStage, Severity, ShipmentEdge, Status, TriggerType, ViewName } from "../trame/kernel"
 import { scenario } from "../kinds/scenario"
 import { decision } from "../kinds/decision"
+import { amend } from "../kinds/amendment"
 import { Process, WriteLog, TerminalLog, ProcessLog, Test, Clock, FileReading, FileWriting, FileTrees, Paths, CommandLine, AmendmentPlace } from "./architecture"
 import { Signatures, SealChecks, Attribution, AttributionCheck, type EvidenceRecord, type SealChecking, type SealWay } from "#signatures/seals"
 import { ReadAsTheRepositorySays } from "./sdlc"
@@ -797,8 +798,8 @@ export const CommandLineChooses = scenario({
 /**
  * The page delivered
  * trame deliver, in the application, writes its page: the component assembled for the browser, its program bundled into
- * one script, its style sheets, in one document a browser opens as it is. The libraries it reads at a version published
- * once (geometry, which names std 0.12.0) are bundled with the language and the std of the application, as they run.
+ * one script, its style sheets, in one document a browser opens as it is. The libraries it reads at their versions are
+ * bundled with the language and the std of the application, as they run.
  */
 export const PageDelivered = scenario({
   owner: "trame",
@@ -1613,4 +1614,23 @@ export const AdvanceStopsOrRefuses = scenario({
     const accepted = await advance({ params: { command: line.promotion }, body: { args: [line.accept] } })
     check(messages.acceptedWithoutPromoting(), accepted.status === exitStatus.success && terminalLog.lines().includes(advancing.succeeded()) && counts.isEmpty(origins()))
   },
+})
+
+/**
+ * The application of the scenarios is Trame's own
+ * Poselia uses Trame and is not part of it: the scenarios run an application's commands on examples/staged, a page
+ * shipped in stages that Trame keeps for them.
+ */
+export const ScenarioApplicationOwned = amend(ScenarioProjects, { value: { application: "examples/staged" } }, {
+  owner: "claude",
+  why: "Trame's verification no longer depends on one of its users: Poselia keeps its own versions and its own pace",
+})
+
+/**
+ * The page the scenarios deliver
+ * The page of examples/staged, the application of the scenarios.
+ */
+export const ScenarioPageOwned = amend(ProjectSamples, { value: { delivery: "StagedPage" } }, {
+  owner: "claude",
+  why: "The application of the scenarios is examples/staged, whose page is StagedPage",
 })

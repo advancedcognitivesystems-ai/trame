@@ -1586,7 +1586,7 @@
             "specifier": "#std/*",
             "module": "src/algebra.ts"
           },
-          "delivery": "PoseliaPage",
+          "delivery": "StagedPage",
           "shipments": {
             "runners": "RunnersWritten",
             "preview": "Preview",
@@ -1782,7 +1782,7 @@
         "owner": "trame",
         "value": {
           "library": "ci",
-          "application": "apps/poselia",
+          "application": "examples/staged",
           "started": "examples/started",
           "carrier": "examples/kept",
           "chosen": "examples/chosen"
@@ -11507,7 +11507,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-npm.yml",
@@ -11844,7 +11844,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -11929,7 +11929,7 @@
             "runners": "RunnersWritten",
             "reads": [
               "reservations",
-              "poselia"
+              "staged"
             ]
           },
           {
@@ -11996,6 +11996,10 @@
             "dir": "examples/reservations",
             "runners": "RunnersWritten",
             "scenarios": true
+          },
+          {
+            "name": "staged",
+            "dir": "examples/staged"
           },
           {
             "name": "poselia",
@@ -12066,7 +12070,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -12242,7 +12246,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",

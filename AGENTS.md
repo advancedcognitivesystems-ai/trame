@@ -37,6 +37,7 @@ calls a product and what each may do, C7; `libs/commands`: the commands every pr
 | `generations/gN/` | Frozen engines, each with the graph it was assembled from; `generations/README.md` | `trame advance` only |
 | `src/releases.ts` | The generations as nodes | `trame advance` only, never by hand |
 | `examples/reservations/` | A product described with Trame: read it to see a whole graph | you |
+| `examples/staged/` | The application Trame's scenarios run an application's commands on (audit, manifest, upgrade, deliver, ship, a public version after a preview): a page shipped in stages, Trame's own, its page's program assembled in `out/browser`, which `deliver` bundles (`trame assemble StagedApp --env Browser` there after a change); `examples/kept` and `examples/chosen` are smaller ones | you |
 
 Never edit `docs/`, `graph.json`, `snapshot.json`, `generations/` or `src/releases.ts` by hand.
 
@@ -608,7 +609,7 @@ or its home pins (g174, ADR `InstalledByTheEngine`): the engine installs, from t
 reads where they lie, by the rule a run plan follows on a runner (`PackagesWhereTheyLie`: the repository's, each
 library's, each project it reads besides, the project's), through `PackageInstalls.restore` (npm's clean install).
 What a project reads besides its libraries is said once (g175, ADR `ReadsSaidOnce`): `RepositoryProjects.reads`
-(Trame reads the example and Poselia, which its scenarios compile), which a propagation carries first and the engine
+(Trame reads the example and `examples/staged`, which its scenarios compile), which a propagation carries first and the engine
 reads through the port `ProjectsRead` (`ReadAsTheRepositorySays`); a workflow's settings list no directory besides. `libs/geometry` ran entirely from the registry
 (g102) until 18 December, when its links, kept in git, led to one machine's registry: it reads its references by
 their paths in the repository since, as every library. The example and std keep a written pin, which an advance moves.
@@ -869,11 +870,11 @@ there in one directory for every engine, `readings`, under the code that read th
 readings too, so a change to a body of the engine or an advance reads only what the new code reads otherwise. A build of
 Trame takes about four minutes from nothing (g168: the first build after an advance or a propagation, each project's,
 is such a build; 244 seconds on 18 December, on two cores), eleven seconds when nothing changed, under three minutes
-after a change to a body of the engine (g170: its scenarios compile the example and Poselia again, their readings
+after a change to a body of the engine (g170: its scenarios compile the example and `examples/staged` again, their readings
 kept; 160 seconds on 18 December), under a minute
 after a change to another body: it plays again only the scenarios that wire what changed (a body or a node's
 declaration; any other file, a kind or a helper in a module, plays them all), reads again only the bodies that changed,
-and checks the types again. Most of a build from nothing is Trame's scenarios compiling the example and Poselia with
+and checks the types again. Most of a build from nothing is Trame's scenarios compiling the example and `examples/staged` with
 files changed in memory, TypeScript 6 answering the static reading's questions of types (a quarter, parsing aside), and
 Node's collector of garbage (a fifth). A run is kept across the process (`RunsInTheProcess`) and a reading on disk, so
 what is left is each compilation's own work; an advance took twenty minutes on 18 December. Deleting `.trame/runs` only costs time; never commit it.
@@ -1148,9 +1149,10 @@ elements), a port answered differently in several environments is answered as in
   the judgment's until 0.37.0, once every project ran g145. A library frozen at a version that imports
   `#std/obligations` (geometry 0.2.0) breaks a project on std 0.37.0: release it moved (geometry 0.2.1), then move both. A library at a version that still
   imports `#std/effects`, `#std/rules` or `#std/judgment` (data before 0.6.0) breaks a project on std 0.35.0: move both.
-- Trame's scenarios compile Poselia in Trame's process: Poselia reading commands or documents at another version than
-  Trame's gives their compositions std's nodes without their ports (`binding-chooses-no-port`, the delivery refused):
-  move Poselia to the versions Trame reads (`trame upgrade commands documents`).
+- Trame's scenarios compile `examples/staged` in Trame's process (Poselia until 18 December): a project they compile
+  reading commands or documents at another version than Trame's gives their compositions std's nodes without their
+  ports (`binding-chooses-no-port`, the delivery refused): move it to the versions Trame reads (`trame upgrade commands
+  documents`); a propagation carries it, one of the repository's projects.
 - std 0.35.0's languages say their answers: a project run from the registry (geometry) keeps the language its
   generation was published with, which refuses the field until a generation that knows it is published (g144); move
   its references by hand (its packages, `trame.json`, the links under `.trame` to the registry), then `trame manifest`.
@@ -1225,9 +1227,12 @@ elements), a port answered differently in several environments is answered as in
   "Trame under @acsai" became "Trame under ". Name a scope without its `@` in a node's comment (libs/npm 0.4.0).
 - `npm-publish` in Trame reads the records of the generations from `graph.json` (the archive of each one's language):
   build Trame after a promotion, so that the newest generation is there, before its workflow publishes it.
-- Trame's scenarios compile Poselia, whose code imports three: until g175 `trame install` left Poselia's packages out
+- Trame's scenarios compiled Poselia, whose code imports three: until g175 `trame install` left Poselia's packages out
   (Trame's workflows listed `apps/poselia` by hand), and a build of Trame on a repository just cloned failed six
   scenarios ("Cannot find module 'three'"). A project's build that reads another project says so in `RepositoryProjects`.
+  Poselia uses Trame and is not part of it: since 18 December the scenarios run an application's commands on
+  `examples/staged`, which Trame keeps for them, and nothing of Trame's reads Poselia (g175, frozen before, still
+  installs its packages until the next generation). A project the scenarios run commands on is the project's own.
 - Two builds of the same change differ by five seconds or more on a machine of two cores: build each side twice before
   believing a gain. On 18 December, asking the disk once per path in the scenarios' files in memory took fourteen
   seconds of calls out of a build's profile, and the build took as long: what they kept made the collector work as much.

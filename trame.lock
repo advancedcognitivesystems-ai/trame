@@ -86,6 +86,24 @@
       "statement": "84de9947",
       "rejected": "6a09e667"
     },
+    "command-scenarios.ScenarioApplicationOwned": {
+      "statement": "f74ea244",
+      "owner": "0d9f0cbd",
+      "why": "20f05e6e",
+      "from": "6a09e667",
+      "until": "6a09e667",
+      "patch": "65871092",
+      "amends": "1af53236"
+    },
+    "command-scenarios.ScenarioPageOwned": {
+      "statement": "dbc7891d",
+      "owner": "0d9f0cbd",
+      "why": "38053757",
+      "from": "6a09e667",
+      "until": "6a09e667",
+      "patch": "762c1703",
+      "amends": "63a381fe"
+    },
     "command-scenarios.ScenarioProjects": {
       "statement": "8402c7e7",
       "rejected": "6a09e667"
@@ -895,6 +913,15 @@
       "from": "6ce40acb",
       "until": "6a09e667",
       "patch": "6e56a35a",
+      "amends": "af207705"
+    },
+    "sdlc.RepositoryProjectsAmendment5": {
+      "statement": "03e02a03",
+      "owner": "0d9f0cbd",
+      "why": "7bf3e08f",
+      "from": "6ce40acb",
+      "until": "6a09e667",
+      "patch": "01346c2d",
       "amends": "af207705"
     },
     "sdlc.RepositoryScenarioData": {
