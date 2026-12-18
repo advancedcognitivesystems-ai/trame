@@ -2588,3 +2588,18 @@ export const G173 = release({
   archive: "65b7699c17b5b8d9",
   assembledBy: G172,
 })
+
+/**
+ * Generation 174
+ */
+export const G174 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g174",
+  date: "2026-12-18",
+  what: "trame install: the engine installs a project's packages where they lie, from the graph, by the run plan's rule (PackagesWhereTheyLie); the launcher asks it when they are missing",
+  fingerprint: "9c72d5e65a666f66",
+  language: "shared",
+  archive: "65b7699c17b5b8d9",
+  assembledBy: G173,
+})

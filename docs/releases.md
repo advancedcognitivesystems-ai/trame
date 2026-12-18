@@ -1749,6 +1749,27 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 172](#G172)
+- Assembled: [Generation 174](#G174)
+
+<a id="G174"></a>
+
+### Generation 174
+
+`G174` · `src/releases.ts:2595`
+
+trame install: the engine installs a project's packages where they lie, from the graph, by the run plan's rule (PackagesWhereTheyLie); the launcher asks it when they are missing
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 173](#G173).
+
+- Version: `g174`
+- Released on: 18 December 2026
+- Fingerprint: `9c72d5e65a666f66`
+- Language: the repository's, shared
+- Language archived: `65b7699c17b5b8d9`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 173](#G173)
 
 <a id="G18"></a>
 
