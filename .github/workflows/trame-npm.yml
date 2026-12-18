@@ -20,6 +20,8 @@ jobs:
       - run: npm ci
         working-directory: "."
       - run: npm ci
+        working-directory: examples/reservations
+      - run: npm ci
         working-directory: apps/poselia
       - run: "./trame.sh ship OnNpm --by github-actions --for \"${{ github.actor }}\""
         working-directory: "."

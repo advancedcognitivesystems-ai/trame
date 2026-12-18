@@ -24,7 +24,7 @@ import { ExitStatus, NodeEncodings, NodeEvents, NodeModuleSpecifiers } from "#st
 import { Iso8601 } from "#std/measures"
 import { Layout, DefaultRank, DocComment, ViewGroupOrder, TrameCommands, StepNames, PreludeApi, LanguageNames } from "./conventions"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
-import { Prelude, FileReading, Paths, ModuleLoader, TypeScriptCompiler, TypeChecking, type CompilerOptions, Hashing, KeptResults, Process, Terminal, Clock, KeptRuns, RunStore, ReadingStore, CodeCoverage } from "./architecture"
+import { Prelude, FileReading, Paths, ModuleLoader, TypeScriptCompiler, TypeChecking, type CompilerOptions, Hashing, KeptResults, Process, Terminal, Clock, KeptRuns, RunStore, ReadingStore, CodeCoverage, ProjectsRead } from "./architecture"
 import { Language, CompilerMessages, LawMessages, ViewMessages, OutputMessages, CommandMessages } from "./messages"
 import { Dates, Lists } from "#documents/language"
 import { Drivers } from "./languages"
@@ -250,13 +250,13 @@ export const Project = fn({
  * Where the packages a project reads lie
  * The directories whose packages are installed from their lockfile, in order, as Node.js looks for a package above
  * the file that imports it: the repository's (the generation the project pins lives under its generations), each
- * library's where it lies, the project's; those that have a lockfile. One rule: a run plan installs them on a runner,
- * trame install on a machine (since g174).
+ * library's where it lies, each project it reads besides (since g175), the project's; those that have a lockfile. One
+ * rule: a run plan installs them on a runner, trame install on a machine (since g174).
  */
 export const PackagesWhereTheyLie = fn({
   owner: "trame",
   serves: [ExecutableSpecification],
-  deps: { project: Project, reading: FileReading, paths: Paths, layout: Layout },
+  deps: { project: Project, reading: FileReading, paths: Paths, layout: Layout, reads: ProjectsRead },
   body: code.file<typeof import("./code/engine/packages-where-they-lie").default>("./code/engine/packages-where-they-lie.ts"),
 })
 

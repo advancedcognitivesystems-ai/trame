@@ -468,6 +468,18 @@ export const PackageReports = port<PackageReports>({ owner: "trame", declaredEff
  */
 export const PackageInstalls = port<PackageInstalls>({ owner: "trame", declaredEffects: effects("process", "network", "write") })
 
+export interface ProjectsRead {
+  /** The directories of the projects a project reads besides its libraries, from the repository it lies in: none when it reads none. */
+  of(repository: string, root: string): readonly string[]
+}
+
+/**
+ * What a project reads besides its libraries
+ * The other projects whose files a project's build reads (its scenarios compile them), by their directories: their
+ * packages are installed with the project's, on a machine and on a runner (since g175).
+ */
+export const ProjectsRead = port<ProjectsRead>({ owner: "trame", declaredEffects: effects() })
+
 /**
  * Programs
  * Runs another engine (a frozen generation, a candidate) and reads what it prints.

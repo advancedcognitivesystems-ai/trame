@@ -335,6 +335,15 @@
       }
     },
     {
+      "id": "architecture.ProjectsRead",
+      "kind": "port",
+      "title": "What a project reads besides its libraries",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      }
+    },
+    {
       "id": "architecture.ReadingStore",
       "kind": "port",
       "title": "Where readings are kept",
@@ -4504,7 +4513,8 @@
           "project": "engine.Project",
           "reading": "architecture.FileReading",
           "paths": "architecture.Paths",
-          "layout": "conventions.Layout"
+          "layout": "conventions.Layout",
+          "reads": "architecture.ProjectsRead"
         },
         "body": {
           "file": "./code/engine/packages-where-they-lie.ts",
@@ -8868,6 +8878,20 @@
       }
     },
     {
+      "id": "releases.G175",
+      "kind": "release",
+      "title": "Generation 175",
+      "fields": {
+        "owner": "trame",
+        "version": "g175",
+        "date": "2026-12-18",
+        "what": "the packages of the projects a project reads are installed with its own, as the repository's projects say (port ProjectsRead); the quantities check asks the compiler only for the operators that mix",
+        "fingerprint": "e4a5c5b7d1fd8dff",
+        "language": "shared",
+        "archive": "65b7699c17b5b8d9"
+      }
+    },
+    {
       "id": "releases.G18",
       "kind": "release",
       "title": "Generation 18",
@@ -11465,9 +11489,6 @@
             ]
           },
           "job": "trame-npm",
-          "alsoInstalls": [
-            "apps/poselia"
-          ],
           "runsOn": "ubuntu-24.04",
           "node": 24,
           "artefacts": {
@@ -11486,7 +11507,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-npm.yml",
@@ -11802,9 +11823,6 @@
             ]
           },
           "job": "trame",
-          "alsoInstalls": [
-            "apps/poselia"
-          ],
           "runsOn": "ubuntu-24.04",
           "node": 22,
           "artefacts": {
@@ -11826,11 +11844,50 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
         "media": "application/yaml"
+      }
+    },
+    {
+      "id": "sdlc.ReadAsTheRepositorySays",
+      "kind": "function",
+      "title": "What a project of Trame's repository reads",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "projects": "sdlc.RepositoryProjects",
+          "paths": "architecture.Paths"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "sdlc.ReadsOfTheRepository",
+      "kind": "binding",
+      "title": "What a project reads, as the repository says",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "sdlc.ReadsSaidOnce",
+      "kind": "adr",
+      "title": "What a project reads is said once",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Trame's scenarios compile Poselia, whose code imports three. trame install, which installs the repository's packages, each library's and the project's, left Poselia's out: on a repository just cloned, six scenarios of Trame failed. Trame's workflows installed them only because their settings listed apps/poselia by hand, and the repository's projects said Trame read the example alone.",
+        "consequences": "RepositoryProjects says what each project reads besides its libraries: a propagation carries those first, and the engine installs their packages with the project's, by trame install on a machine and by the plan of a run on a runner (PackagesWhereTheyLie, through the port ProjectsRead). A workflow's settings install nothing besides.",
+        "rejected": {
+          "The directories listed in each workflow's settings": "one list per workflow, which trame install never reads: a machine and a runner would install different things",
+          "Every project of the repository": "a build would wait for the packages of projects it never reads",
+          "A package of the graph that joins as a project read": "a word the manifest, the upgrade and npm's manifests would each have to leave aside"
+        }
       }
     },
     {
@@ -11871,7 +11928,8 @@
             "dir": ".",
             "runners": "RunnersWritten",
             "reads": [
-              "reservations"
+              "reservations",
+              "poselia"
             ]
           },
           {
@@ -12008,7 +12066,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -12184,7 +12242,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
@@ -15198,6 +15256,11 @@
     {
       "from": "command-scenarios.PackagesInstalledWhereTheyLie",
       "to": "platform.NoInstallsInTest",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "sdlc.ReadAsTheRepositorySays",
       "kind": "verifies"
     },
     {
@@ -19101,6 +19164,11 @@
       "kind": "deps"
     },
     {
+      "from": "engine.PackagesWhereTheyLie",
+      "to": "architecture.ProjectsRead",
+      "kind": "deps"
+    },
+    {
       "from": "engine.PayloadBuilder",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -22721,6 +22789,16 @@
       "kind": "assembledBy"
     },
     {
+      "from": "releases.G175",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G175",
+      "to": "releases.G174",
+      "kind": "assembledBy"
+    },
+    {
       "from": "releases.G18",
       "to": "architecture.TrameCli",
       "kind": "component"
@@ -25384,6 +25462,56 @@
       "from": "sdlc.PullRequestWorkflow",
       "to": "sdlc.PullRequestsOnGitHub",
       "kind": "settings"
+    },
+    {
+      "from": "sdlc.ReadAsTheRepositorySays",
+      "to": "product.SingleSource",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.ReadAsTheRepositorySays",
+      "to": "architecture.ProjectsRead",
+      "kind": "implements"
+    },
+    {
+      "from": "sdlc.ReadAsTheRepositorySays",
+      "to": "sdlc.RepositoryProjects",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.ReadAsTheRepositorySays",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.ReadsOfTheRepository",
+      "to": "sdlc.ReadAsTheRepositorySays",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.ReadsOfTheRepository",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.ReadsOfTheRepository",
+      "to": "architecture.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.ReadsOfTheRepository",
+      "to": "product.SingleSource",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.ReadsSaidOnce",
+      "to": "product.SingleSource",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.ReadsSaidOnce",
+      "to": "sdlc.ReadsOfTheRepository",
+      "kind": "appliedBy"
     },
     {
       "from": "sdlc.ReadTheRepositorySettings",

@@ -65,7 +65,7 @@ the repository, `npx trame` runs the same launcher, installed from npm):
 ./trame.sh assemble <component> --env <environment>
 ./trame.sh audit                       # the registry's reports on the packages, kept as evidence
 ./trame.sh coverage --by <name> [--at <date>]   # what the scenarios run, measured in a process of its own, recorded as your evidence (libs/commands', g158)
-./trame.sh install                     # the packages the project reads, installed from their lockfiles where they lie, as a run plan installs them on a runner; kept by the engine, asked by the launcher when they are missing (g174)
+./trame.sh install                     # the packages the project reads, installed from their lockfiles where they lie (with those of the projects it reads, g175), as a run plan installs them on a runner; kept by the engine, asked by the launcher when they are missing (g174)
 ./trame.sh manifest                    # the packages of the graph and the import map of the language and its libraries, written into package.json; installs them when the lockfile disagrees (g100); the project's tsconfig.json, as the engine reads it (g162)
 ./trame.sh upgrade [package…]          # each package of Trame the project references to the newest version its origin holds, then the manifest (g100)
 ../trame.sh init "Title" --by <owner>  # in an empty directory: starts a project (trame.json, src/product.ts, the guide, the skill, package.json); in a project, repairs what it lacks, never over a file (g120); in both, what it takes from the libraries (src/taken.ts, g139)
@@ -606,7 +606,10 @@ installed from npm gives as its command), which installs a published engine's pa
 project's own packages are missing (a repository just cloned) it asks first `trame install` of the engine it belongs to,
 or its home pins (g174, ADR `InstalledByTheEngine`): the engine installs, from their lockfiles, the packages the project
 reads where they lie, by the rule a run plan follows on a runner (`PackagesWhereTheyLie`: the repository's, each
-library's, the project's), through `PackageInstalls.restore` (npm's clean install). `libs/geometry` ran entirely from the registry
+library's, each project it reads besides, the project's), through `PackageInstalls.restore` (npm's clean install).
+What a project reads besides its libraries is said once (g175, ADR `ReadsSaidOnce`): `RepositoryProjects.reads`
+(Trame reads the example and Poselia, which its scenarios compile), which a propagation carries first and the engine
+reads through the port `ProjectsRead` (`ReadAsTheRepositorySays`); a workflow's settings list no directory besides. `libs/geometry` ran entirely from the registry
 (g102) until 18 December, when its links, kept in git, led to one machine's registry: it reads its references by
 their paths in the repository since, as every library. The example and std keep a written pin, which an advance moves.
 
@@ -864,13 +867,16 @@ the syntax elements): given back while the code it wires and the files its proje
 `.trame/runs` on a machine, one directory per engine; since g170 the readings of TypeScript and tree-sitter are kept
 there in one directory for every engine, `readings`, under the code that read them (its own code), the scenarios'
 readings too, so a change to a body of the engine or an advance reads only what the new code reads otherwise. A build of
-Trame takes about four and a half minutes from nothing (g168: the first build after an advance or a propagation, each
-project's, is such a build), twelve seconds when nothing changed, about three and a half minutes after a change to a
-body of the engine (g170: its scenarios compile the example and Poselia again, their readings kept), under a minute
+Trame takes about four minutes from nothing (g168: the first build after an advance or a propagation, each project's,
+is such a build; 244 seconds on 18 December, on two cores), eleven seconds when nothing changed, under three minutes
+after a change to a body of the engine (g170: its scenarios compile the example and Poselia again, their readings
+kept; 160 seconds on 18 December), under a minute
 after a change to another body: it plays again only the scenarios that wire what changed (a body or a node's
 declaration; any other file, a kind or a helper in a module, plays them all), reads again only the bodies that changed,
 and checks the types again. Most of a build from nothing is Trame's scenarios compiling the example and Poselia with
-files changed in memory, and TypeScript 6 reading the bodies. Deleting `.trame/runs` only costs time; never commit it.
+files changed in memory, TypeScript 6 answering the static reading's questions of types (a quarter, parsing aside), and
+Node's collector of garbage (a fifth). A run is kept across the process (`RunsInTheProcess`) and a reading on disk, so
+what is left is each compilation's own work; an advance took twenty minutes on 18 December. Deleting `.trame/runs` only costs time; never commit it.
 When the two builds differ, the advance stops and writes them all into `differences.diff`; read it, then `--accept` if
 they are wanted (the promoted generation keeps them), or fix the graph and advance again.
 
@@ -1219,6 +1225,12 @@ elements), a port answered differently in several environments is answered as in
   "Trame under @acsai" became "Trame under ". Name a scope without its `@` in a node's comment (libs/npm 0.4.0).
 - `npm-publish` in Trame reads the records of the generations from `graph.json` (the archive of each one's language):
   build Trame after a promotion, so that the newest generation is there, before its workflow publishes it.
+- Trame's scenarios compile Poselia, whose code imports three: until g175 `trame install` left Poselia's packages out
+  (Trame's workflows listed `apps/poselia` by hand), and a build of Trame on a repository just cloned failed six
+  scenarios ("Cannot find module 'three'"). A project's build that reads another project says so in `RepositoryProjects`.
+- Two builds of the same change differ by five seconds or more on a machine of two cores: build each side twice before
+  believing a gain. On 18 December, asking the disk once per path in the scenarios' files in memory took fourteen
+  seconds of calls out of a build's profile, and the build took as long: what they kept made the collector work as much.
 - A page exported (`trame-page.html`, the name `trame export` gives it) is made, never committed: Trame's was committed
   at each generation until 18 December, 110 versions of 7 MB, 540 of the 570 MB a clone downloads (a page packs its
   graph compressed, so git cannot store one version against the one before). The advance still exports and checks it;

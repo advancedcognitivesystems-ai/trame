@@ -23,6 +23,12 @@ gantt
     In force : 2026-12-10, 2027-01-17
   section Trame in public  libs/npm is a project of the repository, carried after the libraries it imports
     In force : 2026-12-16, 2027-01-17
+  section The pull requests' workflow installs nothing besides
+    In force : 2026-12-18, 2027-01-17
+  section The workflow that publishes on npm installs nothing besides
+    In force : 2026-12-18, 2027-01-17
+  section Trame reads Poselia  its scenarios compile it
+    In force : 2026-12-18, 2027-01-17
   section Date of the graph
     18 December 2026 : milestone, 2026-12-18, 0d
 ```

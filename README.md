@@ -306,7 +306,7 @@ in a library (run on a version already frozen, it publishes it), and by the prom
 language copied for real, so a project that runs it from there keeps the language it was frozen with. `trame.sh`
 installs a published engine's packages the first time it runs it, and asks the engine's `trame install` first when a
 project's packages are missing (g174): the engine installs them where they lie, by the rule a run plan follows on a
-runner. `libs/geometry` ran entirely from the registry
+runner, with those of the projects it reads besides its libraries, as the repository's projects say (g175). `libs/geometry` ran entirely from the registry
 (g102) until 18 December, when its links, kept in git, led to one machine's registry: it reads its references by
 their paths in the repository since, as every library. The example and std keep a written pin, which an advance moves.
 

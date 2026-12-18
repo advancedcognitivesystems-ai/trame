@@ -2603,3 +2603,18 @@ export const G174 = release({
   archive: "65b7699c17b5b8d9",
   assembledBy: G173,
 })
+
+/**
+ * Generation 175
+ */
+export const G175 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g175",
+  date: "2026-12-18",
+  what: "the packages of the projects a project reads are installed with its own, as the repository's projects say (port ProjectsRead); the quantities check asks the compiler only for the operators that mix",
+  fingerprint: "e4a5c5b7d1fd8dff",
+  language: "shared",
+  archive: "65b7699c17b5b8d9",
+  assembledBy: G174,
+})

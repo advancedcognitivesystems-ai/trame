@@ -2,7 +2,7 @@
 
 *What answers each port in each environment on 18 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **54 technical choices for 83 ports, in 4 environments**
+> **55 technical choices for 84 ports, in 4 environments**
 
 | Port | Local | A session of Claude Code | Test | Browser |
 |---|---|---|---|---|
@@ -27,6 +27,7 @@
 | [Bundler](architecture.md#Bundler) | [esbuild](platform.md#Esbuild) | — | [esbuild](platform.md#Esbuild) | — |
 | [Reports on packages](architecture.md#PackageReports) | [npm's reports](platform.md#NpmReports) | — | [No registry in test](platform.md#NoReportsInTest) | — |
 | [Packages installed](architecture.md#PackageInstalls) | [npm installs](platform.md#NpmInstall) | — | [No installer in test](platform.md#NoInstallsInTest) | — |
+| [What a project reads besides its libraries](architecture.md#ProjectsRead) | [What a project of Trame's repository reads](sdlc.md#ReadAsTheRepositorySays) | — | [What a project of Trame's repository reads](sdlc.md#ReadAsTheRepositorySays) | — |
 | [Programs](architecture.md#Programs) | [Node programs](platform.md#NodePrograms) | — | [Example process](platform.md#ExampleProcess) | — |
 | [File trees](architecture.md#FileTrees) | [Trees on disk](platform.md#DiskTrees) | — | [Files in memory, over the disk](platform.md#MemoryFiles) | — |
 | [Command line](architecture.md#CommandLine) | [Command line](platform.md#NodeCommandLine) | — | [Command line](platform.md#NodeCommandLine) | — |
@@ -92,7 +93,7 @@
 
 | Pattern | Status | Followed by |
 |---|---|---|
-| [Strategy](../std/releases/0.53.0/docs/patterns.md#Strategy) | **held** | [Scenarios run in memory](platform.md#InMemoryScenarios), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [Trame's names on npm](platform.md#TrameNamesOnNpm), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The terminal in plain text](rendering.md#TerminalInText), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The page in HTML](rendering.md#PageInHtml), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The SDLC in memory](sdlc.md#SdlcInMemory), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [Where Trame is, on the machine](sdlc.md#OurPlaceChosen), [No key, in the scenarios](shipping.md#NoKeyInTheScenarios), [Played on a small project](../libs/commands/releases/0.10.0/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../libs/commands/releases/0.10.0/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../libs/commands/releases/0.10.0/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../libs/commands/releases/0.10.0/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../libs/commands/releases/0.10.0/docs/scenarios.md#PageAsAProjectMakesIt), [Where the small project is, on GitHub](../libs/commands/releases/0.10.0/docs/scenarios.md#TheSmallProjectPlaced), [In the language decided](../libs/documents/releases/0.9.0/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../libs/documents/releases/0.9.0/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../libs/documents/releases/0.9.0/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../libs/documents/releases/0.9.0/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../libs/documents/releases/0.9.0/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../libs/documents/releases/0.9.0/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../libs/documents/releases/0.9.0/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../libs/documents/releases/0.9.0/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../libs/documents/releases/0.9.0/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../libs/judgment/releases/0.8.0/docs/scenarios.md#LanguageJudgment), [Judged strictly](../libs/judgment/releases/0.8.0/docs/scenarios.md#StrictJudgment), [npm, in memory](../libs/npm/releases/0.4.0/docs/scenarios.md#NpmOfTheScenarios), [Played on the small project](../libs/npm/releases/0.4.0/docs/scenarios.md#PlayedOnTheReleasedProject), [The repository's projects, run in memory](../libs/npm/releases/0.4.0/docs/scenarios.md#RepositoryInMemory), [Played on the project whose people sign](../libs/signatures/releases/0.3.0/docs/keys.md#PlayedOnTheKeyedProject), [Judged as the language says](../libs/signatures/releases/0.3.0/docs/scenarios.md#LanguageJudgment), [The key at hand, in memory](../libs/signatures/releases/0.3.0/docs/scenarios.md#KeyOfTheScenarios), [In memory](../std/releases/0.53.0/docs/scenarios.md#InMemory), [The scenarios' settings](../std/releases/0.53.0/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../std/releases/0.53.0/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../std/releases/0.53.0/docs/scenarios.md#WhenItHoldsPlayed) |
+| [Strategy](../std/releases/0.53.0/docs/patterns.md#Strategy) | **held** | [Scenarios run in memory](platform.md#InMemoryScenarios), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [Trame's names on npm](platform.md#TrameNamesOnNpm), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The terminal in plain text](rendering.md#TerminalInText), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The page in HTML](rendering.md#PageInHtml), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The SDLC in memory](sdlc.md#SdlcInMemory), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [What a project reads, as the repository says](sdlc.md#ReadsOfTheRepository), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [Where Trame is, on the machine](sdlc.md#OurPlaceChosen), [No key, in the scenarios](shipping.md#NoKeyInTheScenarios), [Played on a small project](../libs/commands/releases/0.10.0/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../libs/commands/releases/0.10.0/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../libs/commands/releases/0.10.0/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../libs/commands/releases/0.10.0/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../libs/commands/releases/0.10.0/docs/scenarios.md#PageAsAProjectMakesIt), [Where the small project is, on GitHub](../libs/commands/releases/0.10.0/docs/scenarios.md#TheSmallProjectPlaced), [In the language decided](../libs/documents/releases/0.9.0/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../libs/documents/releases/0.9.0/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../libs/documents/releases/0.9.0/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../libs/documents/releases/0.9.0/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../libs/documents/releases/0.9.0/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../libs/documents/releases/0.9.0/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../libs/documents/releases/0.9.0/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../libs/documents/releases/0.9.0/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../libs/documents/releases/0.9.0/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../libs/judgment/releases/0.8.0/docs/scenarios.md#LanguageJudgment), [Judged strictly](../libs/judgment/releases/0.8.0/docs/scenarios.md#StrictJudgment), [npm, in memory](../libs/npm/releases/0.4.0/docs/scenarios.md#NpmOfTheScenarios), [Played on the small project](../libs/npm/releases/0.4.0/docs/scenarios.md#PlayedOnTheReleasedProject), [The repository's projects, run in memory](../libs/npm/releases/0.4.0/docs/scenarios.md#RepositoryInMemory), [Played on the project whose people sign](../libs/signatures/releases/0.3.0/docs/keys.md#PlayedOnTheKeyedProject), [Judged as the language says](../libs/signatures/releases/0.3.0/docs/scenarios.md#LanguageJudgment), [The key at hand, in memory](../libs/signatures/releases/0.3.0/docs/scenarios.md#KeyOfTheScenarios), [In memory](../std/releases/0.53.0/docs/scenarios.md#InMemory), [The scenarios' settings](../std/releases/0.53.0/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../std/releases/0.53.0/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../std/releases/0.53.0/docs/scenarios.md#WhenItHoldsPlayed) |
 | [Adapter](../std/releases/0.53.0/docs/patterns.md#Adapter) | **held** | [How the engine makes a page](page.md#PageMadeOnTheMachine), [NodePlatform](platform.md#NodePlatform), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk), [Readings are kept on disk, by the code that reads](platform.md#ReadingsKeptOnDisk), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [esbuild bundles the page's program](platform.md#EsbuildBundles), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [Types checked by TypeScript 7](platform.md#TypesCheckedOutsideTheEngine), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [npm on this machine](platform.md#NpmOnThisMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [GitHub merges once it holds, asked in a session](sdlc.md#AutoMergeInASession), [The key git signs with](shipping.md#GitsKeyAtHand), [std's languages, read by the engine](syntax.md#StdLanguagesRead), [Compiled by the engine that plays them](../libs/commands/releases/0.10.0/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../libs/commands/releases/0.10.0/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../libs/commands/releases/0.10.0/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../libs/commands/releases/0.10.0/docs/scenarios.md#ServedFromTheSmallProject), [The page made on a machine](../libs/documents/releases/0.9.0/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../libs/documents/releases/0.9.0/docs/compositions.md#ThePageInABrowser), [Read by the engine](../libs/documents/releases/0.9.0/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../libs/documents/releases/0.9.0/docs/scenarios.md#SheetsRead), [The command, on a real graph](../libs/npm/releases/0.4.0/docs/scenarios.md#CompiledByTheEngine), [Compiled by the engine that plays them](../libs/signatures/releases/0.3.0/docs/keys.md#KeysCompiledByTheEngine), [Git's key, read on the machine](../libs/signatures/releases/0.3.0/docs/scenarios.md#GitsKeyRead), [Waiting on the machine](../std/releases/0.53.0/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../std/releases/0.53.0/docs/scenarios.md#ReadInTheEngine) |
 | [Bridge](../std/releases/0.53.0/docs/patterns.md#Bridge) | **held** | [Documents in Markdown](rendering.md#DocumentsInMarkdown), [The terminal in plain text](rendering.md#TerminalInText), [The page in HTML](rendering.md#PageInHtml), [Files in Markdown, the terminal in text](../libs/commands/releases/0.10.0/docs/scenarios.md#DocumentsAsFiles), [Files in Markdown](../libs/documents/releases/0.9.0/docs/scenarios.md#FilesInMarkdown), [The terminal in text](../libs/documents/releases/0.9.0/docs/scenarios.md#TerminalInText), [The page in HTML](../libs/documents/releases/0.9.0/docs/scenarios.md#PageInHtml) |
 | [Abstract Factory](../std/releases/0.53.0/docs/patterns.md#AbstractFactory) | **held** | [NodePlatform](platform.md#NodePlatform), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [Scenarios run in memory](platform.md#InMemoryScenarios) |
@@ -1034,7 +1035,7 @@ Context: An extension point is answered by every realization one choice makes, i
 
 ### The SDLC on the machine
 
-`SdlcOnTheMachine` · `src/sdlc.ts:189` · status: **unknown**
+`SdlcOnTheMachine` · `src/sdlc.ts:190` · status: **unknown**
 
 On the machine, the programs of the SDLC offer their commands to the engine that runs them, in its own process (since g119), open pages in Chromium driven by Playwright, and set the repository on GitHub by its command line, as the standard library realizes them.
 
@@ -1058,7 +1059,7 @@ Context: The graph page must be opened as a person opens it: the file exported, 
 
 ### What the machine must also have
 
-`WhatTheMachineMustHave` · `src/sdlc.ts:227` · status: **unknown**
+`WhatTheMachineMustHave` · `src/sdlc.ts:228` · status: **unknown**
 
 trame doctor asks, besides what the engine asks, what Trame needs of its machine (since g120): the browser the version of Playwright Trame uses drives, installed (std's add-on, with its adapter); a system Trame runs on, Node recent enough and Git installed (libs/machine), as Trame's decision about its machines says.
 
@@ -1084,7 +1085,7 @@ Context: On 17 November a machine whose browsers had moved refused the check of 
 
 ### The SDLC in memory
 
-`SdlcInMemory` · `src/sdlc.ts:283` · status: **held**
+`SdlcInMemory` · `src/sdlc.ts:284` · status: **held**
 
 In the scenarios, the browser shows the page a scenario writes, and the repository is kept in memory.
 
@@ -1109,7 +1110,7 @@ Context: A program of the SDLC is code like the engine's: its scenarios play it 
 
 ### Merged once it holds, unless people decided
 
-`OurWayOfMerging` · `src/sdlc.ts:500` · status: **held**
+`OurWayOfMerging` · `src/sdlc.ts:501` · status: **held**
 
 GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows are written (std 0.44.0, ci 0.13.0).
 
@@ -1127,11 +1128,34 @@ Context:
 - Follows: [Strategy](../std/releases/0.53.0/docs/patterns.md#Strategy)
 - Applies: [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided)
 
+<a id="ReadsOfTheRepository"></a>
+
+### What a project reads, as the repository says
+
+`ReadsOfTheRepository` · `src/sdlc.ts:730` · status: **held**
+
+Wherever the engine installs a project's packages (trame install on a machine, the plan of a run, the scenarios), the projects it reads besides its libraries are those Trame's repository says.
+
+In [Local](architecture.md#Local), [Test](architecture.md#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [What a project reads besides its libraries](architecture.md#ProjectsRead) | [What a project of Trame's repository reads](sdlc.md#ReadAsTheRepositorySays) | a function |
+
+Context: 
+
+- Decided by: trame
+- Chooses: [What a project of Trame's repository reads](sdlc.md#ReadAsTheRepositorySays)
+- In: [Local](architecture.md#Local), [Test](architecture.md#Test)
+- Follows: [Strategy](../std/releases/0.53.0/docs/patterns.md#Strategy)
+- Serves: [A single source of truth](product.md#SingleSource)
+- Applies: [What a project reads is said once](sdlc.md#ReadsSaidOnce)
+
 <a id="SiteOfStd"></a>
 
 ### The site Trame takes from std
 
-`SiteOfStd` · `src/sdlc.ts:755` · status: **held**
+`SiteOfStd` · `src/sdlc.ts:804` · status: **held**
 
 make-site, on the machine, with Trame's settings.
 
@@ -1159,7 +1183,7 @@ Context: The pages of the graphs were exported by hand, one project at a time, a
 
 ### Trame's generations published from a machine
 
-`GenerationsPublished` · `src/sdlc.ts:850` · status: **unknown**
+`GenerationsPublished` · `src/sdlc.ts:899` · status: **unknown**
 
 libs/npm's commands, where Trame's commands run: npm-publish, publishing the newest generation, and npm-publish-all, every project of the repository npm names (libs/npm 0.3.0); npm's source, its command line and Trame's names there are the engine's own choices (ProjectsFromNpm), the repository's projects its propagation's (OurPropagation).
 
@@ -1184,7 +1208,7 @@ Context:
 
 ### The commands Trame takes from std
 
-`CommandsOfStd` · `src/sdlc.ts:992` · status: **held**
+`CommandsOfStd` · `src/sdlc.ts:1041` · status: **held**
 
 pull-request, merge and propagate, on the machine and in a session of Claude Code, with Trame's settings.
 
@@ -1215,7 +1239,7 @@ Context: Opening a pull request and carrying a version across the repository wer
 
 ### The commands Trame takes from libs/commands
 
-`CommandsWrittenOnce` · `src/sdlc.ts:1008` · status: **unknown**
+`CommandsWrittenOnce` · `src/sdlc.ts:1057` · status: **unknown**
 
 The commands every project runs (plan, build, snapshot, view, payload, export, dev), with what they need on a machine: libs/commands' composition, taken whole (since commands 0.6.0), in the engine's process on the project the engine prepared for it.
 
@@ -1269,7 +1293,7 @@ Consequences: Chosen for Local only: the dispatch asks for no environment. The e
 
 ### The repository's work on a machine
 
-`RepositoryWorkOnAMachine` · `src/sdlc.ts:1022` · status: **unknown**
+`RepositoryWorkOnAMachine` · `src/sdlc.ts:1071` · status: **unknown**
 
 Git's command line for the branches, GitHub's for the pull requests, Node to run trame.sh in each project, and the machine's files; on the machine and in a session.
 
@@ -1294,7 +1318,7 @@ Context: A pull request is opened, and a version carried, from the repository ch
 
 ### GitHub merges once it holds, asked by its command line
 
-`AutoMergeOnTheMachine` · `src/sdlc.ts:1034` · status: **unknown**
+`AutoMergeOnTheMachine` · `src/sdlc.ts:1083` · status: **unknown**
 
 On a person's machine, gh pr merge --auto: GitHub's GraphQL.
 
@@ -1316,7 +1340,7 @@ Context: GitHub asks the automatic merge by GraphQL, which GitHub's command line
 
 ### GitHub merges once it holds, asked in a session
 
-`AutoMergeInASession` · `src/sdlc.ts:1046` · status: **unknown**
+`AutoMergeInASession` · `src/sdlc.ts:1095` · status: **unknown**
 
 In a session of Claude Code, the route of its proxy: GraphQL is refused there.
 
@@ -1338,7 +1362,7 @@ Context: A session's proxy refuses GitHub's GraphQL, and offers PUT on the pull 
 
 ### Trame's settings in the scenarios
 
-`OurSettingsInTheScenarios` · `src/sdlc.ts:1058` · status: **held**
+`OurSettingsInTheScenarios` · `src/sdlc.ts:1107` · status: **held**
 
 In the scenarios, std's commands read Trame's settings as on the machine.
 
@@ -1363,7 +1387,7 @@ Context: What the settings give is played before a command of std reads them on 
 
 ### Trame's history, on GitHub
 
-`OurHistoryOnGitHub` · `src/sdlc.ts:1071` · status: **held**
+`OurHistoryOnGitHub` · `src/sdlc.ts:1120` · status: **held**
 
 Trame's page links to the commits of its main branch that changed its documents: each day and each version before, as GitHub keeps them.
 
@@ -1386,7 +1410,7 @@ Context:
 
 ### Where Trame is, on the machine
 
-`OurPlaceChosen` · `src/sdlc.ts:1083` · status: **held**
+`OurPlaceChosen` · `src/sdlc.ts:1132` · status: **held**
 
 Where its commands run, Trame's place on GitHub is the one its graph decides.
 

@@ -23,6 +23,10 @@ jobs:
       - run: npm ci
         working-directory: "."
       - run: npm ci
+        working-directory: examples/reservations
+      - run: npm ci
+        working-directory: apps/poselia
+      - run: npm ci
         working-directory: std
       - run: npm ci
         working-directory: ci
@@ -42,10 +46,6 @@ jobs:
         working-directory: libs/access
       - run: npm ci
         working-directory: libs/signatures
-      - run: npm ci
-        working-directory: examples/reservations
-      - run: npm ci
-        working-directory: apps/poselia
       - run: "./trame.sh ship SiteOnPages --by github-actions --for \"${{ github.actor }}\""
         working-directory: "."
       - uses: actions/upload-pages-artifact@v3
