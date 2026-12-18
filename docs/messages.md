@@ -38,7 +38,7 @@ Decides 5 branches of the code:
 
 ### A catalog counts in its language
 
-`CountsInTheLanguage` · `src/messages.ts:972` · status: **held** · published
+`CountsInTheLanguage` · `src/messages.ts:973` · status: **held** · published
 
 A count and its noun follow the plural rules of the language the catalog is written in, with the forms the catalog writes for each category; nothing below the catalogs presumes a language.
 
@@ -61,7 +61,7 @@ Consequences: A catalog that counts receives the decided language and counts by 
 
 ### Messages of an advance
 
-`AdvanceMessages` · `src/messages.ts:883`
+`AdvanceMessages` · `src/messages.ts:884`
 
 What trame advance says as it goes, and what a generation says of itself.
 
@@ -900,6 +900,7 @@ The names of the checks that the engine's scenarios make.
     doctorAllAnswered: (answered: number) => `trame doctor asks ${answered} questions of the machine, and each is answered`,
     installedWhereTheyLie: () => "trame install, on a project just cloned, installs the packages of each directory the run plan installs, and says each",
     installedOnce: () => "Asked again, trame install installs nothing and says the packages are there",
+    installsWhatItReads: () => "Trame's packages are installed with those of the projects it reads besides its libraries, as the repository's projects say: the example's",
     doctorSaysWhatFails: () => "A program that does not print what it was given fails the doctor, which says so",
     graphPagePasses: () => "A graph page that shows everything passes, and says so",
     graphPageFails: () => "A graph page whose figure is not drawn, raising an error, fails and says why",

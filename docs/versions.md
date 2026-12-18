@@ -2,7 +2,7 @@
 
 *The releases of the components on 18 December 2026, newest first. A project runs the release its configuration pins.*
 
-> **174 releases of 1 component; 160 releases on a language of their own**
+> **175 releases of 1 component; 160 releases on a language of their own**
 
 ## Trame on the command line
 
@@ -10,6 +10,7 @@ Each release, newest first: what changed, the release that assembled it, and whe
 
 | Release | Released on | What changes | Assembled by | Language |
 |---|---|---|---|---|
+| [Generation 175](releases.md#G175) | 18 December 2026 | the packages of the projects a project reads are installed with its own, as the repository's projects say (port ProjectsRead); the quantities check asks the compiler only for the operators that mix | [Generation 174](releases.md#G174) | shared |
 | [Generation 174](releases.md#G174) | 18 December 2026 | trame install: the engine installs a project's packages where they lie, from the graph, by the run plan's rule (PackagesWhereTheyLie); the launcher asks it when they are missing | [Generation 173](releases.md#G173) | shared |
 | [Generation 173](releases.md#G173) | 17 December 2026 | Trame's packages under the scope acsai on npm: the engine installs a project's packages by the names libs/npm 0.4.0 gives (@acsai/trame-<name>) | [Generation 172](releases.md#G172) | shared |
 | [Generation 172](releases.md#G172) | 16 December 2026 | The engine on npm: a generation records what its program reaches, is frozen with its launcher in JavaScript (npx trame) and the guides; programs name a library's modules by its name; the engine installs a project's packages from npm, keeps its own files apart from the project's, and starts one from the origin it came from | [Generation 171](releases.md#G171) | shared |

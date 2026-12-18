@@ -147,6 +147,13 @@ Port · `Programs`
 - Owner: trame
 - Declared effects: process, execution, read
 
+### What a project reads besides its libraries
+
+Port · `ProjectsRead`
+
+- Owner: trame
+- Declared effects: 
+
 ### Where readings are kept
 
 Port · `ReadingStore`
@@ -716,7 +723,7 @@ Scenario · `PackagesInstalledWhereTheyLie` · **held**
 
 - Owner: trame
 - Parameters: { install: commands.Install, lying: engine.PackagesWhereTheyLie, trees: architecture.FileTrees, reading: architecture.FileReading, paths: architecture.Paths, specifiers: std/system.NodeModuleSpecifiers, currentProcess: architecture.Process, terminalLog: architecture.TerminalLog, command: conventions.InstallCommand, exitStatus: std/system.ExitStatus, commands: messages.CommandMessages, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
-- Verifies: Install the packages the project reads, Where the packages a project reads lie, No installer in test
+- Verifies: Install the packages the project reads, Where the packages a project reads lie, No installer in test, What a project of Trame's repository reads
 - In: Test
 - Depends on: Install the packages the project reads, Where the packages a project reads lie, File trees, File reading, Paths, Process, Terminal log, trame install, on the command line, Messages of the commands, Messages of the scenarios
 
@@ -1739,9 +1746,9 @@ Function · `MachineOutputs` · **held**
 Function · `PackagesWhereTheyLie` · **held**
 
 - Owner: trame
-- Parameters: { project: engine.Project, reading: architecture.FileReading, paths: architecture.Paths, layout: conventions.Layout }
+- Parameters: { project: engine.Project, reading: architecture.FileReading, paths: architecture.Paths, layout: conventions.Layout, reads: architecture.ProjectsRead }
 - Serves: A specification that runs
-- Depends on: Project, File reading, Paths, Project layout
+- Depends on: Project, File reading, Paths, Project layout, What a project reads besides its libraries
 
 ### Payload
 
@@ -4873,6 +4880,20 @@ Release · `G174`
 - Releases: Trame on the command line
 - Assembled by: Generation 173
 
+### Generation 175
+
+Release · `G175`
+
+- Released by: trame
+- Version: g175
+- Released on: 2026-12-18
+- What changes: the packages of the projects a project reads are installed with its own, as the repository's projects say (port ProjectsRead); the quantities check asks the compiler only for the operators that mix
+- Fingerprint: e4a5c5b7d1fd8dff
+- Language: shared
+- Language archived: 65b7699c17b5b8d9
+- Releases: Trame on the command line
+- Assembled by: Generation 174
+
 ### Generation 18
 
 Release · `G18`
@@ -6506,7 +6527,7 @@ Decision · `MainBranch`
 Decision · `NpmSettings`
 
 - Decided by: trame
-- Value: { on: { branches: main }, job: trame-npm, alsoInstalls: apps/poselia, runsOn: ubuntu-24.04, node: 24, artefacts: { days: 1 }, runner: github-actions, packages: true }
+- Value: { on: { branches: main }, job: trame-npm, runsOn: ubuntu-24.04, node: 24, artefacts: { days: 1 }, runner: github-actions, packages: true }
 - Rejected: Published from a person's machine at each generation, a token would live on a machine, and nothing would say which workflow published; Published by the advance that promotes it, the promotion runs on a person's machine, before the pull request that brings it into main is reviewed
 
 ### The machines Trame runs on
@@ -6522,7 +6543,7 @@ Decision · `OurMachines`
 Decision · `PullRequestsOnGitHub`
 
 - Decided by: trame
-- Value: { on: { pullRequests: main }, job: trame, alsoInstalls: apps/poselia, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, pullRequest: { review: false } }
+- Value: { on: { pullRequests: main }, job: trame, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, pullRequest: { review: false } }
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person; The review of the branch, Trame publishes nothing yet: its graph is published once the plan is done
 
 ### The repository's projects
@@ -6530,7 +6551,7 @@ Decision · `PullRequestsOnGitHub`
 Decision · `RepositoryProjects`
 
 - Decided by: trame
-- Value: { name: trame, dir: ., runners: RunnersWritten, reads: reservations }, { name: std, dir: std, runners: RunnersWritten }, { name: ci, dir: ci, runners: RunnersWritten }, { name: team, dir: libs/team, runners: RunnersWritten }, { name: data, dir: libs/data, runners: RunnersWritten }, { name: machine, dir: libs/machine, runners: RunnersWritten }, { name: judgment, dir: libs/judgment, runners: RunnersWritten }, { name: commands, dir: libs/commands, runners: RunnersWritten }, { name: documents, dir: libs/documents, runners: RunnersWritten }, { name: npm, dir: libs/npm, runners: RunnersWritten }, { name: access, dir: libs/access, runners: RunnersWritten }, { name: signatures, dir: libs/signatures, runners: RunnersWritten }, { name: geometry, dir: libs/geometry }, { name: reservations, dir: examples/reservations, runners: RunnersWritten, scenarios: true }, { name: poselia, dir: apps/poselia, runners: RunnersWritten }
+- Value: { name: trame, dir: ., runners: RunnersWritten, reads: reservations, poselia }, { name: std, dir: std, runners: RunnersWritten }, { name: ci, dir: ci, runners: RunnersWritten }, { name: team, dir: libs/team, runners: RunnersWritten }, { name: data, dir: libs/data, runners: RunnersWritten }, { name: machine, dir: libs/machine, runners: RunnersWritten }, { name: judgment, dir: libs/judgment, runners: RunnersWritten }, { name: commands, dir: libs/commands, runners: RunnersWritten }, { name: documents, dir: libs/documents, runners: RunnersWritten }, { name: npm, dir: libs/npm, runners: RunnersWritten }, { name: access, dir: libs/access, runners: RunnersWritten }, { name: signatures, dir: libs/signatures, runners: RunnersWritten }, { name: geometry, dir: libs/geometry }, { name: reservations, dir: examples/reservations, runners: RunnersWritten, scenarios: true }, { name: poselia, dir: apps/poselia, runners: RunnersWritten }
 - Rejected: Found on the disk, by their trame.json, a generation keeps a copy of the example, which is not a project of the repository; In the order they are carried, the order follows from the libraries each one imports; what one reads besides is said
 
 ### The repository left by hand, in the scenario
@@ -6607,6 +6628,17 @@ Architecture decision · `PublishedFromTheRoot` · **unknown**
 - Serves: A specification that runs
 - Applied by: Trame's generations published from a machine
 
+### What a project reads is said once
+
+Architecture decision · `ReadsSaidOnce` · **held**
+
+- Decided by: trame
+- Context: Trame's scenarios compile Poselia, whose code imports three. trame install, which installs the repository's packages, each library's and the project's, left Poselia's out: on a repository just cloned, six scenarios of Trame failed. Trame's workflows installed them only because their settings listed apps/poselia by hand, and the repository's projects said Trame read the example alone.
+- Consequences: RepositoryProjects says what each project reads besides its libraries: a propagation carries those first, and the engine installs their packages with the project's, by trame install on a machine and by the plan of a run on a runner (PackagesWhereTheyLie, through the port ProjectsRead). A workflow's settings install nothing besides.
+- Rejected: The directories listed in each workflow's settings, one list per workflow, which trame install never reads: a machine and a runner would install different things; Every project of the repository, a build would wait for the packages of projects it never reads; A package of the graph that joins as a project read, a word the manifest, the upgrade and npm's manifests would each have to leave aside
+- Serves: A single source of truth
+- Applied by: What a project reads, as the repository says
+
 ### The engine on npm
 
 Architecture decision · `TheEngineOnNpm` · **unknown**
@@ -6678,6 +6710,16 @@ Function · `OurSite` · **held**
 - Parameters: { site: sdlc.SiteFiles, parts: sdlc.SiteParts, projects: sdlc.RepositoryProjects, layout: conventions.Layout, line: conventions.TrameCommands, posix: std/system.Posix, texts: std/algebra.Texts }
 - Serves: A specification that runs
 - Depends on: The repository's site, What the repository's site holds, The repository's projects, Project layout, Trame's commands
+
+### What a project of Trame's repository reads
+
+Function · `ReadAsTheRepositorySays` · **held**
+
+- Owner: trame
+- Parameters: { projects: sdlc.RepositoryProjects, paths: architecture.Paths }
+- Serves: A single source of truth
+- Implements: What a project reads besides its libraries
+- Depends on: The repository's projects, Paths
 
 ### Advance
 
@@ -6817,6 +6859,15 @@ Technical choice · `OurWayOfMerging` · **held**
 - Decided by: trame
 - In: Local, A session of Claude Code
 
+### What a project reads, as the repository says
+
+Technical choice · `ReadsOfTheRepository` · **held**
+
+- Decided by: trame
+- Chooses: What a project of Trame's repository reads
+- In: Local, Test
+- Serves: A single source of truth
+
 ### The repository's work on a machine
 
 Technical choice · `RepositoryWorkOnAMachine` · **unknown**
@@ -6937,7 +6988,7 @@ Artefact · `GraphPage` · **held**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **held**
+Artefact · `NpmWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-npm.yml
@@ -6947,7 +6998,7 @@ Artefact · `NpmWorkflow` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -6964,7 +7015,7 @@ Artefact · `SiteFiles` · **unknown**
 
 ### The site's workflow
 
-Artefact · `SiteWorkflow` · **held**
+Artefact · `SiteWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-site.yml
@@ -7092,7 +7143,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository

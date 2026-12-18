@@ -1770,6 +1770,27 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 173](#G173)
+- Assembled: [Generation 175](#G175)
+
+<a id="G175"></a>
+
+### Generation 175
+
+`G175` · `src/releases.ts:2610`
+
+the packages of the projects a project reads are installed with its own, as the repository's projects say (port ProjectsRead); the quantities check asks the compiler only for the operators that mix
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 174](#G174).
+
+- Version: `g175`
+- Released on: 18 December 2026
+- Fingerprint: `e4a5c5b7d1fd8dff`
+- Language: the repository's, shared
+- Language archived: `65b7699c17b5b8d9`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 174](#G174)
 
 <a id="G18"></a>
 

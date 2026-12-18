@@ -2,7 +2,7 @@
 
 *All the dates of the graph, around 18 December 2026: entries into force, ends, and planned checks and reviews.*
 
-> **8 past dates · 0 upcoming dates**
+> **8 past dates · 3 upcoming dates · next: 18 December 2026, "The pull requests' workflow installs nothing besides"**
 
 | Date | When | What happens | Node | Owner |
 |---|---|---|---|---|
@@ -15,3 +15,6 @@
 | 10 December 2026 | 8 days ago | In force from | [C4: libs/signatures is a project of the repository; its check is required on each pull request](sdlc.md#MainBranchAmendment3) | claude |
 | 16 December 2026 | 2 days ago | In force from | [Trame in public: libs/npm is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment3) | claude |
 | 18 December 2026 | today | date of the graph |  |  |
+| 18 December 2026 | today | In force from | [The pull requests' workflow installs nothing besides](sdlc.md#PoseliaNoLongerListedForPullRequests) | claude |
+| 18 December 2026 | today | In force from | [The workflow that publishes on npm installs nothing besides](sdlc.md#PoseliaNoLongerListedForNpm) | claude |
+| 18 December 2026 | today | In force from | [Trame reads Poselia: its scenarios compile it](sdlc.md#RepositoryProjectsAmendment4) | claude |

@@ -2,14 +2,14 @@
 
 *Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 18 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **2107 branches in 120 bodies; 0 strategies hidden**
+> **2109 branches in 121 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
 | Rule | A decided value against what the body receives or is answered: a rule of the product | 174 |
-| Data | What the body receives, or what a port answers with it: the product's data | 1703 |
-| Decided | A decided value alone: a flag, a threshold | 9 |
+| Data | What the body receives, or what a port answers with it: the product's data | 1704 |
+| Decided | A decided value alone: a flag, a threshold | 10 |
 | Answer | What a port answers alone, or a failure caught | 81 |
 | Own workings | Nothing the graph passes: the body's constants and its own values | 140 |
 
@@ -136,7 +136,7 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Project](engine.md#Project) | `src/code/engine/project.ts:116` | a truth | `deps.values.isText(pinned)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | both ways |
 | [The runs of a project](engine.md#ProjectRuns) | `src/code/engine/kept-runs.ts:49` | a truth | `skipped.has(entry.name) \|\| left.has(path)` | [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading), [What tells a project's runs apart](engine.md#KeptRunsScope) | both ways |
 | [Static reading](engine.md#StaticAnalysis) | `src/code/engine/static-analysis.ts:507` | a truth | `typeOnly \|\| own(module)` | [The prelude's public API](conventions.md#PreludeApi), [TypeScript compiler](architecture.md#TypeScriptCompiler) | both ways |
-| [Static reading](engine.md#StaticAnalysis) | `src/code/engine/static-analysis.ts:960` | a truth | `lines.slice(titleLines).join(joint)` | [Documentation comment](conventions.md#DocComment), [TypeScript compiler](architecture.md#TypeScriptCompiler) | both ways |
+| [Static reading](engine.md#StaticAnalysis) | `src/code/engine/static-analysis.ts:963` | a truth | `lines.slice(titleLines).join(joint)` | [Documentation comment](conventions.md#DocComment), [TypeScript compiler](architecture.md#TypeScriptCompiler) | both ways |
 | [Views](engine.md#Views) | `src/code/engine/views.ts:163` | an equality | `opts.perNode === false && inst.arg.node` | [Project layout](conventions.md#Layout) | both ways |
 | [Views](engine.md#Views) | `src/code/engine/views.ts:177` | a presence | `inst.arg.node?.ref` | [Project layout](conventions.md#Layout) | both ways |
 | [Views](engine.md#Views) | `src/code/engine/views.ts:185` | a truth | `written.notSerial` | [Project layout](conventions.md#Layout) | one way |
@@ -249,7 +249,7 @@ What the body receives, or what a port answers with it: the product's data
 | [The fingerprint of an engine](engine.md#EngineFingerprint) | 9 | 2 |
 | [Fingerprints](engine.md#Fingerprints) | 3 | 3 |
 | [A measure in a fresh process](engine.md#FreshMeasure) | 3 | 1 |
-| [Graph](engine.md#GraphApi) | 86 | 52 |
+| [Graph](engine.md#GraphApi) | 86 | 54 |
 | [Judged harder](engine.md#JudgedHarder) | 5 | 3 |
 | [Laws](engine.md#Laws) | 41 | 21 |
 | [Lock](engine.md#Lock) | 16 | 2 |
@@ -260,7 +260,7 @@ What the body receives, or what a port answers with it: the product's data
 | [The runs of a project](engine.md#ProjectRuns) | 5 | 4 |
 | [References](engine.md#References) | 8 | 3 |
 | [A shipment's pipeline](engine.md#ShipmentPipeline) | 17 | 9 |
-| [Static reading](engine.md#StaticAnalysis) | 237 | 176 |
+| [Static reading](engine.md#StaticAnalysis) | 238 | 176 |
 | [Views](engine.md#Views) | 9 | 3 |
 | [Watching a project](engine.md#Watching) | 2 | 0 |
 | [Wiring](engine.md#Wiring) | 47 | 23 |
@@ -323,9 +323,10 @@ A decided value alone: a flag, a threshold
 | [Watching a project](engine.md#Watching) | `src/code/engine/watching.ts:27` | a truth | `!deps.leftovers.endings.some((ending) => path.endsWith(ending))` | [Files an editor leaves](engine.md#EditorLeftovers) | never |
 | [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:20` | a presence | `after === undefined` | [The language's names](conventions.md#LanguageNames) | both ways |
 | [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:21` | a presence | `after === undefined` | [The language's names](conventions.md#LanguageNames) | both ways |
-| [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | `src/sdlc.ts:983` | a truth | `scenarios` | [The repository's projects](sdlc.md#RepositoryProjects) | both ways |
-| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:746` | an equality | `p.name === parts.root` | [What the repository's site holds](sdlc.md#SiteParts), [The repository's projects](sdlc.md#RepositoryProjects) | both ways |
-| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:747` | a presence | `projects.find((p) => p.name === a.project)?.dir` | [The repository's projects](sdlc.md#RepositoryProjects) | one way |
+| [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | `src/sdlc.ts:1032` | a truth | `scenarios` | [The repository's projects](sdlc.md#RepositoryProjects) | both ways |
+| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:795` | an equality | `p.name === parts.root` | [What the repository's site holds](sdlc.md#SiteParts), [The repository's projects](sdlc.md#RepositoryProjects) | both ways |
+| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:796` | a presence | `projects.find((p) => p.name === a.project)?.dir` | [The repository's projects](sdlc.md#RepositoryProjects) | one way |
+| [What a project of Trame's repository reads](sdlc.md#ReadAsTheRepositorySays) | `src/sdlc.ts:719` | a presence | `projects.find((p) => dirOf(p) === paths.resolve(root))?.reads` | [The repository's projects](sdlc.md#RepositoryProjects) | both ways |
 
 <a id="answer"></a>
 
