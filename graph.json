@@ -824,7 +824,7 @@
       "id": "command-scenarios.AdoptionRecorded",
       "kind": "scenario",
       "title": "An adoption recorded",
-      "source": "src/command-scenarios.ts:930",
+      "source": "src/command-scenarios.ts:931",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -860,7 +860,7 @@
       "id": "command-scenarios.AdoptionSamples",
       "kind": "decision",
       "title": "What an adoption is checked with",
-      "source": "src/command-scenarios.ts:920",
+      "source": "src/command-scenarios.ts:921",
       "fields": {
         "owner": "trame",
         "value": {
@@ -875,7 +875,7 @@
       "id": "command-scenarios.AdvanceInMemory",
       "kind": "scenario",
       "title": "An advance, in memory",
-      "source": "src/command-scenarios.ts:1511",
+      "source": "src/command-scenarios.ts:1512",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -930,7 +930,7 @@
       "id": "command-scenarios.AdvanceSamples",
       "kind": "decision",
       "title": "What the engines an advance starts answer in a scenario",
-      "source": "src/command-scenarios.ts:1489",
+      "source": "src/command-scenarios.ts:1490",
       "fields": {
         "owner": "trame",
         "value": {
@@ -955,7 +955,7 @@
       "id": "command-scenarios.AdvanceStopsOrRefuses",
       "kind": "scenario",
       "title": "An advance that stops, or refuses its candidate",
-      "source": "src/command-scenarios.ts:1552",
+      "source": "src/command-scenarios.ts:1553",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -994,7 +994,7 @@
           "status": "passed"
         },
         {
-          "name": "A candidate that builds differently and breaks a law is refused, the differences written (  ✗ the generation in place, g175, archived no language that could be given to it | Differences with g175: differences.diff | Not accepted (requirement \"Accept a candidate\"): read the differences, then run again with --accept if they are wanted.)",
+          "name": "A candidate that builds differently and breaks a law is refused, the differences written (  ✓ g174 runs | Differences with g175: differences.diff | Not accepted (requirement \"Accept a candidate\"): read the differences, then run again with --accept if they are wanted.)",
           "status": "passed"
         },
         {
@@ -1008,7 +1008,7 @@
       "id": "command-scenarios.AmendmentSamples",
       "kind": "decision",
       "title": "What an amendment is checked with",
-      "source": "src/command-scenarios.ts:252",
+      "source": "src/command-scenarios.ts:253",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1039,7 +1039,7 @@
       "id": "command-scenarios.AssemblySamples",
       "kind": "decision",
       "title": "What the example is assembled for",
-      "source": "src/command-scenarios.ts:177",
+      "source": "src/command-scenarios.ts:178",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1062,7 +1062,7 @@
       "id": "command-scenarios.BodiesReadAndChecked",
       "kind": "scenario",
       "title": "A body is read and checked",
-      "source": "src/command-scenarios.ts:87",
+      "source": "src/command-scenarios.ts:88",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1106,7 +1106,7 @@
       "id": "command-scenarios.BodySamples",
       "kind": "decision",
       "title": "Bodies the reader is given",
-      "source": "src/command-scenarios.ts:64",
+      "source": "src/command-scenarios.ts:65",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1139,7 +1139,7 @@
       "id": "command-scenarios.ChosenSamples",
       "kind": "decision",
       "title": "What a project publishes, in a scenario",
-      "source": "src/command-scenarios.ts:425",
+      "source": "src/command-scenarios.ts:426",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1159,7 +1159,7 @@
       "id": "command-scenarios.CommandLineChooses",
       "kind": "scenario",
       "title": "The command line",
-      "source": "src/command-scenarios.ts:742",
+      "source": "src/command-scenarios.ts:743",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1204,7 +1204,7 @@
       "id": "command-scenarios.ComponentAssembled",
       "kind": "scenario",
       "title": "A component assembled",
-      "source": "src/command-scenarios.ts:195",
+      "source": "src/command-scenarios.ts:196",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1247,7 +1247,7 @@
       "id": "command-scenarios.ComponentRun",
       "kind": "scenario",
       "title": "A component run",
-      "source": "src/command-scenarios.ts:721",
+      "source": "src/command-scenarios.ts:722",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1278,7 +1278,7 @@
       "id": "command-scenarios.DeclarationsPublished",
       "kind": "scenario",
       "title": "Declarations published",
-      "source": "src/command-scenarios.ts:305",
+      "source": "src/command-scenarios.ts:306",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1312,7 +1312,7 @@
       "id": "command-scenarios.DoctorAsks",
       "kind": "scenario",
       "title": "The doctor",
-      "source": "src/command-scenarios.ts:1428",
+      "source": "src/command-scenarios.ts:1429",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1347,7 +1347,7 @@
       "id": "command-scenarios.EngineApiGiven",
       "kind": "scenario",
       "title": "The engine's API",
-      "source": "src/command-scenarios.ts:1157",
+      "source": "src/command-scenarios.ts:1158",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1393,7 +1393,7 @@
       "id": "command-scenarios.EvidenceBroughtBack",
       "kind": "scenario",
       "title": "Evidence brought back",
-      "source": "src/command-scenarios.ts:1027",
+      "source": "src/command-scenarios.ts:1028",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1438,7 +1438,7 @@
       "id": "command-scenarios.EvidenceForSomeone",
       "kind": "scenario",
       "title": "Evidence given for someone",
-      "source": "src/command-scenarios.ts:1070",
+      "source": "src/command-scenarios.ts:1071",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1478,7 +1478,7 @@
       "id": "command-scenarios.ExampleOutputRewritten",
       "kind": "scenario",
       "title": "An example's output written again",
-      "source": "src/command-scenarios.ts:1263",
+      "source": "src/command-scenarios.ts:1264",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1510,7 +1510,7 @@
       "id": "command-scenarios.ExamplesMet",
       "kind": "scenario",
       "title": "The examples of a project, met",
-      "source": "src/command-scenarios.ts:1280",
+      "source": "src/command-scenarios.ts:1281",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1535,7 +1535,7 @@
       "id": "command-scenarios.KindsCarried",
       "kind": "scenario",
       "title": "A library carries kinds",
-      "source": "src/command-scenarios.ts:1329",
+      "source": "src/command-scenarios.ts:1330",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1573,7 +1573,7 @@
       "id": "command-scenarios.LawsTested",
       "kind": "scenario",
       "title": "The laws, tested by their command",
-      "source": "src/command-scenarios.ts:230",
+      "source": "src/command-scenarios.ts:231",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1602,7 +1602,7 @@
       "id": "command-scenarios.LibraryCommandRun",
       "kind": "scenario",
       "title": "A command of a library the project chooses",
-      "source": "src/command-scenarios.ts:1299",
+      "source": "src/command-scenarios.ts:1300",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1635,7 +1635,7 @@
       "id": "command-scenarios.LibraryReleased",
       "kind": "scenario",
       "title": "A library released",
-      "source": "src/command-scenarios.ts:610",
+      "source": "src/command-scenarios.ts:611",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1681,7 +1681,7 @@
       "id": "command-scenarios.ManifestWritten",
       "kind": "scenario",
       "title": "The manifest written",
-      "source": "src/command-scenarios.ts:646",
+      "source": "src/command-scenarios.ts:647",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1733,7 +1733,7 @@
       "id": "command-scenarios.MeasuredOnDemand",
       "kind": "scenario",
       "title": "Measured on demand",
-      "source": "src/command-scenarios.ts:970",
+      "source": "src/command-scenarios.ts:971",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1789,7 +1789,7 @@
       "id": "command-scenarios.MeasureSamples",
       "kind": "decision",
       "title": "Who a measure is recorded for",
-      "source": "src/command-scenarios.ts:957",
+      "source": "src/command-scenarios.ts:958",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1803,7 +1803,7 @@
       "id": "command-scenarios.PackagesAudited",
       "kind": "scenario",
       "title": "The packages audited",
-      "source": "src/command-scenarios.ts:586",
+      "source": "src/command-scenarios.ts:587",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1823,7 +1823,7 @@
       },
       "result": [
         {
-          "name": "trame audit keeps 32 answers of the registry as evidence, none vulnerable",
+          "name": "trame audit keeps 16 answers of the registry as evidence, none vulnerable",
           "status": "passed"
         }
       ],
@@ -1833,7 +1833,7 @@
       "id": "command-scenarios.PackagesInstalledWhereTheyLie",
       "kind": "scenario",
       "title": "A project's packages installed where they lie",
-      "source": "src/command-scenarios.ts:1457",
+      "source": "src/command-scenarios.ts:1458",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1874,7 +1874,7 @@
       "id": "command-scenarios.PackagesUpgraded",
       "kind": "scenario",
       "title": "The packages upgraded",
-      "source": "src/command-scenarios.ts:692",
+      "source": "src/command-scenarios.ts:693",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1906,7 +1906,7 @@
       "id": "command-scenarios.PageAsTheProjectAssemblesIt",
       "kind": "scenario",
       "title": "The example's page, as it assembles it",
-      "source": "src/command-scenarios.ts:1194",
+      "source": "src/command-scenarios.ts:1195",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1931,7 +1931,7 @@
       "id": "command-scenarios.PageDelivered",
       "kind": "scenario",
       "title": "The page delivered",
-      "source": "src/command-scenarios.ts:803",
+      "source": "src/command-scenarios.ts:804",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1951,7 +1951,7 @@
       },
       "result": [
         {
-          "name": "trame deliver writes the page of PoseliaPage, one document",
+          "name": "trame deliver writes the page of StagedPage, one document",
           "status": "passed"
         }
       ],
@@ -1961,7 +1961,7 @@
       "id": "command-scenarios.PartRemoved",
       "kind": "scenario",
       "title": "A part of a value removed",
-      "source": "src/command-scenarios.ts:463",
+      "source": "src/command-scenarios.ts:464",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1988,7 +1988,7 @@
       "id": "command-scenarios.PartsChosenPublished",
       "kind": "scenario",
       "title": "Only the parts a project chooses are published",
-      "source": "src/command-scenarios.ts:439",
+      "source": "src/command-scenarios.ts:440",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2019,7 +2019,7 @@
       "id": "command-scenarios.PersonSamples",
       "kind": "decision",
       "title": "Who a program is given, in the scenarios",
-      "source": "src/command-scenarios.ts:889",
+      "source": "src/command-scenarios.ts:890",
       "fields": {
         "owner": "trame",
         "value": {
@@ -2038,7 +2038,7 @@
       "id": "command-scenarios.ProgramsGivenThePerson",
       "kind": "scenario",
       "title": "A program given the person who ships",
-      "source": "src/command-scenarios.ts:899",
+      "source": "src/command-scenarios.ts:900",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2063,7 +2063,7 @@
       "id": "command-scenarios.ProjectCommandRun",
       "kind": "scenario",
       "title": "A command of the project",
-      "source": "src/command-scenarios.ts:1111",
+      "source": "src/command-scenarios.ts:1112",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2119,7 +2119,7 @@
       "id": "command-scenarios.ProjectRepaired",
       "kind": "scenario",
       "title": "A project repaired",
-      "source": "src/command-scenarios.ts:556",
+      "source": "src/command-scenarios.ts:557",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2161,7 +2161,7 @@
       "id": "command-scenarios.ProjectSamples",
       "kind": "decision",
       "title": "What the scenarios ask of those projects",
-      "source": "src/command-scenarios.ts:370",
+      "source": "src/command-scenarios.ts:371",
       "fields": {
         "owner": "trame",
         "value": {
@@ -2175,7 +2175,7 @@
             "specifier": "#std/*",
             "module": "src/algebra.ts"
           },
-          "delivery": "PoseliaPage",
+          "delivery": "StagedPage",
           "shipments": {
             "runners": "RunnersWritten",
             "preview": "Preview",
@@ -2257,13 +2257,21 @@
           }
         }
       },
+      "amendedBy": [
+        {
+          "by": "command-scenarios.ScenarioPageOwned",
+          "paths": [
+            "value.delivery"
+          ]
+        }
+      ],
       "diagnostics": []
     },
     {
       "id": "command-scenarios.ProjectStarted",
       "kind": "scenario",
       "title": "A project started",
-      "source": "src/command-scenarios.ts:512",
+      "source": "src/command-scenarios.ts:513",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2325,7 +2333,7 @@
       "id": "command-scenarios.PublishedValueChanged",
       "kind": "scenario",
       "title": "A published value changed",
-      "source": "src/command-scenarios.ts:329",
+      "source": "src/command-scenarios.ts:330",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2363,7 +2371,7 @@
       "id": "command-scenarios.RegistryFilled",
       "kind": "scenario",
       "title": "The registry filled",
-      "source": "src/command-scenarios.ts:485",
+      "source": "src/command-scenarios.ts:486",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2396,7 +2404,7 @@
       "id": "command-scenarios.RewritingSamples",
       "kind": "decision",
       "title": "Declarations rewritten",
-      "source": "src/command-scenarios.ts:1224",
+      "source": "src/command-scenarios.ts:1225",
       "fields": {
         "owner": "trame",
         "value": {
@@ -2414,7 +2422,7 @@
       "id": "command-scenarios.RunSamples",
       "kind": "decision",
       "title": "What a program run in a scenario answers",
-      "source": "src/command-scenarios.ts:715",
+      "source": "src/command-scenarios.ts:716",
       "fields": {
         "owner": "trame",
         "value": {
@@ -2425,27 +2433,73 @@
       "diagnostics": []
     },
     {
+      "id": "command-scenarios.ScenarioApplicationOwned",
+      "kind": "amendment",
+      "title": "The application of the scenarios is Trame's own",
+      "source": "src/command-scenarios.ts:1624",
+      "fields": {
+        "owner": "claude",
+        "why": "Trame's verification no longer depends on one of its users: Poselia keeps its own versions and its own pace",
+        "patch": {
+          "value": {
+            "application": "examples/staged"
+          }
+        }
+      },
+      "active": true,
+      "diagnostics": [
+        "warning: Awaits the approval of trame, who answers for “The projects of the repository the scenarios enter”"
+      ]
+    },
+    {
+      "id": "command-scenarios.ScenarioPageOwned",
+      "kind": "amendment",
+      "title": "The page the scenarios deliver",
+      "source": "src/command-scenarios.ts:1633",
+      "fields": {
+        "owner": "claude",
+        "why": "The application of the scenarios is examples/staged, whose page is StagedPage",
+        "patch": {
+          "value": {
+            "delivery": "StagedPage"
+          }
+        }
+      },
+      "active": true,
+      "diagnostics": [
+        "warning: Awaits the approval of trame, who answers for “What the scenarios ask of those projects”"
+      ]
+    },
+    {
       "id": "command-scenarios.ScenarioProjects",
       "kind": "decision",
       "title": "The projects of the repository the scenarios enter",
-      "source": "src/command-scenarios.ts:359",
+      "source": "src/command-scenarios.ts:360",
       "fields": {
         "owner": "trame",
         "value": {
           "library": "ci",
-          "application": "apps/poselia",
+          "application": "examples/staged",
           "started": "examples/started",
           "carrier": "examples/kept",
           "chosen": "examples/chosen"
         }
       },
+      "amendedBy": [
+        {
+          "by": "command-scenarios.ScenarioApplicationOwned",
+          "paths": [
+            "value.application"
+          ]
+        }
+      ],
       "diagnostics": []
     },
     {
       "id": "command-scenarios.ShipmentsRun",
       "kind": "scenario",
       "title": "Shipments run, evidence given",
-      "source": "src/command-scenarios.ts:829",
+      "source": "src/command-scenarios.ts:830",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2512,7 +2566,7 @@
       "id": "command-scenarios.StagesShipped",
       "kind": "scenario",
       "title": "Stages shipped in order",
-      "source": "src/command-scenarios.ts:1379",
+      "source": "src/command-scenarios.ts:1380",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2560,7 +2614,7 @@
       "id": "command-scenarios.TerraformModulesChecked",
       "kind": "scenario",
       "title": "A Terraform module is checked",
-      "source": "src/command-scenarios.ts:139",
+      "source": "src/command-scenarios.ts:140",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2598,7 +2652,7 @@
       "id": "command-scenarios.TerraformSamples",
       "kind": "decision",
       "title": "Terraform modules to check",
-      "source": "src/command-scenarios.ts:118",
+      "source": "src/command-scenarios.ts:119",
       "fields": {
         "owner": "trame",
         "value": {
@@ -2633,7 +2687,7 @@
       "id": "command-scenarios.ValueAmended",
       "kind": "scenario",
       "title": "A value amended",
-      "source": "src/command-scenarios.ts:276",
+      "source": "src/command-scenarios.ts:277",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2673,7 +2727,7 @@
       "id": "command-scenarios.ViewSamples",
       "kind": "decision",
       "title": "Views asked of the example",
-      "source": "src/command-scenarios.ts:164",
+      "source": "src/command-scenarios.ts:165",
       "fields": {
         "owner": "trame",
         "value": {
@@ -13260,7 +13314,7 @@
       },
       "result": [
         {
-          "name": "44 kinds out of 44 respect all their laws",
+          "name": "43 kinds out of 43 respect all their laws",
           "status": "passed"
         }
       ],
@@ -14324,6 +14378,8 @@
           "command-scenarios.RegistryFilled",
           "command-scenarios.RewritingSamples",
           "command-scenarios.RunSamples",
+          "command-scenarios.ScenarioApplicationOwned",
+          "command-scenarios.ScenarioPageOwned",
           "command-scenarios.ScenarioProjects",
           "command-scenarios.ShipmentsRun",
           "command-scenarios.StagesShipped",
@@ -14749,6 +14805,7 @@
           "sdlc.RepositoryProjectsAmendment2",
           "sdlc.RepositoryProjectsAmendment3",
           "sdlc.RepositoryProjectsAmendment4",
+          "sdlc.RepositoryProjectsAmendment5",
           "sdlc.RepositoryRead",
           "sdlc.RepositoryScenarioData",
           "sdlc.RepositorySet",
@@ -15998,7 +16055,7 @@
       "kind": "artifact",
       "title": "The npm workflow",
       "source": "src/sdlc.ts:934",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-npm.yml",
@@ -16008,9 +16065,7 @@
         "path": ".github/workflows/trame-npm.yml",
         "code": "859e42a0"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OneSiteFromTheGraphs",
@@ -16137,6 +16192,8 @@
           "command-scenarios.RegistryFilled",
           "command-scenarios.RewritingSamples",
           "command-scenarios.RunSamples",
+          "command-scenarios.ScenarioApplicationOwned",
+          "command-scenarios.ScenarioPageOwned",
           "command-scenarios.ScenarioProjects",
           "command-scenarios.ShipmentsRun",
           "command-scenarios.StagesShipped",
@@ -16562,6 +16619,7 @@
           "sdlc.RepositoryProjectsAmendment2",
           "sdlc.RepositoryProjectsAmendment3",
           "sdlc.RepositoryProjectsAmendment4",
+          "sdlc.RepositoryProjectsAmendment5",
           "sdlc.RepositoryRead",
           "sdlc.RepositoryScenarioData",
           "sdlc.RepositorySet",
@@ -16971,7 +17029,7 @@
       "id": "sdlc.PoseliaNoLongerListedForNpm",
       "kind": "removal",
       "title": "The workflow that publishes on npm installs nothing besides",
-      "source": "src/sdlc.ts:1343",
+      "source": "src/sdlc.ts:1350",
       "fields": {
         "owner": "claude",
         "why": "Trame reads Poselia, as the repository's projects say: the engine installs its packages (g175), and nothing reads this list for it any more",
@@ -16987,7 +17045,7 @@
       "id": "sdlc.PoseliaNoLongerListedForPullRequests",
       "kind": "removal",
       "title": "The pull requests' workflow installs nothing besides",
-      "source": "src/sdlc.ts:1333",
+      "source": "src/sdlc.ts:1340",
       "fields": {
         "owner": "claude",
         "why": "Trame reads Poselia, as the repository's projects say: the engine installs its packages (g175), and nothing reads this list for it any more",
@@ -17062,7 +17120,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:524",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -17072,9 +17130,7 @@
         "path": ".github/workflows/trame-pull-request.yml",
         "code": "4b1fe7c6"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.ReadAsTheRepositorySays",
@@ -17165,7 +17221,7 @@
             "runners": "RunnersWritten",
             "reads": [
               "reservations",
-              "poselia"
+              "staged"
             ]
           },
           {
@@ -17234,6 +17290,10 @@
             "scenarios": true
           },
           {
+            "name": "staged",
+            "dir": "examples/staged"
+          },
+          {
             "name": "poselia",
             "dir": "apps/poselia",
             "runners": "RunnersWritten"
@@ -17246,7 +17306,7 @@
       },
       "amendedBy": [
         {
-          "by": "sdlc.RepositoryProjectsAmendment4",
+          "by": "sdlc.RepositoryProjectsAmendment5",
           "paths": [
             "value"
           ]
@@ -17629,6 +17689,108 @@
       ]
     },
     {
+      "id": "sdlc.RepositoryProjectsAmendment5",
+      "kind": "amendment",
+      "title": "Trame reads the application of its scenarios, its own",
+      "source": "src/sdlc.ts:1334",
+      "fields": {
+        "owner": "claude",
+        "why": "Trame's scenarios run an application's commands on examples/staged, Trame's own, instead of Poselia, which uses Trame",
+        "from": "2026-12-18",
+        "patch": {
+          "value": [
+            {
+              "name": "trame",
+              "dir": ".",
+              "runners": "RunnersWritten",
+              "reads": [
+                "reservations",
+                "staged"
+              ]
+            },
+            {
+              "name": "std",
+              "dir": "std",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "ci",
+              "dir": "ci",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "team",
+              "dir": "libs/team",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "data",
+              "dir": "libs/data",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "machine",
+              "dir": "libs/machine",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "judgment",
+              "dir": "libs/judgment",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "commands",
+              "dir": "libs/commands",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "documents",
+              "dir": "libs/documents",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "npm",
+              "dir": "libs/npm",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "access",
+              "dir": "libs/access",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "signatures",
+              "dir": "libs/signatures",
+              "runners": "RunnersWritten"
+            },
+            {
+              "name": "geometry",
+              "dir": "libs/geometry"
+            },
+            {
+              "name": "reservations",
+              "dir": "examples/reservations",
+              "runners": "RunnersWritten",
+              "scenarios": true
+            },
+            {
+              "name": "staged",
+              "dir": "examples/staged"
+            },
+            {
+              "name": "poselia",
+              "dir": "apps/poselia",
+              "runners": "RunnersWritten"
+            }
+          ]
+        }
+      },
+      "active": true,
+      "diagnostics": [
+        "warning: Awaits the approval of trame, who answers for “The repository's projects”"
+      ]
+    },
+    {
       "id": "sdlc.RepositoryRead",
       "kind": "check",
       "title": "The repository is read from GitHub",
@@ -17764,7 +17926,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:983",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -17779,11 +17941,7 @@
           "sdlc.SiteWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The npm workflow is unknown",
-        "warning: To ship: The pull requests' workflow is unknown",
-        "warning: To ship: The site's workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.SdlcInMemory",
@@ -18109,7 +18267,7 @@
       "kind": "artifact",
       "title": "The site's workflow",
       "source": "src/sdlc.ts:850",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
@@ -18119,9 +18277,7 @@
         "path": ".github/workflows/trame-site.yml",
         "code": "9de069f4"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.StatementsPublished",
@@ -18171,7 +18327,7 @@
       },
       "result": {
         "path": "src",
-        "code": "5a8cf997"
+        "code": "46752b4a"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -22790,6 +22946,16 @@
       "from": "command-scenarios.RegistryFilled",
       "to": "command-scenarios.ProjectSamples",
       "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ScenarioApplicationOwned",
+      "to": "command-scenarios.ScenarioProjects",
+      "kind": "amends"
+    },
+    {
+      "from": "command-scenarios.ScenarioPageOwned",
+      "to": "command-scenarios.ProjectSamples",
+      "kind": "amends"
     },
     {
       "from": "command-scenarios.ShipmentsRun",
@@ -35947,6 +36113,16 @@
       "kind": "replaces"
     },
     {
+      "from": "sdlc.RepositoryProjectsAmendment5",
+      "to": "sdlc.RepositoryProjects",
+      "kind": "amends"
+    },
+    {
+      "from": "sdlc.RepositoryProjectsAmendment5",
+      "to": "sdlc.RepositoryProjectsAmendment4",
+      "kind": "replaces"
+    },
+    {
       "from": "sdlc.RepositoryRead",
       "to": "sdlc.ReadTheRepositorySettings",
       "kind": "runs"
@@ -37416,6 +37592,12 @@
       "derived": true
     },
     {
+      "from": "sdlc.RepositoryProjectsAmendment",
+      "to": "sdlc.RepositoryProjectsAmendment5",
+      "kind": "overlaps",
+      "derived": true
+    },
+    {
       "from": "sdlc.RepositoryProjectsAmendment2",
       "to": "sdlc.RepositoryProjectsAmendment3",
       "kind": "overlaps",
@@ -37428,8 +37610,26 @@
       "derived": true
     },
     {
+      "from": "sdlc.RepositoryProjectsAmendment2",
+      "to": "sdlc.RepositoryProjectsAmendment5",
+      "kind": "overlaps",
+      "derived": true
+    },
+    {
       "from": "sdlc.RepositoryProjectsAmendment3",
       "to": "sdlc.RepositoryProjectsAmendment4",
+      "kind": "overlaps",
+      "derived": true
+    },
+    {
+      "from": "sdlc.RepositoryProjectsAmendment3",
+      "to": "sdlc.RepositoryProjectsAmendment5",
+      "kind": "overlaps",
+      "derived": true
+    },
+    {
+      "from": "sdlc.RepositoryProjectsAmendment4",
+      "to": "sdlc.RepositoryProjectsAmendment5",
       "kind": "overlaps",
       "derived": true
     },
@@ -37471,11 +37671,12 @@
         "sdlc.RepositoryProjectsAmendment",
         "sdlc.RepositoryProjectsAmendment2",
         "sdlc.RepositoryProjectsAmendment3",
-        "sdlc.RepositoryProjectsAmendment4"
+        "sdlc.RepositoryProjectsAmendment4",
+        "sdlc.RepositoryProjectsAmendment5"
       ],
       "outcome": "applied",
       "applied": [
-        "sdlc.RepositoryProjectsAmendment4"
+        "sdlc.RepositoryProjectsAmendment5"
       ],
       "replaced": [
         {
@@ -37489,9 +37690,13 @@
         {
           "by": "sdlc.RepositoryProjectsAmendment4",
           "replaced": "sdlc.RepositoryProjectsAmendment3"
+        },
+        {
+          "by": "sdlc.RepositoryProjectsAmendment5",
+          "replaced": "sdlc.RepositoryProjectsAmendment4"
         }
       ],
-      "reason": "\"C4: libs/signatures is a project of the repository, carried after the libraries it imports\" replaces \"C7: libs/access is a project of the repository, carried after the libraries it imports\"; \"Trame in public: libs/npm is a project of the repository, carried after the libraries it imports\" replaces \"C4: libs/signatures is a project of the repository, carried after the libraries it imports\"; \"Trame reads Poselia: its scenarios compile it\" replaces \"Trame in public: libs/npm is a project of the repository, carried after the libraries it imports\""
+      "reason": "\"C4: libs/signatures is a project of the repository, carried after the libraries it imports\" replaces \"C7: libs/access is a project of the repository, carried after the libraries it imports\"; \"Trame in public: libs/npm is a project of the repository, carried after the libraries it imports\" replaces \"C4: libs/signatures is a project of the repository, carried after the libraries it imports\"; \"Trame reads Poselia: its scenarios compile it\" replaces \"Trame in public: libs/npm is a project of the repository, carried after the libraries it imports\"; \"Trame reads the application of its scenarios, its own\" replaces \"Trame reads Poselia: its scenarios compile it\""
     },
     {
       "target": "sdlc.SiteOnGitHub",

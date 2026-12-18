@@ -297,7 +297,7 @@ pull request, never by copying `evidence/` by hand. The repository's site is mad
   read is as it was, under `.trame/runs` (never commit it; deleting it only costs time); the readings under the code
   that read them, for every engine and in the scenarios (g170: `OwnCode`, a body's own code, g169). A build of Trame takes about
   four minutes from nothing, under three after a change to a body of the engine (its scenarios compile the example and
-  Poselia again), under a minute after a change elsewhere, a quarter of a minute when nothing changed; two builds of
+  `examples/staged` again), under a minute after a change elsewhere, a quarter of a minute when nothing changed; two builds of
   the same change differ by five seconds or more, so build each side twice before believing a gain.
 - Compare the documents with the previous ones: a change of the language changes no document; a change of the graph
   changes only what it means to. `./trame.sh test-kinds` plays the laws of the kinds and views.

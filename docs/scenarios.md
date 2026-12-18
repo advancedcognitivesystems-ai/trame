@@ -692,7 +692,7 @@ A way of judging that raises a missing owner to an error and would lower a liter
 
 | Criterion | Result |
 |---|---|
-| 44 kinds out of 44 respect all their laws | passed |
+| 43 kinds out of 43 respect all their laws | passed |
 
 <details><summary>The code it runs: 49 nodes</summary>
 

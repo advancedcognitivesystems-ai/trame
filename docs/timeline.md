@@ -29,6 +29,8 @@ gantt
     In force : 2026-12-18, 2027-01-17
   section Trame reads Poselia  its scenarios compile it
     In force : 2026-12-18, 2027-01-17
+  section Trame reads the application of its scenarios, its own
+    In force : 2026-12-18, 2027-01-17
   section Date of the graph
     18 December 2026 : milestone, 2026-12-18, 0d
 ```

@@ -1477,8 +1477,9 @@ declarations with), the types of Node below 23 (they follow the Node.js that run
 - Effects stay at the grain of the node. Reading and writing files had to be split into two ports for the rule "Only
   commands write" to make sense.
 - Building Trame's graph takes about two and a half minutes, mostly for its scenarios, which compile the example, std
-  and Poselia in the same process again and again (the compiler of TypeScript reads each once); a shipment of a
-  generation, with its advance, about twenty minutes.
+  and `examples/staged` (an application Trame keeps for them; Poselia until 18 December) in the same process again and
+  again (the compiler of TypeScript reads each once); a shipment of a generation, with its advance, about twenty
+  minutes.
 - The code of a node is its declaration, its values and the files of its bodies: a helper module a body file imports
   without being a body itself is not part of it.
 - The kind registry remains common to the whole process: during the move to English, g8 registered its French kinds
