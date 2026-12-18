@@ -247,6 +247,20 @@ export const Project = fn({
 })
 
 /**
+ * Where the packages a project reads lie
+ * The directories whose packages are installed from their lockfile, in order, as Node.js looks for a package above
+ * the file that imports it: the repository's (the generation the project pins lives under its generations), each
+ * library's where it lies, the project's; those that have a lockfile. One rule: a run plan installs them on a runner,
+ * trame install on a machine (since g174).
+ */
+export const PackagesWhereTheyLie = fn({
+  owner: "trame",
+  serves: [ExecutableSpecification],
+  deps: { project: Project, reading: FileReading, paths: Paths, layout: Layout },
+  body: code.file<typeof import("./code/engine/packages-where-they-lie").default>("./code/engine/packages-where-they-lie.ts"),
+})
+
+/**
  * The fingerprint of an engine
  * Each file with its SHA-256, as a generation keeps them: what its origin says (its programs, its graph and its code),
  * and the engine itself, as evidence names it (its graph and its code, and its libraries': its programs say the day of

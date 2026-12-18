@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-17",
+  "generated": "2026-12-18",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
       "kind": "port",
       "title": "Where an amendment goes",
-      "source": "src/architecture.ts:284",
+      "source": "src/architecture.ts:289",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -21,7 +21,7 @@
       "id": "architecture.Browser",
       "kind": "environment",
       "title": "Browser",
-      "source": "src/architecture.ts:519",
+      "source": "src/architecture.ts:524",
       "fields": {
         "owner": "trame"
       },
@@ -31,7 +31,7 @@
       "id": "architecture.Bundler",
       "kind": "port",
       "title": "Bundler",
-      "source": "src/architecture.ts:451",
+      "source": "src/architecture.ts:456",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -44,7 +44,7 @@
       "id": "architecture.Clock",
       "kind": "port",
       "title": "Clock",
-      "source": "src/architecture.ts:445",
+      "source": "src/architecture.ts:450",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -58,7 +58,7 @@
       "id": "architecture.CodeCoverage",
       "kind": "port",
       "title": "What the code ran",
-      "source": "src/architecture.ts:403",
+      "source": "src/architecture.ts:408",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -78,7 +78,7 @@
       "id": "architecture.CommandLine",
       "kind": "port",
       "title": "Command line",
-      "source": "src/architecture.ts:488",
+      "source": "src/architecture.ts:493",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -91,7 +91,7 @@
       "id": "architecture.FileReading",
       "kind": "port",
       "title": "File reading",
-      "source": "src/architecture.ts:289",
+      "source": "src/architecture.ts:294",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -104,7 +104,7 @@
       "id": "architecture.FileTrees",
       "kind": "port",
       "title": "File trees",
-      "source": "src/architecture.ts:476",
+      "source": "src/architecture.ts:481",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -136,7 +136,7 @@
       "id": "architecture.FileWriting",
       "kind": "port",
       "title": "File writing",
-      "source": "src/architecture.ts:294",
+      "source": "src/architecture.ts:299",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -149,7 +149,7 @@
       "id": "architecture.Hashing",
       "kind": "port",
       "title": "Hashing",
-      "source": "src/architecture.ts:335",
+      "source": "src/architecture.ts:340",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -160,7 +160,7 @@
       "id": "architecture.KeptResults",
       "kind": "port",
       "title": "Results kept",
-      "source": "src/architecture.ts:386",
+      "source": "src/architecture.ts:391",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -171,7 +171,7 @@
       "id": "architecture.KeptRuns",
       "kind": "port",
       "title": "Runs kept",
-      "source": "src/architecture.ts:395",
+      "source": "src/architecture.ts:400",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -185,7 +185,7 @@
       "id": "architecture.KnownEffects",
       "kind": "rule",
       "title": "Effects come from the vocabulary",
-      "source": "src/architecture.ts:597",
+      "source": "src/architecture.ts:602",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -210,7 +210,7 @@
       "id": "architecture.Local",
       "kind": "environment",
       "title": "Local",
-      "source": "src/architecture.ts:496",
+      "source": "src/architecture.ts:501",
       "fields": {
         "owner": "trame"
       },
@@ -220,7 +220,7 @@
       "id": "architecture.ModuleLoader",
       "kind": "port",
       "title": "Module loader",
-      "source": "src/architecture.ts:306",
+      "source": "src/architecture.ts:311",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -240,7 +240,7 @@
       "id": "architecture.OnlyCommandsWrite",
       "kind": "rule",
       "title": "Only commands write",
-      "source": "src/architecture.ts:548",
+      "source": "src/architecture.ts:553",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -263,7 +263,7 @@
       "id": "architecture.PackageInstalls",
       "kind": "port",
       "title": "Packages installed",
-      "source": "src/architecture.ts:464",
+      "source": "src/architecture.ts:469",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -278,7 +278,7 @@
       "id": "architecture.PackageReports",
       "kind": "port",
       "title": "Reports on packages",
-      "source": "src/architecture.ts:457",
+      "source": "src/architecture.ts:462",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -292,7 +292,7 @@
       "id": "architecture.Paths",
       "kind": "port",
       "title": "Paths",
-      "source": "src/architecture.ts:300",
+      "source": "src/architecture.ts:305",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -303,7 +303,7 @@
       "id": "architecture.Prelude",
       "kind": "port",
       "title": "Prelude",
-      "source": "src/architecture.ts:276",
+      "source": "src/architecture.ts:281",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -316,7 +316,7 @@
       "id": "architecture.Process",
       "kind": "port",
       "title": "Process",
-      "source": "src/architecture.ts:424",
+      "source": "src/architecture.ts:429",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -360,7 +360,7 @@
       "id": "architecture.ProcessLog",
       "kind": "port",
       "title": "Process log",
-      "source": "src/architecture.ts:589",
+      "source": "src/architecture.ts:594",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -371,7 +371,7 @@
       "id": "architecture.Programs",
       "kind": "port",
       "title": "Programs",
-      "source": "src/architecture.ts:470",
+      "source": "src/architecture.ts:475",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -386,7 +386,7 @@
       "id": "architecture.ReadingStore",
       "kind": "port",
       "title": "Where readings are kept",
-      "source": "src/architecture.ts:418",
+      "source": "src/architecture.ts:423",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -400,7 +400,7 @@
       "id": "architecture.RenderingWithoutGraph",
       "kind": "rule",
       "title": "Rendering does not read the graph",
-      "source": "src/architecture.ts:537",
+      "source": "src/architecture.ts:542",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -430,7 +430,7 @@
       "id": "architecture.RunStore",
       "kind": "port",
       "title": "Where runs are kept",
-      "source": "src/architecture.ts:410",
+      "source": "src/architecture.ts:415",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -444,7 +444,7 @@
       "id": "architecture.Session",
       "kind": "environment",
       "title": "A session of Claude Code",
-      "source": "src/architecture.ts:503",
+      "source": "src/architecture.ts:508",
       "fields": {
         "owner": "trame"
       },
@@ -454,7 +454,7 @@
       "id": "architecture.SyntaxTrees",
       "kind": "port",
       "title": "Syntax trees",
-      "source": "src/architecture.ts:316",
+      "source": "src/architecture.ts:321",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -468,7 +468,7 @@
       "id": "architecture.Terminal",
       "kind": "port",
       "title": "Terminal",
-      "source": "src/architecture.ts:437",
+      "source": "src/architecture.ts:442",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -495,7 +495,7 @@
       "id": "architecture.TerminalLog",
       "kind": "port",
       "title": "Terminal log",
-      "source": "src/architecture.ts:583",
+      "source": "src/architecture.ts:588",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -506,7 +506,7 @@
       "id": "architecture.Test",
       "kind": "environment",
       "title": "Test",
-      "source": "src/architecture.ts:512",
+      "source": "src/architecture.ts:517",
       "fields": {
         "owner": "trame",
         "evaluates": true
@@ -517,7 +517,7 @@
       "id": "architecture.TrameCli",
       "kind": "component",
       "title": "Trame on the command line",
-      "source": "src/architecture.ts:525",
+      "source": "src/architecture.ts:530",
       "fields": {
         "owner": "trame",
         "language": "typescript",
@@ -531,7 +531,7 @@
       "id": "architecture.TypeChecking",
       "kind": "port",
       "title": "Type checking",
-      "source": "src/architecture.ts:330",
+      "source": "src/architecture.ts:335",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -545,7 +545,7 @@
       "id": "architecture.TypeScriptCompiler",
       "kind": "port",
       "title": "TypeScript compiler",
-      "source": "src/architecture.ts:322",
+      "source": "src/architecture.ts:327",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -558,7 +558,7 @@
       "id": "architecture.WriteLog",
       "kind": "port",
       "title": "Write log",
-      "source": "src/architecture.ts:577",
+      "source": "src/architecture.ts:582",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -584,9 +584,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: found.reached === undefined || found.ways === undefined (src/code/engine/branch-classes.ts:90, never the way at line 90), !(reached > counts.zero) (src/code/engine/branch-classes.ts:96, never the way at line 96)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "branches.BranchesOfCode",
@@ -864,7 +862,7 @@
       "id": "command-scenarios.AdvanceInMemory",
       "kind": "scenario",
       "title": "An advance, in memory",
-      "source": "src/command-scenarios.ts:1480",
+      "source": "src/command-scenarios.ts:1507",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -919,7 +917,7 @@
       "id": "command-scenarios.AdvanceSamples",
       "kind": "decision",
       "title": "What the engines an advance starts answer in a scenario",
-      "source": "src/command-scenarios.ts:1458",
+      "source": "src/command-scenarios.ts:1485",
       "fields": {
         "owner": "trame",
         "value": {
@@ -944,7 +942,7 @@
       "id": "command-scenarios.AdvanceStopsOrRefuses",
       "kind": "scenario",
       "title": "An advance that stops, or refuses its candidate",
-      "source": "src/command-scenarios.ts:1521",
+      "source": "src/command-scenarios.ts:1548",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -983,7 +981,7 @@
           "status": "passed"
         },
         {
-          "name": "A candidate that builds differently and breaks a law is refused, the differences written (  ✗ the generation in place, g173, archived no language that could be given to it | Differences with g173: differences.diff | Not accepted (requirement \"Accept a candidate\"): read the differences, then run again with --accept if they are wanted.)",
+          "name": "A candidate that builds differently and breaks a law is refused, the differences written (  ✓ g172 runs | Differences with g173: differences.diff | Not accepted (requirement \"Accept a candidate\"): read the differences, then run again with --accept if they are wanted.)",
           "status": "passed"
         },
         {
@@ -1813,6 +1811,43 @@
       "result": [
         {
           "name": "trame audit keeps 32 answers of the registry as evidence, none vulnerable",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "kind": "scenario",
+      "title": "A project's packages installed where they lie",
+      "source": "src/command-scenarios.ts:1456",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "install": "commands.Install",
+          "lying": "engine.PackagesWhereTheyLie",
+          "trees": "architecture.FileTrees",
+          "reading": "architecture.FileReading",
+          "paths": "architecture.Paths",
+          "specifiers": "std/system.NodeModuleSpecifiers",
+          "currentProcess": "architecture.Process",
+          "terminalLog": "architecture.TerminalLog",
+          "command": "conventions.InstallCommand",
+          "exitStatus": "std/system.ExitStatus",
+          "commands": "messages.CommandMessages",
+          "counts": "std/algebra.Counts",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "trame install, on a project just cloned, installs the packages of each directory the run plan installs, and says each",
+          "status": "passed"
+        },
+        {
+          "name": "Asked again, trame install installs nothing and says the packages are there",
           "status": "passed"
         }
       ],
@@ -2657,9 +2692,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 9 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: s.node === point.node (src/code/commands/add-ons.ts:43, never the way not written), gathered?.deps (src/code/commands/add-ons.ts:45, never the way at line 45), envName === undefined (src/code/commands/add-ons.ts:58, never the way at line 58), e.id === envName (src/code/commands/add-ons.ts:58, never run), envName !== undefined && !named (src/code/commands/add-ons.ts:59, never the way at line 59), named (src/code/commands/add-ons.ts:60, never the way at line 60), !others.every(same) (src/code/commands/add-ons.ts:64, never run), first.chosen[i]?.title (src/code/commands/add-ons.ts:66, never run), !(await run(value)) (src/code/commands/add-ons.ts:74, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Advance",
@@ -2724,9 +2757,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 24 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: existsSync(programIn(base)) (src/code/commands/advance.ts:110, never the way at line 110), existsSync(file) (src/code/commands/advance.ts:115, never the way at line 115), existsSync(generations) (src/code/commands/advance.ts:119, never the way at line 119), n === undefined (src/code/commands/advance.ts:121, never the way at line 122), outside (src/code/commands/advance.ts:136, never the way at line 137), existsSync(join(project, file)) (src/code/commands/advance.ts:162, never the way not written), l.startsWith(diff.header) (src/code/commands/advance.ts:177, never the way not written), second === first (src/code/commands/advance.ts:244, never the way at line 244), fixedPoint (src/code/commands/advance.ts:260, never the way at line 260), !sample.length (src/code/commands/advance.ts:272, never the way at line 272), !failing.includes(r) (src/code/commands/advance.ts:285, never the way at line 285), inPlaceRelease?.archive !== undefined (src/code/commands/advance.ts:288, never the way at line 288), failing.length && !canGive (src/code/commands/advance.ts:290, never the way at line 290), imports (src/code/commands/advance.ts:319, never the way at line 319), graphDriver.read?.({ key: file, file }).imports (src/code/commands/advance.ts:331, never the way at line 331), existsSync(dest) (src/code/commands/advance.ts:346, never the way at line 347), deps.engines.of(dest, libraries.map((lib) => lib.path)) (src/code/commands/advance.ts:362, never the way at line 362), lib.version === undefined (src/code/commands/advance.ts:364, never the way at line 364), existsSync(join(root, file)) (src/code/commands/advance.ts:367, never the way not written), !existsSync(archived) (src/code/commands/advance.ts:376, never the way at line 377), existsSync(join(given!, lib.path)) (src/code/commands/advance.ts:405, never run), !existsSync(join(gen, layout.manifest)) (src/code/commands/advance.ts:409, never run), switched.has(r.id) (src/code/commands/advance.ts:431, never the way at line 431), component?.id (src/code/commands/advance.ts:432, never the way at line 432)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Amend",
@@ -2755,9 +2786,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 4 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: node === undefined || path === undefined || value === undefined || o.why === undefined || o.by === undefined (src/code/commands/amend.ts:30, never the way at line 30), prepared.heading !== undefined && !prepared.lines.length (src/code/commands/amend.ts:35, never the way at line 35), prepared.refused (src/code/commands/amend.ts:36, never the way at line 36), prepared.awaits !== undefined (src/code/commands/amend.ts:42, never the way at line 42)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Amending",
@@ -2787,15 +2816,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 17 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: c.graph.view(n).library === undefined (src/code/commands/amending.ts:58, never the way not written), !target || others.length (src/code/commands/amending.ts:59, never the way at line 59), view.fieldInfo(field)?.changes (src/code/commands/amending.ts:62, never the way at line 62), way === ChangeWay.code (src/code/commands/amending.ts:63, never the way at line 63), way === ChangeWay.stated (src/code/commands/amending.ts:64, never the way at line 64), way === ChangeWay.cited && a.source === undefined (src/code/commands/amending.ts:68, never the way at line 68), current !== undefined && !isHole(current) && typeOf(current) !== typeOf(value) (src/code/commands/amending.ts:80, never the way at line 80), way === ChangeWay.cited && a.source !== undefined (src/code/commands/amending.ts:83, never the way at line 83), taken.has(base + n) (src/code/commands/amending.ts:89, never run), taken.has(base) (src/code/commands/amending.ts:90, never the way at line 90), a.until === undefined (src/code/commands/amending.ts:96, never the way at line 96), from > o.today (src/code/commands/amending.ts:102, never the way at line 102), date === o.today (src/code/commands/amending.ts:103, never the way at line 103), d.node (src/code/commands/amending.ts:110, never the way not written), !info (src/code/commands/amending.ts:117, never the way at line 117), meta(target).id (src/code/commands/amending.ts:122, never the way at line 122), view.owner !== undefined && view.owner !== a.by (src/code/commands/amending.ts:123, never the way at line 123)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Assemble",
       "kind": "entry",
       "title": "Assemble a component",
-      "source": "src/commands.ts:460",
+      "source": "src/commands.ts:494",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2841,9 +2868,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 9 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !x (src/code/commands/assembler.ts:51, never the way at line 51), x.plan.steps.length === previous.plan.steps.length (src/code/commands/assembler.ts:52, never the way not written), same (src/code/commands/assembler.ts:54, never the way at line 54), errors.length (src/code/commands/assembler.ts:74, never the way at line 75), d.node (src/code/commands/assembler.ts:75, never run), !a (src/code/commands/assembler.ts:80, never the way at line 80), d.node (src/code/commands/assembler.ts:85, never run), d.module !== undefined (src/code/commands/assembler.ts:85, never run), emitErrors.length (src/code/commands/assembler.ts:88, never the way at line 88)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Audit",
@@ -2881,15 +2906,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 11 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: deps.values.isText(ceiling) (src/code/commands/audit.ts:49, never the way at line 49), ceiling !== undefined && reaches(latest, ceiling) (src/code/commands/audit.ts:57, never run), v (src/code/commands/audit.ts:62, never the way at line 62), v (src/code/commands/audit.ts:62, never the way at line 62), l (src/code/commands/audit.ts:63, never the way at line 63), l (src/code/commands/audit.ts:64, never the way at line 64), p.ceiling !== undefined && reaches(l.latest, p.ceiling) (src/code/commands/audit.ts:64, never run), deps.reading.existsSync(file) (src/code/commands/audit.ts:71, never the way at line 71), !l (src/code/commands/audit.ts:78, never the way at line 78), p.ceiling !== undefined && reaches(l.latest, p.ceiling) (src/code/commands/audit.ts:78, never run), v (src/code/commands/audit.ts:79, never the way at line 79)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.CommandOrView",
       "kind": "entry",
       "title": "A command of the project, or a view",
-      "source": "src/commands.ts:545",
+      "source": "src/commands.ts:579",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2924,9 +2947,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 10 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !ctx (src/code/commands/command-or-view.ts:68, never the way at line 68), !found (src/code/commands/command-or-view.ts:80, never the way at line 81), !only (src/code/commands/command-or-view.ts:86, never the way at line 86), e.id === o.envName (src/code/commands/command-or-view.ts:87, never the way at line 87), o.envName !== undefined && !named (src/code/commands/command-or-view.ts:88, never the way at line 89), o.envName === undefined && deps.counts.any(others) (src/code/commands/command-or-view.ts:91, never the way at line 92), deps.projectCommands.inTheEngine(ctx.c, assembly) (src/code/commands/command-or-view.ts:116, never the way not written), files.find((f) => !f.launches) (src/code/commands/command-or-view.ts:117, never the way at line 117), files.find((f) => f.launches) (src/code/commands/command-or-view.ts:127, never run), c (src/code/commands/command-or-view.ts:130, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Deliver",
@@ -2967,9 +2988,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 10 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: errors.length (src/code/commands/deliver.ts:56, never the way at line 56), !name || d.id === name (src/code/commands/deliver.ts:57, never the way at line 57), !deliveries.length (src/code/commands/deliver.ts:58, never the way at line 58), d.field(DeliveryField.target) !== DeliveryTarget.page || !component || !environment (src/code/commands/deliver.ts:65, never the way at line 65), !assembly (src/code/commands/deliver.ts:69, never the way at line 69), emitErrors.length (src/code/commands/deliver.ts:71, never the way at line 71), files.find((f) => !f.launches) (src/code/commands/deliver.ts:78, never the way at line 78), f (src/code/commands/deliver.ts:92, never the way at line 92), isFileBody(b) && s.decl (src/code/commands/deliver.ts:96, never the way at line 96), values.isObject(x) (src/code/commands/deliver.ts:100, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Doctor",
@@ -2996,9 +3015,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: ctx (src/code/commands/doctor.ts:48, never the way not written), refused (src/code/commands/doctor.ts:50, never the way at line 51)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.EvidenceBringing",
@@ -3022,9 +3039,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: Array.isArray(found) (src/code/commands/bringing.ts:40, never the way at line 40), reading.existsSync(file) (src/code/commands/bringing.ts:42, never the way at line 42), values.isText(e.seal) (src/code/commands/bringing.ts:48, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.EvidenceGiving",
@@ -3047,9 +3062,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 25 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: verdict !== line.passed && verdict !== line.failed && verdict !== line.adopted (src/code/commands/giving.ts:57, never the way at line 57), !target (src/code/commands/giving.ts:59, never the way at line 59), verdict === line.failed (src/code/commands/giving.ts:64, never the way at line 64), asked.note === undefined (src/code/commands/giving.ts:65, never the way at line 65), asked.url === undefined (src/code/commands/giving.ts:65, never the way at line 65), !role (src/code/commands/giving.ts:75, never the way at line 75), Array.isArray(people) (src/code/commands/giving.ts:77, never the way at line 77), Array.isArray(declared) (src/code/commands/giving.ts:81, never the way at line 81), d.agent === by (src/code/commands/giving.ts:82, never the way not written), !mine.length (src/code/commands/giving.ts:83, never the way at line 83), values.isText(d.until) (src/code/commands/giving.ts:84, never the way not written), role.field(RoleField.notAuthor) === true && (principal === author || by === author) (src/code/commands/giving.ts:88, never the way at line 88), subject.kind === KindName.dataset (src/code/commands/giving.ts:93, never run), subject.result<{ reviews?: Row[] }>()?.reviews (src/code/commands/giving.ts:94, never run), (asked.subject === undefined || r.row === asked.subject) (src/code/commands/giving.ts:95, never run), !rows.length (src/code/commands/giving.ts:96, never run), r.language === undefined (src/code/commands/giving.ts:98, never run), team !== undefined (src/code/commands/giving.ts:110, never the way not written), target.kind !== KindName.adr || !out(comp, target, AdrEdge.adopts).length (src/code/commands/giving.ts:115, never the way at line 115), target.kind === KindName.check (src/code/commands/giving.ts:120, never the way not written), fingerprint === undefined (src/code/commands/giving.ts:123, never the way at line 123), target.kind === KindName.review (src/code/commands/giving.ts:126, never run), target.kind === KindName.artifact (src/code/commands/giving.ts:135, never run), asked.url === undefined (src/code/commands/giving.ts:136, never run), e instanceof Refused (src/code/commands/giving.ts:141, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.EvidenceSealing",
@@ -3070,15 +3083,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 5 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: values.isText(handle) (src/code/commands/sealing.ts:34, never the way at line 34), Array.isArray(keys) (src/code/commands/sealing.ts:34, never the way at line 34), e.seal !== undefined (src/code/commands/sealing.ts:49, never the way at line 49), keys.get(by) (src/code/commands/sealing.ts:51, never the way at line 51), sealed (src/code/commands/sealing.ts:55, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.ExampleRewriting",
       "kind": "function",
       "title": "Rewriting an example",
-      "source": "src/commands.ts:561",
+      "source": "src/commands.ts:595",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3095,15 +3106,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 5 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: o && ts.isObjectLiteralExpression(o) (src/code/commands/example-rewriting.ts:33, never the way at line 35), ts.isPropertyAssignment(p) (src/code/commands/example-rewriting.ts:34, never the way not written), examples && ts.isArrayLiteralExpression(examples) (src/code/commands/example-rewriting.ts:46, never the way at line 46), !joint || !ts.isStringLiteral(joint) (src/code/commands/example-rewriting.ts:59, never the way at line 59), first (src/code/commands/example-rewriting.ts:61, never the way at line 61)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Examples",
       "kind": "entry",
       "title": "Examples",
-      "source": "src/commands.ts:573",
+      "source": "src/commands.ts:607",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3129,15 +3138,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 8 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: v.result<Judged[]>() (src/code/commands/examples.ts:44, never run), r.held (src/code/commands/examples.ts:44, never run), counts.isEmpty(unmet) (src/code/commands/examples.ts:45, never the way not written), r.error (src/code/commands/examples.ts:50, never run), !o.accept (src/code/commands/examples.ts:52, never run), r.error !== undefined || !v.decl (src/code/commands/examples.ts:60, never run), texts.get(file) (src/code/commands/examples.ts:62, never run), again === undefined (src/code/commands/examples.ts:63, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Help",
       "kind": "entry",
       "title": "Help",
-      "source": "src/commands.ts:588",
+      "source": "src/commands.ts:622",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3162,15 +3169,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 7 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: asked !== undefined (src/code/commands/help.ts:37, never the way at line 39), !one (src/code/commands/help.ts:40, never run), trigger.arguments (src/code/commands/help.ts:46, never run), trigger.options (src/code/commands/help.ts:50, never run), args.length (src/code/commands/help.ts:52, never run), trigger.options?.length (src/code/commands/help.ts:57, never run), replaced.length (src/code/commands/help.ts:71, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Init",
       "kind": "entry",
       "title": "Start a project",
-      "source": "src/commands.ts:442",
+      "source": "src/commands.ts:476",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3227,8 +3232,58 @@
           "language": "typescript"
         }
       },
+      "diagnostics": []
+    },
+    {
+      "id": "commands.Install",
+      "kind": "entry",
+      "title": "Install the packages the project reads",
+      "source": "src/commands.ts:395",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "trigger": {
+          "type": "command",
+          "name": "install",
+          "help": "installs, from their lockfiles, the packages the project reads where they lie: the repository's, its libraries', its own"
+        },
+        "deps": {
+          "exitStatus": "std/system.ExitStatus",
+          "preparation": "commands.Preparation",
+          "lying": "engine.PackagesWhereTheyLie",
+          "installs": "architecture.PackageInstalls",
+          "reading": "architecture.FileReading",
+          "paths": "architecture.Paths",
+          "specifiers": "std/system.NodeModuleSpecifiers",
+          "counts": "std/algebra.Counts",
+          "terminal": "architecture.Terminal",
+          "messages": "messages.CommandMessages"
+        },
+        "body": {
+          "file": "./code/commands/install.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "commands.InstalledByTheEngine",
+      "kind": "adr",
+      "title": "A project's packages installed by the engine, from the graph",
+      "source": "src/commands.ts:410",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A repository just cloned holds no packages, and a project's libraries and the engine's check of its types need them. A runner of GitHub installs what the run plan says, from the graph; on a person's machine nothing did, and the launcher, written outside the graph, guessed the directories by walking up the files.",
+        "consequences": "The run plan and trame install read one rule (PackagesWhereTheyLie): the repository's packages, each library's where it lies, the project's, each from its lockfile. The engine keeps trame install; the launcher installs the engine's own packages only, then asks trame install of the engine it belongs to, or its home pins, when the project's packages are missing.",
+        "rejected": {
+          "The launcher walks the directories above the project": "a second rule beside the engine's, guessed from the files, which the graph never sees",
+          "Every command installs first": "a function cannot write, and a command a project replaces could not load its graph to say so",
+          "A person runs npm ci in each project": "walking the repository by hand, which a command of Trame is for"
+        }
+      },
       "diagnostics": [
-        "warning: 13 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: deps.values.isText(configuration.title) (src/code/commands/init.ts:103, never the way at line 103), !title || !owner (src/code/commands/init.ts:105, never the way at line 105), held?.from === undefined (src/code/commands/init.ts:121, never the way at line 121), held?.from !== undefined (src/code/commands/init.ts:134, never run), lib.version === undefined || lib.home === lib.root (src/code/commands/init.ts:145, never the way at line 145), lib.version === undefined (src/code/commands/init.ts:145, never the way at line 145), held?.from === undefined (src/code/commands/init.ts:152, never the way at line 152), held?.version (src/code/commands/init.ts:158, never the way not written), lib.version (src/code/commands/init.ts:163, never the way at line 163), refused (src/code/commands/init.ts:208, never the way at line 208), refused !== undefined (src/code/commands/init.ts:214, never the way not written), code (src/code/commands/init.ts:227, never the way at line 227), repairsFailed (src/code/commands/init.ts:230, never the way at line 230)"
+        "error: A project's packages installed by the engine, from the graph ships, and nothing proves it (What it states, published)"
       ]
     },
     {
@@ -3327,15 +3382,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 38 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: head(reports)?.samples (src/code/commands/preparation.ts:210, never the way at line 210), !r.failures.length (src/code/commands/preparation.ts:212, never the way not written), o.command === line.payload (src/code/commands/preparation.ts:228, never the way at line 228), imports.length || kindsRefused.length || viewsRefused.length (src/code/commands/preparation.ts:247, never the way at line 248), kindsRefused.length (src/code/commands/preparation.ts:253, never run), read.typeErrors.length (src/code/commands/preparation.ts:258, never the way at line 258), read.quantityErrors (src/code/commands/preparation.ts:259, never the way at line 259), mixed.length (src/code/commands/preparation.ts:260, never the way at line 260), read.textAsCode (src/code/commands/preparation.ts:261, never the way at line 261), madeOfText.length (src/code/commands/preparation.ts:262, never the way at line 262), read.forgedCommands (src/code/commands/preparation.ts:263, never the way at line 263), forged.length (src/code/commands/preparation.ts:264, never the way at line 264), !read (src/code/commands/preparation.ts:274, never the way at line 274), !read (src/code/commands/preparation.ts:286, never the way at line 286), !read (src/code/commands/preparation.ts:306, never the way at line 306), c.measured (src/code/commands/preparation.ts:308, never the way at line 308), arg (src/code/commands/preparation.ts:341, never the way at line 341), !node (src/code/commands/preparation.ts:342, never the way not written), def.applies && !def.applies(node, comp) (src/code/commands/preparation.ts:343, never run), !arg || !comp.modules().some((m) => m.id === arg) (src/code/commands/preparation.ts:346, never run), compiling (src/code/commands/preparation.ts:363, never the way not written), title === undefined (src/code/commands/preparation.ts:376, never the way at line 376), failures.length (src/code/commands/preparation.ts:379, never the way at line 379), own === undefined (src/code/commands/preparation.ts:391, never the way at line 391), elsewhere?.compiling (src/code/commands/preparation.ts:396, never the way not written), acts.amend === undefined (src/code/commands/preparation.ts:399, never the way at line 399), acts.evidence === undefined (src/code/commands/preparation.ts:400, never the way at line 400), acts.bringBack === undefined (src/code/commands/preparation.ts:401, never the way at line 401), acts.recordMeasure === undefined (src/code/commands/preparation.ts:402, never the way at line 402), compiling === undefined (src/code/commands/preparation.ts:416, never the way at line 416), deps.paths.basename(compiling.root) === name (src/code/commands/preparation.ts:417, never the way at line 417), led === undefined (src/code/commands/preparation.ts:418, never the way at line 418), !read (src/code/commands/preparation.ts:432, never the way at line 432), compiling (src/code/commands/preparation.ts:437, never the way not written), prepared?.page (src/code/commands/preparation.ts:452, never run), c.published (src/code/commands/preparation.ts:467, never the way not written), failures.length (src/code/commands/preparation.ts:483, never the way at line 483), located.has(v.ref) (src/code/commands/preparation.ts:497, never the way at line 497)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.ProjectActs",
       "kind": "function",
       "title": "What a person may do to a project, through the API",
-      "source": "src/commands.ts:485",
+      "source": "src/commands.ts:519",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3355,9 +3408,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: gives.refused !== undefined (src/code/commands/acts.ts:47, never run), brings.refused !== undefined (src/code/commands/acts.ts:55, never run), brings.entries.length (src/code/commands/acts.ts:56, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.ProjectCommands",
@@ -3377,9 +3428,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 4 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: deps.counts.any(environments) (src/code/commands/project-commands.ts:61, never the way at line 61), first (src/code/commands/project-commands.ts:74, never the way not written), !first || name === undefined (src/code/commands/project-commands.ts:75, never the way at line 75), same.length > deps.counts.one (src/code/commands/project-commands.ts:99, never the way at line 100)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.ProjectPage",
@@ -3406,9 +3455,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 6 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: ctx.comp.node(program.component).first() !== undefined (src/code/page/project-page.ts:41, never the way at line 43), ctx.comp.all(KindName.component).nodes().find((c) => c.library === undefined && program.component.endsWith(deps.references.library + c.ref))?.ref (src/code/page/project-page.ts:43, never run), c.library === undefined (src/code/page/project-page.ts:43, never run), errors.length (src/code/page/project-page.ts:49, never the way at line 49), files.find((f) => !f.launches) (src/code/page/project-page.ts:53, never the way at line 53), found.errors.length (src/code/page/project-page.ts:65, never the way at line 65)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Publish",
@@ -3439,9 +3486,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: file && text !== undefined (src/code/commands/publish.ts:40, never the way not written), migrated.length (src/code/commands/publish.ts:41, never the way at line 41)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.RecordEvidence",
@@ -3472,15 +3517,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 6 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: o.by === undefined (src/code/commands/evidence.ts:35, never the way at line 35), verdict !== line.passed && verdict !== line.failed && verdict !== line.adopted (src/code/commands/evidence.ts:36, never the way at line 36), o.subject === undefined (src/code/commands/evidence.ts:40, never the way at line 40), o.language === undefined (src/code/commands/evidence.ts:41, never the way at line 41), o.note === undefined (src/code/commands/evidence.ts:41, never the way at line 41), o.url === undefined (src/code/commands/evidence.ts:41, never the way at line 41)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.ReferencesModule",
       "kind": "function",
       "title": "A module of references",
-      "source": "src/commands.ts:409",
+      "source": "src/commands.ts:443",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3503,15 +3546,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 4 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: r.from === undefined (src/code/commands/references.ts:46, never the way at line 46), r.at === undefined (src/code/commands/references.ts:47, never the way at line 47), served === undefined (src/code/commands/references.ts:48, never the way at line 48), served === undefined (src/code/commands/references.ts:61, never the way at line 61)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Registry",
       "kind": "entry",
       "title": "Fill the registry",
-      "source": "src/commands.ts:394",
+      "source": "src/commands.ts:428",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3537,15 +3578,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 4 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !o.args.length (src/code/commands/registry.ts:35, never the way not written), own?.isSymbolicLink() (src/code/commands/registry.ts:44, never the way at line 44), !existsSync(source) (src/code/commands/registry.ts:45, never the way at line 45), o.args.length || !existsSync(releases) (src/code/commands/registry.ts:53, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Release",
       "kind": "entry",
       "title": "Release a version",
-      "source": "src/commands.ts:524",
+      "source": "src/commands.ts:558",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3592,9 +3631,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 16 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !version || !what (src/code/commands/release.ts:82, never the way at line 82), existsSync(dest) (src/code/commands/release.ts:96, never the way at line 97), shipsVersion (src/code/commands/release.ts:108, never the way at line 108), Array.isArray(leaves) (src/code/commands/release.ts:110, never the way at line 110), graphDriver.read?.({ key: join(sourceDir, f), file: join(sourceDir, f) }).imports (src/code/commands/release.ts:114, never the way at line 114), deps.counts.any(reaching) (src/code/commands/release.ts:118, never the way at line 118), shipsVersion (src/code/commands/release.ts:120, never the way not written), o.by === undefined (src/code/commands/release.ts:121, never the way at line 121), shipped.status !== deps.exitStatus.success (src/code/commands/release.ts:123, never the way at line 123), path === dir (src/code/commands/release.ts:134, never the way not written), path.startsWith(specifiers.parent) (src/code/commands/release.ts:137, never run), graphDriver.read?.({ key: original, file: original }).imports (src/code/commands/release.ts:142, never the way at line 142), v.owner (src/code/commands/release.ts:161, never the way at line 161), y - x (src/code/commands/release.ts:162, never run), deps.counts.any(goals) (src/code/commands/release.ts:167, never the way at line 167), path.startsWith(specifiers.parent) (src/code/commands/release.ts:172, never the way at line 172)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.RenderView",
@@ -3617,15 +3654,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 5 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: name === undefined (src/code/commands/render-view.ts:29, never the way at line 29), answer.refused !== undefined (src/code/commands/render-view.ts:32, never the way at line 32), o.format === undefined (src/code/commands/render-view.ts:34, never the way at line 34), !format (src/code/commands/render-view.ts:35, never the way at line 35), o.format === undefined (src/code/commands/render-view.ts:35, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Run",
       "kind": "entry",
       "title": "Run a component",
-      "source": "src/commands.ts:471",
+      "source": "src/commands.ts:505",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3645,15 +3680,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: c (src/code/commands/run.ts:21, never the way at line 21)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Ship",
       "kind": "entry",
       "title": "Ship",
-      "source": "src/commands.ts:504",
+      "source": "src/commands.ts:538",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3700,15 +3733,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 48 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: by === undefined (src/code/commands/ship.ts:94, never the way at line 94), !found (src/code/commands/ship.ts:98, never the way at line 98), o.for === undefined (src/code/commands/ship.ts:102, never the way at line 102), pipeline.errors.length (src/code/commands/ship.ts:119, never the way at line 119), o.for !== undefined (src/code/commands/ship.ts:124, never the way at line 125), !role (src/code/commands/ship.ts:127, never run), Array.isArray(people) (src/code/commands/ship.ts:129, never run), !listed.includes(o.for) (src/code/commands/ship.ts:130, never run), Array.isArray(declared) (src/code/commands/ship.ts:132, never run), d.agent === by && d.for === o.for && deps.values.isText(d.until) (src/code/commands/ship.ts:133, never run), !inForce.length (src/code/commands/ship.ts:134, never run), stepsOf(p, PipelineStage.prove).find((s) => s.origin?.foundations)?.origin?.foundations?.problems (src/code/commands/ship.ts:140, never the way at line 140), foundations(pipeline) > zero (src/code/commands/ship.ts:141, never the way at line 141), !where (src/code/commands/ship.ts:151, never the way at line 151), !assembly (src/code/commands/ship.ts:156, never the way at line 156), emitErrors.length (src/code/commands/ship.ts:158, never the way at line 158), files.find((f) => f.launches) (src/code/commands/ship.ts:164, never the way at line 164), files.find((f) => !f.launches) (src/code/commands/ship.ts:165, never the way at line 165), !component (src/code/commands/ship.ts:182, never the way at line 182), trigger?.type === TriggerType.command (src/code/commands/ship.ts:184, never the way at line 184), made.inTheEngine (src/code/commands/ship.ts:188, never the way not written), code (src/code/commands/ship.ts:197, never run), deps.values.isText(code) (src/code/commands/ship.ts:203, never the way at line 203), fingerprint === undefined || fingerprint !== deps.sequences.last(last) (src/code/commands/ship.ts:216, never the way not written), producer?.kind === KindName.component (src/code/commands/ship.ts:223, never the way at line 223), head(out(step.node, EdgeName.environment)) (src/code/commands/ship.ts:223, never run), producer?.kind === KindName.entry (src/code/commands/ship.ts:224, never the way at line 225), code !== exitStatus.success (src/code/commands/ship.ts:226, never run), !runs (src/code/commands/ship.ts:231, never the way at line 231), language (src/code/commands/ship.ts:243, never the way not written), errors.length (src/code/commands/ship.ts:247, never the way at line 247), producer?.kind === KindName.component && sdlc.built(path) !== undefined (src/code/commands/ship.ts:253, never the way at line 254), fingerprint === undefined (src/code/commands/ship.ts:256, never the way at line 256), command === line.init && o.by !== undefined (src/code/commands/ship.ts:271, never the way at line 271), environment (src/code/commands/ship.ts:271, never the way at line 271), code (src/code/commands/ship.ts:275, never the way at line 275), step.on (src/code/commands/ship.ts:280, never the way at line 280), passed (src/code/commands/ship.ts:282, never the way at line 282), s.standing ?? s.node.status (src/code/commands/ship.ts:295, never the way at line 295), shipment.result<{ gaps?: readonly { node: string; obligation: string; weight?: string }[] }>()?.gaps (src/code/commands/ship.ts:297, never the way at line 297), foundations(proven) > zero (src/code/commands/ship.ts:299, never the way at line 299), !deps.holds(obligations.map(statusOf)) || blocking.length (src/code/commands/ship.ts:300, never the way at line 301), comp.node(ref).first()?.title (src/code/commands/ship.ts:302, never run), o.promote === undefined (src/code/commands/ship.ts:320, never the way at line 320), o.accept (src/code/commands/ship.ts:320, never the way at line 320), code !== exitStatus.success (src/code/commands/ship.ts:325, never the way at line 326), v.kind === KindName.review (src/code/commands/ship.ts:335, never the way at line 335), shipment.result<{ reached?: readonly string[] }>()?.reached (src/code/commands/ship.ts:358, never the way at line 358)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Taking",
       "kind": "function",
       "title": "What a project takes, written",
-      "source": "src/commands.ts:424",
+      "source": "src/commands.ts:458",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3748,9 +3779,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 21 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: v.library === undefined (src/code/commands/taking.ts:85, never run), g (src/code/commands/taking.ts:86, never the way at line 86), g (src/code/commands/taking.ts:87, never the way at line 87), g (src/code/commands/taking.ts:88, never the way at line 88), g (src/code/commands/taking.ts:96, never the way at line 96), g (src/code/commands/taking.ts:115, never the way at line 115), what.libraries.includes(lib.name) && !referenced.has(lib.name) (src/code/commands/taking.ts:120, never the way at line 120), counts.any(packages) (src/code/commands/taking.ts:121, never the way at line 121), g (src/code/commands/taking.ts:125, never the way at line 125), language (src/code/commands/taking.ts:125, never run), language === undefined (src/code/commands/taking.ts:127, never the way at line 127), goal === undefined (src/code/commands/taking.ts:128, never the way at line 128), c.found?.id (src/code/commands/taking.ts:144, never the way not written), counts.any(declared) (src/code/commands/taking.ts:150, never the way at line 150), served !== undefined (src/code/commands/taking.ts:151, never the way at line 151), lib.version (src/code/commands/taking.ts:156, never run), deps.values.isText(origin) (src/code/commands/taking.ts:158, never run), placed (src/code/commands/taking.ts:158, never run), served === undefined (src/code/commands/taking.ts:175, never the way at line 175), counts.any(missing) && deps.reading.existsSync(configuration) (src/code/commands/taking.ts:186, never the way at line 187), config.libraries (src/code/commands/taking.ts:188, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.TestKinds",
@@ -3781,9 +3810,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: failed.length || imports.length (src/code/commands/test-kinds.ts:43, never the way at line 43), mine.length (src/code/commands/test-kinds.ts:51, never the way at line 51), viewFailures.length (src/code/commands/test-kinds.ts:53, never the way at line 53)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Upgrade",
@@ -3822,9 +3849,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 10 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !o.args.length (src/code/commands/upgrade.ts:52, never the way at line 52), current === undefined || !decl (src/code/commands/upgrade.ts:59, never the way at line 59), c.graph.packageVersions?.(v.ref) (src/code/commands/upgrade.ts:60, never the way at line 60), newest === undefined (src/code/commands/upgrade.ts:63, never the way not written), at === undefined (src/code/commands/upgrade.ts:66, never run), edits.get(file) (src/code/commands/upgrade.ts:68, never the way at line 68), at !== undefined && before !== undefined (src/code/commands/upgrade.ts:70, never the way at line 70), v.decl && join(o.root, v.decl.file) === file (src/code/commands/upgrade.ts:84, never run), starts.find((l) => l > e.line) (src/code/commands/upgrade.ts:87, never run), code (src/code/commands/upgrade.ts:102, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.WriteManifest",
@@ -3874,15 +3899,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 14 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: deps.reading.existsSync(file) (src/code/commands/manifest.ts:74, never the way at line 74), dirs.name !== undefined (src/code/commands/manifest.ts:94, never the way not written), deps.project.isHome(o.root) (src/code/commands/manifest.ts:100, never the way at line 100), dirs.engine (src/code/commands/manifest.ts:100, never the way at line 100), deps.project.isHome(o.root) (src/code/commands/manifest.ts:116, never the way at line 116), code (src/code/commands/manifest.ts:138, never the way at line 138), deps.counts.any(references) (src/code/commands/manifest.ts:152, never the way not written), atPath === undefined (src/code/commands/manifest.ts:165, never the way at line 165), engine === undefined (src/code/commands/manifest.ts:170, never the way at line 170), as === undefined (src/code/commands/manifest.ts:187, never the way at line 187), deps.reading.existsSync(lockfile) (src/code/commands/manifest.ts:196, never the way at line 198), locked (src/code/commands/manifest.ts:200, never the way at line 200), installed !== deps.exitStatus.success (src/code/commands/manifest.ts:203, never run), installed === deps.exitStatus.success (src/code/commands/manifest.ts:204, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "conventions.AmendmentNaming",
       "kind": "decision",
       "title": "How an amendment is named",
-      "source": "src/conventions.ts:146",
+      "source": "src/conventions.ts:147",
       "fields": {
         "owner": "trame",
         "value": {
@@ -3896,7 +3919,7 @@
       "id": "conventions.DefaultRank",
       "kind": "decision",
       "title": "Default rank",
-      "source": "src/conventions.ts:265",
+      "source": "src/conventions.ts:291",
       "fields": {
         "owner": "trame",
         "value": 100
@@ -3907,7 +3930,7 @@
       "id": "conventions.DocComment",
       "kind": "decision",
       "title": "Documentation comment",
-      "source": "src/conventions.ts:272",
+      "source": "src/conventions.ts:298",
       "fields": {
         "owner": "trame",
         "value": {
@@ -3921,7 +3944,7 @@
       "id": "conventions.FrozenApi",
       "kind": "standard",
       "title": "The frozen API",
-      "source": "src/conventions.ts:117",
+      "source": "src/conventions.ts:118",
       "fields": {
         "owner": "trame",
         "source": "Trame, the prelude (trame/internal.ts: frozen)",
@@ -3999,10 +4022,53 @@
       "diagnostics": []
     },
     {
+      "id": "conventions.InstallCommand",
+      "kind": "standard",
+      "title": "trame install, on the command line",
+      "source": "src/conventions.ts:229",
+      "fields": {
+        "owner": "trame",
+        "source": "Trame, its command line: trame install (since g174)",
+        "constants": {
+          "install": {
+            "value": "install",
+            "meaning": "Installs, from their lockfiles, the packages the project reads where they lie: the repository's, its libraries', its own"
+          }
+        }
+      },
+      "diagnostics": [
+        "error: trame install, on the command line ships, and nothing proves it (What it states, published)"
+      ]
+    },
+    {
+      "id": "conventions.InstallKept",
+      "kind": "amendment",
+      "title": "Installing a project's packages, kept",
+      "source": "src/conventions.ts:260",
+      "fields": {
+        "owner": "trame",
+        "why": "a project whose packages are not installed cannot load its graph, so cannot be asked first: the engine installs them",
+        "patch": {
+          "value": [
+            "init",
+            "doctor",
+            "help",
+            "manifest",
+            "measure",
+            "install"
+          ]
+        }
+      },
+      "active": true,
+      "diagnostics": [
+        "error: Installing a project's packages, kept ships, and nothing proves it (What it states, published)"
+      ]
+    },
+    {
       "id": "conventions.KeptCommands",
       "kind": "decision",
       "title": "The commands the engine keeps",
-      "source": "src/conventions.ts:231",
+      "source": "src/conventions.ts:245",
       "fields": {
         "owner": "trame",
         "value": [
@@ -4010,7 +4076,8 @@
           "doctor",
           "help",
           "manifest",
-          "measure"
+          "measure",
+          "install"
         ],
         "rejected": {
           "Check, a command that compiles and judges, writing nothing": "plan does it, a command like the others",
@@ -4018,13 +4085,21 @@
           "No command kept": "a project whose graph does not load, or that does not exist yet, could not be repaired, asked about or started"
         }
       },
+      "amendedBy": [
+        {
+          "by": "conventions.InstallKept",
+          "paths": [
+            "value"
+          ]
+        }
+      ],
       "diagnostics": []
     },
     {
       "id": "conventions.LanguageNames",
       "kind": "decision",
       "title": "The language's names",
-      "source": "src/conventions.ts:105",
+      "source": "src/conventions.ts:106",
       "fields": {
         "owner": "trame",
         "value": {
@@ -4041,7 +4116,7 @@
       "id": "conventions.Layout",
       "kind": "decision",
       "title": "Project layout",
-      "source": "src/conventions.ts:13",
+      "source": "src/conventions.ts:14",
       "fields": {
         "owner": "trame",
         "value": {
@@ -4084,7 +4159,7 @@
       "id": "conventions.PreludeApi",
       "kind": "decision",
       "title": "The prelude's public API",
-      "source": "src/conventions.ts:33",
+      "source": "src/conventions.ts:34",
       "fields": {
         "owner": "trame",
         "value": {
@@ -4103,7 +4178,7 @@
       "id": "conventions.ProjectStart",
       "kind": "decision",
       "title": "How a project starts",
-      "source": "src/conventions.ts:45",
+      "source": "src/conventions.ts:46",
       "fields": {
         "owner": "trame",
         "value": {
@@ -4138,7 +4213,7 @@
       "id": "conventions.StepNames",
       "kind": "decision",
       "title": "Names of steps",
-      "source": "src/conventions.ts:259",
+      "source": "src/conventions.ts:285",
       "fields": {
         "owner": "trame",
         "value": {
@@ -4151,7 +4226,7 @@
       "id": "conventions.TrameCommands",
       "kind": "standard",
       "title": "Trame's commands",
-      "source": "src/conventions.ts:162",
+      "source": "src/conventions.ts:163",
       "fields": {
         "owner": "trame",
         "source": "Trame, its command line (the entry points of commands, in the module commands)",
@@ -4380,7 +4455,7 @@
       "id": "conventions.TrameEnvironment",
       "kind": "standard",
       "title": "Trame's environment",
-      "source": "src/conventions.ts:245",
+      "source": "src/conventions.ts:271",
       "fields": {
         "owner": "trame",
         "source": "Trame, the variables of the environment it reads",
@@ -4401,7 +4476,7 @@
       "id": "conventions.ViewGroupOrder",
       "kind": "decision",
       "title": "Order of the view groups",
-      "source": "src/conventions.ts:279",
+      "source": "src/conventions.ts:305",
       "fields": {
         "owner": "trame",
         "value": [
@@ -4418,7 +4493,7 @@
       "id": "conventions.WhatAProjectTakes",
       "kind": "decision",
       "title": "What a project takes",
-      "source": "src/conventions.ts:73",
+      "source": "src/conventions.ts:74",
       "fields": {
         "owner": "trame",
         "value": {
@@ -4580,9 +4655,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: path === undefined (src/code/delivery/names-led.ts:15, never the way at line 15)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "doctor.Asking",
@@ -4773,9 +4846,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: kept (src/doctor.ts:136, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "doctor.ServerAnswers",
@@ -4834,9 +4905,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: trees.files(copy).includes(probe.file) (src/doctor.ts:97, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "documents.DocumentsInOurLanguage",
@@ -4928,7 +4997,7 @@
       "id": "engine.Assembly",
       "kind": "function",
       "title": "Assembly",
-      "source": "src/engine.ts:544",
+      "source": "src/engine.ts:558",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4951,15 +5020,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 21 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: (proto === Object.prototype || proto === null) (src/code/engine/assembly.ts:138, never the way not written), kind (src/code/engine/assembly.ts:144, never the way at line 144), step.constants (src/code/engine/assembly.ts:156, never the way at line 156), meta(n).def.claims?.(g.self(n) as never, g) (src/code/engine/assembly.ts:164, never the way at line 164), !component (src/code/engine/assembly.ts:174, never the way at line 174), !env (src/code/engine/assembly.ts:175, never the way at line 175), v.kind === KindName.entry (src/code/engine/assembly.ts:188, never the way not written), values.isObject(x) (src/code/engine/assembly.ts:194, never the way at line 194), known && isNode(rule) (src/code/engine/assembly.ts:196, never the way at line 196), !def.provide (src/code/engine/assembly.ts:213, never the way at line 214), v.amendedBy.length (src/code/engine/assembly.ts:234, never the way at line 234), e.name !== EdgeName.uses || frozenData.has(e.other.node) (src/code/engine/assembly.ts:247, never the way not written), read.amendedBy.length (src/code/engine/assembly.ts:250, never run), json !== undefined (src/code/engine/assembly.ts:273, never the way not written), meta(env).id (src/code/engine/assembly.ts:297, never the way at line 297), fixed.length (src/code/engine/assembly.ts:318, never the way at line 318), read.length (src/code/engine/assembly.ts:321, never the way at line 321), refused.length (src/code/engine/assembly.ts:329, never the way at line 329), !program?.emitProgram (src/code/engine/assembly.ts:334, never the way at line 334), meta(a.component).id (src/code/engine/assembly.ts:337, never the way at line 337), byLanguage.get(p.language) (src/code/engine/assembly.ts:342, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.CompilationApi",
       "kind": "function",
       "title": "Compilation API",
-      "source": "src/engine.ts:415",
+      "source": "src/engine.ts:429",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4986,15 +5053,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 43 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: d.code === undefined (src/code/engine/compilation-api.ts:73, never the way at line 73), d.raisedFrom === undefined (src/code/engine/compilation-api.ts:73, never the way at line 73), v.decl (src/code/engine/compilation-api.ts:85, never the way at line 85), o.views (src/code/engine/compilation-api.ts:91, never the way at line 91), a.order (src/code/engine/compilation-api.ts:92, never the way at line 92), b.order (src/code/engine/compilation-api.ts:92, never the way at line 92), a.order (src/code/engine/compilation-api.ts:93, never run), b.order (src/code/engine/compilation-api.ts:93, never run), !q (src/code/engine/compilation-api.ts:98, never the way at line 98), values.isFunction(raw) (src/code/engine/compilation-api.ts:115, never the way at line 115), x.path (src/code/engine/compilation-api.ts:127, never the way at line 127), !x.path (src/code/engine/compilation-api.ts:128, never the way at line 128), y.target === x.target && y.claimants.includes(x.by) (src/code/engine/compilation-api.ts:132, never the way not written), !r (src/code/engine/compilation-api.ts:133, never the way at line 133), r.outcome === ResolutionOutcome.contested (src/code/engine/compilation-api.ts:136, never the way at line 136), several(r.claimants) (src/code/engine/compilation-api.ts:137, never the way at line 137), replacedBy (src/code/engine/compilation-api.ts:138, never the way at line 138), e instanceof Hole (src/code/engine/compilation-api.ts:148, never run), c.moduleTitle.get(id) (src/code/engine/compilation-api.ts:160, never the way at line 160), c.moduleTitle.get(id) (src/code/engine/compilation-api.ts:166, never the way at line 166), o.lockIssues (src/code/engine/compilation-api.ts:182, never the way at line 182), byLocation(a.by, b.by) (src/code/engine/compilation-api.ts:190, never the way at line 190), several(r.claimants) (src/code/engine/compilation-api.ts:193, never the way not written), i.code === undefined (src/code/engine/compilation-api.ts:203, never the way at line 203), i.raisedFrom === undefined (src/code/engine/compilation-api.ts:203, never the way at line 203), c?.refines (src/code/engine/compilation-api.ts:221, never the way at line 222), rows.length (src/code/engine/compilation-api.ts:226, never the way not written), f.stage (src/code/engine/compilation-api.ts:248, never the way at line 248), f.label (src/code/engine/compilation-api.ts:257, never the way at line 257), JSON.stringify(raw) (src/code/engine/compilation-api.ts:277, never the way at line 277), f.label (src/code/engine/compilation-api.ts:280, never the way at line 280), v.library !== undefined (src/code/engine/compilation-api.ts:285, never the way at line 285), Array.isArray(people) (src/code/engine/compilation-api.ts:290, never the way at line 290), team === undefined (src/code/engine/compilation-api.ts:294, never the way at line 294), v.kind === KindName.review (src/code/engine/compilation-api.ts:303, never the way at line 304), !cur.targets.some((t) => t.ref === target.ref) (src/code/engine/compilation-api.ts:319, never the way not written), v.decl (src/code/engine/compilation-api.ts:328, never the way at line 328), repealed (src/code/engine/compilation-api.ts:331, never the way at line 331), s (src/code/engine/compilation-api.ts:374, never the way not written), v.repealedBy (src/code/engine/compilation-api.ts:383, never the way at line 383), f.label (src/code/engine/compilation-api.ts:387, never the way at line 387), f.role (src/code/engine/compilation-api.ts:387, never the way at line 387), !v (src/code/engine/compilation-api.ts:397, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.Compiler",
       "kind": "function",
       "title": "Compiler",
-      "source": "src/engine.ts:286",
+      "source": "src/engine.ts:300",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5040,9 +5105,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 114 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: existsSync(dir) (src/code/engine/compiler.ts:295, never the way at line 300), lock.packages (src/code/engine/compiler.ts:321, never the way at line 321), Array.isArray(declared) (src/code/engine/compiler.ts:334, never the way at line 334), agent (src/code/engine/compiler.ts:350, never run), e instanceof Error (src/code/engine/compiler.ts:379, never run), byRef(a.by, b.by) (src/code/engine/compiler.ts:389, never the way at line 389), q !== p && overlaps(q, p) (src/code/engine/compiler.ts:395, never the way at line 395), dirs.name === undefined (src/code/engine/compiler.ts:417, never the way at line 417), i (src/code/engine/compiler.ts:445, never the way not written), found.get(file) (src/code/engine/compiler.ts:506, never the way at line 506), info (src/code/engine/compiler.ts:540, never the way at line 540), existsSync(file) (src/code/engine/compiler.ts:542, never the way at line 542), values.isText(entry) (src/code/engine/compiler.ts:598, never the way at line 598), was === undefined (src/code/engine/compiler.ts:600, never the way at line 600), !info (src/code/engine/compiler.ts:617, never the way at line 617), infos.get(n)?.title ?? meta(n).id (src/code/engine/compiler.ts:645, never the way at line 645), !driver?.literals (src/code/engine/compiler.ts:650, never the way at line 650), owners.get(key) (src/code/engine/compiler.ts:652, never the way at line 652), i.declaredBy (src/code/engine/compiler.ts:655, never the way at line 655), name === undefined (src/code/engine/compiler.ts:672, never the way at line 672), meta(n).data[PackageField.installedAs] (src/code/engine/compiler.ts:677, never the way not written), r.global === undefined (src/code/engine/compiler.ts:687, never the way at line 687), platform.globalObjects.includes(r.global) (src/code/engine/compiler.ts:689, never the way at line 689), r.member === undefined (src/code/engine/compiler.ts:689, never run), r.member === undefined (src/code/engine/compiler.ts:690, never the way at line 690), l.reaches (src/code/engine/compiler.ts:694, never the way at line 694), infos.get(n)?.title ?? meta(n).id (src/code/engine/compiler.ts:723, never the way at line 723), check && !spec.optional && isEmpty(targets) && spec.mode === EdgeMode.one (src/code/engine/compiler.ts:739, never the way at line 740), !isNode(t) (src/code/engine/compiler.ts:743, never the way at line 743), !spec.targets.includes(tk) && !spec.targets.includes(AnyTarget) (src/code/engine/compiler.ts:747, never the way at line 748), !meta(t).id (src/code/engine/compiler.ts:750, never the way at line 750), isOwnCode(t) (src/code/engine/compiler.ts:760, never the way at line 760), !isNode(t) (src/code/engine/compiler.ts:761, never the way at line 762), check (src/code/engine/compiler.ts:762, never run), f.stage (src/code/engine/compiler.ts:767, never the way at line 767), check && !meta(t).id (src/code/engine/compiler.ts:769, never the way at line 769), check && r.prop && def.fields[r.prop]?.type === FieldType.body (src/code/engine/compiler.ts:778, never the way at line 779), r.error instanceof Hole (src/code/engine/compiler.ts:804, never the way at line 804), r.error (src/code/engine/compiler.ts:805, never the way at line 805), r.error (src/code/engine/compiler.ts:816, never the way at line 817), !(r.error instanceof Hole) (src/code/engine/compiler.ts:817, never run), r.value (src/code/engine/compiler.ts:820, never the way at line 820), !c.target (src/code/engine/compiler.ts:821, never the way at line 821), !nodes.includes(target) (src/code/engine/compiler.ts:823, never the way at line 824), c.value !== REMOVE (src/code/engine/compiler.ts:829, never the way at line 830), !(first in tdef.fields) && !(first in tdef.edges) (src/code/engine/compiler.ts:835, never the way at line 836), arbiter (src/code/engine/compiler.ts:871, never run), r.kind === ResolutionKind.apply (src/code/engine/compiler.ts:899, never the way at line 901), r.replaced (src/code/engine/compiler.ts:900, never the way at line 900), tm.base (src/code/engine/compiler.ts:934, never the way not written), type === FieldType.fn && values.isFunction(value) (src/code/engine/compiler.ts:938, never the way at line 939), isHole(previous) (src/code/engine/compiler.ts:939, never run), tm.amendedBy (src/code/engine/compiler.ts:949, never the way not written), l.branches (src/code/engine/compiler.ts:1053, never the way at line 1053), b.reached (src/code/engine/compiler.ts:1056, never the way at line 1056), b.ways (src/code/engine/compiler.ts:1056, never the way at line 1056), blocked.get(hole.key) (src/code/engine/compiler.ts:1081, never run), byKey.get(k) (src/code/engine/compiler.ts:1083, never run), !(e instanceof Hole) (src/code/engine/compiler.ts:1099, never run), x (src/code/engine/compiler.ts:1110, never the way at line 1110), own.get(n) (src/code/engine/compiler.ts:1118, never run), visiting.has(n) (src/code/engine/compiler.ts:1127, never the way at line 1127), own.get(n) (src/code/engine/compiler.ts:1143, never the way at line 1143), !members (src/code/engine/compiler.ts:1152, never the way at line 1152), !v || !values.isObject(v) || isHole(v) (src/code/engine/compiler.ts:1162, never the way at line 1163), f.label (src/code/engine/compiler.ts:1163, never run), c && values.isObject(c) (src/code/engine/compiler.ts:1168, never the way at line 1168), c && values.isObject(c) (src/code/engine/compiler.ts:1169, never the way at line 1169), (!values.isText(value) && !values.isNumber(value)) || !values.isText(meaning) || !meaning.trim() (src/code/engine/compiler.ts:1170, never the way at line 1171), params.has(name) (src/code/engine/compiler.ts:1173, never the way at line 1173), c && values.isObject(c) (src/code/engine/compiler.ts:1175, never the way at line 1175), refined && constantsOf(refined.node)[refined.name] !== value (src/code/engine/compiler.ts:1176, never the way at line 1177), meta(refined.node).id (src/code/engine/compiler.ts:1177, never run), values.isObject(c) && values.isText((c as Constant).value) (src/code/engine/compiler.ts:1196, never the way at line 1196), values.isObject(data[LanguageField.answers]) (src/code/engine/compiler.ts:1198, never the way at line 1198), driver.description.answers (src/code/engine/compiler.ts:1198, never the way at line 1198), deps.answeredByQueries[check as BodyCheck] (src/code/engine/compiler.ts:1209, never the way at line 1209), captured === undefined || isEmpty(needed) || needed.some((name) => captured.has(name)) (src/code/engine/compiler.ts:1210, never the way at line 1210), way === CheckAnswer.analysis (src/code/engine/compiler.ts:1212, never the way not written), deps.analyses[description.tag]?.includes(check as BodyCheck) (src/code/engine/compiler.ts:1212, never the way at line 1212), !everyCheck.includes(check) (src/code/engine/compiler.ts:1217, never the way at line 1217), why === undefined (src/code/engine/compiler.ts:1219, never the way at line 1220), node (src/code/engine/compiler.ts:1220, never run), passed.get(p) (src/code/engine/compiler.ts:1259, never the way at line 1259), f.stage (src/code/engine/compiler.ts:1283, never the way at line 1283), info (src/code/engine/compiler.ts:1284, never the way not written), f.stage (src/code/engine/compiler.ts:1290, never the way at line 1290), !driver (src/code/engine/compiler.ts:1296, never the way at line 1297), f.stage (src/code/engine/compiler.ts:1301, never the way at line 1301), reaches.get(n) (src/code/engine/compiler.ts:1313, never the way not written), failure !== undefined (src/code/engine/compiler.ts:1340, never the way at line 1340), values.isObject(raw) (src/code/engine/compiler.ts:1351, never the way at line 1351), values.isNumber(factor) (src/code/engine/compiler.ts:1352, never the way at line 1352), any(literals) (src/code/engine/compiler.ts:1369, never the way at line 1369), l.broken (src/code/engine/compiler.ts:1383, never the way at line 1383), e.source (src/code/engine/compiler.ts:1385, never the way at line 1385), n (src/code/engine/compiler.ts:1386, never the way at line 1387), !(e instanceof Hole) (src/code/engine/compiler.ts:1402, never run), s === undefined (src/code/engine/compiler.ts:1420, never the way at line 1420), l.measures (src/code/engine/compiler.ts:1427, never the way at line 1427), opts.asGiven || last.fingerprint === measuredCode(n, last.scenarios ?? []) (src/code/engine/compiler.ts:1429, never the way at line 1429), last.scenarios (src/code/engine/compiler.ts:1429, never the way at line 1429), last.ran (src/code/engine/compiler.ts:1429, never the way at line 1429), references.isWholeNode(p) (src/code/engine/compiler.ts:1493, never the way at line 1493), contested (src/code/engine/compiler.ts:1503, never the way not written), !isContested(path) (src/code/engine/compiler.ts:1507, never the way not written), first === def.main || first === def.callable (src/code/engine/compiler.ts:1516, never the way at line 1518), def.fields[first]?.label (src/code/engine/compiler.ts:1518, never run), !(e instanceof Hole) (src/code/engine/compiler.ts:1543, never run), x.on (src/code/engine/compiler.ts:1546, never the way at line 1546), x.owner ?? ownerOf(on) (src/code/engine/compiler.ts:1547, never the way at line 1547), deps.counts.any(ownNodes) (src/code/engine/compiler.ts:1564, never the way not written), deps.values.isText(owner) && !handles.has(owner) (src/code/engine/compiler.ts:1568, never the way at line 1569), judge (src/code/engine/compiler.ts:1598, never the way at line 1598)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.Cycles",
@@ -5066,7 +5129,7 @@
       "id": "engine.DateBundle",
       "kind": "function",
       "title": "Date bundle",
-      "source": "src/engine.ts:498",
+      "source": "src/engine.ts:512",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5090,7 +5153,7 @@
       "id": "engine.EditorLeftovers",
       "kind": "decision",
       "title": "Files an editor leaves",
-      "source": "src/engine.ts:523",
+      "source": "src/engine.ts:537",
       "fields": {
         "owner": "trame",
         "value": {
@@ -5107,7 +5170,7 @@
       "id": "engine.EngineFingerprint",
       "kind": "function",
       "title": "The fingerprint of an engine",
-      "source": "src/engine.ts:257",
+      "source": "src/engine.ts:271",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5132,9 +5195,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 7 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: existsSync(dir) (src/code/engine/engine-fingerprint.ts:44, never the way at line 46), existsSync(join(base, f)) (src/code/engine/engine-fingerprint.ts:50, never the way at line 50), existsSync(programIn(base)) (src/code/engine/engine-fingerprint.ts:60, never the way at line 60), deps.values.isText(fingerprint) (src/code/engine/engine-fingerprint.ts:74, never the way at line 74), reaches === undefined (src/code/engine/engine-fingerprint.ts:104, never the way at line 104), !existsSync(file) (src/code/engine/engine-fingerprint.ts:108, never the way not written), deps.values.isObject(libraries) (src/code/engine/engine-fingerprint.ts:110, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.Fingerprint",
@@ -5186,7 +5247,7 @@
       "id": "engine.FreshMeasure",
       "kind": "function",
       "title": "A measure in a fresh process",
-      "source": "src/engine.ts:511",
+      "source": "src/engine.ts:525",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5201,9 +5262,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: (err || out).trim() (src/code/engine/fresh-measure.ts:26, never the way not written), err (src/code/engine/fresh-measure.ts:26, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.Generator",
@@ -5264,15 +5323,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 34 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !store (src/code/engine/graph.ts:192, never the way at line 192), keep(found) (src/code/engine/graph.ts:197, never the way not written), e.to !== e.from (src/code/engine/graph.ts:218, never the way not written), touching.get(n) (src/code/engine/graph.ts:224, never the way at line 224), frozen && st.claimed?.get(n)?.some((p) => overlaps(p, path)) (src/code/engine/graph.ts:231, never the way at line 231), k (src/code/engine/graph.ts:253, never the way not written), frozen (src/code/engine/graph.ts:262, never the way at line 262), frozen (src/code/engine/graph.ts:265, never the way at line 265), m.contested (src/code/engine/graph.ts:265, never the way not written), e.stage (src/code/engine/graph.ts:283, never the way at line 283), st.effects?.get(n) (src/code/engine/graph.ts:285, never the way at line 285), RESERVED.has(k) (src/code/engine/graph.ts:316, never the way at line 316), !frozen && m.repealedBy (src/code/engine/graph.ts:321, never the way at line 321), RESERVED.has(k) || Object.hasOwn(s, k) (src/code/engine/graph.ts:328, never the way at line 328), frozen (src/code/engine/graph.ts:350, never the way at line 350), computing.has(n) (src/code/engine/graph.ts:357, never the way at line 357), e instanceof Hole (src/code/engine/graph.ts:363, never run), e.to === n (src/code/engine/graph.ts:390, never the way at line 390), !prev.has(goal) (src/code/engine/graph.ts:398, never the way at line 398), prev.get(c) (src/code/engine/graph.ts:400, never the way not written), several(set) (src/code/engine/graph.ts:421, never the way at line 421), dir === Direction.out (src/code/engine/graph.ts:455, never run), e.name !== name (src/code/engine/graph.ts:456, never run), dir === Direction.out (src/code/engine/graph.ts:457, never run), !seen.has(b) (src/code/engine/graph.ts:458, never run), q (src/code/engine/graph.ts:566, never run), scenario !== undefined (src/code/engine/graph.ts:575, never the way not written), m.counts === undefined (src/code/engine/graph.ts:581, never the way at line 581), r.counted !== undefined (src/code/engine/graph.ts:590, never the way not written), run.counted !== undefined (src/code/engine/graph.ts:591, never the way not written), run.counted (src/code/engine/graph.ts:592, never the way at line 592), scenario !== undefined (src/code/engine/graph.ts:593, never the way not written), run.counted (src/code/engine/graph.ts:593, never the way at line 593), cases !== undefined (src/code/engine/graph.ts:612, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.JudgedHarder",
       "kind": "function",
       "title": "Judged harder",
-      "source": "src/engine.ts:274",
+      "source": "src/engine.ts:288",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5285,15 +5342,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: p.code === undefined (src/code/engine/judged-harder.ts:39, never the way at line 39), e instanceof Error (src/code/engine/judged-harder.ts:44, never the way at line 44)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.KeptRunsScope",
       "kind": "decision",
       "title": "What tells a project's runs apart",
-      "source": "src/engine.ts:307",
+      "source": "src/engine.ts:321",
       "fields": {
         "owner": "trame",
         "value": {
@@ -5316,7 +5371,7 @@
       "id": "engine.Laws",
       "kind": "function",
       "title": "Laws",
-      "source": "src/engine.ts:335",
+      "source": "src/engine.ts:349",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5357,15 +5412,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 32 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: f.type (src/code/engine/laws.ts:110, never the way not written), f.min (src/code/engine/laws.ts:114, never the way not written), f.max (src/code/engine/laws.ts:114, never the way not written), f.sample (src/code/engine/laws.ts:121, never the way at line 121), k !== def (src/code/engine/laws.ts:152, never the way not written), Object.keys(fields).find((k) => fields[k].type === FieldType.value) ?? head(Object.keys(fields)) (src/code/engine/laws.ts:154, never the way at line 154), !answers({ threw: true, undecided }, kindsMayStop) (src/code/engine/laws.ts:190, never run), e instanceof Contested (src/code/engine/laws.ts:191, never run), undecided (src/code/engine/laws.ts:193, never run), !a.r (src/code/engine/laws.ts:197, never the way at line 197), cur (src/code/engine/laws.ts:229, never run), !answers({ threw: true, undecided: e instanceof Hole }, kindsMayStop) (src/code/engine/laws.ts:248, never the way at line 248), !same([JSON.stringify(a), JSON.stringify(b)]) (src/code/engine/laws.ts:268, never the way at line 268), !owned(x, ownerOf(n)) (src/code/engine/laws.ts:270, never the way at line 270), !coded(x) (src/code/engine/laws.ts:271, never the way at line 271), !evidence(a.status, g !== bare) (src/code/engine/laws.ts:273, never the way at line 273), c.target && !isNode(c.target.node) (src/code/engine/laws.ts:276, never the way at line 276), path === dir (src/code/engine/laws.ts:310, never the way not written), !lib (src/code/engine/laws.ts:316, never the way not written), within(file, languageRoot) (src/code/engine/laws.ts:323, never the way at line 323), !within(target, languageRoot) (src/code/engine/laws.ts:328, never run), module.endsWith(specifiers.pattern) (src/code/engine/laws.ts:331, never run), prefix !== undefined && inside.startsWith(prefix) (src/code/engine/laws.ts:332, never run), inside === module (src/code/engine/laws.ts:332, never run), rest !== undefined (src/code/engine/laws.ts:333, never run), prefix !== undefined (src/code/engine/laws.ts:333, never run), within(target, packageOf(file)) (src/code/engine/laws.ts:343, never the way at line 343), !existsSync(dir) (src/code/engine/laws.ts:346, never the way at line 346), language.read?.({ key: file, file }).imports (src/code/engine/laws.ts:351, never the way at line 351), i.module.includes(preludeApi.directory) && !preludeApi.endings.some((ending) => i.module.endsWith(ending)) (src/code/engine/laws.ts:352, never the way at line 353), byPath (src/code/engine/laws.ts:356, never the way at line 356), leaves (src/code/engine/laws.ts:359, never the way at line 359)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.LawsAreRequirements",
       "kind": "adr",
       "title": "The laws are requirements",
-      "source": "src/engine.ts:385",
+      "source": "src/engine.ts:399",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5382,7 +5435,7 @@
       "id": "engine.Lock",
       "kind": "function",
       "title": "Lock",
-      "source": "src/engine.ts:443",
+      "source": "src/engine.ts:457",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5403,15 +5456,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 16 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: p.way === ChangeWay.stated (src/code/engine/lock.ts:58, never the way at line 58), p.way === ChangeWay.cited (src/code/engine/lock.ts:59, never the way at line 59), c.nodes.some((x) => refOf(x) === ref) (src/code/engine/lock.ts:70, never the way not written), c.publication (src/code/engine/lock.ts:73, never the way at line 73), parts.some((p) => p.state === PublicationState.outdated) (src/code/engine/lock.ts:75, never the way at line 76), c.publication (src/code/engine/lock.ts:89, never the way at line 89), c.publication (src/code/engine/lock.ts:99, never the way at line 99), node !== undefined (src/code/engine/lock.ts:101, never the way not written), states.get(node) (src/code/engine/lock.ts:101, never the way at line 101), c.parts?.get(node) (src/code/engine/lock.ts:106, never the way at line 106), !node (src/code/engine/lock.ts:109, never run), migration (src/code/engine/lock.ts:113, never the way at line 115), !node || c.parts?.has(node) (src/code/engine/lock.ts:117, never run), migration && migrated.length (src/code/engine/lock.ts:122, never the way at line 122), lock.migrations (src/code/engine/lock.ts:122, never run), migration (src/code/engine/lock.ts:125, never the way at line 125)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.MachineOutputs",
       "kind": "function",
       "title": "Machine outputs",
-      "source": "src/engine.ts:430",
+      "source": "src/engine.ts:444",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5428,15 +5479,34 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 4 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: values.isSymbol(v) (src/code/engine/machine.ts:31, never the way at line 31), v.contested.length (src/code/engine/machine.ts:57, never the way at line 57), r.replaced.length (src/code/engine/machine.ts:73, never the way at line 73), r.because.length (src/code/engine/machine.ts:76, never the way at line 76)"
-      ]
+      "diagnostics": []
+    },
+    {
+      "id": "engine.PackagesWhereTheyLie",
+      "kind": "function",
+      "title": "Where the packages a project reads lie",
+      "source": "src/engine.ts:256",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "project": "engine.Project",
+          "reading": "architecture.FileReading",
+          "paths": "architecture.Paths",
+          "layout": "conventions.Layout"
+        },
+        "body": {
+          "file": "./code/engine/packages-where-they-lie.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
     },
     {
       "id": "engine.PageHistory",
       "kind": "decision",
       "title": "The days of history a page offers",
-      "source": "src/engine.ts:457",
+      "source": "src/engine.ts:471",
       "fields": {
         "owner": "trame",
         "value": {
@@ -5454,7 +5524,7 @@
       "id": "engine.PayloadBuilder",
       "kind": "function",
       "title": "Payload",
-      "source": "src/engine.ts:471",
+      "source": "src/engine.ts:485",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5477,9 +5547,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 5 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: first && deps.counts.any(dates) (src/code/engine/payload.ts:42, never the way not written), withHistory (src/code/engine/payload.ts:43, never the way at line 44), isText(date) && isText(version) (src/code/engine/payload.ts:58, never run), a.date.localeCompare(b.date) (src/code/engine/payload.ts:61, never run), i.node?.ref (src/code/engine/payload.ts:81, never the way at line 81)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.Positions",
@@ -5522,15 +5590,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 8 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !isHome(root) (src/code/engine/project.ts:76, never the way not written), path.startsWith(specifiers.parent) (src/code/engine/project.ts:78, never run), existsSync(file) (src/code/engine/project.ts:87, never the way at line 91), entry.path (src/code/engine/project.ts:101, never the way at line 101), dirs.name !== undefined (src/code/engine/project.ts:131, never the way not written), existsSync(p) (src/code/engine/project.ts:141, never the way at line 141), p === engine (src/code/engine/project.ts:143, never the way not written), under(real(path)) (src/code/engine/project.ts:144, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.ProjectRuns",
       "kind": "function",
       "title": "The runs of a project",
-      "source": "src/engine.ts:322",
+      "source": "src/engine.ts:336",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5548,9 +5614,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: entry.isFile() (src/code/engine/kept-runs.ts:51, never the way at line 51)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.References",
@@ -5567,15 +5631,13 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 5 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: path === wholeNode (src/engine.ts:57, never the way at line 57), step === undefined (src/engine.ts:61, never the way at line 61), v === null || !values.isObject(v) (src/engine.ts:63, never the way at line 63), path === prefix (src/engine.ts:93, never run), name === undefined (src/engine.ts:101, never the way at line 101)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.Relaunched",
       "kind": "function",
       "title": "The engine started again",
-      "source": "src/engine.ts:487",
+      "source": "src/engine.ts:501",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5596,7 +5658,7 @@
       "id": "engine.ShipmentPipeline",
       "kind": "function",
       "title": "A shipment's pipeline",
-      "source": "src/engine.ts:404",
+      "source": "src/engine.ts:418",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5610,9 +5672,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 8 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: shipment.result<{ derived?: readonly DerivedObligation[] }>()?.derived (src/code/engine/pipeline.ts:30, never the way at line 30), node && obligation (src/code/engine/pipeline.ts:34, never the way at line 34), via (src/code/engine/pipeline.ts:34, never the way at line 34), version (src/code/engine/pipeline.ts:39, never the way at line 39), shipment.result<{ preceded?: readonly Preceding[] }>()?.preceded (src/code/engine/pipeline.ts:44, never the way at line 44), !values.isText(path) (src/code/engine/pipeline.ts:54, never the way at line 54), values.isText(path) (src/code/engine/pipeline.ts:57, never the way at line 57), !environment && steps.some((s) => s.runs !== undefined && programs.includes(s.runs.kind)) (src/code/engine/pipeline.ts:80, never the way at line 80)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.StaticAnalysis",
@@ -5663,15 +5723,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 61 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: ts.getLeadingCommentRanges(text, zero) (src/code/engine/static-analysis.ts:215, never the way at line 215), !first || first.pos !== zero (src/code/engine/static-analysis.ts:216, never the way at line 216), !comment.startsWith(docComment) || !comment.endsWith(commentEnd) (src/code/engine/static-analysis.ts:218, never the way at line 218), title !== empty && !title.includes(endOfLine) && !title.includes(optional(head(commentEnd))) (src/code/engine/static-analysis.ts:221, never the way at line 221), keptReading (src/code/engine/static-analysis.ts:280, never the way not written), keptCheck?.typeErrors (src/code/engine/static-analysis.ts:286, never the way not written), !e.file || !e.file.includes(specifiers.packages) (src/code/engine/static-analysis.ts:287, never the way at line 287), e.file && e.line !== undefined (src/code/engine/static-analysis.ts:288, never the way at line 288), keptCheck?.uses && keptCheck.referenced (src/code/engine/static-analysis.ts:290, never the way at line 290), ts.isParenthesizedExpression(x) || ts.isAsExpression(x) || ts.isSatisfiesExpression(x) (src/code/engine/static-analysis.ts:320, never the way at line 320), d && ts.isFunctionDeclaration(d) (src/code/engine/static-analysis.ts:327, never the way at line 327), ts.isFunctionDeclaration(stmt) && stmt.modifiers?.some((m) => m.kind === ts.SyntaxKind.DefaultKeyword) (src/code/engine/static-analysis.ts:337, never the way at line 337), s (src/code/engine/static-analysis.ts:360, never the way at line 360), e.dotDotDotToken (src/code/engine/static-analysis.ts:389, never the way at line 390), refs.length (src/code/engine/static-analysis.ts:397, never the way not written), ts.isIdentifier(param.name) (src/code/engine/static-analysis.ts:407, never the way at line 417), !ts.isPropertyAssignment(p) (src/code/engine/static-analysis.ts:437, never the way at line 437), module.startsWith(specifiers.current) || module.startsWith(specifiers.parent) (src/code/engine/static-analysis.ts:470, never the way not written), !ts.isPropertyAssignment(p) (src/code/engine/static-analysis.ts:482, never the way at line 482), symbol.declarations (src/code/engine/static-analysis.ts:502, never the way at line 502), d (src/code/engine/static-analysis.ts:503, never the way not written), ts.isImportSpecifier(d) (src/code/engine/static-analysis.ts:503, never the way at line 503), ts.isNamespaceImport(d) (src/code/engine/static-analysis.ts:503, never run), ts.isImportClause(d) (src/code/engine/static-analysis.ts:503, never run), !declaration || !ts.isImportDeclaration(declaration) || !ts.isStringLiteralLike(declaration.moduleSpecifier) (src/code/engine/static-analysis.ts:504, never the way at line 504), declaration.importClause?.isTypeOnly (src/code/engine/static-analysis.ts:505, never the way not written), d && ts.isImportSpecifier(d) (src/code/engine/static-analysis.ts:508, never the way at line 508), !ts.isPropertyAssignment(p) (src/code/engine/static-analysis.ts:536, never the way at line 536), s.declarations (src/code/engine/static-analysis.ts:573, never the way at line 573), s (src/code/engine/static-analysis.ts:589, never the way not written), s && !parameters.has(s) (src/code/engine/static-analysis.ts:609, never the way not written), el.dotDotDotToken (src/code/engine/static-analysis.ts:618, never the way at line 618), !!up (src/code/engine/static-analysis.ts:707, never the way not written), head(c.statements) (src/code/engine/static-analysis.ts:718, never the way at line 718), ts.isTryStatement(n.parent) (src/code/engine/static-analysis.ts:724, never the way at line 724), mark.declarations (src/code/engine/static-analysis.ts:751, never the way at line 751), declaredIn.some((file) => file !== sf) (src/code/engine/static-analysis.ts:764, never the way at line 765), checker.getSymbolAtLocation(n)?.declarations (src/code/engine/static-analysis.ts:784, never the way at line 784), declared.length (src/code/engine/static-analysis.ts:785, never the way not written), member || named (src/code/engine/static-analysis.ts:792, never the way at line 793), member (src/code/engine/static-analysis.ts:793, never run), !named.has(t) (src/code/engine/static-analysis.ts:832, never run), candidates.find(([n]) => n === t || (checker.isTypeAssignableTo(n, t) && checker.isTypeAssignableTo(t, n))) (src/code/engine/static-analysis.ts:833, never run), n === t (src/code/engine/static-analysis.ts:833, never run), mark (src/code/engine/static-analysis.ts:842, never the way at line 842), q (src/code/engine/static-analysis.ts:843, never the way at line 843), own !== undefined (src/code/engine/static-analysis.ts:853, never the way at line 853), written !== undefined (src/code/engine/static-analysis.ts:878, never run), infos.get(q)?.title (src/code/engine/static-analysis.ts:880, never run), a !== undefined && b !== undefined (src/code/engine/static-analysis.ts:889, never the way at line 890), together.has(op) && a !== b (src/code/engine/static-analysis.ts:891, never run), !isRatio(a) (src/code/engine/static-analysis.ts:892, never run), product.has(op) && neither (src/code/engine/static-analysis.ts:893, never run), quotient.has(op) && neither && a !== b (src/code/engine/static-analysis.ts:894, never run), title (src/code/engine/static-analysis.ts:919, never the way not written), jsDoc (src/code/engine/static-analysis.ts:956, never the way not written), ts.isPropertyAssignment(p) (src/code/engine/static-analysis.ts:976, never the way at line 977), ts.isShorthandPropertyAssignment(p) || ts.isMethodDeclaration(p) (src/code/engine/static-analysis.ts:977, never run), !ts.isPropertyAssignment(p) (src/code/engine/static-analysis.ts:979, never the way at line 979), (expected && quantities.within(expected, p)) (src/code/engine/static-analysis.ts:981, never the way not written), q !== undefined (src/code/engine/static-analysis.ts:982, never the way at line 982)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.TheLanguageReceivesTheGraph",
       "kind": "adr",
       "title": "The language receives the graph's values",
-      "source": "src/engine.ts:367",
+      "source": "src/engine.ts:381",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5713,7 +5771,7 @@
       "id": "engine.Views",
       "kind": "function",
       "title": "Views",
-      "source": "src/engine.ts:352",
+      "source": "src/engine.ts:366",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5741,15 +5799,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 10 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !existsSync(dir) (src/code/engine/views.ts:67, never the way at line 67), groupRank(a.group) - groupRank(b.group) || (a.order ?? deps.rank) - (b.order ?? deps.rank) (src/code/engine/views.ts:81, never the way at line 81), inWords === undefined (src/code/engine/views.ts:152, never the way at line 152), f.view === view (src/code/engine/views.ts:160, never run), !answers({ threw: true, undecided }, viewsMayStop) (src/code/engine/views.ts:170, never run), undecided (src/code/engine/views.ts:171, never run), written.notSerial (src/code/engine/views.ts:185, never the way at line 185), written.unknownBlock !== undefined (src/code/engine/views.ts:186, never the way at line 186), opts.twice && !same([JSON.stringify({ ...document, ...run() }), JSON.stringify({ ...document, ...out })]) (src/code/engine/views.ts:188, never the way at line 189), !answers({ threw: true, undecided: e instanceof Hole }, viewsMayStop) (src/code/engine/views.ts:192, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.Watching",
       "kind": "function",
       "title": "Watching a project",
-      "source": "src/engine.ts:533",
+      "source": "src/engine.ts:547",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5766,9 +5822,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !deps.leftovers.endings.some((ending) => path.endsWith(ending)) (src/code/engine/watching.ts:27, never run), !existsSync(abs) (src/code/engine/watching.ts:34, never the way at line 34), existsSync(join(root, layout.lock)) (src/code/engine/watching.ts:38, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.Wiring",
@@ -5796,9 +5850,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 24 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: isNode(x) (src/code/engine/wiring.ts:81, never the way at line 81), k (src/code/engine/wiring.ts:87, never the way at line 87), !isConstant(c) (src/code/engine/wiring.ts:98, never the way at line 98), constantsOf(refines.node)[refines.name] (src/code/engine/wiring.ts:101, never the way at line 101), decl (src/code/engine/wiring.ts:114, never the way at line 114), meta(n).id (src/code/engine/wiring.ts:118, never the way at line 118), !session (src/code/engine/wiring.ts:133, never run), !session (src/code/engine/wiring.ts:137, never run), visiting.has(n) (src/code/engine/wiring.ts:155, never the way at line 156), host.refused?.has(n) (src/code/engine/wiring.ts:161, never the way at line 162), name === undefined (src/code/engine/wiring.ts:178, never the way at line 178), step && !step.via.includes(n) (src/code/engine/wiring.ts:180, never the way not written), name (src/code/engine/wiring.ts:193, never the way not written), step && !step.via.includes(n) (src/code/engine/wiring.ts:196, never the way not written), own.length (src/code/engine/wiring.ts:212, never the way at line 212), code === undefined (src/code/engine/wiring.ts:213, never the way at line 213), def.provide (src/code/engine/wiring.ts:218, never the way not written), byName.get(d.name) (src/code/engine/wiring.ts:243, never run), runs.has(s.node) (src/code/engine/wiring.ts:245, never run), byName.get(d.name) (src/code/engine/wiring.ts:247, never run), runs.has(u.node) (src/code/engine/wiring.ts:252, never run), k === undefined (src/code/engine/wiring.ts:267, never the way at line 267), isFileBody(body) (src/code/engine/wiring.ts:275, never the way not written), !driver?.load (src/code/engine/wiring.ts:277, never the way at line 277)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "generations.AcceptCandidate",
@@ -5952,9 +6004,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: n.fields (src/code/commands/releases.ts:78, never the way at line 78)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "generations.Releases",
@@ -6006,9 +6056,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 14 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: reading.errors.length (src/code/languages/drivers.ts:89, never the way at line 90), file.values (src/code/languages/drivers.ts:92, never the way not written), written !== read (src/code/languages/drivers.ts:95, never the way at line 95), written !== read (src/code/languages/drivers.ts:100, never the way at line 100), !reading.existsSync(source.file) (src/code/languages/drivers.ts:110, never the way at line 110), module.startsWith(modules.local) (src/code/languages/drivers.ts:123, never run), seen.has(file) || !reading.existsSync(file) (src/code/languages/drivers.ts:127, never the way at line 127), !i.computed (src/code/languages/drivers.ts:130, never run), r.module (src/code/languages/drivers.ts:131, never run), i.computed (src/code/languages/drivers.ts:134, never run), !reading.existsSync(file) (src/code/languages/drivers.ts:142, never the way at line 142), !i.computed && isLocal(i.module) (src/code/languages/drivers.ts:146, never run), ctx.passed (src/code/languages/drivers.ts:148, never the way at line 148), !reading.existsSync(source.file) (src/code/languages/drivers.ts:165, never the way at line 165)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "languages.ReadBackWhatIsWritten",
@@ -6078,9 +6126,7 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: hole.owner (src/laws.ts:142, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "laws.BlockingHoleHasOwnerCriteria",
@@ -6539,7 +6585,7 @@
       "id": "messages.AdvanceMessages",
       "kind": "catalog",
       "title": "Messages of an advance",
-      "source": "src/messages.ts:877",
+      "source": "src/messages.ts:883",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6582,7 +6628,7 @@
       "id": "messages.CountsInTheLanguage",
       "kind": "adr",
       "title": "A catalog counts in its language",
-      "source": "src/messages.ts:966",
+      "source": "src/messages.ts:972",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6610,7 +6656,7 @@
       "id": "messages.EngineViewWords",
       "kind": "catalog",
       "title": "Words of Trame's views",
-      "source": "src/messages.ts:655",
+      "source": "src/messages.ts:659",
       "fields": {
         "owner": "trame",
         "messages": {
@@ -6624,7 +6670,7 @@
       "id": "messages.KindWords",
       "kind": "catalog",
       "title": "Words of the kinds",
-      "source": "src/messages.ts:635",
+      "source": "src/messages.ts:639",
       "fields": {
         "owner": "trame",
         "messages": {
@@ -6677,7 +6723,7 @@
       "id": "messages.PlatformMessages",
       "kind": "catalog",
       "title": "Messages of the platform",
-      "source": "src/messages.ts:665",
+      "source": "src/messages.ts:669",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -6688,7 +6734,7 @@
       "id": "messages.ScenarioMessages",
       "kind": "catalog",
       "title": "Messages of the scenarios",
-      "source": "src/messages.ts:691",
+      "source": "src/messages.ts:695",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6716,7 +6762,7 @@
       "id": "messages.ViewWords",
       "kind": "catalog",
       "title": "Words of the views",
-      "source": "src/messages.ts:645",
+      "source": "src/messages.ts:649",
       "fields": {
         "owner": "trame",
         "messages": {
@@ -6775,7 +6821,7 @@
       "id": "packages.DocumentRenderers",
       "kind": "package",
       "title": "The renderers of documents",
-      "source": "src/packages.ts:224",
+      "source": "src/packages.ts:239",
       "fields": {
         "owner": "trame",
         "packageName": "documents",
@@ -6809,7 +6855,7 @@
       "id": "packages.GenericCommands",
       "kind": "package",
       "title": "The commands every project runs",
-      "source": "src/packages.ts:213",
+      "source": "src/packages.ts:228",
       "fields": {
         "owner": "trame",
         "packageName": "commands",
@@ -6854,7 +6900,7 @@
       "id": "packages.Judgment",
       "kind": "package",
       "title": "The judgment",
-      "source": "src/packages.ts:235",
+      "source": "src/packages.ts:250",
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
@@ -6869,7 +6915,7 @@
       "id": "packages.Machine",
       "kind": "package",
       "title": "The questions of the machine",
-      "source": "src/packages.ts:203",
+      "source": "src/packages.ts:218",
       "fields": {
         "owner": "trame",
         "packageName": "machine",
@@ -6898,10 +6944,30 @@
       "diagnostics": []
     },
     {
+      "id": "packages.NpmCleanInstall",
+      "kind": "standard",
+      "title": "npm's clean install",
+      "source": "src/packages.ts:194",
+      "fields": {
+        "owner": "trame",
+        "source": "npm documentation: npm ci",
+        "url": "https://docs.npmjs.com/cli/commands/npm-ci",
+        "constants": {
+          "ci": {
+            "value": "ci",
+            "meaning": "Installs the packages the lockfile names, as it names them, and writes neither the manifest nor the lockfile"
+          }
+        }
+      },
+      "diagnostics": [
+        "error: npm's clean install ships, and nothing proves it (What it states, published)"
+      ]
+    },
+    {
       "id": "packages.NpmLibrary",
       "kind": "package",
       "title": "npm",
-      "source": "src/packages.ts:255",
+      "source": "src/packages.ts:270",
       "fields": {
         "owner": "trame",
         "packageName": "npm",
@@ -6960,7 +7026,7 @@
       "id": "packages.People",
       "kind": "package",
       "title": "The people of the repository",
-      "source": "src/packages.ts:193",
+      "source": "src/packages.ts:208",
       "fields": {
         "owner": "trame",
         "packageName": "team",
@@ -6975,7 +7041,7 @@
       "id": "packages.SignaturesLibrary",
       "kind": "package",
       "title": "The signatures",
-      "source": "src/packages.ts:245",
+      "source": "src/packages.ts:260",
       "fields": {
         "owner": "trame",
         "packageName": "signatures",
@@ -7088,9 +7154,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: x[i] (src/packages.ts:138, never the way at line 138), y[i] (src/packages.ts:138, never the way at line 138), lm !== semver.initial (src/packages.ts:147, never the way at line 147)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "packages.WebTreeSitterPackage",
@@ -7192,7 +7256,7 @@
       "id": "platform.AcrossEngines",
       "kind": "function",
       "title": "One place for every engine",
-      "source": "src/platform.ts:389",
+      "source": "src/platform.ts:394",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7207,7 +7271,7 @@
       "id": "platform.AmendmentsInPlace",
       "kind": "binding",
       "title": "Amendments go in the sources",
-      "source": "src/platform.ts:790",
+      "source": "src/platform.ts:795",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7238,9 +7302,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: name === project (src/code/platform/checked-by-typescript-seven.ts:21, never the way at line 21), !program (src/code/platform/checked-by-typescript-seven.ts:27, never the way at line 27)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.CheckedByTypeScriptSix",
@@ -7265,7 +7327,7 @@
       "id": "platform.CompilerReadsDeclarations",
       "kind": "binding",
       "title": "The TypeScript compiler reads the declarations",
-      "source": "src/platform.ts:586",
+      "source": "src/platform.ts:591",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7281,7 +7343,7 @@
       "kind": "implementation",
       "title": "System files, for reading",
       "source": "src/platform.ts:76",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "body": {
@@ -7295,8 +7357,8 @@
       "id": "platform.DiskTrees",
       "kind": "implementation",
       "title": "Trees on disk",
-      "source": "src/platform.ts:218",
-      "status": "held",
+      "source": "src/platform.ts:219",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7315,8 +7377,8 @@
       "id": "platform.DiskWriting",
       "kind": "implementation",
       "title": "System files, for writing",
-      "source": "src/platform.ts:190",
-      "status": "held",
+      "source": "src/platform.ts:191",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "body": {
@@ -7330,7 +7392,7 @@
       "id": "platform.EachOriginItsSource",
       "kind": "binding",
       "title": "Each origin its source",
-      "source": "src/platform.ts:714",
+      "source": "src/platform.ts:719",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -7356,7 +7418,7 @@
       "id": "platform.EngineFilesBesideCode",
       "kind": "binding",
       "title": "The engine's own files sit beside its code",
-      "source": "src/platform.ts:612",
+      "source": "src/platform.ts:617",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7371,7 +7433,7 @@
       "id": "platform.Esbuild",
       "kind": "implementation",
       "title": "esbuild",
-      "source": "src/platform.ts:179",
+      "source": "src/platform.ts:180",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -7386,7 +7448,7 @@
       "id": "platform.EsbuildBundles",
       "kind": "binding",
       "title": "esbuild bundles the page's program",
-      "source": "src/platform.ts:536",
+      "source": "src/platform.ts:541",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -7402,7 +7464,7 @@
       "id": "platform.ExampleProcess",
       "kind": "function",
       "title": "Example process",
-      "source": "src/platform.ts:261",
+      "source": "src/platform.ts:262",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7418,9 +7480,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: listeners.get(event) (src/code/platform/example-process.ts:29, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.ExampleRoot",
@@ -7437,7 +7497,7 @@
       "id": "platform.FilesInMemoryOverTheDisk",
       "kind": "binding",
       "title": "Scenarios write in memory, over the disk",
-      "source": "src/platform.ts:441",
+      "source": "src/platform.ts:446",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7453,7 +7513,7 @@
       "id": "platform.InMemoryScenarios",
       "kind": "binding",
       "title": "Scenarios run in memory",
-      "source": "src/platform.ts:458",
+      "source": "src/platform.ts:463",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7471,7 +7531,7 @@
       "id": "platform.InPlaceSources",
       "kind": "implementation",
       "title": "Amendments in place",
-      "source": "src/platform.ts:629",
+      "source": "src/platform.ts:634",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7498,15 +7558,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 6 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: Array.isArray(v) (src/code/platform/in-place-sources.ts:11, never the way at line 11), values.isText(v) (src/code/platform/in-place-sources.ts:12, never the way at line 12), l.startsWith(importKeyword) && l.includes(spec) (src/code/platform/in-place-sources.ts:21, never the way at line 21), imported (src/code/platform/in-place-sources.ts:23, never the way at line 23), a.until === undefined (src/code/platform/in-place-sources.ts:28, never the way at line 28), texts.concat(head).trimEnd() === texts.empty (src/code/platform/in-place-sources.ts:31, never the way at line 31)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.LinesOnExit",
       "kind": "decision",
       "title": "Lines shown on an exit in test",
-      "source": "src/platform.ts:317",
+      "source": "src/platform.ts:322",
       "fields": {
         "owner": "trame",
         "value": 3
@@ -7517,7 +7575,7 @@
       "id": "platform.LocalPaths",
       "kind": "implementation",
       "title": "Packages by their local path",
-      "source": "src/platform.ts:645",
+      "source": "src/platform.ts:650",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7535,15 +7593,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: at (src/code/platform/local-paths.ts:14, never the way at line 14), at === undefined || version === undefined (src/code/platform/local-paths.ts:25, never the way at line 25), !here.endsWith(version) (src/code/platform/local-paths.ts:27, never the way at line 27)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.LocalRegistry",
       "kind": "implementation",
       "title": "Packages from the local registry",
-      "source": "src/platform.ts:671",
+      "source": "src/platform.ts:676",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7562,15 +7618,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: version === undefined || versionOf(name, version) !== at (src/code/platform/local-registry.ts:35, never the way at line 35), reading.existsSync(dir) (src/code/platform/local-registry.ts:40, never the way at line 40)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.LocalRegistryPlace",
       "kind": "decision",
       "title": "Where the local registry is",
-      "source": "src/platform.ts:657",
+      "source": "src/platform.ts:662",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7587,7 +7641,7 @@
       "id": "platform.MeasuredByV8",
       "kind": "binding",
       "title": "What the scenarios run is measured by V8",
-      "source": "src/platform.ts:818",
+      "source": "src/platform.ts:823",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -7598,7 +7652,7 @@
       "id": "platform.MeasuredByV8OnTheMachine",
       "kind": "adr",
       "title": "What the scenarios run is measured by V8",
-      "source": "src/platform.ts:824",
+      "source": "src/platform.ts:829",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7615,7 +7669,7 @@
       "id": "platform.MemoryFiles",
       "kind": "implementation",
       "title": "Files in memory, over the disk",
-      "source": "src/platform.ts:304",
+      "source": "src/platform.ts:309",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7637,15 +7691,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 10 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !gone(join(dir, f)) (src/code/platform/memory-files.ts:42, never the way not written), sequences.head(relative(dir, f).split(sep)) (src/code/platform/memory-files.ts:67, never the way at line 67), !onDisk(path) (src/code/platform/memory-files.ts:79, never the way at line 79), under(path, w.path) (src/code/platform/memory-files.ts:84, never run), text === empty (src/code/platform/memory-files.ts:89, never the way at line 89), onDisk(at(p)) (src/code/platform/memory-files.ts:102, never the way at line 102), !exists(path) (src/code/platform/memory-files.ts:106, never the way at line 106), !isDirectory(x) && !isDirectory(y) (src/code/platform/memory-files.ts:159, never the way at line 159), read(x) === read(y) (src/code/platform/memory-files.ts:159, never run), exists(path) (src/code/platform/memory-files.ts:161, never the way at line 161)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.MemoryTemporary",
       "kind": "decision",
       "title": "Temporary directories in memory",
-      "source": "src/platform.ts:296",
+      "source": "src/platform.ts:301",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7658,7 +7710,7 @@
       "id": "platform.MemoryTerminal",
       "kind": "function",
       "title": "Terminal in memory",
-      "source": "src/platform.ts:331",
+      "source": "src/platform.ts:336",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7678,7 +7730,7 @@
       "id": "platform.NodeCommandLine",
       "kind": "implementation",
       "title": "Command line",
-      "source": "src/platform.ts:247",
+      "source": "src/platform.ts:248",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7694,9 +7746,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: r.trigger.type === TriggerType.command (src/code/platform/command-line.ts:14, never the way not written), response.status === undefined (src/code/platform/command-line.ts:32, never the way at line 32)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.NodeHashing",
@@ -7717,8 +7767,8 @@
       "id": "platform.NodeMachine",
       "kind": "binding",
       "title": "On a machine, Node.js reads, writes and runs",
-      "source": "src/platform.ts:425",
-      "status": "held",
+      "source": "src/platform.ts:430",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.",
@@ -7747,7 +7797,7 @@
     {
       "id": "platform.NodePlatform",
       "kind": "binding",
-      "source": "src/platform.ts:406",
+      "source": "src/platform.ts:411",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7764,8 +7814,8 @@
       "id": "platform.NodeProcess",
       "kind": "implementation",
       "title": "Node process",
-      "source": "src/platform.ts:198",
-      "status": "held",
+      "source": "src/platform.ts:199",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7787,8 +7837,8 @@
       "id": "platform.NodePrograms",
       "kind": "implementation",
       "title": "Node programs",
-      "source": "src/platform.ts:208",
-      "status": "held",
+      "source": "src/platform.ts:209",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7807,8 +7857,8 @@
       "id": "platform.NodeTerminal",
       "kind": "implementation",
       "title": "Node terminal",
-      "source": "src/platform.ts:227",
-      "status": "held",
+      "source": "src/platform.ts:228",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7829,7 +7879,7 @@
       "id": "platform.NoInstallsInTest",
       "kind": "implementation",
       "title": "No installer in test",
-      "source": "src/platform.ts:281",
+      "source": "src/platform.ts:282",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7838,7 +7888,8 @@
           "writing": "architecture.FileWriting",
           "paths": "architecture.Paths",
           "layout": "conventions.Layout",
-          "lock": "packages.NpmLockfile"
+          "lock": "packages.NpmLockfile",
+          "specifiers": "std/system.NodeModuleSpecifiers"
         },
         "body": "(function)"
       },
@@ -7848,7 +7899,7 @@
       "id": "platform.NoReportsInTest",
       "kind": "function",
       "title": "No registry in test",
-      "source": "src/platform.ts:271",
+      "source": "src/platform.ts:272",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7860,12 +7911,13 @@
       "id": "platform.NpmInstall",
       "kind": "implementation",
       "title": "npm installs",
-      "source": "src/platform.ts:160",
-      "status": "held",
+      "source": "src/platform.ts:161",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
           "npm": "std/system.NpmCli",
+          "clean": "packages.NpmCleanInstall",
           "node": "std/system.NodeCli",
           "events": "std/system.NodeEvents",
           "exitStatus": "std/system.ExitStatus"
@@ -7881,7 +7933,7 @@
       "id": "platform.NpmOnThisMachine",
       "kind": "binding",
       "title": "npm on this machine",
-      "source": "src/platform.ts:736",
+      "source": "src/platform.ts:741",
       "status": "unknown",
       "fields": {
         "owner": "trame"
@@ -7892,8 +7944,8 @@
       "id": "platform.NpmReports",
       "kind": "implementation",
       "title": "npm's reports",
-      "source": "src/platform.ts:170",
-      "status": "held",
+      "source": "src/platform.ts:171",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7913,7 +7965,7 @@
       "id": "platform.OriginsChosen",
       "kind": "adr",
       "title": "The sources of the origins are chosen",
-      "source": "src/platform.ts:758",
+      "source": "src/platform.ts:763",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7930,7 +7982,7 @@
       "id": "platform.OriginsOfTheScenarios",
       "kind": "binding",
       "title": "The origins of the scenarios",
-      "source": "src/platform.ts:725",
+      "source": "src/platform.ts:730",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -7941,7 +7993,7 @@
       "id": "platform.PackagesByOrigin",
       "kind": "implementation",
       "title": "Packages by their origin",
-      "source": "src/platform.ts:683",
+      "source": "src/platform.ts:688",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7954,15 +8006,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: wanted.at !== undefined (src/code/platform/packages-by-origin.ts:18, never the way at line 18), found === undefined (src/code/platform/packages-by-origin.ts:26, never the way at line 26)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.PackagesByTheirOrigin",
       "kind": "binding",
       "title": "Each package comes from where its reference says",
-      "source": "src/platform.ts:695",
+      "source": "src/platform.ts:700",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7979,7 +8029,7 @@
       "id": "platform.ProjectsFromNpm",
       "kind": "adr",
       "title": "A project reaches Trame from npm",
-      "source": "src/platform.ts:774",
+      "source": "src/platform.ts:779",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -7996,7 +8046,7 @@
       "id": "platform.ReadingsKeptOnDisk",
       "kind": "binding",
       "title": "Readings are kept on disk, by the code that reads",
-      "source": "src/platform.ts:508",
+      "source": "src/platform.ts:513",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8012,7 +8062,7 @@
       "id": "platform.ReadingsOnDisk",
       "kind": "implementation",
       "title": "Readings kept on disk",
-      "source": "src/platform.ts:400",
+      "source": "src/platform.ts:405",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8028,9 +8078,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: known.has(key) (src/code/platform/runs-on-disk.ts:65, never the way at line 65), file === undefined || dir === undefined (src/code/platform/runs-on-disk.ts:75, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.RealTypeScript",
@@ -8051,7 +8099,7 @@
       "id": "platform.ResultsInTheProcess",
       "kind": "implementation",
       "title": "Results kept in the process",
-      "source": "src/platform.ts:358",
+      "source": "src/platform.ts:363",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8066,7 +8114,7 @@
       "id": "platform.RunsByWhatTheyRead",
       "kind": "binding",
       "title": "A run is kept while what it reads is as it was",
-      "source": "src/platform.ts:478",
+      "source": "src/platform.ts:483",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8082,7 +8130,7 @@
       "id": "platform.RunsInTheProcess",
       "kind": "implementation",
       "title": "Runs kept in the process",
-      "source": "src/platform.ts:369",
+      "source": "src/platform.ts:374",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8097,7 +8145,7 @@
       "id": "platform.RunsKeptInTheProcess",
       "kind": "binding",
       "title": "In the scenarios, runs are kept in the process",
-      "source": "src/platform.ts:522",
+      "source": "src/platform.ts:527",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8113,8 +8161,8 @@
       "id": "platform.RunsKeptOnDisk",
       "kind": "binding",
       "title": "On a machine, runs are kept on disk",
-      "source": "src/platform.ts:492",
-      "status": "held",
+      "source": "src/platform.ts:497",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.",
@@ -8129,8 +8177,8 @@
       "id": "platform.RunsOnDisk",
       "kind": "implementation",
       "title": "Runs kept on disk",
-      "source": "src/platform.ts:379",
-      "status": "held",
+      "source": "src/platform.ts:384",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -8151,7 +8199,7 @@
       "id": "platform.StoppedClock",
       "kind": "function",
       "title": "Stopped clock",
-      "source": "src/platform.ts:340",
+      "source": "src/platform.ts:345",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8171,8 +8219,8 @@
       "id": "platform.SystemClock",
       "kind": "implementation",
       "title": "System clock",
-      "source": "src/platform.ts:236",
-      "status": "held",
+      "source": "src/platform.ts:237",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -8202,7 +8250,7 @@
       "id": "platform.TestTime",
       "kind": "decision",
       "title": "Time of the scenarios",
-      "source": "src/platform.ts:324",
+      "source": "src/platform.ts:329",
       "fields": {
         "owner": "trame",
         "value": "08:00:00.000Z"
@@ -8213,7 +8261,7 @@
       "id": "platform.TrameNamesOnNpm",
       "kind": "binding",
       "title": "Trame's names on npm",
-      "source": "src/platform.ts:747",
+      "source": "src/platform.ts:752",
       "status": "unknown",
       "fields": {
         "owner": "trame"
@@ -8242,7 +8290,7 @@
       "id": "platform.TreeSitterReads",
       "kind": "binding",
       "title": "tree-sitter reads the bodies",
-      "source": "src/platform.ts:552",
+      "source": "src/platform.ts:557",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8274,15 +8322,13 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 6 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: name.startsWith(before) (src/code/platform/tsx-loader.ts:20, never the way not written), file === dir (src/code/platform/tsx-loader.ts:32, never the way not written), under(file, engine) (src/code/platform/tsx-loader.ts:36, never the way not written), sources === undefined (src/code/platform/tsx-loader.ts:42, never the way at line 42), sources === undefined || dir === undefined || !within.some((d) => under(dir, d)) || engineOwn(dir) (src/code/platform/tsx-loader.ts:43, never the way at line 43), parentURL === undefined (src/code/platform/tsx-loader.ts:51, never the way at line 51)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.TsxRuns",
       "kind": "binding",
       "title": "tsx runs TypeScript",
-      "source": "src/platform.ts:569",
+      "source": "src/platform.ts:574",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8299,7 +8345,7 @@
       "id": "platform.TypesCheckedOutsideTheEngine",
       "kind": "binding",
       "title": "Types checked by TypeScript 7",
-      "source": "src/platform.ts:600",
+      "source": "src/platform.ts:605",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -8321,7 +8367,7 @@
       "id": "platform.V8Coverage",
       "kind": "implementation",
       "title": "V8's coverage",
-      "source": "src/platform.ts:807",
+      "source": "src/platform.ts:812",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8337,9 +8383,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 5 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !sourceMap (src/code/platform/v8-coverage.ts:116, never the way at line 116), found (src/code/platform/v8-coverage.ts:130, never the way not written), found && start !== undefined (src/code/platform/v8-coverage.ts:131, never the way at line 131), offset === undefined (src/code/platform/v8-coverage.ts:151, never the way at line 151), m.counts[i] (src/code/platform/v8-coverage.ts:154, never the way at line 154)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.WebTreeSitter",
@@ -8357,9 +8401,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !language (src/code/platform/web-tree-sitter.ts:19, never the way at line 19), child (src/code/platform/web-tree-sitter.ts:36, never the way not written), !tree (src/code/platform/web-tree-sitter.ts:50, never the way at line 51)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "principles.ActorsDeclared",
@@ -8888,7 +8930,7 @@
       "kind": "adr",
       "title": "A run is kept while what it reads is as it was",
       "source": "src/principles.ts:571",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).",
@@ -8942,7 +8984,7 @@
       "kind": "adr",
       "title": "A version ships through the graph",
       "source": "src/principles.ts:492",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -13277,9 +13319,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: code (src/code/sdlc/advance-a-generation.ts:28, never the way at line 28)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.AdvancedInOneCommand",
@@ -13355,9 +13395,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 5 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: refused !== undefined (src/code/sdlc/apply-the-repository-settings.ts:10, never the way at line 10), state === undefined (src/code/sdlc/apply-the-repository-settings.ts:12, never the way at line 12), counts.isEmpty(differences) (src/code/sdlc/apply-the-repository-settings.ts:14, never the way at line 16), JSON.stringify(d.decided) (src/code/sdlc/apply-the-repository-settings.ts:18, never run), JSON.stringify(d.found) (src/code/sdlc/apply-the-repository-settings.ts:18, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.ArchitectureApplied",
@@ -13421,28 +13459,32 @@
       "kind": "check",
       "title": "The candidate plays the laws",
       "source": "src/sdlc.ts:97",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       },
       "result": {
-        "code": "aa5aa24f"
+        "code": "2913986e"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+      ]
     },
     {
       "id": "sdlc.CandidateRunsOnTheMachine",
       "kind": "check",
       "title": "The candidate runs on the machine",
       "source": "src/sdlc.ts:166",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       },
       "result": {
-        "code": "dfe81356"
+        "code": "5f5bf035"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+      ]
     },
     {
       "id": "sdlc.CommandsOfStd",
@@ -13502,16 +13544,18 @@
       "kind": "artifact",
       "title": "The candidate engine",
       "source": "src/sdlc.ts:91",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "out/local/trame-cli.ts"
       },
       "result": {
         "path": "out/local/trame-cli.ts",
-        "code": "02367b29"
+        "code": "8ac255eb"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.EnginePackagesSafe",
@@ -13810,6 +13854,11 @@
             "obligation": "sdlc.EngineVerified"
           },
           {
+            "node": "command-scenarios.PackagesInstalledWhereTheyLie",
+            "via": "commands.Install",
+            "obligation": "sdlc.EngineVerified"
+          },
+          {
             "node": "command-scenarios.MeasuredOnDemand",
             "via": "commands.Measure",
             "obligation": "sdlc.EngineVerified"
@@ -13995,7 +14044,28 @@
             "obligation": "sdlc.EngineVerified"
           }
         ],
-        "gaps": [],
+        "gaps": [
+          {
+            "node": "commands.InstalledByTheEngine",
+            "obligation": "sdlc.StatementsPublished",
+            "weight": "error"
+          },
+          {
+            "node": "conventions.InstallCommand",
+            "obligation": "sdlc.StatementsPublished",
+            "weight": "error"
+          },
+          {
+            "node": "conventions.InstallKept",
+            "obligation": "sdlc.StatementsPublished",
+            "weight": "error"
+          },
+          {
+            "node": "packages.NpmCleanInstall",
+            "obligation": "sdlc.StatementsPublished",
+            "weight": "error"
+          }
+        ],
         "preceded": [],
         "reached": [
           "sdlc.TheEngine",
@@ -14074,6 +14144,7 @@
           "command-scenarios.MeasuredOnDemand",
           "command-scenarios.MeasureSamples",
           "command-scenarios.PackagesAudited",
+          "command-scenarios.PackagesInstalledWhereTheyLie",
           "command-scenarios.PackagesUpgraded",
           "command-scenarios.PageAsTheProjectAssemblesIt",
           "command-scenarios.PageDelivered",
@@ -14113,6 +14184,8 @@
           "commands.Examples",
           "commands.Help",
           "commands.Init",
+          "commands.Install",
+          "commands.InstalledByTheEngine",
           "commands.Measure",
           "commands.MeasureAsEvidence",
           "commands.Preparation",
@@ -14135,6 +14208,8 @@
           "conventions.DefaultRank",
           "conventions.DocComment",
           "conventions.FrozenApi",
+          "conventions.InstallCommand",
+          "conventions.InstallKept",
           "conventions.KeptCommands",
           "conventions.LanguageNames",
           "conventions.Layout",
@@ -14183,6 +14258,7 @@
           "engine.LawsAreRequirements",
           "engine.Lock",
           "engine.MachineOutputs",
+          "engine.PackagesWhereTheyLie",
           "engine.PageHistory",
           "engine.PayloadBuilder",
           "engine.Positions",
@@ -14257,6 +14333,7 @@
           "packages.Judgment",
           "packages.Machine",
           "packages.NodeTypes",
+          "packages.NpmCleanInstall",
           "packages.NpmLibrary",
           "packages.NpmLockfile",
           "packages.PackageAudit",
@@ -14576,7 +14653,8 @@
         "warning: To ship: The engine is unknown",
         "warning: To ship: The keys our people declare are those GitHub publishes is unknown",
         "warning: To ship: The machine has what Trame needs is unknown",
-        "warning: To ship: trame plan runs in the engine is unknown"
+        "warning: To ship: trame plan runs in the engine is unknown",
+        "warning: To ship: The candidate runs on the machine is unknown"
       ]
     },
     {
@@ -14822,7 +14900,7 @@
       "kind": "shipment",
       "title": "The next generation",
       "source": "src/sdlc.ts:433",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -15037,6 +15115,11 @@
           {
             "node": "principles.DeliveredByTheGraph",
             "via": "delivery.DeliveredStyle",
+            "obligation": "sdlc.ArchitectureApplied"
+          },
+          {
+            "node": "commands.InstalledByTheEngine",
+            "via": "engine.PackagesWhereTheyLie",
             "obligation": "sdlc.ArchitectureApplied"
           },
           {
@@ -15350,6 +15433,11 @@
             "obligation": "sdlc.EngineVerified"
           },
           {
+            "node": "command-scenarios.PackagesInstalledWhereTheyLie",
+            "via": "engine.PackagesWhereTheyLie",
+            "obligation": "sdlc.EngineVerified"
+          },
+          {
             "node": "command-scenarios.DeclarationsPublished",
             "via": "commands.Publish",
             "obligation": "sdlc.EngineVerified"
@@ -15649,6 +15737,7 @@
           "doctor.ServerAnswers",
           "doctor.TimerAnswers",
           "doctor.RegistryAnswers",
+          "packages.NpmCleanInstall",
           "platform.NpmInstall",
           "doctor.InstallerAnswers",
           "doctor.EngineNeeds",
@@ -15660,6 +15749,8 @@
           "conventions.WhatAProjectTakes",
           "commands.Taking",
           "commands.Init",
+          "engine.PackagesWhereTheyLie",
+          "commands.Install",
           "commands.Measure",
           "commands.Publish",
           "commands.RecordEvidence",
@@ -15692,7 +15783,11 @@
           "sdlc.ReadTheRepositorySettings"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The candidate engine is unknown",
+        "warning: To ship: The candidate plays the laws is unknown",
+        "warning: To ship: The candidate runs on the machine is unknown"
+      ]
     },
     {
       "id": "sdlc.NpmSettings",
@@ -15851,6 +15946,7 @@
           "command-scenarios.MeasuredOnDemand",
           "command-scenarios.MeasureSamples",
           "command-scenarios.PackagesAudited",
+          "command-scenarios.PackagesInstalledWhereTheyLie",
           "command-scenarios.PackagesUpgraded",
           "command-scenarios.PageAsTheProjectAssemblesIt",
           "command-scenarios.PageDelivered",
@@ -15890,6 +15986,8 @@
           "commands.Examples",
           "commands.Help",
           "commands.Init",
+          "commands.Install",
+          "commands.InstalledByTheEngine",
           "commands.Measure",
           "commands.MeasureAsEvidence",
           "commands.Preparation",
@@ -15912,6 +16010,8 @@
           "conventions.DefaultRank",
           "conventions.DocComment",
           "conventions.FrozenApi",
+          "conventions.InstallCommand",
+          "conventions.InstallKept",
           "conventions.KeptCommands",
           "conventions.LanguageNames",
           "conventions.Layout",
@@ -15960,6 +16060,7 @@
           "engine.LawsAreRequirements",
           "engine.Lock",
           "engine.MachineOutputs",
+          "engine.PackagesWhereTheyLie",
           "engine.PageHistory",
           "engine.PayloadBuilder",
           "engine.Positions",
@@ -16034,6 +16135,7 @@
           "packages.Judgment",
           "packages.Machine",
           "packages.NodeTypes",
+          "packages.NpmCleanInstall",
           "packages.NpmLibrary",
           "packages.NpmLockfile",
           "packages.PackageAudit",
@@ -16653,9 +16755,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: projects.find((p) => p.name === a.project)?.dir (src/sdlc.ts:747, never the way at line 747)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -16780,9 +16880,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: state === undefined (src/code/sdlc/read-the-repository-settings.ts:10, never the way at line 10), JSON.stringify(d.decided) (src/code/sdlc/read-the-repository-settings.ts:16, never the way at line 16)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RepositoryProjects",
@@ -17278,7 +17376,8 @@
         ]
       },
       "diagnostics": [
-        "warning: To ship: The repository is read from GitHub is unknown"
+        "warning: To ship: The repository is read from GitHub is unknown",
+        "warning: To ship: The candidate runs on the machine is unknown"
       ]
     },
     {
@@ -17699,7 +17798,7 @@
       },
       "result": {
         "path": "src",
-        "code": "bcefef76"
+        "code": "2e02cbc7"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -17806,9 +17905,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: measure.error !== undefined (src/code/commands/measure-records.ts:36, never the way at line 36), unwrittenLeft (src/code/commands/measure-records.ts:44, never the way at line 44), reading.existsSync(file) (src/code/commands/measure-records.ts:48, never the way at line 48)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "shipping.MeasureRecords",
@@ -17924,9 +18021,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: a.node === b.node && a.source === b.source && a.at === b.at && a.subject === b.subject && a.language === b.language && a.fingerprint === b.fingerprint (src/code/commands/sdlc-evidence.ts:35, never the way at line 36), !reading.existsSync(path) (src/code/commands/sdlc-evidence.ts:54, never the way at line 54), built.some((b) => b === undefined) (src/code/commands/sdlc-evidence.ts:67, never the way at line 67)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "shipping.SealedInTheScenarios",
@@ -17950,6 +18045,7 @@
         "deps": {
           "line": "conventions.TrameCommands",
           "project": "engine.Project",
+          "lying": "engine.PackagesWhereTheyLie",
           "layout": "conventions.Layout",
           "reading": "architecture.FileReading",
           "paths": "architecture.Paths",
@@ -17967,9 +18063,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 8 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: reading.existsSync(file) (src/code/commands/run-plan.ts:43, never the way at line 43), reading.existsSync(dir) (src/code/commands/run-plan.ts:50, never the way at line 50), dirs.engine === undefined (src/code/commands/run-plan.ts:52, never the way at line 52), s.runs?.kind === KindName.component (src/code/commands/run-plan.ts:63, never the way at line 63), lib !== undefined && locked(lib.home) (src/code/commands/run-plan.ts:80, never the way at line 80), values.isText(run) (src/code/commands/run-plan.ts:84, never the way at line 84), generationLock !== undefined && generationLock !== repositoryLock (src/code/commands/run-plan.ts:101, never the way at line 101), written.decl (src/code/commands/run-plan.ts:116, never the way at line 116)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "shipping.ShipOnlyWhatHolds",
@@ -18248,9 +18342,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: i.computed (src/code/syntax/checks.ts:47, never the way at line 47)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "syntax.Captures",
@@ -18595,9 +18687,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 18 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !r (src/code/syntax/reader.ts:130, never the way not written), p.matchesOf.get(idOf(c)) (src/code/syntax/reader.ts:134, never the way at line 134), p.byMatch.get(m) (src/code/syntax/reader.ts:134, never the way at line 134), sequence (src/code/syntax/reader.ts:157, never the way at line 158), numeric.most !== undefined (src/code/syntax/reader.ts:179, never the way at line 180), labels[without(best.name, names.rolePrefix)] (src/code/syntax/reader.ts:244, never the way at line 244), !isNamed(rangeOf(c)) (src/code/syntax/reader.ts:269, never the way not written), r.start <= e.offset (src/code/syntax/reader.ts:297, never the way not written), !declaration (src/code/syntax/reader.ts:305, never run), found (src/code/syntax/reader.ts:307, never run), known?.text === text (src/code/syntax/reader.ts:317, never the way at line 317), up === dir (src/code/syntax/reader.ts:328, never the way at line 328), !reading.existsSync(source.file) (src/code/syntax/reader.ts:339, never the way at line 339), project === undefined (src/code/syntax/reader.ts:343, never the way at line 343), source.inline (src/code/syntax/reader.ts:351, never the way at line 351), r (src/code/syntax/reader.ts:352, never the way at line 352), inline (src/code/syntax/reader.ts:361, never the way at line 361), r (src/code/syntax/reader.ts:362, never the way at line 362)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "terraform.HclAttribute",
@@ -18769,9 +18859,7 @@
           "held": true
         }
       ],
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: rest.codePointAt(ecma.firstIndex) (src/terraform.ts:279, never the way at line 279), code < control (src/terraform.ts:281, never the way at line 281)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "terraform.HclSyntax",
@@ -19416,9 +19504,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 12 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: next() !== mark (src/code/terraform/checks.ts:54, never the way at line 54), w === hcl.openParenthesis || w === hcl.openBrace || w === hcl.openBracket (src/code/terraform/checks.ts:62, never the way at line 62), w === hcl.closeParenthesis || w === hcl.closeBrace || w === hcl.closeBracket (src/code/terraform/checks.ts:63, never the way at line 63), words[at] === hcl.comma (src/code/terraform/checks.ts:80, never the way not written), at === words.length (src/code/terraform/checks.ts:116, never the way at line 116), name === types.any (src/code/terraform/checks.ts:125, never the way at line 125), values.isObject(v) && !Array.isArray(v) (src/code/terraform/checks.ts:129, never the way not written), element !== undefined (src/code/terraform/checks.ts:130, never the way at line 130), Array.isArray(v) (src/code/terraform/checks.ts:130, never run), Array.isArray(v) && v.length === elements.length (src/code/terraform/checks.ts:131, never the way not written), attributes === undefined || !values.isObject(v) || Array.isArray(v) (src/code/terraform/checks.ts:132, never the way at line 132), p.type === undefined || !(p.name in passed) (src/code/terraform/checks.ts:145, never the way at line 145)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "terraform.TerraformEffects",
@@ -19570,9 +19656,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: path.startsWith(specifiers.current) || path.startsWith(specifiers.parent) (src/code/terraform/writer.ts:40, never the way at line 40), meta(p.node).id (src/code/terraform/writer.ts:56, never the way at line 56), sequences.isFirst(i) (src/code/terraform/writer.ts:68, never the way at line 68)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "typescript.ProgramNames",
@@ -19647,9 +19731,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 9 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !file || !id (src/code/typescript/writer.ts:111, never the way at line 111), unavailable.has(s.name) (src/code/typescript/writer.ts:119, never the way at line 119), meta(s.node).module (src/code/typescript/writer.ts:119, never run), idents.get(name) (src/code/typescript/writer.ts:120, never the way at line 120), step.constants (src/code/typescript/writer.ts:141, never the way at line 141), a.dated (src/code/typescript/writer.ts:167, never the way at line 167), a.frozenData (src/code/typescript/writer.ts:187, never the way at line 187), a.entryFields.get(e) (src/code/typescript/writer.ts:196, never the way at line 196), frozenData.length (src/code/typescript/writer.ts:227, never the way at line 227)"
-      ]
+      "diagnostics": []
     }
   ],
   "edges": [
@@ -21461,6 +21543,91 @@
     {
       "from": "command-scenarios.PackagesAudited",
       "to": "packages.PackageAudit",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "commands.Install",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "engine.PackagesWhereTheyLie",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "platform.NoInstallsInTest",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "commands.Install",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "engine.PackagesWhereTheyLie",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "architecture.FileTrees",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "architecture.FileReading",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "std/system.NodeModuleSpecifiers",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "architecture.Process",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "architecture.TerminalLog",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "conventions.InstallCommand",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "messages.CommandMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "messages.ScenarioMessages",
       "kind": "deps"
     },
     {
@@ -23959,6 +24126,86 @@
       "kind": "deps"
     },
     {
+      "from": "commands.Install",
+      "to": "product.SingleSource",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.Install",
+      "to": "architecture.TrameCli",
+      "kind": "in"
+    },
+    {
+      "from": "commands.Install",
+      "to": "std/access.Anyone",
+      "kind": "for"
+    },
+    {
+      "from": "commands.Install",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Install",
+      "to": "commands.Preparation",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Install",
+      "to": "engine.PackagesWhereTheyLie",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Install",
+      "to": "architecture.PackageInstalls",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Install",
+      "to": "architecture.FileReading",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Install",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Install",
+      "to": "std/system.NodeModuleSpecifiers",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Install",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Install",
+      "to": "architecture.Terminal",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Install",
+      "to": "messages.CommandMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.InstalledByTheEngine",
+      "to": "product.SingleSource",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.InstalledByTheEngine",
+      "to": "engine.PackagesWhereTheyLie",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "commands.InstalledByTheEngine",
+      "to": "commands.Install",
+      "kind": "appliedBy"
+    },
+    {
       "from": "commands.Measure",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -25504,6 +25751,11 @@
       "kind": "deps"
     },
     {
+      "from": "conventions.InstallKept",
+      "to": "conventions.KeptCommands",
+      "kind": "amends"
+    },
+    {
       "from": "delivery.DeliveredStyle",
       "to": "std/html.Css",
       "kind": "standard"
@@ -26954,6 +27206,31 @@
       "kind": "deps"
     },
     {
+      "from": "engine.PackagesWhereTheyLie",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "engine.PackagesWhereTheyLie",
+      "to": "engine.Project",
+      "kind": "deps"
+    },
+    {
+      "from": "engine.PackagesWhereTheyLie",
+      "to": "architecture.FileReading",
+      "kind": "deps"
+    },
+    {
+      "from": "engine.PackagesWhereTheyLie",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "engine.PackagesWhereTheyLie",
+      "to": "conventions.Layout",
+      "kind": "deps"
+    },
+    {
       "from": "engine.PayloadBuilder",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -28019,6 +28296,11 @@
       "kind": "serves"
     },
     {
+      "from": "packages.NpmCleanInstall",
+      "to": "product.SingleSource",
+      "kind": "serves"
+    },
+    {
       "from": "packages.NpmLibrary",
       "to": "product.SingleSource",
       "kind": "serves"
@@ -29014,6 +29296,11 @@
       "kind": "deps"
     },
     {
+      "from": "platform.NoInstallsInTest",
+      "to": "std/system.NodeModuleSpecifiers",
+      "kind": "deps"
+    },
+    {
       "from": "platform.NoReportsInTest",
       "to": "architecture.PackageReports",
       "kind": "implements"
@@ -29026,6 +29313,11 @@
     {
       "from": "platform.NpmInstall",
       "to": "std/system.NpmCli",
+      "kind": "deps"
+    },
+    {
+      "from": "platform.NpmInstall",
+      "to": "packages.NpmCleanInstall",
       "kind": "deps"
     },
     {
@@ -35825,6 +36117,11 @@
     },
     {
       "from": "shipping.ShipmentRunPlan",
+      "to": "engine.PackagesWhereTheyLie",
+      "kind": "deps"
+    },
+    {
+      "from": "shipping.ShipmentRunPlan",
       "to": "conventions.Layout",
       "kind": "deps"
     },
@@ -36699,5 +36996,11 @@
       "reason": "\"C4: libs/signatures is a project of the repository, whose graph the site exports\" replaces \"C7: libs/access is a project of the repository, whose graph the site exports\""
     }
   ],
-  "diagnostics": []
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "where": "evidence",
+      "what": "107 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
+    }
+  ]
 }

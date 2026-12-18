@@ -16,10 +16,13 @@ import type { TrameCommands } from "../../conventions"
 import type { NodeEncodings, Posix } from "#std/system"
 import type { Sequences, ValueTypes } from "#std/algebra"
 import type { Api as ProjectApi } from "../engine/project"
+import type { PackagesLying } from "../engine/packages-where-they-lie"
 
 export interface Deps {
   line: ProvidedBy<typeof TrameCommands>
   project: ProjectApi
+  /** Where the packages the project reads lie: the repository and the directories installed from their lockfile (since g174). */
+  lying: (root: string) => PackagesLying
   layout: Layout
   reading: FileReading
   paths: Paths
@@ -34,7 +37,7 @@ export interface Deps {
   standard: ProvidedBy<typeof StandardOptions>
 }
 
-const body = ({ line, project, layout, reading, paths, encodings, values, sequences, posix, formats, media, long, standard }: Deps) => {
+const body = ({ line, project, lying, layout, reading, paths, encodings, values, sequences, posix, formats, media, long, standard }: Deps) => {
   /** The review asked in Markdown, when a format writes it (since g135: its word is the format's, its option std's). */
   const markdown = formats.find((f) => f.media === media.markdown)
   const inMarkdown = markdown === undefined ? [] : [long.prefix + standard.format.name, markdown.word]
@@ -48,9 +51,8 @@ const body = ({ line, project, layout, reading, paths, encodings, values, sequen
     // Each directory by its real path (since g98): a project reaches its generation and its libraries through links
     // (.trame/trame, .trame/std), and the place of a link says nothing of where its target is in the repository.
     const real = (dir: string) => (reading.existsSync(dir) ? reading.realpathSync(dir) : dir)
-    // The generation lives under the repository's generations: the repository is two directories above it.
-    const generation = dirs.engine === undefined ? root : real(dirs.engine)
-    const repository = dirname(dirname(generation))
+    // The generation, the repository two directories above it, and the directories installed: one rule (since g174).
+    const { generation, repository, installs } = lying(root)
     const from = (to: string, base = repository) => relative(base, to) || posix.currentDirectory
     const libraries = dirs.libraries.map((l) => ({ ...l, home: real(l.home) }))
     const locked = (dir: string) => reading.existsSync(join(dir, layout.lockfile))
@@ -101,7 +103,7 @@ const body = ({ line, project, layout, reading, paths, encodings, values, sequen
       ...(generationLock !== undefined && generationLock !== repositoryLock ? { restore: [launcher, line.restore] } : {}),
       file: from(file),
       toRoot: from(repository, dirname(file)),
-      installs: unique([repository, ...libraries.map((l) => l.home), root]).filter(locked).map((d) => from(d)),
+      installs: installs.map((d) => from(d)),
       prepares,
       delivers,
       evidence: from(join(root, layout.evidence)),

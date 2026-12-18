@@ -14,7 +14,7 @@ import { PageLoading } from "#std/platform"
 import { PackageSources, PackageOrigins, OriginSources } from "#std/tooling"
 import { NpmRegistry, NpmOnTheMachine, NamesOfTrame } from "#npm/registry"
 import { Http } from "#std/web"
-import { TsxPackage, TypeScriptPackage, TypeScriptSevenPackage, NodeTypes, WebTreeSitterPackage, TypeScriptGrammar, HtmlGrammar, CssGrammar, BashGrammar, YamlGrammar, EsbuildPackage, NpmLockfile } from "./packages"
+import { TsxPackage, TypeScriptPackage, TypeScriptSevenPackage, NodeTypes, WebTreeSitterPackage, TypeScriptGrammar, HtmlGrammar, CssGrammar, BashGrammar, YamlGrammar, EsbuildPackage, NpmLockfile, NpmCleanInstall } from "./packages"
 import { ExitStatus, NodeArguments, NodeCli, NodeEvents, Posix, NpmCli, NodeModuleSpecifiers, NodeEncodings, NpmManifest } from "#std/system"
 import { Iso8601 } from "#std/measures"
 import { UnifiedDiff, TextFile } from "#std/text"
@@ -155,11 +155,12 @@ export const NodeHashing = implementation({
 /**
  * npm installs
  * The packages a project's manifest names, installed by npm's command line in the project's directory, which writes
- * what it installed into the lockfile; without the registry's audit, which trame audit asks.
+ * what it installed into the lockfile; without the registry's audit, which trame audit asks. Those a lockfile names,
+ * installed as it names them by npm's clean install, which writes nothing (since g174).
  */
 export const NpmInstall = implementation({
   owner: "trame", implements: [PackageInstalls],
-  deps: { npm: NpmCli, node: NodeCli, events: NodeEvents, exitStatus: ExitStatus },
+  deps: { npm: NpmCli, clean: NpmCleanInstall, node: NodeCli, events: NodeEvents, exitStatus: ExitStatus },
   body: code.file("./code/platform/npm-install.ts"),
 })
 
@@ -276,14 +277,18 @@ export const NoReportsInTest = fn({
 /**
  * No installer in test
  * The scenarios install nothing: an installation asked succeeds and writes, in memory, a lockfile that names nothing
- * installed.
+ * installed; packages restored from a lockfile are a directory of packages made in memory (since g174).
  */
 export const NoInstallsInTest = implementation({
   owner: "trame", implements: [PackageInstalls],
-  deps: { exitStatus: ExitStatus, writing: FileWriting, paths: Paths, layout: Layout, lock: NpmLockfile },
-  body: ({ exitStatus, writing, paths, layout, lock }) => ({
+  deps: { exitStatus: ExitStatus, writing: FileWriting, paths: Paths, layout: Layout, lock: NpmLockfile, specifiers: NodeModuleSpecifiers },
+  body: ({ exitStatus, writing, paths, layout, lock, specifiers }) => ({
     install: async (root: string) => {
       writing.writeFileSync(paths.join(root, layout.lockfile), JSON.stringify({ [lock.packages]: { [lock.root]: {} } }))
+      return exitStatus.success
+    },
+    restore: async (root: string) => {
+      writing.mkdirSync(paths.join(root, specifiers.packages))
       return exitStatus.success
     },
   }),

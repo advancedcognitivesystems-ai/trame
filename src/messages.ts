@@ -607,6 +607,10 @@ export const CommandMessages = catalog({
     noRowNamed: (dataset: string, row: string | undefined, language: string | undefined) =>
       `${dataset} has no ${row ? `row ${row}` : "row"}${language ? ` in ${language}` : ""} to review`,
     checkNotBuilt: (title: string) => `${title} checks an artefact not built yet: trame ship builds it`,
+    /** trame install (since g174): a directory whose packages are installed from its lockfile, or all already are. */
+    installing: (dir: string) => `trame: installing in ${dir} the packages its lockfile names`,
+    installedAlready: () => "The packages the project reads are installed",
+    installFailed: (dir: string) => `The packages of ${dir} could not be installed`,
     doctorAnswers: (what: string) => `  ok      ${what}`,
     doctorFails: (what: string) => `  failed  ${what}`,
     /** A question that broke, with what went wrong (since g122). */
@@ -761,6 +765,8 @@ export const ScenarioMessages = catalog({
     assemblyWithoutEnvironmentRefused: () => "Without an environment, the assembly is refused and says how to ask for it",
     everyKindHolds: (kinds: number, views: number) => `trame test-kinds says the laws of each of the ${kinds} kinds and ${views} views hold`,
     doctorAllAnswered: (answered: number) => `trame doctor asks ${answered} questions of the machine, and each is answered`,
+    installedWhereTheyLie: () => "trame install, on a project just cloned, installs the packages of each directory the run plan installs, and says each",
+    installedOnce: () => "Asked again, trame install installs nothing and says the packages are there",
     doctorSaysWhatFails: () => "A program that does not print what it was given fails the doctor, which says so",
     graphPagePasses: () => "A graph page that shows everything passes, and says so",
     graphPageFails: () => "A graph page whose figure is not drawn, raising an error, fails and says why",

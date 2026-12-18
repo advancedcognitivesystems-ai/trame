@@ -9,7 +9,7 @@ import { decision } from "../kinds/decision"
 import { adr } from "../kinds/adr"
 import { TrameCli, Terminal, Process, Clock, FileReading, FileWriting, Paths, Hashing, Programs, FileTrees, PackageReports, PackageInstalls, Bundler, KeptRuns, AmendmentPlace, Prelude, TypeScriptCompiler, CodeCoverage } from "./architecture"
 import { Signatures, SealChecks } from "#signatures/seals"
-import { Compiler, CompilationApi, Laws, Views, Lock, MachineOutputs, PayloadBuilder, DateBundle, FreshMeasure, Watching, Assembly, Fingerprint, References, Project, EngineFingerprint, Wiring, ShipmentPipeline, JudgedHarder, Fingerprints, TypeScriptOptions } from "./engine"
+import { PackagesWhereTheyLie, Compiler, CompilationApi, Laws, Views, Lock, MachineOutputs, PayloadBuilder, DateBundle, FreshMeasure, Watching, Assembly, Fingerprint, References, Project, EngineFingerprint, Wiring, ShipmentPipeline, JudgedHarder, Fingerprints, TypeScriptOptions } from "./engine"
 import { SyntaxReader } from "./syntax"
 import { BuildComparison, ViewRefused, SameAsToday, DevPort } from "#commands/commands"
 import { PageBundle, PageProgram } from "./page"
@@ -384,6 +384,40 @@ export const Upgrade = entryPoint({
     counts: Counts, texts: Texts, terminal: Terminal, messages: CommandMessages,
   },
   body: code.file<typeof import("./code/commands/upgrade").default>("./code/commands/upgrade.ts"),
+})
+
+/**
+ * Install the packages the project reads
+ * The packages the project reads, installed where they lie from each lockfile, as the run plan installs them on a
+ * runner (PackagesWhereTheyLie): those of a directory whose packages are not there yet; nothing when all are (since
+ * g174). Kept: it runs before the graph can load, and the launcher asks it when the project's packages are missing.
+ */
+export const Install = entryPoint({
+  owner: "trame", in: TrameCli, for: Anyone, serves: [SingleSource],
+  trigger: command(commandNames.install, { help: "installs, from their lockfiles, the packages the project reads where they lie: the repository's, its libraries', its own" }),
+  deps: {
+    exitStatus: ExitStatus, preparation: Preparation, lying: PackagesWhereTheyLie, installs: PackageInstalls, reading: FileReading, paths: Paths,
+    specifiers: NodeModuleSpecifiers, counts: Counts, terminal: Terminal, messages: CommandMessages,
+  },
+  body: code.file<typeof import("./code/commands/install").default>("./code/commands/install.ts"),
+})
+
+/**
+ * A project's packages installed by the engine, from the graph
+ * The packages a project reads are installed where they lie by the engine, by the rule the run plan follows on a
+ * runner (since g174).
+ */
+export const InstalledByTheEngine = adr({
+  owner: "trame",
+  context: "A repository just cloned holds no packages, and a project's libraries and the engine's check of its types need them. A runner of GitHub installs what the run plan says, from the graph; on a person's machine nothing did, and the launcher, written outside the graph, guessed the directories by walking up the files.",
+  consequences: "The run plan and trame install read one rule (PackagesWhereTheyLie): the repository's packages, each library's where it lies, the project's, each from its lockfile. The engine keeps trame install; the launcher installs the engine's own packages only, then asks trame install of the engine it belongs to, or its home pins, when the project's packages are missing.",
+  rejected: {
+    "The launcher walks the directories above the project": "a second rule beside the engine's, guessed from the files, which the graph never sees",
+    "Every command installs first": "a function cannot write, and a command a project replaces could not load its graph to say so",
+    "A person runs npm ci in each project": "walking the repository by hand, which a command of Trame is for",
+  },
+  serves: [SingleSource],
+  appliedBy: [PackagesWhereTheyLie, Install],
 })
 
 /**

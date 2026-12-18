@@ -1,6 +1,7 @@
 /** Trame · Conventions */
 
 import { decision } from "../kinds/decision"
+import { amend } from "../kinds/amendment"
 import { standard } from "../kinds/standard"
 import { ViewGroup, refines } from "../trame/kernel"
 import type { Layout as LayoutType } from "./architecture"
@@ -150,7 +151,7 @@ export const commandNames = {
   assemble: "assemble", build: "build", dev: "dev", payload: "payload", export: "export", publish: "publish", run: "run",
   view: "view", snapshot: "snapshot", testKinds: "test-kinds", promotion: "promote", examples: "examples", audit: "audit", manifest: "manifest", release: "release", deliver: "deliver",
   ship: "ship", evidence: "evidence", doctor: "doctor", plan: "plan", amend: "amend", init: "init", registry: "registry", upgrade: "upgrade", help: "help", fallback: "*",
-  measure: "measure",
+  measure: "measure", install: "install",
 } as const
 
 /**
@@ -221,6 +222,19 @@ export const TrameCommands = standard({
 })
 
 /**
+ * trame install, on the command line
+ * The command that installs the packages a project reads where they lie, which the engine keeps (since g174), beside
+ * the command line published before it.
+ */
+export const InstallCommand = standard({
+  owner: "trame",
+  source: "Trame, its command line: trame install (since g174)",
+  constants: {
+    install: { value: commandNames.install, meaning: "Installs, from their lockfiles, the packages the project reads where they lie: the repository's, its libraries', its own" },
+  },
+})
+
+/**
  * The commands the engine keeps
  * The commands that run before a graph exists or can be read, which the engine answers itself whatever the project
  * says (E3, since g119): starting or repairing a project, asking the machine, saying what may be typed, writing the
@@ -236,6 +250,18 @@ export const KeptCommands = decision<readonly string[]>({
     "Every command kept until a library offers it": "a project could not replace a command of the engine, and the passage to commands the projects compose would need a second form of the rule",
     "No command kept": "a project whose graph does not load, or that does not exist yet, could not be repaired, asked about or started",
   },
+})
+
+/**
+ * Installing a project's packages, kept
+ * trame install installs the packages a project reads before its graph can load (a repository just cloned): the engine
+ * answers it whatever the project says (since g174).
+ */
+export const InstallKept = amend(KeptCommands, {
+  value: [commandNames.init, commandNames.doctor, commandNames.help, commandNames.manifest, commandNames.measure, commandNames.install],
+}, {
+  owner: "trame",
+  why: "a project whose packages are not installed cannot load its graph, so cannot be asked first: the engine installs them",
 })
 
 /**

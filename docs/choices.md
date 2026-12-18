@@ -1,6 +1,6 @@
 # Technical choices
 
-*What answers each port in each environment on 17 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 18 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
 > **54 technical choices for 83 ports, in 4 environments**
 
@@ -224,7 +224,7 @@ Context: The page's style sheets are files of libs/documents, which its versions
 
 ### NodePlatform
 
-`NodePlatform` · `src/platform.ts:406` · status: **held**
+`NodePlatform` · `src/platform.ts:411` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -256,7 +256,7 @@ Consequences: Node's built-in modules appear only in these implementations; movi
 
 ### On a machine, Node.js reads, writes and runs
 
-`NodeMachine` · `src/platform.ts:425` · status: **held**
+`NodeMachine` · `src/platform.ts:430` · status: **unknown**
 
 On the machine where trame is started, Node.js reads and writes the files, copies and compares trees, starts processes and other engines, serves HTTP, shows the terminal and gives the time.
 
@@ -294,7 +294,7 @@ Consequences: Writing goes through FileWriting and FileTrees only, which the rul
 
 ### Scenarios write in memory, over the disk
 
-`FilesInMemoryOverTheDisk` · `src/platform.ts:441` · status: **held**
+`FilesInMemoryOverTheDisk` · `src/platform.ts:446` · status: **held**
 
 In the scenarios, the files are read from the disk and what the engine writes is kept in memory over them: one adapter that reads Node's file system and never writes it; the installer writes its lockfile there too.
 
@@ -324,7 +324,7 @@ Consequences: Reading and writing are one realization in the scenarios, so that 
 
 ### Scenarios run in memory
 
-`InMemoryScenarios` · `src/platform.ts:458` · status: **held**
+`InMemoryScenarios` · `src/platform.ts:463` · status: **held**
 
 In the scenarios, what the engine writes is kept in memory over the disk it reads, what it prints is kept, the clock is stopped on the day of the scenarios, the current directory is the example's (or the project a scenario enters), the programs it starts answer what the scenario says, and its server answers the scenario.
 
@@ -359,7 +359,7 @@ Consequences: These realizations touch nothing but the disk they read: the logs 
 
 ### A run is kept while what it reads is as it was
 
-`RunsByWhatTheyRead` · `src/platform.ts:478` · status: **held**
+`RunsByWhatTheyRead` · `src/platform.ts:483` · status: **held**
 
 The runs of a project (its scenarios played) are told apart by the code they wire and the files the project reads; on a machine they are kept on disk, in the scenarios in the process.
 
@@ -388,7 +388,7 @@ Consequences: A scenario is played again only when the code it wires or a file i
 
 ### On a machine, runs are kept on disk
 
-`RunsKeptOnDisk` · `src/platform.ts:492` · status: **held**
+`RunsKeptOnDisk` · `src/platform.ts:497` · status: **unknown**
 
 In [Local](architecture.md#Local):
 
@@ -415,7 +415,7 @@ Consequences: Each project keeps its runs under .trame/runs, by engine; the olde
 
 ### Readings are kept on disk, by the code that reads
 
-`ReadingsKeptOnDisk` · `src/platform.ts:508` · status: **held**
+`ReadingsKeptOnDisk` · `src/platform.ts:513` · status: **held**
 
 On a machine and in the scenarios, what TypeScript and tree-sitter read of a project is kept beside it, in one place for every engine, under the code that read it and the files as they were (since g170).
 
@@ -444,7 +444,7 @@ Consequences: The readings are written beside the projects the scenarios compile
 
 ### In the scenarios, runs are kept in the process
 
-`RunsKeptInTheProcess` · `src/platform.ts:522` · status: **held**
+`RunsKeptInTheProcess` · `src/platform.ts:527` · status: **held**
 
 In [Test](architecture.md#Test):
 
@@ -471,7 +471,7 @@ Consequences: What a scenario of a scenario's project played is found again in t
 
 ### esbuild bundles the page's program
 
-`EsbuildBundles` · `src/platform.ts:536` · status: **unknown**
+`EsbuildBundles` · `src/platform.ts:541` · status: **unknown**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -497,7 +497,7 @@ Context: The page's program is TypeScript in several modules, the graph's among 
 
 ### tree-sitter reads the bodies
 
-`TreeSitterReads` · `src/platform.ts:552` · status: **held**
+`TreeSitterReads` · `src/platform.ts:557` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -524,7 +524,7 @@ Context: Bodies are written in several languages (TypeScript, Terraform, CSS) an
 
 ### tsx runs TypeScript
 
-`TsxRuns` · `src/platform.ts:569` · status: **held**
+`TsxRuns` · `src/platform.ts:574` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -552,7 +552,7 @@ Consequences: The processes the engine starts import the same runner (the decisi
 
 ### The TypeScript compiler reads the declarations
 
-`CompilerReadsDeclarations` · `src/platform.ts:586` · status: **held**
+`CompilerReadsDeclarations` · `src/platform.ts:591` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -577,7 +577,7 @@ Context: The static analysis needs what only types say: the type argument of a d
 
 ### Types checked by TypeScript 7
 
-`TypesCheckedOutsideTheEngine` · `src/platform.ts:600` · status: **held**
+`TypesCheckedOutsideTheEngine` · `src/platform.ts:605` · status: **held**
 
 The errors of each project's program, as TypeScript 7 finds them in a process of its own (B3).
 
@@ -600,7 +600,7 @@ Context:
 
 ### The engine's own files sit beside its code
 
-`EngineFilesBesideCode` · `src/platform.ts:612` · status: **held**
+`EngineFilesBesideCode` · `src/platform.ts:617` · status: **held**
 
 The prelude is found from the code of the platform, wherever the engine is.
 
@@ -627,7 +627,7 @@ Context: A frozen generation runs from its own directory, and reaches the shared
 
 ### Each package comes from where its reference says
 
-`PackagesByTheirOrigin` · `src/platform.ts:695` · status: **held**
+`PackagesByTheirOrigin` · `src/platform.ts:700` · status: **held**
 
 The language, std, geometry and the projects that use them may be reached by their path (a package developed beside the project) or from the registry of this machine (a version published); npm will be one more origin.
 
@@ -657,7 +657,7 @@ Consequences: The import map leads each name to where the strategy placed the pa
 
 ### Each origin its source
 
-`EachOriginItsSource` · `src/platform.ts:714` · status: **held**
+`EachOriginItsSource` · `src/platform.ts:719` · status: **held**
 
 The path, the local registry and npm (since g172) answer for their origins: every reference that names one of them is placed by it.
 
@@ -681,7 +681,7 @@ Context:
 
 ### The origins of the scenarios
 
-`OriginsOfTheScenarios` · `src/platform.ts:725` · status: **held**
+`OriginsOfTheScenarios` · `src/platform.ts:730` · status: **held**
 
 The path and the local registry, whose files the scenarios keep in memory: npm answers only on the network.
 
@@ -704,7 +704,7 @@ Context:
 
 ### npm on this machine
 
-`NpmOnThisMachine` · `src/platform.ts:736` · status: **unknown**
+`NpmOnThisMachine` · `src/platform.ts:741` · status: **unknown**
 
 The engine asks npm's command line itself where it runs, to install a project's packages from npm.
 
@@ -726,7 +726,7 @@ Context:
 
 ### Trame's names on npm
 
-`TrameNamesOnNpm` · `src/platform.ts:747` · status: **unknown**
+`TrameNamesOnNpm` · `src/platform.ts:752` · status: **unknown**
 
 The engine installs Trame's packages under the names libs/npm's catalog gives them.
 
@@ -748,7 +748,7 @@ Context:
 
 ### Amendments go in the sources
 
-`AmendmentsInPlace` · `src/platform.ts:790` · status: **held**
+`AmendmentsInPlace` · `src/platform.ts:795` · status: **held**
 
 Until the repository takes them as pull requests, an amendment is written where the graph is: in its sources.
 
@@ -777,7 +777,7 @@ Consequences: The amendment is a declaration in the module of the node it amends
 
 ### What the scenarios run is measured by V8
 
-`MeasuredByV8` · `src/platform.ts:818` · status: **held**
+`MeasuredByV8` · `src/platform.ts:823` · status: **held**
 
 Where the engine measures a project, on the machine, and in the engine's own scenarios: V8's coverage (since g157).
 
