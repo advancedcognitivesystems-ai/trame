@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-17",
+  "at": "2026-12-18",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -1347,6 +1347,31 @@
       }
     },
     {
+      "id": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "kind": "scenario",
+      "title": "A project's packages installed where they lie",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "install": "commands.Install",
+          "lying": "engine.PackagesWhereTheyLie",
+          "trees": "architecture.FileTrees",
+          "reading": "architecture.FileReading",
+          "paths": "architecture.Paths",
+          "specifiers": "std/system.NodeModuleSpecifiers",
+          "currentProcess": "architecture.Process",
+          "terminalLog": "architecture.TerminalLog",
+          "command": "conventions.InstallCommand",
+          "exitStatus": "std/system.ExitStatus",
+          "commands": "messages.CommandMessages",
+          "counts": "std/algebra.Counts",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "command-scenarios.PackagesUpgraded",
       "kind": "scenario",
       "title": "The packages upgraded",
@@ -2440,6 +2465,52 @@
       }
     },
     {
+      "id": "commands.Install",
+      "kind": "entry",
+      "title": "Install the packages the project reads",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "trigger": {
+          "type": "command",
+          "name": "install",
+          "help": "installs, from their lockfiles, the packages the project reads where they lie: the repository's, its libraries', its own"
+        },
+        "deps": {
+          "exitStatus": "std/system.ExitStatus",
+          "preparation": "commands.Preparation",
+          "lying": "engine.PackagesWhereTheyLie",
+          "installs": "architecture.PackageInstalls",
+          "reading": "architecture.FileReading",
+          "paths": "architecture.Paths",
+          "specifiers": "std/system.NodeModuleSpecifiers",
+          "counts": "std/algebra.Counts",
+          "terminal": "architecture.Terminal",
+          "messages": "messages.CommandMessages"
+        },
+        "body": {
+          "file": "./code/commands/install.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "commands.InstalledByTheEngine",
+      "kind": "adr",
+      "title": "A project's packages installed by the engine, from the graph",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A repository just cloned holds no packages, and a project's libraries and the engine's check of its types need them. A runner of GitHub installs what the run plan says, from the graph; on a person's machine nothing did, and the launcher, written outside the graph, guessed the directories by walking up the files.",
+        "consequences": "The run plan and trame install read one rule (PackagesWhereTheyLie): the repository's packages, each library's where it lies, the project's, each from its lockfile. The engine keeps trame install; the launcher installs the engine's own packages only, then asks trame install of the engine it belongs to, or its home pins, when the project's packages are missing.",
+        "rejected": {
+          "The launcher walks the directories above the project": "a second rule beside the engine's, guessed from the files, which the graph never sees",
+          "Every command installs first": "a function cannot write, and a command a project replaces could not load its graph to say so",
+          "A person runs npm ci in each project": "walking the repository by hand, which a command of Trame is for"
+        }
+      }
+    },
+    {
       "id": "commands.Measure",
       "kind": "entry",
       "title": "Measure what the scenarios run",
@@ -3131,6 +3202,21 @@
       }
     },
     {
+      "id": "conventions.InstallCommand",
+      "kind": "standard",
+      "title": "trame install, on the command line",
+      "fields": {
+        "owner": "trame",
+        "source": "Trame, its command line: trame install (since g174)",
+        "constants": {
+          "install": {
+            "value": "install",
+            "meaning": "Installs, from their lockfiles, the packages the project reads where they lie: the repository's, its libraries', its own"
+          }
+        }
+      }
+    },
+    {
       "id": "conventions.KeptCommands",
       "kind": "decision",
       "title": "The commands the engine keeps",
@@ -3141,7 +3227,8 @@
           "doctor",
           "help",
           "manifest",
-          "measure"
+          "measure",
+          "install"
         ],
         "rejected": {
           "Check, a command that compiles and judges, writing nothing": "plan does it, a command like the others",
@@ -4407,6 +4494,25 @@
       }
     },
     {
+      "id": "engine.PackagesWhereTheyLie",
+      "kind": "function",
+      "title": "Where the packages a project reads lie",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "project": "engine.Project",
+          "reading": "architecture.FileReading",
+          "paths": "architecture.Paths",
+          "layout": "conventions.Layout"
+        },
+        "body": {
+          "file": "./code/engine/packages-where-they-lie.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
       "id": "engine.PageHistory",
       "kind": "decision",
       "title": "The days of history a page offers",
@@ -5486,6 +5592,22 @@
       }
     },
     {
+      "id": "packages.NpmCleanInstall",
+      "kind": "standard",
+      "title": "npm's clean install",
+      "fields": {
+        "owner": "trame",
+        "source": "npm documentation: npm ci",
+        "url": "https://docs.npmjs.com/cli/commands/npm-ci",
+        "constants": {
+          "ci": {
+            "value": "ci",
+            "meaning": "Installs the packages the lockfile names, as it names them, and writes neither the manifest nor the lockfile"
+          }
+        }
+      }
+    },
+    {
       "id": "packages.NpmLibrary",
       "kind": "package",
       "title": "npm",
@@ -6303,7 +6425,8 @@
           "writing": "architecture.FileWriting",
           "paths": "architecture.Paths",
           "layout": "conventions.Layout",
-          "lock": "packages.NpmLockfile"
+          "lock": "packages.NpmLockfile",
+          "specifiers": "std/system.NodeModuleSpecifiers"
         },
         "body": "(function)"
       }
@@ -6327,6 +6450,7 @@
         "owner": "trame",
         "deps": {
           "npm": "std/system.NpmCli",
+          "clean": "packages.NpmCleanInstall",
           "node": "std/system.NodeCli",
           "events": "std/system.NodeEvents",
           "exitStatus": "std/system.ExitStatus"
@@ -8725,6 +8849,20 @@
         "date": "2026-12-17",
         "what": "Trame's packages under the scope acsai on npm: the engine installs a project's packages by the names libs/npm 0.4.0 gives (@acsai/trame-<name>)",
         "fingerprint": "3cbd618493542395",
+        "language": "shared",
+        "archive": "65b7699c17b5b8d9"
+      }
+    },
+    {
+      "id": "releases.G174",
+      "kind": "release",
+      "title": "Generation 174",
+      "fields": {
+        "owner": "trame",
+        "version": "g174",
+        "date": "2026-12-18",
+        "what": "trame install: the engine installs a project's packages where they lie, from the graph, by the run plan's rule (PackagesWhereTheyLie); the launcher asks it when they are missing",
+        "fingerprint": "9c72d5e65a666f66",
         "language": "shared",
         "archive": "65b7699c17b5b8d9"
       }
@@ -12307,6 +12445,7 @@
         "deps": {
           "line": "conventions.TrameCommands",
           "project": "engine.Project",
+          "lying": "engine.PackagesWhereTheyLie",
           "layout": "conventions.Layout",
           "reading": "architecture.FileReading",
           "paths": "architecture.Paths",
@@ -15047,6 +15186,76 @@
       "kind": "deps"
     },
     {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "commands.Install",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "engine.PackagesWhereTheyLie",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "platform.NoInstallsInTest",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "commands.Install",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "engine.PackagesWhereTheyLie",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "architecture.FileTrees",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "architecture.FileReading",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "architecture.Process",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "architecture.TerminalLog",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "conventions.InstallCommand",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "messages.CommandMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PackagesInstalledWhereTheyLie",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
       "from": "command-scenarios.PackagesUpgraded",
       "to": "commands.Upgrade",
       "kind": "verifies"
@@ -16850,6 +17059,66 @@
       "from": "commands.Init",
       "to": "engine.EngineFingerprint",
       "kind": "deps"
+    },
+    {
+      "from": "commands.Install",
+      "to": "product.SingleSource",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.Install",
+      "to": "architecture.TrameCli",
+      "kind": "in"
+    },
+    {
+      "from": "commands.Install",
+      "to": "commands.Preparation",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Install",
+      "to": "engine.PackagesWhereTheyLie",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Install",
+      "to": "architecture.PackageInstalls",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Install",
+      "to": "architecture.FileReading",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Install",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Install",
+      "to": "architecture.Terminal",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Install",
+      "to": "messages.CommandMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.InstalledByTheEngine",
+      "to": "product.SingleSource",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.InstalledByTheEngine",
+      "to": "engine.PackagesWhereTheyLie",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "commands.InstalledByTheEngine",
+      "to": "commands.Install",
+      "kind": "appliedBy"
     },
     {
       "from": "commands.Measure",
@@ -18807,6 +19076,31 @@
       "kind": "deps"
     },
     {
+      "from": "engine.PackagesWhereTheyLie",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "engine.PackagesWhereTheyLie",
+      "to": "engine.Project",
+      "kind": "deps"
+    },
+    {
+      "from": "engine.PackagesWhereTheyLie",
+      "to": "architecture.FileReading",
+      "kind": "deps"
+    },
+    {
+      "from": "engine.PackagesWhereTheyLie",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "engine.PackagesWhereTheyLie",
+      "to": "conventions.Layout",
+      "kind": "deps"
+    },
+    {
       "from": "engine.PayloadBuilder",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -19547,6 +19841,11 @@
       "kind": "serves"
     },
     {
+      "from": "packages.NpmCleanInstall",
+      "to": "product.SingleSource",
+      "kind": "serves"
+    },
+    {
       "from": "packages.NpmLibrary",
       "to": "product.SingleSource",
       "kind": "serves"
@@ -20195,6 +20494,11 @@
       "from": "platform.NpmInstall",
       "to": "architecture.PackageInstalls",
       "kind": "implements"
+    },
+    {
+      "from": "platform.NpmInstall",
+      "to": "packages.NpmCleanInstall",
+      "kind": "deps"
     },
     {
       "from": "platform.NpmOnThisMachine",
@@ -22404,6 +22708,16 @@
     {
       "from": "releases.G173",
       "to": "releases.G172",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G174",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G174",
+      "to": "releases.G173",
       "kind": "assembledBy"
     },
     {
@@ -25484,6 +25798,11 @@
     {
       "from": "shipping.ShipmentRunPlan",
       "to": "engine.Project",
+      "kind": "deps"
+    },
+    {
+      "from": "shipping.ShipmentRunPlan",
+      "to": "engine.PackagesWhereTheyLie",
       "kind": "deps"
     },
     {

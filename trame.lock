@@ -98,6 +98,12 @@
       "statement": "efb5b5fb",
       "rejected": "6a09e667"
     },
+    "commands.InstalledByTheEngine": {
+      "statement": "b3c7405c",
+      "context": "d483489f",
+      "consequences": "354c49ec",
+      "rejected": "43cbe64a"
+    },
     "commands.MeasureAsEvidence": {
       "statement": "83da4d4d",
       "context": "b8c4909e",
@@ -121,6 +127,21 @@
       "constants": "406460f8",
       "source": "c60c1aad",
       "url": "6a09e667"
+    },
+    "conventions.InstallCommand": {
+      "statement": "52aa5d89",
+      "constants": "43bbb8d8",
+      "source": "c4cf9481",
+      "url": "6a09e667"
+    },
+    "conventions.InstallKept": {
+      "statement": "f47a69b3",
+      "owner": "6ee01ae8",
+      "why": "d44a3705",
+      "from": "6a09e667",
+      "until": "6a09e667",
+      "patch": "2fc0f296",
+      "amends": "50ae97c7"
     },
     "conventions.KeptCommands": {
       "statement": "d7380137",
@@ -293,6 +314,12 @@
     "messages.Language": {
       "statement": "ca55eb79",
       "rejected": "b44e144f"
+    },
+    "packages.NpmCleanInstall": {
+      "statement": "30c8e312",
+      "constants": "56021b7d",
+      "source": "7d6fe9d5",
+      "url": "11e450ff"
     },
     "packages.NpmLockfile": {
       "statement": "59a7ddb4",

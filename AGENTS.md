@@ -65,6 +65,7 @@ the repository, `npx trame` runs the same launcher, installed from npm):
 ./trame.sh assemble <component> --env <environment>
 ./trame.sh audit                       # the registry's reports on the packages, kept as evidence
 ./trame.sh coverage --by <name> [--at <date>]   # what the scenarios run, measured in a process of its own, recorded as your evidence (libs/commands', g158)
+./trame.sh install                     # the packages the project reads, installed from their lockfiles where they lie, as a run plan installs them on a runner; kept by the engine, asked by the launcher when they are missing (g174)
 ./trame.sh manifest                    # the packages of the graph and the import map of the language and its libraries, written into package.json; installs them when the lockfile disagrees (g100); the project's tsconfig.json, as the engine reads it (g162)
 ./trame.sh upgrade [package…]          # each package of Trame the project references to the newest version its origin holds, then the manifest (g100)
 ../trame.sh init "Title" --by <owner>  # in an empty directory: starts a project (trame.json, src/product.ts, the guide, the skill, package.json); in a project, repairs what it lacks, never over a file (g120); in both, what it takes from the libraries (src/taken.ts, g139)
@@ -601,9 +602,11 @@ registry of this machine (`~/.trame/registry/<name>/<version>`, the decision `Lo
 in a library (run on a version already frozen, it publishes it), and by the promotion of a generation, with its
 language copied for real, so a project that runs it from there keeps the language it was frozen with. `trame.sh`
 runs `trame.mjs` beside it (since g172: the launcher in JavaScript, which each generation is frozen with and a generation
-installed from npm gives as its command), which installs a published engine's packages the first time it runs it, and,
-in a repository just cloned, every lockfile's packages Node.js would look for above the project, the libraries it reads
-and the engine, once (18 December). `libs/geometry` ran entirely from the registry
+installed from npm gives as its command), which installs a published engine's packages the first time it runs it; when a
+project's own packages are missing (a repository just cloned) it asks first `trame install` of the engine it belongs to,
+or its home pins (g174, ADR `InstalledByTheEngine`): the engine installs, from their lockfiles, the packages the project
+reads where they lie, by the rule a run plan follows on a runner (`PackagesWhereTheyLie`: the repository's, each
+library's, the project's), through `PackageInstalls.restore` (npm's clean install). `libs/geometry` ran entirely from the registry
 (g102) until 18 December, when its links, kept in git, led to one machine's registry: it reads its references by
 their paths in the repository since, as every library. The example and std keep a written pin, which an advance moves.
 
@@ -1018,8 +1021,11 @@ elements), a port answered differently in several environments is answered as in
   another machine, where `npm-publish-all` stopped at it. A project kept in git reads by paths (geometry, 18 December).
 - A repository just cloned holds no packages: a library read at a version reads Playwright from its library's
   installation (`std/node_modules`), and the engine's type check reads the repository's (the root's `node_modules`).
-  A runner of GitHub runs `npm ci` where its plan says; on a person's machine, `trame.mjs` installs each lockfile it
-  finds above the project, its libraries and its engine, once, since 18 December.
+  A runner of GitHub runs `npm ci` where its plan says; on a person's machine, the launcher asks `trame install` of the
+  engine, which installs where the same rule says (g174). The launcher walked the directories above the project for a
+  day (18 December): a second rule beside the engine's, guessed from the files, which g174 took out.
+- A published standard's constants are frozen, and an amendment cannot add one (TypeScript refuses the patch): a new
+  word of the command line is a standard of its own (`InstallCommand`, g174).
 - A view is named apart from the modules: a view `access` wrote `docs/access.md` over the example's module of that name
   (it is `callers`).
 - Before g107 a version (`version: true`) read in a project that imports its library held the project's nodes: std's

@@ -141,6 +141,8 @@ import body_help from "../../src/code/commands/help.ts"
 import body_referencesModule from "../../src/code/commands/references.ts"
 import body_taking from "../../src/code/commands/taking.ts"
 import body_init from "../../src/code/commands/init.ts"
+import body_packagesWhereTheyLie from "../../src/code/engine/packages-where-they-lie.ts"
+import body_install from "../../src/code/commands/install.ts"
 import body_measure from "../../src/code/commands/measure.ts"
 import body_publish from "../../src/code/commands/publish.ts"
 import body_recordEvidence from "../../src/code/commands/evidence.ts"
@@ -169,7 +171,7 @@ const nodeTerminal = await body_nodeTerminal({ argv: nodeArguments, exitStatus, 
 // "Trame's commands" · standard
 const trameCommands = {"program":"trame","assemble":"assemble","build":"build","dev":"dev","payload":"payload","export":"export","publish":"publish","run":"run","view":"view","snapshot":"snapshot","testKinds":"test-kinds","examples":"examples","promotion":"promote","audit":"audit","manifest":"manifest","release":"release","deliver":"deliver","ship":"ship","evidence":"evidence","doctor":"doctor","plan":"plan","amend":"amend","registry":"registry","upgrade":"upgrade","init":"init","help":"help","measure":"measure","fallback":"*","optionPrefix":"-","at":"--at","port":"--port","fragment":"--fragment","env":"--env","all":"--all","history":"--history","accept":"--accept","promote":"--promote","migrate":"--migrate","by":"--by","for":"--for","why":"--why","from":"--from","until":"--until","source":"--source","subject":"--subject","language":"--language","note":"--note","url":"--url","dryRun":"--dry-run","restore":"--restore","passed":"passed","failed":"failed","adopted":"adopted","separator":" "}
 // "The commands the engine keeps" · decision
-const keptCommands = ["init","doctor","help","manifest","measure"]
+const keptCommands = ["init","doctor","help","manifest","measure","install"]
 // "Command line" · implementation, for "Command line"
 const nodeCommandLine = await body_nodeCommandLine({ terminal: frozen.limited(nodeTerminal, ["args","error"]), exitStatus, line: trameCommands, kept: keptCommands, messages: platformMessages })
 // "Node.js character encodings" · standard
@@ -874,8 +876,10 @@ const machineTimers = await body_machineTimers({})
 const timerAnswers = await frozen.body(TimerAnswers)({ clock: frozen.limited(systemClock, ["now"]), timer: frozen.limited(machineTimers, ["setTimeout"]), probe: doctorProbe, asking, messages: commandMessages })
 // "The registry answers about the packages" · implementation, for "What the engine needs of the machine"
 const registryAnswers = await frozen.body(RegistryAnswers)({ reports: frozen.limited(npmReports, ["audit"]), currentProcess: frozen.limited(nodeProcess, ["cwd"]), asking, messages: commandMessages })
+// "npm's clean install" · standard
+const npmCleanInstall = {"ci":"ci"}
 // "npm installs" · implementation, for "Packages installed"
-const npmInstall = await body_npmInstall({ npm: npmCli, node: nodeCli, events: nodeEvents, exitStatus })
+const npmInstall = await body_npmInstall({ npm: npmCli, clean: npmCleanInstall, node: nodeCli, events: nodeEvents, exitStatus })
 // "The installer installs what a manifest names and writes its lockfile" · implementation, for "What the engine needs of the machine"
 const installerAnswers = await frozen.body(InstallerAnswers)({ trees: frozen.limited(diskTrees, ["remove","temporary"]), reading: frozen.limited(diskReading, ["existsSync"]), writing: frozen.limited(diskWriting, ["writeFileSync"]), installs: frozen.limited(npmInstall, ["install"]), layout, paths: frozen.limited(nodePaths, ["join"]), exitStatus, asking, messages: commandMessages })
 // "What the engine needs of the machine" · port
@@ -896,6 +900,10 @@ const whatAProjectTakes = {"module":"taken","libraries":["std","documents","comm
 const taking = await body_taking({ what: whatAProjectTakes, start: projectStart, layout, project, references: referencesModule, refs: referenceSyntax, specifiers: nodeModuleSpecifiers, reading: frozen.limited(diskReading, ["existsSync","readFileSync"]), paths: frozen.limited(nodePaths, ["join","relative"]), encodings: nodeEncodings, file: textFile, json: jsonFormatting, language: typeScript, syntax: typeScriptSyntax, title: moduleTitle, doc: docBlock, exported: exportDeclaration, constant: constDeclaration, call, object: objectLiteral, block: objectBlock, property, text: stringLiteral, imports: namedImport, list: inlineArray, messages: commandMessages, texts, counts, values: valueTypes })
 // "Start a project" · entry point
 const init = await body_init({ exitStatus, preparation, layout, project, prelude: frozen.limited(tramePrelude, ["engine","root"]), start: projectStart, pin: enginePin, reading: frozen.limited(diskReading, ["existsSync","readFileSync"]), writing: frozen.limited(diskWriting, ["writeFileSync","mkdirSync"]), paths: frozen.limited(nodePaths, ["basename","dirname","join","relative"]), encodings: nodeEncodings, file: textFile, json: jsonFormatting, language: typeScript, syntax: typeScriptSyntax, title: moduleTitle, doc: docBlock, exported: exportDeclaration, constant: constDeclaration, call, object: objectLiteral, property, text: stringLiteral, imports: namedImport, terminal: frozen.limited(nodeTerminal, ["write","writeRaw"]), messages: commandMessages, currentProcess: frozen.limited(nodeProcess, ["restart"]), events: nodeEvents, line: trameCommands, texts, references: referencesModule, names: languageNames, specifiers: nodeModuleSpecifiers, member: memberAccess, list: inlineArray, addOns, projectCommands, values: valueTypes, counts, taking, engines: engineFingerprint, packages: frozen.limited(packagesByOrigin, ["holds","place","versions"]) })
+// "Where the packages a project reads lie" · function
+const packagesWhereTheyLie = await body_packagesWhereTheyLie({ project, reading: frozen.limited(diskReading, ["existsSync","realpathSync"]), paths: frozen.limited(nodePaths, ["dirname","join"]), layout })
+// "Install the packages the project reads" · entry point
+const install = await body_install({ exitStatus, preparation, lying: packagesWhereTheyLie, installs: frozen.limited(npmInstall, ["restore"]), reading: frozen.limited(diskReading, ["existsSync"]), paths: frozen.limited(nodePaths, ["join"]), specifiers: nodeModuleSpecifiers, counts, terminal: frozen.limited(nodeTerminal, ["error","write"]), messages: commandMessages })
 // "Measure what the scenarios run" · entry point
 const measure = await body_measure({ exitStatus, preparation, coverage: frozen.limited(v8Coverage, ["throughout"]), terminal: frozen.limited(nodeTerminal, ["writeRaw"]) })
 // "Publish" · entry point
@@ -909,7 +917,7 @@ const releaseIsSettled = await frozen.body(ReleaseIsSettled)({ counts })
 // "Names of a library's releases" · decision
 const libraryReleaseNames = {"prefix":"R","joint":"_"}
 // "The plan of a run elsewhere" · function
-const shipmentRunPlan = await body_shipmentRunPlan({ line: trameCommands, project, layout, reading: frozen.limited(diskReading, ["existsSync","readFileSync","realpathSync"]), paths: frozen.limited(nodePaths, ["dirname","join","relative","resolve","sep"]), encodings: nodeEncodings, values: valueTypes, sequences, posix, formats: frozen.limited(answerFormats, ["find"]), media: mediaTypes, long: longOptions, standard: standardOptions })
+const shipmentRunPlan = await body_shipmentRunPlan({ line: trameCommands, project, lying: packagesWhereTheyLie, layout, reading: frozen.limited(diskReading, ["existsSync","readFileSync","realpathSync"]), paths: frozen.limited(nodePaths, ["dirname","join","relative","resolve","sep"]), encodings: nodeEncodings, values: valueTypes, sequences, posix, formats: frozen.limited(answerFormats, ["find"]), media: mediaTypes, long: longOptions, standard: standardOptions })
 // "Ship only what holds" · requirement
 const shipOnlyWhatHolds = await frozen.body(ShipOnlyWhatHolds)({ counts })
 // "The fingerprint of a program" · decision
@@ -942,6 +950,7 @@ const started = (await frozen.start(TrameCli, { exposure: nodeCommandLine }, [
   { title: "Examples", fields: {"trigger":{"type":"command","name":"examples"}}, value: examples },
   { title: "Help", fields: {"trigger":{"type":"command","name":"help"}}, value: help },
   { title: "Start a project", fields: {"trigger":{"type":"command","name":"init"}}, value: init },
+  { title: "Install the packages the project reads", fields: {"trigger":{"type":"command","name":"install","help":"installs, from their lockfiles, the packages the project reads where they lie: the repository's, its libraries', its own"}}, value: install },
   { title: "Measure what the scenarios run", fields: {"trigger":{"type":"command","name":"measure"}}, value: measure },
   { title: "Publish", fields: {"trigger":{"type":"command","name":"publish"}}, value: publish },
   { title: "Record evidence", fields: {"trigger":{"type":"command","name":"evidence"}}, value: recordEvidence },

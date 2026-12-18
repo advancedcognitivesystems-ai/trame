@@ -8,11 +8,11 @@ import { scenario } from "../kinds/scenario"
 import { decision } from "../kinds/decision"
 import { Process, WriteLog, TerminalLog, ProcessLog, Test, Clock, FileReading, FileWriting, FileTrees, Paths, CommandLine, AmendmentPlace } from "./architecture"
 import { Signatures, SealChecks, Attribution, AttributionCheck, type EvidenceRecord, type SealChecking, type SealWay } from "#signatures/seals"
-import { PayloadBuilder, Assembly, Project, Compiler, Lock, References, DateBundle, Watching, ShipmentPipeline, Views, EngineFingerprint, ProjectRuns, FreshMeasure, Relaunched } from "./engine"
+import { PayloadBuilder, Assembly, Project, PackagesWhereTheyLie, Compiler, Lock, References, DateBundle, Watching, ShipmentPipeline, Views, EngineFingerprint, ProjectRuns, FreshMeasure, Relaunched } from "./engine"
 import {
   CommandOrView, RenderView, Assemble, Assembler, TestKinds, Publish, Audit, Release, WriteManifest, Run,
   Deliver, Ship, RecordEvidence, EvidenceGiving, EvidenceBringing, Doctor, Advance, Amend, Amending, Init, ReferencesModule, Registry, Upgrade,
-  ProjectCommands, Help, Examples, ExampleRewriting, Preparation, AddOns, Taking, ProjectPage, Measure, ProjectActs, EvidenceSealing,
+  ProjectCommands, Help, Examples, ExampleRewriting, Preparation, AddOns, Taking, ProjectPage, Measure, ProjectActs, EvidenceSealing, Install,
 } from "./commands"
 import { DoctorProbe, Asking, ClockAnswers, FilesAnswer, TreesAnswer, ProgramsAnswer, RunsAnswer, ServerAnswers, TimerAnswers, RegistryAnswers, InstallerAnswers } from "./doctor"
 import { SyntaxReader, BodyChecks } from "./syntax"
@@ -36,7 +36,7 @@ import { SdlcEvidence, ShipmentRunPlan, ShippingRecords, ProgramPerson, MeasureR
 import { ExitStatus, NodeEncodings, NodeModuleSpecifiers } from "#std/system"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { ServerSentEvents, Http } from "#std/web"
-import { TrameCommands, Layout, LanguageNames, ProjectStart, FrozenApi, WhatAProjectTakes, KeptCommands } from "./conventions"
+import { TrameCommands, Layout, LanguageNames, ProjectStart, FrozenApi, WhatAProjectTakes, KeptCommands, InstallCommand } from "./conventions"
 import { LocalPaths, PackagesByOrigin, LocalRegistry } from "./platform"
 import { ScenarioMessages, DriverMessages, OutputMessages, CommandMessages, PlatformMessages, AdvanceMessages, CompilerMessages } from "./messages"
 import { GnuPositions, TextFile } from "#std/text"
@@ -1444,6 +1444,33 @@ export const DoctorAsks = scenario({
     processLog.answer(texts.empty, exitStatus.failure)
     const sick = await doctor({ params: { command: line.doctor }, body: { args: [] } })
     check(messages.doctorSaysWhatFails(), sick.status === exitStatus.failure && terminalLog.lines().slice(from).includes(commands.doctorFails(commands.doctorPrograms())))
+  },
+})
+
+/**
+ * A project's packages installed where they lie
+ * trame install on the example as a repository just cloned has it (the directories of packages removed in memory):
+ * each directory the run plan installs from its lockfile has its packages installed, in order, and says so; asked
+ * again, it says they are (since g174).
+ */
+export const PackagesInstalledWhereTheyLie = scenario({
+  owner: "trame",
+  verifies: [Install, PackagesWhereTheyLie, NoInstallsInTest],
+  env: Test,
+  deps: {
+    install: Install, lying: PackagesWhereTheyLie, trees: FileTrees, reading: FileReading, paths: Paths, specifiers: NodeModuleSpecifiers,
+    currentProcess: Process, terminalLog: TerminalLog, command: InstallCommand, exitStatus: ExitStatus, commands: CommandMessages, counts: Counts,
+    messages: ScenarioMessages,
+  },
+  body: ({ install, lying, trees, reading, paths, specifiers, currentProcess, terminalLog, command, exitStatus, commands, counts, messages }) => async (check) => {
+    const { installs } = lying(currentProcess.cwd())
+    for (const dir of installs) trees.remove(paths.join(dir, specifiers.packages))
+    const first = await install({ params: { command: command.install }, body: { args: [] } })
+    const said = [...terminalLog.lines()]
+    check(messages.installedWhereTheyLie(), first.status === exitStatus.success && !counts.isEmpty(installs)
+      && installs.every((dir) => reading.existsSync(paths.join(dir, specifiers.packages)) && said.includes(commands.installing(dir))))
+    const again = await install({ params: { command: command.install }, body: { args: [] } })
+    check(messages.installedOnce(), again.status === exitStatus.success && terminalLog.lines().slice(said.length).includes(commands.installedAlready()))
   },
 })
 

@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 17 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 18 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -710,6 +710,16 @@ Scenario · `PackagesAudited` · **held**
 - In: Test
 - Depends on: Audit the packages, Process log, Write log, Terminal log, The projects of the repository the scenarios enter, Trame's commands, Messages of the scenarios, Audit of the packages
 
+### A project's packages installed where they lie
+
+Scenario · `PackagesInstalledWhereTheyLie` · **held**
+
+- Owner: trame
+- Parameters: { install: commands.Install, lying: engine.PackagesWhereTheyLie, trees: architecture.FileTrees, reading: architecture.FileReading, paths: architecture.Paths, specifiers: std/system.NodeModuleSpecifiers, currentProcess: architecture.Process, terminalLog: architecture.TerminalLog, command: conventions.InstallCommand, exitStatus: std/system.ExitStatus, commands: messages.CommandMessages, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Verifies: Install the packages the project reads, Where the packages a project reads lie, No installer in test
+- In: Test
+- Depends on: Install the packages the project reads, Where the packages a project reads lie, File trees, File reading, Paths, Process, Terminal log, trame install, on the command line, Messages of the commands, Messages of the scenarios
+
 ### The packages upgraded
 
 Scenario · `PackagesUpgraded` · **held**
@@ -861,6 +871,17 @@ Scenario · `ValueAmended` · **held**
 - Depends on: Amend, Write log, Process, Paths, Trame's commands, What an amendment is checked with, Messages of the scenarios
 
 ## Trame · Commands
+
+### A project's packages installed by the engine, from the graph
+
+Architecture decision · `InstalledByTheEngine` · **held**
+
+- Decided by: trame
+- Context: A repository just cloned holds no packages, and a project's libraries and the engine's check of its types need them. A runner of GitHub installs what the run plan says, from the graph; on a person's machine nothing did, and the launcher, written outside the graph, guessed the directories by walking up the files.
+- Consequences: The run plan and trame install read one rule (PackagesWhereTheyLie): the repository's packages, each library's where it lies, the project's, each from its lockfile. The engine keeps trame install; the launcher installs the engine's own packages only, then asks trame install of the engine it belongs to, or its home pins, when the project's packages are missing.
+- Rejected: The launcher walks the directories above the project, a second rule beside the engine's, guessed from the files, which the graph never sees; Every command installs first, a function cannot write, and a command a project replaces could not load its graph to say so; A person runs npm ci in each project, walking the repository by hand, which a command of Trame is for
+- Serves: A single source of truth
+- Applied by: Where the packages a project reads lie, Install the packages the project reads
 
 ### What the scenarios run is measured on demand, and kept as evidence
 
@@ -1108,6 +1129,17 @@ Entry point · `Init` · **held**
 - Part of: Trame on the command line
 - Depends on: Preparation, Project layout, Project, Prelude, How a project starts, The engine a project runs, File reading, File writing, Paths, Terminal, Messages of the commands, Process, Trame's commands, A module of references, The language's names, The add-ons of a command the engine keeps, The project's commands, What a project takes, written, The fingerprint of an engine
 
+### Install the packages the project reads
+
+Entry point · `Install` · **held**
+
+- Owner: trame
+- Trigger: { type: command, name: install, help: installs, from their lockfiles, the packages the project reads where they lie: the repository's, its libraries', its own }
+- Parameters: { exitStatus: std/system.ExitStatus, preparation: commands.Preparation, lying: engine.PackagesWhereTheyLie, installs: architecture.PackageInstalls, reading: architecture.FileReading, paths: architecture.Paths, specifiers: std/system.NodeModuleSpecifiers, counts: std/algebra.Counts, terminal: architecture.Terminal, messages: messages.CommandMessages }
+- Serves: A single source of truth
+- Part of: Trame on the command line
+- Depends on: Preparation, Where the packages a project reads lie, Packages installed, File reading, Paths, Terminal, Messages of the commands
+
 ### Measure what the scenarios run
 
 Entry point · `Measure` · **held**
@@ -1228,6 +1260,14 @@ Standard · `FrozenApi`
 - Source: Trame, the prelude (trame/internal.ts: frozen)
 - Constants: { name: { value: frozen, meaning: What the prelude exports for frozen programs }, value: { value: value, meaning: The value of a node, read from its declaration (a rule) }, body: { value: body, meaning: The body of a node written inline in its declaration }, data: { value: data, meaning: Sets the data of a node as in force at the date of the assembly, for the rules that read it }, start: { value: start, meaning: Starts the component with its dependencies and its entry points }, limited: { value: limited, meaning: A capability: a realization limited to the methods its consumer uses (since g83) }, amended: { value: amended, meaning: A body as the amendments in force at the date of the assembly make it, in their order (since g105) }, periods: { value: periods, meaning: The periods of a program whose graph changes at known dates, each built when it starts, and the one of the day (since g106) }, dated: { value: dated, meaning: An entry point of such a program: each call answered by the entry of the period of the day (since g106) }, title: { value: title, meaning: The title of an entry point, given to start }, fields: { value: fields, meaning: The simple fields of an entry point, which the kind of the component reads }, entry: { value: value, meaning: What an entry point is, once built }, guards: { value: guards, meaning: The rules that guard an entry point, built, in the order of its guards (since g154) }, address: { value: address, meaning: What start gives back when the component answers somewhere }, code: { value: code, meaning: What start gives back when the component ends with an exit code }, leading: { value: leading, meaning: The prelude's module that leads the names of packages for a program Node.js runs (since g99) }, lead: { value: lead, meaning: What that module exports: given where the names lead and the launcher's URL, it leads them } }
 
+### trame install, on the command line
+
+Standard · `InstallCommand`
+
+- Maintained by: trame
+- Source: Trame, its command line: trame install (since g174)
+- Constants: { install: { value: install, meaning: Installs, from their lockfiles, the packages the project reads where they lie: the repository's, its libraries', its own } }
+
 ### Trame's commands
 
 Standard · `TrameCommands`
@@ -1270,7 +1310,7 @@ Decision · `DocComment`
 Decision · `KeptCommands`
 
 - Decided by: trame
-- Value: init, doctor, help, manifest, measure
+- Value: init, doctor, help, manifest, measure, install
 - Rejected: Check, a command that compiles and judges, writing nothing, plan does it, a command like the others; Every command kept until a library offers it, a project could not replace a command of the engine, and the passage to commands the projects compose would need a second form of the rule; No command kept, a project whose graph does not load, or that does not exist yet, could not be repaired, asked about or started
 
 ### The language's names
@@ -1693,6 +1733,15 @@ Function · `MachineOutputs` · **held**
 - Parameters: { values: std/algebra.ValueTypes, json: std/text.JsonFormatting, positions: engine.Positions, prelude: architecture.Prelude, counts: std/algebra.Counts, messages: messages.OutputMessages }
 - Serves: A single source of truth
 - Depends on: Positions, Prelude, Messages of the outputs
+
+### Where the packages a project reads lie
+
+Function · `PackagesWhereTheyLie` · **held**
+
+- Owner: trame
+- Parameters: { project: engine.Project, reading: architecture.FileReading, paths: architecture.Paths, layout: conventions.Layout }
+- Serves: A specification that runs
+- Depends on: Project, File reading, Paths, Project layout
 
 ### Payload
 
@@ -2181,6 +2230,16 @@ Message catalog · `ViewWords`
 - Written in: Language
 
 ## Trame · Packages
+
+### npm's clean install
+
+Standard · `NpmCleanInstall`
+
+- Maintained by: trame
+- Source: npm documentation: npm ci
+- Address: https://docs.npmjs.com/cli/commands/npm-ci
+- Constants: { ci: { value: ci, meaning: Installs the packages the lockfile names, as it names them, and writes neither the manifest nor the lockfile } }
+- Serves: A single source of truth
 
 ### npm's lockfile
 
@@ -2749,7 +2808,7 @@ Implementation · `NodeTerminal` · **held**
 Implementation · `NoInstallsInTest` · **held**
 
 - Owner: trame
-- Parameters: { exitStatus: std/system.ExitStatus, writing: architecture.FileWriting, paths: architecture.Paths, layout: conventions.Layout, lock: packages.NpmLockfile }
+- Parameters: { exitStatus: std/system.ExitStatus, writing: architecture.FileWriting, paths: architecture.Paths, layout: conventions.Layout, lock: packages.NpmLockfile, specifiers: std/system.NodeModuleSpecifiers }
 - Implements: Packages installed
 - Depends on: File writing, Paths, Project layout, npm's lockfile
 
@@ -2758,8 +2817,9 @@ Implementation · `NoInstallsInTest` · **held**
 Implementation · `NpmInstall` · **held**
 
 - Owner: trame
-- Parameters: { npm: std/system.NpmCli, node: std/system.NodeCli, events: std/system.NodeEvents, exitStatus: std/system.ExitStatus }
+- Parameters: { npm: std/system.NpmCli, clean: packages.NpmCleanInstall, node: std/system.NodeCli, events: std/system.NodeEvents, exitStatus: std/system.ExitStatus }
 - Implements: Packages installed
+- Depends on: npm's clean install
 
 ### npm's reports
 
@@ -4798,6 +4858,20 @@ Release · `G173`
 - Language archived: 65b7699c17b5b8d9
 - Releases: Trame on the command line
 - Assembled by: Generation 172
+
+### Generation 174
+
+Release · `G174`
+
+- Released by: trame
+- Version: g174
+- Released on: 2026-12-18
+- What changes: trame install: the engine installs a project's packages where they lie, from the graph, by the run plan's rule (PackagesWhereTheyLie); the launcher asks it when they are missing
+- Fingerprint: 9c72d5e65a666f66
+- Language: shared
+- Language archived: 65b7699c17b5b8d9
+- Releases: Trame on the command line
+- Assembled by: Generation 173
 
 ### Generation 18
 
@@ -7194,9 +7268,9 @@ Function · `SdlcEvidence` · **held**
 Function · `ShipmentRunPlan` · **held**
 
 - Owner: trame
-- Parameters: { line: conventions.TrameCommands, project: engine.Project, layout: conventions.Layout, reading: architecture.FileReading, paths: architecture.Paths, encodings: std/system.NodeEncodings, values: std/algebra.ValueTypes, sequences: std/algebra.Sequences, posix: std/system.Posix, formats: std/tooling.AnswerFormats, media: std/web.MediaTypes, long: std/tooling.LongOptions, standard: std/tooling.StandardOptions }
+- Parameters: { line: conventions.TrameCommands, project: engine.Project, lying: engine.PackagesWhereTheyLie, layout: conventions.Layout, reading: architecture.FileReading, paths: architecture.Paths, encodings: std/system.NodeEncodings, values: std/algebra.ValueTypes, sequences: std/algebra.Sequences, posix: std/system.Posix, formats: std/tooling.AnswerFormats, media: std/web.MediaTypes, long: std/tooling.LongOptions, standard: std/tooling.StandardOptions }
 - Serves: A specification that runs
-- Depends on: Trame's commands, Project, Project layout, File reading, Paths
+- Depends on: Trame's commands, Project, Where the packages a project reads lie, Project layout, File reading, Paths
 
 ### Every way, checked
 

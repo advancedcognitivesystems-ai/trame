@@ -1,14 +1,14 @@
 # Switches
 
-*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 17 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
+*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 18 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **2104 branches in 118 bodies; 0 strategies hidden**
+> **2107 branches in 120 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
 | Rule | A decided value against what the body receives or is answered: a rule of the product | 174 |
-| Data | What the body receives, or what a port answers with it: the product's data | 1700 |
+| Data | What the body receives, or what a port answers with it: the product's data | 1703 |
 | Decided | A decided value alone: a flag, a threshold | 9 |
 | Answer | What a port answers alone, or a failure caught | 81 |
 | Own workings | Nothing the graph passes: the body's constants and its own values | 140 |
@@ -188,8 +188,8 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Read the repository's settings](sdlc.md#ReadTheRepositorySettings) | `src/code/sdlc/read-the-repository-settings.ts:16` | a presence | `JSON.stringify(d.decided)` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.53.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | one way |
 | [Read the repository's settings](sdlc.md#ReadTheRepositorySettings) | `src/code/sdlc/read-the-repository-settings.ts:16` | a presence | `JSON.stringify(d.found)` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.53.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | both ways |
 | [A measure recorded](shipping.md#MeasureRecording) | `src/code/commands/measure-records.ts:48` | a truth | `reading.existsSync(file)` | [Paths](architecture.md#Paths), [Where measures are kept](shipping.md#MeasureRecords) | one way |
-| [The plan of a run elsewhere](shipping.md#ShipmentRunPlan) | `src/code/commands/run-plan.ts:80` | a presence | `lib !== undefined && locked(lib.home)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | one way |
-| [The plan of a run elsewhere](shipping.md#ShipmentRunPlan) | `src/code/commands/run-plan.ts:101` | a presence | `generationLock !== undefined && generationLock !== repositoryLock` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | one way |
+| [The plan of a run elsewhere](shipping.md#ShipmentRunPlan) | `src/code/commands/run-plan.ts:82` | a presence | `lib !== undefined && locked(lib.home)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | one way |
+| [The plan of a run elsewhere](shipping.md#ShipmentRunPlan) | `src/code/commands/run-plan.ts:103` | a presence | `generationLock !== undefined && generationLock !== repositoryLock` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | one way |
 | [Checks of a body](syntax.md#BodyChecks) | `src/code/syntax/checks.ts:48` | a truth | `i.typeOnly \|\| isPrelude(i.module)` | [The prelude's public API](conventions.md#PreludeApi) | both ways |
 | [Syntax reader](syntax.md#SyntaxReader) | `src/code/syntax/reader.ts:328` | a truth | `reading.existsSync(deps.paths.join(dir, deps.layout.configuration))` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths) | both ways |
 | [Syntax reader](syntax.md#SyntaxReader) | `src/code/syntax/reader.ts:343` | a presence | `project === undefined` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths) | one way |
@@ -221,6 +221,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Examples](commands.md#Examples) | 8 | 0 |
 | [Help](commands.md#Help) | 7 | 0 |
 | [Start a project](commands.md#Init) | 24 | 11 |
+| [Install the packages the project reads](commands.md#Install) | 2 | 1 |
 | [Preparation](commands.md#Preparation) | 38 | 8 |
 | [What a person may do to a project, through the API](commands.md#ProjectActs) | 4 | 1 |
 | [The project's commands](commands.md#ProjectCommands) | 12 | 8 |
@@ -235,7 +236,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Ship](commands.md#Ship) | 60 | 13 |
 | [What a project takes, written](commands.md#Taking) | 22 | 1 |
 | [Test the laws](commands.md#TestKinds) | 3 | 0 |
-| [Upgrade](commands.md#Upgrade) | 11 | 1 |
+| [Upgrade](commands.md#Upgrade) | 11 | 5 |
 | [Write the manifest](commands.md#WriteManifest) | 19 | 5 |
 | [Style of a delivered page](delivery.md#DeliveredStyle) | 1 | 1 |
 | [The names a bundle is led by](delivery.md#NamesLed) | 1 | 0 |
@@ -253,6 +254,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Laws](engine.md#Laws) | 41 | 21 |
 | [Lock](engine.md#Lock) | 16 | 2 |
 | [Machine outputs](engine.md#MachineOutputs) | 18 | 14 |
+| [Where the packages a project reads lie](engine.md#PackagesWhereTheyLie) | 2 | 0 |
 | [Payload](engine.md#PayloadBuilder) | 7 | 2 |
 | [Project](engine.md#Project) | 7 | 1 |
 | [The runs of a project](engine.md#ProjectRuns) | 5 | 4 |
@@ -297,7 +299,7 @@ What the body receives, or what a port answers with it: the product's data
 | [A measure recorded](shipping.md#MeasureRecording) | 4 | 2 |
 | [Who a program is given](shipping.md#ProgramPerson) | 4 | 4 |
 | [Evidence of the SDLC](shipping.md#SdlcEvidence) | 6 | 3 |
-| [The plan of a run elsewhere](shipping.md#ShipmentRunPlan) | 13 | 7 |
+| [The plan of a run elsewhere](shipping.md#ShipmentRunPlan) | 12 | 7 |
 | [Ship only what holds](shipping.md#ShipOnlyWhatHolds) | 1 | 1 |
 | [Checks of a body](syntax.md#BodyChecks) | 7 | 6 |
 | [Syntax reader](syntax.md#SyntaxReader) | 50 | 33 |

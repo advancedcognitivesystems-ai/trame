@@ -1,8 +1,8 @@
 # Callers
 
-*Who may call each entry point, from where, and the records it reaches that belong to someone, as of 17 December 2026. Its audience says who may call it; its trigger says where from. Records that belong to a person or a tenant ask an audience that carries that identity, or one that reaches every owner's records; until identification comes (C7), nothing checks who calls.*
+*Who may call each entry point, from where, and the records it reaches that belong to someone, as of 18 December 2026. Its audience says who may call it; its trigger says where from. Records that belong to a person or a tenant ask an audience that carries that identity, or one that reaches every owner's records; until identification comes (C7), nothing checks who calls.*
 
-> **24 entry points for 2 audiences; 0 of them reach records that belong to someone**
+> **25 entry points for 2 audiences; 0 of them reach records that belong to someone**
 
 | Entry point | For | Called from | Records it reaches that belong to someone |
 |---|---|---|---|
@@ -17,6 +17,7 @@
 | [Measure what the scenarios run](commands.md#Measure) | [Anyone](../std/releases/0.53.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [Amend](commands.md#Amend) | [Anyone](../std/releases/0.53.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [Upgrade](commands.md#Upgrade) | [Anyone](../std/releases/0.53.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
+| [Install the packages the project reads](commands.md#Install) | [Anyone](../std/releases/0.53.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [Fill the registry](commands.md#Registry) | [Anyone](../std/releases/0.53.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [Start a project](commands.md#Init) | [Anyone](../std/releases/0.53.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [Assemble a component](commands.md#Assemble) | [Anyone](../std/releases/0.53.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |

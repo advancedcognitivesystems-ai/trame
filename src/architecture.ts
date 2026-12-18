@@ -154,6 +154,11 @@ export interface PackageInstalls {
    * (since g100): the exit status of the installer.
    */
   install(root: string): Promise<number>
+  /**
+   * Installs the packages a directory's lockfile names, as it names them, writing neither its manifest nor its lockfile
+   * (since g174): what a repository just cloned lacks. The exit status of the installer.
+   */
+  restore(root: string): Promise<number>
 }
 export interface Programs {
   /** Runs a TypeScript program (another engine) in a directory: its standard output comes back, its errors go to the terminal. */

@@ -1,8 +1,8 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 17 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 18 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **64 architecture decisions, 54 held by the nodes that apply them**
+> **65 architecture decisions, 55 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -10,6 +10,7 @@
 | [The scenarios run each branch both ways](branches.md#BranchesRunBothWays) | **held** | [How a branch is classed](branches.md#BranchClassing), [Which branches the scenarios run both ways](branches.md#BranchesTested) |
 | [Trame's page, assembled](browser.md#OurPageAssembled) | **held** | [The browser runs the page](browser.md#TheBrowserRunsThePage) |
 | [What the scenarios run is measured on demand, and kept as evidence](commands.md#MeasureAsEvidence) | **held** | [Measure what the scenarios run](commands.md#Measure), [A measure in a fresh process](engine.md#FreshMeasure), [A measure recorded](shipping.md#MeasureRecording), [Where measures are kept](shipping.md#MeasureRecords) |
+| [A project's packages installed by the engine, from the graph](commands.md#InstalledByTheEngine) | **held** | [Install the packages the project reads](commands.md#Install), [Where the packages a project reads lie](engine.md#PackagesWhereTheyLie) |
 | [The punctuation is the language's](documents.md#PunctuationOfTheLanguage) | **held** | [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [Language](messages.md#Language) |
 | [The language receives the graph's values](engine.md#TheLanguageReceivesTheGraph) | **held** | [Graph](engine.md#GraphApi), [Views](engine.md#Views) |
 | [The laws are requirements](engine.md#LawsAreRequirements) | **held** | [Laws](engine.md#Laws), [Views](engine.md#Views) |
@@ -164,6 +165,28 @@ Consequences: A build counts nothing, as before g156. The engine's API measures 
 - Serves: [Every choice is a strategy of its domain](product.md#StrategiesOfTheirDomain)
 - Applied by: [Measure what the scenarios run](commands.md#Measure), [A measure in a fresh process](engine.md#FreshMeasure), [A measure recorded](shipping.md#MeasureRecording), [Where measures are kept](shipping.md#MeasureRecords)
 
+<a id="InstalledByTheEngine"></a>
+
+### A project's packages installed by the engine, from the graph
+
+`InstalledByTheEngine` · `src/commands.ts:410` · status: **held** · published
+
+The packages a project reads are installed where they lie by the engine, by the rule the run plan follows on a runner (since g174).
+
+Context: A repository just cloned holds no packages, and a project's libraries and the engine's check of its types need them. A runner of GitHub installs what the run plan says, from the graph; on a person's machine nothing did, and the launcher, written outside the graph, guessed the directories by walking up the files.
+
+Consequences: The run plan and trame install read one rule (PackagesWhereTheyLie): the repository's packages, each library's where it lies, the project's, each from its lockfile. The engine keeps trame install; the launcher installs the engine's own packages only, then asks trame install of the engine it belongs to, or its home pins, when the project's packages are missing.
+
+| Rejected | Why |
+|---|---|
+| The launcher walks the directories above the project | a second rule beside the engine's, guessed from the files, which the graph never sees |
+| Every command installs first | a function cannot write, and a command a project replaces could not load its graph to say so |
+| A person runs npm ci in each project | walking the repository by hand, which a command of Trame is for |
+
+- Decided by: trame
+- Serves: [A single source of truth](product.md#SingleSource)
+- Applied by: [Where the packages a project reads lie](engine.md#PackagesWhereTheyLie), [Install the packages the project reads](commands.md#Install)
+
 ## Trame · Documents
 
 <a id="PunctuationOfTheLanguage"></a>
@@ -194,7 +217,7 @@ Consequences: libs/documents' decision of the language the documents are written
 
 ### The language receives the graph's values
 
-`TheLanguageReceivesTheGraph` · `src/engine.ts:367` · status: **held** · published
+`TheLanguageReceivesTheGraph` · `src/engine.ts:381` · status: **held** · published
 
 The kinds and the views are files, not nodes: what they write is given to them by the engine, from the graph.
 
@@ -215,7 +238,7 @@ Consequences: The engine gives them the graph's values through the graph they re
 
 ### The laws are requirements
 
-`LawsAreRequirements` · `src/engine.ts:385` · status: **held** · published
+`LawsAreRequirements` · `src/engine.ts:399` · status: **held** · published
 
 Each law of the kinds and the views is a requirement of the module laws: a pure rule, with its acceptance criteria. The functions "Laws" and "Views" observe a kind on nodes drawn at random, or a view on the graph, and ask the rule whether what they saw keeps the law; they phrase what breaks it.
 
@@ -260,7 +283,7 @@ Consequences: Each language has its module (how Trame reads it, what Trame write
 
 ### A catalog counts in its language
 
-`CountsInTheLanguage` · `src/messages.ts:966` · status: **held** · published
+`CountsInTheLanguage` · `src/messages.ts:972` · status: **held** · published
 
 A count and its noun follow the plural rules of the language the catalog is written in, with the forms the catalog writes for each category; nothing below the catalogs presumes a language.
 
@@ -306,7 +329,7 @@ Consequences: Page and the page's program are libs/documents'; the engine assemb
 
 ### The sources of the origins are chosen
 
-`OriginsChosen` · `src/platform.ts:758` · status: **held** · published
+`OriginsChosen` · `src/platform.ts:763` · status: **held** · published
 
 Where a package comes from is a strategy per origin, chosen with the others: never named by what dispatches to it.
 
@@ -327,7 +350,7 @@ Consequences: Each strategy answers for its origin (a word of std's PackageOrigi
 
 ### A project reaches Trame from npm
 
-`ProjectsFromNpm` · `src/platform.ts:774` · status: **unknown** · published
+`ProjectsFromNpm` · `src/platform.ts:779` · status: **unknown** · published
 
 The engine installs from npm the language and the libraries a project references there (since g172).
 
@@ -348,7 +371,7 @@ Consequences: The engine chooses libs/npm's source of the origin npm beside the 
 
 ### What the scenarios run is measured by V8
 
-`MeasuredByV8OnTheMachine` · `src/platform.ts:824` · status: **held** · published
+`MeasuredByV8OnTheMachine` · `src/platform.ts:829` · status: **held** · published
 
 Node.js's inspector counts each block of the code as it runs; a measure inside another leaves it whole.
 

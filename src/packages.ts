@@ -187,6 +187,21 @@ export const NpmLockfile = standard({
 })
 
 /**
+ * npm's clean install
+ * Installs a directory's packages exactly as its lockfile names them, in a node_modules made anew, writing neither its
+ * manifest nor its lockfile: what a runner installs, and what a repository just cloned lacks (since g174).
+ */
+export const NpmCleanInstall = standard({
+  owner: "trame",
+  serves: [SingleSource],
+  source: "npm documentation: npm ci",
+  url: "https://docs.npmjs.com/cli/commands/npm-ci",
+  constants: {
+    ci: { value: "ci", meaning: "Installs the packages the lockfile names, as it names them, and writes neither the manifest nor the lockfile" },
+  },
+})
+
+/**
  * The people of the repository
  * Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
  */
