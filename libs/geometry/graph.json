@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17",
+  "generated": "2026-12-18",
   "nodes": [
     {
       "id": "angles.Angle",
@@ -39,7 +39,8 @@
         "packageName": "ci",
         "version": "0.16.0",
         "joins": "library",
-        "from": "registry"
+        "from": "path",
+        "at": "../../ci/releases/0.16.0"
       },
       "diagnostics": []
     },
@@ -53,7 +54,8 @@
         "packageName": "judgment",
         "version": "0.8.0",
         "joins": "library",
-        "from": "registry"
+        "from": "path",
+        "at": "../judgment/releases/0.8.0"
       },
       "diagnostics": []
     },
@@ -67,9 +69,12 @@
         "packageName": "trame",
         "version": "172",
         "joins": "language",
-        "from": "registry"
+        "from": "path",
+        "at": "../../generations/g172"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: trame 173 is out, the reference names 172: trame upgrade trame moves it"
+      ]
     },
     {
       "id": "packages.People",
@@ -81,7 +86,8 @@
         "packageName": "team",
         "version": "0.4.0",
         "joins": "library",
-        "from": "registry"
+        "from": "path",
+        "at": "../team/releases/0.4.0"
       },
       "diagnostics": []
     },
@@ -95,7 +101,8 @@
         "packageName": "std",
         "version": "0.53.0",
         "joins": "library",
-        "from": "registry"
+        "from": "path",
+        "at": "../../std/releases/0.53.0"
       },
       "diagnostics": []
     },
@@ -329,7 +336,8 @@
         "packageName": "commands",
         "version": "0.10.0",
         "joins": "library",
-        "from": "registry"
+        "from": "path",
+        "at": "../commands/releases/0.10.0"
       },
       "diagnostics": []
     },
@@ -355,7 +363,8 @@
         "packageName": "documents",
         "version": "0.9.0",
         "joins": "library",
-        "from": "registry"
+        "from": "path",
+        "at": "../documents/releases/0.9.0"
       },
       "diagnostics": []
     },
@@ -379,7 +388,8 @@
         "packageName": "npm",
         "version": "0.4.0",
         "joins": "library",
-        "from": "registry"
+        "from": "path",
+        "at": "../npm/releases/0.4.0"
       },
       "diagnostics": []
     },

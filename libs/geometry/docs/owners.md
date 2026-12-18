@@ -1,11 +1,11 @@
 # Owners
 
-*What each person must decide, settle or watch on 17 December 2026, and what they own.*
+*What each person must decide, settle or watch on 18 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | ghalaax | 0 | 0 | 0 | 3 |
-| trame | 0 | 0 | 2 | 29 |
+| trame | 0 | 0 | 3 | 29 |
 
 <a id="ghalaax"></a>
 
@@ -27,6 +27,7 @@ Nothing to decide or watch.
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `package-newer` | trame 173 is out, the reference names 172: trame upgrade trame moves it | [Trame](packages.md#Language) | trame |  |
 | warning | `shipment-awaits` | To ship: The library of geometry is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of geometry](sdlc.md#TheLibrary) | trame |  |
 
