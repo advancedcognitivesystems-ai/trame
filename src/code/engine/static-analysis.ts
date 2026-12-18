@@ -873,6 +873,7 @@ const body = (deps: Deps) => {
       S.GreaterThanToken, S.GreaterThanEqualsToken, S.EqualsEqualsEqualsToken, S.ExclamationEqualsEqualsToken, S.EqualsEqualsToken, S.ExclamationEqualsToken])
     const product = new Set([S.AsteriskToken, S.AsteriskEqualsToken])
     const quotient = new Set([S.SlashToken, S.SlashEqualsToken])
+    const mixes = new Set([...together, ...product, ...quotient])
     const isRatio = (q: string) => {
       const written = infos.get(q)?.props[QuantityField.ratio]
       return written !== undefined && JSON.parse(written) === true
@@ -882,10 +883,12 @@ const body = (deps: Deps) => {
     for (const sf of program.getSourceFiles()) {
       if (sf.isDeclarationFile || packaged(program, sf)) continue
       const visit = (n: ts.Node): void => {
-        if (ts.isBinaryExpression(n)) {
+        // Only an operator that puts two quantities together asks the compiler for their types (half of the binary
+        // expressions are &&, ??, || or =), and the right one only once the left is a quantity.
+        if (ts.isBinaryExpression(n) && mixes.has(n.operatorToken.kind)) {
           const op = n.operatorToken.kind
           const a = marked(checker.getTypeAtLocation(n.left), n.left)
-          const b = marked(checker.getTypeAtLocation(n.right), n.right)
+          const b = a === undefined ? undefined : marked(checker.getTypeAtLocation(n.right), n.right)
           if (a !== undefined && b !== undefined) {
             const where = reference(relative(root, sf.fileName), lineNumber(sf.getLineAndCharacterOfPosition(n.getStart(sf)).line))
             if (together.has(op) && a !== b) found.push(messages.quantitiesTogether(where, n.operatorToken.getText(sf), titleOf(a), titleOf(b)))

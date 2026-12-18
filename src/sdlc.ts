@@ -45,7 +45,7 @@ import { Html, Css, Svg } from "#std/html"
 import { ExitStatus } from "#std/system"
 import { BrowserLoading } from "#std/platform"
 import { Counts } from "#std/algebra"
-import { Test, Browser, FileReading, FileTrees, Paths } from "./architecture"
+import { Test, Browser, FileReading, FileTrees, Paths, ProjectsRead } from "./architecture"
 import { PageRegions } from "#documents/page"
 import { DocumentMarkup } from "#documents/markup"
 import { AttributeSelector } from "#documents/html"
@@ -63,6 +63,7 @@ import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { RepositoryApi, RepositoryKept, RepositoryCompared, GitHubCliRepository, RepositoryInMemory } from "#std/repository"
 import type { RepositorySettings, RepositoryState } from "#std/repository"
 import { amend } from "../kinds/amendment"
+import { removal } from "../kinds/removal"
 
 // How a new version of Trame becomes the one projects run, in Trame's graph. The engine described by the graph is
 // assembled into a program (the candidate); it plays the laws of the kinds and the views; the rules of the
@@ -704,6 +705,54 @@ export const RepositoryProjects = decision<readonly RepositoryProject[]>({
   },
 })
 
+/**
+ * What a project of Trame's repository reads
+ * The projects the repository's projects say it reads besides its libraries, by their directories; none for a
+ * project the repository does not hold.
+ */
+export const ReadAsTheRepositorySays = fn({
+  owner: "trame", implements: [ProjectsRead], serves: [SingleSource],
+  deps: { projects: RepositoryProjects, paths: Paths },
+  body: ({ projects, paths }) => ({
+    of: (repository, root) => {
+      const dirOf = (p: RepositoryProject) => paths.resolve(repository, p.dir)
+      const reads = projects.find((p) => dirOf(p) === paths.resolve(root))?.reads ?? []
+      return projects.filter((p) => reads.includes(p.name)).map(dirOf)
+    },
+  }),
+})
+
+/**
+ * What a project reads, as the repository says
+ * Wherever the engine installs a project's packages (trame install on a machine, the plan of a run, the scenarios),
+ * the projects it reads besides its libraries are those Trame's repository says.
+ */
+export const ReadsOfTheRepository = binding({
+  owner: "trame",
+  chooses: [ReadAsTheRepositorySays],
+  environments: [Local, Test],
+  follows: [Strategy],
+  serves: [SingleSource],
+})
+
+/**
+ * What a project reads is said once
+ * The repository's projects say what each one reads besides its libraries; a propagation carries those first, and the
+ * engine installs their packages with the project's, on a machine as on a runner.
+ */
+export const ReadsSaidOnce = adr({
+  owner: "trame",
+  context: "Trame's scenarios compile Poselia, whose code imports three. trame install, which installs the repository's packages, each library's and the project's, left Poselia's out: on a repository just cloned, six scenarios of Trame failed. Trame's workflows installed them only because their settings listed apps/poselia by hand, and the repository's projects said Trame read the example alone.",
+  consequences: "RepositoryProjects says what each project reads besides its libraries: a propagation carries those first, and the engine installs their packages with the project's, by trame install on a machine and by the plan of a run on a runner (PackagesWhereTheyLie, through the port ProjectsRead). A workflow's settings install nothing besides.",
+  rejected: {
+    "The directories listed in each workflow's settings": "one list per workflow, which trame install never reads: a machine and a runner would install different things",
+    "Every project of the repository": "a build would wait for the packages of projects it never reads",
+    "A package of the graph that joins as a project read": "a word the manifest, the upgrade and npm's manifests would each have to leave aside",
+  },
+  serves: [SingleSource],
+  appliedBy: [ReadsOfTheRepository],
+})
+
 // The repository's site (D2, std 0.40.0, ci 0.12.0) -------------------------------------------------------------------
 
 /**
@@ -1271,3 +1320,28 @@ export const RepositoryProjectsAmendment2 = amend(RepositoryProjects, { value: [
  * Trame in public: libs/npm is a project of the repository, carried after the libraries it imports
  */
 export const RepositoryProjectsAmendment3 = amend(RepositoryProjects, { value: [{ name: "trame", dir: ".", runners: "RunnersWritten", reads: ["reservations"] }, { name: "std", dir: "std", runners: "RunnersWritten" }, { name: "ci", dir: "ci", runners: "RunnersWritten" }, { name: "team", dir: "libs/team", runners: "RunnersWritten" }, { name: "data", dir: "libs/data", runners: "RunnersWritten" }, { name: "machine", dir: "libs/machine", runners: "RunnersWritten" }, { name: "judgment", dir: "libs/judgment", runners: "RunnersWritten" }, { name: "commands", dir: "libs/commands", runners: "RunnersWritten" }, { name: "documents", dir: "libs/documents", runners: "RunnersWritten" }, { name: "npm", dir: "libs/npm", runners: "RunnersWritten" }, { name: "access", dir: "libs/access", runners: "RunnersWritten" }, { name: "signatures", dir: "libs/signatures", runners: "RunnersWritten" }, { name: "geometry", dir: "libs/geometry" }, { name: "reservations", dir: "examples/reservations", runners: "RunnersWritten", scenarios: true }, { name: "poselia", dir: "apps/poselia", runners: "RunnersWritten" }] }, { owner: "claude", why: "Trame in public: libs/npm is a project of the repository, carried after the libraries it imports", from: "2026-12-16", replaces: [RepositoryProjectsAmendment2] })
+
+/**
+ * Trame reads Poselia: its scenarios compile it
+ */
+export const RepositoryProjectsAmendment4 = amend(RepositoryProjects, { value: [{ name: "trame", dir: ".", runners: "RunnersWritten", reads: ["reservations", "poselia"] }, { name: "std", dir: "std", runners: "RunnersWritten" }, { name: "ci", dir: "ci", runners: "RunnersWritten" }, { name: "team", dir: "libs/team", runners: "RunnersWritten" }, { name: "data", dir: "libs/data", runners: "RunnersWritten" }, { name: "machine", dir: "libs/machine", runners: "RunnersWritten" }, { name: "judgment", dir: "libs/judgment", runners: "RunnersWritten" }, { name: "commands", dir: "libs/commands", runners: "RunnersWritten" }, { name: "documents", dir: "libs/documents", runners: "RunnersWritten" }, { name: "npm", dir: "libs/npm", runners: "RunnersWritten" }, { name: "access", dir: "libs/access", runners: "RunnersWritten" }, { name: "signatures", dir: "libs/signatures", runners: "RunnersWritten" }, { name: "geometry", dir: "libs/geometry" }, { name: "reservations", dir: "examples/reservations", runners: "RunnersWritten", scenarios: true }, { name: "poselia", dir: "apps/poselia", runners: "RunnersWritten" }] }, { owner: "claude", why: "Trame's scenarios compile Poselia: what Trame reads is installed with it (g175), and carried before it", from: "2026-12-18", replaces: [RepositoryProjectsAmendment3] })
+
+/**
+ * The pull requests' workflow installs nothing besides
+ * What Trame reads is installed by the rule of the engine (g175): the directory listed by hand leaves the settings.
+ */
+export const PoseliaNoLongerListedForPullRequests = removal(PullRequestsOnGitHub, "value.alsoInstalls", {
+  owner: "claude",
+  why: "Trame reads Poselia, as the repository's projects say: the engine installs its packages (g175), and nothing reads this list for it any more",
+  from: "2026-12-18",
+})
+
+/**
+ * The workflow that publishes on npm installs nothing besides
+ * What Trame reads is installed by the rule of the engine (g175): the directory listed by hand leaves the settings.
+ */
+export const PoseliaNoLongerListedForNpm = removal(NpmSettings, "value.alsoInstalls", {
+  owner: "claude",
+  why: "Trame reads Poselia, as the repository's projects say: the engine installs its packages (g175), and nothing reads this list for it any more",
+  from: "2026-12-18",
+})

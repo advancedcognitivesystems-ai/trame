@@ -767,6 +767,7 @@ export const ScenarioMessages = catalog({
     doctorAllAnswered: (answered: number) => `trame doctor asks ${answered} questions of the machine, and each is answered`,
     installedWhereTheyLie: () => "trame install, on a project just cloned, installs the packages of each directory the run plan installs, and says each",
     installedOnce: () => "Asked again, trame install installs nothing and says the packages are there",
+    installsWhatItReads: () => "Trame's packages are installed with those of the projects it reads besides its libraries, as the repository's projects say: the example's",
     doctorSaysWhatFails: () => "A program that does not print what it was given fails the doctor, which says so",
     graphPagePasses: () => "A graph page that shows everything passes, and says so",
     graphPageFails: () => "A graph page whose figure is not drawn, raising an error, fails and says why",

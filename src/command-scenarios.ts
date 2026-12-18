@@ -8,6 +8,7 @@ import { scenario } from "../kinds/scenario"
 import { decision } from "../kinds/decision"
 import { Process, WriteLog, TerminalLog, ProcessLog, Test, Clock, FileReading, FileWriting, FileTrees, Paths, CommandLine, AmendmentPlace } from "./architecture"
 import { Signatures, SealChecks, Attribution, AttributionCheck, type EvidenceRecord, type SealChecking, type SealWay } from "#signatures/seals"
+import { ReadAsTheRepositorySays } from "./sdlc"
 import { PayloadBuilder, Assembly, Project, PackagesWhereTheyLie, Compiler, Lock, References, DateBundle, Watching, ShipmentPipeline, Views, EngineFingerprint, ProjectRuns, FreshMeasure, Relaunched } from "./engine"
 import {
   CommandOrView, RenderView, Assemble, Assembler, TestKinds, Publish, Audit, Release, WriteManifest, Run,
@@ -1455,7 +1456,7 @@ export const DoctorAsks = scenario({
  */
 export const PackagesInstalledWhereTheyLie = scenario({
   owner: "trame",
-  verifies: [Install, PackagesWhereTheyLie, NoInstallsInTest],
+  verifies: [Install, PackagesWhereTheyLie, NoInstallsInTest, ReadAsTheRepositorySays],
   env: Test,
   deps: {
     install: Install, lying: PackagesWhereTheyLie, trees: FileTrees, reading: FileReading, paths: Paths, specifiers: NodeModuleSpecifiers,
@@ -1471,6 +1472,9 @@ export const PackagesInstalledWhereTheyLie = scenario({
       && installs.every((dir) => reading.existsSync(paths.join(dir, specifiers.packages)) && said.includes(commands.installing(dir))))
     const again = await install({ params: { command: command.install }, body: { args: [] } })
     check(messages.installedOnce(), again.status === exitStatus.success && terminalLog.lines().slice(said.length).includes(commands.installedAlready()))
+    // The project at the repository's root reads the example besides its libraries: its packages are installed with Trame's.
+    const { repository } = lying(currentProcess.cwd())
+    check(messages.installsWhatItReads(), lying(repository).installs.includes(currentProcess.cwd()))
   },
 })
 
