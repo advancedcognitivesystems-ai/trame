@@ -1812,6 +1812,27 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 175](#G175)
+- Assembled: [Generation 177](#G177)
+
+<a id="G177"></a>
+
+### Generation 177
+
+`G177` · `src/releases.ts:2640`
+
+g177: a project read apart (ModuleLoader.apart): the names another project leads stay inside, and std's page is bundled with its own on a runner
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 176](#G176).
+
+- Version: `g177`
+- Released on: 19 December 2026
+- Fingerprint: `22833e6ce16eaeec`
+- Language: the repository's, shared
+- Language archived: `65b7699c17b5b8d9`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 176](#G176)
 
 <a id="G18"></a>
 

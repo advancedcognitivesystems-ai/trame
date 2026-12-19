@@ -2,22 +2,32 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (19 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **49 days · 176 versions released · 1464 pieces of evidence**
+> **49 days · 177 versions released · 1473 pieces of evidence**
 
 ## 19 December 2026
 
 | What | Node | By |
 |---|---|---|
 | Released as g176 | [Generation 176](releases.md#G176) | trame |
+| Released as g177 | [Generation 177](releases.md#G177) | trame |
+| Deployed | [Advance](commands.md#Advance) | claude |
 | Deployed | [Advance](commands.md#Advance) | claude |
 | Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
+| Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
+| Check passed | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | claude |
 | Check passed | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | claude |
 | Check passed | [What the scenarios run is measured](sdlc.md#CoverageMeasured) | claude |
 | Built | [The candidate engine](sdlc.md#EngineCandidate) | claude |
 | Shipped | [The candidate engine](sdlc.md#EngineCandidate) | claude |
+| Built | [The candidate engine](sdlc.md#EngineCandidate) | claude |
+| Shipped | [The candidate engine](sdlc.md#EngineCandidate) | claude |
+| Built | [The graph page](sdlc.md#GraphPage) | claude |
+| Shipped | [The graph page](sdlc.md#GraphPage) | claude |
 | Built | [The graph page](sdlc.md#GraphPage) | claude |
 | Shipped | [The graph page](sdlc.md#GraphPage) | claude |
 | Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
+| Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
+| Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Built | [The npm workflow](sdlc.md#NpmWorkflow) | claude |
 | Shipped | [The npm workflow](sdlc.md#NpmWorkflow) | claude |
