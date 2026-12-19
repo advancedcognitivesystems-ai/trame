@@ -103,7 +103,7 @@ The main branch of the repository receives nothing but pull requests, and is nev
 | Case | Value |
 |---|---|
 | branch | main |
-| checks | trame, std, ci, data, team, machine, commands, documents, judgment, access, signatures, reservations · amended by [Poselia's check no longer required](#MainBranchAmendment4) |
+| checks | trame, std, ci, data, team, machine, commands, documents, judgment, npm, access, signatures, reservations · amended by [libs/npm's check required](#MainBranchAmendment5) |
 | upToDate | false |
 | approvals | 0 |
 | method | merge |
@@ -123,12 +123,12 @@ Decides 9 branches of the code:
 - [Read the repository's settings](#ReadTheRepositorySettings), `src/code/sdlc/read-the-repository-settings.ts:16`, Rule, `JSON.stringify(d.decided)`
 - [Read the repository's settings](#ReadTheRepositorySettings), `src/code/sdlc/read-the-repository-settings.ts:16`, Rule, `JSON.stringify(d.found)`
 
-> Overlap on `value.checks` of [How the repository merges into main](#MainBranch), between [C7: libs/access is a project of the repository; its check is required on each pull request](#MainBranchAmendment2), [C4: libs/signatures is a project of the repository; its check is required on each pull request](#MainBranchAmendment3) and [Poselia's check no longer required](#MainBranchAmendment4): [Poselia's check no longer required](#MainBranchAmendment4) prevails ("C4: libs/signatures is a project of the repository; its check is required on each pull request" replaces "C7: libs/access is a project of the repository; its check is required on each pull request"; "Poselia's check no longer required" replaces "C4: libs/signatures is a project of the repository; its check is required on each pull request").
+> Overlap on `value.checks` of [How the repository merges into main](#MainBranch), between [C7: libs/access is a project of the repository; its check is required on each pull request](#MainBranchAmendment2), [C4: libs/signatures is a project of the repository; its check is required on each pull request](#MainBranchAmendment3), [Poselia's check no longer required](#MainBranchAmendment4) and [libs/npm's check required](#MainBranchAmendment5): [libs/npm's check required](#MainBranchAmendment5) prevails ("C4: libs/signatures is a project of the repository; its check is required on each pull request" replaces "C7: libs/access is a project of the repository; its check is required on each pull request"; "Poselia's check no longer required" replaces "C4: libs/signatures is a project of the repository; its check is required on each pull request"; "libs/npm's check required" replaces "Poselia's check no longer required").
 
 - Decided by: trame
 - Rejected: Squashed, a branch would merge as one commit, and the generations it advances are each a commit; An approval required, the person who opens a pull request with their own account cannot approve it; Up to date with main first, each pull request would merge main into itself again, and run its checks again, whenever another one merged; The check of geometry, geometry runs from the registry of a machine, which a runner of GitHub does not have yet; Pages now, the site that gathers Trame's graph and Poselia's preview is still to be decided
 - Used by: [Set the repository's settings](#ApplyTheRepositorySettings), [Trame's settings, as std's commands read them](#OurCommandsSettled), [Trame's history is read on GitHub](#OurHistoryLinked), [Where Trame is on GitHub](#OurPlaceOnGitHub), [How Trame's pull requests are opened](#OurPullRequests), [Read the repository's settings](#ReadTheRepositorySettings), [The repository is set as the graph decides](#SettingTheRepository)
-- Amended by: [D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)](#MainBranchAmendment), [C7: libs/access is a project of the repository; its check is required on each pull request](#MainBranchAmendment2), [C4: libs/signatures is a project of the repository; its check is required on each pull request](#MainBranchAmendment3), [Poselia's check no longer required](#MainBranchAmendment4)
+- Amended by: [D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)](#MainBranchAmendment), [C7: libs/access is a project of the repository; its check is required on each pull request](#MainBranchAmendment2), [C4: libs/signatures is a project of the repository; its check is required on each pull request](#MainBranchAmendment3), [Poselia's check no longer required](#MainBranchAmendment4), [libs/npm's check required](#MainBranchAmendment5)
 
 <a id="NpmSettings"></a>
 
@@ -633,13 +633,13 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 </details>
 
-> Overlap on `value.checks` of [How the repository merges into main](#MainBranch), between [C7: libs/access is a project of the repository; its check is required on each pull request](#MainBranchAmendment2), [C4: libs/signatures is a project of the repository; its check is required on each pull request](#MainBranchAmendment3) and [Poselia's check no longer required](#MainBranchAmendment4): [Poselia's check no longer required](#MainBranchAmendment4) prevails ("C4: libs/signatures is a project of the repository; its check is required on each pull request" replaces "C7: libs/access is a project of the repository; its check is required on each pull request"; "Poselia's check no longer required" replaces "C4: libs/signatures is a project of the repository; its check is required on each pull request").
+> Overlap on `value.checks` of [How the repository merges into main](#MainBranch), between [C7: libs/access is a project of the repository; its check is required on each pull request](#MainBranchAmendment2), [C4: libs/signatures is a project of the repository; its check is required on each pull request](#MainBranchAmendment3), [Poselia's check no longer required](#MainBranchAmendment4) and [libs/npm's check required](#MainBranchAmendment5): [libs/npm's check required](#MainBranchAmendment5) prevails ("C4: libs/signatures is a project of the repository; its check is required on each pull request" replaces "C7: libs/access is a project of the repository; its check is required on each pull request"; "Poselia's check no longer required" replaces "C4: libs/signatures is a project of the repository; its check is required on each pull request"; "libs/npm's check required" replaces "Poselia's check no longer required").
 
 - Decided by: claude
 - Reason: C7: libs/access is a project of the repository; its check is required on each pull request
 - In force from: 7 December 2026
 - Amends: [How the repository merges into main](#MainBranch)
-- Overlaps: [C4: libs/signatures is a project of the repository; its check is required on each pull request](#MainBranchAmendment3), [Poselia's check no longer required](#MainBranchAmendment4)
+- Overlaps: [C4: libs/signatures is a project of the repository; its check is required on each pull request](#MainBranchAmendment3), [Poselia's check no longer required](#MainBranchAmendment4), [libs/npm's check required](#MainBranchAmendment5)
 - Replaced by: [C4: libs/signatures is a project of the repository; its check is required on each pull request](#MainBranchAmendment3)
 
 <a id="MainBranchAmendment2Approval"></a>
@@ -666,14 +666,14 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 </details>
 
-> Overlap on `value.checks` of [How the repository merges into main](#MainBranch), between [C7: libs/access is a project of the repository; its check is required on each pull request](#MainBranchAmendment2), [C4: libs/signatures is a project of the repository; its check is required on each pull request](#MainBranchAmendment3) and [Poselia's check no longer required](#MainBranchAmendment4): [Poselia's check no longer required](#MainBranchAmendment4) prevails ("C4: libs/signatures is a project of the repository; its check is required on each pull request" replaces "C7: libs/access is a project of the repository; its check is required on each pull request"; "Poselia's check no longer required" replaces "C4: libs/signatures is a project of the repository; its check is required on each pull request").
+> Overlap on `value.checks` of [How the repository merges into main](#MainBranch), between [C7: libs/access is a project of the repository; its check is required on each pull request](#MainBranchAmendment2), [C4: libs/signatures is a project of the repository; its check is required on each pull request](#MainBranchAmendment3), [Poselia's check no longer required](#MainBranchAmendment4) and [libs/npm's check required](#MainBranchAmendment5): [libs/npm's check required](#MainBranchAmendment5) prevails ("C4: libs/signatures is a project of the repository; its check is required on each pull request" replaces "C7: libs/access is a project of the repository; its check is required on each pull request"; "Poselia's check no longer required" replaces "C4: libs/signatures is a project of the repository; its check is required on each pull request"; "libs/npm's check required" replaces "Poselia's check no longer required").
 
 - Decided by: claude
 - Reason: C4: libs/signatures is a project of the repository; its check is required on each pull request
 - In force from: 10 December 2026
 - Amends: [How the repository merges into main](#MainBranch)
 - Replaces: [C7: libs/access is a project of the repository; its check is required on each pull request](#MainBranchAmendment2)
-- Overlaps: [Poselia's check no longer required](#MainBranchAmendment4)
+- Overlaps: [Poselia's check no longer required](#MainBranchAmendment4), [libs/npm's check required](#MainBranchAmendment5)
 - Replaced by: [Poselia's check no longer required](#MainBranchAmendment4)
 - Overlapped by: [C7: libs/access is a project of the repository; its check is required on each pull request](#MainBranchAmendment2)
 
@@ -703,14 +703,47 @@ Decided on 19 December (ADR ApartFromTrame): a pull request into main passes the
 
 </details>
 
-> Overlap on `value.checks` of [How the repository merges into main](#MainBranch), between [C7: libs/access is a project of the repository; its check is required on each pull request](#MainBranchAmendment2), [C4: libs/signatures is a project of the repository; its check is required on each pull request](#MainBranchAmendment3) and [Poselia's check no longer required](#MainBranchAmendment4): [Poselia's check no longer required](#MainBranchAmendment4) prevails ("C4: libs/signatures is a project of the repository; its check is required on each pull request" replaces "C7: libs/access is a project of the repository; its check is required on each pull request"; "Poselia's check no longer required" replaces "C4: libs/signatures is a project of the repository; its check is required on each pull request").
+> Overlap on `value.checks` of [How the repository merges into main](#MainBranch), between [C7: libs/access is a project of the repository; its check is required on each pull request](#MainBranchAmendment2), [C4: libs/signatures is a project of the repository; its check is required on each pull request](#MainBranchAmendment3), [Poselia's check no longer required](#MainBranchAmendment4) and [libs/npm's check required](#MainBranchAmendment5): [libs/npm's check required](#MainBranchAmendment5) prevails ("C4: libs/signatures is a project of the repository; its check is required on each pull request" replaces "C7: libs/access is a project of the repository; its check is required on each pull request"; "Poselia's check no longer required" replaces "C4: libs/signatures is a project of the repository; its check is required on each pull request"; "libs/npm's check required" replaces "Poselia's check no longer required").
 
 - Decided by: trame
 - Reason: Poselia uses Trame and is not part of it: its check, failing, would keep any pull request of Trame's from merging
 - In force from: 19 December 2026
 - Amends: [How the repository merges into main](#MainBranch)
 - Replaces: [C4: libs/signatures is a project of the repository; its check is required on each pull request](#MainBranchAmendment3)
+- Overlaps: [libs/npm's check required](#MainBranchAmendment5)
+- Replaced by: [libs/npm's check required](#MainBranchAmendment5)
 - Overlapped by: [C7: libs/access is a project of the repository; its check is required on each pull request](#MainBranchAmendment2), [C4: libs/signatures is a project of the repository; its check is required on each pull request](#MainBranchAmendment3)
+
+<a id="MainBranchAmendment5"></a>
+
+### libs/npm's check required
+
+`MainBranchAmendment5` · `src/sdlc.ts:1369` · published
+
+Decided on 19 December: libs/npm is a project of Trame's since 16 December (RepositoryProjects), and its check runs on every pull request; a pull request into main passes it as it passes the checks of Trame's other projects.
+
+**In force** since 19 December 2026
+
+| What changes | Before | After |
+|---|---|---|
+| `value.checks` | trame, std, ci, data, team, machine, commands, documents, judgment, reservations, poselia | trame, std, ci, data, team, machine, commands, documents, judgment, npm, access, signatures, reservations |
+
+<details><summary>The amendment, in the code</summary>
+
+```typescript
+{ value: { checks: ["trame", "std", "ci", "data", "team", "machine", "commands", "documents", "judgment", "npm", "access", "signatures", "reservations"] } }
+```
+
+</details>
+
+> Overlap on `value.checks` of [How the repository merges into main](#MainBranch), between [C7: libs/access is a project of the repository; its check is required on each pull request](#MainBranchAmendment2), [C4: libs/signatures is a project of the repository; its check is required on each pull request](#MainBranchAmendment3), [Poselia's check no longer required](#MainBranchAmendment4) and [libs/npm's check required](#MainBranchAmendment5): [libs/npm's check required](#MainBranchAmendment5) prevails ("C4: libs/signatures is a project of the repository; its check is required on each pull request" replaces "C7: libs/access is a project of the repository; its check is required on each pull request"; "Poselia's check no longer required" replaces "C4: libs/signatures is a project of the repository; its check is required on each pull request"; "libs/npm's check required" replaces "Poselia's check no longer required").
+
+- Decided by: trame
+- Reason: libs/npm joined Trame's projects on 16 December without its check joining those MainBranch requires
+- In force from: 19 December 2026
+- Amends: [How the repository merges into main](#MainBranch)
+- Replaces: [Poselia's check no longer required](#MainBranchAmendment4)
+- Overlapped by: [C7: libs/access is a project of the repository; its check is required on each pull request](#MainBranchAmendment2), [C4: libs/signatures is a project of the repository; its check is required on each pull request](#MainBranchAmendment3), [Poselia's check no longer required](#MainBranchAmendment4)
 
 <a id="RepositoryProjectsAmendment"></a>
 
@@ -749,7 +782,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### C4: libs/signatures is a project of the repository, carried after the libraries it imports
 
-`RepositoryProjectsAmendment2` · `src/sdlc.ts:1379` · published
+`RepositoryProjectsAmendment2` · `src/sdlc.ts:1386` · published
 
 **In force** since 10 December 2026
 
@@ -784,7 +817,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### Trame in public: libs/npm is a project of the repository, carried after the libraries it imports
 
-`RepositoryProjectsAmendment3` · `src/sdlc.ts:1384` · published
+`RepositoryProjectsAmendment3` · `src/sdlc.ts:1391` · published
 
 **In force** since 16 December 2026
 
@@ -819,7 +852,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### Trame reads Poselia: its scenarios compile it
 
-`RepositoryProjectsAmendment4` · `src/sdlc.ts:1389` · published
+`RepositoryProjectsAmendment4` · `src/sdlc.ts:1396` · published
 
 **In force** since 18 December 2026
 
@@ -854,7 +887,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### Trame reads the application of its scenarios, its own
 
-`RepositoryProjectsAmendment5` · `src/sdlc.ts:1396` · published
+`RepositoryProjectsAmendment5` · `src/sdlc.ts:1403` · published
 
 Trame's scenarios run an application's commands on examples/staged, which Trame keeps: Poselia, which uses Trame, is read by nothing of Trame's any more.
 
@@ -922,7 +955,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### C4: libs/signatures is a project of the repository, whose graph the site exports
 
-`SiteOnGitHubAmendment2` · `src/sdlc.ts:1367` · published
+`SiteOnGitHubAmendment2` · `src/sdlc.ts:1374` · published
 
 **In force** since 10 December 2026
 
@@ -957,7 +990,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### The site's workflow installs nothing of Poselia's
 
-`SiteOnGitHubAmendment3` · `src/sdlc.ts:1374` · published
+`SiteOnGitHubAmendment3` · `src/sdlc.ts:1381` · published
 
 Decided on 19 December (ADR ApartFromTrame): the site exports neither Poselia's graph nor its page. The description of when the site is made, published, still says it delivers Poselia's page again: it no longer does.
 
@@ -990,7 +1023,7 @@ Decided on 19 December (ADR ApartFromTrame): the site exports neither Poselia's 
 
 ### The workflow that publishes on npm installs nothing besides
 
-`PoseliaNoLongerListedForNpm` · `src/sdlc.ts:1412`
+`PoseliaNoLongerListedForNpm` · `src/sdlc.ts:1419`
 
 What Trame reads is installed by the rule of the engine (g175): the directory listed by hand leaves the settings.
 
@@ -1014,7 +1047,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### The pull requests' workflow installs nothing besides
 
-`PoseliaNoLongerListedForPullRequests` · `src/sdlc.ts:1402`
+`PoseliaNoLongerListedForPullRequests` · `src/sdlc.ts:1409`
 
 What Trame reads is installed by the rule of the engine (g175): the directory listed by hand leaves the settings.
 
