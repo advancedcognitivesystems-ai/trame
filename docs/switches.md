@@ -323,11 +323,11 @@ A decided value alone: a flag, a threshold
 | [Watching a project](engine.md#Watching) | `src/code/engine/watching.ts:27` | a truth | `!deps.leftovers.endings.some((ending) => path.endsWith(ending))` | [Files an editor leaves](engine.md#EditorLeftovers) | never |
 | [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:20` | a presence | `after === undefined` | [The language's names](conventions.md#LanguageNames) | not measured |
 | [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:21` | a presence | `after === undefined` | [The language's names](conventions.md#LanguageNames) | not measured |
-| [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | `src/sdlc.ts:1079` | a truth | `scenarios` | [The repository's projects](sdlc.md#RepositoryProjects) | not measured |
-| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:823` | a presence | `p.runners !== undefined` | [The repository's projects](sdlc.md#RepositoryProjects) | not measured |
-| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:824` | an equality | `p.name === parts.root` | [What Trame's site holds](sdlc.md#TrameSiteParts), [The repository's projects](sdlc.md#RepositoryProjects) | not measured |
-| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:825` | a presence | `projects.find((p) => p.name === a.project)?.dir` | [The repository's projects](sdlc.md#RepositoryProjects) | not measured |
-| [What a project of Trame's repository reads](sdlc.md#ReadAsTheRepositorySays) | `src/sdlc.ts:720` | a presence | `projects.find((p) => dirOf(p) === paths.resolve(root))?.reads` | [The repository's projects](sdlc.md#RepositoryProjects) | not measured |
+| [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | `src/sdlc.ts:1080` | a truth | `scenarios` | [The repository's projects](sdlc.md#RepositoryProjects) | not measured |
+| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:824` | a presence | `p.runners !== undefined` | [The repository's projects](sdlc.md#RepositoryProjects) | not measured |
+| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:825` | an equality | `p.name === parts.root` | [What Trame's site holds](sdlc.md#TrameSiteParts), [The repository's projects](sdlc.md#RepositoryProjects) | not measured |
+| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:826` | a presence | `projects.find((p) => p.name === a.project)?.dir` | [The repository's projects](sdlc.md#RepositoryProjects) | not measured |
+| [What a project of Trame's repository reads](sdlc.md#ReadAsTheRepositorySays) | `src/sdlc.ts:721` | a presence | `projects.find((p) => dirOf(p) === paths.resolve(root))?.reads` | [The repository's projects](sdlc.md#RepositoryProjects) | not measured |
 
 <a id="answer"></a>
 

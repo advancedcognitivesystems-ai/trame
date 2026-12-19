@@ -13775,7 +13775,7 @@
       "id": "sdlc.AdvanceAGeneration",
       "kind": "entry",
       "title": "Advance",
-      "source": "src/sdlc.ts:1282",
+      "source": "src/sdlc.ts:1283",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13812,7 +13812,7 @@
       "id": "sdlc.AdvancedInOneCommand",
       "kind": "scenario",
       "title": "A generation advanced in one command",
-      "source": "src/sdlc.ts:1309",
+      "source": "src/sdlc.ts:1310",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13846,7 +13846,7 @@
       "id": "sdlc.AdvanceSample",
       "kind": "decision",
       "title": "Who advances, and what changes",
-      "source": "src/sdlc.ts:1298",
+      "source": "src/sdlc.ts:1299",
       "fields": {
         "owner": "trame",
         "value": {
@@ -13860,7 +13860,7 @@
       "id": "sdlc.ApartFromTrame",
       "kind": "adr",
       "title": "A project that uses Trame keeps its own workflows",
-      "source": "src/sdlc.ts:894",
+      "source": "src/sdlc.ts:895",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13878,7 +13878,7 @@
       "id": "sdlc.ApplyTheRepositorySettings",
       "kind": "entry",
       "title": "Set the repository's settings",
-      "source": "src/sdlc.ts:584",
+      "source": "src/sdlc.ts:585",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13928,7 +13928,7 @@
       "id": "sdlc.AutoMergeInASession",
       "kind": "binding",
       "title": "GitHub merges once it holds, asked in a session",
-      "source": "src/sdlc.ts:1142",
+      "source": "src/sdlc.ts:1143",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -13940,7 +13940,7 @@
       "id": "sdlc.AutoMergeOnTheMachine",
       "kind": "binding",
       "title": "GitHub merges once it holds, asked by its command line",
-      "source": "src/sdlc.ts:1130",
+      "source": "src/sdlc.ts:1131",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -13993,7 +13993,7 @@
       "id": "sdlc.CommandsOfStd",
       "kind": "binding",
       "title": "The commands Trame takes from std",
-      "source": "src/sdlc.ts:1088",
+      "source": "src/sdlc.ts:1089",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14008,7 +14008,7 @@
       "id": "sdlc.CommandsWrittenOnce",
       "kind": "binding",
       "title": "The commands Trame takes from libs/commands",
-      "source": "src/sdlc.ts:1104",
+      "source": "src/sdlc.ts:1105",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -14099,7 +14099,7 @@
       "id": "sdlc.GenerationsOfTheLanguage",
       "kind": "implementation",
       "title": "The language's generations, on npm",
-      "source": "src/sdlc.ts:930",
+      "source": "src/sdlc.ts:931",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -14126,7 +14126,7 @@
       "id": "sdlc.GenerationsPublished",
       "kind": "binding",
       "title": "Trame's generations published from a machine",
-      "source": "src/sdlc.ts:946",
+      "source": "src/sdlc.ts:947",
       "status": "unknown",
       "fields": {
         "owner": "trame"
@@ -14214,7 +14214,7 @@
       "id": "sdlc.HowAGenerationAdvances",
       "kind": "decision",
       "title": "How a generation advances",
-      "source": "src/sdlc.ts:1267",
+      "source": "src/sdlc.ts:1268",
       "fields": {
         "owner": "trame",
         "value": {
@@ -15054,6 +15054,7 @@
           "sdlc.MainBranchAmendment",
           "sdlc.MainBranchAmendment2",
           "sdlc.MainBranchAmendment3",
+          "sdlc.MainBranchAmendment4",
           "sdlc.Maintainers",
           "sdlc.MergedByPeopleWhenTheyDecided",
           "sdlc.MergeMode",
@@ -15220,7 +15221,7 @@
       "id": "sdlc.MainBranch",
       "kind": "decision",
       "title": "How the repository merges into main",
-      "source": "src/sdlc.ts:542",
+      "source": "src/sdlc.ts:543",
       "fields": {
         "owner": "trame",
         "value": {
@@ -15237,8 +15238,7 @@
             "judgment",
             "access",
             "signatures",
-            "reservations",
-            "poselia"
+            "reservations"
           ],
           "upToDate": false,
           "approvals": 0,
@@ -15257,7 +15257,7 @@
       },
       "amendedBy": [
         {
-          "by": "sdlc.MainBranchAmendment3",
+          "by": "sdlc.MainBranchAmendment4",
           "paths": [
             "value.checks"
           ]
@@ -15275,7 +15275,7 @@
       "id": "sdlc.MainBranchAmendment",
       "kind": "amendment",
       "title": "D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)",
-      "source": "src/sdlc.ts:1334",
+      "source": "src/sdlc.ts:1335",
       "fields": {
         "owner": "claude",
         "why": "D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)",
@@ -15293,7 +15293,7 @@
       "id": "sdlc.MainBranchAmendment2",
       "kind": "amendment",
       "title": "C7: libs/access is a project of the repository; its check is required on each pull request",
-      "source": "src/sdlc.ts:1339",
+      "source": "src/sdlc.ts:1340",
       "fields": {
         "owner": "claude",
         "why": "C7: libs/access is a project of the repository; its check is required on each pull request",
@@ -15324,7 +15324,7 @@
       "id": "sdlc.MainBranchAmendment3",
       "kind": "amendment",
       "title": "C4: libs/signatures is a project of the repository; its check is required on each pull request",
-      "source": "src/sdlc.ts:1354",
+      "source": "src/sdlc.ts:1355",
       "fields": {
         "owner": "claude",
         "why": "C4: libs/signatures is a project of the repository; its check is required on each pull request",
@@ -15345,6 +15345,37 @@
               "signatures",
               "reservations",
               "poselia"
+            ]
+          }
+        }
+      },
+      "active": true,
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.MainBranchAmendment4",
+      "kind": "amendment",
+      "title": "Poselia's check no longer required",
+      "source": "src/sdlc.ts:1362",
+      "fields": {
+        "owner": "trame",
+        "why": "Poselia uses Trame and is not part of it: its check, failing, would keep any pull request of Trame's from merging",
+        "from": "2026-12-19",
+        "patch": {
+          "value": {
+            "checks": [
+              "trame",
+              "std",
+              "ci",
+              "data",
+              "team",
+              "machine",
+              "commands",
+              "documents",
+              "judgment",
+              "access",
+              "signatures",
+              "reservations"
             ]
           }
         }
@@ -16306,7 +16337,7 @@
       "id": "sdlc.NpmSettings",
       "kind": "decision",
       "title": "How a generation is published on npm",
-      "source": "src/sdlc.ts:968",
+      "source": "src/sdlc.ts:969",
       "fields": {
         "owner": "trame",
         "value": {
@@ -16343,7 +16374,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "source": "src/sdlc.ts:981",
+      "source": "src/sdlc.ts:982",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -16360,7 +16391,7 @@
       "id": "sdlc.OneSiteFromTheGraphs",
       "kind": "adr",
       "title": "One site, made from the graphs",
-      "source": "src/sdlc.ts:911",
+      "source": "src/sdlc.ts:912",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -16377,7 +16408,7 @@
       "id": "sdlc.OnNpm",
       "kind": "shipment",
       "title": "On npm",
-      "source": "src/sdlc.ts:960",
+      "source": "src/sdlc.ts:961",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -16889,6 +16920,7 @@
           "sdlc.MainBranchAmendment",
           "sdlc.MainBranchAmendment2",
           "sdlc.MainBranchAmendment3",
+          "sdlc.MainBranchAmendment4",
           "sdlc.Maintainers",
           "sdlc.MergedByPeopleWhenTheyDecided",
           "sdlc.MergeMode",
@@ -17075,7 +17107,7 @@
       "id": "sdlc.OurCommandsSettled",
       "kind": "scenario",
       "title": "Trame's settings, as std's commands read them",
-      "source": "src/sdlc.ts:1228",
+      "source": "src/sdlc.ts:1229",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17116,7 +17148,7 @@
       "id": "sdlc.OurHistoryLinked",
       "kind": "scenario",
       "title": "Trame's history is read on GitHub",
-      "source": "src/sdlc.ts:1209",
+      "source": "src/sdlc.ts:1210",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17142,7 +17174,7 @@
       "id": "sdlc.OurHistoryOnGitHub",
       "kind": "binding",
       "title": "Trame's history, on GitHub",
-      "source": "src/sdlc.ts:1167",
+      "source": "src/sdlc.ts:1168",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -17189,7 +17221,7 @@
       "id": "sdlc.OurPageLinksItsHistory",
       "kind": "adr",
       "title": "Trame's page carries its day, and links to its history",
-      "source": "src/sdlc.ts:1192",
+      "source": "src/sdlc.ts:1193",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17209,7 +17241,7 @@
       "id": "sdlc.OurPlaceChosen",
       "kind": "binding",
       "title": "Where Trame is, on the machine",
-      "source": "src/sdlc.ts:1179",
+      "source": "src/sdlc.ts:1180",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -17220,7 +17252,7 @@
       "id": "sdlc.OurPlaceOnGitHub",
       "kind": "function",
       "title": "Where Trame is on GitHub",
-      "source": "src/sdlc.ts:1054",
+      "source": "src/sdlc.ts:1055",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17237,7 +17269,7 @@
       "id": "sdlc.OurPropagation",
       "kind": "function",
       "title": "How a version is carried across Trame's repository",
-      "source": "src/sdlc.ts:1065",
+      "source": "src/sdlc.ts:1066",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17260,7 +17292,7 @@
       "id": "sdlc.OurPullRequests",
       "kind": "function",
       "title": "How Trame's pull requests are opened",
-      "source": "src/sdlc.ts:1041",
+      "source": "src/sdlc.ts:1042",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17278,7 +17310,7 @@
       "id": "sdlc.OurSettingsInTheScenarios",
       "kind": "binding",
       "title": "Trame's settings in the scenarios",
-      "source": "src/sdlc.ts:1154",
+      "source": "src/sdlc.ts:1155",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17290,7 +17322,7 @@
       "id": "sdlc.OurSite",
       "kind": "function",
       "title": "How Trame's site is made",
-      "source": "src/sdlc.ts:816",
+      "source": "src/sdlc.ts:817",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17338,7 +17370,7 @@
       "id": "sdlc.PoseliaNoLongerListedForNpm",
       "kind": "removal",
       "title": "The workflow that publishes on npm installs nothing besides",
-      "source": "src/sdlc.ts:1404",
+      "source": "src/sdlc.ts:1412",
       "fields": {
         "owner": "claude",
         "why": "Trame reads Poselia, as the repository's projects say: the engine installs its packages (g175), and nothing reads this list for it any more",
@@ -17352,7 +17384,7 @@
       "id": "sdlc.PoseliaNoLongerListedForPullRequests",
       "kind": "removal",
       "title": "The pull requests' workflow installs nothing besides",
-      "source": "src/sdlc.ts:1394",
+      "source": "src/sdlc.ts:1402",
       "fields": {
         "owner": "claude",
         "why": "Trame reads Poselia, as the repository's projects say: the engine installs its packages (g175), and nothing reads this list for it any more",
@@ -17366,7 +17398,7 @@
       "id": "sdlc.PublishedFromTheRoot",
       "kind": "adr",
       "title": "The repository brought onto npm by one command",
-      "source": "src/sdlc.ts:1012",
+      "source": "src/sdlc.ts:1013",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -17441,7 +17473,7 @@
       "id": "sdlc.ReadAsTheRepositorySays",
       "kind": "function",
       "title": "What a project of Trame's repository reads",
-      "source": "src/sdlc.ts:714",
+      "source": "src/sdlc.ts:715",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17457,7 +17489,7 @@
       "id": "sdlc.ReadsOfTheRepository",
       "kind": "binding",
       "title": "What a project reads, as the repository says",
-      "source": "src/sdlc.ts:731",
+      "source": "src/sdlc.ts:732",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -17468,7 +17500,7 @@
       "id": "sdlc.ReadsSaidOnce",
       "kind": "adr",
       "title": "What a project reads is said once",
-      "source": "src/sdlc.ts:744",
+      "source": "src/sdlc.ts:745",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17486,7 +17518,7 @@
       "id": "sdlc.ReadTheRepositorySettings",
       "kind": "entry",
       "title": "Read the repository's settings",
-      "source": "src/sdlc.ts:569",
+      "source": "src/sdlc.ts:570",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17516,7 +17548,7 @@
       "id": "sdlc.RepositoryProjects",
       "kind": "decision",
       "title": "The repository's projects",
-      "source": "src/sdlc.ts:684",
+      "source": "src/sdlc.ts:685",
       "fields": {
         "owner": "trame",
         "value": [
@@ -17623,7 +17655,7 @@
       "id": "sdlc.RepositoryProjectsAmendment",
       "kind": "amendment",
       "title": "C7: libs/access is a project of the repository, carried after the libraries it imports",
-      "source": "src/sdlc.ts:1349",
+      "source": "src/sdlc.ts:1350",
       "fields": {
         "owner": "claude",
         "why": "C7: libs/access is a project of the repository, carried after the libraries it imports",
@@ -17708,7 +17740,7 @@
       "id": "sdlc.RepositoryProjectsAmendment2",
       "kind": "amendment",
       "title": "C4: libs/signatures is a project of the repository, carried after the libraries it imports",
-      "source": "src/sdlc.ts:1371",
+      "source": "src/sdlc.ts:1379",
       "fields": {
         "owner": "claude",
         "why": "C4: libs/signatures is a project of the repository, carried after the libraries it imports",
@@ -17798,7 +17830,7 @@
       "id": "sdlc.RepositoryProjectsAmendment3",
       "kind": "amendment",
       "title": "Trame in public: libs/npm is a project of the repository, carried after the libraries it imports",
-      "source": "src/sdlc.ts:1376",
+      "source": "src/sdlc.ts:1384",
       "fields": {
         "owner": "claude",
         "why": "Trame in public: libs/npm is a project of the repository, carried after the libraries it imports",
@@ -17893,7 +17925,7 @@
       "id": "sdlc.RepositoryProjectsAmendment4",
       "kind": "amendment",
       "title": "Trame reads Poselia: its scenarios compile it",
-      "source": "src/sdlc.ts:1381",
+      "source": "src/sdlc.ts:1389",
       "fields": {
         "owner": "claude",
         "why": "Trame's scenarios compile Poselia: what Trame reads is installed with it (g175), and carried before it",
@@ -17989,7 +18021,7 @@
       "id": "sdlc.RepositoryProjectsAmendment5",
       "kind": "amendment",
       "title": "Trame reads the application of its scenarios, its own",
-      "source": "src/sdlc.ts:1388",
+      "source": "src/sdlc.ts:1396",
       "fields": {
         "owner": "claude",
         "why": "Trame's scenarios run an application's commands on examples/staged, Trame's own, instead of Poselia, which uses Trame",
@@ -18089,7 +18121,7 @@
       "id": "sdlc.RepositoryRead",
       "kind": "check",
       "title": "The repository is read from GitHub",
-      "source": "src/sdlc.ts:599",
+      "source": "src/sdlc.ts:600",
       "status": "unknown",
       "fields": {
         "owner": "trame"
@@ -18105,7 +18137,7 @@
       "id": "sdlc.RepositoryScenarioData",
       "kind": "decision",
       "title": "The repository left by hand, in the scenario",
-      "source": "src/sdlc.ts:605",
+      "source": "src/sdlc.ts:606",
       "fields": {
         "owner": "trame",
         "value": {
@@ -18131,7 +18163,7 @@
       "id": "sdlc.RepositorySet",
       "kind": "shipment",
       "title": "The repository as decided",
-      "source": "src/sdlc.ts:650",
+      "source": "src/sdlc.ts:651",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -18208,7 +18240,7 @@
       "id": "sdlc.RepositoryWorkOnAMachine",
       "kind": "binding",
       "title": "The repository's work on a machine",
-      "source": "src/sdlc.ts:1118",
+      "source": "src/sdlc.ts:1119",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -18220,7 +18252,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:1030",
+      "source": "src/sdlc.ts:1031",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -18277,7 +18309,7 @@
       "id": "sdlc.SettingsMode",
       "kind": "policy",
       "title": "How the repository is set",
-      "source": "src/sdlc.ts:642",
+      "source": "src/sdlc.ts:643",
       "fields": {
         "owner": "trame"
       },
@@ -18287,7 +18319,7 @@
       "id": "sdlc.SettingTheRepository",
       "kind": "scenario",
       "title": "The repository is set as the graph decides",
-      "source": "src/sdlc.ts:615",
+      "source": "src/sdlc.ts:616",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -18325,7 +18357,7 @@
       "id": "sdlc.SiteFiles",
       "kind": "artifact",
       "title": "The repository's site",
-      "source": "src/sdlc.ts:764",
+      "source": "src/sdlc.ts:765",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -18343,7 +18375,7 @@
       "id": "sdlc.SiteMode",
       "kind": "policy",
       "title": "The way of the site",
-      "source": "src/sdlc.ts:848",
+      "source": "src/sdlc.ts:849",
       "fields": {
         "owner": "trame"
       },
@@ -18353,7 +18385,7 @@
       "id": "sdlc.SiteOfStd",
       "kind": "binding",
       "title": "The site Trame takes from std",
-      "source": "src/sdlc.ts:833",
+      "source": "src/sdlc.ts:834",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -18368,7 +18400,7 @@
       "id": "sdlc.SiteOnGitHub",
       "kind": "decision",
       "title": "When the site is made on GitHub",
-      "source": "src/sdlc.ts:863",
+      "source": "src/sdlc.ts:864",
       "fields": {
         "owner": "trame",
         "value": {
@@ -18418,7 +18450,7 @@
       "id": "sdlc.SiteOnGitHubAmendment",
       "kind": "amendment",
       "title": "C7: libs/access is a project of the repository, whose graph the site exports",
-      "source": "src/sdlc.ts:1344",
+      "source": "src/sdlc.ts:1345",
       "fields": {
         "owner": "claude",
         "why": "C7: libs/access is a project of the repository, whose graph the site exports",
@@ -18448,7 +18480,7 @@
       "id": "sdlc.SiteOnGitHubAmendment2",
       "kind": "amendment",
       "title": "C4: libs/signatures is a project of the repository, whose graph the site exports",
-      "source": "src/sdlc.ts:1359",
+      "source": "src/sdlc.ts:1367",
       "fields": {
         "owner": "claude",
         "why": "C4: libs/signatures is a project of the repository, whose graph the site exports",
@@ -18479,7 +18511,7 @@
       "id": "sdlc.SiteOnGitHubAmendment3",
       "kind": "amendment",
       "title": "The site's workflow installs nothing of Poselia's",
-      "source": "src/sdlc.ts:1366",
+      "source": "src/sdlc.ts:1374",
       "fields": {
         "owner": "trame",
         "why": "Poselia apart from Trame's site: the site exports neither its graph nor its page, and installs nothing of Poselia's",
@@ -18509,7 +18541,7 @@
       "id": "sdlc.SiteOnPages",
       "kind": "shipment",
       "title": "The site on GitHub Pages",
-      "source": "src/sdlc.ts:855",
+      "source": "src/sdlc.ts:856",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -18559,7 +18591,7 @@
       "id": "sdlc.SiteParts",
       "kind": "decision",
       "title": "What the repository's site holds",
-      "source": "src/sdlc.ts:773",
+      "source": "src/sdlc.ts:774",
       "fields": {
         "owner": "trame",
         "value": {
@@ -18587,7 +18619,7 @@
       "id": "sdlc.SitePartsRepealed",
       "kind": "repeal",
       "title": "Poselia apart from the site",
-      "source": "src/sdlc.ts:806",
+      "source": "src/sdlc.ts:807",
       "fields": {
         "owner": "trame",
         "why": "Decided on 19 December: Poselia uses Trame and is not part of it; Trame's site shows Trame's graphs alone (TrameSiteParts)"
@@ -18601,7 +18633,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "source": "src/sdlc.ts:879",
+      "source": "src/sdlc.ts:880",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -18662,7 +18694,7 @@
       },
       "result": {
         "path": "src",
-        "code": "81345b70"
+        "code": "e14fde80"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -18672,7 +18704,7 @@
       "id": "sdlc.TheEngineOnNpm",
       "kind": "adr",
       "title": "The engine on npm",
-      "source": "src/sdlc.ts:995",
+      "source": "src/sdlc.ts:996",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -18689,7 +18721,7 @@
       "id": "sdlc.TheRepository",
       "kind": "decision",
       "title": "Trame's repository",
-      "source": "src/sdlc.ts:561",
+      "source": "src/sdlc.ts:562",
       "fields": {
         "owner": "trame",
         "value": {
@@ -18716,7 +18748,7 @@
       "id": "sdlc.TrameSiteParts",
       "kind": "decision",
       "title": "What Trame's site holds",
-      "source": "src/sdlc.ts:791",
+      "source": "src/sdlc.ts:792",
       "fields": {
         "owner": "trame",
         "value": {
@@ -35802,6 +35834,16 @@
       "kind": "replaces"
     },
     {
+      "from": "sdlc.MainBranchAmendment4",
+      "to": "sdlc.MainBranch",
+      "kind": "amends"
+    },
+    {
+      "from": "sdlc.MainBranchAmendment4",
+      "to": "sdlc.MainBranchAmendment3",
+      "kind": "replaces"
+    },
+    {
       "from": "sdlc.MergedByPeopleWhenTheyDecided",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -38108,6 +38150,18 @@
       "derived": true
     },
     {
+      "from": "sdlc.MainBranchAmendment2",
+      "to": "sdlc.MainBranchAmendment4",
+      "kind": "overlaps",
+      "derived": true
+    },
+    {
+      "from": "sdlc.MainBranchAmendment3",
+      "to": "sdlc.MainBranchAmendment4",
+      "kind": "overlaps",
+      "derived": true
+    },
+    {
       "from": "sdlc.RepositoryProjectsAmendment",
       "to": "sdlc.RepositoryProjectsAmendment2",
       "kind": "overlaps",
@@ -38194,19 +38248,24 @@
       ],
       "claimants": [
         "sdlc.MainBranchAmendment2",
-        "sdlc.MainBranchAmendment3"
+        "sdlc.MainBranchAmendment3",
+        "sdlc.MainBranchAmendment4"
       ],
       "outcome": "applied",
       "applied": [
-        "sdlc.MainBranchAmendment3"
+        "sdlc.MainBranchAmendment4"
       ],
       "replaced": [
         {
           "by": "sdlc.MainBranchAmendment3",
           "replaced": "sdlc.MainBranchAmendment2"
+        },
+        {
+          "by": "sdlc.MainBranchAmendment4",
+          "replaced": "sdlc.MainBranchAmendment3"
         }
       ],
-      "reason": "\"C4: libs/signatures is a project of the repository; its check is required on each pull request\" replaces \"C7: libs/access is a project of the repository; its check is required on each pull request\""
+      "reason": "\"C4: libs/signatures is a project of the repository; its check is required on each pull request\" replaces \"C7: libs/access is a project of the repository; its check is required on each pull request\"; \"Poselia's check no longer required\" replaces \"C4: libs/signatures is a project of the repository; its check is required on each pull request\""
     },
     {
       "target": "sdlc.RepositoryProjects",

@@ -1132,7 +1132,7 @@ Context:
 
 ### What a project reads, as the repository says
 
-`ReadsOfTheRepository` · `src/sdlc.ts:731` · status: **held**
+`ReadsOfTheRepository` · `src/sdlc.ts:732` · status: **held**
 
 Wherever the engine installs a project's packages (trame install on a machine, the plan of a run, the scenarios), the projects it reads besides its libraries are those Trame's repository says.
 
@@ -1155,7 +1155,7 @@ Context:
 
 ### The site Trame takes from std
 
-`SiteOfStd` · `src/sdlc.ts:833` · status: **held**
+`SiteOfStd` · `src/sdlc.ts:834` · status: **held**
 
 make-site, on the machine, with Trame's settings.
 
@@ -1183,7 +1183,7 @@ Context: The pages of the graphs were exported by hand, one project at a time, a
 
 ### Trame's generations published from a machine
 
-`GenerationsPublished` · `src/sdlc.ts:946` · status: **unknown**
+`GenerationsPublished` · `src/sdlc.ts:947` · status: **unknown**
 
 libs/npm's commands, where Trame's commands run: npm-publish, publishing the newest generation, and npm-publish-all, every project of the repository npm names (libs/npm 0.3.0); npm's source, its command line and Trame's names there are the engine's own choices (ProjectsFromNpm), the repository's projects its propagation's (OurPropagation).
 
@@ -1208,7 +1208,7 @@ Context:
 
 ### The commands Trame takes from std
 
-`CommandsOfStd` · `src/sdlc.ts:1088` · status: **held**
+`CommandsOfStd` · `src/sdlc.ts:1089` · status: **held**
 
 pull-request, merge and propagate, on the machine and in a session of Claude Code, with Trame's settings.
 
@@ -1239,7 +1239,7 @@ Context: Opening a pull request and carrying a version across the repository wer
 
 ### The commands Trame takes from libs/commands
 
-`CommandsWrittenOnce` · `src/sdlc.ts:1104` · status: **unknown**
+`CommandsWrittenOnce` · `src/sdlc.ts:1105` · status: **unknown**
 
 The commands every project runs (plan, build, snapshot, view, payload, export, dev), with what they need on a machine: libs/commands' composition, taken whole (since commands 0.6.0), in the engine's process on the project the engine prepared for it.
 
@@ -1293,7 +1293,7 @@ Consequences: Chosen for Local only: the dispatch asks for no environment. The e
 
 ### The repository's work on a machine
 
-`RepositoryWorkOnAMachine` · `src/sdlc.ts:1118` · status: **unknown**
+`RepositoryWorkOnAMachine` · `src/sdlc.ts:1119` · status: **unknown**
 
 Git's command line for the branches, GitHub's for the pull requests, Node to run trame.sh in each project, and the machine's files; on the machine and in a session.
 
@@ -1318,7 +1318,7 @@ Context: A pull request is opened, and a version carried, from the repository ch
 
 ### GitHub merges once it holds, asked by its command line
 
-`AutoMergeOnTheMachine` · `src/sdlc.ts:1130` · status: **unknown**
+`AutoMergeOnTheMachine` · `src/sdlc.ts:1131` · status: **unknown**
 
 On a person's machine, gh pr merge --auto: GitHub's GraphQL.
 
@@ -1340,7 +1340,7 @@ Context: GitHub asks the automatic merge by GraphQL, which GitHub's command line
 
 ### GitHub merges once it holds, asked in a session
 
-`AutoMergeInASession` · `src/sdlc.ts:1142` · status: **unknown**
+`AutoMergeInASession` · `src/sdlc.ts:1143` · status: **unknown**
 
 In a session of Claude Code, the route of its proxy: GraphQL is refused there.
 
@@ -1362,7 +1362,7 @@ Context: A session's proxy refuses GitHub's GraphQL, and offers PUT on the pull 
 
 ### Trame's settings in the scenarios
 
-`OurSettingsInTheScenarios` · `src/sdlc.ts:1154` · status: **held**
+`OurSettingsInTheScenarios` · `src/sdlc.ts:1155` · status: **held**
 
 In the scenarios, std's commands read Trame's settings as on the machine.
 
@@ -1387,7 +1387,7 @@ Context: What the settings give is played before a command of std reads them on 
 
 ### Trame's history, on GitHub
 
-`OurHistoryOnGitHub` · `src/sdlc.ts:1167` · status: **held**
+`OurHistoryOnGitHub` · `src/sdlc.ts:1168` · status: **held**
 
 Trame's page links to the commits of its main branch that changed its documents: each day and each version before, as GitHub keeps them.
 
@@ -1410,7 +1410,7 @@ Context:
 
 ### Where Trame is, on the machine
 
-`OurPlaceChosen` · `src/sdlc.ts:1179` · status: **held**
+`OurPlaceChosen` · `src/sdlc.ts:1180` · status: **held**
 
 Where its commands run, Trame's place on GitHub is the one its graph decides.
 

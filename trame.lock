@@ -888,7 +888,7 @@
       "rejected": "2bd69ceb"
     },
     "sdlc.MainBranch": {
-      "statement": "704f0bb0",
+      "statement": "168ca53d",
       "rejected": "480baba9"
     },
     "sdlc.MainBranchAmendment": {
@@ -916,6 +916,15 @@
       "from": "6dada7c3",
       "until": "6a09e667",
       "patch": "00a6a662",
+      "amends": "e7e25ece"
+    },
+    "sdlc.MainBranchAmendment4": {
+      "statement": "a0d3bcb4",
+      "owner": "6ee01ae8",
+      "why": "291caec7",
+      "from": "df1ed22a",
+      "until": "6a09e667",
+      "patch": "7e1a2923",
       "amends": "e7e25ece"
     },
     "sdlc.Maintainers": {
@@ -1019,7 +1028,7 @@
       "rejected": "6a09e667"
     },
     "sdlc.SiteOnGitHub": {
-      "statement": "260680d5",
+      "statement": "459fe02f",
       "rejected": "e31d8fbc"
     },
     "sdlc.SiteOnGitHubAmendment": {
@@ -1182,6 +1191,14 @@
         "branches.BranchesOfCode",
         "branches.BranchesOfCode",
         "branches.WhatADependencyGives"
+      ]
+    },
+    {
+      "at": "2026-12-19",
+      "why": "The descriptions follow the values amended on 19 December (ADR ApartFromTrame): Trame's checks and site leave Poselia, which uses Trame and is not part of it",
+      "nodes": [
+        "sdlc.MainBranch",
+        "sdlc.SiteOnGitHub"
       ]
     }
   ]

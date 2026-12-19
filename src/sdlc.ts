@@ -534,7 +534,8 @@ export const PullRequestWorkflow = artifact({
 /**
  * How the repository merges into main
  * The main branch of the repository receives nothing but pull requests, and is never deleted nor rewritten; a pull
- * request passes the check of each project the repository holds (its job), need not be up to date with main, and merges
+ * request passes the check of each of Trame's projects (its job), not that of a project that only uses Trame, whose
+ * checks are its own (Poselia, since 19 December), need not be up to date with main, and merges
  * as a merge commit, which keeps each commit of the branch (a generation is a commit); GitHub may merge it once it
  * holds, when someone asks it to, and deletes its branch then. No approval is required: the workflows keep from merging
  * itself what people decided, which a person merges.
@@ -857,8 +858,8 @@ export const SiteOnPages = shipment({ owner: "trame", target: "pages", ships: [S
 /**
  * When the site is made on GitHub
  * At each push on main, and by hand, on GitHub's Ubuntu 24.04 machine with Node.js 22; the runner records as itself for
- * whoever pushed. It installs the packages of every project whose graph it exports, and Poselia's, whose page it
- * delivers again. The site's artefact is kept a day: GitHub serves it once deployed.
+ * whoever pushed. It installs the packages of every project whose graph it exports, nothing of a project apart from
+ * Trame (Poselia, since 19 December). The site's artefact is kept a day: GitHub serves it once deployed.
  */
 export const SiteOnGitHub = decision<WorkflowSettings>({
   owner: "trame",
@@ -1352,6 +1353,13 @@ export const RepositoryProjectsAmendment = amend(RepositoryProjects, { value: [{
  * C4: libs/signatures is a project of the repository; its check is required on each pull request
  */
 export const MainBranchAmendment3 = amend(MainBranch, { value: { checks: ["trame", "std", "ci", "data", "team", "machine", "commands", "documents", "judgment", "access", "signatures", "reservations", "poselia"] } }, { owner: "claude", why: "C4: libs/signatures is a project of the repository; its check is required on each pull request", from: "2026-12-10", replaces: [MainBranchAmendment2] })
+
+/**
+ * Poselia's check no longer required
+ * Decided on 19 December (ADR ApartFromTrame): a pull request into main passes the checks of Trame's projects; Poselia's
+ * own still runs, and keeps from merging nothing of Trame's.
+ */
+export const MainBranchAmendment4 = amend(MainBranch, { value: { checks: ["trame", "std", "ci", "data", "team", "machine", "commands", "documents", "judgment", "access", "signatures", "reservations"] } }, { owner: "trame", why: "Poselia uses Trame and is not part of it: its check, failing, would keep any pull request of Trame's from merging", from: "2026-12-19", replaces: [MainBranchAmendment3] })
 
 /**
  * C4: libs/signatures is a project of the repository, whose graph the site exports
