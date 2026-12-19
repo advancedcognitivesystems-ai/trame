@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-18",
+  "at": "2026-12-19",
   "nodes": [
     {
       "id": "angles.Angle",
@@ -58,10 +58,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "172",
+        "version": "177",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g172"
+        "at": "../../generations/g177"
       }
     },
     {

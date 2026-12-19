@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 18 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 19 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Geometry · Angles
 
@@ -53,10 +53,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 172
+- Version: 177
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g172
+- Its path: ../../generations/g177
 - Serves: Geometry written once
 
 ### The people of the repository

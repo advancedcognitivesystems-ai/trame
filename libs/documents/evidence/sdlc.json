@@ -1516,5 +1516,62 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "6ec3a505bee97104179be35d8126c47025a1b88490bc4d314bc45718e39753f4"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-19",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "c2115e6b99e2314c0e14eaa10bbe009c009ac5a4735928873676cc0a5ec16495",
+    "code": "1e84209e",
+    "by": "claude",
+    "engine": "925c9f246c0d6f4d",
+    "signature": "attribution",
+    "seal": "f2c313bac38aac0a0f5f5daf40c1518355386b7a432a87c095d92d04afe843be"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "c2115e6b99e2314c0e14eaa10bbe009c009ac5a4735928873676cc0a5ec16495",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "439b3e6c9535fbe9e401e7d41594c26352f38fb5191012fed1ca17985959ff7f"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-19",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "14bb3aff7cb728ee5605c3fcb49934d10c19ece34c03bd04c33cb982f7cc3f53",
+    "code": "8cdd84b2",
+    "by": "claude",
+    "engine": "925c9f246c0d6f4d",
+    "signature": "attribution",
+    "seal": "9a626dfaf865fa87ee91e2cbba1399d6224f01cd53dfde06121d4b2cfa4ddcdb"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "14bb3aff7cb728ee5605c3fcb49934d10c19ece34c03bd04c33cb982f7cc3f53",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "9f26820309ce3180f23c5cc8aa2af14de1603bf1a5b18b3569ccd8c8e96631d4"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "25788736",
+    "url": "evidence/shipments/RunnersWritten-2026-12-19-25788736.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "10e067b518fe78a2469b5a8c7274055a3a2a293e36e4919b5e86644bb2dee4d4"
   }
 ]

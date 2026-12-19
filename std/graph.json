@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17",
+  "generated": "2026-12-19",
   "nodes": [
     {
       "id": "access.Anyone",
@@ -3724,10 +3724,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "172",
+        "version": "177",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g172"
+        "at": "../generations/g177"
       },
       "diagnostics": []
     },
@@ -8849,7 +8849,7 @@
       "kind": "artifact",
       "title": "The npm workflow",
       "source": "src/sdlc.ts:189",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-npm.yml",
@@ -8859,9 +8859,7 @@
         "path": "../.github/workflows/std-npm.yml",
         "code": "b18e6ca5"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OnNpm",
@@ -9239,7 +9237,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:154",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-pull-request.yml",
@@ -9249,9 +9247,7 @@
         "path": "../.github/workflows/std-pull-request.yml",
         "code": "e4cd9852"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RequirementsServed",
@@ -9278,7 +9274,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:203",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -9292,10 +9288,7 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The npm workflow is unknown",
-        "warning: To ship: The pull requests' workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.StatementsPublished",

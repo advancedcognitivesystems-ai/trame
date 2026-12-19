@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17",
+  "generated": "2026-12-19",
   "nodes": [
     {
       "id": "packages.ContinuousIntegration",
@@ -39,9 +39,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "172",
+        "version": "177",
         "joins": "language",
-        "at": "../../generations/g172"
+        "at": "../../generations/g177"
       },
       "diagnostics": []
     },
@@ -848,6 +848,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_4_0",
+      "kind": "release",
+      "title": "Version 0.4.0",
+      "source": "src/releases.ts:64",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.0",
+        "date": "2026-12-17",
+        "what": "Trame's packages under the scope acsai on npm: acs belongs to someone else",
+        "fingerprint": "d18c16e23ed9a97d",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.ByHandLeftUntrusted",
       "kind": "scenario",
       "title": "A project published by hand",
@@ -1572,7 +1587,7 @@
       "kind": "artifact",
       "title": "The npm workflow",
       "source": "src/sdlc.ts:141",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/npm-npm.yml",
@@ -1582,9 +1597,7 @@
         "path": "../../.github/workflows/npm-npm.yml",
         "code": "c172461b"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OnNpm",
@@ -1716,7 +1729,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:106",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/npm-pull-request.yml",
@@ -1726,16 +1739,14 @@
         "path": "../../.github/workflows/npm-pull-request.yml",
         "code": "fcf0de41"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:155",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1749,10 +1760,7 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The npm workflow is unknown",
-        "warning: To ship: The pull requests' workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.StatementsPublished",
@@ -2419,6 +2427,11 @@
     },
     {
       "from": "releases.R0_3_0",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
     },

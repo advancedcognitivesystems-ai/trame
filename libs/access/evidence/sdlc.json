@@ -659,5 +659,62 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "ccadbed0232eee3cfd6b3f8e35f0505a53bcb80b72c3a356980482b2c6e83820"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-19",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "505ce759ea5f0b55206773e418581457aa886f179b967c644467dfe4952c1cb5",
+    "code": "bdefbf06",
+    "by": "claude",
+    "engine": "925c9f246c0d6f4d",
+    "signature": "attribution",
+    "seal": "ec6f39581056ecb875b899d20e474dfe4141ecbe4f720a6191fe9e6f4aac6fc8"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "505ce759ea5f0b55206773e418581457aa886f179b967c644467dfe4952c1cb5",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "02b6b1a4f2f88974de5225bd633fb16c23cf2271d2e2958760191820f84ff29b"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-19",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "8d0670793bb0ac039d8c7558327dd9068876a4df10285bc187a6542fec5fdab1",
+    "code": "25bca48e",
+    "by": "claude",
+    "engine": "925c9f246c0d6f4d",
+    "signature": "attribution",
+    "seal": "76b7751d1255a38119287b3dbbbaad19db96697581f8677b676af70d1028fa08"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "8d0670793bb0ac039d8c7558327dd9068876a4df10285bc187a6542fec5fdab1",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "465c14abf27d679b4cc836249c65a3ffef1cc4733beebf931cb2c90fb9ebda27"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "2c28a72b",
+    "url": "evidence/shipments/RunnersWritten-2026-12-19-2c28a72b.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "7e8b490b05957863a536b59e7b4d3d93b02915689efd512994c06c829db71fdb"
   }
 ]

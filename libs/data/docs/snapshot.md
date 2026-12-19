@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 17 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 19 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Data · Documents
 
@@ -111,9 +111,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 172
+- Version: 177
 - How it joins the graph: language
-- Its path: ../../generations/g172
+- Its path: ../../generations/g177
 - Serves: Data described once
 
 ### The people of the repository
@@ -597,7 +597,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **unknown**
+Artefact · `NpmWorkflow` · **held**
 
 - Owner: trame
 - Path: ../../.github/workflows/data-npm.yml
@@ -607,7 +607,7 @@ Artefact · `NpmWorkflow` · **unknown**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: ../../.github/workflows/data-pull-request.yml
@@ -644,7 +644,7 @@ Shipment · `OnNpm` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository

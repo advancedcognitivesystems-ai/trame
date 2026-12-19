@@ -2983,5 +2983,62 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "ccadbed0232eee3cfd6b3f8e35f0505a53bcb80b72c3a356980482b2c6e83820"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-19",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "8c05022dacd2fbf7341ff29b9764b82c0a66e6fd065ddde0d5928a3d66a73fef",
+    "code": "b18e6ca5",
+    "by": "claude",
+    "engine": "925c9f246c0d6f4d",
+    "signature": "attribution",
+    "seal": "22b576f05e055ed78162faf5c7dbd8292d059b7fe6920e043a19921f819d0d4a"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "8c05022dacd2fbf7341ff29b9764b82c0a66e6fd065ddde0d5928a3d66a73fef",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "61de62960883873f5db764e1c193364b92dffb40b728095cd75ef846835ce457"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-19",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "3d09d233f4465885d57867c9386637f158d2accf0b610d0ec0dafe86fdc4e958",
+    "code": "e4cd9852",
+    "by": "claude",
+    "engine": "925c9f246c0d6f4d",
+    "signature": "attribution",
+    "seal": "0b025671fa291ece7902b10ff66af5d8eb6b8065d46887497f76bda208c42548"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "3d09d233f4465885d57867c9386637f158d2accf0b610d0ec0dafe86fdc4e958",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "79bc46371f7ce06c51db196e5e437f4bb318fd79e6cd4f0a91f854e2406462af"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "1e89207c",
+    "url": "evidence/shipments/RunnersWritten-2026-12-19-1e89207c.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "1e4c9424e8e944d7879bee4ff8a15ea37e450f269058aede1a80def5aff01cd5"
   }
 ]

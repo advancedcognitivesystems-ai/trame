@@ -1167,5 +1167,62 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "ccadbed0232eee3cfd6b3f8e35f0505a53bcb80b72c3a356980482b2c6e83820"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-19",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "af86dd19e4bc258f4ccc10a7cd6318e2453ef68cc3c2691362028d614ffb7702",
+    "code": "12e0a88a",
+    "by": "claude",
+    "engine": "925c9f246c0d6f4d",
+    "signature": "attribution",
+    "seal": "ca8974fdfb2391c303ba7296c965fd610be0cad963888b22b86e7e6d3d92f2c8"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "af86dd19e4bc258f4ccc10a7cd6318e2453ef68cc3c2691362028d614ffb7702",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "4ee6bdb4855fcb12bf27b0a6dfd8b04ea6376d244c7504c47892f99f917d30c6"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-19",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "62a62b835bd608dd11316007f81155f34069549e251def2adca174a1ade74c22",
+    "code": "08326e1a",
+    "by": "claude",
+    "engine": "925c9f246c0d6f4d",
+    "signature": "attribution",
+    "seal": "e3b8c97ddc4a37dae30bdfc2e88aaa794a9c6e32e25c7edd0dc35bf6f509fc29"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "62a62b835bd608dd11316007f81155f34069549e251def2adca174a1ade74c22",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "d8d6cf534514e5b5fe76b0fe3aab35d729d021be52bdc72f35eaa39bb278ba14"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "d8d51ad0",
+    "url": "evidence/shipments/RunnersWritten-2026-12-19-d8d51ad0.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "a21546d4e2f313b75c1486e479bcbd3a9aa3e61dfb00021c8ec4b906ad0d8c98"
   }
 ]

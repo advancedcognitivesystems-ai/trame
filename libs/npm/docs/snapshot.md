@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 17 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 19 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## npm · Packages
 
@@ -34,9 +34,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 172
+- Version: 177
 - How it joins the graph: language
-- Its path: ../../generations/g172
+- Its path: ../../generations/g177
 - Serves: Reached from npm
 
 ### The people of the repository
@@ -318,6 +318,18 @@ Release · `R0_3_0`
 - Language: shared
 - Serves: Reached from npm
 
+### Version 0.4.0
+
+Release · `R0_4_0`
+
+- Released by: trame
+- Version: 0.4.0
+- Released on: 2026-12-17
+- What changes: Trame's packages under the scope acsai on npm: acs belongs to someone else
+- Fingerprint: d18c16e23ed9a97d
+- Language: shared
+- Serves: Reached from npm
+
 ## npm · Scenarios
 
 ### The small project
@@ -571,7 +583,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **unknown**
+Artefact · `NpmWorkflow` · **held**
 
 - Owner: trame
 - Path: ../../.github/workflows/npm-npm.yml
@@ -581,7 +593,7 @@ Artefact · `NpmWorkflow` · **unknown**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: ../../.github/workflows/npm-pull-request.yml
@@ -619,7 +631,7 @@ Shipment · `OnNpm` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18",
+  "generated": "2026-12-19",
   "nodes": [
     {
       "id": "angles.Angle",
@@ -67,14 +67,12 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "172",
+        "version": "177",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g172"
+        "at": "../../generations/g177"
       },
-      "diagnostics": [
-        "warning: trame 173 is out, the reference names 172: trame upgrade trame moves it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "packages.People",

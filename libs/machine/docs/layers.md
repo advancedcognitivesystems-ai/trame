@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 17 December 2026, ordered by distance to the goals.*
+*The graph in force on 19 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -32,13 +32,13 @@ flowchart TB
     n16["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
     n17["The next version<br/><small>Shipment</small>"]:::unknown
     n18["How a version is published on npm<br/><small>Decision</small>"]:::neutral
-    n19["The npm workflow<br/><small>Artefact</small>"]:::unknown
+    n19["The npm workflow<br/><small>Artefact</small>"]:::held
     n20["On npm<br/><small>Shipment</small>"]:::unknown
     n21["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n22["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n23["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n24["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
-    n25["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n24["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n25["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n26["What it states, published<br/><small>Obligation</small>"]:::neutral
     n27["The questions of the machine<br/><small>Artefact</small>"]:::unknown
     n28["How a version is made<br/><small>Policy</small>"]:::neutral
