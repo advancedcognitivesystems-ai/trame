@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 19 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **66 architecture decisions, 56 held by the nodes that apply them**
+> **67 architecture decisions, 57 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -66,6 +66,7 @@
 | [Trame's documents, rendered by the library of documents](rendering.md#RenderedByTheLibrary) | **held** | [The formats of a command's documents](rendering.md#AnswersAsChosen), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 | [What a project reads is said once](sdlc.md#ReadsSaidOnce) | **held** | [What a project reads, as the repository says](sdlc.md#ReadsOfTheRepository) |
+| [A project that uses Trame keeps its own workflows](sdlc.md#ApartFromTrame) | **held** | [How Trame's site is made](sdlc.md#OurSite), [What Trame's site holds](sdlc.md#TrameSiteParts) |
 | [One site, made from the graphs](sdlc.md#OneSiteFromTheGraphs) | **unknown** | [How Trame's site is made](sdlc.md#OurSite), [The site Trame takes from std](sdlc.md#SiteOfStd), [The site on GitHub Pages](sdlc.md#SiteOnPages), [The site's workflow](sdlc.md#SiteWorkflow) |
 | [The engine on npm](sdlc.md#TheEngineOnNpm) | **unknown** | [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), [Trame's generations published from a machine](sdlc.md#GenerationsPublished), [How a generation is published on npm](sdlc.md#NpmSettings) |
 | [The repository brought onto npm by one command](sdlc.md#PublishedFromTheRoot) | **unknown** | [Trame's generations published from a machine](sdlc.md#GenerationsPublished) |
@@ -1297,7 +1298,7 @@ Consequences: Trame's commands use the library's renderers as they use std's str
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:507` · status: **held** · published
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:508` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 
@@ -1318,7 +1319,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### What a project reads is said once
 
-`ReadsSaidOnce` · `src/sdlc.ts:743` · status: **held** · published
+`ReadsSaidOnce` · `src/sdlc.ts:744` · status: **held** · published
 
 The repository's projects say what each one reads besides its libraries; a propagation carries those first, and the engine installs their packages with the project's, on a machine as on a runner.
 
@@ -1336,11 +1337,33 @@ Consequences: RepositoryProjects says what each project reads besides its librar
 - Serves: [A single source of truth](product.md#SingleSource)
 - Applied by: [What a project reads, as the repository says](sdlc.md#ReadsOfTheRepository)
 
+<a id="ApartFromTrame"></a>
+
+### A project that uses Trame keeps its own workflows
+
+`ApartFromTrame` · `src/sdlc.ts:894` · status: **held** · published
+
+Trame's site, its checks and its workflows read Trame's projects; a project of the repository that only uses Trame (Poselia) is apart: what it ships, and when, is its own, and nothing of Trame's waits for it (decided on 19 December).
+
+Context: The site gathered Trame's graphs and Poselia's public page: Poselia's public version waited for an approval in its own environment, and the whole site with it, refused from 10 to 19 December. Trame's scenarios had run on Poselia until 18 December for the same reason.
+
+Consequences: Trame's site shows Trame's graphs alone and installs nothing of Poselia's. Poselia's page is served where Poselia decides, once it has a place of its own; its shipment that gave its page to Trame's site gives nothing any more.
+
+| Rejected | Why |
+|---|---|
+| Poselia's page under poselia/, as its public version shipped it | the site waited for Poselia's approvals |
+| Poselia's last public page, copied as it was | the site would still read Poselia's files, and show a page Poselia's own workflows no longer answer for |
+| Poselia in a repository of its own now | the move is longer than the need; its workflows are already its own |
+
+- Decided by: trame
+- Serves: [A specification that runs](product.md#ExecutableSpecification)
+- Applied by: [How Trame's site is made](sdlc.md#OurSite), [What Trame's site holds](sdlc.md#TrameSiteParts)
+
 <a id="OneSiteFromTheGraphs"></a>
 
 ### One site, made from the graphs
 
-`OneSiteFromTheGraphs` · `src/sdlc.ts:864` · status: **unknown** · published
+`OneSiteFromTheGraphs` · `src/sdlc.ts:911` · status: **unknown** · published
 
 The repository's site on GitHub Pages is described by Trame's graph and made again at each push on main.
 
@@ -1361,7 +1384,7 @@ Consequences: Trame's graph says what the site holds; std's make-site exports ea
 
 ### The engine on npm
 
-`TheEngineOnNpm` · `src/sdlc.ts:948` · status: **unknown** · published
+`TheEngineOnNpm` · `src/sdlc.ts:995` · status: **unknown** · published
 
 Each generation is published on npm: its program, what the program reaches and the language, with the libraries as packages of their own (since g172).
 
@@ -1382,7 +1405,7 @@ Consequences: A generation records what its program reaches (engine.json, since 
 
 ### The repository brought onto npm by one command
 
-`PublishedFromTheRoot` · `src/sdlc.ts:965` · status: **unknown** · published
+`PublishedFromTheRoot` · `src/sdlc.ts:1012` · status: **unknown** · published
 
 A person publishes the first version of every package of the repository, and attaches each one's workflow, with one command at its root (libs/npm 0.3.0).
 
@@ -1404,7 +1427,7 @@ Consequences: Trame takes libs/npm's npm-publish-all with its npm-publish (Gener
 
 ### Trame's page carries its day, and links to its history
 
-`OurPageLinksItsHistory` · `src/sdlc.ts:1145` · status: **held** · published
+`OurPageLinksItsHistory` · `src/sdlc.ts:1192` · status: **held** · published
 
 Trame's exported page (its artifact, the root of its site) carries the day it is exported; its days and versions before are the commits of its repository on GitHub, which the page links to.
 

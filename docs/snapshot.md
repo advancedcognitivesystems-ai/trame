@@ -6611,16 +6611,8 @@ Decision · `RepositoryScenarioData`
 Decision · `SiteOnGitHub`
 
 - Decided by: trame
-- Value: { on: { manual: true, branches: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 1 }, runner: github-actions, pages: true, alsoInstalls: std, ci, libs/team, libs/data, libs/machine, libs/judgment, libs/commands, libs/documents, libs/access, libs/signatures, examples/reservations, apps/poselia }
+- Value: { on: { manual: true, branches: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 1 }, runner: github-actions, pages: true, alsoInstalls: std, ci, libs/team, libs/data, libs/machine, libs/judgment, libs/commands, libs/documents, libs/access, libs/signatures, examples/reservations }
 - Rejected: On a schedule, the site would show main as it was hours before; The site kept as an artefact for days, GitHub serves it once deployed: the artefact is only how it reaches Pages
-
-### What the repository's site holds
-
-Decision · `SiteParts`
-
-- Decided by: trame
-- Value: { root: trame, graphs: graphs, apps: { project: poselia, shipment: OnTheSite, file: dist/poselia.html, at: poselia } }
-- Rejected: A home page that lists every part, Trame's graph already leads to each project; Every graph under graphs/, Trame's too, the repository is Trame's: its address opens Trame's graph; Poselia's preview too, a preview is for the few its author shows it to; the site is for anyone
 
 ### Trame's repository
 
@@ -6628,6 +6620,25 @@ Decision · `TheRepository`
 
 - Decided by: trame
 - Value: { name: advancedcognitivesystems-ai/trame }
+
+### What Trame's site holds
+
+Decision · `TrameSiteParts`
+
+- Decided by: trame
+- Value: { root: trame, graphs: graphs, apart: poselia, apps:  }
+- Rejected: A home page that lists every part, Trame's graph already leads to each project; Every graph under graphs/, Trame's too, the repository is Trame's: its address opens Trame's graph; Poselia's public page under poselia/, Poselia's public version waited for its own approval, and the whole site with it, from 10 to 19 December; Poselia's last public page, copied as it was, the site would still read Poselia's files, and show a page Poselia's own workflows no longer answer for
+
+### A project that uses Trame keeps its own workflows
+
+Architecture decision · `ApartFromTrame` · **held**
+
+- Decided by: trame
+- Context: The site gathered Trame's graphs and Poselia's public page: Poselia's public version waited for an approval in its own environment, and the whole site with it, refused from 10 to 19 December. Trame's scenarios had run on Poselia until 18 December for the same reason.
+- Consequences: Trame's site shows Trame's graphs alone and installs nothing of Poselia's. Poselia's page is served where Poselia decides, once it has a place of its own; its shipment that gave its page to Trame's site gives nothing any more.
+- Rejected: Poselia's page under poselia/, as its public version shipped it, the site waited for Poselia's approvals; Poselia's last public page, copied as it was, the site would still read Poselia's files, and show a page Poselia's own workflows no longer answer for; Poselia in a repository of its own now, the move is longer than the need; its workflows are already its own
+- Serves: A specification that runs
+- Applied by: How Trame's site is made, What Trame's site holds
 
 ### What people decided is merged by a person
 
@@ -6752,9 +6763,9 @@ Function · `OurPullRequests` · **held**
 Function · `OurSite` · **held**
 
 - Owner: trame
-- Parameters: { site: sdlc.SiteFiles, parts: sdlc.SiteParts, projects: sdlc.RepositoryProjects, layout: conventions.Layout, line: conventions.TrameCommands, posix: std/system.Posix, texts: std/algebra.Texts }
+- Parameters: { site: sdlc.SiteFiles, parts: sdlc.TrameSiteParts, projects: sdlc.RepositoryProjects, layout: conventions.Layout, line: conventions.TrameCommands, posix: std/system.Posix, texts: std/algebra.Texts }
 - Serves: A specification that runs
-- Depends on: The repository's site, What the repository's site holds, The repository's projects, Project layout, Trame's commands
+- Depends on: The repository's site, What Trame's site holds, The repository's projects, Project layout, Trame's commands
 
 ### What a project of Trame's repository reads
 
@@ -6982,10 +6993,10 @@ Scenario · `OpeningTheGraphPage` · **held**
 Scenario · `OurCommandsSettled` · **held**
 
 - Owner: trame
-- Parameters: { pulls: std/commands.PullRequestSettings, carried: std/commands.PropagationSettings, site: std/commands.SiteSettings, files: sdlc.SiteFiles, parts: sdlc.SiteParts, repository: sdlc.TheRepository, main: sdlc.MainBranch, projects: sdlc.RepositoryProjects, layout: conventions.Layout, line: conventions.TrameCommands, day: platform.TestDay, texts: std/algebra.Texts, messages: messages.ScenarioMessages }
+- Parameters: { pulls: std/commands.PullRequestSettings, carried: std/commands.PropagationSettings, site: std/commands.SiteSettings, files: sdlc.SiteFiles, parts: sdlc.TrameSiteParts, repository: sdlc.TheRepository, main: sdlc.MainBranch, projects: sdlc.RepositoryProjects, layout: conventions.Layout, line: conventions.TrameCommands, day: platform.TestDay, texts: std/algebra.Texts, messages: messages.ScenarioMessages }
 - Verifies: How Trame's pull requests are opened, How a version is carried across Trame's repository, How Trame's site is made
 - In: Test
-- Depends on: The repository's site, What the repository's site holds, Trame's repository, How the repository merges into main, The repository's projects, Project layout, Trame's commands, Day of the scenarios, Messages of the scenarios
+- Depends on: The repository's site, What Trame's site holds, Trame's repository, How the repository merges into main, The repository's projects, Project layout, Trame's commands, Day of the scenarios, Messages of the scenarios
 
 ### Trame's history is read on GitHub
 
