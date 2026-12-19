@@ -1,6 +1,6 @@
 # Overlaps
 
-*The values claimed by several nodes on 18 December 2026, and how each overlap was settled.*
+*The values claimed by several nodes on 19 December 2026, and how each overlap was settled.*
 
 ## How the repository merges into main · value.checks
 
