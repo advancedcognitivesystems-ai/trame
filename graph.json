@@ -1,6 +1,182 @@
 {
-  "generated": "2026-12-18",
+  "generated": "2026-12-19",
   "nodes": [
+    {
+      "id": "approvals.ExampleShapeAmendmentApproval",
+      "kind": "approval",
+      "title": "Approval of the example's shape, which plays signing in",
+      "source": "src/approvals.ts:26",
+      "fields": {
+        "owner": "trame",
+        "why": "approved by ghalaax on 19 December 2026, written at his word by claude"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "approvals.GuardedEntryLimitedApproval",
+      "kind": "approval",
+      "title": "Approval of the example's entry point guarded by an agent's limit",
+      "source": "src/approvals.ts:29",
+      "fields": {
+        "owner": "trame",
+        "why": "approved by ghalaax on 19 December 2026, written at his word by claude"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "approvals.MainBranchAmendment2Approval",
+      "kind": "approval",
+      "title": "Approval of libs/access's check required on each pull request",
+      "source": "src/approvals.ts:62",
+      "fields": {
+        "owner": "trame",
+        "why": "approved by ghalaax on 19 December 2026, written at his word by claude"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "approvals.MainBranchAmendment3Approval",
+      "kind": "approval",
+      "title": "Approval of libs/signatures's check required on each pull request",
+      "source": "src/approvals.ts:65",
+      "fields": {
+        "owner": "trame",
+        "why": "approved by ghalaax on 19 December 2026, written at his word by claude"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "approvals.MainBranchAmendmentApproval",
+      "kind": "approval",
+      "title": "Approval of the repository's site on GitHub Pages",
+      "source": "src/approvals.ts:59",
+      "fields": {
+        "owner": "trame",
+        "why": "approved by ghalaax on 19 December 2026, written at his word by claude"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "approvals.PoseliaNoLongerListedForNpmApproval",
+      "kind": "approval",
+      "title": "Approval of the npm workflow installing nothing besides",
+      "source": "src/approvals.ts:53",
+      "fields": {
+        "owner": "trame",
+        "why": "approved by ghalaax on 19 December 2026, written at his word by claude"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "approvals.PoseliaNoLongerListedForPullRequestsApproval",
+      "kind": "approval",
+      "title": "Approval of the pull requests' workflow installing nothing besides",
+      "source": "src/approvals.ts:56",
+      "fields": {
+        "owner": "trame",
+        "why": "approved by ghalaax on 19 December 2026, written at his word by claude"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "approvals.RepositoryProjectsAmendment2Approval",
+      "kind": "approval",
+      "title": "Approval of libs/signatures as a project of the repository",
+      "source": "src/approvals.ts:35",
+      "fields": {
+        "owner": "trame",
+        "why": "approved by ghalaax on 19 December 2026, written at his word by claude"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "approvals.RepositoryProjectsAmendment3Approval",
+      "kind": "approval",
+      "title": "Approval of libs/npm as a project of the repository",
+      "source": "src/approvals.ts:38",
+      "fields": {
+        "owner": "trame",
+        "why": "approved by ghalaax on 19 December 2026, written at his word by claude"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "approvals.RepositoryProjectsAmendment4Approval",
+      "kind": "approval",
+      "title": "Approval of Trame reading Poselia, since replaced",
+      "source": "src/approvals.ts:41",
+      "fields": {
+        "owner": "trame",
+        "why": "approved by ghalaax on 19 December 2026, written at his word by claude"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "approvals.RepositoryProjectsAmendment5Approval",
+      "kind": "approval",
+      "title": "Approval of Trame reading examples/staged",
+      "source": "src/approvals.ts:44",
+      "fields": {
+        "owner": "trame",
+        "why": "approved by ghalaax on 19 December 2026, written at his word by claude"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "approvals.RepositoryProjectsAmendmentApproval",
+      "kind": "approval",
+      "title": "Approval of libs/access as a project of the repository",
+      "source": "src/approvals.ts:32",
+      "fields": {
+        "owner": "trame",
+        "why": "approved by ghalaax on 19 December 2026, written at his word by claude"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "approvals.ScenarioApplicationOwnedApproval",
+      "kind": "approval",
+      "title": "Approval of the scenarios' application, Trame's own",
+      "source": "src/approvals.ts:20",
+      "fields": {
+        "owner": "trame",
+        "why": "approved by ghalaax on 19 December 2026, written at his word by claude"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "approvals.ScenarioPageOwnedApproval",
+      "kind": "approval",
+      "title": "Approval of the page the scenarios deliver",
+      "source": "src/approvals.ts:23",
+      "fields": {
+        "owner": "trame",
+        "why": "approved by ghalaax on 19 December 2026, written at his word by claude"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "approvals.SiteOnGitHubAmendment2Approval",
+      "kind": "approval",
+      "title": "Approval of libs/signatures's graph on the site",
+      "source": "src/approvals.ts:50",
+      "fields": {
+        "owner": "trame",
+        "why": "approved by ghalaax on 19 December 2026, written at his word by claude"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "approvals.SiteOnGitHubAmendmentApproval",
+      "kind": "approval",
+      "title": "Approval of libs/access's graph on the site",
+      "source": "src/approvals.ts:47",
+      "fields": {
+        "owner": "trame",
+        "why": "approved by ghalaax on 19 December 2026, written at his word by claude"
+      },
+      "diagnostics": []
+    },
     {
       "id": "architecture.AmendmentPlace",
       "kind": "port",
@@ -2447,9 +2623,7 @@
         }
       },
       "active": true,
-      "diagnostics": [
-        "warning: Awaits the approval of trame, who answers for “The projects of the repository the scenarios enter”"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.ScenarioPageOwned",
@@ -2466,9 +2640,7 @@
         }
       },
       "active": true,
-      "diagnostics": [
-        "warning: Awaits the approval of trame, who answers for “What the scenarios ask of those projects”"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.ScenarioProjects",
@@ -13083,9 +13255,7 @@
         }
       },
       "active": true,
-      "diagnostics": [
-        "warning: Awaits the approval of trame, who answers for “Shape of the example”"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.ExpectedDifferences",
@@ -13221,9 +13391,7 @@
         }
       },
       "active": true,
-      "diagnostics": [
-        "warning: Awaits the approval of trame, who answers for “An entry point guarded by rules, in the example”"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.GuardsBuiltWithTheEntry",
@@ -14286,6 +14454,22 @@
         "preceded": [],
         "reached": [
           "sdlc.TheEngine",
+          "approvals.ExampleShapeAmendmentApproval",
+          "approvals.GuardedEntryLimitedApproval",
+          "approvals.MainBranchAmendment2Approval",
+          "approvals.MainBranchAmendment3Approval",
+          "approvals.MainBranchAmendmentApproval",
+          "approvals.PoseliaNoLongerListedForNpmApproval",
+          "approvals.PoseliaNoLongerListedForPullRequestsApproval",
+          "approvals.RepositoryProjectsAmendment2Approval",
+          "approvals.RepositoryProjectsAmendment3Approval",
+          "approvals.RepositoryProjectsAmendment4Approval",
+          "approvals.RepositoryProjectsAmendment5Approval",
+          "approvals.RepositoryProjectsAmendmentApproval",
+          "approvals.ScenarioApplicationOwnedApproval",
+          "approvals.ScenarioPageOwnedApproval",
+          "approvals.SiteOnGitHubAmendment2Approval",
+          "approvals.SiteOnGitHubAmendmentApproval",
           "architecture.AmendmentPlace",
           "architecture.Browser",
           "architecture.Bundler",
@@ -14997,9 +15181,7 @@
         }
       },
       "active": true,
-      "diagnostics": [
-        "warning: Awaits the approval of trame, who answers for “How the repository merges into main”"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.MainBranchAmendment2",
@@ -15030,9 +15212,7 @@
         }
       },
       "active": true,
-      "diagnostics": [
-        "warning: Awaits the approval of trame, who answers for “How the repository merges into main”"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.MainBranchAmendment3",
@@ -15064,9 +15244,7 @@
         }
       },
       "active": true,
-      "diagnostics": [
-        "warning: Awaits the approval of trame, who answers for “How the repository merges into main”"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.Maintainers",
@@ -16100,6 +16278,22 @@
         "preceded": [],
         "reached": [
           "sdlc.TheEngine",
+          "approvals.ExampleShapeAmendmentApproval",
+          "approvals.GuardedEntryLimitedApproval",
+          "approvals.MainBranchAmendment2Approval",
+          "approvals.MainBranchAmendment3Approval",
+          "approvals.MainBranchAmendmentApproval",
+          "approvals.PoseliaNoLongerListedForNpmApproval",
+          "approvals.PoseliaNoLongerListedForPullRequestsApproval",
+          "approvals.RepositoryProjectsAmendment2Approval",
+          "approvals.RepositoryProjectsAmendment3Approval",
+          "approvals.RepositoryProjectsAmendment4Approval",
+          "approvals.RepositoryProjectsAmendment5Approval",
+          "approvals.RepositoryProjectsAmendmentApproval",
+          "approvals.ScenarioApplicationOwnedApproval",
+          "approvals.ScenarioPageOwnedApproval",
+          "approvals.SiteOnGitHubAmendment2Approval",
+          "approvals.SiteOnGitHubAmendmentApproval",
           "architecture.AmendmentPlace",
           "architecture.Browser",
           "architecture.Bundler",
@@ -17037,9 +17231,7 @@
         "from": "2026-12-18"
       },
       "active": true,
-      "diagnostics": [
-        "warning: Awaits the approval of trame, who answers for “How a generation is published on npm”"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.PoseliaNoLongerListedForPullRequests",
@@ -17053,9 +17245,7 @@
         "from": "2026-12-18"
       },
       "active": true,
-      "diagnostics": [
-        "warning: Awaits the approval of trame, who answers for “How a pull request is checked on GitHub”"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.PublishedFromTheRoot",
@@ -17397,9 +17587,7 @@
         }
       },
       "active": true,
-      "diagnostics": [
-        "warning: Awaits the approval of trame, who answers for “The repository's projects”"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RepositoryProjectsAmendment2",
@@ -17489,9 +17677,7 @@
         }
       },
       "active": true,
-      "diagnostics": [
-        "warning: Awaits the approval of trame, who answers for “The repository's projects”"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RepositoryProjectsAmendment3",
@@ -17586,9 +17772,7 @@
         }
       },
       "active": true,
-      "diagnostics": [
-        "warning: Awaits the approval of trame, who answers for “The repository's projects”"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RepositoryProjectsAmendment4",
@@ -17684,9 +17868,7 @@
         }
       },
       "active": true,
-      "diagnostics": [
-        "warning: Awaits the approval of trame, who answers for “The repository's projects”"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RepositoryProjectsAmendment5",
@@ -17786,9 +17968,7 @@
         }
       },
       "active": true,
-      "diagnostics": [
-        "warning: Awaits the approval of trame, who answers for “The repository's projects”"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RepositoryRead",
@@ -18148,9 +18328,7 @@
         }
       },
       "active": true,
-      "diagnostics": [
-        "warning: Awaits the approval of trame, who answers for “When the site is made on GitHub”"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.SiteOnGitHubAmendment2",
@@ -18181,9 +18359,7 @@
         }
       },
       "active": true,
-      "diagnostics": [
-        "warning: Awaits the approval of trame, who answers for “When the site is made on GitHub”"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.SiteOnPages",
@@ -18327,7 +18503,7 @@
       },
       "result": {
         "path": "src",
-        "code": "46752b4a"
+        "code": "ba936186"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -20282,6 +20458,86 @@
     }
   ],
   "edges": [
+    {
+      "from": "approvals.ExampleShapeAmendmentApproval",
+      "to": "scenarios.ExampleShapeAmendment",
+      "kind": "approves"
+    },
+    {
+      "from": "approvals.GuardedEntryLimitedApproval",
+      "to": "scenarios.GuardedEntryLimited",
+      "kind": "approves"
+    },
+    {
+      "from": "approvals.MainBranchAmendment2Approval",
+      "to": "sdlc.MainBranchAmendment2",
+      "kind": "approves"
+    },
+    {
+      "from": "approvals.MainBranchAmendment3Approval",
+      "to": "sdlc.MainBranchAmendment3",
+      "kind": "approves"
+    },
+    {
+      "from": "approvals.MainBranchAmendmentApproval",
+      "to": "sdlc.MainBranchAmendment",
+      "kind": "approves"
+    },
+    {
+      "from": "approvals.PoseliaNoLongerListedForNpmApproval",
+      "to": "sdlc.PoseliaNoLongerListedForNpm",
+      "kind": "approves"
+    },
+    {
+      "from": "approvals.PoseliaNoLongerListedForPullRequestsApproval",
+      "to": "sdlc.PoseliaNoLongerListedForPullRequests",
+      "kind": "approves"
+    },
+    {
+      "from": "approvals.RepositoryProjectsAmendment2Approval",
+      "to": "sdlc.RepositoryProjectsAmendment2",
+      "kind": "approves"
+    },
+    {
+      "from": "approvals.RepositoryProjectsAmendment3Approval",
+      "to": "sdlc.RepositoryProjectsAmendment3",
+      "kind": "approves"
+    },
+    {
+      "from": "approvals.RepositoryProjectsAmendment4Approval",
+      "to": "sdlc.RepositoryProjectsAmendment4",
+      "kind": "approves"
+    },
+    {
+      "from": "approvals.RepositoryProjectsAmendment5Approval",
+      "to": "sdlc.RepositoryProjectsAmendment5",
+      "kind": "approves"
+    },
+    {
+      "from": "approvals.RepositoryProjectsAmendmentApproval",
+      "to": "sdlc.RepositoryProjectsAmendment",
+      "kind": "approves"
+    },
+    {
+      "from": "approvals.ScenarioApplicationOwnedApproval",
+      "to": "command-scenarios.ScenarioApplicationOwned",
+      "kind": "approves"
+    },
+    {
+      "from": "approvals.ScenarioPageOwnedApproval",
+      "to": "command-scenarios.ScenarioPageOwned",
+      "kind": "approves"
+    },
+    {
+      "from": "approvals.SiteOnGitHubAmendment2Approval",
+      "to": "sdlc.SiteOnGitHubAmendment2",
+      "kind": "approves"
+    },
+    {
+      "from": "approvals.SiteOnGitHubAmendmentApproval",
+      "to": "sdlc.SiteOnGitHubAmendment",
+      "kind": "approves"
+    },
     {
       "from": "architecture.KnownEffects",
       "to": "judgment/rules.WordsOf",

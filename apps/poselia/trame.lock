@@ -27,6 +27,26 @@
       "range": "6a09e667",
       "rejected": "6a09e667"
     },
+    "approvals.AxesOfTheMatApproval": {
+      "owner": "6ee01ae8",
+      "why": "d64d05be",
+      "approves": "a93440aa"
+    },
+    "approvals.MergeNoLongerSaidApproval": {
+      "owner": "8af7c0dd",
+      "why": "d64d05be",
+      "approves": "daec1cca"
+    },
+    "approvals.PreviewOnGitHubAmendmentApproval": {
+      "owner": "8af7c0dd",
+      "why": "d64d05be",
+      "approves": "04f1402e"
+    },
+    "approvals.PullRequestsOnGitHubAmendmentApproval": {
+      "owner": "8af7c0dd",
+      "why": "d64d05be",
+      "approves": "032c6333"
+    },
     "body.AngleBetween": {
       "statement": "ec22b279",
       "body": "82355519",

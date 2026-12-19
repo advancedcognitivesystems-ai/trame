@@ -1,6 +1,6 @@
 # Owners
 
-*What each person must decide, settle or watch on 16 December 2026, and what they own.*
+*What each person must decide, settle or watch on 19 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
@@ -8,8 +8,8 @@
 | People who try it on a phone | 0 | 0 | 1 | 0 |
 | Who publishes Poselia | 0 | 0 | 1 | 0 |
 | claude | 0 | 0 | 0 | 3 |
-| ghalaax | 0 | 0 | 34 | 277 |
-| trame | 0 | 0 | 2 | 1 |
+| ghalaax | 0 | 0 | 32 | 280 |
+| trame | 0 | 0 | 1 | 2 |
 
 <a id="A teacher who practises"></a>
 
@@ -80,11 +80,11 @@ Nothing to decide or watch.
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `coverage-awaited` | 37 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | ghalaax |  |
+| warning | `package-newer` | trame 175 is out, the reference names 172: trame upgrade trame moves it | [Trame](packages.md#Language) | ghalaax |  |
 | warning | `adoption-awaited` | Adopts An entity is described once: its owner has not adopted it yet (trame evidence principles.KeptOnThePhone adopted --by ghalaax) | [What the app keeps stays on the device](principles.md#KeptOnThePhone) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The public environment, read is unknown | [The public environment, set](sdlc.md#EnvironmentSet) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia is unknown | [Into the main branch](sdlc.md#IntoMain) | ghalaax |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The machine has what Poselia needs](sdlc.md#MachineAsked) | ghalaax |  |
-| warning | `amendment-awaits-approval` | Awaits the approval of ghalaax, who answers for “How a pull request is checked on GitHub” | [Merging no longer said in the settings](sdlc.md#MergeNoLongerSaid) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia's page is unknown | [On the repository's site](sdlc.md#OnTheSite) | ghalaax |  |
 | warning | `shipment-not-preceded` | To ship: Poselia's page, shipped first by A public version as it is now | [On the repository's site](sdlc.md#OnTheSite) | ghalaax |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [Poselia's page](sdlc.md#PageFile) | ghalaax |  |
@@ -92,7 +92,6 @@ Nothing to decide or watch.
 | warning | `shipment-awaits` | To ship: Poselia's page is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The machine has what Poselia needs is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The page opens is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
-| warning | `amendment-awaits-approval` | Awaits the approval of ghalaax, who answers for “When the preview runs on GitHub, and what it keeps there” | [D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia](sdlc.md#PreviewOnGitHubAmendment) | ghalaax |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The preview's script](sdlc.md#PreviewScript) | ghalaax |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The preview's workflow](sdlc.md#PreviewWorkflow) | ghalaax |  |
 | warning | `check-awaited` | To run: trame ship runs it on the artefacts it checks | [The public environment, read](sdlc.md#PublicEnvironmentRead) | ghalaax |  |
@@ -105,7 +104,6 @@ Nothing to decide or watch.
 | warning | `shipment-awaits` | To ship: A page first, the phones after is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The content is data, behind a port is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Said aloud, the screen awake is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
-| warning | `amendment-awaits-approval` | Awaits the approval of ghalaax, who answers for “How a pull request is checked on GitHub” | [D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name](sdlc.md#PullRequestsOnGitHubAmendment) | ghalaax |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The preview's script is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The preview's workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | ghalaax |  |
@@ -129,6 +127,9 @@ Nothing to decide or watch.
 | [Poselia's page](app.md#PoseliaPage) | Delivery |  |
 | [Names of the screen](app.md#ScreenNames) | Decision |  |
 | [Show the home page](app.md#ShowHome) | Entry point | **held** |
+| [Approval of the merging word leaving the settings](sdlc.md#MergeNoLongerSaidApproval) | Approval |  |
+| [Approval of the preview's runner, attestation and public stage](sdlc.md#PreviewOnGitHubAmendmentApproval) | Approval |  |
+| [Approval of the pull requests' runner](sdlc.md#PullRequestsOnGitHubAmendmentApproval) | Approval |  |
 | [Bowl](architecture.md#Bowl) | Port |  |
 | [Bowl rung](architecture.md#BowlRung) | Port |  |
 | [Browser](architecture.md#Browser) | Environment |  |
@@ -403,10 +404,10 @@ Nothing to decide or watch.
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code, branches | [Style of the page](app.md#PageStyle) | trame |  |
-| warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “The axes” | [The axes of the mat](space.md#AxesOfTheMat) | trame |  |
 
 ### Owns
 
 | Node | Kind | State |
 |---|---|---|
+| [Approval of the axes of the mat](space.md#AxesOfTheMatApproval) | Approval |  |
 | [The judgment](packages.md#Judgment) | Package |  |

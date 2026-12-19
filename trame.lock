@@ -1,5 +1,85 @@
 {
   "published": {
+    "approvals.ExampleShapeAmendmentApproval": {
+      "owner": "6ee01ae8",
+      "why": "d64d05be",
+      "approves": "04fb68d2"
+    },
+    "approvals.GuardedEntryLimitedApproval": {
+      "owner": "6ee01ae8",
+      "why": "d64d05be",
+      "approves": "34b436b0"
+    },
+    "approvals.MainBranchAmendment2Approval": {
+      "owner": "6ee01ae8",
+      "why": "d64d05be",
+      "approves": "2d8a12bd"
+    },
+    "approvals.MainBranchAmendment3Approval": {
+      "owner": "6ee01ae8",
+      "why": "d64d05be",
+      "approves": "2da3465c"
+    },
+    "approvals.MainBranchAmendmentApproval": {
+      "owner": "6ee01ae8",
+      "why": "d64d05be",
+      "approves": "614805df"
+    },
+    "approvals.PoseliaNoLongerListedForNpmApproval": {
+      "owner": "6ee01ae8",
+      "why": "d64d05be",
+      "approves": "0a1f29fb"
+    },
+    "approvals.PoseliaNoLongerListedForPullRequestsApproval": {
+      "owner": "6ee01ae8",
+      "why": "d64d05be",
+      "approves": "d236080f"
+    },
+    "approvals.RepositoryProjectsAmendment2Approval": {
+      "owner": "6ee01ae8",
+      "why": "d64d05be",
+      "approves": "f3b28896"
+    },
+    "approvals.RepositoryProjectsAmendment3Approval": {
+      "owner": "6ee01ae8",
+      "why": "d64d05be",
+      "approves": "f39954f7"
+    },
+    "approvals.RepositoryProjectsAmendment4Approval": {
+      "owner": "6ee01ae8",
+      "why": "d64d05be",
+      "approves": "ed289cd0"
+    },
+    "approvals.RepositoryProjectsAmendment5Approval": {
+      "owner": "6ee01ae8",
+      "why": "d64d05be",
+      "approves": "ed0f6931"
+    },
+    "approvals.RepositoryProjectsAmendmentApproval": {
+      "owner": "6ee01ae8",
+      "why": "d64d05be",
+      "approves": "5c8b2644"
+    },
+    "approvals.ScenarioApplicationOwnedApproval": {
+      "owner": "6ee01ae8",
+      "why": "d64d05be",
+      "approves": "44699cdd"
+    },
+    "approvals.ScenarioPageOwnedApproval": {
+      "owner": "6ee01ae8",
+      "why": "d64d05be",
+      "approves": "01e69734"
+    },
+    "approvals.SiteOnGitHubAmendment2Approval": {
+      "owner": "6ee01ae8",
+      "why": "d64d05be",
+      "approves": "6840404d"
+    },
+    "approvals.SiteOnGitHubAmendmentApproval": {
+      "owner": "6ee01ae8",
+      "why": "d64d05be",
+      "approves": "cb69168f"
+    },
     "branches.BranchesOfCode": {
       "statement": "038d0c4e",
       "rejected": "f56fcc61"

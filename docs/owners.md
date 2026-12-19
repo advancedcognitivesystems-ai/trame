@@ -1,12 +1,12 @@
 # Owners
 
-*What each person must decide, settle or watch on 18 December 2026, and what they own.*
+*What each person must decide, settle or watch on 19 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | Trame's maintainers | 0 | 0 | 4 | 0 |
 | claude | 0 | 0 | 0 | 16 |
-| trame | 0 | 0 | 27 | 748 |
+| trame | 0 | 0 | 11 | 764 |
 
 <a id="Trame's maintainers"></a>
 
@@ -56,31 +56,15 @@ Nothing to decide or watch.
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “The projects of the repository the scenarios enter” | [The application of the scenarios is Trame's own](command-scenarios.md#ScenarioApplicationOwned) | trame |  |
-| warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “What the scenarios ask of those projects” | [The page the scenarios deliver](command-scenarios.md#ScenarioPageOwned) | trame |  |
 | warning | `package-behind` | 1 breaking release behind the latest (7.0.2), reported on 2026-12-11 | [TypeScript 7](packages.md#TypeScriptSevenPackage) | trame |  |
 | warning | `adoption-stale` | What it adopts has changed since it was adopted on 10 December 2026: to adopt again (trame evidence principles.EvidenceSealed adopted --by trame), or to decide otherwise | [Evidence is sealed as its project chooses](principles.md#EvidenceSealed) | trame |  |
-| warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “Shape of the example” | [C7: the example plays signing in and being admitted (SignedInDrivers), the rules that guard a reservation](scenarios.md#ExampleShapeAmendment) | trame |  |
-| warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “An entry point guarded by rules, in the example” | [C7, the end: the example's support cancels only up to the agent's limit, a third rule that guards (AboveTheirLimit)](scenarios.md#GuardedEntryLimited) | trame |  |
 | warning | `shipment-awaits` | To ship: The engine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: The keys our people declare are those GitHub publishes is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: The machine has what Trame needs is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: trame plan runs in the engine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
-| warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “How the repository merges into main” | [D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)](sdlc.md#MainBranchAmendment) | trame |  |
-| warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “How the repository merges into main” | [C7: libs/access is a project of the repository; its check is required on each pull request](sdlc.md#MainBranchAmendment2) | trame |  |
-| warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “How the repository merges into main” | [C4: libs/signatures is a project of the repository; its check is required on each pull request](sdlc.md#MainBranchAmendment3) | trame |  |
 | warning | `shipment-awaits` | To ship: The engine is unknown | [On npm](sdlc.md#OnNpm) | trame |  |
-| warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “How a generation is published on npm” | [The workflow that publishes on npm installs nothing besides](sdlc.md#PoseliaNoLongerListedForNpm) | trame |  |
-| warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “How a pull request is checked on GitHub” | [The pull requests' workflow installs nothing besides](sdlc.md#PoseliaNoLongerListedForPullRequests) | trame |  |
-| warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “The repository's projects” | [C7: libs/access is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment) | trame |  |
-| warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “The repository's projects” | [C4: libs/signatures is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment2) | trame |  |
-| warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “The repository's projects” | [Trame in public: libs/npm is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment3) | trame |  |
-| warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “The repository's projects” | [Trame reads Poselia: its scenarios compile it](sdlc.md#RepositoryProjectsAmendment4) | trame |  |
-| warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “The repository's projects” | [Trame reads the application of its scenarios, its own](sdlc.md#RepositoryProjectsAmendment5) | trame |  |
 | warning | `shipment-awaits` | To ship: The repository is read from GitHub is unknown | [The repository as decided](sdlc.md#RepositorySet) | trame |  |
 | warning | `artifact-not-built` | Not built yet: trame ship builds it | [The repository's site](sdlc.md#SiteFiles) | trame |  |
-| warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “When the site is made on GitHub” | [C7: libs/access is a project of the repository, whose graph the site exports](sdlc.md#SiteOnGitHubAmendment) | trame |  |
-| warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “When the site is made on GitHub” | [C4: libs/signatures is a project of the repository, whose graph the site exports](sdlc.md#SiteOnGitHubAmendment2) | trame |  |
 | warning | `shipment-awaits` | To ship: The repository's site is unknown | [The site on GitHub Pages](sdlc.md#SiteOnPages) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The engine](sdlc.md#TheEngine) | trame |  |
 
@@ -88,6 +72,22 @@ Nothing to decide or watch.
 
 | Node | Kind | State |
 |---|---|---|
+| [Approval of the example's shape, which plays signing in](scenarios.md#ExampleShapeAmendmentApproval) | Approval |  |
+| [Approval of the example's entry point guarded by an agent's limit](scenarios.md#GuardedEntryLimitedApproval) | Approval |  |
+| [Approval of libs/access's check required on each pull request](sdlc.md#MainBranchAmendment2Approval) | Approval |  |
+| [Approval of libs/signatures's check required on each pull request](sdlc.md#MainBranchAmendment3Approval) | Approval |  |
+| [Approval of the repository's site on GitHub Pages](sdlc.md#MainBranchAmendmentApproval) | Approval |  |
+| [Approval of the npm workflow installing nothing besides](sdlc.md#PoseliaNoLongerListedForNpmApproval) | Approval |  |
+| [Approval of the pull requests' workflow installing nothing besides](sdlc.md#PoseliaNoLongerListedForPullRequestsApproval) | Approval |  |
+| [Approval of libs/signatures as a project of the repository](sdlc.md#RepositoryProjectsAmendment2Approval) | Approval |  |
+| [Approval of libs/npm as a project of the repository](sdlc.md#RepositoryProjectsAmendment3Approval) | Approval |  |
+| [Approval of Trame reading Poselia, since replaced](sdlc.md#RepositoryProjectsAmendment4Approval) | Approval |  |
+| [Approval of Trame reading examples/staged](sdlc.md#RepositoryProjectsAmendment5Approval) | Approval |  |
+| [Approval of libs/access as a project of the repository](sdlc.md#RepositoryProjectsAmendmentApproval) | Approval |  |
+| [Approval of the scenarios' application, Trame's own](command-scenarios.md#ScenarioApplicationOwnedApproval) | Approval |  |
+| [Approval of the page the scenarios deliver](command-scenarios.md#ScenarioPageOwnedApproval) | Approval |  |
+| [Approval of libs/signatures's graph on the site](sdlc.md#SiteOnGitHubAmendment2Approval) | Approval |  |
+| [Approval of libs/access's graph on the site](sdlc.md#SiteOnGitHubAmendmentApproval) | Approval |  |
 | [Where an amendment goes](architecture.md#AmendmentPlace) | Port |  |
 | [Browser](architecture.md#Browser) | Environment |  |
 | [Bundler](architecture.md#Bundler) | Port |  |
