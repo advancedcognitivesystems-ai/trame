@@ -306,7 +306,7 @@ in a library (run on a version already frozen, it publishes it), and by the prom
 language copied for real, so a project that runs it from there keeps the language it was frozen with. `trame.sh`
 installs a published engine's packages the first time it runs it, and asks the engine's `trame install` first when a
 project's packages are missing (g174): the engine installs them where they lie, by the rule a run plan follows on a
-runner, with those of the projects it reads besides its libraries, as the repository's projects say (g175). `libs/geometry` ran entirely from the registry
+runner, with those of the projects it reads besides its libraries, as the repository's projects say (g175; since g176, the example and `examples/staged`, never Poselia). `libs/geometry` ran entirely from the registry
 (g102) until 18 December, when its links, kept in git, led to one machine's registry: it reads its references by
 their paths in the repository since, as every library. The example and std keep a written pin, which an advance moves.
 
@@ -1476,10 +1476,10 @@ declarations with), the types of Node below 23 (they follow the Node.js that run
   several hundred.
 - Effects stay at the grain of the node. Reading and writing files had to be split into two ports for the rule "Only
   commands write" to make sense.
-- Building Trame's graph takes about two and a half minutes, mostly for its scenarios, which compile the example, std
-  and `examples/staged` (an application Trame keeps for them; Poselia until 18 December) in the same process again and
-  again (the compiler of TypeScript reads each once); a shipment of a generation, with its advance, about twenty
-  minutes.
+- Building Trame's graph takes about two and a half minutes after a change to the engine, three and a half from
+  nothing, mostly for its scenarios, which compile the example, std and `examples/staged` (an application Trame keeps
+  for them; Poselia until 18 December, whose leaving took a sixth off each) in the same process again and again (the
+  compiler of TypeScript reads each once); a shipment of a generation, with its advance, about twenty minutes.
 - The code of a node is its declaration, its values and the files of its bodies: a helper module a body file imports
   without being a body itself is not part of it.
 - The kind registry remains common to the whole process: during the move to English, g8 registered its French kinds

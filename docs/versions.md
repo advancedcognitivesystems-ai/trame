@@ -2,7 +2,7 @@
 
 *The releases of the components on 19 December 2026, newest first. A project runs the release its configuration pins.*
 
-> **175 releases of 1 component; 160 releases on a language of their own**
+> **176 releases of 1 component; 160 releases on a language of their own**
 
 ## Trame on the command line
 
@@ -10,6 +10,7 @@ Each release, newest first: what changed, the release that assembled it, and whe
 
 | Release | Released on | What changes | Assembled by | Language |
 |---|---|---|---|---|
+| [Generation 176](releases.md#G176) | 19 December 2026 | g176: Trame's scenarios no longer read Poselia (RepositoryProjects reads examples/staged); trame install and the run plans no longer install it | [Generation 175](releases.md#G175) | shared |
 | [Generation 175](releases.md#G175) | 18 December 2026 | the packages of the projects a project reads are installed with its own, as the repository's projects say (port ProjectsRead); the quantities check asks the compiler only for the operators that mix | [Generation 174](releases.md#G174) | shared |
 | [Generation 174](releases.md#G174) | 18 December 2026 | trame install: the engine installs a project's packages where they lie, from the graph, by the run plan's rule (PackagesWhereTheyLie); the launcher asks it when they are missing | [Generation 173](releases.md#G173) | shared |
 | [Generation 173](releases.md#G173) | 17 December 2026 | Trame's packages under the scope acsai on npm: the engine installs a project's packages by the names libs/npm 0.4.0 gives (@acsai/trame-<name>) | [Generation 172](releases.md#G172) | shared |

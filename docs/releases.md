@@ -1791,6 +1791,27 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 174](#G174)
+- Assembled: [Generation 176](#G176)
+
+<a id="G176"></a>
+
+### Generation 176
+
+`G176` · `src/releases.ts:2625`
+
+g176: Trame's scenarios no longer read Poselia (RepositoryProjects reads examples/staged); trame install and the run plans no longer install it
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 175](#G175).
+
+- Version: `g176`
+- Released on: 19 December 2026
+- Fingerprint: `2c7dc565085f1242`
+- Language: the repository's, shared
+- Language archived: `65b7699c17b5b8d9`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 175](#G175)
 
 <a id="G18"></a>
 

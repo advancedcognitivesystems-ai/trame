@@ -868,10 +868,11 @@ the syntax elements): given back while the code it wires and the files its proje
 `.trame/runs` on a machine, one directory per engine; since g170 the readings of TypeScript and tree-sitter are kept
 there in one directory for every engine, `readings`, under the code that read them (its own code), the scenarios'
 readings too, so a change to a body of the engine or an advance reads only what the new code reads otherwise. A build of
-Trame takes about four minutes from nothing (g168: the first build after an advance or a propagation, each project's,
-is such a build; 244 seconds on 18 December, on two cores), eleven seconds when nothing changed, under three minutes
-after a change to a body of the engine (g170: its scenarios compile the example and `examples/staged` again, their readings
-kept; 160 seconds on 18 December), under a minute
+Trame takes three and a half minutes from nothing (g168: the first build after an advance or a propagation, each
+project's, is such a build; 204 seconds on 19 December, on two cores, against 244 while the scenarios compiled Poselia),
+eleven seconds when nothing changed, under two and a half minutes after a change to a body of the engine (g170: its
+scenarios compile the example and `examples/staged` again, their readings kept; 142 seconds on 19 December, against
+162 with Poselia), under a minute
 after a change to another body: it plays again only the scenarios that wire what changed (a body or a node's
 declaration; any other file, a kind or a helper in a module, plays them all), reads again only the bodies that changed,
 and checks the types again. Most of a build from nothing is Trame's scenarios compiling the example and `examples/staged` with
@@ -1231,8 +1232,9 @@ elements), a port answered differently in several environments is answered as in
   (Trame's workflows listed `apps/poselia` by hand), and a build of Trame on a repository just cloned failed six
   scenarios ("Cannot find module 'three'"). A project's build that reads another project says so in `RepositoryProjects`.
   Poselia uses Trame and is not part of it: since 18 December the scenarios run an application's commands on
-  `examples/staged`, which Trame keeps for them, and nothing of Trame's reads Poselia (g175, frozen before, still
-  installs its packages until the next generation). A project the scenarios run commands on is the project's own.
+  `examples/staged`, which Trame keeps for them, and nothing of Trame's reads Poselia (g176: g175, frozen before,
+  still installed its packages; `trame ship RunnersWritten` then wrote the workflows without them, but the site's,
+  which delivers Poselia's page). A project the scenarios run commands on is the project's own.
 - Two builds of the same change differ by five seconds or more on a machine of two cores: build each side twice before
   believing a gain. On 18 December, asking the disk once per path in the scenarios' files in memory took fourteen
   seconds of calls out of a build's profile, and the build took as long: what they kept made the collector work as much.

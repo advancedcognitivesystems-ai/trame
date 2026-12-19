@@ -2,7 +2,7 @@
   {
     "node": "branches.BranchClassing",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "29367141",
     "scenarios": [
@@ -209,12 +209,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "34a4b744055fdad3780c3500931f1ad5559675e58466ad8b288ae87226e217fc"
+    "seal": "ece519ceba084c27fbbc8a0338039ced69b31efef7102534720d870cb21f89a5"
   },
   {
     "node": "branches.TwoWays",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "77cdfb00",
     "scenarios": [
@@ -230,12 +230,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "45754300d8d95ee1a021eb86d9900093824ab562cfb84a9f41e1d51ea97c4168"
+    "seal": "08a49fbe2e978436f146f862c15446cc4a98a963ff59fcfcaf9b2ded43d86add"
   },
   {
     "node": "commands.AddOns",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "585e934e",
     "scenarios": [
@@ -348,12 +348,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b27e289accaa33196796dccf785c2621fab4a1421da50abd898de23187e99300"
+    "seal": "7f25ec4cf91634716dc50ab7c09f5636e4dbaad5aec6670a0bb7c8338b8bafc5"
   },
   {
     "node": "commands.Advance",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "0700de98",
     "scenarios": [
@@ -811,12 +811,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "34456f5adfee352a5d3709ce22609e776f4ad57ecdb9c2654bae5f81f6a15456"
+    "seal": "d32f7694fe0cb1e32915732635ecddaa7677317304929dc84666c31f1a75aab9"
   },
   {
     "node": "commands.Amend",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "223016c6",
     "scenarios": [
@@ -876,12 +876,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a8bf4f1029d8b06f8dac803f89d9698a986c853011af026667ad85bd8572c704"
+    "seal": "fb197302f61ac804bf22d9c0432a234d566e3f213dd1b9eb7baa2a377a4e80d0"
   },
   {
     "node": "commands.Amending",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "65cf87da",
     "scenarios": [
@@ -1066,12 +1066,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "dcb6c6b3127c98014e5db097b760391513708cff68aa8b4ce22f93c720923525"
+    "seal": "de42c3f37aad8a77f83432011ef39763fd9b33218730a7008910399025573bbb"
   },
   {
     "node": "commands.Assembler",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "d5398d2e",
     "scenarios": [
@@ -1210,18 +1210,18 @@
       }
     ],
     "signature": "attribution",
-    "seal": "149410e6a382e59d6821d8f4e62aa67f286eced208559f4b6e33c23699b61338"
+    "seal": "0357bd0c1836b6a6de74443361b9bb75e5e241f0456fda7f6df6a5fa626d7ff5"
   },
   {
     "node": "commands.Audit",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "c7fef234",
     "scenarios": [
       "command-scenarios.PackagesAudited"
     ],
-    "value": 11,
+    "value": 13,
     "ran": [
       {
         "line": 48,
@@ -1284,8 +1284,11 @@
       {
         "line": 69,
         "column": 39,
-        "run": "both",
-        "left": []
+        "run": "never",
+        "left": [
+          70
+        ],
+        "unwrittenLeft": true
       },
       {
         "line": 70,
@@ -1298,8 +1301,9 @@
       {
         "line": 71,
         "column": 102,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
       },
       {
         "line": 77,
@@ -1328,12 +1332,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "6456a33d6bd15eb0dfa4d89b2d82990934726962087d25ffcfb3b4cf48e07c0e"
+    "seal": "05ea2bb32f0053410d0a2481515d30b78116702cc0cc92ef5f9da27917edd4c4"
   },
   {
     "node": "commands.CommandOrView",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "f761d55f",
     "scenarios": [
@@ -1461,12 +1465,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8ef9b1b307a520c595bff99b06755b3a1e3b32ca31c76f51db0435bc047e0d1a"
+    "seal": "6564e8b7fd2d5d545ef624765bd7df60de58126247a6bca3f58d70cbdac63901"
   },
   {
     "node": "commands.Deliver",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "b2cfbf08",
     "scenarios": [
@@ -1543,16 +1547,19 @@
       {
         "line": 95,
         "column": 13,
-        "run": "one-way",
+        "run": "never",
         "left": [
+          96,
           96
         ]
       },
       {
         "line": 99,
         "column": 59,
-        "run": "one-way",
-        "left": [],
+        "run": "never",
+        "left": [
+          100
+        ],
         "unwrittenLeft": true
       },
       {
@@ -1572,12 +1579,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ddd61074e23fb3d05b0de8167162f9bc81639e6abb941ec24f16e20b68713421"
+    "seal": "e0904d3d74dd5abeee237e4327e81c8132217a15bed9891604b52de285a3f8ae"
   },
   {
     "node": "commands.Doctor",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "e367561a",
     "scenarios": [
@@ -1622,12 +1629,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b1af3554d428575d7245ea898279d5e2bd981944a01ce4a59f83e9e0a35a746d"
+    "seal": "19efa0210c8156f3e9d9321740bdff27021d4c308424a836878e7477ff397f9a"
   },
   {
     "node": "commands.EvidenceBringing",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "90d22405",
     "scenarios": [
@@ -1684,12 +1691,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b375e802fbf15b6c5c93814da89502925c75ed36d948d2696c6243294188cbe2"
+    "seal": "93ed23fdd1f30a48a9b20031fc9db3387aa1d9c0ba6c8a34f5daf59ad2c294e1"
   },
   {
     "node": "commands.EvidenceGiving",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "0af73282",
     "scenarios": [
@@ -1964,12 +1971,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "26191e84698236ff946e344e61a8138715e369d8d2567339afa12313bbdd09b7"
+    "seal": "49348e711839e88d1ac4e34f85f6fcc07a619c762c6c74318ada9bf545e9b793"
   },
   {
     "node": "commands.EvidenceSealing",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "0315c53a",
     "scenarios": [
@@ -2035,12 +2042,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d781b731f7994e1decdbb259c4a316bdfe368b9584819d2c1914bcff2403594a"
+    "seal": "bd9c720e01e1e9f1caa8d25e6d7a922b8144028fc57cb53048ef6f901bc8f866"
   },
   {
     "node": "commands.ExampleRewriting",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "110b896b",
     "scenarios": [
@@ -2113,12 +2120,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4fd284461dace51ffc3e9f2b4fef2fcc9fd2ff9b99b1f84ecd52993e240e0e3b"
+    "seal": "7e892f242f84c6cc677f5f9fc1aa1f705deef52a871ced22b843678e3ad0fb2c"
   },
   {
     "node": "commands.Examples",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "95af74f1",
     "scenarios": [
@@ -2198,12 +2205,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "1251fedd07bcf2513eba8bdf656445474d371dc60dff8c2030cdd5ce2987f4cb"
+    "seal": "c207c9739c864c4cd66ac4efc0731b5e71d8b41a868a857176166683b70dd252"
   },
   {
     "node": "commands.Help",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "8f896179",
     "scenarios": [
@@ -2274,12 +2281,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "98690cb4ce9dfe6393788d6b33c3dc2605e59fa90a5941af7c21a55366eeb602"
+    "seal": "d53fce9cc126799ebcd14ed096f831647445ccfc896144b2396a92aa9e123b69"
   },
   {
     "node": "commands.Init",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "b7cd3cb3",
     "scenarios": [
@@ -2488,12 +2495,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e5d202d63feb1af9a1162667b60c26aec1fb83e4056c36878fa2b09856c67e50"
+    "seal": "c5328e2b4a73f1ce76c48cec520dd3257a12bdbc1c8121e33b24193c4731be39"
   },
   {
     "node": "commands.Install",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "4e5f27cf",
     "scenarios": [
@@ -2517,12 +2524,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ba6bbbbce0039433282b1854d214d11d0715005dc11c44da80411af98818d102"
+    "seal": "a770ed8daff4b7156fdb2fb86a87bb51078a3a55a41eb6039b645169e8345fd2"
   },
   {
     "node": "commands.Measure",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "d7f6f595",
     "scenarios": [
@@ -2540,12 +2547,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "bcaa37c88cb953b1d8d783d984745ad8471fca5419091159e237332f1d9941ae"
+    "seal": "3cccef8dd467de50e50a4f7859fb35bf2b86d599f219b45d0e0bf71f1e1b1407"
   },
   {
     "node": "commands.Preparation",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "e9a09744",
     "scenarios": [
@@ -2985,12 +2992,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "cd17e34f8aad23ede48087e3df05692e9ec156f4b2a8e7bf36528b225bd603d4"
+    "seal": "6e41d4c97d97b3e9f115219efe3e9f6f6e04d044f5a4796de9521093ba502352"
   },
   {
     "node": "commands.ProjectActs",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "9dc9b57f",
     "scenarios": [
@@ -3033,12 +3040,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "355c328f8036dc762e4ada6fd58838c1849d1f6edc037e48cbef35c2f6c88f7e"
+    "seal": "ffa58d1c5fc3013983d234e2cb7d4daec034248bacfc3ec50b05c9eca97ec06a"
   },
   {
     "node": "commands.ProjectCommands",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "ad262b09",
     "scenarios": [
@@ -3151,12 +3158,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9dbc20d38c5781d1a86fe34c169169f0e9c74b863fbc12c241a19256d0fc3945"
+    "seal": "4354360a3f5da4e7cdecdf4b5e97b61a6d328f4f1538d6d9738635c05bb9db4c"
   },
   {
     "node": "commands.ProjectPage",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "43ccabe5",
     "scenarios": [
@@ -3234,12 +3241,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "abd5f626696681a6072a39230ac070de3294907d4f6a1ae22b0b1747ed4135c5"
+    "seal": "c6029d7f4572143f0f06ef3f2929f0fdbc884f29941fa7a75e0f3927001ceba1"
   },
   {
     "node": "commands.Publish",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "4b498262",
     "scenarios": [
@@ -3284,12 +3291,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b624af5f86f99e4f002ac908c1bb3b380124f5099209a9f526a70d576ef663e3"
+    "seal": "10e10462de314eea0bfa806c8b0fd2c403b6f3b2a5795aa8e26146fe96f7ef2a"
   },
   {
     "node": "commands.RecordEvidence",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "2b616f72",
     "scenarios": [
@@ -3361,12 +3368,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "bac6b144c488a0087aead28f125a4a073ca39a650258fdad7df190a0c4ebb46e"
+    "seal": "6ce38ef45dd04751cb5af6dc372dfebcaa92668c0f442a7cacf574f766fe1079"
   },
   {
     "node": "commands.ReferencesModule",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "fec01da7",
     "scenarios": [
@@ -3408,12 +3415,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "747a609d747cd46a7ead2bf99f697eff340f5858380c329634d9df0b78165d88"
+    "seal": "291e9b4a8511e58dcd208f52471a95ceac0908c50bcf51601c45cefc9847362d"
   },
   {
     "node": "commands.Registry",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "d9189304",
     "scenarios": [
@@ -3459,12 +3466,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b50142358a52666156eb9c5e606e793359df1b9759b4bb1caebc3a1f7af26b80"
+    "seal": "11ad06d2787283426fba314c3b24a8e2d4f07b4c858430f60d6be0c894c8cd43"
   },
   {
     "node": "commands.Release",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "47f6cc66",
     "scenarios": [
@@ -3620,12 +3627,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f37717d73bdd3ce0a7c26f3488dda1c060daae15b172bb1397667d6e97221017"
+    "seal": "72a1f22e545d0d765d146740364d983ed3fa409d5c8814a50fec78f25cc09008"
   },
   {
     "node": "commands.RenderView",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "c6bd8cd7",
     "scenarios": [
@@ -3676,12 +3683,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ec61808d4cf47a1ab7d8d404ebce9a4c0f9332f022fedb16f24b509929dfa922"
+    "seal": "8fe7fdbe636bf836b0bf4ac7980e92c17aab7ead5d4b61562c7aae057e189adb"
   },
   {
     "node": "commands.Run",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "d813605e",
     "scenarios": [
@@ -3699,12 +3706,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ac6ec27c48c8ba916fec7ca2f97c1c5eefc72046b47a424a59d36d631d3481dd"
+    "seal": "224a5a54868ed69f4e89acfa82b2aa101345bbb93c05df641d713eeedfe5f8d9"
   },
   {
     "node": "commands.Ship",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "05049e8b",
     "scenarios": [
@@ -3712,7 +3719,7 @@
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped"
     ],
-    "value": 48,
+    "value": 53,
     "ran": [
       {
         "line": 93,
@@ -3986,20 +3993,26 @@
       {
         "line": 232,
         "column": 81,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          233
+        ]
       },
       {
         "line": 238,
         "column": 46,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          239
+        ]
       },
       {
         "line": 238,
         "column": 78,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          239
+        ]
       },
       {
         "line": 242,
@@ -4172,8 +4185,10 @@
       {
         "line": 343,
         "column": 10,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          344
+        ]
       },
       {
         "line": 357,
@@ -4192,17 +4207,19 @@
       {
         "line": 360,
         "column": 11,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          361
+        ]
       }
     ],
     "signature": "attribution",
-    "seal": "294f40ca208a4bd43192c25d9c8ef418d7d4cc8ef26d7d06bc21e0efb05c8e3a"
+    "seal": "161dd60c45d23a84b0c662bf03a603a1b24f2552bd1a494876f38246765cd2e6"
   },
   {
     "node": "commands.Taking",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "d3d2bbb0",
     "scenarios": [
@@ -4439,12 +4456,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "2c99dc3b96400b0fd717a1d0786cd5f1e69be618e1e4e789feb9d9a2e210ab97"
+    "seal": "8bf0bbf960e42ed000d195372939dbf0d4e163e7bfb1611d92ad9ec5ec468f5e"
   },
   {
     "node": "commands.TestKinds",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "0e64870e",
     "scenarios": [
@@ -4478,24 +4495,26 @@
       }
     ],
     "signature": "attribution",
-    "seal": "339ac5ce72c0fc94fc411991207cdd6495163d1608a16f50975569c2c6fd1b0d"
+    "seal": "4f2db97370393c1d6ca9be528d1e5a856862b35e0335a548905f08fbd64ed914"
   },
   {
     "node": "commands.Upgrade",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "64493b56",
     "scenarios": [
       "command-scenarios.PackagesUpgraded"
     ],
-    "value": 6,
+    "value": 11,
     "ran": [
       {
         "line": 47,
         "column": 11,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          48
+        ]
       },
       {
         "line": 51,
@@ -4524,73 +4543,83 @@
       {
         "line": 62,
         "column": 8,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
       },
       {
         "line": 65,
         "column": 19,
-        "run": "one-way",
+        "run": "never",
         "left": [
+          66,
           66
         ]
       },
       {
         "line": 67,
         "column": 17,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          68
+        ]
       },
       {
         "line": 69,
         "column": 8,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          70
+        ]
       },
       {
         "line": 73,
         "column": 6,
         "run": "one-way",
-        "left": [
-          75
-        ]
+        "left": [],
+        "unwrittenLeft": true
       },
       {
         "line": 83,
         "column": 54,
-        "run": "both",
-        "left": []
+        "run": "never",
+        "left": [
+          84,
+          84
+        ]
       },
       {
         "line": 86,
         "column": 26,
-        "run": "one-way",
+        "run": "never",
         "left": [
           87
-        ]
+        ],
+        "unwrittenLeft": true
       },
       {
         "line": 101,
         "column": 21,
-        "run": "one-way",
+        "run": "never",
         "left": [
           102
-        ]
+        ],
+        "unwrittenLeft": true
       }
     ],
     "signature": "attribution",
-    "seal": "b8d5c349930f5f3a6cebfbfc89f176c70eed97f6660df5e9853854566d200d8b"
+    "seal": "65fd54243a9fb017dc3063cd3776b6b84db0fb328d6aebf00e25b9a854963785"
   },
   {
     "node": "commands.WriteManifest",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "b91b5a13",
     "scenarios": [
       "command-scenarios.ManifestWritten"
     ],
-    "value": 14,
+    "value": 15,
     "ran": [
       {
         "line": 73,
@@ -4648,8 +4677,10 @@
       {
         "line": 113,
         "column": 35,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          114
+        ]
       },
       {
         "line": 115,
@@ -4779,12 +4810,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "038c8f3db0ec944d3f7a8ecc10392273f6af82c58c710972b5447ca15151887f"
+    "seal": "68fcadad21f271ea0972f7a60c327d5976abcb3de242490c2d3c4918d081bc3b"
   },
   {
     "node": "delivery.DeliveredStyle",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "fa694fce",
     "scenarios": [
@@ -4803,12 +4834,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "490113cbca67ecd810c682029fab0d4acd83cc9c94cac920926549dd542967db"
+    "seal": "a308ee2f614e871e81ddcf567aec3c8d800b5492bdafc274db846384e27257be"
   },
   {
     "node": "delivery.NamesLed",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "d64a643f",
     "scenarios": [
@@ -4829,12 +4860,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f4cee04251736147c4405724603303034de203f9cae2b866f44fdab1e51a533d"
+    "seal": "ad46d881e964ff8058c68d057c37d761c9e984a53165b17357ba15368ee68c4d"
   },
   {
     "node": "doctor.Asking",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "c142b510",
     "scenarios": [
@@ -4852,12 +4883,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3bc37d100116eaab547b738b852ab64065cff11bcc63760f69c80839e286ca8d"
+    "seal": "f8fac81c1a75c8990cc3eb6349a10c2d9a0603a148f8cf7cfc2bac6c36c973d0"
   },
   {
     "node": "doctor.InstallerAnswers",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "594ac694",
     "scenarios": [
@@ -4874,12 +4905,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a97c3ae9b77e7bc1e40faf50036916d1abcae6f52ec41f1522edc191f1073b12"
+    "seal": "29d96c33d4977dbfe4150dd4a663a4653e40996350f19735225314096682e7c0"
   },
   {
     "node": "doctor.ProgramsAnswer",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "445e8bbc",
     "scenarios": [
@@ -4895,12 +4926,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "c8d86621dc330a4aeedcab601a771c00771e90a6ef3b25b3632ccdd014a67bf6"
+    "seal": "83c72a3d8844a837031a6dcef7555496fb58e8af04da6bcf1a63e00eed079b71"
   },
   {
     "node": "doctor.RunsAnswer",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "5ad08aa6",
     "scenarios": [
@@ -4917,12 +4948,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "dc77bad82e2df5250beb6bd84b7c2abe3ee1139c8ea2b350fd9791dba86f0ea9"
+    "seal": "de68f769cff5e6f4bf02775fdc4d3a0c833361ba1a94af33ea66422e1813b690"
   },
   {
     "node": "doctor.TreesAnswer",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "5bc5b8c0",
     "scenarios": [
@@ -4939,12 +4970,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "df7d7008f90a11287c6cc9f4a5d5f5da800149e307ffdd28ce8b84dd00c6e1a1"
+    "seal": "3d7932e2da53f87114de215039b8363839070368541c1f0dc20e43f06e6b27ea"
   },
   {
     "node": "documents.VisibleText",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "fb0695f3",
     "scenarios": [
@@ -4966,12 +4997,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "cb3ff7cf2190bd29ed5f874a01f3f1a0859da68a6c56970f2ffa34e051e7f2e7"
+    "seal": "fcb9d3763232a3c0cbda72a0afb88f736d2ea53e1f8c99be2f58e8e27cd7055b"
   },
   {
     "node": "engine.Assembly",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "843d00be",
     "scenarios": [
@@ -5357,12 +5388,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9d965902042ae99e5f7c32e34419dc496794dc2f39666578cc8b68c42ba03346"
+    "seal": "4fbf171657f33a1461032c2b049dba6f5c37150f399417ac8720139568c548a0"
   },
   {
     "node": "engine.CompilationApi",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "e4b6b330",
     "scenarios": [
@@ -5392,7 +5423,7 @@
       "command-scenarios.ValueAmended",
       "scenarios.GraphLikeBefore"
     ],
-    "value": 43,
+    "value": 44,
     "ran": [
       {
         "line": 60,
@@ -5403,8 +5434,10 @@
       {
         "line": 60,
         "column": 72,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          61
+        ]
       },
       {
         "line": 68,
@@ -6146,8 +6179,10 @@
       {
         "line": 389,
         "column": 34,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          390
+        ]
       },
       {
         "line": 393,
@@ -6166,12 +6201,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4cb8b965d09b6d517bb925ab6f5e8a42f10cb4ae0e8821ade84304e27b1f0faa"
+    "seal": "c109118a0494cf73514b95b37d7cd0aa3a68303c088223c199382408661a4369"
   },
   {
     "node": "engine.Compiler",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "307ea607",
     "scenarios": [
@@ -6226,7 +6261,7 @@
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.KindLaws"
     ],
-    "value": 114,
+    "value": 116,
     "ran": [
       {
         "line": 286,
@@ -6450,8 +6485,10 @@
       {
         "line": 491,
         "column": 36,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          492
+        ]
       },
       {
         "line": 502,
@@ -6464,10 +6501,11 @@
       {
         "line": 505,
         "column": 69,
-        "run": "one-way",
+        "run": "never",
         "left": [
           506
-        ]
+        ],
+        "unwrittenLeft": true
       },
       {
         "line": 529,
@@ -7856,8 +7894,10 @@
       {
         "line": 1244,
         "column": 17,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          1245
+        ]
       },
       {
         "line": 1247,
@@ -8588,12 +8628,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "7673ec1b3ba4f78469efa472c10218a41bb2d06677f6e7d834f67af2a37e4b6f"
+    "seal": "8754459ff8fe6399e1e96f15ca28f1dc0306f2a8db24b81b09bbe5106851e3c0"
   },
   {
     "node": "engine.Cycles",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "34e3e4bb",
     "scenarios": [
@@ -8653,12 +8693,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8ac2ba459467ee039534f1423243370ce4725d739eabd1d83ceb2947aa7502bc"
+    "seal": "a416c65e07686793badbff2e70d57320988de7e6fea1bf48195ddc49fb7a9a42"
   },
   {
     "node": "engine.DateBundle",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "d0496e56",
     "scenarios": [],
@@ -8711,12 +8751,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ecca5695cd82fd398fcd2076e570ecd408f803fe49a787cf457c85fa4f658ed2"
+    "seal": "a7eb2dca4190091470c0431e2dde81ad470f1df5e21a06c6f4a7ac0e3a0c4c5e"
   },
   {
     "node": "engine.EngineFingerprint",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "2bc58bcc",
     "scenarios": [
@@ -8827,12 +8867,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "dc72354deedbc83483acabfc2977f8b16bf9acef3a20edb0cb7b73f61585cf99"
+    "seal": "edf3da75ab2a4d75309fb6d785b2cea19e25473b3d6f281699c0030f4baf4744"
   },
   {
     "node": "engine.Fingerprints",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "d89e676b",
     "scenarios": [
@@ -8892,12 +8932,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f30e73a012bcc44973deedbe536eb26883c49fdf23d4487589bd1a7ff32725eb"
+    "seal": "122f07cfee6aa2ec58798e3bf2cb11f97e8b4573b82b3ea318ba44cf673eb585"
   },
   {
     "node": "engine.FreshMeasure",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "eaf411ef",
     "scenarios": [
@@ -8935,12 +8975,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f0289c773ea866083cd2a688fae32cf74d45de3756676dccf33f18a5d021d13b"
+    "seal": "655f9aabf0cff3767499bc50d3b12b545b4c5a14bd74217b1ee5cbdd5c1e338c"
   },
   {
     "node": "engine.GraphApi",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "44db4d6f",
     "scenarios": [
@@ -9582,12 +9622,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5cbcc42a34e450939ff9a207358fa857226c6491f70bdee8c1a07fca0e941036"
+    "seal": "118eeef044a32f516f39eb62daceb2321d4c2b733fcf549ad862751737a7d975"
   },
   {
     "node": "engine.JudgedHarder",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "5edc441a",
     "scenarios": [
@@ -9660,12 +9700,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "aa4c6de464b93b1f9c1fca8f78894af9314a6fa5090a20defbb73be23e07e806"
+    "seal": "4bee6ce919521ce433ad16dab62842fa6a2c83ee41e9b690391bd22b7c794bbd"
   },
   {
     "node": "engine.Laws",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "4f514c99",
     "scenarios": [
@@ -10230,12 +10270,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f0f32d1196156528aadced575afa273818c486de0f36ce8eb5635d5c90d30cce"
+    "seal": "830f5da58844c22861306bba8bb73d01cc3a51668f9a71824a5507a02202fba5"
   },
   {
     "node": "engine.Lock",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "d24f5bcd",
     "scenarios": [
@@ -10440,12 +10480,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "13e0a692b625c6559c2e0dc9d29808631b6b614324c27393a3cc54ad31d21903"
+    "seal": "e31306fb92f81a6fe0c8ba265a91c10780d8dd6195c4bb2ac0e8b3724c0ef1b2"
   },
   {
     "node": "engine.MachineOutputs",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "47ff199c",
     "scenarios": [
@@ -10579,12 +10619,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4e75e86a71b9531b95f23768b43d07c2e253f301115aaf7d74a071c92ae374f7"
+    "seal": "728a85a53219a1a0f4292f6b51634541625ddbff627fde6d4fedf62f6cdb89f9"
   },
   {
     "node": "engine.PackagesWhereTheyLie",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "5139faeb",
     "scenarios": [
@@ -10611,12 +10651,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f39c7031cdb95f130fb8f7079df8e02a9a6073ac85e3fb2ffe73e9283f7ee8c9"
+    "seal": "cff061067e3d9cecc998db56bada523a0ba0141ab3024aa7d9e2410776524813"
   },
   {
     "node": "engine.PayloadBuilder",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "02b851b3",
     "scenarios": [
@@ -10685,12 +10725,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "1e65673ade8f754d73660e5678b5e1b854275fbf9669fe25514b56a13a5185b0"
+    "seal": "4544e2690c79d42872d06a4d7b755f4a4834b3e89057ed5c13e1af6ff23566d9"
   },
   {
     "node": "engine.Project",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "37fca345",
     "scenarios": [
@@ -10825,33 +10865,38 @@
       {
         "line": 140,
         "column": 33,
-        "run": "one-way",
+        "run": "never",
         "left": [
+          141,
           141
         ]
       },
       {
         "line": 142,
         "column": 33,
-        "run": "one-way",
-        "left": [],
+        "run": "never",
+        "left": [
+          143
+        ],
         "unwrittenLeft": true
       },
       {
         "line": 143,
         "column": 11,
-        "run": "one-way",
-        "left": [],
+        "run": "never",
+        "left": [
+          144
+        ],
         "unwrittenLeft": true
       }
     ],
     "signature": "attribution",
-    "seal": "28cdad5ba989bc7a60dc779b481e59b97a316f6a425aa723ce3864ae0385ea0c"
+    "seal": "e82683303ebed3e5577f43b778e0a8b64c2184fdddb06c9fe88c00a0d3122111"
   },
   {
     "node": "engine.ProjectRuns",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "7387c261",
     "scenarios": [
@@ -10930,14 +10975,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "70cd06f892d03e2badbd2f176ecb075f9e8cc03031348a3bd72c10e0935f4227"
+    "seal": "abc41e87f7a8661c552c1d9067503892768939f9b91ede5d181aa272b3f08438"
   },
   {
     "node": "engine.References",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
-    "fingerprint": "3fcbffd1",
+    "fingerprint": "c41543cf",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -10950,17 +10995,11 @@
       "command-scenarios.LawsTested",
       "command-scenarios.LibraryCommandRun",
       "command-scenarios.LibraryReleased",
-      "command-scenarios.ManifestWritten",
       "command-scenarios.MeasuredOnDemand",
-      "command-scenarios.PackagesAudited",
-      "command-scenarios.PackagesUpgraded",
       "command-scenarios.PageAsTheProjectAssemblesIt",
-      "command-scenarios.PageDelivered",
       "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
       "command-scenarios.PublishedValueChanged",
-      "command-scenarios.ShipmentsRun",
-      "command-scenarios.StagesShipped",
       "command-scenarios.ValueAmended",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.BranchesClassed",
@@ -11032,12 +11071,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "0e2f90c594f021d4554266a153377a3a6e435a23acd1d07644121e3ceaf991b4"
+    "seal": "995ec08f36fd8725e5702abf9be78657e0c8ba5f2af891a63f56c92ee8836f6d"
   },
   {
     "node": "engine.ShipmentPipeline",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "a021bd7e",
     "scenarios": [
@@ -11169,12 +11208,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4bc2e10a0fc3bed640ff6ce8b5931e35ff725625f97218c379ab19fd0d48e531"
+    "seal": "3c128efd0e9de2ca63bac4bc71fc3bca3c59c8ee6eec282994ab171c900ceabe"
   },
   {
     "node": "engine.StaticAnalysis",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "83161949",
     "scenarios": [
@@ -12816,12 +12855,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "1aa6a0d55864dfb1cc083b32813751fb40c85d5f08ff9bab8e31322d574e9973"
+    "seal": "5ec1e5d6249d610e68207135edf25370e7375a545acd625b89d53ac46e03b069"
   },
   {
     "node": "engine.Views",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "65af7fb8",
     "scenarios": [
@@ -13090,12 +13129,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "97b33f21b2293d577a895e48286c18862f054e7cf1b608bac30cb2e6146ce1c6"
+    "seal": "c62869c6923176746c0b0dd79df64981f1620fcaf0a33777ffb931c774eb216b"
   },
   {
     "node": "engine.Watching",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "977c3025",
     "scenarios": [
@@ -13129,12 +13168,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e01406bec29b48395df7371aa8575dae360de3651f5b11bc73afb7d49c798825"
+    "seal": "f7ad6d0d38f469a15bf8b20aab55eced6cfaa14e94b8f1096fcdd8d07885dd22"
   },
   {
     "node": "engine.Wiring",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "36b1d331",
     "scenarios": [
@@ -13532,12 +13571,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5b3ea049f9e7bfac34455f1ec73876eb2fa9788fe6499d15e691892da4f3f65d"
+    "seal": "2a2dcbc8ef6e04bf1b59ed4bf418df672232b339abc943f7cb6b23a44015ebf8"
   },
   {
     "node": "generations.AcceptCandidate",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "18b8c167",
     "scenarios": [
@@ -13555,12 +13594,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "0f9e00fb10dbe1a477d478810df101a12e972d063210c837c225e5b4b982c9a4"
+    "seal": "5cc1498e667da91c070501f2f7bb2003838cc11579fafe138947474c54fdf2b8"
   },
   {
     "node": "generations.ReleaseRecords",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "aff6aa43",
     "scenarios": [
@@ -13634,12 +13673,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3a94e9b3c05e7e105e4a61c6a246584a0f0b7f2e599b8dd18b3b705cbc32c682"
+    "seal": "9e2b985197317bf343b855ab5c176c8d3113eb95372a661ed4e659cbd6237b6e"
   },
   {
     "node": "languages.Drivers",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "fe554039",
     "scenarios": [
@@ -13826,19 +13865,17 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9607914dbf38f5d84e324ddac2a6a0af45cd2aa84dce6f4b8e98c38889c6fb89"
+    "seal": "d28355f295d632fe2b8f3601863c7f05fefc5716e26b22657fa656fc1dc582fe"
   },
   {
     "node": "laws.AnswersWithoutCrashing",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
-    "fingerprint": "65ffb2d3",
+    "fingerprint": "38a82318",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
-      "command-scenarios.ManifestWritten",
-      "command-scenarios.MeasuredOnDemand",
       "laws.AnswersWithoutCrashingCriteria"
     ],
     "value": 0,
@@ -13851,19 +13888,17 @@
       }
     ],
     "signature": "attribution",
-    "seal": "69fba8daf13de43972b6965d63b12381406489ca86e898fba249efb17b1758c2"
+    "seal": "b5f6d772baec8fa7451f7b85d30963392042e9bdee72d52138eda8e8027799e2"
   },
   {
     "node": "laws.BlockingHoleHasOwner",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
-    "fingerprint": "c665018a",
+    "fingerprint": "abba9731",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
-      "command-scenarios.ManifestWritten",
-      "command-scenarios.MeasuredOnDemand",
       "laws.BlockingHoleHasOwnerCriteria"
     ],
     "value": 1,
@@ -13883,19 +13918,17 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3c3116a1da3079cea179298e3f3dc5e2cb0e937e31ca463d9e3d994b7d08fb1e"
+    "seal": "71798236738e615e5fbcc13a7857e865b18dab05c0aad12745a1694ecc81fa3b"
   },
   {
     "node": "laws.CompleteDeclaration",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
-    "fingerprint": "f067c9d8",
+    "fingerprint": "244c5dc3",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
-      "command-scenarios.ManifestWritten",
-      "command-scenarios.MeasuredOnDemand",
       "laws.CompleteDeclarationCriteria"
     ],
     "value": 0,
@@ -13914,12 +13947,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3d354445aa8afb55279ab6f0fe1fc003348d440ce97233231c2f692c5a5a5dcd"
+    "seal": "dd84d7b79b89167924e80adb773d3f030d87e95535164165a65fdc2f55391250"
   },
   {
     "node": "laws.CompleteViewDeclaration",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "3baa5b0b",
     "scenarios": [
@@ -13967,19 +14000,17 @@
       }
     ],
     "signature": "attribution",
-    "seal": "edb528ca78b943b13a8014a7785fcdf57bc066e245b905a057ccc7036d88739c"
+    "seal": "5a3bb5842031b44cf9f2e0e959c460cc380ec406a47c6ad753bd1845d85c7d07"
   },
   {
     "node": "laws.HoleHasCode",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
-    "fingerprint": "155b24f1",
+    "fingerprint": "1d2ed7da",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
-      "command-scenarios.ManifestWritten",
-      "command-scenarios.MeasuredOnDemand",
       "laws.HoleHasCodeCriteria"
     ],
     "value": 0,
@@ -13992,12 +14023,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f19bcd8e3983fbacb964082f9f4008beb395452dce5c9c3769700843edee8d03"
+    "seal": "e280af6bed83dc2a4223da6fdd3e1994646e26372708af9e547ccdecbeaa8ee4"
   },
   {
     "node": "laws.IntermediateFormatOnly",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "c2396071",
     "scenarios": [
@@ -14021,19 +14052,17 @@
       }
     ],
     "signature": "attribution",
-    "seal": "400d9f67675cbe7520229ce2abc415327e48965ddd777f2a2132ee065550b1c0"
+    "seal": "53afff0619e3028c4c801294126254ec8cf74148a3c2c251067b9a1c2a1e3564"
   },
   {
     "node": "laws.UnknownWithoutEvidence",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
-    "fingerprint": "2f8f860d",
+    "fingerprint": "e6db8186",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
-      "command-scenarios.ManifestWritten",
-      "command-scenarios.MeasuredOnDemand",
       "laws.UnknownWithoutEvidenceCriteria"
     ],
     "value": 0,
@@ -14046,12 +14075,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5f52680c93d3617989402d810ce5ee07111d1226d59387dcebb10fedd2f9404a"
+    "seal": "357e9c1a59ba72c52508db70a8829dbc55fcfe14f9a5432e3b6d6f31e6c64ff5"
   },
   {
     "node": "libraries.LibraryOfAModule",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "02292803",
     "scenarios": [
@@ -14100,12 +14129,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "762399c4862813a44ae4fcc1bd900a9ade213d9d687310ce488ee704f03340fa"
+    "seal": "e3ef6924bfe1ccbda736496d27b21a62e1883542026645aab88294c29eb1d159"
   },
   {
     "node": "libraries.ReleaseIsSettled",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "329282f9",
     "scenarios": [
@@ -14122,12 +14151,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ca4c2c74a790d1eac9b354a90ecee0bf51562c223d34be5c45353284cd1b4225"
+    "seal": "22322d9c5c1b041bdb990fc22082adc3b7b76cf0245c8dfd7a8d2452cac1ff38"
   },
   {
     "node": "packages.VersionOrder",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "51681138",
     "scenarios": [
@@ -14205,12 +14234,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "cd90db65e2a704ddadc0de8b02936fa7219c075a8dbcda525655b0ac67377dff"
+    "seal": "8595035b93502ec99dd0e4f140cb27f3c103a29fd4ec550b767ab63e0ebd618f"
   },
   {
     "node": "platform.CheckedByTypeScriptSeven",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "90d3ff0b",
     "scenarios": [
@@ -14249,12 +14278,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "edb5611969626a6948c1cde8e3a971870702086067a86db99aa68d283b478380"
+    "seal": "7ef890a389ffc9609280a59cc5d6a899058a30a4f8c177c3018691c412947405"
   },
   {
     "node": "platform.CheckedByTypeScriptSix",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "07a9ebe0",
     "scenarios": [
@@ -14270,14 +14299,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8e9fdfdae90c3721aeed557d708f75c4eec7d88abefc639ec682c07deccdca56"
+    "seal": "0ab1c9eb51cb47955a77e34eb8acbdf5610c7c1d1ac99dd9d53b4a3ae26c4498"
   },
   {
     "node": "platform.ExampleProcess",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
-    "fingerprint": "c5c16cf4",
+    "fingerprint": "650b6264",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.AdvanceStopsOrRefuses",
@@ -14286,7 +14315,6 @@
       "command-scenarios.LibraryCommandRun",
       "command-scenarios.ManifestWritten",
       "command-scenarios.MeasuredOnDemand",
-      "command-scenarios.PackagesUpgraded",
       "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
       "command-scenarios.ProjectStarted",
@@ -14319,12 +14347,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "746504596e93e5531035e99a2fc475da1261cf9c351a94839cf4ab729e8bdb94"
+    "seal": "ed84d018280dbc825be00975879c1955bf22cd87613e23ab00bc1416bb1a68f8"
   },
   {
     "node": "platform.InPlaceSources",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "f7dff793",
     "scenarios": [
@@ -14394,12 +14422,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5c1d655f6c23a2220a005f3677abd0582ba6626c62661fb006a2037afc3cbcb3"
+    "seal": "ce07edde492a0df15a041fd523ab0d064c26f400732166b2dc47d4d9c48b5406"
   },
   {
     "node": "platform.LocalPaths",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "81b8a7df",
     "scenarios": [
@@ -14483,12 +14511,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d9ee808b6b7655c5d902cc2e9862de5a297d6c43455b3fb0a2fb3f3a0dc83b2a"
+    "seal": "51eeb4eec0092972ad957f3d1bde7d358ad646d5088f18a0045c725d265db683"
   },
   {
     "node": "platform.LocalRegistry",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "94ae452e",
     "scenarios": [
@@ -14502,7 +14530,7 @@
       "command-scenarios.PublishedValueChanged",
       "command-scenarios.RegistryFilled"
     ],
-    "value": 2,
+    "value": 1,
     "ran": [
       {
         "line": 12,
@@ -14533,19 +14561,17 @@
       {
         "line": 39,
         "column": 13,
-        "run": "one-way",
-        "left": [
-          40
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "8ca8ad3f6b692b318a39d3625b983b72c26da4230538b0dfb844ae8425df9fcf"
+    "seal": "f5de11f6ace642323b9406142ada4083a77334fe3a9874a2da945a7e63adad53"
   },
   {
     "node": "platform.MemoryFiles",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "055dcf02",
     "scenarios": [
@@ -14589,7 +14615,7 @@
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.KindLaws"
     ],
-    "value": 10,
+    "value": 11,
     "ran": [
       {
         "line": 23,
@@ -14671,8 +14697,9 @@
       {
         "line": 70,
         "column": 15,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
       },
       {
         "line": 70,
@@ -14802,12 +14829,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d563ae54eb045138c90c99896a808fd00d44245e70f79c161ab6de6c9f02e50d"
+    "seal": "188e46917b0750fb7767168985411a4210fc25c58a41708db8d9297a648484be"
   },
   {
     "node": "platform.NodeCommandLine",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "f58ccee8",
     "scenarios": [
@@ -14880,12 +14907,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "bd3feec38a19dcce3335bce5b2231c91b335897d372d8d4fc823bdaaec9ef952"
+    "seal": "057a2b95616a267ac8e97df92e1c6a27533f806794cf082046cf3c9907ea58ab"
   },
   {
     "node": "platform.PackagesByOrigin",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "cc44d0b8",
     "scenarios": [
@@ -14959,12 +14986,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "6ab50ad5c4b5440950e658463876841e76dfa04fa74b7703abe43b6c540f740a"
+    "seal": "6fe64c13aab1400eeccccbd4a89bf8017ce67a06f78d39b9225c2c275888089c"
   },
   {
     "node": "platform.ReadingsOnDisk",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "6aa5c56c",
     "scenarios": [
@@ -15070,12 +15097,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "0f8eee5912a3b8ae16e7d79e6d54db0827ed266daad1ad027767a02243844ce8"
+    "seal": "e89f55e7695cd1656237c219537658fa20b28097818de262a5e4ae170bdd1d91"
   },
   {
     "node": "platform.TsxLoader",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "756f2d6a",
     "scenarios": [
@@ -15296,12 +15323,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "43392de6f3f3566645a6f62b61b1f3276663a8a63f6b94463565a01078333f12"
+    "seal": "74ea649f2654499090a1bedef5bb7bc50a214f12523a7018633daa405da1d6fe"
   },
   {
     "node": "platform.V8Coverage",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "6705e94d",
     "scenarios": [
@@ -15448,12 +15475,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "498d004c08907b6a1281dfcbf6e31a653b4ff62a9c51e2e833c4413b2f4bdab7"
+    "seal": "38707a465a9b2b4764b227e0d87580d641c558c790fb7f99a6fd090736a79a16"
   },
   {
     "node": "platform.WebTreeSitter",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "81bc99b6",
     "scenarios": [
@@ -15555,12 +15582,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4b7963b43306b2ffe437704df4d149343412bc073be70a5d5388285b0ff2df6b"
+    "seal": "0806f86e1e1bb71a16a8c607d8e0724ac571183a6d5d495835dd8408a8e7bd96"
   },
   {
     "node": "sdlc.AdvanceAGeneration",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "882cf38e",
     "scenarios": [
@@ -15614,12 +15641,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ddce256f79a1050d90ffadaba9fad8fbf5e8c56f5fddd03420d0dcb09ab63d89"
+    "seal": "ed8c59732543ba4edb1400aa912231b3c709e2acc13021c9c575b225a8009cbb"
   },
   {
     "node": "sdlc.ApplyTheRepositorySettings",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "5986c69f",
     "scenarios": [
@@ -15671,12 +15698,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "fb577317a5832aeaed1c545b8d519b82a5ecc3dfc874c210b6dccfbda568421f"
+    "seal": "b4a0d83bed1deb0f283b1263a45b7a4ce58249b28afb638b7789daa852b31b30"
   },
   {
     "node": "sdlc.OpenTheGraphPage",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "4568c7bf",
     "scenarios": [
@@ -15722,12 +15749,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "34b6f95e070c6f40031a050629b1ebfdb5cf230ea9969318a929637d20a8d2fc"
+    "seal": "0e9978a5cb8660d6ef582bd54e46e597dae413afa3552cd5f621453ca9d16262"
   },
   {
     "node": "sdlc.OurPropagation",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "110d86a2",
     "scenarios": [
@@ -15751,12 +15778,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "400c9418001374bfb8d7895d174c9f605a85dba6fe4b2c7056b2b088793812bb"
+    "seal": "5808111c872c2a8727e73aad84df2540181f1e319c17b17788c46905dee2651e"
   },
   {
     "node": "sdlc.OurSite",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "bd41ebb8",
     "scenarios": [
@@ -15780,12 +15807,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "7db2a4fe8aa36c4ac3d50b2cf946edf2b54244fa6286c529f0e81a506d8dd293"
+    "seal": "a89384947e3d9267a9ec5cc45f006adf0aa3419e92b85134e474b7ed5c7d94f3"
   },
   {
     "node": "sdlc.ReadAsTheRepositorySays",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "d251fa48",
     "scenarios": [
@@ -15802,12 +15829,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "7b88d26c9b39cfe00ff36ef380b2d06823306488a8cf04b0f94f60baed499058"
+    "seal": "a7fd37e6d1af61a477fb1f907e45cd6846bcc989ab557b79a4d0ef7360c023d2"
   },
   {
     "node": "sdlc.ReadTheRepositorySettings",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "f75c8ddb",
     "scenarios": [
@@ -15845,12 +15872,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "2d5685948a0d0727f8d5c4eee7f64985d1bb0fd1eb418361e88f37fee09507d6"
+    "seal": "e2881f17aa94430a173e683e5be2b39a2777422eac89a70210e23a9cddd720cf"
   },
   {
     "node": "shipping.MeasureRecording",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "ac433761",
     "scenarios": [
@@ -15896,12 +15923,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "425b7b4deb9273cae4ab06cbd012b7c9adf60c146a91af30281f151ffbac4f55"
+    "seal": "252aa364dd23449225eb54a86571db79dc423b7664fed1b5b7761d2a6a53e1c3"
   },
   {
     "node": "shipping.ProgramPerson",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "1754c9c3",
     "scenarios": [
@@ -15937,12 +15964,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "285750d951b292338ced6effb1dae2dde1d0a6330c2668b6fcc6d800895f7b9c"
+    "seal": "cc7e25e41c117af124fea3c33a65f27c2856c50bf765fe68d3eddd82269147a2"
   },
   {
     "node": "shipping.SdlcEvidence",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "7a902a29",
     "scenarios": [
@@ -16000,12 +16027,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "c2bb0e8d18b0ccfaa595a94ae34f7ff1f0a0d0623a3a13b067c5f6850438cb44"
+    "seal": "a2a38b55f912c40c757c910f782b45583c499d9a447a9293a3dc013b68f215e8"
   },
   {
     "node": "shipping.ShipmentRunPlan",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "85db377c",
     "scenarios": [
@@ -16013,7 +16040,7 @@
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped"
     ],
-    "value": 7,
+    "value": 9,
     "ran": [
       {
         "line": 42,
@@ -16026,10 +16053,8 @@
       {
         "line": 45,
         "column": 34,
-        "run": "one-way",
-        "left": [
-          46
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 52,
@@ -16042,8 +16067,10 @@
       {
         "line": 55,
         "column": 52,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          56
+        ]
       },
       {
         "line": 64,
@@ -16068,8 +16095,10 @@
       {
         "line": 68,
         "column": 18,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          72
+        ]
       },
       {
         "line": 74,
@@ -16110,8 +16139,10 @@
       {
         "line": 116,
         "column": 12,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          117
+        ]
       },
       {
         "line": 117,
@@ -16123,12 +16154,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b953dd85b647ae1595e4f1ae63d1af203c01b427cd34f77a9c0737dde5064b42"
+    "seal": "9a8b6d77f3822b51ec8a3c89798166da5ddfec445b622500ccc995e28e1c2f5f"
   },
   {
     "node": "shipping.ShipOnlyWhatHolds",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "3662371e",
     "scenarios": [
@@ -16147,12 +16178,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "06cc653b12a6c802a36bb15092951638ef5d3419aa67b3c10bd9b81906eb4f72"
+    "seal": "138214ab8ef28a2990617f5a2ffb932669993030604459496ce9df5b68115d07"
   },
   {
     "node": "syntax.BodyChecks",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "aa09a069",
     "scenarios": [
@@ -16244,12 +16275,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "623652802cf1b031db6d46c88f09848163ca2ca366f0d5b3d9d93eb16e0a2ec0"
+    "seal": "b0524a0ee117c7b1e8379faf3cb4fd164541e6acbaf1480c24efe502c26c29ec"
   },
   {
     "node": "syntax.SyntaxReader",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "434e737f",
     "scenarios": [
@@ -16725,12 +16756,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "90a1f657cdc7d23dc6edce6910d40897703fda9fe50324200c30b8c5bbbcd5ad"
+    "seal": "f5f287178ad54cfb4cc6db58d468c5b971bcbd2724fbd7942324bdef60eb9564"
   },
   {
     "node": "terraform.HclString",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "e73b6a03",
     "scenarios": [
@@ -16850,12 +16881,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9708f18c2909cb6480b4c096aa581120b947fcaa4fcabc56dfd97a5f5c9bef66"
+    "seal": "a1dab602ae8ae1b41130dd708934eb297e61e979ad824fc860b12542d8fb8947"
   },
   {
     "node": "terraform.HclValue",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "4edd7e34",
     "scenarios": [
@@ -16902,12 +16933,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "1b6bd4517878703c2a32f25415356b8afa90a248575cbc147ac9731689d744cc"
+    "seal": "3b633b1051f5d46af2dbc7c11a5563019bf888f00aadd0f24a3b646dc62af9d6"
   },
   {
     "node": "terraform.TerraformChecks",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "b05ec9e3",
     "scenarios": [
@@ -17158,12 +17189,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "6063d81367f6b0fedde69195f55cd888cee9fd804f4b16b1cd99d03404244258"
+    "seal": "4075dc0d4ae5bbbf3c341a82a8aca9e523492ecae92e308f7e1d1032f26a20bf"
   },
   {
     "node": "terraform.TerraformWriter",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "4ed243c8",
     "scenarios": [
@@ -17197,12 +17228,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "488bf19235a230806f38a85a194da9c8b05e09b4f1b44fbef0b6f73b91646acf"
+    "seal": "48d7e244303036018cc21fbb87f1bc717125fe814d8e80316be9b7b5350ccd43"
   },
   {
     "node": "typescript.TypeScriptWriter",
     "source": "measured",
-    "at": "2026-12-18",
+    "at": "2026-12-19",
     "by": "claude",
     "fingerprint": "de09863f",
     "scenarios": [
@@ -17445,6 +17476,6 @@
       }
     ],
     "signature": "attribution",
-    "seal": "0546dc7b230df0a2eb96cb6dd2f7e3dcd4de042a8b996a11964200ae55d1ea63"
+    "seal": "eecbfad952fb313f311ce99b0f50f37d35dcc6c308e7fb5622c92aaefebf874b"
   }
 ]

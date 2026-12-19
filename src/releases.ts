@@ -2618,3 +2618,18 @@ export const G175 = release({
   archive: "65b7699c17b5b8d9",
   assembledBy: G174,
 })
+
+/**
+ * Generation 176
+ */
+export const G176 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g176",
+  date: "2026-12-19",
+  what: "g176: Trame's scenarios no longer read Poselia (RepositoryProjects reads examples/staged); trame install and the run plans no longer install it",
+  fingerprint: "2c7dc565085f1242",
+  language: "shared",
+  archive: "65b7699c17b5b8d9",
+  assembledBy: G175,
+})
