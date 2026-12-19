@@ -146,7 +146,7 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Packages from the local registry](platform.md#LocalRegistry) | `src/code/platform/local-registry.ts:25` | a truth | `!reading.existsSync(at)` | [Paths](architecture.md#Paths), [Where the local registry is](platform.md#LocalRegistryPlace), [File reading](architecture.md#FileReading) | both ways |
 | [Packages from the local registry](platform.md#LocalRegistry) | `src/code/platform/local-registry.ts:29` | a truth | `!reading.existsSync(file)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [Where the local registry is](platform.md#LocalRegistryPlace), [File reading](architecture.md#FileReading) | both ways |
 | [Packages from the local registry](platform.md#LocalRegistry) | `src/code/platform/local-registry.ts:35` | a presence | `version === undefined \|\| versionOf(name, version) !== at` | [Paths](architecture.md#Paths), [Where the local registry is](platform.md#LocalRegistryPlace) | one way |
-| [Packages from the local registry](platform.md#LocalRegistry) | `src/code/platform/local-registry.ts:40` | a truth | `reading.existsSync(dir)` | [Paths](architecture.md#Paths), [Where the local registry is](platform.md#LocalRegistryPlace), [File reading](architecture.md#FileReading) | one way |
+| [Packages from the local registry](platform.md#LocalRegistry) | `src/code/platform/local-registry.ts:40` | a truth | `reading.existsSync(dir)` | [Paths](architecture.md#Paths), [Where the local registry is](platform.md#LocalRegistryPlace), [File reading](architecture.md#FileReading) | both ways |
 | [Files in memory, over the disk](platform.md#MemoryFiles) | `src/code/platform/memory-files.ts:67` | a presence | `sequences.head(relative(dir, f).split(sep))` | [Paths](architecture.md#Paths) | one way |
 | [Command line](platform.md#NodeCommandLine) | `src/code/platform/command-line.ts:20` | a truth | `own && (kept.includes(name) \|\| !fallback)` | [The commands the engine keeps](conventions.md#KeptCommands), [Terminal](architecture.md#Terminal) | both ways |
 | [Node programs](platform.md#NodePrograms) | `src/code/platform/programs.ts:20` | a presence | `status` | [Runner of TypeScript](platform.md#TypeScriptRunner) | not measured |
@@ -210,7 +210,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Amend](commands.md#Amend) | 7 | 3 |
 | [An amendment prepared](commands.md#Amending) | 20 | 3 |
 | [Assembler](commands.md#Assembler) | 17 | 8 |
-| [Audit the packages](commands.md#Audit) | 13 | 2 |
+| [Audit the packages](commands.md#Audit) | 13 | 0 |
 | [A command of the project, or a view](commands.md#CommandOrView) | 16 | 6 |
 | [Deliver](commands.md#Deliver) | 10 | 0 |
 | [Ask the machine](commands.md#Doctor) | 3 | 1 |
@@ -233,17 +233,17 @@ What the body receives, or what a port answers with it: the product's data
 | [Release a version](commands.md#Release) | 19 | 3 |
 | [Render a view](commands.md#RenderView) | 5 | 0 |
 | [Run a component](commands.md#Run) | 1 | 0 |
-| [Ship](commands.md#Ship) | 60 | 13 |
+| [Ship](commands.md#Ship) | 60 | 8 |
 | [What a project takes, written](commands.md#Taking) | 22 | 1 |
 | [Test the laws](commands.md#TestKinds) | 3 | 0 |
-| [Upgrade](commands.md#Upgrade) | 11 | 5 |
-| [Write the manifest](commands.md#WriteManifest) | 19 | 5 |
+| [Upgrade](commands.md#Upgrade) | 11 | 0 |
+| [Write the manifest](commands.md#WriteManifest) | 19 | 4 |
 | [Style of a delivered page](delivery.md#DeliveredStyle) | 1 | 1 |
 | [The names a bundle is led by](delivery.md#NamesLed) | 1 | 0 |
 | [Visible text](documents.md#VisibleText) | 2 | 2 |
 | [Assembly](engine.md#Assembly) | 47 | 26 |
-| [Compilation API](engine.md#CompilationApi) | 97 | 55 |
-| [Compiler](engine.md#Compiler) | 230 | 128 |
+| [Compilation API](engine.md#CompilationApi) | 97 | 54 |
+| [Compiler](engine.md#Compiler) | 230 | 126 |
 | [Cycles](engine.md#Cycles) | 3 | 3 |
 | [Date bundle](engine.md#DateBundle) | 4 | 0 |
 | [The fingerprint of an engine](engine.md#EngineFingerprint) | 9 | 2 |
@@ -284,7 +284,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Amendments in place](platform.md#InPlaceSources) | 8 | 2 |
 | [Packages by their local path](platform.md#LocalPaths) | 5 | 2 |
 | [Packages from the local registry](platform.md#LocalRegistry) | 1 | 1 |
-| [Files in memory, over the disk](platform.md#MemoryFiles) | 29 | 20 |
+| [Files in memory, over the disk](platform.md#MemoryFiles) | 29 | 19 |
 | [Command line](platform.md#NodeCommandLine) | 6 | 4 |
 | [Node process](platform.md#NodeProcess) | 5 | 0 |
 | [npm installs](platform.md#NpmInstall) | 1 | 0 |
@@ -299,7 +299,7 @@ What the body receives, or what a port answers with it: the product's data
 | [A measure recorded](shipping.md#MeasureRecording) | 4 | 2 |
 | [Who a program is given](shipping.md#ProgramPerson) | 4 | 4 |
 | [Evidence of the SDLC](shipping.md#SdlcEvidence) | 6 | 3 |
-| [The plan of a run elsewhere](shipping.md#ShipmentRunPlan) | 12 | 7 |
+| [The plan of a run elsewhere](shipping.md#ShipmentRunPlan) | 12 | 5 |
 | [Ship only what holds](shipping.md#ShipOnlyWhatHolds) | 1 | 1 |
 | [Checks of a body](syntax.md#BodyChecks) | 7 | 6 |
 | [Syntax reader](syntax.md#SyntaxReader) | 50 | 33 |
@@ -383,7 +383,7 @@ Nothing the graph passes: the body's constants and its own values
 | [What a project takes, written](commands.md#Taking) | 6 | 1 |
 | [Upgrade](commands.md#Upgrade) | 1 | 0 |
 | [Assembly](engine.md#Assembly) | 3 | 1 |
-| [Compilation API](engine.md#CompilationApi) | 9 | 6 |
+| [Compilation API](engine.md#CompilationApi) | 9 | 5 |
 | [Compiler](engine.md#Compiler) | 34 | 7 |
 | [Graph](engine.md#GraphApi) | 2 | 1 |
 | [Laws](engine.md#Laws) | 7 | 3 |

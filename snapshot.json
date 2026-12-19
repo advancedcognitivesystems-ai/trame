@@ -8892,6 +8892,20 @@
       }
     },
     {
+      "id": "releases.G176",
+      "kind": "release",
+      "title": "Generation 176",
+      "fields": {
+        "owner": "trame",
+        "version": "g176",
+        "date": "2026-12-19",
+        "what": "g176: Trame's scenarios no longer read Poselia (RepositoryProjects reads examples/staged); trame install and the run plans no longer install it",
+        "fingerprint": "2c7dc565085f1242",
+        "language": "shared",
+        "archive": "65b7699c17b5b8d9"
+      }
+    },
+    {
       "id": "releases.G18",
       "kind": "release",
       "title": "Generation 18",
@@ -11507,7 +11521,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-npm.yml",
@@ -11844,7 +11858,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -12070,7 +12084,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -12246,7 +12260,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
@@ -22800,6 +22814,16 @@
     {
       "from": "releases.G175",
       "to": "releases.G174",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G176",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G176",
+      "to": "releases.G175",
       "kind": "assembledBy"
     },
     {
