@@ -11117,6 +11117,22 @@
       }
     },
     {
+      "id": "sdlc.ApartFromTrame",
+      "kind": "adr",
+      "title": "A project that uses Trame keeps its own workflows",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The site gathered Trame's graphs and Poselia's public page: Poselia's public version waited for an approval in its own environment, and the whole site with it, refused from 10 to 19 December. Trame's scenarios had run on Poselia until 18 December for the same reason.",
+        "consequences": "Trame's site shows Trame's graphs alone and installs nothing of Poselia's. Poselia's page is served where Poselia decides, once it has a place of its own; its shipment that gave its page to Trame's site gives nothing any more.",
+        "rejected": {
+          "Poselia's page under poselia/, as its public version shipped it": "the site waited for Poselia's approvals",
+          "Poselia's last public page, copied as it was": "the site would still read Poselia's files, and show a page Poselia's own workflows no longer answer for",
+          "Poselia in a repository of its own now": "the move is longer than the need; its workflows are already its own"
+        }
+      }
+    },
+    {
       "id": "sdlc.ApplyTheRepositorySettings",
       "kind": "entry",
       "title": "Set the repository's settings",
@@ -11660,7 +11676,7 @@
           "carried": "std/commands.PropagationSettings",
           "site": "std/commands.SiteSettings",
           "files": "sdlc.SiteFiles",
-          "parts": "sdlc.SiteParts",
+          "parts": "sdlc.TrameSiteParts",
           "repository": "sdlc.TheRepository",
           "main": "sdlc.MainBranch",
           "projects": "sdlc.RepositoryProjects",
@@ -11827,7 +11843,7 @@
         "owner": "trame",
         "deps": {
           "site": "sdlc.SiteFiles",
-          "parts": "sdlc.SiteParts",
+          "parts": "sdlc.TrameSiteParts",
           "projects": "sdlc.RepositoryProjects",
           "layout": "conventions.Layout",
           "line": "conventions.TrameCommands",
@@ -12258,8 +12274,7 @@
             "libs/documents",
             "libs/access",
             "libs/signatures",
-            "examples/reservations",
-            "apps/poselia"
+            "examples/reservations"
           ]
         },
         "rejected": {
@@ -12276,31 +12291,6 @@
       "fields": {
         "owner": "trame",
         "target": "pages"
-      }
-    },
-    {
-      "id": "sdlc.SiteParts",
-      "kind": "decision",
-      "title": "What the repository's site holds",
-      "fields": {
-        "owner": "trame",
-        "value": {
-          "root": "trame",
-          "graphs": "graphs",
-          "apps": [
-            {
-              "project": "poselia",
-              "shipment": "OnTheSite",
-              "file": "dist/poselia.html",
-              "at": "poselia"
-            }
-          ]
-        },
-        "rejected": {
-          "A home page that lists every part": "Trame's graph already leads to each project",
-          "Every graph under graphs/, Trame's too": "the repository is Trame's: its address opens Trame's graph",
-          "Poselia's preview too": "a preview is for the few its author shows it to; the site is for anyone"
-        }
       }
     },
     {
@@ -12393,6 +12383,28 @@
         "language": "typescript",
         "deps": {
           "exposure": "std/tooling.ProgramCommands"
+        }
+      }
+    },
+    {
+      "id": "sdlc.TrameSiteParts",
+      "kind": "decision",
+      "title": "What Trame's site holds",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "root": "trame",
+          "graphs": "graphs",
+          "apart": [
+            "poselia"
+          ],
+          "apps": []
+        },
+        "rejected": {
+          "A home page that lists every part": "Trame's graph already leads to each project",
+          "Every graph under graphs/, Trame's too": "the repository is Trame's: its address opens Trame's graph",
+          "Poselia's public page under poselia/": "Poselia's public version waited for its own approval, and the whole site with it, from 10 to 19 December",
+          "Poselia's last public page, copied as it was": "the site would still read Poselia's files, and show a page Poselia's own workflows no longer answer for"
         }
       }
     },
@@ -24754,6 +24766,21 @@
       "kind": "deps"
     },
     {
+      "from": "sdlc.ApartFromTrame",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.ApartFromTrame",
+      "to": "sdlc.OurSite",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.ApartFromTrame",
+      "to": "sdlc.TrameSiteParts",
+      "kind": "appliedBy"
+    },
+    {
       "from": "sdlc.ApplyTheRepositorySettings",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -25305,7 +25332,7 @@
     },
     {
       "from": "sdlc.OurCommandsSettled",
-      "to": "sdlc.SiteParts",
+      "to": "sdlc.TrameSiteParts",
       "kind": "deps"
     },
     {
@@ -25540,7 +25567,7 @@
     },
     {
       "from": "sdlc.OurSite",
-      "to": "sdlc.SiteParts",
+      "to": "sdlc.TrameSiteParts",
       "kind": "deps"
     },
     {

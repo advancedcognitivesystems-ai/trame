@@ -8,9 +8,9 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `not-connected-to-root` | Connected to no root (goal, architecture rule) | [Poselia apart from the site](#SitePartsRepealed) | to be assigned |  |
 | warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: code (src/code/sdlc/advance-a-generation.ts:28, never the way at line 28) | [Advance](#AdvanceAGeneration) | to be assigned |  |
 | warning | `branch-untested` | 5 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: refused !== undefined (src/code/sdlc/apply-the-repository-settings.ts:10, never the way at line 10), state === undefined (src/code/sdlc/apply-the-repository-settings.ts:12, never the way at line 12), counts.isEmpty(differences) (src/code/sdlc/apply-the-repository-settings.ts:14, never the way at line 16), JSON.stringify(d.decided) (src/code/sdlc/apply-the-repository-settings.ts:18, never run), JSON.stringify(d.found) (src/code/sdlc/apply-the-repository-settings.ts:18, never run) | [Set the repository's settings](#ApplyTheRepositorySettings) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: projects.find((p) => p.name === a.project)?.dir (src/sdlc.ts:796, never the way at line 796) | [How Trame's site is made](#OurSite) | to be assigned |  |
 | warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: state === undefined (src/code/sdlc/read-the-repository-settings.ts:10, never the way at line 10), JSON.stringify(d.decided) (src/code/sdlc/read-the-repository-settings.ts:16, never the way at line 16) | [Read the repository's settings](#ReadTheRepositorySettings) | to be assigned |  |
 | warning | `shipment-awaits` | To ship: The engine is unknown | [Into the main branch](#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: The keys our people declare are those GitHub publishes is unknown | [Into the main branch](#IntoMain) | trame |  |
@@ -32,7 +32,7 @@
 
 ### Who advances, and what changes
 
-`AdvanceSample` · `src/sdlc.ts:1251` · published
+`AdvanceSample` · `src/sdlc.ts:1298` · published
 
 What the scenario of the advance types after its name.
 
@@ -48,7 +48,7 @@ What the scenario of the advance types after its name.
 
 ### How the graph page is opened
 
-`GraphPageOpening` · `src/sdlc.ts:303` · published
+`GraphPageOpening` · `src/sdlc.ts:304` · published
 
 How long the page settles once opened, and once a document is chosen, in seconds.
 
@@ -63,7 +63,7 @@ How long the page settles once opened, and once a document is chosen, in seconds
 
 ### What the scenario of the graph page shows
 
-`GraphPageScenarioData` · `src/sdlc.ts:390` · published
+`GraphPageScenarioData` · `src/sdlc.ts:391` · published
 
 The error a page raises in it.
 
@@ -78,7 +78,7 @@ The error a page raises in it.
 
 ### How a generation advances
 
-`HowAGenerationAdvances` · `src/sdlc.ts:1220` · published
+`HowAGenerationAdvances` · `src/sdlc.ts:1267` · published
 
 The generation in place assembles the engine's command line (the candidate) and Trame's SDLC (the programs of its checks), for the machine; then the candidate ships the next generation, judging what it builds as the generation it will be.
 
@@ -96,7 +96,7 @@ The generation in place assembles the engine's command line (the candidate) and 
 
 ### How the repository merges into main
 
-`MainBranch` · `src/sdlc.ts:541` · published
+`MainBranch` · `src/sdlc.ts:542` · published
 
 The main branch of the repository receives nothing but pull requests, and is never deleted nor rewritten; a pull request passes the check of each project the repository holds (its job), need not be up to date with main, and merges as a merge commit, which keeps each commit of the branch (a generation is a commit); GitHub may merge it once it holds, when someone asks it to, and deletes its branch then. No approval is required: the workflows keep from merging itself what people decided, which a person merges.
 
@@ -134,7 +134,7 @@ Decides 9 branches of the code:
 
 ### How a generation is published on npm
 
-`NpmSettings` · `src/sdlc.ts:921` · published
+`NpmSettings` · `src/sdlc.ts:968` · published
 
 At each push on main, on GitHub's Ubuntu 24.04 machine with Node.js 24, whose npm publishes by trusted publishing: its job, named trame-npm, proves to npm with the workflow's identity which repository and which workflow publish. It installs Poselia's packages too: the build it ships after plays the scenarios, which enter Poselia.
 
@@ -187,7 +187,7 @@ Decides 26 branches of the code:
 
 ### The machines Trame runs on
 
-`OurMachines` · `src/sdlc.ts:203` · published
+`OurMachines` · `src/sdlc.ts:204` · published
 
 The systems Trame runs on, as Node names them, and the least major of Node it needs: what the questions of the machine read. Linux and macOS, where its people and GitHub's runners work; Node 22, which the runners install.
 
@@ -204,7 +204,7 @@ The systems Trame runs on, as Node names them, and the least major of Node it ne
 
 ### How a pull request is checked on GitHub
 
-`PullRequestsOnGitHub` · `src/sdlc.ts:482` · published
+`PullRequestsOnGitHub` · `src/sdlc.ts:483` · published
 
 At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22: its job, named trame, is a check the repository requires; it keeps GitHub from merging a pull request that changes what people decided (a trame.lock of the repository), which a person then merges (D1). It installs Poselia's packages too: the scenarios enter Poselia (ScenarioProjects), whose code uses three.js.
 
@@ -256,7 +256,7 @@ Decides 26 branches of the code:
 
 ### The repository's projects
 
-`RepositoryProjects` · `src/sdlc.ts:683` · published
+`RepositoryProjects` · `src/sdlc.ts:684` · published
 
 The projects Trame's repository holds, by their name and directory: what a pull request may change, what a version is carried across. Each writes the workflow that checks its pull requests by its shipment RunnersWritten, but geometry, which GitHub's runners cannot build; the example builds at the day of Trame's scenarios, and Trame, which reads its documents, after it.
 
@@ -279,12 +279,13 @@ The projects Trame's repository holds, by their name and directory: what a pull 
 | 14 | { name: staged, dir: examples/staged } · amended by [Trame reads the application of its scenarios, its own](#RepositoryProjectsAmendment5) |
 | 15 | { name: poselia, dir: apps/poselia, runners: RunnersWritten } · amended by [Trame reads the application of its scenarios, its own](#RepositoryProjectsAmendment5) |
 
-Decides 4 branches of the code:
+Decides 5 branches of the code:
 
-- [How a version is carried across Trame's repository](#OurPropagation), `src/sdlc.ts:1032`, Decided, `scenarios`
-- [How Trame's site is made](#OurSite), `src/sdlc.ts:795`, Decided, `p.name === parts.root`
-- [How Trame's site is made](#OurSite), `src/sdlc.ts:796`, Decided, `projects.find((p) => p.name === a.project)?.dir`
-- [What a project of Trame's repository reads](#ReadAsTheRepositorySays), `src/sdlc.ts:719`, Decided, `projects.find((p) => dirOf(p) === paths.resolve(root))?.reads`
+- [How a version is carried across Trame's repository](#OurPropagation), `src/sdlc.ts:1079`, Decided, `scenarios`
+- [How Trame's site is made](#OurSite), `src/sdlc.ts:823`, Decided, `p.runners !== undefined`
+- [How Trame's site is made](#OurSite), `src/sdlc.ts:824`, Decided, `p.name === parts.root`
+- [How Trame's site is made](#OurSite), `src/sdlc.ts:825`, Decided, `projects.find((p) => p.name === a.project)?.dir`
+- [What a project of Trame's repository reads](#ReadAsTheRepositorySays), `src/sdlc.ts:720`, Decided, `projects.find((p) => dirOf(p) === paths.resolve(root))?.reads`
 
 > Overlap on `value` of [The repository's projects](#RepositoryProjects), between [C7: libs/access is a project of the repository, carried after the libraries it imports](#RepositoryProjectsAmendment), [C4: libs/signatures is a project of the repository, carried after the libraries it imports](#RepositoryProjectsAmendment2), [Trame in public: libs/npm is a project of the repository, carried after the libraries it imports](#RepositoryProjectsAmendment3), [Trame reads Poselia: its scenarios compile it](#RepositoryProjectsAmendment4) and [Trame reads the application of its scenarios, its own](#RepositoryProjectsAmendment5): [Trame reads the application of its scenarios, its own](#RepositoryProjectsAmendment5) prevails ("C4: libs/signatures is a project of the repository, carried after the libraries it imports" replaces "C7: libs/access is a project of the repository, carried after the libraries it imports"; "Trame in public: libs/npm is a project of the repository, carried after the libraries it imports" replaces "C4: libs/signatures is a project of the repository, carried after the libraries it imports"; "Trame reads Poselia: its scenarios compile it" replaces "Trame in public: libs/npm is a project of the repository, carried after the libraries it imports"; "Trame reads the application of its scenarios, its own" replaces "Trame reads Poselia: its scenarios compile it").
 
@@ -297,7 +298,7 @@ Decides 4 branches of the code:
 
 ### The repository left by hand, in the scenario
 
-`RepositoryScenarioData` · `src/sdlc.ts:604` · published
+`RepositoryScenarioData` · `src/sdlc.ts:605` · published
 
 The state of the repository as someone left it: every method offered, nothing protected, one check required.
 
@@ -312,7 +313,7 @@ The state of the repository as someone left it: every method offered, nothing pr
 
 ### When the site is made on GitHub
 
-`SiteOnGitHub` · `src/sdlc.ts:834` · published
+`SiteOnGitHub` · `src/sdlc.ts:863` · published
 
 At each push on main, and by hand, on GitHub's Ubuntu 24.04 machine with Node.js 22; the runner records as itself for whoever pushed. It installs the packages of every project whose graph it exports, and Poselia's, whose page it delivers again. The site's artefact is kept a day: GitHub serves it once deployed.
 
@@ -324,7 +325,7 @@ At each push on main, and by hand, on GitHub's Ubuntu 24.04 machine with Node.js
 | artefacts | { days: 1 } |
 | runner | github-actions |
 | pages | true |
-| alsoInstalls | std, ci, libs/team, libs/data, libs/machine, libs/judgment, libs/commands, libs/documents, libs/access, libs/signatures, examples/reservations, apps/poselia · amended by [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2) |
+| alsoInstalls | std, ci, libs/team, libs/data, libs/machine, libs/judgment, libs/commands, libs/documents, libs/access, libs/signatures, examples/reservations · amended by [The site's workflow installs nothing of Poselia's](#SiteOnGitHubAmendment3) |
 
 Decides 26 branches of the code:
 
@@ -355,40 +356,33 @@ Decides 26 branches of the code:
 - [A workflow of GitHub Actions](../ci/releases/0.16.0/docs/github.md#GitHubWorkflow), `ci/releases/0.16.0/src/github.ts:380`, Decided, `settings.attest || settings.pages || settings.packages`
 - [A workflow of GitHub Actions](../ci/releases/0.16.0/docs/github.md#GitHubWorkflow), `ci/releases/0.16.0/src/github.ts:381`, Decided, `settings.attest`
 
-> Overlap on `value.alsoInstalls` of [When the site is made on GitHub](#SiteOnGitHub), between [C7: libs/access is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment) and [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2): [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2) prevails ("C4: libs/signatures is a project of the repository, whose graph the site exports" replaces "C7: libs/access is a project of the repository, whose graph the site exports").
+> Overlap on `value.alsoInstalls` of [When the site is made on GitHub](#SiteOnGitHub), between [C7: libs/access is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment), [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2) and [The site's workflow installs nothing of Poselia's](#SiteOnGitHubAmendment3): [The site's workflow installs nothing of Poselia's](#SiteOnGitHubAmendment3) prevails ("C4: libs/signatures is a project of the repository, whose graph the site exports" replaces "C7: libs/access is a project of the repository, whose graph the site exports"; "The site's workflow installs nothing of Poselia's" replaces "C4: libs/signatures is a project of the repository, whose graph the site exports").
 
 - Decided by: trame
 - Rejected: On a schedule, the site would show main as it was hours before; The site kept as an artefact for days, GitHub serves it once deployed: the artefact is only how it reaches Pages
-- Amended by: [C7: libs/access is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment), [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2)
+- Amended by: [C7: libs/access is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment), [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2), [The site's workflow installs nothing of Poselia's](#SiteOnGitHubAmendment3)
 - Sets the writer of: [The site's workflow](#SiteWorkflow)
 
 <a id="SiteParts"></a>
 
-### What the repository's site holds
+### What the repository's site holds (repealed)
 
-`SiteParts` · `src/sdlc.ts:772` · published
+`SiteParts` · `src/sdlc.ts:773` · published
 
 On GitHub Pages, one site made again at each push on main (decided on 5 December): the page of Trame's graph at its root (the project named root), the page of each other project's graph under graphs/<its name>/, and Poselia under poselia/, the page its public version shipped, which its shipment OnTheSite gives the site. The graphs are those of the projects GitHub's runners build: geometry runs from the registry of a machine.
 
-| Case | Value |
-|---|---|
-| root | trame |
-| graphs | graphs |
-| apps | { project: poselia, shipment: OnTheSite, file: dist/poselia.html, at: poselia } |
-
-Decides 1 branch of the code:
-
-- [How Trame's site is made](#OurSite), `src/sdlc.ts:795`, Decided, `p.name === parts.root`
+**Repealed** by [Poselia apart from the site](#SitePartsRepealed): this node is no longer in the graph in force, nor in the snapshot.
 
 - Decided by: trame
+- Value: { root: trame, graphs: graphs, apps: { project: poselia, shipment: OnTheSite, file: dist/poselia.html, at: poselia } }
 - Rejected: A home page that lists every part, Trame's graph already leads to each project; Every graph under graphs/, Trame's too, the repository is Trame's: its address opens Trame's graph; Poselia's preview too, a preview is for the few its author shows it to; the site is for anyone
-- Used by: [Trame's settings, as std's commands read them](#OurCommandsSettled), [How Trame's site is made](#OurSite)
+- Repealed by: [Poselia apart from the site](#SitePartsRepealed)
 
 <a id="TheRepository"></a>
 
 ### Trame's repository
 
-`TheRepository` · `src/sdlc.ts:560` · published
+`TheRepository` · `src/sdlc.ts:561` · published
 
 Where Trame lives on GitHub, by its owner and name: what its settings are applied to.
 
@@ -411,13 +405,59 @@ Decides 9 branches of the code:
 - Decided by: trame
 - Used by: [Set the repository's settings](#ApplyTheRepositorySettings), [Trame's settings, as std's commands read them](#OurCommandsSettled), [Trame's history is read on GitHub](#OurHistoryLinked), [Where Trame is on GitHub](#OurPlaceOnGitHub), [How Trame's pull requests are opened](#OurPullRequests), [Read the repository's settings](#ReadTheRepositorySettings), [The repository is set as the graph decides](#SettingTheRepository)
 
+<a id="TrameSiteParts"></a>
+
+### What Trame's site holds
+
+`TrameSiteParts` · `src/sdlc.ts:791` · published
+
+On GitHub Pages, one site made again at each push on main: the page of Trame's graph at its root (the project named root), and the page of each other graph of Trame's under graphs/<its name>/, those GitHub's runners build (geometry runs from the registry of a machine). A project of the repository that only uses Trame is apart (Poselia): its graph, its page and its workflows are its own, and the site never waits for it (decided on 19 December). An app of Trame's own would be given to the site by its project's shipment, as its public version shipped it: there is none.
+
+| Case | Value |
+|---|---|
+| root | trame |
+| graphs | graphs |
+| apart | poselia |
+| apps |  |
+
+Decides 1 branch of the code:
+
+- [How Trame's site is made](#OurSite), `src/sdlc.ts:824`, Decided, `p.name === parts.root`
+
+- Decided by: trame
+- Rejected: A home page that lists every part, Trame's graph already leads to each project; Every graph under graphs/, Trame's too, the repository is Trame's: its address opens Trame's graph; Poselia's public page under poselia/, Poselia's public version waited for its own approval, and the whole site with it, from 10 to 19 December; Poselia's last public page, copied as it was, the site would still read Poselia's files, and show a page Poselia's own workflows no longer answer for
+- Applies: [A project that uses Trame keeps its own workflows](#ApartFromTrame)
+- Used by: [Trame's settings, as std's commands read them](#OurCommandsSettled), [How Trame's site is made](#OurSite)
+
 ## Architecture decisions
+
+<a id="ApartFromTrame"></a>
+
+### A project that uses Trame keeps its own workflows
+
+`ApartFromTrame` · `src/sdlc.ts:894` · status: **held** · published
+
+Trame's site, its checks and its workflows read Trame's projects; a project of the repository that only uses Trame (Poselia) is apart: what it ships, and when, is its own, and nothing of Trame's waits for it (decided on 19 December).
+
+Context: The site gathered Trame's graphs and Poselia's public page: Poselia's public version waited for an approval in its own environment, and the whole site with it, refused from 10 to 19 December. Trame's scenarios had run on Poselia until 18 December for the same reason.
+
+Consequences: Trame's site shows Trame's graphs alone and installs nothing of Poselia's. Poselia's page is served where Poselia decides, once it has a place of its own; its shipment that gave its page to Trame's site gives nothing any more.
+
+| Rejected | Why |
+|---|---|
+| Poselia's page under poselia/, as its public version shipped it | the site waited for Poselia's approvals |
+| Poselia's last public page, copied as it was | the site would still read Poselia's files, and show a page Poselia's own workflows no longer answer for |
+| Poselia in a repository of its own now | the move is longer than the need; its workflows are already its own |
+
+- Decided by: trame
+- Serves: [A specification that runs](product.md#ExecutableSpecification)
+- Applied by: [How Trame's site is made](#OurSite), [What Trame's site holds](#TrameSiteParts)
 
 <a id="MergedByPeopleWhenTheyDecided"></a>
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:507` · status: **held** · published
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:508` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 
@@ -438,7 +478,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### One site, made from the graphs
 
-`OneSiteFromTheGraphs` · `src/sdlc.ts:864` · status: **unknown** · published
+`OneSiteFromTheGraphs` · `src/sdlc.ts:911` · status: **unknown** · published
 
 The repository's site on GitHub Pages is described by Trame's graph and made again at each push on main.
 
@@ -459,7 +499,7 @@ Consequences: Trame's graph says what the site holds; std's make-site exports ea
 
 ### Trame's page carries its day, and links to its history
 
-`OurPageLinksItsHistory` · `src/sdlc.ts:1145` · status: **held** · published
+`OurPageLinksItsHistory` · `src/sdlc.ts:1192` · status: **held** · published
 
 Trame's exported page (its artifact, the root of its site) carries the day it is exported; its days and versions before are the commits of its repository on GitHub, which the page links to.
 
@@ -481,7 +521,7 @@ Consequences: The page weighs what one day weighs. Each commit of main keeps Tra
 
 ### The repository brought onto npm by one command
 
-`PublishedFromTheRoot` · `src/sdlc.ts:965` · status: **unknown** · published
+`PublishedFromTheRoot` · `src/sdlc.ts:1012` · status: **unknown** · published
 
 A person publishes the first version of every package of the repository, and attaches each one's workflow, with one command at its root (libs/npm 0.3.0).
 
@@ -503,7 +543,7 @@ Consequences: Trame takes libs/npm's npm-publish-all with its npm-publish (Gener
 
 ### What a project reads is said once
 
-`ReadsSaidOnce` · `src/sdlc.ts:743` · status: **held** · published
+`ReadsSaidOnce` · `src/sdlc.ts:744` · status: **held** · published
 
 The repository's projects say what each one reads besides its libraries; a propagation carries those first, and the engine installs their packages with the project's, on a machine as on a runner.
 
@@ -525,7 +565,7 @@ Consequences: RepositoryProjects says what each project reads besides its librar
 
 ### The engine on npm
 
-`TheEngineOnNpm` · `src/sdlc.ts:948` · status: **unknown** · published
+`TheEngineOnNpm` · `src/sdlc.ts:995` · status: **unknown** · published
 
 Each generation is published on npm: its program, what the program reaches and the language, with the libraries as packages of their own (since g172).
 
@@ -548,7 +588,7 @@ Consequences: A generation records what its program reaches (engine.json, since 
 
 ### D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)
 
-`MainBranchAmendment` · `src/sdlc.ts:1287` · published
+`MainBranchAmendment` · `src/sdlc.ts:1334` · published
 
 **In force** since 5 December 2026
 
@@ -577,7 +617,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### C7: libs/access is a project of the repository; its check is required on each pull request
 
-`MainBranchAmendment2` · `src/sdlc.ts:1292` · published
+`MainBranchAmendment2` · `src/sdlc.ts:1339` · published
 
 **In force** since 7 December 2026
 
@@ -610,7 +650,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### C4: libs/signatures is a project of the repository; its check is required on each pull request
 
-`MainBranchAmendment3` · `src/sdlc.ts:1307` · published
+`MainBranchAmendment3` · `src/sdlc.ts:1354` · published
 
 **In force** since 10 December 2026
 
@@ -643,7 +683,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### C7: libs/access is a project of the repository, carried after the libraries it imports
 
-`RepositoryProjectsAmendment` · `src/sdlc.ts:1302` · published
+`RepositoryProjectsAmendment` · `src/sdlc.ts:1349` · published
 
 **In force** since 7 December 2026
 
@@ -676,7 +716,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### C4: libs/signatures is a project of the repository, carried after the libraries it imports
 
-`RepositoryProjectsAmendment2` · `src/sdlc.ts:1317` · published
+`RepositoryProjectsAmendment2` · `src/sdlc.ts:1371` · published
 
 **In force** since 10 December 2026
 
@@ -711,7 +751,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### Trame in public: libs/npm is a project of the repository, carried after the libraries it imports
 
-`RepositoryProjectsAmendment3` · `src/sdlc.ts:1322` · published
+`RepositoryProjectsAmendment3` · `src/sdlc.ts:1376` · published
 
 **In force** since 16 December 2026
 
@@ -746,7 +786,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### Trame reads Poselia: its scenarios compile it
 
-`RepositoryProjectsAmendment4` · `src/sdlc.ts:1327` · published
+`RepositoryProjectsAmendment4` · `src/sdlc.ts:1381` · published
 
 **In force** since 18 December 2026
 
@@ -781,7 +821,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### Trame reads the application of its scenarios, its own
 
-`RepositoryProjectsAmendment5` · `src/sdlc.ts:1334` · published
+`RepositoryProjectsAmendment5` · `src/sdlc.ts:1388` · published
 
 Trame's scenarios run an application's commands on examples/staged, which Trame keeps: Poselia, which uses Trame, is read by nothing of Trame's any more.
 
@@ -816,7 +856,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### C7: libs/access is a project of the repository, whose graph the site exports
 
-`SiteOnGitHubAmendment` · `src/sdlc.ts:1297` · published
+`SiteOnGitHubAmendment` · `src/sdlc.ts:1344` · published
 
 **In force** since 7 December 2026
 
@@ -832,13 +872,13 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 </details>
 
-> Overlap on `value.alsoInstalls` of [When the site is made on GitHub](#SiteOnGitHub), between [C7: libs/access is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment) and [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2): [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2) prevails ("C4: libs/signatures is a project of the repository, whose graph the site exports" replaces "C7: libs/access is a project of the repository, whose graph the site exports").
+> Overlap on `value.alsoInstalls` of [When the site is made on GitHub](#SiteOnGitHub), between [C7: libs/access is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment), [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2) and [The site's workflow installs nothing of Poselia's](#SiteOnGitHubAmendment3): [The site's workflow installs nothing of Poselia's](#SiteOnGitHubAmendment3) prevails ("C4: libs/signatures is a project of the repository, whose graph the site exports" replaces "C7: libs/access is a project of the repository, whose graph the site exports"; "The site's workflow installs nothing of Poselia's" replaces "C4: libs/signatures is a project of the repository, whose graph the site exports").
 
 - Decided by: claude
 - Reason: C7: libs/access is a project of the repository, whose graph the site exports
 - In force from: 7 December 2026
 - Amends: [When the site is made on GitHub](#SiteOnGitHub)
-- Overlaps: [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2)
+- Overlaps: [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2), [The site's workflow installs nothing of Poselia's](#SiteOnGitHubAmendment3)
 - Replaced by: [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2)
 
 <a id="SiteOnGitHubAmendmentApproval"></a>
@@ -849,7 +889,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### C4: libs/signatures is a project of the repository, whose graph the site exports
 
-`SiteOnGitHubAmendment2` · `src/sdlc.ts:1312` · published
+`SiteOnGitHubAmendment2` · `src/sdlc.ts:1359` · published
 
 **In force** since 10 December 2026
 
@@ -865,18 +905,51 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 </details>
 
-> Overlap on `value.alsoInstalls` of [When the site is made on GitHub](#SiteOnGitHub), between [C7: libs/access is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment) and [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2): [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2) prevails ("C4: libs/signatures is a project of the repository, whose graph the site exports" replaces "C7: libs/access is a project of the repository, whose graph the site exports").
+> Overlap on `value.alsoInstalls` of [When the site is made on GitHub](#SiteOnGitHub), between [C7: libs/access is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment), [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2) and [The site's workflow installs nothing of Poselia's](#SiteOnGitHubAmendment3): [The site's workflow installs nothing of Poselia's](#SiteOnGitHubAmendment3) prevails ("C4: libs/signatures is a project of the repository, whose graph the site exports" replaces "C7: libs/access is a project of the repository, whose graph the site exports"; "The site's workflow installs nothing of Poselia's" replaces "C4: libs/signatures is a project of the repository, whose graph the site exports").
 
 - Decided by: claude
 - Reason: C4: libs/signatures is a project of the repository, whose graph the site exports
 - In force from: 10 December 2026
 - Amends: [When the site is made on GitHub](#SiteOnGitHub)
 - Replaces: [C7: libs/access is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment)
+- Overlaps: [The site's workflow installs nothing of Poselia's](#SiteOnGitHubAmendment3)
+- Replaced by: [The site's workflow installs nothing of Poselia's](#SiteOnGitHubAmendment3)
 - Overlapped by: [C7: libs/access is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment)
 
 <a id="SiteOnGitHubAmendment2Approval"></a>
 
 Approved by trame: approved by ghalaax on 19 December 2026, written at his word by claude
+
+<a id="SiteOnGitHubAmendment3"></a>
+
+### The site's workflow installs nothing of Poselia's
+
+`SiteOnGitHubAmendment3` · `src/sdlc.ts:1366` · published
+
+Decided on 19 December (ADR ApartFromTrame): the site exports neither Poselia's graph nor its page. The description of when the site is made, published, still says it delivers Poselia's page again: it no longer does.
+
+**In force** since 19 December 2026
+
+| What changes | Before | After |
+|---|---|---|
+| `value.alsoInstalls` | std, ci, libs/team, libs/data, libs/machine, libs/judgment, libs/commands, libs/documents, examples/reservations, apps/poselia | std, ci, libs/team, libs/data, libs/machine, libs/judgment, libs/commands, libs/documents, libs/access, libs/signatures, examples/reservations |
+
+<details><summary>The amendment, in the code</summary>
+
+```typescript
+{ value: { alsoInstalls: ["std", "ci", "libs/team", "libs/data", "libs/machine", "libs/judgment", "libs/commands", "libs/documents", "libs/access", "libs/signatures", "examples/reservations"] } }
+```
+
+</details>
+
+> Overlap on `value.alsoInstalls` of [When the site is made on GitHub](#SiteOnGitHub), between [C7: libs/access is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment), [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2) and [The site's workflow installs nothing of Poselia's](#SiteOnGitHubAmendment3): [The site's workflow installs nothing of Poselia's](#SiteOnGitHubAmendment3) prevails ("C4: libs/signatures is a project of the repository, whose graph the site exports" replaces "C7: libs/access is a project of the repository, whose graph the site exports"; "The site's workflow installs nothing of Poselia's" replaces "C4: libs/signatures is a project of the repository, whose graph the site exports").
+
+- Decided by: trame
+- Reason: Poselia apart from Trame's site: the site exports neither its graph nor its page, and installs nothing of Poselia's
+- In force from: 19 December 2026
+- Amends: [When the site is made on GitHub](#SiteOnGitHub)
+- Replaces: [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2)
+- Overlapped by: [C7: libs/access is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment), [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2)
 
 ## Removals
 
@@ -884,7 +957,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### The workflow that publishes on npm installs nothing besides
 
-`PoseliaNoLongerListedForNpm` · `src/sdlc.ts:1350`
+`PoseliaNoLongerListedForNpm` · `src/sdlc.ts:1404`
 
 What Trame reads is installed by the rule of the engine (g175): the directory listed by hand leaves the settings.
 
@@ -908,7 +981,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### The pull requests' workflow installs nothing besides
 
-`PoseliaNoLongerListedForPullRequests` · `src/sdlc.ts:1340`
+`PoseliaNoLongerListedForPullRequests` · `src/sdlc.ts:1394`
 
 What Trame reads is installed by the rule of the engine (g175): the directory listed by hand leaves the settings.
 
@@ -928,13 +1001,29 @@ What Trame reads is installed by the rule of the engine (g175): the directory li
 
 Approved by trame: approved by ghalaax on 19 December 2026, written at his word by claude
 
+## Repeal
+
+<a id="SitePartsRepealed"></a>
+
+### Poselia apart from the site
+
+`SitePartsRepealed` · `src/sdlc.ts:806` · published
+
+What the repository's site holds is now Trame's alone.
+
+**In force**
+
+- Decided by: trame
+- Reason: Decided on 19 December: Poselia uses Trame and is not part of it; Trame's site shows Trame's graphs alone (TrameSiteParts)
+- Repeals: [What the repository's site holds](#SiteParts)
+
 ## Component
 
 <a id="TrameSdlc"></a>
 
 ### Trame's SDLC
 
-`TrameSdlc` · `src/sdlc.ts:177`
+`TrameSdlc` · `src/sdlc.ts:178`
 
 The programs that check what a generation ships and that the engine does not run itself: the first word names the command. Assembled for the machine, like the engine.
 
@@ -953,7 +1042,7 @@ The programs that check what a generation ships and that the engine does not run
 
 ### What the graph page is asked
 
-`GraphPageSelectors` · `src/sdlc.ts:311` · status: **held**
+`GraphPageSelectors` · `src/sdlc.ts:312` · status: **held**
 
 The selectors of what a person sees, from the regions the page declares: the documents of its navigation, the links of the document shown, the nodes of its picker, the entry of the figure of the layers, the picker of documents (what a phone shows in place of the navigation) and the figure's document, and a figure drawn.
 
@@ -968,7 +1057,7 @@ The selectors of what a person sees, from the regions the page declares: the doc
 
 ### What the machine runs, for Trame
 
-`OurMachineSettings` · `src/sdlc.ts:216` · status: **unknown**
+`OurMachineSettings` · `src/sdlc.ts:217` · status: **unknown**
 
 The settings of the questions of the machine: Trame's decision about its machines.
 
@@ -983,7 +1072,7 @@ The settings of the questions of the machine: Trame's decision about its machine
 
 ### Where Trame is on GitHub
 
-`OurPlaceOnGitHub` · `src/sdlc.ts:1007` · status: **held**
+`OurPlaceOnGitHub` · `src/sdlc.ts:1054` · status: **held**
 
 Its repository, the branch its versions merge into, its documents at the repository's root: where the earlier days and versions of its page are read.
 
@@ -999,7 +1088,7 @@ Its repository, the branch its versions merge into, its documents at the reposit
 
 ### How a version is carried across Trame's repository
 
-`OurPropagation` · `src/sdlc.ts:1018` · status: **held**
+`OurPropagation` · `src/sdlc.ts:1065` · status: **held**
 
 By trame.sh at its root, with the words of Trame's command line, across the repository's projects; the example at the day of the scenarios.
 
@@ -1007,8 +1096,6 @@ By trame.sh at its root, with the words of Trame's command line, across the repo
 
 - Decided: 1
 - Own workings: 1
-
-The scenarios run 1 of the 2 branches they measure each way.
 
 - Owner: trame
 - Parameters: `layout` ← [Project layout](conventions.md#Layout) · `start` ← [How a project starts](conventions.md#ProjectStart) · `typescript` ← [TypeScript](../std/releases/0.53.0/docs/languages.md#TypeScript) · `posix` ← [POSIX signals and errors](../std/releases/0.53.0/docs/system.md#Posix) · `texts` ← [Texts](../std/releases/0.53.0/docs/algebra.md#Texts) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `variables` ← [Trame's environment](conventions.md#TrameEnvironment) · `day` ← [Day of the scenarios](platform.md#TestDay) · `projects` ← [The repository's projects](#RepositoryProjects)
@@ -1022,7 +1109,7 @@ The scenarios run 1 of the 2 branches they measure each way.
 
 ### How Trame's pull requests are opened
 
-`OurPullRequests` · `src/sdlc.ts:994` · status: **held**
+`OurPullRequests` · `src/sdlc.ts:1041` · status: **held**
 
 Into main, merged by the method the repository merges them by; whether a person merges one is Trame's way of merging (OurWayOfMerging): a lock of one of the repository's projects changed.
 
@@ -1038,22 +1125,20 @@ Into main, merged by the method the repository merges them by; whether a person 
 
 ### How Trame's site is made
 
-`OurSite` · `src/sdlc.ts:787` · status: **held**
+`OurSite` · `src/sdlc.ts:816` · status: **held**
 
 By trame.sh at the repository's root, with the words of Trame's command line: the graph of each project GitHub's runners build, Trame's at the root of the site, then each app as its project's shipment gives it.
 
-2 branches:
+3 branches:
 
-- Decided: 2
-
-The scenarios run 1 of the 2 branches they measure each way.
+- Decided: 3
 
 - Owner: trame
-- Parameters: `site` ← [The repository's site](#SiteFiles) · `parts` ← [What the repository's site holds](#SiteParts) · `projects` ← [The repository's projects](#RepositoryProjects) · `layout` ← [Project layout](conventions.md#Layout) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `posix` ← [POSIX signals and errors](../std/releases/0.53.0/docs/system.md#Posix) · `texts` ← [Texts](../std/releases/0.53.0/docs/algebra.md#Texts)
+- Parameters: `site` ← [The repository's site](#SiteFiles) · `parts` ← [What Trame's site holds](#TrameSiteParts) · `projects` ← [The repository's projects](#RepositoryProjects) · `layout` ← [Project layout](conventions.md#Layout) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `posix` ← [POSIX signals and errors](../std/releases/0.53.0/docs/system.md#Posix) · `texts` ← [Texts](../std/releases/0.53.0/docs/algebra.md#Texts)
 - Body: inline, in the declaration
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Implements: [How a site is made](../std/releases/0.53.0/docs/commands.md#SiteSettings)
-- Applies: [One site, made from the graphs](#OneSiteFromTheGraphs)
+- Applies: [A project that uses Trame keeps its own workflows](#ApartFromTrame), [One site, made from the graphs](#OneSiteFromTheGraphs)
 - Verified by: [Trame's settings, as std's commands read them](#OurCommandsSettled)
 - Chosen by: [Trame's settings in the scenarios](#OurSettingsInTheScenarios), [The site Trame takes from std](#SiteOfStd)
 
@@ -1061,15 +1146,13 @@ The scenarios run 1 of the 2 branches they measure each way.
 
 ### What a project of Trame's repository reads
 
-`ReadAsTheRepositorySays` · `src/sdlc.ts:713` · status: **held**
+`ReadAsTheRepositorySays` · `src/sdlc.ts:714` · status: **held**
 
 The projects the repository's projects say it reads besides its libraries, by their directories; none for a project the repository does not hold.
 
 1 branch:
 
 - Decided: 1
-
-The scenarios run 1 of the 1 branch they measure each way.
 
 - Owner: trame
 - Parameters: `projects` ← [The repository's projects](#RepositoryProjects) · `paths` ← [Paths](architecture.md#Paths)
@@ -1085,7 +1168,7 @@ The scenarios run 1 of the 1 branch they measure each way.
 
 ### Advance
 
-`AdvanceAGeneration` · `src/sdlc.ts:1235` · status: **held**
+`AdvanceAGeneration` · `src/sdlc.ts:1282` · status: **held**
 
 trame advance --by <name> [--accept] [--promote "what changes"]: the generation in place assembles the candidate and Trame's SDLC, then the candidate ships the next generation with the rest of the line (it builds, compares, checks, and with --promote freezes itself and moves the pins). It stops where an assembly fails.
 
@@ -1112,7 +1195,7 @@ The scenarios run 2 of the 6 branches they measure each way.
 
 ### Set the repository's settings
 
-`ApplyTheRepositorySettings` · `src/sdlc.ts:583` · status: **held**
+`ApplyTheRepositorySettings` · `src/sdlc.ts:584` · status: **held**
 
 Sets Trame's repository on GitHub as the graph decides, with the rights of whoever runs it (an administrator of the repository), then reads it back: it succeeds when the repository holds every part of the settings, and fails saying the call GitHub did not take, or each part that still differs.
 
@@ -1139,7 +1222,7 @@ The scenarios run 0 of the 5 branches they measure each way.
 
 ### Open the graph page
 
-`OpenTheGraphPage` · `src/sdlc.ts:364` · status: **held**
+`OpenTheGraphPage` · `src/sdlc.ts:365` · status: **held**
 
 Opens the graph page in Chromium without a screen, a phone's width: the navigation lists the documents, a document is shown, the picker lists the nodes, the figure of the layers is drawn once its document is chosen (in the picker of documents, what a phone shows in place of the navigation), and the page raises no error. What is missing is said; it fails when anything is.
 
@@ -1167,7 +1250,7 @@ The scenarios run 6 of the 6 branches they measure each way.
 
 ### Read the repository's settings
 
-`ReadTheRepositorySettings` · `src/sdlc.ts:568` · status: **held**
+`ReadTheRepositorySettings` · `src/sdlc.ts:569` · status: **held**
 
 Reads Trame's repository on GitHub as it is and compares it with the settings the graph decides: it says whether it holds them, and each part it does not, with what was decided and what was found. It fails only when the repository cannot be read; what differs, the shipment that sets the repository sets.
 
@@ -1196,7 +1279,7 @@ The scenarios run 2 of the 4 branches they measure each way.
 
 ### What the programs of Trame's SDLC say
 
-`SdlcWords` · `src/sdlc.ts:333`
+`SdlcWords` · `src/sdlc.ts:334`
 
 <details><summary>The messages, in code</summary>
 
@@ -1234,7 +1317,7 @@ The scenarios run 2 of the 4 branches they measure each way.
 
 ### The language's generations, on npm
 
-`GenerationsOfTheLanguage` · `src/sdlc.ts:883` · status: **unknown**
+`GenerationsOfTheLanguage` · `src/sdlc.ts:930` · status: **unknown**
 
 The versions the language's home froze are its generations, by their number; one publishes its program and what its program reaches of the engine's sources, as its record says, with the language it was frozen with, its launcher as the package's command and the guides a project receives; it offers the language's modules by their names, and runs with the libraries its program reaches, at the very versions it was made with (since g172).
 
@@ -1256,7 +1339,7 @@ The versions the language's home froze are its generations, by their number; one
 
 ### GitHub merges once it holds, asked in a session
 
-`AutoMergeInASession` · `src/sdlc.ts:1095` · status: **unknown**
+`AutoMergeInASession` · `src/sdlc.ts:1142` · status: **unknown**
 
 In a session of Claude Code, the route of its proxy: GraphQL is refused there.
 
@@ -1278,7 +1361,7 @@ Context: A session's proxy refuses GitHub's GraphQL, and offers PUT on the pull 
 
 ### GitHub merges once it holds, asked by its command line
 
-`AutoMergeOnTheMachine` · `src/sdlc.ts:1083` · status: **unknown**
+`AutoMergeOnTheMachine` · `src/sdlc.ts:1130` · status: **unknown**
 
 On a person's machine, gh pr merge --auto: GitHub's GraphQL.
 
@@ -1300,7 +1383,7 @@ Context: GitHub asks the automatic merge by GraphQL, which GitHub's command line
 
 ### The commands Trame takes from std
 
-`CommandsOfStd` · `src/sdlc.ts:1041` · status: **held**
+`CommandsOfStd` · `src/sdlc.ts:1088` · status: **held**
 
 pull-request, merge and propagate, on the machine and in a session of Claude Code, with Trame's settings.
 
@@ -1331,7 +1414,7 @@ Context: Opening a pull request and carrying a version across the repository wer
 
 ### The commands Trame takes from libs/commands
 
-`CommandsWrittenOnce` · `src/sdlc.ts:1057` · status: **unknown**
+`CommandsWrittenOnce` · `src/sdlc.ts:1104` · status: **unknown**
 
 The commands every project runs (plan, build, snapshot, view, payload, export, dev), with what they need on a machine: libs/commands' composition, taken whole (since commands 0.6.0), in the engine's process on the project the engine prepared for it.
 
@@ -1385,7 +1468,7 @@ Consequences: Chosen for Local only: the dispatch asks for no environment. The e
 
 ### Trame's generations published from a machine
 
-`GenerationsPublished` · `src/sdlc.ts:899` · status: **unknown**
+`GenerationsPublished` · `src/sdlc.ts:946` · status: **unknown**
 
 libs/npm's commands, where Trame's commands run: npm-publish, publishing the newest generation, and npm-publish-all, every project of the repository npm names (libs/npm 0.3.0); npm's source, its command line and Trame's names there are the engine's own choices (ProjectsFromNpm), the repository's projects its propagation's (OurPropagation).
 
@@ -1410,7 +1493,7 @@ Context:
 
 ### Trame's history, on GitHub
 
-`OurHistoryOnGitHub` · `src/sdlc.ts:1120` · status: **held**
+`OurHistoryOnGitHub` · `src/sdlc.ts:1167` · status: **held**
 
 Trame's page links to the commits of its main branch that changed its documents: each day and each version before, as GitHub keeps them.
 
@@ -1433,7 +1516,7 @@ Context:
 
 ### Where Trame is, on the machine
 
-`OurPlaceChosen` · `src/sdlc.ts:1132` · status: **held**
+`OurPlaceChosen` · `src/sdlc.ts:1179` · status: **held**
 
 Where its commands run, Trame's place on GitHub is the one its graph decides.
 
@@ -1456,7 +1539,7 @@ Context:
 
 ### Trame's settings in the scenarios
 
-`OurSettingsInTheScenarios` · `src/sdlc.ts:1107` · status: **held**
+`OurSettingsInTheScenarios` · `src/sdlc.ts:1154` · status: **held**
 
 In the scenarios, std's commands read Trame's settings as on the machine.
 
@@ -1481,7 +1564,7 @@ Context: What the settings give is played before a command of std reads them on 
 
 ### Merged once it holds, unless people decided
 
-`OurWayOfMerging` · `src/sdlc.ts:501` · status: **held**
+`OurWayOfMerging` · `src/sdlc.ts:502` · status: **held**
 
 GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows are written (std 0.44.0, ci 0.13.0).
 
@@ -1503,7 +1586,7 @@ Context:
 
 ### What a project reads, as the repository says
 
-`ReadsOfTheRepository` · `src/sdlc.ts:730` · status: **held**
+`ReadsOfTheRepository` · `src/sdlc.ts:731` · status: **held**
 
 Wherever the engine installs a project's packages (trame install on a machine, the plan of a run, the scenarios), the projects it reads besides its libraries are those Trame's repository says.
 
@@ -1526,7 +1609,7 @@ Context:
 
 ### The repository's work on a machine
 
-`RepositoryWorkOnAMachine` · `src/sdlc.ts:1071` · status: **unknown**
+`RepositoryWorkOnAMachine` · `src/sdlc.ts:1118` · status: **unknown**
 
 Git's command line for the branches, GitHub's for the pull requests, Node to run trame.sh in each project, and the machine's files; on the machine and in a session.
 
@@ -1551,7 +1634,7 @@ Context: A pull request is opened, and a version carried, from the repository ch
 
 ### The SDLC in memory
 
-`SdlcInMemory` · `src/sdlc.ts:284` · status: **held**
+`SdlcInMemory` · `src/sdlc.ts:285` · status: **held**
 
 In the scenarios, the browser shows the page a scenario writes, and the repository is kept in memory.
 
@@ -1576,7 +1659,7 @@ Context: A program of the SDLC is code like the engine's: its scenarios play it 
 
 ### The SDLC on the machine
 
-`SdlcOnTheMachine` · `src/sdlc.ts:190` · status: **unknown**
+`SdlcOnTheMachine` · `src/sdlc.ts:191` · status: **unknown**
 
 On the machine, the programs of the SDLC offer their commands to the engine that runs them, in its own process (since g119), open pages in Chromium driven by Playwright, and set the repository on GitHub by its command line, as the standard library realizes them.
 
@@ -1600,7 +1683,7 @@ Context: The graph page must be opened as a person opens it: the file exported, 
 
 ### The site Trame takes from std
 
-`SiteOfStd` · `src/sdlc.ts:804` · status: **held**
+`SiteOfStd` · `src/sdlc.ts:833` · status: **held**
 
 make-site, on the machine, with Trame's settings.
 
@@ -1628,7 +1711,7 @@ Context: The pages of the graphs were exported by hand, one project at a time, a
 
 ### What the machine must also have
 
-`WhatTheMachineMustHave` · `src/sdlc.ts:228` · status: **unknown**
+`WhatTheMachineMustHave` · `src/sdlc.ts:229` · status: **unknown**
 
 trame doctor asks, besides what the engine asks, what Trame needs of its machine (since g120): the browser the version of Playwright Trame uses drives, installed (std's add-on, with its adapter); a system Trame runs on, Node recent enough and Git installed (libs/machine), as Trame's decision about its machines says.
 
@@ -1656,7 +1739,7 @@ Context: On 17 November a machine whose browsers had moved refused the check of 
 
 ### A generation advanced in one command
 
-`AdvancedInOneCommand` · `src/sdlc.ts:1262` · status: **held**
+`AdvancedInOneCommand` · `src/sdlc.ts:1309` · status: **held**
 
 Without a name, nothing is assembled; with one, the generation in place assembles the candidate and Trame's SDLC for the machine, in that order, then the candidate is started on the next generation's shipment with the rest of the line, its launcher leading the names of the packages; its status is the command's.
 
@@ -1684,7 +1767,7 @@ Without a name, nothing is assembled; with one, the generation in place assemble
 
 ### The graph page is opened as a person would
 
-`OpeningTheGraphPage` · `src/sdlc.ts:397` · status: **held**
+`OpeningTheGraphPage` · `src/sdlc.ts:398` · status: **held**
 
 In memory, the browser shows a page with its documents, a document, its nodes and the figure of the layers: the program passes and says so; the same page raising an error, its figure not drawn, fails and says why.
 
@@ -1713,7 +1796,7 @@ In memory, the browser shows a page with its documents, a document, its nodes an
 
 ### Trame's settings, as std's commands read them
 
-`OurCommandsSettled` · `src/sdlc.ts:1181` · status: **held**
+`OurCommandsSettled` · `src/sdlc.ts:1228` · status: **held**
 
 A pull request goes into main, merged as the repository merges, by GitHub once it holds unless it changes a lock of one of the repository's projects; a version is carried by trame.sh with Trame's words, across each project, the example at the day of the scenarios and it alone; the site is made in its directory from the graph of each project GitHub's runners build, Trame's alone at its root, and from each app as its project gives it.
 
@@ -1732,7 +1815,7 @@ A pull request goes into main, merged as the repository merges, by GitHub once i
 </details>
 
 - Owner: trame
-- Parameters: `pulls` ← [How pull requests are opened](../std/releases/0.53.0/docs/commands.md#PullRequestSettings) · `carried` ← [How a version is carried](../std/releases/0.53.0/docs/commands.md#PropagationSettings) · `site` ← [How a site is made](../std/releases/0.53.0/docs/commands.md#SiteSettings) · `files` ← [The repository's site](#SiteFiles) · `parts` ← [What the repository's site holds](#SiteParts) · `repository` ← [Trame's repository](#TheRepository) · `main` ← [How the repository merges into main](#MainBranch) · `projects` ← [The repository's projects](#RepositoryProjects) · `layout` ← [Project layout](conventions.md#Layout) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `day` ← [Day of the scenarios](platform.md#TestDay) · `texts` ← [Texts](../std/releases/0.53.0/docs/algebra.md#Texts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
+- Parameters: `pulls` ← [How pull requests are opened](../std/releases/0.53.0/docs/commands.md#PullRequestSettings) · `carried` ← [How a version is carried](../std/releases/0.53.0/docs/commands.md#PropagationSettings) · `site` ← [How a site is made](../std/releases/0.53.0/docs/commands.md#SiteSettings) · `files` ← [The repository's site](#SiteFiles) · `parts` ← [What Trame's site holds](#TrameSiteParts) · `repository` ← [Trame's repository](#TheRepository) · `main` ← [How the repository merges into main](#MainBranch) · `projects` ← [The repository's projects](#RepositoryProjects) · `layout` ← [Project layout](conventions.md#Layout) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `day` ← [Day of the scenarios](platform.md#TestDay) · `texts` ← [Texts](../std/releases/0.53.0/docs/algebra.md#Texts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
 - Body: inline, in the declaration
 - Verifies: [How Trame's pull requests are opened](#OurPullRequests), [How a version is carried across Trame's repository](#OurPropagation), [How Trame's site is made](#OurSite)
 - In: [Test](architecture.md#Test)
@@ -1741,7 +1824,7 @@ A pull request goes into main, merged as the repository merges, by GitHub once i
 
 ### Trame's history is read on GitHub
 
-`OurHistoryLinked` · `src/sdlc.ts:1162` · status: **held**
+`OurHistoryLinked` · `src/sdlc.ts:1209` · status: **held**
 
 Trame's page links to one place: the commits of its repository's main branch that changed its documents.
 
@@ -1767,7 +1850,7 @@ Trame's page links to one place: the commits of its repository's main branch tha
 
 ### The repository is set as the graph decides
 
-`SettingTheRepository` · `src/sdlc.ts:614` · status: **held**
+`SettingTheRepository` · `src/sdlc.ts:615` · status: **held**
 
 In memory, a repository left by hand is read: it does not hold the settings, and each part that differs is said; setting it applies the settings once, and it holds them, read back; read again, it says so.
 
@@ -1798,7 +1881,7 @@ In memory, a repository left by hand is read: it does not hold the settings, and
 
 ### Trame's maintainers
 
-`Maintainers` · `src/sdlc.ts:82` · published
+`Maintainers` · `src/sdlc.ts:83` · published
 
 Who changes Trame's engine and language, and ships its generations. The runner of GitHub records what it checks for the one who started the workflow, until the day said (D2): as itself, never in their name.
 
@@ -1818,7 +1901,7 @@ Who changes Trame's engine and language, and ships its generations. The runner o
 
 ### The candidate engine
 
-`EngineCandidate` · `src/sdlc.ts:92` · status: **held**
+`EngineCandidate` · `src/sdlc.ts:93` · status: **held**
 
 The program of Trame's command line, assembled from the graph for a machine: what the next generation freezes.
 
@@ -1988,7 +2071,7 @@ Shipped by [The next generation](#NextGeneration) 19 December 2026, fingerprint 
 
 ### The graph page
 
-`GraphPage` · `src/sdlc.ts:297` · status: **held**
+`GraphPage` · `src/sdlc.ts:298` · status: **held**
 
 The page trame export writes of Trame's graph, which a browser opens as it is: it carries the program of the page, assembled for the browser. A generation ships it with its engine.
 
@@ -2218,7 +2301,7 @@ Shipped by [The next generation](#NextGeneration) 19 December 2026, fingerprint 
 
 ### The npm workflow
 
-`NpmWorkflow` · `src/sdlc.ts:934` · status: **held**
+`NpmWorkflow` · `src/sdlc.ts:981` · status: **held**
 
 The workflow that publishes the newest generation on npm, written from the pipeline of the shipment it runs.
 
@@ -2247,7 +2330,7 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 19 December 2026, 
 
 ### The pull requests' workflow
 
-`PullRequestWorkflow` · `src/sdlc.ts:524` · status: **held**
+`PullRequestWorkflow` · `src/sdlc.ts:525` · status: **held**
 
 The workflow that checks a pull request on GitHub, written from the pipeline of the shipment into main: it prepares the machine as the plan says, keeps GitHub from merging what people decided, then runs trame ship.
 
@@ -2310,7 +2393,7 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 19 December 2026, 
 
 ### The repository's site
 
-`SiteFiles` · `src/sdlc.ts:763` · status: **unknown**
+`SiteFiles` · `src/sdlc.ts:764` · status: **unknown**
 
 The directory std's make-site makes the site in, from the repository's root: what its workflow publishes on GitHub Pages.
 
@@ -2326,7 +2409,7 @@ The directory std's make-site makes the site in, from the repository's root: wha
 
 ### The site's workflow
 
-`SiteWorkflow` · `src/sdlc.ts:850` · status: **held**
+`SiteWorkflow` · `src/sdlc.ts:879` · status: **held**
 
 The workflow that makes the site on GitHub and publishes it on Pages, written from the pipeline of its shipment.
 
@@ -2371,7 +2454,7 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 19 December 2026, 
 
 ### The engine
 
-`TheEngine` · `src/sdlc.ts:448` · status: **unknown**
+`TheEngine` · `src/sdlc.ts:449` · status: **unknown**
 
 Trame as its people write it: what a pull request brings into the main branch, all its code.
 
@@ -2391,7 +2474,7 @@ Shipped by [Into the main branch](#IntoMain) 19 November 2026, fingerprint `7005
 
 ### The candidate plays the laws
 
-`CandidateKeepsTheLaws` · `src/sdlc.ts:98` · status: **held**
+`CandidateKeepsTheLaws` · `src/sdlc.ts:99` · status: **held**
 
 The candidate engine plays the laws of every kind and view on drawn values: one broken law, and it is not shipped.
 
@@ -2407,7 +2490,7 @@ Passed 19 December 2026 by claude.
 
 ### The candidate runs on the machine
 
-`CandidateRunsOnTheMachine` · `src/sdlc.ts:167` · status: **held**
+`CandidateRunsOnTheMachine` · `src/sdlc.ts:168` · status: **held**
 
 The candidate engine asks the machine it was assembled for whether it runs Trame (trame doctor): it reads and writes files, copies and compares trees, runs programs, serves HTTP, keeps the time, asks the registry, and what Trame's add-ons ask (since g120: the browser Playwright drives, installed). What its run proves is what no scenario in memory can run: the realizations of the machine.
 
@@ -2423,7 +2506,7 @@ Passed 19 December 2026 by claude.
 
 ### What the scenarios run is measured
 
-`CoverageMeasured` · `src/sdlc.ts:275` · status: **held**
+`CoverageMeasured` · `src/sdlc.ts:276` · status: **held**
 
 The library's coverage, run by the engine that ships, on the project it prepared: the engine measures Trame in a process of its own and records what the scenarios ran as evidence (since g158). A generation ships with a measure that speaks of its code: its branches the scenarios run one way only are said, and none awaits a measure.
 
@@ -2439,7 +2522,7 @@ Passed 19 December 2026 by claude.
 
 ### The graph page opens
 
-`GraphPageOpens` · `src/sdlc.ts:381` · status: **held**
+`GraphPageOpens` · `src/sdlc.ts:382` · status: **held**
 
 The graph page exported, opened in a browser without a screen by a program of the SDLC: the program of the page runs there, with what realizes it in a browser.
 
@@ -2455,7 +2538,7 @@ Passed 19 December 2026 by claude.
 
 ### The keys our people declare are those GitHub publishes
 
-`KeysAsPublished` · `src/sdlc.ts:264` · status: **unknown**
+`KeysAsPublished` · `src/sdlc.ts:265` · status: **unknown**
 
 libs/signatures' command keys, run by the engine that ships, on the project it prepared: each public key an actor of the graph declares (libs/team's people) is looked for among the SSH signing keys GitHub publishes for its login (C4, signatures 0.2.0). A key copied wrong, or one its person no longer signs with, keeps the merge; while nobody declares one, nothing is read.
 
@@ -2469,7 +2552,7 @@ libs/signatures' command keys, run by the engine that ships, on the project it p
 
 ### The machine has what Trame needs
 
-`MachineAsked` · `src/sdlc.ts:242` · status: **unknown**
+`MachineAsked` · `src/sdlc.ts:243` · status: **unknown**
 
 trame doctor, run by the engine that ships (since g122), asks what Trame chooses to ask besides the engine's own questions: the browser Playwright drives, the system, Node, Git. It proves the add-ons, which no program of Trame's own wires: the engine takes them from the graph when it asks.
 
@@ -2487,7 +2570,7 @@ Passed 10 December 2026 by claude.
 
 ### trame plan runs in the engine
 
-`PlanRunsInTheEngine` · `src/sdlc.ts:252` · status: **unknown**
+`PlanRunsInTheEngine` · `src/sdlc.ts:253` · status: **unknown**
 
 The library's plan, run by the engine that ships, on the project it prepared: what proves the adapter that reads the engine's API on a machine (std's ProjectInTheEngine), which no scenario can run (E3, g124).
 
@@ -2503,7 +2586,7 @@ Passed 10 December 2026 by claude.
 
 ### The repository is read from GitHub
 
-`RepositoryRead` · `src/sdlc.ts:598` · status: **unknown**
+`RepositoryRead` · `src/sdlc.ts:599` · status: **unknown**
 
 A program of the SDLC reads Trame's repository through GitHub's command line, with the token of whoever ships: what its run proves is the realization of the machine, which no scenario in memory runs. It passes whether or not the repository holds the settings, which it says.
 
@@ -2521,7 +2604,7 @@ Passed 20 November 2026 by claude.
 
 ### Into the main branch
 
-`IntoMain` · `src/sdlc.ts:473` · status: **unknown**
+`IntoMain` · `src/sdlc.ts:474` · status: **unknown**
 
 A pull request into main: it merges once it holds, as the repository's settings say (D1). The programs of the SDLC it reaches are those of this machine.
 
@@ -2607,7 +2690,7 @@ Shipped 19 November 2026 by claude; its dossier: `evidence/shipments/IntoMain-20
 
 ### The next generation
 
-`NextGeneration` · `src/sdlc.ts:434` · status: **held**
+`NextGeneration` · `src/sdlc.ts:435` · status: **held**
 
 The engine as the graph describes it now, frozen into the next generation and pinned by Trame and the example, the way a generation is made: what it must prove is derived from what the candidate reaches (the laws it plays, the scenarios of its code, the requirements of the goals it serves, the rules, the packages), nothing listed by hand; and what the scenarios run, measured (since g158), which no derivation sees. The advance deploys it, and refuses a candidate the requirement "Accept a candidate" does not accept.
 
@@ -2763,7 +2846,7 @@ Shipped 19 December 2026 by claude; its dossier: `evidence/shipments/NextGenerat
 
 ### On npm
 
-`OnNpm` · `src/sdlc.ts:913` · status: **unknown**
+`OnNpm` · `src/sdlc.ts:960` · status: **unknown**
 
 The newest generation, published on npm as
 
@@ -2785,7 +2868,7 @@ Not shipped yet.
 
 ### The repository as decided
 
-`RepositorySet` · `src/sdlc.ts:649` · status: **unknown**
+`RepositorySet` · `src/sdlc.ts:650` · status: **unknown**
 
 Trame's repository on GitHub set as the graph decides (MainBranch): the repository read from GitHub first, then set by a program of the SDLC and read back. An administrator of the repository ships it, with their own token: ./trame.sh ship RepositorySet --by <name>.
 
@@ -2814,7 +2897,7 @@ Not shipped yet.
 
 ### The files that run it elsewhere
 
-`RunnersWritten` · `src/sdlc.ts:983` · status: **held**
+`RunnersWritten` · `src/sdlc.ts:1030` · status: **held**
 
 The workflows that check each pull request, make the site and publish the newest generation on npm, written by trame ship from the graph and kept in the repository where GitHub finds them.
 
@@ -2835,7 +2918,7 @@ Shipped 19 December 2026 by claude; its dossier: `evidence/shipments/RunnersWrit
 
 ### The site on GitHub Pages
 
-`SiteOnPages` · `src/sdlc.ts:826` · status: **unknown**
+`SiteOnPages` · `src/sdlc.ts:855` · status: **unknown**
 
 The repository's site, made by make-site for whoever ships (trame ship gives it who, since g150), published on GitHub Pages by its workflow.
 
@@ -2863,7 +2946,7 @@ Not shipped yet.
 
 ### The decisions of the architecture hold
 
-`ArchitectureApplied` · `src/sdlc.ts:122`
+`ArchitectureApplied` · `src/sdlc.ts:123`
 
 Every ADR a reached node applies holds: an ADR applied only by what proves nothing is a hole to close, not one to leave out of the policy.
 
@@ -2876,7 +2959,7 @@ Every ADR a reached node applies holds: an ADR applied only by what proves nothi
 
 ### The rules of the architecture hold
 
-`ArchitectureRuled` · `src/sdlc.ts:134`
+`ArchitectureRuled` · `src/sdlc.ts:135`
 
 Every rule of Trame's graph holds: none broken.
 
@@ -2889,7 +2972,7 @@ Every rule of Trame's graph holds: none broken.
 
 ### The candidate is checked by programs
 
-`CandidateChecked` · `src/sdlc.ts:128`
+`CandidateChecked` · `src/sdlc.ts:129`
 
 Every check of the candidate a program runs: a generation is advanced by a machine, not by hand.
 
@@ -2910,7 +2993,7 @@ Every check of the candidate a program runs: a generation is advanced by a machi
 
 ### Its callers identified
 
-`EngineCallersIdentified` · `src/sdlc.ts:147`
+`EngineCallersIdentified` · `src/sdlc.ts:148`
 
 Each command is for an audience that carries no identity (whoever is at the terminal, the operators of the project), or one that something identifies: an audience carrying an identity that nothing identifies keeps the generation (C6).
 
@@ -2925,7 +3008,7 @@ A gap it finds is an error of the graph.
 
 ### The packages are safe
 
-`EnginePackagesSafe` · `src/sdlc.ts:140`
+`EnginePackagesSafe` · `src/sdlc.ts:141`
 
 Every package the engine uses is installed at its version, without a known vulnerability.
 
@@ -2938,7 +3021,7 @@ Every package the engine uses is installed at its version, without a known vulne
 
 ### The engine is verified
 
-`EngineVerified` · `src/sdlc.ts:106`
+`EngineVerified` · `src/sdlc.ts:107`
 
 Every scenario that verifies code a generation reaches is played; an entry point or a function it reaches that no scenario verifies is an error of the graph: engine code nothing proves. A component is verified through its entry points.
 
@@ -2961,7 +3044,7 @@ A gap it finds is an error of the graph.
 
 ### The language serves what it says
 
-`LanguageServed` · `src/sdlc.ts:115`
+`LanguageServed` · `src/sdlc.ts:116`
 
 Every requirement of the goals the reached code serves holds, at any depth.
 
@@ -2974,7 +3057,7 @@ Every requirement of the goals the reached code serves holds, at any depth.
 
 ### What it states, published
 
-`StatementsPublished` · `src/sdlc.ts:456`
+`StatementsPublished` · `src/sdlc.ts:457`
 
 What the engine states and records is published in trame.lock before it merges into main: its goals and ADRs, the statements of its requirements and decisions, what it cites; its words, the data of its scenarios, the values of its decisions and the bodies of its rules change with each version, held by what verifies them (judgment 0.6.1).
 
@@ -2999,7 +3082,7 @@ A gap it finds is an error of the graph.
 
 ### How a generation is made
 
-`GenerationMode` · `src/sdlc.ts:155`
+`GenerationMode` · `src/sdlc.ts:156`
 
 The way Trame advances its engine: the code it reaches verified (a gap is an error), the goals it serves held, the decisions it applies held, the candidate checked by programs, the rules held, the packages safe, its callers identified; and the foundations, as always.
 
@@ -3013,7 +3096,7 @@ And, as every policy, the foundations: no literal in a body, and a sound graph (
 
 ### How a change merges
 
-`MergeMode` · `src/sdlc.ts:466`
+`MergeMode` · `src/sdlc.ts:467`
 
 The way Trame takes a change into its main branch: the code it brings verified (a gap is an error), the rules held, what it states published; and the foundations, as always. What the candidate of a generation proves besides is the advance's business.
 
@@ -3027,7 +3110,7 @@ And, as every policy, the foundations: no literal in a body, and a sound graph (
 
 ### How the repository is set
 
-`SettingsMode` · `src/sdlc.ts:641`
+`SettingsMode` · `src/sdlc.ts:642`
 
 The way Trame sets its repository: the program that sets it verified (a gap is an error), the rules held, its callers identified; and the foundations, as always.
 
@@ -3041,7 +3124,7 @@ And, as every policy, the foundations: no literal in a body, and a sound graph (
 
 ### The way of the site
 
-`SiteMode` · `src/sdlc.ts:819`
+`SiteMode` · `src/sdlc.ts:848`
 
 What the site proves besides the foundations: the rules hold. Each app proves itself, by its own project's shipment, which make-site runs.
 

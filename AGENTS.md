@@ -193,10 +193,11 @@ from before seals too) and adds the other records, sealed as they were, and the 
 broken seal. A person then opens the pull request that brings them into main
 (a pull request a workflow's token opened would start no check). The repository's site on GitHub Pages is Trame's
 graph too (D2, g150, std 0.40.0, ci 0.12.0): `SiteParts` says what it holds (Trame's graph at the root, each other
-graph GitHub's runners build under `graphs/<name>/`, Poselia under `poselia/`); std's `make-site` (chosen by `SiteOfStd`,
+graph of Trame's GitHub's runners build under `graphs/<name>/`; since 19 December a project that only uses Trame is
+`apart`, Poselia: its graph, its page and its workflows are its own, ADR `ApartFromTrame`); std's `make-site` (chosen by `SiteOfStd`,
 settings `OurSite`) exports each graph, then delivers each app again and has its own project ship it to the site
-(Poselia's `OnTheSite`, which follows `PublicVersion` by `Preceded`: the page served is the file the public version
-shipped, or the site is refused); `SiteOnPages` ships the site, its workflow (`SiteWorkflow`, settings `pages: true`)
+(an app's shipment to the site, as Poselia's `OnTheSite` was, follows `PublicVersion` by `Preceded`: the page served is
+the file the public version shipped, or the site is refused; Trame's site has no app since 19 December); `SiteOnPages` ships the site, its workflow (`SiteWorkflow`, settings `pages: true`)
 deploys it with actions/deploy-pages at each push on main. A program `trame ship` runs (one that produces, checks or
 deploys) is given `--by` and `--for` when its line declares them (g150), so make-site ships each app for the same
 person. A new family is a requirement of

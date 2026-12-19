@@ -46,8 +46,6 @@ jobs:
         working-directory: libs/access
       - run: npm ci
         working-directory: libs/signatures
-      - run: npm ci
-        working-directory: apps/poselia
       - run: "./trame.sh ship SiteOnPages --by github-actions --for \"${{ github.actor }}\""
         working-directory: "."
       - uses: actions/upload-pages-artifact@v3

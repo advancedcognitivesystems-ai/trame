@@ -869,6 +869,12 @@
       "statement": "cac8cdf3",
       "rejected": "6a09e667"
     },
+    "sdlc.ApartFromTrame": {
+      "statement": "7cd1396d",
+      "context": "a6d691aa",
+      "consequences": "71a2b3dc",
+      "rejected": "3871575a"
+    },
     "sdlc.GraphPageOpening": {
       "statement": "1f6d6164",
       "rejected": "6a09e667"
@@ -1034,9 +1040,25 @@
       "patch": "d3a6673e",
       "amends": "901b5c5e"
     },
+    "sdlc.SiteOnGitHubAmendment3": {
+      "statement": "d3716785",
+      "owner": "6ee01ae8",
+      "why": "590594e8",
+      "from": "df1ed22a",
+      "until": "6a09e667",
+      "patch": "c8071842",
+      "amends": "901b5c5e"
+    },
     "sdlc.SiteParts": {
       "statement": "3f001f0b",
       "rejected": "39d4b46e"
+    },
+    "sdlc.SitePartsRepealed": {
+      "statement": "3221bf00",
+      "owner": "6ee01ae8",
+      "why": "8121bd67",
+      "from": "6a09e667",
+      "repeals": "8536f31e"
     },
     "sdlc.TheEngineOnNpm": {
       "statement": "95653947",
@@ -1047,6 +1069,10 @@
     "sdlc.TheRepository": {
       "statement": "c8fe6d7e",
       "rejected": "6a09e667"
+    },
+    "sdlc.TrameSiteParts": {
+      "statement": "f0830015",
+      "rejected": "d77ccbc0"
     },
     "shipping.MeasureRecords": {
       "statement": "4bab69af",

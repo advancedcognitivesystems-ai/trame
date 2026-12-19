@@ -2,7 +2,7 @@
 
 *All the dates of the graph, around 19 December 2026: entries into force, ends, and planned checks and reviews.*
 
-> **12 past dates · 0 upcoming dates**
+> **12 past dates · 1 upcoming date · next: 19 December 2026, "The site's workflow installs nothing of Poselia's"**
 
 | Date | When | What happens | Node | Owner |
 |---|---|---|---|---|
@@ -19,3 +19,4 @@
 | 18 December 2026 | 1 day ago | In force from | [Trame reads Poselia: its scenarios compile it](sdlc.md#RepositoryProjectsAmendment4) | claude |
 | 18 December 2026 | 1 day ago | In force from | [Trame reads the application of its scenarios, its own](sdlc.md#RepositoryProjectsAmendment5) | claude |
 | 19 December 2026 | today | date of the graph |  |  |
+| 19 December 2026 | today | In force from | [The site's workflow installs nothing of Poselia's](sdlc.md#SiteOnGitHubAmendment3) | trame |

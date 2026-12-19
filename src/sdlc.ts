@@ -64,6 +64,7 @@ import { RepositoryApi, RepositoryKept, RepositoryCompared, GitHubCliRepository,
 import type { RepositorySettings, RepositoryState } from "#std/repository"
 import { amend } from "../kinds/amendment"
 import { removal } from "../kinds/removal"
+import { repeal } from "../kinds/repeal"
 
 // How a new version of Trame becomes the one projects run, in Trame's graph. The engine described by the graph is
 // assembled into a program (the candidate); it plays the laws of the kinds and the views; the rules of the
@@ -780,18 +781,46 @@ export const SiteParts = decision<{ root: string; graphs: string; apps: readonly
 })
 
 /**
+ * What Trame's site holds
+ * On GitHub Pages, one site made again at each push on main: the page of Trame's graph at its root (the project named
+ * root), and the page of each other graph of Trame's under graphs/<its name>/, those GitHub's runners build (geometry
+ * runs from the registry of a machine). A project of the repository that only uses Trame is apart (Poselia): its graph,
+ * its page and its workflows are its own, and the site never waits for it (decided on 19 December). An app of Trame's
+ * own would be given to the site by its project's shipment, as its public version shipped it: there is none.
+ */
+export const TrameSiteParts = decision<{ root: string; graphs: string; apart: readonly string[]; apps: readonly { project: string; shipment: string; file: string; at: string }[] }>({
+  owner: "trame",
+  value: { root: "trame", graphs: "graphs", apart: ["poselia"], apps: [] },
+  rejected: {
+    "A home page that lists every part": "Trame's graph already leads to each project",
+    "Every graph under graphs/, Trame's too": "the repository is Trame's: its address opens Trame's graph",
+    "Poselia's public page under poselia/": "Poselia's public version waited for its own approval, and the whole site with it, from 10 to 19 December",
+    "Poselia's last public page, copied as it was": "the site would still read Poselia's files, and show a page Poselia's own workflows no longer answer for",
+  },
+})
+
+/**
+ * Poselia apart from the site
+ * What the repository's site holds is now Trame's alone.
+ */
+export const SitePartsRepealed = repeal(SiteParts, {
+  owner: "trame",
+  why: "Decided on 19 December: Poselia uses Trame and is not part of it; Trame's site shows Trame's graphs alone (TrameSiteParts)",
+})
+
+/**
  * How Trame's site is made
  * By trame.sh at the repository's root, with the words of Trame's command line: the graph of each project GitHub's
  * runners build, Trame's at the root of the site, then each app as its project's shipment gives it.
  */
 export const OurSite = fn({
   owner: "trame", implements: [SiteSettings], serves: [ExecutableSpecification],
-  deps: { site: SiteFiles, parts: SiteParts, projects: RepositoryProjects, layout: Layout, line: TrameCommands, posix: Posix, texts: Texts },
+  deps: { site: SiteFiles, parts: TrameSiteParts, projects: RepositoryProjects, layout: Layout, line: TrameCommands, posix: Posix, texts: Texts },
   body: ({ site, parts, projects, layout, line, posix, texts }) => ({
     engine: { launcher: layout.launcher, export: line.export, deliver: line.deliver, ship: line.ship, by: line.by, for: line.for },
     dir: site.path,
     graphs: projects
-      .filter((p) => p.runners !== undefined)
+      .filter((p) => p.runners !== undefined && !parts.apart.includes(p.name))
       .map((p) => ({ dir: p.dir, at: p.name === parts.root ? texts.empty : texts.concat([parts.graphs, posix.slash, p.name]) })),
     apps: parts.apps.map((a) => ({ dir: projects.find((p) => p.name === a.project)?.dir ?? a.project, shipment: a.shipment, file: a.file, at: a.at })),
   }),
@@ -855,6 +884,24 @@ export const SiteWorkflow = artifact({
   runs: SiteOnPages,
   settings: SiteOnGitHub,
   publishes: [SiteFiles],
+})
+
+/**
+ * A project that uses Trame keeps its own workflows
+ * Trame's site, its checks and its workflows read Trame's projects; a project of the repository that only uses Trame
+ * (Poselia) is apart: what it ships, and when, is its own, and nothing of Trame's waits for it (decided on 19 December).
+ */
+export const ApartFromTrame = adr({
+  owner: "trame",
+  context: "The site gathered Trame's graphs and Poselia's public page: Poselia's public version waited for an approval in its own environment, and the whole site with it, refused from 10 to 19 December. Trame's scenarios had run on Poselia until 18 December for the same reason.",
+  consequences: "Trame's site shows Trame's graphs alone and installs nothing of Poselia's. Poselia's page is served where Poselia decides, once it has a place of its own; its shipment that gave its page to Trame's site gives nothing any more.",
+  rejected: {
+    "Poselia's page under poselia/, as its public version shipped it": "the site waited for Poselia's approvals",
+    "Poselia's last public page, copied as it was": "the site would still read Poselia's files, and show a page Poselia's own workflows no longer answer for",
+    "Poselia in a repository of its own now": "the move is longer than the need; its workflows are already its own",
+  },
+  serves: [ExecutableSpecification],
+  appliedBy: [OurSite, TrameSiteParts],
 })
 
 /**
@@ -1183,7 +1230,7 @@ export const OurCommandsSettled = scenario({
   verifies: [OurPullRequests, OurPropagation, OurSite],
   env: Test,
   deps: {
-    pulls: PullRequestSettings, carried: PropagationSettings, site: SiteSettings, files: SiteFiles, parts: SiteParts, repository: TheRepository, main: MainBranch,
+    pulls: PullRequestSettings, carried: PropagationSettings, site: SiteSettings, files: SiteFiles, parts: TrameSiteParts, repository: TheRepository, main: MainBranch,
     projects: RepositoryProjects, layout: Layout, line: TrameCommands, day: TestDay, texts: Texts, messages: ScenarioMessages,
   },
   body: ({ pulls, carried, site, files, parts, repository, main, projects, layout, line, day, texts, messages }) => async (check) => {
@@ -1194,7 +1241,7 @@ export const OurCommandsSettled = scenario({
     check(messages.ourPropagationSettled(), carried.engine.launcher === layout.launcher && carried.engine.upgrade === line.upgrade &&
       carried.configuration === layout.configuration && carried.projects.length === projects.length &&
       dated.length === [scenarios].length && dated.every((p) => p.day === day && p.name === scenarios?.name))
-    const built = projects.filter((p) => p.runners !== undefined)
+    const built = projects.filter((p) => p.runners !== undefined && !parts.apart.includes(p.name))
     const atTheRoot = site.graphs.filter((g) => g.at === texts.empty)
     check(messages.ourSiteSettled(), site.dir === files.path && site.engine.launcher === layout.launcher && site.engine.by === line.by &&
       site.graphs.length === built.length && atTheRoot.length === [layout].length && site.apps.length === parts.apps.length &&
@@ -1310,6 +1357,13 @@ export const MainBranchAmendment3 = amend(MainBranch, { value: { checks: ["trame
  * C4: libs/signatures is a project of the repository, whose graph the site exports
  */
 export const SiteOnGitHubAmendment2 = amend(SiteOnGitHub, { value: { alsoInstalls: ["std", "ci", "libs/team", "libs/data", "libs/machine", "libs/judgment", "libs/commands", "libs/documents", "libs/access", "libs/signatures", "examples/reservations", "apps/poselia"] } }, { owner: "claude", why: "C4: libs/signatures is a project of the repository, whose graph the site exports", from: "2026-12-10", replaces: [SiteOnGitHubAmendment] })
+
+/**
+ * The site's workflow installs nothing of Poselia's
+ * Decided on 19 December (ADR ApartFromTrame): the site exports neither Poselia's graph nor its page. The description
+ * of when the site is made, published, still says it delivers Poselia's page again: it no longer does.
+ */
+export const SiteOnGitHubAmendment3 = amend(SiteOnGitHub, { value: { alsoInstalls: ["std", "ci", "libs/team", "libs/data", "libs/machine", "libs/judgment", "libs/commands", "libs/documents", "libs/access", "libs/signatures", "examples/reservations"] } }, { owner: "trame", why: "Poselia apart from Trame's site: the site exports neither its graph nor its page, and installs nothing of Poselia's", from: "2026-12-19", replaces: [SiteOnGitHubAmendment2] })
 
 /**
  * C4: libs/signatures is a project of the repository, carried after the libraries it imports

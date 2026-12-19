@@ -528,8 +528,10 @@ handed to the engine, which adds the records the project does not hold, sealed a
 them into main. Poselia's preview of 6 December came back so: eight records by github-actions for ghalaax.
 The repository's site on GitHub Pages is described by Trame's graph (std 0.40.0, ci 0.12.0): std's command `make-site`
 exports each project's graph into it and has each app given to it by its own project's shipment, which follows the
-shipment that made it public (Poselia's `OnTheSite` after `PublicVersion`), and its workflow deploys it at each push on
-main; `trame ship` gives such a program the person who ships when its line declares `--by` and `--for` (g150).
+shipment that made it public, and its workflow deploys it at each push on main. Poselia's page was such an app until
+19 December: its public version waited for its own approval and the whole site with it, refused for nine days. A
+project that only uses Trame is apart since (ADR `ApartFromTrame`): Trame's site shows Trame's graphs alone, and
+Poselia's graph, page and workflows are its own; `trame ship` gives such a program the person who ships when its line declares `--by` and `--for` (g150).
 
 The pipeline is computed once, by the engine (g63, `ShipmentPipeline`, given to the views as `Compilation.pipeline`):
 `trame ship` runs it, and the view **pipelines** (`docs/pipelines.md`, and the page) shows it for each shipment: a
