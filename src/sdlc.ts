@@ -1362,6 +1362,13 @@ export const MainBranchAmendment3 = amend(MainBranch, { value: { checks: ["trame
 export const MainBranchAmendment4 = amend(MainBranch, { value: { checks: ["trame", "std", "ci", "data", "team", "machine", "commands", "documents", "judgment", "access", "signatures", "reservations"] } }, { owner: "trame", why: "Poselia uses Trame and is not part of it: its check, failing, would keep any pull request of Trame's from merging", from: "2026-12-19", replaces: [MainBranchAmendment3] })
 
 /**
+ * libs/npm's check required
+ * Decided on 19 December: libs/npm is a project of Trame's since 16 December (RepositoryProjects), and its check runs on
+ * every pull request; a pull request into main passes it as it passes the checks of Trame's other projects.
+ */
+export const MainBranchAmendment5 = amend(MainBranch, { value: { checks: ["trame", "std", "ci", "data", "team", "machine", "commands", "documents", "judgment", "npm", "access", "signatures", "reservations"] } }, { owner: "trame", why: "libs/npm joined Trame's projects on 16 December without its check joining those MainBranch requires", from: "2026-12-19", replaces: [MainBranchAmendment4] })
+
+/**
  * C4: libs/signatures is a project of the repository, whose graph the site exports
  */
 export const SiteOnGitHubAmendment2 = amend(SiteOnGitHub, { value: { alsoInstalls: ["std", "ci", "libs/team", "libs/data", "libs/machine", "libs/judgment", "libs/commands", "libs/documents", "libs/access", "libs/signatures", "examples/reservations", "apps/poselia"] } }, { owner: "claude", why: "C4: libs/signatures is a project of the repository, whose graph the site exports", from: "2026-12-10", replaces: [SiteOnGitHubAmendment] })
