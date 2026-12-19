@@ -181,7 +181,7 @@
       "id": "architecture.AmendmentPlace",
       "kind": "port",
       "title": "Where an amendment goes",
-      "source": "src/architecture.ts:289",
+      "source": "src/architecture.ts:294",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -197,7 +197,7 @@
       "id": "architecture.Browser",
       "kind": "environment",
       "title": "Browser",
-      "source": "src/architecture.ts:536",
+      "source": "src/architecture.ts:541",
       "fields": {
         "owner": "trame"
       },
@@ -207,7 +207,7 @@
       "id": "architecture.Bundler",
       "kind": "port",
       "title": "Bundler",
-      "source": "src/architecture.ts:456",
+      "source": "src/architecture.ts:461",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -220,7 +220,7 @@
       "id": "architecture.Clock",
       "kind": "port",
       "title": "Clock",
-      "source": "src/architecture.ts:450",
+      "source": "src/architecture.ts:455",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -234,7 +234,7 @@
       "id": "architecture.CodeCoverage",
       "kind": "port",
       "title": "What the code ran",
-      "source": "src/architecture.ts:408",
+      "source": "src/architecture.ts:413",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -254,7 +254,7 @@
       "id": "architecture.CommandLine",
       "kind": "port",
       "title": "Command line",
-      "source": "src/architecture.ts:505",
+      "source": "src/architecture.ts:510",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -267,7 +267,7 @@
       "id": "architecture.FileReading",
       "kind": "port",
       "title": "File reading",
-      "source": "src/architecture.ts:294",
+      "source": "src/architecture.ts:299",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -280,7 +280,7 @@
       "id": "architecture.FileTrees",
       "kind": "port",
       "title": "File trees",
-      "source": "src/architecture.ts:493",
+      "source": "src/architecture.ts:498",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -312,7 +312,7 @@
       "id": "architecture.FileWriting",
       "kind": "port",
       "title": "File writing",
-      "source": "src/architecture.ts:299",
+      "source": "src/architecture.ts:304",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -325,7 +325,7 @@
       "id": "architecture.Hashing",
       "kind": "port",
       "title": "Hashing",
-      "source": "src/architecture.ts:340",
+      "source": "src/architecture.ts:345",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -336,7 +336,7 @@
       "id": "architecture.KeptResults",
       "kind": "port",
       "title": "Results kept",
-      "source": "src/architecture.ts:391",
+      "source": "src/architecture.ts:396",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -347,7 +347,7 @@
       "id": "architecture.KeptRuns",
       "kind": "port",
       "title": "Runs kept",
-      "source": "src/architecture.ts:400",
+      "source": "src/architecture.ts:405",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -361,7 +361,7 @@
       "id": "architecture.KnownEffects",
       "kind": "rule",
       "title": "Effects come from the vocabulary",
-      "source": "src/architecture.ts:614",
+      "source": "src/architecture.ts:619",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -386,7 +386,7 @@
       "id": "architecture.Local",
       "kind": "environment",
       "title": "Local",
-      "source": "src/architecture.ts:513",
+      "source": "src/architecture.ts:518",
       "fields": {
         "owner": "trame"
       },
@@ -396,7 +396,7 @@
       "id": "architecture.ModuleLoader",
       "kind": "port",
       "title": "Module loader",
-      "source": "src/architecture.ts:311",
+      "source": "src/architecture.ts:316",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -405,6 +405,9 @@
             "execution"
           ],
           "lead": [
+            "read"
+          ],
+          "apart": [
             "read"
           ],
           "resolve": []
@@ -416,7 +419,7 @@
       "id": "architecture.OnlyCommandsWrite",
       "kind": "rule",
       "title": "Only commands write",
-      "source": "src/architecture.ts:565",
+      "source": "src/architecture.ts:570",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -439,7 +442,7 @@
       "id": "architecture.PackageInstalls",
       "kind": "port",
       "title": "Packages installed",
-      "source": "src/architecture.ts:469",
+      "source": "src/architecture.ts:474",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -454,7 +457,7 @@
       "id": "architecture.PackageReports",
       "kind": "port",
       "title": "Reports on packages",
-      "source": "src/architecture.ts:462",
+      "source": "src/architecture.ts:467",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -468,7 +471,7 @@
       "id": "architecture.Paths",
       "kind": "port",
       "title": "Paths",
-      "source": "src/architecture.ts:305",
+      "source": "src/architecture.ts:310",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -479,7 +482,7 @@
       "id": "architecture.Prelude",
       "kind": "port",
       "title": "Prelude",
-      "source": "src/architecture.ts:281",
+      "source": "src/architecture.ts:286",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -492,7 +495,7 @@
       "id": "architecture.Process",
       "kind": "port",
       "title": "Process",
-      "source": "src/architecture.ts:429",
+      "source": "src/architecture.ts:434",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -536,7 +539,7 @@
       "id": "architecture.ProcessLog",
       "kind": "port",
       "title": "Process log",
-      "source": "src/architecture.ts:606",
+      "source": "src/architecture.ts:611",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -547,7 +550,7 @@
       "id": "architecture.Programs",
       "kind": "port",
       "title": "Programs",
-      "source": "src/architecture.ts:487",
+      "source": "src/architecture.ts:492",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -562,7 +565,7 @@
       "id": "architecture.ProjectsRead",
       "kind": "port",
       "title": "What a project reads besides its libraries",
-      "source": "src/architecture.ts:481",
+      "source": "src/architecture.ts:486",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -573,7 +576,7 @@
       "id": "architecture.ReadingStore",
       "kind": "port",
       "title": "Where readings are kept",
-      "source": "src/architecture.ts:423",
+      "source": "src/architecture.ts:428",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -587,7 +590,7 @@
       "id": "architecture.RenderingWithoutGraph",
       "kind": "rule",
       "title": "Rendering does not read the graph",
-      "source": "src/architecture.ts:554",
+      "source": "src/architecture.ts:559",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -617,7 +620,7 @@
       "id": "architecture.RunStore",
       "kind": "port",
       "title": "Where runs are kept",
-      "source": "src/architecture.ts:415",
+      "source": "src/architecture.ts:420",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -631,7 +634,7 @@
       "id": "architecture.Session",
       "kind": "environment",
       "title": "A session of Claude Code",
-      "source": "src/architecture.ts:520",
+      "source": "src/architecture.ts:525",
       "fields": {
         "owner": "trame"
       },
@@ -641,7 +644,7 @@
       "id": "architecture.SyntaxTrees",
       "kind": "port",
       "title": "Syntax trees",
-      "source": "src/architecture.ts:321",
+      "source": "src/architecture.ts:326",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -655,7 +658,7 @@
       "id": "architecture.Terminal",
       "kind": "port",
       "title": "Terminal",
-      "source": "src/architecture.ts:442",
+      "source": "src/architecture.ts:447",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -682,7 +685,7 @@
       "id": "architecture.TerminalLog",
       "kind": "port",
       "title": "Terminal log",
-      "source": "src/architecture.ts:600",
+      "source": "src/architecture.ts:605",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -693,7 +696,7 @@
       "id": "architecture.Test",
       "kind": "environment",
       "title": "Test",
-      "source": "src/architecture.ts:529",
+      "source": "src/architecture.ts:534",
       "fields": {
         "owner": "trame",
         "evaluates": true
@@ -704,7 +707,7 @@
       "id": "architecture.TrameCli",
       "kind": "component",
       "title": "Trame on the command line",
-      "source": "src/architecture.ts:542",
+      "source": "src/architecture.ts:547",
       "fields": {
         "owner": "trame",
         "language": "typescript",
@@ -718,7 +721,7 @@
       "id": "architecture.TypeChecking",
       "kind": "port",
       "title": "Type checking",
-      "source": "src/architecture.ts:335",
+      "source": "src/architecture.ts:340",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -732,7 +735,7 @@
       "id": "architecture.TypeScriptCompiler",
       "kind": "port",
       "title": "TypeScript compiler",
-      "source": "src/architecture.ts:327",
+      "source": "src/architecture.ts:332",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -745,7 +748,7 @@
       "id": "architecture.WriteLog",
       "kind": "port",
       "title": "Write log",
-      "source": "src/architecture.ts:594",
+      "source": "src/architecture.ts:599",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -1088,7 +1091,7 @@
           "status": "passed"
         },
         {
-          "name": "The candidate is accepted (  ✓ trame runs g177 |   ✓ reservations runs g177 | Advance succeeded.)",
+          "name": "The candidate is accepted (  ✓ trame runs g178 |   ✓ reservations runs g178 | Advance succeeded.)",
           "status": "passed"
         },
         {
@@ -1170,7 +1173,7 @@
           "status": "passed"
         },
         {
-          "name": "A candidate that builds differently and breaks a law is refused, the differences written (  ✗ the generation in place, g176, archived no language that could be given to it | Differences with g176: differences.diff | Not accepted (requirement \"Accept a candidate\"): read the differences, then run again with --accept if they are wanted.)",
+          "name": "A candidate that builds differently and breaks a law is refused, the differences written (  ✗ the generation in place, g177, archived no language that could be given to it | Differences with g177: differences.diff | Not accepted (requirement \"Accept a candidate\"): read the differences, then run again with --accept if they are wanted.)",
           "status": "passed"
         },
         {
@@ -3658,7 +3661,7 @@
         }
       },
       "diagnostics": [
-        "warning: 38 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: head(reports)?.samples (src/code/commands/preparation.ts:210, never the way at line 210), !r.failures.length (src/code/commands/preparation.ts:212, never the way not written), o.command === line.payload (src/code/commands/preparation.ts:228, never the way at line 228), imports.length || kindsRefused.length || viewsRefused.length (src/code/commands/preparation.ts:247, never the way at line 248), kindsRefused.length (src/code/commands/preparation.ts:253, never run), read.typeErrors.length (src/code/commands/preparation.ts:258, never the way at line 258), read.quantityErrors (src/code/commands/preparation.ts:259, never the way at line 259), mixed.length (src/code/commands/preparation.ts:260, never the way at line 260), read.textAsCode (src/code/commands/preparation.ts:261, never the way at line 261), madeOfText.length (src/code/commands/preparation.ts:262, never the way at line 262), read.forgedCommands (src/code/commands/preparation.ts:263, never the way at line 263), forged.length (src/code/commands/preparation.ts:264, never the way at line 264), !read (src/code/commands/preparation.ts:274, never the way at line 274), !read (src/code/commands/preparation.ts:286, never the way at line 286), !read (src/code/commands/preparation.ts:306, never the way at line 306), c.measured (src/code/commands/preparation.ts:308, never the way at line 308), arg (src/code/commands/preparation.ts:341, never the way at line 341), !node (src/code/commands/preparation.ts:342, never the way not written), def.applies && !def.applies(node, comp) (src/code/commands/preparation.ts:343, never run), !arg || !comp.modules().some((m) => m.id === arg) (src/code/commands/preparation.ts:346, never run), compiling (src/code/commands/preparation.ts:363, never the way not written), title === undefined (src/code/commands/preparation.ts:376, never the way at line 376), failures.length (src/code/commands/preparation.ts:379, never the way at line 379), own === undefined (src/code/commands/preparation.ts:391, never the way at line 391), elsewhere?.compiling (src/code/commands/preparation.ts:396, never the way not written), acts.amend === undefined (src/code/commands/preparation.ts:399, never the way at line 399), acts.evidence === undefined (src/code/commands/preparation.ts:400, never the way at line 400), acts.bringBack === undefined (src/code/commands/preparation.ts:401, never the way at line 401), acts.recordMeasure === undefined (src/code/commands/preparation.ts:402, never the way at line 402), compiling === undefined (src/code/commands/preparation.ts:416, never the way at line 416), deps.paths.basename(compiling.root) === name (src/code/commands/preparation.ts:417, never the way at line 417), led === undefined (src/code/commands/preparation.ts:418, never the way at line 418), !read (src/code/commands/preparation.ts:432, never the way at line 432), compiling (src/code/commands/preparation.ts:437, never the way not written), prepared?.page (src/code/commands/preparation.ts:452, never run), c.published (src/code/commands/preparation.ts:467, never the way not written), failures.length (src/code/commands/preparation.ts:483, never the way at line 483), located.has(v.ref) (src/code/commands/preparation.ts:497, never the way at line 497)"
+        "warning: 38 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: head(reports)?.samples (src/code/commands/preparation.ts:210, never the way at line 210), !r.failures.length (src/code/commands/preparation.ts:212, never the way not written), o.command === line.payload (src/code/commands/preparation.ts:228, never the way at line 228), imports.length || kindsRefused.length || viewsRefused.length (src/code/commands/preparation.ts:247, never the way at line 248), kindsRefused.length (src/code/commands/preparation.ts:253, never run), read.typeErrors.length (src/code/commands/preparation.ts:258, never the way at line 258), read.quantityErrors (src/code/commands/preparation.ts:259, never the way at line 259), mixed.length (src/code/commands/preparation.ts:260, never the way at line 260), read.textAsCode (src/code/commands/preparation.ts:261, never the way at line 261), madeOfText.length (src/code/commands/preparation.ts:262, never the way at line 262), read.forgedCommands (src/code/commands/preparation.ts:263, never the way at line 263), forged.length (src/code/commands/preparation.ts:264, never the way at line 264), !read (src/code/commands/preparation.ts:274, never the way at line 274), !read (src/code/commands/preparation.ts:286, never the way at line 286), !read (src/code/commands/preparation.ts:306, never the way at line 306), c.measured (src/code/commands/preparation.ts:308, never the way at line 308), arg (src/code/commands/preparation.ts:341, never the way at line 341), !node (src/code/commands/preparation.ts:342, never the way not written), def.applies && !def.applies(node, comp) (src/code/commands/preparation.ts:343, never run), !arg || !comp.modules().some((m) => m.id === arg) (src/code/commands/preparation.ts:346, never run), compiling (src/code/commands/preparation.ts:363, never the way not written), title === undefined (src/code/commands/preparation.ts:376, never the way at line 376), failures.length (src/code/commands/preparation.ts:379, never the way at line 379), own === undefined (src/code/commands/preparation.ts:391, never the way at line 391), elsewhere?.compiling (src/code/commands/preparation.ts:396, never the way not written), acts.amend === undefined (src/code/commands/preparation.ts:399, never the way at line 399), acts.evidence === undefined (src/code/commands/preparation.ts:400, never the way at line 400), acts.bringBack === undefined (src/code/commands/preparation.ts:401, never the way at line 401), acts.recordMeasure === undefined (src/code/commands/preparation.ts:402, never the way at line 402), compiling === undefined (src/code/commands/preparation.ts:416, never the way at line 416), deps.paths.basename(compiling.root) === name (src/code/commands/preparation.ts:417, never the way at line 417), led === undefined (src/code/commands/preparation.ts:418, never the way at line 418), !read (src/code/commands/preparation.ts:434, never the way at line 434), compiling (src/code/commands/preparation.ts:440, never the way not written), prepared?.page (src/code/commands/preparation.ts:455, never run), c.published (src/code/commands/preparation.ts:470, never the way not written), failures.length (src/code/commands/preparation.ts:486, never the way at line 486), located.has(v.ref) (src/code/commands/preparation.ts:500, never the way at line 500)"
       ]
     },
     {
@@ -5643,7 +5646,7 @@
         }
       },
       "diagnostics": [
-        "warning: 32 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !store (src/code/engine/graph.ts:192, never the way at line 192), keep(found) (src/code/engine/graph.ts:197, never the way not written), e.to !== e.from (src/code/engine/graph.ts:218, never the way not written), touching.get(n) (src/code/engine/graph.ts:224, never the way at line 224), frozen && st.claimed?.get(n)?.some((p) => overlaps(p, path)) (src/code/engine/graph.ts:231, never the way at line 231), k (src/code/engine/graph.ts:253, never the way not written), frozen (src/code/engine/graph.ts:262, never the way at line 262), frozen (src/code/engine/graph.ts:265, never the way at line 265), m.contested (src/code/engine/graph.ts:265, never the way not written), e.stage (src/code/engine/graph.ts:283, never the way at line 283), st.effects?.get(n) (src/code/engine/graph.ts:285, never the way at line 285), RESERVED.has(k) (src/code/engine/graph.ts:316, never the way at line 316), !frozen && m.repealedBy (src/code/engine/graph.ts:321, never the way at line 321), RESERVED.has(k) || Object.hasOwn(s, k) (src/code/engine/graph.ts:328, never the way at line 328), frozen (src/code/engine/graph.ts:350, never the way at line 350), computing.has(n) (src/code/engine/graph.ts:357, never the way at line 357), e instanceof Hole (src/code/engine/graph.ts:363, never run), e.to === n (src/code/engine/graph.ts:390, never the way at line 390), !prev.has(goal) (src/code/engine/graph.ts:398, never the way at line 398), prev.get(c) (src/code/engine/graph.ts:400, never the way not written), several(set) (src/code/engine/graph.ts:421, never the way at line 421), e.name !== name (src/code/engine/graph.ts:456, never the way not written), !seen.has(b) (src/code/engine/graph.ts:458, never the way not written), q (src/code/engine/graph.ts:566, never run), scenario !== undefined (src/code/engine/graph.ts:575, never the way not written), m.counts === undefined (src/code/engine/graph.ts:581, never the way at line 581), r.counted !== undefined (src/code/engine/graph.ts:590, never the way not written), run.counted !== undefined (src/code/engine/graph.ts:591, never the way not written), run.counted (src/code/engine/graph.ts:592, never the way at line 592), scenario !== undefined (src/code/engine/graph.ts:593, never the way not written), run.counted (src/code/engine/graph.ts:593, never the way at line 593), cases !== undefined (src/code/engine/graph.ts:612, never the way not written)"
+        "warning: 34 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !store (src/code/engine/graph.ts:192, never the way at line 192), keep(found) (src/code/engine/graph.ts:197, never the way not written), e.to !== e.from (src/code/engine/graph.ts:218, never the way not written), touching.get(n) (src/code/engine/graph.ts:224, never the way at line 224), frozen && st.claimed?.get(n)?.some((p) => overlaps(p, path)) (src/code/engine/graph.ts:231, never the way at line 231), k (src/code/engine/graph.ts:253, never the way not written), frozen (src/code/engine/graph.ts:262, never the way at line 262), frozen (src/code/engine/graph.ts:265, never the way at line 265), m.contested (src/code/engine/graph.ts:265, never the way not written), e.stage (src/code/engine/graph.ts:283, never the way at line 283), st.effects?.get(n) (src/code/engine/graph.ts:285, never the way at line 285), RESERVED.has(k) (src/code/engine/graph.ts:316, never the way at line 316), !frozen && m.repealedBy (src/code/engine/graph.ts:321, never the way at line 321), RESERVED.has(k) || Object.hasOwn(s, k) (src/code/engine/graph.ts:328, never the way at line 328), frozen (src/code/engine/graph.ts:350, never the way at line 350), computing.has(n) (src/code/engine/graph.ts:357, never the way at line 357), e instanceof Hole (src/code/engine/graph.ts:363, never run), e.to === n (src/code/engine/graph.ts:390, never the way at line 390), !prev.has(goal) (src/code/engine/graph.ts:398, never the way at line 398), prev.get(c) (src/code/engine/graph.ts:400, never the way not written), several(set) (src/code/engine/graph.ts:421, never the way at line 421), dir === Direction.out (src/code/engine/graph.ts:455, never run), e.name !== name (src/code/engine/graph.ts:456, never run), dir === Direction.out (src/code/engine/graph.ts:457, never run), !seen.has(b) (src/code/engine/graph.ts:458, never run), q (src/code/engine/graph.ts:566, never run), scenario !== undefined (src/code/engine/graph.ts:575, never the way not written), m.counts === undefined (src/code/engine/graph.ts:581, never the way at line 581), r.counted !== undefined (src/code/engine/graph.ts:590, never the way not written), run.counted !== undefined (src/code/engine/graph.ts:591, never the way not written), run.counted (src/code/engine/graph.ts:592, never the way at line 592), scenario !== undefined (src/code/engine/graph.ts:593, never the way not written), run.counted (src/code/engine/graph.ts:593, never the way at line 593), cases !== undefined (src/code/engine/graph.ts:612, never the way not written)"
       ]
     },
     {
@@ -6941,7 +6944,7 @@
       "id": "messages.AdvanceMessages",
       "kind": "catalog",
       "title": "Messages of an advance",
-      "source": "src/messages.ts:884",
+      "source": "src/messages.ts:886",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6984,7 +6987,7 @@
       "id": "messages.CountsInTheLanguage",
       "kind": "adr",
       "title": "A catalog counts in its language",
-      "source": "src/messages.ts:973",
+      "source": "src/messages.ts:975",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8697,7 +8700,7 @@
         }
       },
       "diagnostics": [
-        "warning: 6 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: name.startsWith(before) (src/code/platform/tsx-loader.ts:20, never the way not written), file === dir (src/code/platform/tsx-loader.ts:32, never the way not written), under(file, engine) (src/code/platform/tsx-loader.ts:36, never the way not written), sources === undefined (src/code/platform/tsx-loader.ts:42, never the way at line 42), sources === undefined || dir === undefined || !within.some((d) => under(dir, d)) || engineOwn(dir) (src/code/platform/tsx-loader.ts:43, never the way at line 43), parentURL === undefined (src/code/platform/tsx-loader.ts:51, never the way at line 51)"
+        "warning: 4 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: name.startsWith(before) (src/code/platform/tsx-loader.ts:20, never the way not written), under(file, engine) (src/code/platform/tsx-loader.ts:36, never the way not written), sources === undefined (src/code/platform/tsx-loader.ts:42, never the way at line 42), parentURL === undefined (src/code/platform/tsx-loader.ts:51, never the way at line 51)"
       ]
     },
     {
@@ -11108,6 +11111,22 @@
       "diagnostics": []
     },
     {
+      "id": "releases.G177",
+      "kind": "release",
+      "title": "Generation 177",
+      "source": "src/releases.ts:2640",
+      "fields": {
+        "owner": "trame",
+        "version": "g177",
+        "date": "2026-12-19",
+        "what": "g177: a project read apart (ModuleLoader.apart): the names another project leads stay inside, and std's page is bundled with its own on a runner",
+        "fingerprint": "22833e6ce16eaeec",
+        "language": "shared",
+        "archive": "65b7699c17b5b8d9"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "releases.G18",
       "kind": "release",
       "title": "Generation 18",
@@ -12687,7 +12706,7 @@
       "id": "scenarios.AddOnsInOrder",
       "kind": "scenario",
       "title": "Add-ons, in the order chosen",
-      "source": "src/scenarios.ts:558",
+      "source": "src/scenarios.ts:592",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -12710,7 +12729,7 @@
       "id": "scenarios.AdmissionWrittenBeforeTheBody",
       "kind": "scenario",
       "title": "What an audience asks is written before the body",
-      "source": "src/scenarios.ts:106",
+      "source": "src/scenarios.ts:140",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -12737,7 +12756,7 @@
       "id": "scenarios.AdmittedEntry",
       "kind": "decision",
       "title": "An entry point for callers to identify, in the example",
-      "source": "src/scenarios.ts:95",
+      "source": "src/scenarios.ts:129",
       "fields": {
         "owner": "trame",
         "value": {
@@ -12752,7 +12771,7 @@
       "id": "scenarios.AmendedBodiesRun",
       "kind": "scenario",
       "title": "A body amended runs amended",
-      "source": "src/scenarios.ts:169",
+      "source": "src/scenarios.ts:203",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -12783,7 +12802,7 @@
       "id": "scenarios.AmendedDay",
       "kind": "decision",
       "title": "A day an amendment of a body is in force",
-      "source": "src/scenarios.ts:79",
+      "source": "src/scenarios.ts:113",
       "fields": {
         "owner": "trame",
         "value": {
@@ -12806,7 +12825,7 @@
       "id": "scenarios.BranchesClassed",
       "kind": "scenario",
       "title": "Each branch classed by what decides it",
-      "source": "src/scenarios.ts:228",
+      "source": "src/scenarios.ts:262",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -12849,7 +12868,7 @@
       "id": "scenarios.BranchSamples",
       "kind": "decision",
       "title": "Branches to class",
-      "source": "src/scenarios.ts:195",
+      "source": "src/scenarios.ts:229",
       "fields": {
         "owner": "trame",
         "value": {
@@ -12961,7 +12980,7 @@
       "id": "scenarios.CompileExample",
       "kind": "scenario",
       "title": "The described engine compiles the example",
-      "source": "src/scenarios.ts:48",
+      "source": "src/scenarios.ts:82",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13003,7 +13022,7 @@
       "id": "scenarios.CountedEachWay",
       "kind": "scenario",
       "title": "V8 counts each way",
-      "source": "src/scenarios.ts:258",
+      "source": "src/scenarios.ts:292",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13027,7 +13046,7 @@
       "id": "scenarios.DocumentWords",
       "kind": "scenario",
       "title": "The documents write in the decided language",
-      "source": "src/scenarios.ts:491",
+      "source": "src/scenarios.ts:525",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13086,7 +13105,7 @@
       "id": "scenarios.DocumentWordsData",
       "kind": "decision",
       "title": "How the documents write what they show, checked",
-      "source": "src/scenarios.ts:456",
+      "source": "src/scenarios.ts:490",
       "fields": {
         "owner": "trame",
         "value": {
@@ -13176,7 +13195,7 @@
     {
       "id": "scenarios.EngineReckons",
       "kind": "scenario",
-      "source": "src/scenarios.ts:413",
+      "source": "src/scenarios.ts:447",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13260,7 +13279,7 @@
       "id": "scenarios.ExampleShapeAmendment",
       "kind": "amendment",
       "title": "C7: the example plays signing in and being admitted (SignedInDrivers), the rules that guard a reservation",
-      "source": "src/scenarios.ts:572",
+      "source": "src/scenarios.ts:606",
       "fields": {
         "owner": "claude",
         "why": "C7: the example plays signing in and being admitted (SignedInDrivers), the rules that guard a reservation (GuardedByRules), and its administration through its API (AdministeredThroughTheApi)",
@@ -13277,7 +13296,7 @@
       "id": "scenarios.ExpectedDifferences",
       "kind": "decision",
       "title": "Expected differences on the example",
-      "source": "src/scenarios.ts:291",
+      "source": "src/scenarios.ts:325",
       "fields": {
         "owner": "trame",
         "value": {}
@@ -13288,7 +13307,7 @@
       "id": "scenarios.ExtensionSamples",
       "kind": "decision",
       "title": "The names the sample add-ons give, and the order a choice gives them in: the second first.",
-      "source": "src/scenarios.ts:519",
+      "source": "src/scenarios.ts:553",
       "fields": {
         "owner": "trame",
         "value": {
@@ -13302,7 +13321,7 @@
       "id": "scenarios.FirstSampleAddOn",
       "kind": "function",
       "title": "The first sample add-on",
-      "source": "src/scenarios.ts:528",
+      "source": "src/scenarios.ts:562",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13317,7 +13336,7 @@
       "id": "scenarios.GraphLikeBefore",
       "kind": "scenario",
       "title": "The graph as before",
-      "source": "src/scenarios.ts:303",
+      "source": "src/scenarios.ts:337",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13346,7 +13365,7 @@
       "id": "scenarios.GuardedEntry",
       "kind": "decision",
       "title": "An entry point guarded by rules, in the example",
-      "source": "src/scenarios.ts:129",
+      "source": "src/scenarios.ts:163",
       "fields": {
         "owner": "trame",
         "value": {
@@ -13383,7 +13402,7 @@
       "id": "scenarios.GuardedEntryLimited",
       "kind": "amendment",
       "title": "C7, the end: the example's support cancels only up to the agent's limit, a third rule that guards (AboveTheirLimit)",
-      "source": "src/scenarios.ts:577",
+      "source": "src/scenarios.ts:611",
       "fields": {
         "owner": "claude",
         "why": "C7, the end: the example's support cancels only up to the agent's limit, a third rule that guards (AboveTheirLimit)",
@@ -13413,7 +13432,7 @@
       "id": "scenarios.GuardsBuiltWithTheEntry",
       "kind": "scenario",
       "title": "The rules that guard an entry point are built with it",
-      "source": "src/scenarios.ts:143",
+      "source": "src/scenarios.ts:177",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13441,7 +13460,7 @@
       "id": "scenarios.JudgingData",
       "kind": "decision",
       "title": "What the scenario of the judgment answers",
-      "source": "src/scenarios.ts:372",
+      "source": "src/scenarios.ts:406",
       "fields": {
         "owner": "trame",
         "value": {
@@ -13455,7 +13474,7 @@
       "id": "scenarios.JudgingHarder",
       "kind": "scenario",
       "title": "A project judges harder, never softer",
-      "source": "src/scenarios.ts:384",
+      "source": "src/scenarios.ts:418",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13482,7 +13501,7 @@
       "id": "scenarios.KindLaws",
       "kind": "scenario",
       "title": "The laws of the kinds hold",
-      "source": "src/scenarios.ts:273",
+      "source": "src/scenarios.ts:307",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13505,10 +13524,54 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.NameReadApart",
+      "kind": "decision",
+      "title": "A name read apart",
+      "source": "src/scenarios.ts:46",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "specifier": "#std/algebra",
+          "elsewhere": "../staged"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.ReadApart",
+      "kind": "scenario",
+      "title": "Another project read apart",
+      "source": "src/scenarios.ts:57",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "compiler": "engine.Compiler",
+          "loader": "architecture.ModuleLoader",
+          "currentProcess": "architecture.Process",
+          "paths": "architecture.Paths",
+          "given": "scenarios.NameReadApart",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "Inside a project read apart, #std/algebra no longer leads the example's files where the example leads it",
+          "status": "passed"
+        },
+        {
+          "name": "Once the project read apart is left, #std/algebra leads the example's files as before",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.ReckoningData",
       "kind": "decision",
       "title": "What the engine's reckoning is checked with",
-      "source": "src/scenarios.ts:328",
+      "source": "src/scenarios.ts:362",
       "fields": {
         "owner": "trame",
         "value": {
@@ -13626,7 +13689,7 @@
       "id": "scenarios.SampleAddOns",
       "kind": "port",
       "title": "A sample extension point",
-      "source": "src/scenarios.ts:525",
+      "source": "src/scenarios.ts:559",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -13640,7 +13703,7 @@
       "id": "scenarios.SampleAddOnsInOrder",
       "kind": "binding",
       "title": "The sample add-ons, second first",
-      "source": "src/scenarios.ts:545",
+      "source": "src/scenarios.ts:579",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13652,7 +13715,7 @@
       "id": "scenarios.SecondSampleAddOn",
       "kind": "function",
       "title": "The second sample add-on",
-      "source": "src/scenarios.ts:535",
+      "source": "src/scenarios.ts:569",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13667,7 +13730,7 @@
       "id": "scenarios.TypedSamples",
       "kind": "decision",
       "title": "A file with a type error",
-      "source": "src/scenarios.ts:586",
+      "source": "src/scenarios.ts:620",
       "fields": {
         "owner": "trame",
         "value": {
@@ -13682,7 +13745,7 @@
       "id": "scenarios.TypesCheckedAsTypeScriptSixChecks",
       "kind": "scenario",
       "title": "TypeScript 7 checks as TypeScript 6 does",
-      "source": "src/scenarios.ts:597",
+      "source": "src/scenarios.ts:631",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13892,7 +13955,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "7e80bfea"
+        "code": "f6227919"
       },
       "diagnostics": []
     },
@@ -13906,7 +13969,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "71037ab1"
+        "code": "8dda55f2"
       },
       "diagnostics": []
     },
@@ -13975,7 +14038,7 @@
       },
       "result": {
         "path": "out/local/trame-cli.ts",
-        "code": "c556a7a0"
+        "code": "71db1c63"
       },
       "diagnostics": []
     },
@@ -14382,6 +14445,11 @@
           },
           {
             "node": "scenarios.CompileExample",
+            "via": "engine.Compiler",
+            "obligation": "sdlc.EngineVerified"
+          },
+          {
+            "node": "scenarios.ReadApart",
             "via": "engine.Compiler",
             "obligation": "sdlc.EngineVerified"
           },
@@ -14926,6 +14994,8 @@
           "scenarios.JudgingData",
           "scenarios.JudgingHarder",
           "scenarios.KindLaws",
+          "scenarios.NameReadApart",
+          "scenarios.ReadApart",
           "scenarios.ReckoningData",
           "scenarios.SampleAddOns",
           "scenarios.SampleAddOnsInOrder",
@@ -15645,6 +15715,11 @@
           {
             "node": "scenarios.CompileExample",
             "via": "platform.TramePrelude",
+            "obligation": "sdlc.EngineVerified"
+          },
+          {
+            "node": "scenarios.ReadApart",
+            "via": "platform.TsxLoader",
             "obligation": "sdlc.EngineVerified"
           },
           {
@@ -16752,6 +16827,8 @@
           "scenarios.JudgingData",
           "scenarios.JudgingHarder",
           "scenarios.KindLaws",
+          "scenarios.NameReadApart",
+          "scenarios.ReadApart",
           "scenarios.ReckoningData",
           "scenarios.SampleAddOns",
           "scenarios.SampleAddOnsInOrder",
@@ -18529,7 +18606,7 @@
       },
       "result": {
         "path": "src",
-        "code": "ba936186"
+        "code": "d127b3fe"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -32675,6 +32752,16 @@
       "kind": "assembledBy"
     },
     {
+      "from": "releases.G177",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G177",
+      "to": "releases.G176",
+      "kind": "assembledBy"
+    },
+    {
       "from": "releases.G18",
       "to": "architecture.TrameCli",
       "kind": "component"
@@ -34556,6 +34643,51 @@
     },
     {
       "from": "scenarios.KindLaws",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ReadApart",
+      "to": "engine.Compiler",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ReadApart",
+      "to": "platform.TsxLoader",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ReadApart",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.ReadApart",
+      "to": "engine.Compiler",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ReadApart",
+      "to": "architecture.ModuleLoader",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ReadApart",
+      "to": "architecture.Process",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ReadApart",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ReadApart",
+      "to": "scenarios.NameReadApart",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ReadApart",
       "to": "messages.ScenarioMessages",
       "kind": "deps"
     },

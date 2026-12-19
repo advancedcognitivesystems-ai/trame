@@ -54,8 +54,8 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:306` | a truth | `!read` | [Columns in the terminal](../libs/documents/releases/0.9.0/docs/text.md#TerminalColumns), [Terminal text](../libs/documents/releases/0.9.0/docs/text.md#TerminalText) | one way |
 | [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:308` | a presence | `c.measured` | [Columns in the terminal](../libs/documents/releases/0.9.0/docs/text.md#TerminalColumns), [Terminal text](../libs/documents/releases/0.9.0/docs/text.md#TerminalText), [Project layout](conventions.md#Layout) | one way |
 | [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:429` | a truth | `!deps.reading.existsSync(deps.paths.join(at, configuration))` | [Process](architecture.md#Process), [Paths](architecture.md#Paths), [Project layout](conventions.md#Layout), [File reading](architecture.md#FileReading) | both ways |
-| [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:432` | a truth | `!read` | [Columns in the terminal](../libs/documents/releases/0.9.0/docs/text.md#TerminalColumns), [Process](architecture.md#Process), [Terminal text](../libs/documents/releases/0.9.0/docs/text.md#TerminalText), [Paths](architecture.md#Paths), [Project layout](conventions.md#Layout) | one way |
-| [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:467` | a presence | `c.published` | [Columns in the terminal](../libs/documents/releases/0.9.0/docs/text.md#TerminalColumns), [Terminal text](../libs/documents/releases/0.9.0/docs/text.md#TerminalText), [Project layout](conventions.md#Layout) | one way |
+| [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:434` | a truth | `!read` | [Columns in the terminal](../libs/documents/releases/0.9.0/docs/text.md#TerminalColumns), [Process](architecture.md#Process), [Terminal text](../libs/documents/releases/0.9.0/docs/text.md#TerminalText), [Paths](architecture.md#Paths), [Project layout](conventions.md#Layout) | one way |
+| [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:470` | a presence | `c.published` | [Columns in the terminal](../libs/documents/releases/0.9.0/docs/text.md#TerminalColumns), [Terminal text](../libs/documents/releases/0.9.0/docs/text.md#TerminalText), [Project layout](conventions.md#Layout) | one way |
 | [Ship](commands.md#Ship) | `src/code/commands/ship.ts:256` | a presence | `fingerprint === undefined` | [Bundler](architecture.md#Bundler), [Paths](architecture.md#Paths), [The fingerprint of a program](shipping.md#ProgramBundle), [File reading](architecture.md#FileReading) | one way |
 | [Write the manifest](commands.md#WriteManifest) | `src/code/commands/manifest.ts:122` | an equality | `!deps.reading.existsSync(tsconfig) \|\| deps.reading.readFileSync(tsconfig, deps.encodings.utf8) !== configured` | [JSON formatting](../std/releases/0.53.0/docs/text.md#JsonFormatting), [Paths](architecture.md#Paths), [Prelude](architecture.md#Prelude), [File reading](architecture.md#FileReading), [Options of the static reading](engine.md#TypeScriptOptions) | both ways |
 | [Write the manifest](commands.md#WriteManifest) | `src/code/commands/manifest.ts:171` | an equality | `JSON.stringify(derived) !== JSON.stringify(configuration)` | [Where a package comes from](../std/releases/0.53.0/docs/tooling.md#PackageSources), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | both ways |
@@ -249,7 +249,7 @@ What the body receives, or what a port answers with it: the product's data
 | [The fingerprint of an engine](engine.md#EngineFingerprint) | 9 | 2 |
 | [Fingerprints](engine.md#Fingerprints) | 3 | 3 |
 | [A measure in a fresh process](engine.md#FreshMeasure) | 3 | 1 |
-| [Graph](engine.md#GraphApi) | 86 | 54 |
+| [Graph](engine.md#GraphApi) | 86 | 52 |
 | [Judged harder](engine.md#JudgedHarder) | 5 | 3 |
 | [Laws](engine.md#Laws) | 41 | 21 |
 | [Lock](engine.md#Lock) | 16 | 2 |
@@ -292,7 +292,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Packages by their origin](platform.md#PackagesByOrigin) | 3 | 1 |
 | [Readings kept on disk](platform.md#ReadingsOnDisk) | 4 | 3 |
 | [Runs kept on disk](platform.md#RunsOnDisk) | 4 | 0 |
-| [tsx loader](platform.md#TsxLoader) | 9 | 4 |
+| [tsx loader](platform.md#TsxLoader) | 9 | 6 |
 | [V8's coverage](platform.md#V8Coverage) | 14 | 9 |
 | [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | 8 | 5 |
 | [Advance](sdlc.md#AdvanceAGeneration) | 3 | 2 |

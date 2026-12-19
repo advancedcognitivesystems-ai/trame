@@ -871,6 +871,8 @@ export const ScenarioMessages = catalog({
     broughtBackBrokenRefused: () => "A record brought back that no longer matches its seal refuses the whole",
     broughtBackMisnamedRefused: () => "A dossier brought back from deeper than where dossiers are refuses the whole",
     loadedAgainReadsTheSame: () => "Loaded again, the example reads the same: what the compiler of TypeScript read is kept",
+    readApartLeadsInside: (name: string) => `Inside a project read apart, ${name} no longer leads the example's files where the example leads it`,
+    readApartGivesBack: (name: string) => `Once the project read apart is left, ${name} leads the example's files as before`,
     handEvidenceRecorded: (check: string) => `trame evidence records ${check}, made by hand, attributed to whoever gives it`,
     strangerRefused: (who: string) => `${who}, who is not of the role, is refused`,
     }

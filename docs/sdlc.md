@@ -1830,7 +1830,7 @@ The program of Trame's command line, assembled from the graph for a machine: wha
 
 - Path: `out/local/trame-cli.ts`
 
-Built 19 December 2026 by claude, fingerprint `e3d39d11b2d274f3fdb5ec3c9a347fdea6e31e2ab0405fba537e36a6ff269974`.
+Built 19 December 2026 by claude, fingerprint `ddc98f375ca46c06fd9e1a1466296207c04f88eb882f687e66d40a0e2229832a`.
 
 Shipped by [The next generation](#NextGeneration) 8 November 2026, fingerprint `7b37d575242fcf8f0998170f818ac1b266c2f3408a5dc31f62eedaf3cbf0f2f4`.
 
@@ -1982,6 +1982,8 @@ Shipped by [The next generation](#NextGeneration) 18 December 2026, fingerprint 
 
 Shipped by [The next generation](#NextGeneration) 19 December 2026, fingerprint `e3d39d11b2d274f3fdb5ec3c9a347fdea6e31e2ab0405fba537e36a6ff269974`.
 
+Shipped by [The next generation](#NextGeneration) 19 December 2026, fingerprint `ddc98f375ca46c06fd9e1a1466296207c04f88eb882f687e66d40a0e2229832a`.
+
 - Owner: trame
 - Produced by: [Trame on the command line](architecture.md#TrameCli)
 - Used by: [Advance](#AdvanceAGeneration)
@@ -1999,7 +2001,7 @@ The page trame export writes of Trame's graph, which a browser opens as it is: i
 - Path: `trame-page.html`
 - Media type: `text/html; charset=utf-8`
 
-Built 19 December 2026 by claude, fingerprint `96abc892bd051e07aa4c4f90e547ab56fb512ca62f328415e4bb1af4cf0548c4`.
+Built 19 December 2026 by claude, fingerprint `68f18e045136eb987619db0058bf90172f0c0e6d826590f1a21a1b229d5e739c`.
 
 Shipped by [The next generation](#NextGeneration) 8 November 2026, fingerprint `99d138159c0e7fce465ffd74ec828b3cfa1bb501acf7d08ed97f495b21eca67a`.
 
@@ -2209,6 +2211,8 @@ Shipped by [The next generation](#NextGeneration) 18 December 2026, fingerprint 
 
 Shipped by [The next generation](#NextGeneration) 19 December 2026, fingerprint `96abc892bd051e07aa4c4f90e547ab56fb512ca62f328415e4bb1af4cf0548c4`.
 
+Shipped by [The next generation](#NextGeneration) 19 December 2026, fingerprint `68f18e045136eb987619db0058bf90172f0c0e6d826590f1a21a1b229d5e739c`.
+
 - Owner: trame
 - Produced by: [Export](../libs/commands/releases/0.10.0/docs/commands.md#Export)
 - Carries: [The page in a browser](../libs/documents/releases/0.9.0/docs/browser.md#PageApp)
@@ -2227,7 +2231,7 @@ The workflow that publishes the newest generation on npm, written from the pipel
 - Path: `.github/workflows/trame-npm.yml`
 - Media type: `application/yaml`
 
-Built 18 December 2026 by claude, fingerprint `1b199ed03dea71eb2366efa962f61120bac71b6af9be22a7afc5032aa11f46fe`.
+Built 19 December 2026 by claude, fingerprint `949f0ec5e485ae134e328875c92f0f150b02bc9c1897ecf6a785ca9be29b8c45`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 16 December 2026, fingerprint `1d854f75c756f4247c469d70903b95e54fd886df23b3c5e7e9422a0c25c9ecae`.
 
@@ -2236,6 +2240,8 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 17 December 2026, 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 18 December 2026, fingerprint `1d854f75c756f4247c469d70903b95e54fd886df23b3c5e7e9422a0c25c9ecae`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 18 December 2026, fingerprint `1b199ed03dea71eb2366efa962f61120bac71b6af9be22a7afc5032aa11f46fe`.
+
+Shipped by [The files that run it elsewhere](#RunnersWritten) 19 December 2026, fingerprint `949f0ec5e485ae134e328875c92f0f150b02bc9c1897ecf6a785ca9be29b8c45`.
 
 - Owner: trame
 - Produced by: [A workflow of GitHub Actions](../ci/releases/0.16.0/docs/github.md#GitHubWorkflow)
@@ -2254,7 +2260,7 @@ The workflow that checks a pull request on GitHub, written from the pipeline of 
 - Path: `.github/workflows/trame-pull-request.yml`
 - Media type: `application/yaml`
 
-Built 18 December 2026 by claude, fingerprint `c18379a1386f8a2431e6a46732f2aa77743b15f26f77dc65fa38892e1fbeb656`.
+Built 19 December 2026 by claude, fingerprint `ed1720c122ddafc2a87f89db710246320eae14da69503e416e31c2777a651756`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 19 November 2026, fingerprint `e6e30c9f9b9d3a2ecd0c2d6520dad0607ee54b255baf830b53781f6d74fb8ac6`.
 
@@ -2298,6 +2304,8 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 18 December 2026, 
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 18 December 2026, fingerprint `c18379a1386f8a2431e6a46732f2aa77743b15f26f77dc65fa38892e1fbeb656`.
 
+Shipped by [The files that run it elsewhere](#RunnersWritten) 19 December 2026, fingerprint `ed1720c122ddafc2a87f89db710246320eae14da69503e416e31c2777a651756`.
+
 - Owner: trame
 - Produced by: [A workflow of GitHub Actions](../ci/releases/0.16.0/docs/github.md#GitHubWorkflow)
 - Runs elsewhere: [Into the main branch](#IntoMain)
@@ -2331,7 +2339,7 @@ The workflow that makes the site on GitHub and publishes it on Pages, written fr
 - Path: `.github/workflows/trame-site.yml`
 - Media type: `application/yaml`
 
-Built 18 December 2026 by claude, fingerprint `ec55c96678f9001692ebc589668c1cfa5ab49d25fd3036429c08c3777a8c1220`.
+Built 19 December 2026 by claude, fingerprint `f6fd31f0beb4c5d24ee67b500556b0913d729e9c120fb777eec25bdbd416f9e2`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 5 December 2026, fingerprint `805f72f7531e8ff9a92833d4e7f22ecc55f5cfacb4ba41779b35560a1b3d3ce8`.
 
@@ -2354,6 +2362,8 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 17 December 2026, 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 18 December 2026, fingerprint `696a565c68abe4a156c549665fb4e53b9ce12e6dcb5d006f00e9eda45a742ca1`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 18 December 2026, fingerprint `ec55c96678f9001692ebc589668c1cfa5ab49d25fd3036429c08c3777a8c1220`.
+
+Shipped by [The files that run it elsewhere](#RunnersWritten) 19 December 2026, fingerprint `f6fd31f0beb4c5d24ee67b500556b0913d729e9c120fb777eec25bdbd416f9e2`.
 
 - Owner: trame
 - Produced by: [A workflow of GitHub Actions](../ci/releases/0.16.0/docs/github.md#GitHubWorkflow)
@@ -2573,6 +2583,7 @@ A pull request into main: it merges once it holds, as the repository's settings 
 | [A library carries kinds](command-scenarios.md#KindsCarried) | **held** | [The engine is verified](#EngineVerified), for [Compiler](engine.md#Compiler) |
 | [A part of a value removed](command-scenarios.md#PartRemoved) | **held** | [The engine is verified](#EngineVerified), for [Compiler](engine.md#Compiler) |
 | [The described engine compiles the example](scenarios.md#CompileExample) | **held** | [The engine is verified](#EngineVerified), for [Compiler](engine.md#Compiler) |
+| [Another project read apart](scenarios.md#ReadApart) | **held** | [The engine is verified](#EngineVerified), for [Compiler](engine.md#Compiler) |
 | [EngineReckons](scenarios.md#EngineReckons) | **held** | [The engine is verified](#EngineVerified), for [Cycles](engine.md#Cycles) |
 | [A project judges harder, never softer](scenarios.md#JudgingHarder) | **held** | [The engine is verified](#EngineVerified), for [Judged harder](engine.md#JudgedHarder) |
 | [The laws of the kinds hold](scenarios.md#KindLaws) | **held** | [The engine is verified](#EngineVerified), for [Laws](engine.md#Laws) |
@@ -2677,6 +2688,7 @@ The engine as the graph describes it now, frozen into the next generation and pi
 | [The command line](command-scenarios.md#CommandLineChooses) | **held** | [The engine is verified](#EngineVerified), for [Command line](platform.md#NodeCommandLine) |
 | [EngineReckons](scenarios.md#EngineReckons) | **held** | [The engine is verified](#EngineVerified), for [Cycles](engine.md#Cycles) |
 | [The described engine compiles the example](scenarios.md#CompileExample) | **held** | [The engine is verified](#EngineVerified), for [Trame's prelude](platform.md#TramePrelude) |
+| [Another project read apart](scenarios.md#ReadApart) | **held** | [The engine is verified](#EngineVerified), for [tsx loader](platform.md#TsxLoader) |
 | [TypeScript 7 checks as TypeScript 6 does](scenarios.md#TypesCheckedAsTypeScriptSixChecks) | **held** | [The engine is verified](#EngineVerified), for [Checked by TypeScript 7](platform.md#CheckedByTypeScriptSeven) |
 | [Shipments run, evidence given](command-scenarios.md#ShipmentsRun) | **held** | [The engine is verified](#EngineVerified), for [SHA-256 hashes](platform.md#NodeHashing) |
 | [Each branch classed by what decides it](scenarios.md#BranchesClassed) | **held** | [The engine is verified](#EngineVerified), for [Static reading](engine.md#StaticAnalysis) |
@@ -2743,7 +2755,7 @@ The engine as the graph describes it now, frozen into the next generation and pi
 | [The resolution does not depend on the order](laws.md#OrderFree) | **held** | [The language serves what it says](#LanguageServed), for [Complete declaration](laws.md#CompleteDeclaration) |
 | [Without evidence, the status is unknown](laws.md#UnknownWithoutEvidence) | **held** | [The language serves what it says](#LanguageServed), for [Complete declaration](laws.md#CompleteDeclaration) |
 
-Shipped 19 December 2026 by claude; its dossier: `evidence/shipments/NextGeneration-2026-12-19-75006669.json`.
+Shipped 19 December 2026 by claude; its dossier: `evidence/shipments/NextGeneration-2026-12-19-f4ed7b09.json`.
 
 - Owner: trame
 - Ships: [The candidate engine](#EngineCandidate), [The graph page](#GraphPage)
@@ -2820,7 +2832,7 @@ The workflows that check each pull request, make the site and publish the newest
 | [The pull requests' workflow](#PullRequestWorkflow) | **unknown** | shipped |
 | [The site's workflow](#SiteWorkflow) | **unknown** | shipped |
 
-Shipped 18 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-18-e7febd0a.json`.
+Shipped 19 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-19-b883c5f9.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow), [The site's workflow](#SiteWorkflow), [The npm workflow](#NpmWorkflow)

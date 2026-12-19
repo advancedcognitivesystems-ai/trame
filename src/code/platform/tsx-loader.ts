@@ -60,6 +60,15 @@ const body: BodyOf<typeof TsxLoader> = ({ prelude, names, specifiers, language }
       // Node.js names a module by its real path: a library reached through a link is within its real directory.
       within = dirs.map((dir) => (existsSync(dir) ? realpathSync(dir) : dir))
     },
+    apart: async (work) => {
+      const led = { libraries, within }
+      try {
+        return await work()
+      } finally {
+        libraries = led.libraries
+        within = led.within
+      }
+    },
     resolve: (specifier, from) => resolve(specifier, () => from),
   }
 }

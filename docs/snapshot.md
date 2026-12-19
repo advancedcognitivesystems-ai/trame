@@ -96,7 +96,7 @@ Port · `KeptRuns`
 Port · `ModuleLoader`
 
 - Owner: trame
-- Declared effects: { import: read, execution, lead: read, resolve:  }
+- Declared effects: { import: read, execution, lead: read, apart: read, resolve:  }
 
 ### Packages installed
 
@@ -4908,6 +4908,20 @@ Release · `G176`
 - Releases: Trame on the command line
 - Assembled by: Generation 175
 
+### Generation 177
+
+Release · `G177`
+
+- Released by: trame
+- Version: g177
+- Released on: 2026-12-19
+- What changes: g177: a project read apart (ModuleLoader.apart): the names another project leads stay inside, and std's page is bundled with its own on a runner
+- Fingerprint: 22833e6ce16eaeec
+- Language: shared
+- Language archived: 65b7699c17b5b8d9
+- Releases: Trame on the command line
+- Assembled by: Generation 176
+
 ### Generation 18
 
 Release · `G18`
@@ -6318,6 +6332,13 @@ Decision · `JudgingData`
 - Decided by: trame
 - Value: { noSeverity: fatal, failure: The way of judging broke }
 
+### A name read apart
+
+Decision · `NameReadApart`
+
+- Decided by: trame
+- Value: { specifier: #std/algebra, elsewhere: ../staged }
+
 ### What the engine's reckoning is checked with
 
 Decision · `ReckoningData`
@@ -6486,6 +6507,16 @@ Scenario · `KindLaws` · **held**
 - Verifies: Laws
 - In: Test
 - Depends on: Laws, Compiler, Process, Clock, Messages of the scenarios
+
+### Another project read apart
+
+Scenario · `ReadApart` · **held**
+
+- Owner: trame
+- Parameters: { compiler: engine.Compiler, loader: architecture.ModuleLoader, currentProcess: architecture.Process, paths: architecture.Paths, given: scenarios.NameReadApart, messages: messages.ScenarioMessages }
+- Verifies: Compiler, tsx loader
+- In: Test
+- Depends on: Compiler, Module loader, Process, Paths, A name read apart, Messages of the scenarios
 
 ### TypeScript 7 checks as TypeScript 6 does
 

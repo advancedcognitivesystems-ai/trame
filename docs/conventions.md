@@ -310,8 +310,8 @@ Decides 81 branches of the code:
 - [An amendment prepared](commands.md#Amending), `src/code/commands/amending.ts:134`, Rule, `prepared.refused !== undefined || !prepared.record || a.dryRun`
 - [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:308`, Rule, `c.measured`
 - [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:429`, Rule, `!deps.reading.existsSync(deps.paths.join(at, configuration))`
-- [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:432`, Rule, `!read`
-- [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:467`, Rule, `c.published`
+- [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:434`, Rule, `!read`
+- [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:470`, Rule, `c.published`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:318`, Rule, `!existsSync(file)`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:321`, Rule, `lock.packages`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:322`, Rule, `path.startsWith(under)`

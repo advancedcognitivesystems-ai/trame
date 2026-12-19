@@ -2633,3 +2633,18 @@ export const G176 = release({
   archive: "65b7699c17b5b8d9",
   assembledBy: G175,
 })
+
+/**
+ * Generation 177
+ */
+export const G177 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g177",
+  date: "2026-12-19",
+  what: "g177: a project read apart (ModuleLoader.apart): the names another project leads stay inside, and std's page is bundled with its own on a runner",
+  fingerprint: "22833e6ce16eaeec",
+  language: "shared",
+  archive: "65b7699c17b5b8d9",
+  assembledBy: G176,
+})

@@ -1619,7 +1619,14 @@ const body = (deps: Deps) => {
     }
   }
 
-  return { moduleOf, loadKinds, load, loadEvidence, readEvidence, compile, compileAt }
+  /**
+   * Another project read apart (since g177): what reading it leads Node.js by, its names, is given back after `work`, so
+   * that the project being compiled keeps its own (std's page, bundled after its scenarios read another project, found no
+   * #documents/browser on a runner).
+   */
+  const apart = <T>(work: () => Promise<T>): Promise<T> => loader.apart(work)
+
+  return { moduleOf, loadKinds, load, apart, loadEvidence, readEvidence, compile, compileAt }
 }
 
 export type Api = ReturnType<typeof body>

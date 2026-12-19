@@ -201,6 +201,9 @@
           "lead": [
             "read"
           ],
+          "apart": [
+            "read"
+          ],
           "resolve": []
         }
       }
@@ -8906,6 +8909,20 @@
       }
     },
     {
+      "id": "releases.G177",
+      "kind": "release",
+      "title": "Generation 177",
+      "fields": {
+        "owner": "trame",
+        "version": "g177",
+        "date": "2026-12-19",
+        "what": "g177: a project read apart (ModuleLoader.apart): the names another project leads stay inside, and std's page is bundled with its own on a runner",
+        "fingerprint": "22833e6ce16eaeec",
+        "language": "shared",
+        "archive": "65b7699c17b5b8d9"
+      }
+    },
+    {
       "id": "releases.G18",
       "kind": "release",
       "title": "Generation 18",
@@ -10813,6 +10830,36 @@
           "currentProcess": "architecture.Process",
           "clock": "architecture.Clock",
           "counts": "std/algebra.Counts",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.NameReadApart",
+      "kind": "decision",
+      "title": "A name read apart",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "specifier": "#std/algebra",
+          "elsewhere": "../staged"
+        }
+      }
+    },
+    {
+      "id": "scenarios.ReadApart",
+      "kind": "scenario",
+      "title": "Another project read apart",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "compiler": "engine.Compiler",
+          "loader": "architecture.ModuleLoader",
+          "currentProcess": "architecture.Process",
+          "paths": "architecture.Paths",
+          "given": "scenarios.NameReadApart",
           "messages": "messages.ScenarioMessages"
         },
         "body": "(function)"
@@ -22827,6 +22874,16 @@
       "kind": "assembledBy"
     },
     {
+      "from": "releases.G177",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G177",
+      "to": "releases.G176",
+      "kind": "assembledBy"
+    },
+    {
       "from": "releases.G18",
       "to": "architecture.TrameCli",
       "kind": "component"
@@ -24483,6 +24540,51 @@
     },
     {
       "from": "scenarios.KindLaws",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ReadApart",
+      "to": "engine.Compiler",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ReadApart",
+      "to": "platform.TsxLoader",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ReadApart",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.ReadApart",
+      "to": "engine.Compiler",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ReadApart",
+      "to": "architecture.ModuleLoader",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ReadApart",
+      "to": "architecture.Process",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ReadApart",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ReadApart",
+      "to": "scenarios.NameReadApart",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ReadApart",
       "to": "messages.ScenarioMessages",
       "kind": "deps"
     },
