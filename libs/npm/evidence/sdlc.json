@@ -246,5 +246,62 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "26e3217ce95a2652a4bc193219661b486b7bb3f8144d104a99eedf25ee50f5f3"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-19",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "9e874076bc7b0be75bf52f5eb3bb3a883c15a0ca0148d46f7be75ac1d501e3fa",
+    "code": "c172461b",
+    "by": "claude",
+    "engine": "925c9f246c0d6f4d",
+    "signature": "attribution",
+    "seal": "3339bcaba6b1c1dc1ad3bfad68f9ce256a8afca0532b77b5c63c728ab54da32d"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "9e874076bc7b0be75bf52f5eb3bb3a883c15a0ca0148d46f7be75ac1d501e3fa",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "2f74659aeec970158b72767e5135ec93c5b46c540abc849eec38425ee5bb03f0"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-19",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "5a7158eedda42e7506c27dd5c0490ebc5336d01b16fc7c9a0c93b6ab09c41304",
+    "code": "fcf0de41",
+    "by": "claude",
+    "engine": "925c9f246c0d6f4d",
+    "signature": "attribution",
+    "seal": "8c3e18a45d0c258ac56886f0bf173036f614c364ba687c48d00d692bcfda7e7d"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "5a7158eedda42e7506c27dd5c0490ebc5336d01b16fc7c9a0c93b6ab09c41304",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "b1bc2d8822d47147c6f22878e57a1f9dedee2bce717add1fefbf6d806bb95fef"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "ced44c88",
+    "url": "evidence/shipments/RunnersWritten-2026-12-19-ced44c88.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "df69a2d6c5227a9563d748498e10bc95146d8de2ce63ea404015ff7892247690"
   }
 ]

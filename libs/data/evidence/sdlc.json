@@ -1847,5 +1847,62 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "ccadbed0232eee3cfd6b3f8e35f0505a53bcb80b72c3a356980482b2c6e83820"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-19",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "c4351eaea616e35ff9eaf84b809401297ebedbb2a57e83356e2da6286c014299",
+    "code": "f9f2f026",
+    "by": "claude",
+    "engine": "925c9f246c0d6f4d",
+    "signature": "attribution",
+    "seal": "1b8391f1d61746d6edd7fb859353bc868f2bb8c659590810d85606e5b2d5dde0"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "c4351eaea616e35ff9eaf84b809401297ebedbb2a57e83356e2da6286c014299",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "51691dfba814ccd7b6b68e0c87f11f6bf1f156ef2b1ff702f55ab859c27b9597"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-19",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "7a268ec30dbc88e3d28fc28644c0ab99790c04309e5525d84be204555baa5625",
+    "code": "7cce8794",
+    "by": "claude",
+    "engine": "925c9f246c0d6f4d",
+    "signature": "attribution",
+    "seal": "dd41ce7f288c6ae93b9e7423581b8643365106959ab59de5f6fe6774c68be4a5"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "7a268ec30dbc88e3d28fc28644c0ab99790c04309e5525d84be204555baa5625",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "a33e97b0f72c2258b80eb91782a339e2b31d5745943efdc74674b27e0e55ed11"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "6a18a63e",
+    "url": "evidence/shipments/RunnersWritten-2026-12-19-6a18a63e.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "2e829ccb84c1b52ce8d03729582485f32459f090d71568dfda3399c904112d46"
   }
 ]

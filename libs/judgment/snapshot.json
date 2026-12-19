@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-17",
+  "at": "2026-12-19",
   "nodes": [
     {
       "id": "effects.Commands",
@@ -821,9 +821,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "172",
+        "version": "177",
         "joins": "language",
-        "at": "../../generations/g172"
+        "at": "../../generations/g177"
       }
     },
     {
@@ -1353,7 +1353,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/judgment-npm.yml",
@@ -1420,7 +1420,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/judgment-pull-request.yml",
@@ -1439,7 +1439,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"

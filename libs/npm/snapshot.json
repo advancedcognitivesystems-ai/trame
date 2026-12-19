@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-17",
+  "at": "2026-12-19",
   "nodes": [
     {
       "id": "packages.ContinuousIntegration",
@@ -34,9 +34,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "172",
+        "version": "177",
         "joins": "language",
-        "at": "../../generations/g172"
+        "at": "../../generations/g177"
       }
     },
     {
@@ -675,6 +675,19 @@
       }
     },
     {
+      "id": "releases.R0_4_0",
+      "kind": "release",
+      "title": "Version 0.4.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.0",
+        "date": "2026-12-17",
+        "what": "Trame's packages under the scope acsai on npm: acs belongs to someone else",
+        "fingerprint": "d18c16e23ed9a97d",
+        "language": "shared"
+      }
+    },
+    {
       "id": "scenarios.ByHandLeftUntrusted",
       "kind": "scenario",
       "title": "A project published by hand",
@@ -1169,7 +1182,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/npm-npm.yml",
@@ -1236,7 +1249,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/npm-pull-request.yml",
@@ -1247,7 +1260,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1701,6 +1714,11 @@
     },
     {
       "from": "releases.R0_3_0",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
     },

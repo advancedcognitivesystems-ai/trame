@@ -1,6 +1,6 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 17 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 19 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
 > **16 architecture decisions, 14 held by the nodes that apply them**
 

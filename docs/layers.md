@@ -734,7 +734,7 @@ flowchart TB
     n678["How a change merges<br/><small>Policy</small>"]:::neutral
     n679["The next generation<br/><small>Shipment</small>"]:::held
     n680["How a generation is published on npm<br/><small>Decision</small>"]:::neutral
-    n681["The npm workflow<br/><small>Artefact</small>"]:::unknown
+    n681["The npm workflow<br/><small>Artefact</small>"]:::held
     n682["One site, made from the graphs<br/><small>Architecture decision</small>"]:::unknown
     n683["On npm<br/><small>Shipment</small>"]:::unknown
     n684["The graph page is opened as a person would<br/><small>Scenario</small>"]:::held
@@ -757,7 +757,7 @@ flowchart TB
     n701["The pull requests' workflow installs nothing besides<br/><small>Removal</small>"]:::neutral
     n702["The repository brought onto npm by one command<br/><small>Architecture decision</small>"]:::unknown
     n703["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n704["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n704["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n705["What a project of Trame's repository reads<br/><small>Function</small>"]:::held
     n706["What a project reads, as the repository says<br/><small>Technical choice</small>"]:::held
     n707["What a project reads is said once<br/><small>Architecture decision</small>"]:::held
@@ -772,7 +772,7 @@ flowchart TB
     n716["The repository left by hand, in the scenario<br/><small>Decision</small>"]:::neutral
     n717["The repository as decided<br/><small>Shipment</small>"]:::unknown
     n718["The repository's work on a machine<br/><small>Technical choice</small>"]:::unknown
-    n719["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n719["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n720["The SDLC in memory<br/><small>Technical choice</small>"]:::held
     n721["The SDLC on the machine<br/><small>Technical choice</small>"]:::unknown
     n722["What the programs of Trame's SDLC say<br/><small>Message catalog</small>"]:::neutral
@@ -786,7 +786,7 @@ flowchart TB
     n730["C4: libs/signatures is a project of the repository, whose graph the site exports<br/><small>Amendment</small>"]:::neutral
     n731["The site on GitHub Pages<br/><small>Shipment</small>"]:::unknown
     n732["What the repository's site holds<br/><small>Decision</small>"]:::neutral
-    n733["The site's workflow<br/><small>Artefact</small>"]:::unknown
+    n733["The site's workflow<br/><small>Artefact</small>"]:::held
     n734["What it states, published<br/><small>Obligation</small>"]:::neutral
     n735["The engine<br/><small>Artefact</small>"]:::unknown
     n736["The engine on npm<br/><small>Architecture decision</small>"]:::unknown
