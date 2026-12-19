@@ -31,6 +31,8 @@ gantt
     In force : 2026-12-18, 2027-01-18
   section Trame reads the application of its scenarios, its own
     In force : 2026-12-18, 2027-01-18
+  section Poselia's check no longer required
+    In force : 2026-12-19, 2027-01-18
   section The site's workflow installs nothing of Poselia's
     In force : 2026-12-19, 2027-01-18
   section Date of the graph

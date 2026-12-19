@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | Trame's maintainers | 0 | 0 | 4 | 0 |
 | claude | 0 | 0 | 0 | 16 |
-| trame | 0 | 0 | 12 | 771 |
+| trame | 0 | 0 | 12 | 772 |
 
 <a id="Trame's maintainers"></a>
 
@@ -743,6 +743,7 @@ Nothing to decide or watch.
 | [The language serves what it says](sdlc.md#LanguageServed) | Obligation |  |
 | [The machine has what Trame needs](sdlc.md#MachineAsked) | Check | **unknown** |
 | [How the repository merges into main](sdlc.md#MainBranch) | Decision |  |
+| [Poselia's check no longer required](sdlc.md#MainBranchAmendment4) | Amendment | in force |
 | [Trame's maintainers](sdlc.md#Maintainers) | Role |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
 | [How a change merges](sdlc.md#MergeMode) | Policy |  |

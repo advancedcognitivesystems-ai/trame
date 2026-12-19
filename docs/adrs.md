@@ -1319,7 +1319,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### What a project reads is said once
 
-`ReadsSaidOnce` · `src/sdlc.ts:744` · status: **held** · published
+`ReadsSaidOnce` · `src/sdlc.ts:745` · status: **held** · published
 
 The repository's projects say what each one reads besides its libraries; a propagation carries those first, and the engine installs their packages with the project's, on a machine as on a runner.
 
@@ -1341,7 +1341,7 @@ Consequences: RepositoryProjects says what each project reads besides its librar
 
 ### A project that uses Trame keeps its own workflows
 
-`ApartFromTrame` · `src/sdlc.ts:894` · status: **held** · published
+`ApartFromTrame` · `src/sdlc.ts:895` · status: **held** · published
 
 Trame's site, its checks and its workflows read Trame's projects; a project of the repository that only uses Trame (Poselia) is apart: what it ships, and when, is its own, and nothing of Trame's waits for it (decided on 19 December).
 
@@ -1363,7 +1363,7 @@ Consequences: Trame's site shows Trame's graphs alone and installs nothing of Po
 
 ### One site, made from the graphs
 
-`OneSiteFromTheGraphs` · `src/sdlc.ts:911` · status: **unknown** · published
+`OneSiteFromTheGraphs` · `src/sdlc.ts:912` · status: **unknown** · published
 
 The repository's site on GitHub Pages is described by Trame's graph and made again at each push on main.
 
@@ -1384,7 +1384,7 @@ Consequences: Trame's graph says what the site holds; std's make-site exports ea
 
 ### The engine on npm
 
-`TheEngineOnNpm` · `src/sdlc.ts:995` · status: **unknown** · published
+`TheEngineOnNpm` · `src/sdlc.ts:996` · status: **unknown** · published
 
 Each generation is published on npm: its program, what the program reaches and the language, with the libraries as packages of their own (since g172).
 
@@ -1405,7 +1405,7 @@ Consequences: A generation records what its program reaches (engine.json, since 
 
 ### The repository brought onto npm by one command
 
-`PublishedFromTheRoot` · `src/sdlc.ts:1012` · status: **unknown** · published
+`PublishedFromTheRoot` · `src/sdlc.ts:1013` · status: **unknown** · published
 
 A person publishes the first version of every package of the repository, and attaches each one's workflow, with one command at its root (libs/npm 0.3.0).
 
@@ -1427,7 +1427,7 @@ Consequences: Trame takes libs/npm's npm-publish-all with its npm-publish (Gener
 
 ### Trame's page carries its day, and links to its history
 
-`OurPageLinksItsHistory` · `src/sdlc.ts:1192` · status: **held** · published
+`OurPageLinksItsHistory` · `src/sdlc.ts:1193` · status: **held** · published
 
 Trame's exported page (its artifact, the root of its site) carries the day it is exported; its days and versions before are the commits of its repository on GitHub, which the page links to.
 

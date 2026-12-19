@@ -9,18 +9,22 @@ flowchart TB
   n0["How the repository merges into main<br/><small>Decision</small>"]:::neutral
   n1["C7: libs/access is a project of the repository; its check is required on each pull request<br/><small>Amendment</small>"]:::neutral
   n2["C4: libs/signatures is a project of the repository; its check is required on each pull request<br/><small>Amendment</small>"]:::neutral
+  n3["Poselia's check no longer required<br/><small>Amendment</small>"]:::neutral
   n1 -->|Claims| n0
-  n2 ==>|Claims| n0
+  n2 -->|Claims| n0
+  n3 ==>|Claims| n0
   n1 -.-|Overlaps| n2
+  n1 -.-|Overlaps| n3
+  n2 -.-|Overlaps| n3
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
   classDef unknown fill:#e9edf0,stroke:#65707c,color:#17202a
   classDef neutral fill:#ffffff,stroke:#5a6672,color:#17202a
-  style n1,n2 stroke-dasharray:4 3
+  style n1,n2,n3 stroke-dasharray:4 3
 ```
 
-> Overlap on `value.checks` of [How the repository merges into main](sdlc.md#MainBranch), between [C7: libs/access is a project of the repository; its check is required on each pull request](sdlc.md#MainBranchAmendment2) and [C4: libs/signatures is a project of the repository; its check is required on each pull request](sdlc.md#MainBranchAmendment3): [C4: libs/signatures is a project of the repository; its check is required on each pull request](sdlc.md#MainBranchAmendment3) prevails ("C4: libs/signatures is a project of the repository; its check is required on each pull request" replaces "C7: libs/access is a project of the repository; its check is required on each pull request").
+> Overlap on `value.checks` of [How the repository merges into main](sdlc.md#MainBranch), between [C7: libs/access is a project of the repository; its check is required on each pull request](sdlc.md#MainBranchAmendment2), [C4: libs/signatures is a project of the repository; its check is required on each pull request](sdlc.md#MainBranchAmendment3) and [Poselia's check no longer required](sdlc.md#MainBranchAmendment4): [Poselia's check no longer required](sdlc.md#MainBranchAmendment4) prevails ("C4: libs/signatures is a project of the repository; its check is required on each pull request" replaces "C7: libs/access is a project of the repository; its check is required on each pull request"; "Poselia's check no longer required" replaces "C4: libs/signatures is a project of the repository; its check is required on each pull request").
 
 ## The repository's projects · value
 

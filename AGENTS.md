@@ -194,7 +194,8 @@ broken seal. A person then opens the pull request that brings them into main
 (a pull request a workflow's token opened would start no check). The repository's site on GitHub Pages is Trame's
 graph too (D2, g150, std 0.40.0, ci 0.12.0): `SiteParts` says what it holds (Trame's graph at the root, each other
 graph of Trame's GitHub's runners build under `graphs/<name>/`; since 19 December a project that only uses Trame is
-`apart`, Poselia: its graph, its page and its workflows are its own, ADR `ApartFromTrame`); std's `make-site` (chosen by `SiteOfStd`,
+`apart`, Poselia: its graph, its page and its workflows are its own, and its check is not required to merge into main,
+ADR `ApartFromTrame`); std's `make-site` (chosen by `SiteOfStd`,
 settings `OurSite`) exports each graph, then delivers each app again and has its own project ship it to the site
 (an app's shipment to the site, as Poselia's `OnTheSite` was, follows `PublicVersion` by `Preceded`: the page served is
 the file the public version shipped, or the site is refused; Trame's site has no app since 19 December); `SiteOnPages` ships the site, its workflow (`SiteWorkflow`, settings `pages: true`)
