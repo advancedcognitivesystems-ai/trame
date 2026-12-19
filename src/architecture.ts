@@ -107,6 +107,11 @@ export interface ModuleLoader {
    */
   lead(libraries: Readonly<Record<string, string>>, within: readonly string[]): void
   /**
+   * Runs `work`, then leads the names as they were led before it (since g177): what is led for a project read inside
+   * stays inside. What the last project read leads is the process's own state, which nothing else gives back.
+   */
+  apart<T>(work: () => Promise<T>): Promise<T>
+  /**
    * Where a name leads for the files of a directory, as the engine leads it (the language, the libraries of the project
    * read last), or nothing when it leads as Node.js would: a bundler asks it too (since g95).
    */
@@ -310,7 +315,7 @@ export const Paths = port<Paths>({ owner: "trame", declaredEffects: effects() })
  */
 export const ModuleLoader = port<ModuleLoader>({
   owner: "trame",
-  declaredEffects: { import: effects("read", "execution"), lead: effects("read"), resolve: effects() },
+  declaredEffects: { import: effects("read", "execution"), lead: effects("read"), apart: effects("read"), resolve: effects() },
 })
 
 /**

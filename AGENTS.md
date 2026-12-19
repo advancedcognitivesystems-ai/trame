@@ -1103,7 +1103,10 @@ elements), a port answered differently in several environments is answered as in
   (`export { default } from "#documents/code/rendering/common"`), removed after the assembly.
 - Before g129, a project compiled through the engine's API (a library's scenario compiling its small project) left the
   engine with that project's views: a cold build of Trame lost the documents of its own views (literals, versions). The
-  API gives the views back.
+  API gives the views back. Before g177 it left Node.js led by that project's names too (the module loader's state, the
+  process's own): std's page, exported where its scenarios played again (a runner, a machine without `.trame/runs`),
+  found no `#documents/browser`, and the site's workflow failed from 10 to 19 December, unseen by the graph. A project
+  is read apart since (`ModuleLoader.apart`, the compiler's `apart`): what it leads stays inside (scenario `ReadApart`).
 
 - A library's version reads the libraries it imports through the library's working tree (`.trame/<name>`, which its
   `package.json` leads to; a release holds no manifest): moving the library's own reference to a newer version of

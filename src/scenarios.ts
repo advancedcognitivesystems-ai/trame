@@ -11,7 +11,7 @@ import { fn } from "../kinds/function"
 import { binding } from "../kinds/binding"
 import { extensionPoint } from "../kinds/port"
 import { Plugin } from "#std/patterns"
-import { Process, Clock, FileReading, Paths, WriteLog, TerminalLog, Test, CodeCoverage, TypeChecking } from "./architecture"
+import { Process, Clock, FileReading, Paths, WriteLog, TerminalLog, Test, CodeCoverage, TypeChecking, ModuleLoader } from "./architecture"
 import {
   Compiler, Laws, Project, StaticAnalysis, Wiring, GraphApi, CompilationApi, Views, MachineOutputs, Lock, Cycles, Generator, Fingerprints,
   References, Positions, JudgedHarder,
@@ -37,6 +37,40 @@ import { amend } from "../kinds/amendment"
  * How many scenarios the example project holds: the described engine must find them all.
  */
 export const ExampleShape = decision<{ scenarios: number }>({ owner: "trame", value: { scenarios: 6 } })
+
+/**
+ * A name read apart
+ * The name of a library the example imports, and a project beside it that leads that name elsewhere: examples/staged,
+ * which reads std at a released version where the example reads std as it is.
+ */
+export const NameReadApart = decision<{ specifier: string; elsewhere: string }>({
+  owner: "trame",
+  value: { specifier: "#std/algebra", elsewhere: "../staged" },
+})
+
+/**
+ * Another project read apart
+ * The example read, then examples/staged read apart (since g177): inside, the example's names no longer lead its files
+ * where the example leads them; once it is left, they lead them as before. Until g177 the last project read kept them,
+ * and std's page, bundled after its scenarios had read another project, found no #documents/browser on a runner.
+ */
+export const ReadApart = scenario({
+  owner: "trame",
+  verifies: [Compiler, TsxLoader],
+  env: Test,
+  deps: { compiler: Compiler, loader: ModuleLoader, currentProcess: Process, paths: Paths, given: NameReadApart, messages: ScenarioMessages },
+  body: ({ compiler, loader, currentProcess, paths, given, messages }) => async (check) => {
+    const root = currentProcess.cwd()
+    await compiler.load(root)
+    const before = loader.resolve(given.specifier, root)
+    const inside = await compiler.apart(async () => {
+      await compiler.load(paths.resolve(root, given.elsewhere))
+      return loader.resolve(given.specifier, root)
+    })
+    check(messages.readApartLeadsInside(given.specifier), before !== undefined && inside !== before)
+    check(messages.readApartGivesBack(given.specifier), loader.resolve(given.specifier, root) === before)
+  },
+})
 
 /**
  * The described engine compiles the example
